@@ -179,6 +179,17 @@ def _pull_slice(q, lo, hi, total, log):
     return got
 
 
+def _runs(ordinals):
+    """Contiguous runs of day ordinals -> [(date_lo, date_hi), ...]."""
+    out = []
+    for o in sorted(ordinals):
+        if out and o == out[-1][1] + 1:
+            out[-1][1] = o
+        else:
+            out.append([o, o])
+    return [(date.fromordinal(a), date.fromordinal(b)) for a, b in out]
+
+
 def _term_dir(q):
     return CACHE / "terms" / hashlib.sha1(q.encode()).hexdigest()[:12]
 
@@ -220,11 +231,22 @@ def harvest(terms, d0, d1, refresh=False, offline=False, log=print):
         if need and offline:
             raise SystemExit(f"--refine-only: {term!r} is not cached for {d0}..{d1}; "
                              "run once without --refine-only")
-        if refresh or need:
-            for lo, hi, total in _slices(q, d0, d1):
+        # Bisect only the date ranges the cache does not already cover. Bisecting
+        # the whole window would move every midpoint whenever the end date
+        # moves (it defaults to today), so no cached slice key would match and
+        # an 80k-record term would be downloaded again from scratch.
+        gaps = [(d0, d1)] if refresh else _runs(need)
+        if gaps and not offline:
+            # Every in-window slice that is not reusable is about to be
+            # replaced; drop it now so it cannot sit in the manifest beside its
+            # replacement and double-count the completeness totals.
+            for k in [k for k in in_win if refresh or k not in cached]:
+                man.pop(k, None)
+                (tdir / f"{k}.jsonl").unlink(missing_ok=True)
+            mpath.write_text(json.dumps(man, indent=1, sort_keys=True))
+        for g0, g1 in gaps:
+            for lo, hi, total in _slices(q, g0, g1):
                 key = f"{lo}_{hi}"
-                if not refresh and key in cached:
-                    continue
                 got = _pull_slice(q, lo, hi, total, log)
                 with (tdir / f"{key}.jsonl").open("w") as f:
                     for r in got.values():
