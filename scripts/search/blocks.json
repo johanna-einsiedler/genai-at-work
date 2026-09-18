@@ -1,0 +1,278 @@
+{
+  "version": "0.1.0-draft",
+  "frozen": false,
+  "_comment": [
+    "Search term blocks as data. Never bake a query string into code.",
+    "",
+    "A variant is a conjunction of OR-groups. A group names one or more blocks,",
+    "joined with '|'; their terms are unioned into a single OR clause, and the",
+    "groups are ANDed together.",
+    "",
+    "PRECISION HAZARD: every term in A2_systems must stay a quoted multiword",
+    "phrase. Bare 'Cursor' floods with mouse-cursor HCI papers, 'Claude' is a",
+    "common French given name, 'Copilot' catches aviation, 'Gemini' catches",
+    "astronomy. A2 is safe only because a population block is always ANDed in.",
+    "Never use A2 in a variant that drops both the outcome and design blocks.",
+    "",
+    "Freeze this file (set frozen: true, stamp the date) before harvesting, and",
+    "never tune it against initial_set/ — that corpus is held out so recall",
+    "against it stays an independent check."
+  ],
+  "date_from": "2022-01-01",
+  "date_to": null,
+
+  "blocks": {
+    "A1_generic": {
+      "label": "Technology — generic",
+      "terms": [
+        "generative AI",
+        "generative artificial intelligence",
+        "GenAI",
+        "large language model",
+        "large language models",
+        "LLM",
+        "foundation model",
+        "AI assistant",
+        "AI agent",
+        "agentic AI",
+        "AI tool",
+        "chatbot"
+      ]
+    },
+    "A2_systems": {
+      "label": "Technology — named systems (quoted phrases only)",
+      "terms": [
+        "ChatGPT",
+        "GPT-4",
+        "GitHub Copilot",
+        "Microsoft 365 Copilot",
+        "M365 Copilot",
+        "Security Copilot",
+        "Cursor IDE",
+        "Cursor AI",
+        "Claude Code",
+        "Anthropic Claude",
+        "DeepSeek",
+        "Midjourney",
+        "Stable Diffusion",
+        "DALL-E",
+        "Google Translate",
+        "machine translation",
+        "AI scribe"
+      ]
+    },
+
+    "T1_B_population": {
+      "label": "T1 population — people doing work",
+      "terms": [
+        "worker", "workers", "employee", "employees", "professional",
+        "professionals", "participant", "participants", "freelancer",
+        "freelancers", "developer", "developers", "consultant", "consultants",
+        "lawyer", "physician", "clinician", "writer", "translator", "team",
+        "teams", "workplace"
+      ]
+    },
+    "T1_C_outcome": {
+      "label": "T1 outcome — task performance",
+      "terms": [
+        "productivity", "performance", "efficiency", "task completion",
+        "completion time", "time to complete", "output quality", "quality",
+        "accuracy", "throughput", "creativity", "novelty", "error rate"
+      ]
+    },
+    "T1_D_design": {
+      "label": "T1 design — experimental identification",
+      "terms": [
+        "randomized controlled trial", "randomised controlled trial",
+        "randomized experiment", "randomized", "randomised",
+        "field experiment", "laboratory experiment", "lab experiment",
+        "pre-registered", "preregistered", "treatment group", "control group",
+        "natural experiment", "quasi-experiment", "difference-in-differences"
+      ]
+    },
+
+    "T2_B_population": {
+      "label": "T2 population — tasks and occupations",
+      "terms": [
+        "occupation", "occupations", "occupational", "task", "tasks", "job",
+        "jobs", "skill", "skills", "O*NET", "ONET", "ISCO", "SOC",
+        "task content", "job content"
+      ]
+    },
+    "T2_C_outcome": {
+      "label": "T2 outcome — exposure and automatability constructs",
+      "terms": [
+        "exposure", "AI exposure", "occupational exposure", "automatability",
+        "automation potential", "susceptibility", "susceptible to automation",
+        "displacement risk", "complementarity", "substitutability",
+        "exposure index", "exposure measure", "exposure score",
+        "task-based measure", "expert labeling", "expert labelling"
+      ]
+    },
+
+    "T3_B_population": {
+      "label": "T3 population — labour markets and firms",
+      "terms": [
+        "labor market", "labour market", "employment", "vacancy", "vacancies",
+        "job posting", "job postings", "job advertisement", "job ads",
+        "freelance platform", "online labor market", "online labour market",
+        "firm", "firms", "establishment", "industry", "workforce"
+      ]
+    },
+    "T3_C_outcome": {
+      "label": "T3 outcome — market-level quantities",
+      "terms": [
+        "labor demand", "labour demand", "hiring", "recruitment", "earnings",
+        "wages", "wage", "separations", "layoffs", "entry-level", "junior",
+        "job ladder", "substitution", "complementarity", "displacement",
+        "employment effects", "skill demand"
+      ]
+    },
+    "T3_D_design": {
+      "label": "T3 design — quasi-experimental identification",
+      "terms": [
+        "difference-in-differences", "differences-in-differences",
+        "event study", "synthetic control", "instrumental variable",
+        "regression discontinuity", "staggered adoption", "staggered rollout",
+        "natural experiment", "administrative data", "panel data",
+        "shift-share", "causal effect", "treatment effect"
+      ]
+    },
+
+    "S1_complex_tasks": {
+      "label": "Supplementary — complex and open-ended tasks (v1 Box 3 gap)",
+      "terms": [
+        "open-ended", "ill-defined", "ambiguous", "complex task",
+        "complex tasks", "multi-step", "long-horizon", "professional judgment",
+        "professional judgement", "expert task", "autonomous agent"
+      ]
+    },
+    "S2_model_diversity": {
+      "label": "Supplementary — models beyond GPT (v1 Box 3 gap)",
+      "terms": [
+        "Anthropic Claude", "Claude Code", "DeepSeek", "Llama", "Mistral",
+        "Qwen", "open-weight model", "open-source model"
+      ]
+    },
+    "S3_entry_level": {
+      "label": "Supplementary — entry-level and skill formation (v1 Box 3 gap)",
+      "terms": [
+        "entry-level", "early career", "junior", "novice", "apprentice",
+        "apprenticeship", "skill formation", "on-the-job learning",
+        "career ladder", "deskilling", "graduate hiring"
+      ]
+    },
+    "S4_global_south": {
+      "label": "Supplementary — developing countries (v1 Box 3 gap)",
+      "terms": [
+        "developing country", "developing countries", "low-income country",
+        "middle-income country", "Global South", "Africa", "Kenya", "Nigeria",
+        "India", "Brazil", "Indonesia", "emerging economy"
+      ]
+    },
+    "S5_agentic": {
+      "label": "Supplementary — agentic and autonomous coding agents (post-dates v1)",
+      "terms": [
+        "agentic AI", "AI agent", "autonomous agent", "coding agent",
+        "software agent", "agent workflow", "Claude Code", "Cursor IDE",
+        "agentic coding", "AI teammate"
+      ]
+    }
+  },
+
+  "variants": {
+    "T1.primary": {
+      "tier": "T1",
+      "label": "T1 primary — technology AND workers AND performance AND design",
+      "groups": ["A1_generic|A2_systems", "T1_B_population", "T1_C_outcome", "T1_D_design"]
+    },
+    "T1.sens_noC": {
+      "tier": "T1",
+      "label": "T1 sensitivity — drop the outcome block (outcome vocabulary is idiosyncratic)",
+      "groups": ["A1_generic|A2_systems", "T1_B_population", "T1_D_design"]
+    },
+    "T1.sens_noD": {
+      "tier": "T1",
+      "label": "T1 sensitivity — drop the design block",
+      "groups": ["A1_generic|A2_systems", "T1_B_population", "T1_C_outcome"]
+    },
+    "T1.generic_only": {
+      "tier": "T1",
+      "label": "T1 diagnostic — v1-style, no named systems (measures what A2 adds)",
+      "groups": ["A1_generic", "T1_B_population", "T1_C_outcome", "T1_D_design"]
+    },
+
+    "T2.primary": {
+      "tier": "T2",
+      "label": "T2 primary — technology AND occupations AND exposure constructs",
+      "groups": ["A1_generic|A2_systems", "T2_B_population", "T2_C_outcome"]
+    },
+    "T2.sens_broad": {
+      "tier": "T2",
+      "label": "T2 sensitivity — exposure constructs without the technology block",
+      "groups": ["T2_B_population", "T2_C_outcome"]
+    },
+
+    "T3.primary": {
+      "tier": "T3",
+      "label": "T3 primary — technology AND labour market AND outcomes (no design block)",
+      "_why_no_design": [
+        "Probed 2026-09-18 on Semantic Scholar, cumulative AND over the window:",
+        "  technology                                   359,541",
+        "  + labour-market population                    17,842",
+        "  + market outcomes                              1,357",
+        "  + identification strategy                         31   <-- collapse",
+        "",
+        "Requiring an explicit estimator term in the title/abstract fails because",
+        "most labour-market papers do not name their estimator there — they write",
+        "'we study the effect of AI on employment using administrative data'.",
+        "31 hits cannot possibly be the T3 literature; initial_set/ alone holds",
+        "roughly 30 such papers. The design block is therefore demoted to an",
+        "optional precision filter (T3.highprec) rather than a primary criterion,",
+        "and study design is established at screening instead."
+      ],
+      "groups": ["A1_generic|A2_systems", "T3_B_population", "T3_C_outcome"]
+    },
+    "T3.highprec": {
+      "tier": "T3",
+      "label": "T3 high precision — adds the identification block (known to over-restrict)",
+      "groups": ["A1_generic|A2_systems", "T3_B_population", "T3_C_outcome", "T3_D_design"]
+    },
+    "T3.sens_noC": {
+      "tier": "T3",
+      "label": "T3 sensitivity — drop the outcome block, keep design",
+      "groups": ["A1_generic|A2_systems", "T3_B_population", "T3_D_design"]
+    },
+    "T3.broad": {
+      "tier": "T3",
+      "label": "T3 recall ceiling — technology AND labour market only",
+      "groups": ["A1_generic|A2_systems", "T3_B_population"]
+    },
+
+    "S1.complex_tasks": {
+      "tier": "S",
+      "label": "Supplementary — complex and open-ended tasks",
+      "groups": ["A1_generic|A2_systems", "T1_B_population", "S1_complex_tasks"]
+    },
+    "S2.model_diversity": {
+      "tier": "S",
+      "label": "Supplementary — models beyond GPT",
+      "groups": ["S2_model_diversity", "T1_B_population", "T1_C_outcome|T1_D_design"]
+    },
+    "S3.entry_level": {
+      "tier": "S",
+      "label": "Supplementary — entry-level and skill formation",
+      "groups": ["A1_generic|A2_systems", "S3_entry_level", "T3_B_population|T1_B_population"]
+    },
+    "S4.global_south": {
+      "tier": "S",
+      "label": "Supplementary — developing countries",
+      "groups": ["A1_generic|A2_systems", "S4_global_south", "T1_B_population|T3_B_population"]
+    },
+    "S5.agentic": {
+      "tier": "S",
+      "label": "Supplementary — agentic and autonomous coding agents",
+      "groups": ["S5_agentic", "T1_B_population", "T1_C_outcome|T1_D_design"]
+    }
+  }
+}
