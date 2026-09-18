@@ -1,0 +1,64 @@
+[
+  {
+    "task_id": "choi_legal_analysis_2023__intro_american_law_exam",
+    "task_name": "AI-assisted Introduction to American Law exam (15 multiple-choice questions plus one property/civil-procedure essay)",
+    "slug": "choi_legal_analysis_2023",
+    "paper_short": "Choi & Schwarcz (2023), AI Assistance in Legal Analysis",
+    "task_summary": "Undergraduates in an Introduction to American Law course sat a 75-minute ungraded exam assembled from the prior year's papers - fifteen multiple-choice items plus one essay on a novel property/civil-procedure fact pattern - with access to a hosted GPT-4 chat clone after training on how to use it. Multiple choice was graded mechanically; the essay was blind-graded against the instructor's rubric and converted to percentiles.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The knowledge & education field says the solver had to be 'partway through a one-semester introductory law course aimed at undergraduates, taught from edited judicial opinions in the manner of a law school class', and that the tested material was property law and civil procedure - the essay 'turned on whether a motion to dismiss should be granted and whether a named party had adversely possessed property'. Beyond doctrine the solver had to know the taught IRAC answer format and 'two specific cases studied in class well enough to analogize to or distinguish them'. The study's scaffolding (a one-hour GPT-4 training course, a 45-minute multiple-choice module, numbered protocols, one hour of review) all concerns how to use the tool and how to revise, not the doctrine: after it 'the participant still had to bring the course's doctrinal content and the specific class cases, plus the judgement to tell a correct legal statement from an incorrect one'. Adverse possession, motions to dismiss and case-based analogical reasoning are specialization inside a domain rather than high-school or general first-year material, so Yes.",
+        "confidence": "medium"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The goal & path field states the objective 'left no ambiguity about what to produce': fifteen multiple-choice items each with one scored correct option, and one essay whose prompt named 'the central legal issue' and instructed the writer to analogize to or distinguish two named class cases. It adds that 'the route was also largely laid out' - a five-step per-item procedure for multiple choice, a seven-step assembly procedure for the essay, a fixed class-taught answer format, and an instructor rubric enumerating 'the five elements that earned points', so 'the shape of a good answer was known in advance'. Crucially for the trap the rubric flags, the risk of getting lost is bounded: 'such errors cost points on that component rather than voiding the whole submission.' Holistic essay grading is present but is not on its own sufficient; the route here is easy to infer, so No.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The interdependence field does describe 'two parts of different kinds' - but they are not coupled to each other. The multiple-choice block is 'repeated units of the same shape, each self-contained, each independent of the others', and nothing in an item feeds the essay or vice versa; that is the rubric's case (a) of a homogeneous stream sitting beside a separate deliverable, with errors staying local. Coupling exists only inside the single essay, where 'the later parts depend on which issues the writer identified at the start', but that is one short continuous piece within a 75-minute sitting rather than an upstream component whose failure forces a partial restart. The genuinely Yes-leaning evidence is the absence of feedback - 'no counterpart, no examiner, no answer key visible, no test to rerun', with every real error surfacing 'only at grading'. That alone does not meet the conjunction the rubric requires (different kinds of subtask AND an early error that propagates expensively), and the conjunctive/holistic grading is explicitly not to be scored from. No.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "The resources & context field lists what was handed over - the exam paper, the essay fact pattern, training materials and protocols, an hour of review time, and the GPT-4 clone (the treatment, excluded per the rubric) - and then what was not: 'the course's case law, rules and lecture notes as documents to search'. The protocol told participants to supply rules and case explanations only 'to the extent that you can easily access and identify' them, so 'the class material was something they had to bring themselves rather than a resource the study provided'. That is substantial study- and course-specific knowledge carried by the participant, and the field's own corroboration is that AI-assisted answers' 'main weakness was drawing on the case law covered in class', while supplying the instructor's lecture notes to the model raised its essay percentile from 60 to 93 - i.e. the missing context was decisive. Yes, notwithstanding that no database, search or specialist software was involved.",
+        "confidence": "medium"
+      }
+    },
+    "classification": {"yes_count": 2, "label": "Simple"},
+    "scoring_notes": "Two close calls. (1) D1: the course is an introductory undergraduate one, which pulls toward No under the 'first-year undergraduate suffices' clause; scored Yes because the extraction shows the content is specialized legal doctrine plus named class cases and a taught professional answer format, not general education, and the scaffolding lowered the tool bar rather than the doctrinal bar. (2) D3: the total absence of in-task feedback is real Yes-evidence, and the two components are of different kinds, but they are mutually independent and the extraction says component errors do not void the submission, so the propagation half of the conjunction fails. D4 is also somewhat close - nothing had to be searched or browsed - and rests on the 'substantial context-specific knowledge the participant must bring' branch. Unresolved in extraction.md: the exam questions are never reproduced in the paper, and whether the sitting was open-book is never stated (footnote 45's 'to the extent that you can easily access and identify' hints at some access), which is what holds D1/D4 confidence at medium."
+  },
+  {
+    "task_id": "choi_legal_analysis_2023__insurance_law_issue_spotters",
+    "task_name": "AI-assisted Insurance Law exam (two issue-spotter essay questions)",
+    "slug": "choi_legal_analysis_2023",
+    "paper_short": "Choi & Schwarcz (2023), AI Assistance in Legal Analysis",
+    "task_summary": "Upper-level law students in an Insurance Law elective answered two essay questions from the prior year's final - elaborate novel hypotheticals with applicable policy text, requiring analysis of multiple legal issues drawing on course case law, statutes and regulations - in a two-hour ungraded sitting with a hosted GPT-4 chat clone, after training on using the model. Answers were blind-graded on a detailed rubric and converted to percentiles.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The knowledge & education field is unambiguous: the solver 'had to be a second- or third-year law student who had completed a semester of an upper-level insurance law elective at a law school, on top of the first-year legal training that precedes such an elective'. The material required 'case law, statutes and regulations studied in the course' and 'accurate statement of doctrines whose content varies between jurisdictions - so a participant had to know not just a rule but which version of the rule the course had taught and where jurisdictions diverge', plus the ability to quote and apply insurance policy language. After the study's scaffolding the participant still had to bring 'the doctrinal content of the course from memory' and the judgement to detect hallucinated or jurisdictionally wrong rules. Far above first-year undergraduate; Yes.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The goal & path field shows the route, not just the grading, is hard to infer. The questions were 'elaborate, novel hypothetical scenarios'; each prompt called out some issues, 'but the grading rewarded issues that were not called out', with graders noting AI-assisted answers 'were more likely to miss issues that were less immediately apparent from the fact pattern, particularly when other issues had been named in the prompt'. So 'part of what had to be produced was not stated in the instructions: the solver had to work out for themselves which of the facts trigger which doctrines'. There is 'no single correct answer', and a wrong commitment is failure-grade rather than a small deduction: a solver could 'organise the answer around the wrong set of issues, and lose most of the points available on a question; nothing in the task would tell them they had done so'. The seven-step training protocol is a procedure for querying the model, not a route to the right issues. This is the rubric's Yes case - many valid approaches, an undiscovered route, and a mistake that makes the task fail - and does not rest on holistic grading alone.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The interdependence field opens by ruling out the first half of the conjunction: 'The work was two units of the same kind - two issue-spotter essays - so at the top level it repeats rather than combining different kinds of activity.' The two essays rest on separate fact patterns and an error in one does not propagate to the other, which is the rubric's case (a) homogeneous stream. The layering the field describes ('several distinct legal issues, each needing its own rule statement, application to the facts, and counterargument') sits inside a single essay in a two-hour sitting, and the coupling penalties it cites - rules introduced midway, repeated analysis, unclear relationships - are grading observations, which the rubric says not to score from. The strong Yes-leaning evidence is that no feedback existed ('no grader, no counterpart, no reference answer, no executable check') so 'a wrong turn made in the first minutes... stayed invisible until the answer was graded'. That satisfies the hard-to-catch half but not the different-kinds half, so No.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "The resources & context field says the cases, statutes, regulations and lecture notes from the course were explicitly 'not handed to them as searchable material', while the essay procedure told participants to feed rules and case explanations to the model only 'to the extent that you can easily access and identify' them, 'which places the burden of retrieving course material on the participant'. The task therefore ran on a semester of specialized, course-specific doctrine held in memory - the rubric's 'substantial context-specific knowledge... that the participant must bring'. The field's own evidence that this mattered: graders found AI-assisted answers 'engaged less with specific cases covered in the course', and supplying the instructor's lecture notes to the model moved its percentile from 5 to 65. The GPT-4 clone is excluded as the treatment. Yes.",
+        "confidence": "high"
+      }
+    },
+    "classification": {"yes_count": 3, "label": "Complex"},
+    "scoring_notes": "The decisive close call is D3, which flips the label: the no-feedback condition is as strong here as anywhere (a first-minutes misreading of the policy or a missed issue is invisible until grading, and costly - it sinks a whole question), but the extraction states plainly that the two components are of the same kind, so the rubric's required conjunction of 'genuinely different kinds of subtask' with hard-to-catch propagation is not met; scoring it Yes would have made yes_count 4. D2 is the other judgement call: the study supplied a seven-step essay procedure, which superficially looks like a specified path, but it specifies how to interrogate the model rather than which issues the fact pattern raises, and the extraction shows exactly that undiscovered part drove score loss. Unresolved in extraction.md: neither exam question is reproduced anywhere in the paper or appendix, and whether the sitting was open-book is never stated; that the fact patterns contained policy text is inferred from graders' remarks."
+  }
+]

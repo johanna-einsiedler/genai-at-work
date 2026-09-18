@@ -1,0 +1,13 @@
+{
+  "slug": "daniotti_who_uses_ai_to_code_2025",
+  "paper": {
+    "short": "Daniotti et al. (2025), Who is using AI to code?",
+    "authors": "Simone Daniotti, Johannes Wachs, Xiangnan Feng, Frank Neffke",
+    "year": 2025,
+    "venue_or_series": "arXiv preprint arXiv:2506.08945v2 [cs.CY], 20 Nov 2025 (Complexity Science Hub / University of Utrecht / Corvinus University of Budapest working paper)",
+    "study_type": "observational",
+    "n_participants": 170000
+  },
+  "na_reason": "The study assigns no task to any participant. It is observational/telemetry work on naturally occurring activity: the authors scrape ~30-31 million commits made between 2019 and 2024 by roughly 170,000 GitHub users (the full population of ~100k self-reported US users plus random samples of 2,000 programmers per year for China, France, Germany, India and Russia), extract ~5 million Python functions, and run a fine-tuned GraphCodeBERT classifier over them to estimate the share written with generative AI assistance. There is no recruitment, no consent, no assignment, no randomisation, no instrument, and no deliverable handed in; developers were never contacted and were unaware of the study while committing code. All causal-flavoured estimates come from within-developer panel regressions with user and quarter-of-year fixed effects on observed commit counts, not from an assigned task. The only literal instructions in the paper are prompts issued to LLMs, not to people: (a) two chained prompts (Table S1, PDF page 17) used to manufacture synthetic AI-written Python functions as classifier training data, and (b) three prompts to a Llama 3.3 model (PDF pages 48-52) scoring O*NET occupational task descriptions for their programming content, used only for a back-of-the-envelope wage-sum calculation. Neither involves human participants performing work, so no task record is emitted.",
+  "tasks": []
+}

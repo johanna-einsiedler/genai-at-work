@@ -1,0 +1,827 @@
+[
+  {
+    "task_id": "boussioux_crowdless_future_2024__circular_economy_idea_generation",
+    "task_name": "Circular-economy business idea generation (crowdsourcing challenge)",
+    "slug": "boussioux_crowdless_future_2024",
+    "paper_short": "Boussioux et al. (2024), The Crowdless Future?",
+    "task_summary": "A solver produced one written business idea for the circular economy — a real-life use case of how a company could implement circular-economy concepts, stating the problem and the proposed solution — and submitted it on a Google Form with demographic and solution-maturity fields, knowing in advance the five criteria (novelty, strategic viability, environmental value, financial value, overall quality) it would be judged on. The same challenge was answered in a parallel AI-assisted arm in which a coauthor generated 730 solutions with the GPT-4 API.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field states a solver 'had to arrive already knowing enough about the circular economy ... to name a concrete company-level use case rather than a generic sustainability sentiment, and to argue that the idea would be feasible and scalable, would benefit the environment, and would create financial value for a business,' and that the authors chose the domain because 'it bridges environmental science, economics, design and engineering, so a credible answer draws on more than one of those.' Solvers 'typically brought industry-specific working knowledge of the sector they wrote about.' Scaffolding was explicitly thin — 'a short description of the circular economy challenge ... the list of five evaluation criteria, and a structured Google Form,' with 'no worked example, template answer, training material, or reference reading' given to the crowd — so what a participant had to bring after scaffolding was the whole substantive content. The bar was demonstrably not automatic: '23 of 148 paid submissions were removed as off-topic or insufficiently detailed.' That is specialization within a knowledge domain, above first-year undergraduate general knowledge.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The Goal & path field says outright that 'the objective was stated but the route to it was not': solvers were 'given no method, no steps, and no worked procedure for finding an idea,' and 'every choice of framing was theirs: which industry among 23, which problem to attack, which solution to propose.' It records 'no single correct answer' and that the paper treats the work as 'an open-ended search over a solution landscape with many valid paths.' Crucially for the rubric's requirement that a wrong route can make the task fail, a bad commitment did cause outright failure — 'submissions judged off-topic or insufficiently detailed were removed before evaluation' — and the criteria 'pull in tension,' so a route optimising one criterion scored poorly on others. The done-state was 'purely self-declared.' This is not merely holistic grading: the route itself is undiscovered.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field is explicit that the first conjunct fails: 'the unit of work was one self-contained written idea — a single problem statement and its proposed solution, averaging about 204 words — rather than a set of parts of different kinds that had to fit together,' and 'within a submission the components were homogeneous prose: describe the problem, describe the solution, address the criteria.' The rubric requires parts of genuinely different kinds AND an early error that is hard to spot and costly to undo; here only the second half holds ('an early misjudgement ... would not surface during the work at all'). Absence of feedback alone is not interdependence, and describe-problem-then-describe-solution is exactly the 'A before B' trivial decomposition the rubric excludes. An early misconception in a ~204-word write-up is also cheap to unwind — rewriting is a local patch, not a partial restart. Scored No on task structure, not on the grading instrument.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field states 'nothing was handed to a human solver beyond the challenge description, the five criteria, and the Google Form,' and that 'no data set, document library, codebase, reference materials, market data, or specialist software were provided, and none are described as required.' It also states 'the only study-specific knowledge participants needed was the framing of the circular economy given in the challenge text plus the evaluation criteria.' There is no corpus to search, no hour of browsing, no specialist data source. The pull toward Yes is the line that whatever a solver used — 'their own industry experience, their employer's or clients' context, published material, or web search — they had to supply themselves,' but that reads as general professional familiarity rather than the firm-specific tacit or study-specific knowledge the rubric targets, and the extraction does not describe any such resource as required. The GPT-4 arm answered the identical challenge from a prompt containing only the problem description, the criteria and a one-shot example, which further indicates the task is self-contained. The AI tool itself is the treatment and is not counted as a resource.",
+        "confidence": "medium"
+      }
+    },
+    "classification": {
+      "yes_count": 2,
+      "label": "Simple"
+    },
+    "scoring_notes": "Closest call is D4. The task requires real domain content that the participant must bring, and D1 was scored Yes for exactly that; but D4 asks about resources and context beyond what is handed over, and the extraction negates every material one ('none are described as required') and limits study-specific knowledge to the challenge framing itself. Industry working knowledge of one's own sector was read as general professional knowledge rather than firm-specific tacit knowledge, so D4 is No at medium confidence; a Yes there would flip the task to Complex. D3 also deserves a note: the total absence of in-task feedback (solvers worked alone for a 3.5-month window, ratings never shown to them) is real evidence of uncorrectable error, but the rubric's conjunctive test fails on 'different kinds of subtask' — the extraction describes homogeneous prose in a single ~204-word deliverable — so it scores No. The AI-assisted arm has a different internal rhythm (a visible candidate solution every ~27 seconds, prompt chaining) which if anything strengthens No, but it was not the basis for the score since the arms are treated as one task. Extraction confidence is medium because the literal challenge brief given to the crowd is in an online appendix not present in the workspace PDF; the evidence fields nonetheless describe the scaffolding, route and resources in enough detail to score all four dimensions."
+  },
+  {
+    "task_id": "boussioux_crowdless_future_2024__blind_solution_evaluation",
+    "task_name": "Blind evaluation of circular-economy solutions",
+    "slug": "boussioux_crowdless_future_2024",
+    "paper_short": "Boussioux et al. (2024), The Crowdless Future?",
+    "task_summary": "A screened Prolific evaluator was randomly assigned one block of 13 circular-economy solution write-ups and, blind to whether each came from a human solver or GPT-4, rated every one on five-point Likert scales for novelty, strategic viability, environmental value, financial value and overall quality — 65 rating items per evaluator, plus demographics. Payment was $12 for completion plus $1 per solution whose quality rating matched the modal rating.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field says the requirement 'was enforced rather than assumed': candidates took 'a five-item multiple-choice skills test on the circular economy plus questions on interest and work experience,' and admission required at least moderate interest plus either 2+ years of work experience or 3/5 on the test — '700 of 1,000 recruited candidates were excluded.' The judgements themselves demand domain benchmarks: 'How different is it from existing solutions?' cannot be answered without knowing the existing circular-economy solution space, and strategic viability and financial value require business judgement. The field also notes that in-task scaffolding was minimal — 'the five named criteria, each accompanied by a one-sentence gloss' with 'no rubric anchors, benchmark solutions, or worked example ratings' — so after scaffolding the evaluator supplied their own domain standard. Against this: admitted evaluators averaged only 2.447/5 on the knowledge test, only 61.7% held a bachelor's or higher, and the authors describe them as 'crowd rather than domain experts,' which is why confidence is medium rather than high.",
+        "confidence": "medium"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The Goal & path field states plainly that 'the route through the work was fully specified': a fixed set of five questions, in a fixed order, on a five-point scale, for each of 13 supplied solutions, with 'no discovery of method, no choice of approach, and no possibility of pursuing a wrong strategy,' and a done-state 'mechanically defined as having answered all 65 rating items and submitted the survey.' The rubric's trap applies directly here: there is no objectively correct rating and the judgement is subjective, but subjective grading is evidence of openness and not sufficient on its own — the route is trivially inferable. The consensus-matching bonus even supplied a de facto target. This is the rubric's 'defined deliverable against a rubric' case.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field describes 'one repeated homogeneous unit: read a solution, answer the same five rating questions, move to the next, thirteen times,' with 'no part of the task differed in kind from any other part, and no rating depended on any other rating being right.' That is the rubric's case (a) exactly — a stream of repeated homogeneous units where an error stays local. The field does note that an early miscalibration of the scale 'would persist unnoticed through all 13 solutions and surface only in the final bonus,' which is genuine absence of timely feedback, but that alone cannot carry the dimension when there are no subtasks of different kinds and no upstream component whose failure forces a restart.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field states 'everything needed was inside the survey': the 13 solution texts (roughly 204-265 words each) plus the five criterion questions, and ratings had to be produced 'from those alone.' It records that 'no supporting documents, market data, technical references, background reading on the circular economy, or specialist tools were supplied, and none are described as needed,' and that 'the evaluator was not asked to research the ideas, verify claims, or look anything up.' The only thing brought from outside is 'their own general and work-derived familiarity with the circular economy' — which the screening test was designed to establish and which D1 already accounts for. This is the rubric's self-contained case: a few materials sitting directly in front of the participant suffice.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 1,
+      "label": "Simple"
+    },
+    "scoring_notes": "Only D1 is close. The knowledge screen was real and hard (30% pass rate), and 'how different is it from existing solutions?' presumes familiarity with the circular-economy solution space, which is what tipped it to Yes. But the evidence cuts both ways within the same field: admitted evaluators scored a mean 2.447/5 on the very knowledge test used to screen them (below the 3/5 pass threshold, so many entered on the work-experience branch instead), and the authors themselves characterise the pool as crowd members rather than domain experts and flag this as a limitation. Confidence is therefore medium. The score does not change the label either way: with D2, D3 and D4 all clearly No, a D1 of No would give yes_count 0 and the task stays Simple. The extraction notes that the full screening and evaluation instruments (online Appendix C) and the five knowledge-test items are not in the workspace PDF, so the exact difficulty of the screen cannot be inspected; the five criterion questions are quoted verbatim from the body text and were sufficient to score D2."
+  },
+  {
+    "task_id": "brynjolfsson_genai_at_work_2025__customer_support_chat",
+    "task_name": "Live technical-support chat with U.S. small-business customers",
+    "slug": "brynjolfsson_genai_at_work_2025",
+    "paper_short": "Brynjolfsson, Li & Raymond, Generative AI at Work",
+    "task_summary": "Customer-support agents at a Fortune 500 business-process software firm handle inbound live text chats from U.S. small-business owners: read the customer's symptom description, ask diagnostic questions, consult internal technical documentation, propose and walk the customer through a fix, and manage the customer's emotional state. Sessions average about 40 minutes and end recorded as resolved or unresolved, with a post-chat satisfaction survey for a random subset.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "No",
+        "reasoning": "The Knowledge & education field reports no formal credential and no entry test: 'No formal educational credential is reported for agents, and no entry test or qualification is described.' What the job demands is product-specific and procedural rather than academically specialized — knowing the firm's payroll/accounting/tax software well enough to map a symptom to a likely fault, plus written English fluent enough for real-time conversation with U.S. customers. The genuinely specialized-sounding items (wage garnishments in child-support cases, international tax-treaty compliance) sit in a long tail of rare topics and are backed by scaffolding the rubric tells us to net out: the firm's searchable internal technical documentation. After that scaffolding the residual requirement is 'which of several possible underlying problems fit the symptom' and 'know which documentation to go looking for' — judgement and accumulated firm experience rather than second-year-undergraduate domain training. The knowledge that is genuinely heavy here is firm- and product-specific, which the rubric locates in D4 rather than D1.",
+        "confidence": "medium"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The rubric's own No example is nearly verbatim this task: 'a concrete problem whose route is easy to infer, rated holistically (e.g. \"resolve this customer's issue,\" scored by CSAT), is still No.' The done-state is determinate — the chat is recorded resolved or unresolved — and the objective is stated by the employer's KPI system (handle time, resolution rate, NPS, with bonuses at 20-40% of pay). The route is the standard, readily-found troubleshooting procedure the extraction itself describes: ask questions to narrow the symptom, consult documentation, propose a fix, confirm it worked. There is real diagnostic uncertainty — 'the majority of the roughly 40-minute session went into working out what the underlying technical problem actually was', top performers 'ask more questions before offering a solution', and ~18% of chats went unresolved — but that is difficulty within an obvious route, not an undiscovered route, and a wrong diagnosis costs time inside the session rather than committing the agent to an unrecoverable path. The holistic NPS grading is evidence of openness but, per the rubric, is not sufficient on its own.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field describes exactly the rubric's clause (a): 'an agent's shift was a stream of such chats: repeated units of the same kind, rather than parts of different kinds assembled into one product', and within a chat 'a single continuous conversational thread ... not separable components'. Clause (b) applies too: 'Feedback while working was immediate and came from the counterpart' — the customer answers diagnostic questions, reports whether a fix worked, signals dissatisfaction directly, or asks for a supervisor — so 'a wrong diagnosis therefore surfaced during the conversation rather than only at the end'. That is the counterpart-redirects-you case the rubric scores No. Errors also stay local: agents work individually and 'the quality of their output does not directly affect others'. No grading structure was used in this score.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "The Resources & context field states that beyond the chat itself the agent had to supply 'accumulated product-specific and firm-specific knowledge built up on the job (in the untreated group, productivity kept rising with tenure for roughly 8-10 months before plateauing), knowledge of U.S. payroll and tax procedure, and the judgement of which documentation to go looking for'. That is substantial firm-specific and procedural context the participant must bring, and it is measurable in the data (the 8-10 month ramp-up). The work also requires searching a corpus — the firm's internal technical documentation — with the authors noting AI-recommended documentation links 'may be particularly valuable for the types of cases where agents otherwise would need to search for an answer', identifying documentation search as part of the unaided workflow. The long-tailed topic distribution (top 16 topics over 90%, with a tail of rare problems) means an individual agent regularly faces problems outside their firsthand experience. The AI suggestion tool is the treatment and is not counted as a resource.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 1,
+      "label": "Simple"
+    },
+    "scoring_notes": "The label is robust: even flipping the one close call would give yes_count 2, still Simple. Close calls: (1) D1 — the domain surface (international tax treaties, wage garnishments, software fault diagnosis) reads specialized, and one could argue for Yes, but the extraction reports no credential or entry test, the documentation is searchable scaffolding, and the heavy knowledge is firm/product-specific, which D4 already captures; scored No at medium confidence. (2) D2 — the diagnostic uncertainty ('I can't log in' with the underlying fault unknown, multiple approaches with different payoffs, 18% unresolved) is the strongest argument for Yes, but the rubric's explicit No example is 'resolve this customer's issue, scored by CSAT', and the general route is the obvious troubleshooting sequence; scored No at medium confidence. Unresolved in extraction.md: no participant-facing instrument or instruction text exists (verbatim_instructions is null), so all four dimensions were scored from the authors' Section III description of the job rather than from a task instrument; no education data is reported for agents, which is what caps D1 confidence at medium. The Online Appendix is not in the PDF, so no additional task detail was available there."
+  },
+  {
+    "task_id": "caplin_who_benefits_2024__age_classification_probability",
+    "task_name": "Probabilistic age classification of face photographs (over/under 21), with and without an AI confidence score",
+    "slug": "caplin_who_benefits_2024",
+    "paper_short": "Caplin et al. (2024), The ABC's of Who Benefits from Working with AI",
+    "task_summary": "Across 160 incentivized rounds, participants viewed a single photograph of a human face and reported on an unanchored 0-100 slider the probability that the pictured person was over 21 when the photo was taken, with 60 seconds per round and no feedback. In four of the eight blocks, treated participants also saw an 'AI Assistant guess' percentage alongside the image.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "No",
+        "reasoning": "The Knowledge & education field describes the work as 'visual judgment of a stranger's age from a single photograph, converted into a probability' and states 'the domain is everyday perception rather than any occupational or academic field.' Participants were general Prolific panel members recruited 'with no schooling, occupational or expertise screen,' and the task was chosen because 'people judge ages in daily life' (the liquor-sales analogue). After the scaffolding (instructions, the 50/50 base rate, the 2010-2014 date range, four practice rounds, and for treated subjects an optional on-demand explanation of calibration), what a participant 'still had to bring' is only 'the perceptual judgment itself, and the numeracy to express a degree of belief as a number between 0 and 100 on a slider.' Expressing a belief as a percentage on a slider is high-school-level numeracy; no probability training, no worked examples, and no detail on the scoring rule were required or given. This is below the second-year-undergraduate bar.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The Goal & path specification field says 'the objective was stated exactly and identically in every round: report the probability that the pictured person was over 21 years old when the photo was taken,' and that 'there is no route to discover and no method to select: no search, no intermediate steps, no plan spanning rounds.' The done-state is 'unambiguous and externally imposed' - one submitted slider value per round under a 60-second cap. The only latitude is how far from 50 to place the slider and how much weight to give the AI's percentage, which is a within-round judgment call rather than a route that could be lost or a commitment that spoils the work: 'A participant cannot commit to a wrong route that spoils the whole session: each round is scored on its own... and an error on one image does not propagate to any other.' Per the rubric's D2 trap, the presence of a clean correct/incorrect metric is not what settles this - it is that the route to proceeding is immediately obvious. Score No.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field states 'the work is one homogeneous unit repeated 160 times: look at a face, move a slider, submit. There are no parts of different kinds, no components that must be assembled, and no ordering constraints beyond the block structure imposed by the experimenters.' This is squarely rubric case (a): a stream of repeated homogeneous units where an error stays local - 'each round is scored independently.' The genuinely different-kinds requirement fails at the first test, so the absence of feedback ('no feedback about choices or true ages... during the 160 incentivized rounds') never becomes decisive: a systematic misreading of apparent age repeats across rounds rather than propagating through an assembled artifact, and there is nothing upstream to unwind or restart. The AI Assistant's percentage 'is an input to the judgment rather than a correction of it,' which likewise does not create coupling between rounds. Score No.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field reports 'almost nothing beyond the screen in front of the participant. Everything needed was handed to them: the photograph, the fixed 50/50 base rate, the 2010-2014 date range, the instructions, the practice rounds, and the 0-100 slider.' It explicitly rules out documents to search, data sources, a codebase, specialist software, reference materials, and any firm- or study-specific background knowledge, and notes 'internet access was not part of the design and could not help' because the photos are unlabeled IMDB-WIKI crops under a 60-second cap. Participants brought 'only their own everyday familiarity with how faces of teenagers and young adults look' - basic everyday tacit knowledge, which the rubric assigns to No. Per D4, the AI Assistant is the treatment and is not counted as a resource; the extraction observes this too. The ancillary Raven's items and survey also required nothing external.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 0,
+      "label": "Simple"
+    },
+    "scoring_notes": "All four dimensions score No, giving a clear Simple with no dimension near the line. The only point worth flagging is D1: the response is a graded 0-100 probability under a binarized scoring rule whose details participants were not told, and the study's own construct of interest is calibration, so one could argue that reporting a well-calibrated subjective probability is more than first-year work. Scored No because the extraction's Knowledge field identifies the residual demand after scaffolding as perceptual judgment plus 'the numeracy to express a degree of belief as a number between 0 and 100,' with no probability training required and no expertise screen on recruitment - the accuracy of the belief is what the study measures, not a knowledge prerequisite it imposes. A secondary, non-decisive note on D3: feedback during the task is entirely absent, which under the rubric's 'easy, timely correction' rule is the one factor pulling toward Yes; it does not carry the dimension because the different-kinds-of-subtask condition is conjunctive and plainly fails for 160 repetitions of an identical judgment. Unresolved in extraction.md: the Appendix (decision-screen screenshots, pilot details, net-confidence Table 4) is absent from the source PDF, so no participant-facing instrument text exists and all instruction quotes are the paper's own reporting of what subjects were shown. This does not change any score - the described task content is consistent and detailed across all four evidence fields."
+  },
+  {
+    "task_id": "chen_llm_creative_work_2024__ad_copywriting",
+    "task_name": "Social-media ad copywriting for an iPhone case",
+    "slug": "chen_llm_creative_work_2024",
+    "paper_short": "Chen & Chan (2024), Large Language Model in Creative Work",
+    "task_summary": "Each participant wrote and submitted a single Facebook/Instagram advertisement copy for a supplied consumer product (an iPhone flip cardholder wallet case), working alone in an online platform from a written product brief, two product photos and a feed mock-up, with or without a GPT-4 interface acting as ghostwriter or sounding board. The submitted copies were then run by the researchers as live paid ad campaigns and graded on clicks, with a bonus for landing in the top clickthrough bands of the participant's condition.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "No",
+        "reasoning": "The Knowledge & education field describes ordinary English consumer copywriting for a deliberately generic item: the product was chosen because it 'does not require industry-specific knowledge to perform the task, making most research participants solicited online adequate candidates' (p. 9). After the scaffolding actually handed over (a complete written feature brief with prices, two product photos, a Facebook-feed mock-up, and a warm-up round on the same interface), the residual demand the extraction lists is 'English persuasive writing ability, a sense of which product attributes to lead with, judgement about headline/body structure, tone, length and formatting conventions for a social feed, and an intuition about what makes a stranger click' — everyday consumer-media literacy plus first-year-level writing, not specialization within a knowledge domain. The recruitment floor (college degree, 95% acceptance rate) is a panel-quality screen rather than a knowledge requirement, and half the sample were deliberately non-experts 'with little or no marketing exposure' who nonetheless performed the task. Marketing experience did help measurably (control-group experts drew about four more clicks, beta = 4.14, p < 0.01, and were rated ~25% higher on perceived quality), but that is an advantage at the margin of performance, not a prerequisite for doing the task at all.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The Goal & path specification field reports that nothing about the route was specified: 'How to proceed was not specified at all: the participant had to decide the angle, which of the product's features to foreground, whether to lead with price or with a pain point, how long to make it, whether to use emojis, hashtags or a call to action.' There is no completion criterion either — 'Participants are instructed to submit the advertisement copy once they are satisfied with the output' (p. 11) — no word count, no required elements, no rubric, no key, and the sounding-board LLM was system-prompted never to show an example ('You should never give concrete examples of how to write the ad', p. 37). The real objective is competitive and open-ended in the sense the rubric's 'win the game' example intends: land in the top clickthrough bands of your condition, with instructions stressing 'that generic advertisement copies are unlikely to fare well with more carefully constructed and creative advertisement copies by other participants' (p. 12). Many routes are valid (submissions ran 19 to 265 tokens with bulleted emoji feature lists, narrative openings and price-first announcements), and a wrong route genuinely fails: the bottom-15% examples include an ad that merely restates the supplied product description verbatim (p. 49), and features common across many ads — heavy emoji use, lower readability — predict fewer clicks (Gunning Fog -0.020, p < 0.001; Emoji -0.033, p < 0.001). That participants could not tell they were on a bad route is confirmed by their self-assessments: AI users rated their own percentile rank 9-11 points higher than controls with no corresponding gain in clicks. Per the rubric's trap, the clean clicks metric does not close the task, because the route to clicks was undiscovered.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field is explicit that this is 'one homogeneous unit of output — a single block of ad text — produced in one sitting, not a set of parts of different kinds that have to fit together.' There are no subtasks of different natures to combine, so the dimension's first conjunct fails outright. Sessions were short (6.1 min no-AI, 6.0 ghostwriter, 12.7 sounding board), and where iteration happened it was 'repetition of the same kind of step (draft, react, redraft)' over roughly 2-3 exchanges — homogeneous repeated units in which any error stays local and the whole artefact is visible and rewritable at every moment. The extraction does note that there was 'no test to rerun, no compiler, no human collaborator and no visible metric during the work,' that anchoring persisted (ghostwriter ads clustered, cosine distance to centroid 0.031 vs 0.057, p < 0.0001), and that 'an error surfaced only after the fact.' I weighed that as the main pull toward Yes, but it describes absent outcome feedback on a single-component artefact, not upstream components whose errors propagate into downstream work of a different kind; with the whole deliverable being a few dozen words in front of the writer, a bad opening line is a local rewrite, not a partial restart. Per the rubric's rules, trivial or absent decomposition is not interdependence, and the conjunctive/holistic grading of the ad is a measurement property that is not scored here.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field states 'Everything strictly needed was on the screen' — the written product specification, two product images, a newsfeed preview and the payment rules — and enumerates what was deliberately absent: 'no market research, no competitor or benchmark ads, no brand or style guidelines, no audience or targeting data, no analytics, no dataset, no codebase and no specialist software... There was no document corpus to search and nothing to look up inside the study materials.' Participants never touched the ad platform: the researchers built all 355 campaigns, assigned counties, set budgets and ran them, so the only participant input was text. What participants brought from themselves is characterised as 'their own accumulated exposure to advertising and social-media conventions,' i.e. general knowledge, and the extraction is explicit that 'No firm-specific or study-specific knowledge beyond the supplied brief was involved.' The GPT-4 chat interface is the study's treatment and is therefore not counted as a resource; the platform in fact restricted outside resources by blocking external AI tools and confining copy-paste to the platform.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 1,
+      "label": "Simple"
+    },
+    "scoring_notes": "D2 was the close call and is scored medium confidence. The pull toward No is that 'write one ad for this product' is a familiar, determinate deliverable with an obvious generic route (lead with a benefit, name the price, add a call to action), and holistic/market grading alone would not make it open. I scored Yes because the extraction documents more than subjective grading: the actual objective was competitive (beat other participants' clickthrough for the bonus), no done-state or required elements were given, the space of valid copies was demonstrably wide (19-265 tokens, structurally heterogeneous), obvious-seeming choices systematically backfired (emoji-heavy, less readable ads got fewer clicks), participants' own rank estimates did not track performance, and at least one documented failure route (restating the supplied brief verbatim) landed in the bottom 15%. D3 was the second-closest: the extraction's language about early commitments persisting and errors surfacing only after the campaigns ran is real evidence of absent mid-task correction, but the dimension requires subtasks of genuinely different kinds, and a single 6-13 minute block of ad text has none, so it fails the conjunct regardless of the feedback point. D1 and D4 are unambiguous on the extraction's own evidence. Limitation noted in the extraction and inherited here: the paper never reproduces the participant-facing instruction screen verbatim, so D2 is scored from the product brief, the LLM opening messages, the incentive terms and the authors' prose about what the instructions emphasised, rather than from the literal on-screen wording."
+  },
+  {
+    "task_id": "choi_lawyering_ai_2024__complaint_drafting",
+    "task_name": "Drafting a federal-court civil complaint from a client memo",
+    "slug": "choi_lawyering_ai_2024",
+    "paper_short": "Choi, Monahan & Schwarcz (2024), Lawyering in the Age of AI",
+    "task_summary": "A law student, given a two-page fictional client memo mixing relevant and irrelevant facts plus a list of legal theories and their elements, drafts a civil complaint fit to be filed in federal court, within a five-hour cap and working alone and remotely.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field describes graduate-level US litigation training: 'how a federal civil complaint is structured and pleaded (parties, jurisdiction, venue, numbered factual allegations, separately pleaded counts, prayer for relief) under the Federal Rules of Civil Procedure, and how to map raw client facts onto the elements of civil rights and tort causes of action.' The scaffolding (elements supplied, no independent research) lowered the research bar but explicitly not the drafting bar: 'the form and content conventions of a federal complaint (the materials deliberately said nothing about these)' plus 'the drafting register of a pleading' had to be brought by the participant. That is well above first-year undergraduate general knowledge.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The Goal & path field says the objective was one line - 'draft a complaint that could be filed in federal court' - but 'the route was left to the participant. There is no single correct complaint.' The participant chose which of the supplied theories to plead, which facts support each, how to organize the allegations, and what relief to seek, and the packet deliberately gave no guidance on FRCP form. The field also names a failing wrong route: 'pleading a theory the facts do not support, omitting an element, or using a format that is not a proper federal pleading' - an error that 'would carry through the whole document.' That is the rubric's Yes profile (many valid approaches, wrong commitment causes failure) rather than a defined deliverable against a key. I scored the openness of the route, not the holistic law-school grading, which on its own would not be sufficient.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "Yes",
+        "reasoning": "The Interdependence field describes parts of genuinely different kinds, not a trivial A-before-B: 'fact selection from a noisy two-page memo, legal-theory selection, element-by-element pleading, and formatting into an unfamiliar document type are parts of different kinds, and choices in one constrain the others (the facts pleaded depend on the counts chosen).' On catchability the field is explicit that no timely correction existed: 'There was no counterpart, no opposing party, no supervisor to correct the participant, and no test that could be rerun', and 'An early mistake - a misread of which facts mattered, a wrong theory - would not surface during the work; it surfaced only in the grade assigned months later.' A wrong theory choice forces restructuring the counts and the supporting allegations rather than a local patch. I did not score from the grading rubric or the single letter grade.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field states the task was self-contained: 'Everything strictly required was handed over: a two-page client memo containing the facts, the list of legal theories, and the elements of each cause of action. Nothing had to be searched for - the paper states no independent legal research was required for this task.' It adds that 'No specialist legal database, codebase, or firm-specific system was provided or needed', and work was done on ordinary personal computing equipment. The one thing participants supplied - federal complaint form and content - is knowledge, scored under D1, not an external resource or corpus. GPT-4 is the treatment and is not counted as a resource.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 3,
+      "label": "Complex"
+    },
+    "scoring_notes": "Two close calls. (1) D3: the different-kinds requirement and the total absence of in-task feedback are clearly met, but the deliverable is a single short document produced in roughly two hours by one person who can reread the whole of it, so 'costly to undo' is the weaker half of the test; had I weighted fix-cost more heavily this would be No and the task would be Simple. (2) D2: a complaint is a known genre for a law student, so the route is partly conventional; I scored Yes because the pleading format was deliberately withheld and theory/fact selection admits a failing wrong commitment. The extraction itself flags an internal inconsistency in the paper (body names three causes of action, appendix says four legal theories) and notes the literal assignment text for this task was withheld by the authors, so the assignment description is the authors' prose summary rather than the instrument; extraction confidence was medium for that reason."
+  },
+  {
+    "task_id": "choi_lawyering_ai_2024__contract_drafting",
+    "task_name": "Drafting a plain-English house-painting contract favorable to the homeowner",
+    "slug": "choi_lawyering_ai_2024",
+    "paper_short": "Choi, Monahan & Schwarcz (2024), Lawyering in the Age of AI",
+    "task_summary": "Given a short fact pattern listing every material term of a homeowner/house-painter deal, the participant drafts an enforceable contract favoring the homeowner, in plain English, capped at two single-spaced pages and two hours.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field requires 'first-year-level US contract law and transactional drafting skill' - which is graduate law school, not undergraduate - specifically 'knowing the components an enforceable service contract needs (parties, scope of work, price and payment schedule, timing, materials, standards of performance, remedies, termination, signatures) and knowing which drafting choices tilt risk toward one party.' The scaffolding supplied the commercial terms and the governing state but not the legal craft: the participant still had to bring 'the boilerplate and structural terms the fact pattern does not mention, a sense of which additional protections favor a homeowner', with 'No template or sample contract' supplied. That is domain specialization above the D1 threshold.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The Goal & path field says the objective and output constraints were fully spelled out (contract, homeowner-favorable, plain English, two pages, 12-point, 1-inch margins) and that 'The route is largely conventional - a service agreement follows a well-known shape.' Every material term was handed over, so there is no route to discover: the participant writes the standard clauses and tilts the discretionary ones. The residual openness the field notes - which extra terms to include and how to compress within two pages - is variation in quality of execution, not a wrong route that makes the task fail; the field's own failure example ('leave out a term that matters or draft one that favors the painter') is an omission within an obvious procedure. Holistic law-school grading is present but, per the rubric, is not sufficient on its own to make this open.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field describes homogeneous units rather than different kinds of subtask: 'The work is fairly homogeneous - clause after clause of the same kind - with the terms interacting mainly through the payment/completion structure and the page budget.' Errors stay local and are visible during the work: 'Because the deliverable is short and every required term is listed in front of the participant, an omission is in principle catchable by self-review during the task', and the page limit is 'at least immediately visible.' A two-page document written in under an hour and a half against a checklist of supplied terms is the rubric's (a)/(b) No case. I ignored the single holistic grade as a measurement property.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field is unambiguous: 'Self-contained: the fact pattern handed the participant all the commercial terms, the parties, the amounts, the deadline, and the governing state. Nothing had to be looked up.' It adds 'No contract template, form book, legal database, or firm precedent bank was supplied', and participants worked on their own computers. No corpus, specialist tool, or firm-specific tacit knowledge is in evidence; GPT-4 is the treatment and not counted.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 1,
+      "label": "Simple"
+    },
+    "scoring_notes": "The clearest of the four. The only real deliberation was D2: the extraction says there is 'no single right answer' about which additional protections to include, which is some openness, but the route to a two-page service agreement with all material terms supplied is readily inferred and no identified misstep makes the task fail, so it scores No under the rubric's warning that a concrete problem graded holistically is still No. Extraction confidence was high and the full verbatim assignment is reproduced, so nothing was left unresolved."
+  },
+  {
+    "task_id": "choi_lawyering_ai_2024__employee_handbook_section",
+    "task_name": "Researching and drafting an employee handbook section on breastmilk-pumping rights",
+    "slug": "choi_lawyering_ai_2024",
+    "paper_short": "Choi, Monahan & Schwarcz (2024), Lawyering in the Age of AI",
+    "task_summary": "Acting for a small Minneapolis employer, the participant researches the applicable federal and Minnesota law on breaks to pump breastmilk - statutes not supplied - and drafts a one-page employee handbook section stating those rights, within one hour.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field requires 'US employment law research skill and the ability to write for a lay audience': knowing that federal nursing-mother break and space requirements and Minnesota law may both apply, 'knowing where statutes of that kind are found and how to read them', and knowing how a handbook section differs in voice and function from a legal memo. The paper states the statutes were not provided, so the participant supplied 'the research to identify the governing federal and Minnesota provisions, and the judgement about which of them apply to a five-person Minneapolis employer.' Statutory research and applicability judgement are specialized legal knowledge, above the D1 threshold.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The Goal & path field shows both the end state and the first move were given: 'The end product and its length were stated - a one-page handbook section explaining an employee's rights to pump breastmilk at work - and the first step was named in the instruction itself (research relevant state and federal law).' The route is therefore easy to infer: find the federal and Minnesota provisions, then restate them in employee-facing prose on one page. The failure mode the field identifies - 'a participant could cite or paraphrase the wrong authority, miss one of the two applicable layers of law, or state a rule that does not exist' - is an execution/accuracy error inside an obvious procedure, not a wrong route arrived at because the way forward was undiscovered. Holistic grading and the clean grade metric do not by themselves make this open.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field describes exactly the trivial decomposition the rubric warns against: 'Two parts of different kinds performed in sequence by one person: a legal research phase ... and a drafting phase ... The second depends entirely on the first.' Research-then-write is the generic 'A before B' pattern. On the cost side, the field notes this is 'The shortest of the four tasks in practice, averaging roughly 29 to 37 minutes' for a one-page deliverable, so even a bad research result is cheap to unwind - redrafting a page is a local fix, not a partial restart. The absence of verification is real but, without expensive propagation, does not meet the dimension's heart (hard to detect and expensive to unwind). Scored from task structure, not from the single blind grade.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "The Resources & context field calls this 'The one task of the four that required participants to go outside the packet. The assignment handed over only the client scenario and the topic; the participant had to locate the applicable federal and Minnesota statutory material themselves using whatever research resources they had - the paper states the relevant statutes were not provided.' It also records that participants had 'access to whatever legal research tools a University of Minnesota law student would ordinarily have' and 'had to supply Minnesota-specific familiarity.' Specialist legal sources plus jurisdiction-specific knowledge that had to be brought or supplied is the D4 Yes case. GPT-4 is the treatment and was not counted as the research resource.",
+        "confidence": "medium"
+      }
+    },
+    "classification": {
+      "yes_count": 2,
+      "label": "Simple"
+    },
+    "scoring_notes": "D4 is the close call: the required outside search is genuine and is the one thing the packet withheld, but it is short - the whole task averaged under 40 minutes - so it does not obviously clear the rubric's 'browsing the internet for at least an hour' illustration. I scored Yes on the strength of specialist legal sources plus Minnesota-specific knowledge rather than on volume, and lowered confidence accordingly; the extraction also notes 'the paper does not specify which databases, if any, were used', which is the main unresolved gap. D3 was also weighed carefully: the research/drafting split is two different kinds of work, but it is sequential in the trivial sense and the deliverable is too short for an early error to be costly to undo. The paper reports no separate measure of research accuracy or hallucinated citations, so there is no evidence on how often the upstream step actually went wrong."
+  },
+  {
+    "task_id": "choi_lawyering_ai_2024__client_memo",
+    "task_name": "Writing a predictive client memo on failure-to-warn liability from four supplied cases",
+    "slug": "choi_lawyering_ai_2024",
+    "paper_short": "Choi, Monahan & Schwarcz (2024), Lawyering in the Age of AI",
+    "task_summary": "As a first-year associate, the participant reads four supplied appellate cases and named Restatement comments and writes an objective predictive memo on whether an allergen warning is needed to avoid strict liability for failure to warn under Ohio law, within five hours.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field specifies 'US products liability and torts knowledge at upper-level law school standard': how strict liability for failure to warn works, how to read and apply the named Restatement provisions, 'how to reason from case law by analogy and distinction, and the conventions of an objective predictive memo - one that forecasts how a court would rule rather than arguing a side.' Even after the scaffolding (cases supplied, comments named, jurisdiction fixed, preemption carved out), the participant had to 'extract the operative rule from four appellate decisions across different jurisdictions, apply it to allergen facts of a novel kind, and reach and defend a prediction.' Clearly specialized graduate-level domain knowledge.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The Goal & path field concedes the shape is conventional but locates the openness in the substance: 'the four cases come from Ohio, D.C., California and the Seventh Circuit and do not all point the same way, so the participant had to decide which are controlling or persuasive for Ohio, how to weigh the 1% incidence figure and the severity split between rash and blood-pressure reaction, and what to conclude. There is no single right answer, and a participant could commit to a wrong reading of the cases or answer a question outside the stated scope and fail on that basis.' Conflicting authority with no determined resolution, plus an identified route (a wrong synthesis, or straying outside the carved-out scope) that fails the task, is the rubric's Yes. The done-state was the participant's own judgement of submittability, not a checkable condition.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "Yes",
+        "reasoning": "The Interdependence field describes stacked components of different kinds, not repetition: 'close reading of four judicial opinions, synthesis of a rule from them, application of that rule to the facts, and a written prediction plus advice on how to proceed. Later parts depend on the earlier synthesis, so a misreading of the cases propagates into the conclusion.' On correction, no timely signal existed: 'No client to question (the scope was fixed in writing), no counterpart, no supervisor, no test to rerun, and no visible intermediate output beyond the participant's own notes and draft. Nothing during the work would flag a wrong reading of the case law; the error appeared only at blind grading after the study closed.' Cost of unwinding is the highest of the four: 'This was the longest task, averaging over three and a half hours, so the interval between an early mistake and any signal about it was the largest of the four' - a botched rule synthesis invalidates the whole analysis section rather than being locally patchable. I ignored the holistic letter grade as a measurement property.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field states that 'Everything needed was in the packet: the client fact pattern, the four cases ..., the named Restatement comments, and an explicit instruction that ABC did not want additional research', and 'No legal database, firm precedent, or specialist tool was provided or required.' Four supplied opinions plus named comments is 'a few materials sitting directly in front of the participant', not a corpus to search across, and the assignment affirmatively forbade further research. The torts background the participant brings is scored under D1. GPT-4 is the treatment, not a resource.",
+        "confidence": "medium"
+      }
+    },
+    "classification": {
+      "yes_count": 3,
+      "label": "Complex"
+    },
+    "scoring_notes": "Two close calls. (1) D2: the extraction itself says the route is 'conventional in shape (read the four cases, derive the rule, apply it, predict, advise)', which pulls toward No; I scored Yes because the openness is not merely holistic grading but conflicting out-of-jurisdiction authority with no determinate answer and a nameable failing commitment. Had D2 gone No the task would be Simple, so the label turns on this judgement. (2) D4: four full appellate opinions plus Restatement comments is more reading than the other tasks required, and could be read as 'a corpus of documents'; I scored No because it was all handed over, sits directly in front of the participant, and further research was expressly forbidden. Extraction notes some printing oddities in the paper's tables (a difference of 0.01 where the component slopes are 0.29 and 0.25; a mislabelled Table 4 caption) but these bear on results, not on task structure."
+  },
+  {
+    "task_id": "choi_legal_analysis_2023__intro_american_law_exam",
+    "task_name": "AI-assisted Introduction to American Law exam (15 multiple-choice questions plus one property/civil-procedure essay)",
+    "slug": "choi_legal_analysis_2023",
+    "paper_short": "Choi & Schwarcz (2023), AI Assistance in Legal Analysis",
+    "task_summary": "Undergraduates in an Introduction to American Law course sat a 75-minute ungraded exam assembled from the prior year's papers - fifteen multiple-choice items plus one essay on a novel property/civil-procedure fact pattern - with access to a hosted GPT-4 chat clone after training on how to use it. Multiple choice was graded mechanically; the essay was blind-graded against the instructor's rubric and converted to percentiles.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The knowledge & education field says the solver had to be 'partway through a one-semester introductory law course aimed at undergraduates, taught from edited judicial opinions in the manner of a law school class', and that the tested material was property law and civil procedure - the essay 'turned on whether a motion to dismiss should be granted and whether a named party had adversely possessed property'. Beyond doctrine the solver had to know the taught IRAC answer format and 'two specific cases studied in class well enough to analogize to or distinguish them'. The study's scaffolding (a one-hour GPT-4 training course, a 45-minute multiple-choice module, numbered protocols, one hour of review) all concerns how to use the tool and how to revise, not the doctrine: after it 'the participant still had to bring the course's doctrinal content and the specific class cases, plus the judgement to tell a correct legal statement from an incorrect one'. Adverse possession, motions to dismiss and case-based analogical reasoning are specialization inside a domain rather than high-school or general first-year material, so Yes.",
+        "confidence": "medium"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The goal & path field states the objective 'left no ambiguity about what to produce': fifteen multiple-choice items each with one scored correct option, and one essay whose prompt named 'the central legal issue' and instructed the writer to analogize to or distinguish two named class cases. It adds that 'the route was also largely laid out' - a five-step per-item procedure for multiple choice, a seven-step assembly procedure for the essay, a fixed class-taught answer format, and an instructor rubric enumerating 'the five elements that earned points', so 'the shape of a good answer was known in advance'. Crucially for the trap the rubric flags, the risk of getting lost is bounded: 'such errors cost points on that component rather than voiding the whole submission.' Holistic essay grading is present but is not on its own sufficient; the route here is easy to infer, so No.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The interdependence field does describe 'two parts of different kinds' - but they are not coupled to each other. The multiple-choice block is 'repeated units of the same shape, each self-contained, each independent of the others', and nothing in an item feeds the essay or vice versa; that is the rubric's case (a) of a homogeneous stream sitting beside a separate deliverable, with errors staying local. Coupling exists only inside the single essay, where 'the later parts depend on which issues the writer identified at the start', but that is one short continuous piece within a 75-minute sitting rather than an upstream component whose failure forces a partial restart. The genuinely Yes-leaning evidence is the absence of feedback - 'no counterpart, no examiner, no answer key visible, no test to rerun', with every real error surfacing 'only at grading'. That alone does not meet the conjunction the rubric requires (different kinds of subtask AND an early error that propagates expensively), and the conjunctive/holistic grading is explicitly not to be scored from. No.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "The resources & context field lists what was handed over - the exam paper, the essay fact pattern, training materials and protocols, an hour of review time, and the GPT-4 clone (the treatment, excluded per the rubric) - and then what was not: 'the course's case law, rules and lecture notes as documents to search'. The protocol told participants to supply rules and case explanations only 'to the extent that you can easily access and identify' them, so 'the class material was something they had to bring themselves rather than a resource the study provided'. That is substantial study- and course-specific knowledge carried by the participant, and the field's own corroboration is that AI-assisted answers' 'main weakness was drawing on the case law covered in class', while supplying the instructor's lecture notes to the model raised its essay percentile from 60 to 93 - i.e. the missing context was decisive. Yes, notwithstanding that no database, search or specialist software was involved.",
+        "confidence": "medium"
+      }
+    },
+    "classification": {
+      "yes_count": 2,
+      "label": "Simple"
+    },
+    "scoring_notes": "Two close calls. (1) D1: the course is an introductory undergraduate one, which pulls toward No under the 'first-year undergraduate suffices' clause; scored Yes because the extraction shows the content is specialized legal doctrine plus named class cases and a taught professional answer format, not general education, and the scaffolding lowered the tool bar rather than the doctrinal bar. (2) D3: the total absence of in-task feedback is real Yes-evidence, and the two components are of different kinds, but they are mutually independent and the extraction says component errors do not void the submission, so the propagation half of the conjunction fails. D4 is also somewhat close - nothing had to be searched or browsed - and rests on the 'substantial context-specific knowledge the participant must bring' branch. Unresolved in extraction.md: the exam questions are never reproduced in the paper, and whether the sitting was open-book is never stated (footnote 45's 'to the extent that you can easily access and identify' hints at some access), which is what holds D1/D4 confidence at medium."
+  },
+  {
+    "task_id": "choi_legal_analysis_2023__insurance_law_issue_spotters",
+    "task_name": "AI-assisted Insurance Law exam (two issue-spotter essay questions)",
+    "slug": "choi_legal_analysis_2023",
+    "paper_short": "Choi & Schwarcz (2023), AI Assistance in Legal Analysis",
+    "task_summary": "Upper-level law students in an Insurance Law elective answered two essay questions from the prior year's final - elaborate novel hypotheticals with applicable policy text, requiring analysis of multiple legal issues drawing on course case law, statutes and regulations - in a two-hour ungraded sitting with a hosted GPT-4 chat clone, after training on using the model. Answers were blind-graded on a detailed rubric and converted to percentiles.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The knowledge & education field is unambiguous: the solver 'had to be a second- or third-year law student who had completed a semester of an upper-level insurance law elective at a law school, on top of the first-year legal training that precedes such an elective'. The material required 'case law, statutes and regulations studied in the course' and 'accurate statement of doctrines whose content varies between jurisdictions - so a participant had to know not just a rule but which version of the rule the course had taught and where jurisdictions diverge', plus the ability to quote and apply insurance policy language. After the study's scaffolding the participant still had to bring 'the doctrinal content of the course from memory' and the judgement to detect hallucinated or jurisdictionally wrong rules. Far above first-year undergraduate; Yes.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The goal & path field shows the route, not just the grading, is hard to infer. The questions were 'elaborate, novel hypothetical scenarios'; each prompt called out some issues, 'but the grading rewarded issues that were not called out', with graders noting AI-assisted answers 'were more likely to miss issues that were less immediately apparent from the fact pattern, particularly when other issues had been named in the prompt'. So 'part of what had to be produced was not stated in the instructions: the solver had to work out for themselves which of the facts trigger which doctrines'. There is 'no single correct answer', and a wrong commitment is failure-grade rather than a small deduction: a solver could 'organise the answer around the wrong set of issues, and lose most of the points available on a question; nothing in the task would tell them they had done so'. The seven-step training protocol is a procedure for querying the model, not a route to the right issues. This is the rubric's Yes case - many valid approaches, an undiscovered route, and a mistake that makes the task fail - and does not rest on holistic grading alone.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The interdependence field opens by ruling out the first half of the conjunction: 'The work was two units of the same kind - two issue-spotter essays - so at the top level it repeats rather than combining different kinds of activity.' The two essays rest on separate fact patterns and an error in one does not propagate to the other, which is the rubric's case (a) homogeneous stream. The layering the field describes ('several distinct legal issues, each needing its own rule statement, application to the facts, and counterargument') sits inside a single essay in a two-hour sitting, and the coupling penalties it cites - rules introduced midway, repeated analysis, unclear relationships - are grading observations, which the rubric says not to score from. The strong Yes-leaning evidence is that no feedback existed ('no grader, no counterpart, no reference answer, no executable check') so 'a wrong turn made in the first minutes... stayed invisible until the answer was graded'. That satisfies the hard-to-catch half but not the different-kinds half, so No.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "The resources & context field says the cases, statutes, regulations and lecture notes from the course were explicitly 'not handed to them as searchable material', while the essay procedure told participants to feed rules and case explanations to the model only 'to the extent that you can easily access and identify' them, 'which places the burden of retrieving course material on the participant'. The task therefore ran on a semester of specialized, course-specific doctrine held in memory - the rubric's 'substantial context-specific knowledge... that the participant must bring'. The field's own evidence that this mattered: graders found AI-assisted answers 'engaged less with specific cases covered in the course', and supplying the instructor's lecture notes to the model moved its percentile from 5 to 65. The GPT-4 clone is excluded as the treatment. Yes.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 3,
+      "label": "Complex"
+    },
+    "scoring_notes": "The decisive close call is D3, which flips the label: the no-feedback condition is as strong here as anywhere (a first-minutes misreading of the policy or a missed issue is invisible until grading, and costly - it sinks a whole question), but the extraction states plainly that the two components are of the same kind, so the rubric's required conjunction of 'genuinely different kinds of subtask' with hard-to-catch propagation is not met; scoring it Yes would have made yes_count 4. D2 is the other judgement call: the study supplied a seven-step essay procedure, which superficially looks like a specified path, but it specifies how to interrogate the model rather than which issues the fact pattern raises, and the extraction shows exactly that undiscovered part drove score loss. Unresolved in extraction.md: neither exam question is reproduced anywhere in the paper or appendix, and whether the sitting was open-book is never stated; that the fact patterns contained policy text is inferred from graders' remarks."
+  },
+  {
+    "task_id": "cui_software_developers_2025__on_the_job_software_development",
+    "task_name": "Ordinary on-the-job software development (pull requests in the employer's production codebase)",
+    "slug": "cui_software_developers_2025",
+    "paper_short": "Cui et al. (2025), Generative AI and High-Skilled Work: Software Developers",
+    "task_summary": "Professional software developers at three firms continued their normal paid work for two to eight months, writing and editing code in a large proprietary codebase, committing, building, and opening pull requests that had to pass automated builds and human code review. The researchers assigned no task; they randomized access to GitHub Copilot and measured output from GitHub telemetry.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field describes employed professional engineers, not students or crowdworkers: Microsoft 'engineers and program managers ranging from entry-level developers to managers' building first-party products and cloud services; Accenture developers who must 'understand the client's business needs, design solutions, write code, and test that everything works properly' across 'multiple programming languages'; and at the manufacturer, firmware developers writing code for chips that control hardware, factory-automation engineers building supervisory control software, and integration engineers linking production equipment to plant-wide IT systems. The only scaffolding was an invitation email and a voluntary session on 'what Copilot is, how to install it, how to use it' — scaffolding about the tool, not the work, so after it participants still had to bring 'their entire professional engineering competence, the languages and frameworks of their employer's stack'. This is far beyond first-year undergraduate programming; per the rubric's programming note, the depth (firmware, CI/CD, production systems, framework-level work) is what matters.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The Goal & path field records that 'the researchers assigned no task, no goal and no route' and that 'Beyond this email, treated participants received no specific instructions regarding their workload or workflow'. What to build came from each employer's own assignment process, and 'within those constraints there is no single prescribed solution: developers choose the design and implementation themselves'. Crucially the wrong route can make the work fail, which is what distinguishes this from a determinate deliverable-against-a-key: 'code can fail to compile' (build success averaged 0.72 at Microsoft and about 0.51 at Accenture pre-treatment), 'can be rejected or sent back in review' (only about 60% of reviewers approve a given PR and only 37% of PRs have any approver), 'and can create merge conflicts'. There is also no deadline and no researcher-defined done-state — output is simply counted per developer-week over months, and 'coding is only one part of a developer's responsibilities', so the participant is also choosing what to work on. Design and implementation of a novel feature in a live system is a route that has to be discovered, not read off the objective. Per the D2 trap, I did not score this from the availability of a clean metric (merged PR counts) — the metric is clean but the route is not.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The parts are genuinely of different kinds — the Interdependence field notes a single pull request bundles 'understanding a requirement or client need, design, implementation, writing and running tests, responding to review, fixing breakage' — so the first half of the D3 test is met. But the second half fails on the extraction's own evidence, which is dominated by fast, reliable correction. Developers 'commit small changes' and build frequently, so 'a compile error surfaces within minutes', with roughly 7.8 builds per developer-week at Microsoft against 0.86 pull requests — i.e. the code is being compiled about nine times per unit of work. 'Automated builds and tests run on every submission', reviewers approve, decline and comment, '36% of Microsoft developers review code multiple times per day', and 'the mean time from posting a pull request to it being merged is 21.84 hours', so human review feedback typically arrives within a day. That is precisely the rubric's 'you rerun a test, you see intermediate output and revise before completion' and 'a counterpart redirects you'. The unit of completed work here is a single pull request on a roughly weekly cadence, not a multi-week project whose errors first surface at launch, so the programming-tasks rule points to the compile/test end rather than the deployment end. I did not score from the grading structure (approval, conjunctive branch policies), which is a measurement property.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "The Resources & context field describes an environment far exceeding a few materials in front of the participant: 'a large proprietary codebase the developer did not write, GitHub/Azure DevOps version control with branch policies, automated build and test pipelines (CI/CD), monitoring dashboards, an IDE, and colleagues and reviewers.' At Accenture the material is external and specialist — client requirements and 'a client's live production codebase' across many industries and languages — and at the manufacturer work is 'tied to physical hardware and production equipment'. It also requires substantial firm-specific tacit knowledge that participants had to bring: 'familiarity with the codebase, its conventions, review culture and release schedule', proxied by tenure (median two to four years at Microsoft) and job level. Per the D4 instruction, Copilot itself is excluded as the treatment, and the exclusion changes nothing — the codebase and firm-specific knowledge alone settle this.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 3,
+      "label": "Complex"
+    },
+    "scoring_notes": "D3 is the close call and the reason the label is not unanimous. Pulling toward Yes: heterogeneous subtasks, coupling to other developers' concurrent work (merge conflicts are tracked 'as a proxy for how tightly code is coupled across modules'), team-based work, and errors that 'surface ... only after release (telemetry)'; at Accenture the code lands in a client's live codebase, where 'every PR ... must pass through multiple review and validation stages' and modifying it 'substantially increases the consequences of coding errors' — an Accenture-only record might plausibly have scored Yes. It was scored No because the extraction's Interdependence field is overwhelmingly about fast correction (compile errors in minutes, ~9 builds per PR, median 21.84 hours to merge, reviewers commenting daily), and the rubric states flatly that easy, timely correction defeats coupling. A second, separate close call is the extraction's own framing caveat: no task was assigned by the researchers at all, and the extraction notes 'a downstream user who reads the rule strictly may prefer to treat this paper as having no assigned task'. The record was scored as emitted. Because the three firms are pooled into one record, the dimension scores are a weighted read across quite different work (cloud services, client engagements, firmware); the extraction flags this consolidation explicitly and no field resolves how to weight the Accenture and manufacturer settings against the Microsoft majority. Also unresolved: no evidence field states typical calendar duration of a single pull request, which is the fact D3's compile-vs-deployment rule turns on; the ~0.86 PRs per developer-week rate was used as the best available proxy.",
+    "n": 4867,
+    "setting": "on the job",
+    "extraction_confidence": "high"
+  },
+  {
+    "task_id": "dellacqua_cybernetic_teammate_2025__npd_solution_proposal",
+    "task_name": "New product development solution proposal for a live business-unit problem",
+    "slug": "dellacqua_cybernetic_teammate_2025",
+    "paper_short": "Dell'Acqua et al. (2025), The Cybernetic Teammate",
+    "task_summary": "P&G Commercial and R&D professionals, working alone or in cross-functional pairs over Teams, were given their own business unit's live open-ended innovation question (e.g. \"How to help consumers transition from product form X to Y?\") plus accompanying market data, and had to frame the problem, generate and select ideas, and submit one written product-innovation proposal under five headings (Idea Name, Recommended Solution, Rationale Details, Critical Work Required, Support or Resources Needed for Implementation). Submissions were scored 1-10 on quality, novelty, impact, business potential and feasibility by a blind expert panel.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field describes practising-professional CPG product-development knowledge: 'familiarity with a specific product category (baby care, feminine care, grooming or oral care), with how consumers in that category currently behave ... with the firm's brand portfolio and its competitors' offerings, and with what it takes inside a large manufacturer to move an idea from concept toward launch'. Participants were Commercial or R&D employees averaging 'roughly 10-12 years of tenure inside the company'. The scaffolding actually supplied (attached market data; for the AI arms only, a one-hour prompting session and a prompt PDF naming frameworks such as Porter's Five Forces and P&G's 'five vectors of superiority') does not lower the bar to first-year level: after it, the participant 'still had to supply the substantive content: which consumer segment and which behaviour to target, whether a given idea is technically achievable in that category, whether it is commercially viable against named competitors, and what internal work and resources it would consume'. That is well above high-school or first-year undergraduate knowledge, and the no-AI arms received no scaffolding at all before their measured attempt.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The Goal & path specification field states the objective was 'a single open-ended business question' such as 'What are ways we can affect the consumer dosing habits of product X to help them achieve better health?', and that 'Nothing in the statement names a solution type, a method, or a sequence of steps'. The route 'had to be constructed by the solver - deciding how to frame the problem, which consumer behaviour to attack, how many candidate ideas to generate before narrowing, and on what criteria to narrow', with 'no single correct answer and no verifiable target'. This is the rubric's 'improve firm profit' shape: end-state fixed (one write-up under five headings) but route undiscovered, with many materially different admissible answers. Crucially the extraction shows commitment to a route can make the attempt fail: 'a participant could commit to a framing or an idea that turned out to score poorly with no signal during the work', and only about 5.8% of control submissions reached the top decile, so 'routes differed substantially in how well they ended up rated'. The holistic expert grading is supporting evidence rather than the basis of the score - the route itself is genuinely hard to infer.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The first half of the test is met: the Interdependence field describes parts 'of genuinely different kinds rather than one repeated unit' - sense-making over attached market data, problem framing, idea generation across product/packaging/communication/retail/value, selection against competing criteria, then four qualitatively different write-up sections - and notes 'a late change of idea forces the rest to be redone'. But the second half fails on cost. The whole deliverable is one written proposal of roughly 381 words (control mean) produced inside a one-day workshop, with a control-group mean time on task of about 25 minutes; abandoning a framing or an idea means rewriting a short document, a local redo rather than an expensive unwind or partial restart of accumulated work. Correction is also available in three of the four arms in exactly the form the rubric calls disqualifying: paired arms had 'a counterpart who could question the framing, flag technical or commercial infeasibility, and correct an early misstep in real time', and the AI arms had a tool supplying 'rapid, turn-by-turn visible intermediate output' over an average of 18.7 prompts. The genuinely absent feedback is the expert quality score, which is grading structure and post-hoc measurement, not task structure, and the rubric explicitly says not to score from it. Note this scores task structure, not the treatment contrast: the control arm's isolation is the experimental manipulation rather than a property of the assigned task.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "The Resources & context field says what participants were handed was thin - a one-sentence problem statement with market data and context from the business unit, the five-heading submission structure, Teams, and (AI arms only) prompt training - while 'What participants had to supply themselves was substantial and largely firm- and category-specific: knowledge of their own brand portfolio, of competitors offering rival product forms, of the category's consumer habits and regimens, of the firm's internal innovation frameworks (the ideation prompt invokes P&G's five vectors of superiority as an existing internal construct participants would recognise), and of what internal functions and resources an implementation would draw on'. One supplied prompt even directs the tool to 'ask them for any documents they might have', showing extra documentation came from participants, not the study. That is squarely the rubric's 'substantial context-specific knowledge - whether firm-specific (e.g. tacit knowledge) ... that the participant must bring or that would need to be supplied to a model'. There is no corpus, database, internet search or specialist software, so the Yes rests on tacit firm/category context rather than materials to search; the GPT-4/GPT-4o tool is the treatment and is not counted.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 3,
+      "label": "Complex"
+    },
+    "scoring_notes": "D3 is the close call and drives the label - a No there gives Complex at exactly 3/4, a Yes would only reinforce it, so the label is stable either way, but the dimension itself is genuinely borderline. The extraction supports Yes on 'different kinds of subtask' and on hard-to-detect error ('correctness of the eventual proposal was unobservable during the work'), yet the cost-to-unwind prong is weak: a ~25-minute task producing a ~400-word document means an early wrong turn costs a rewrite, not a partial restart of accumulated work, and three of four arms had exactly the fast in-task correction (a counterpart, or turn-by-turn AI output) the rubric says defeats coupling. Scored No on the cost prong, with medium confidence. D4 is a milder judgement call: the field explicitly rules out any large corpus, database or hour-plus of browsing, so the Yes rests entirely on firm- and category-specific tacit knowledge the participant had to bring, which the rubric names as sufficient. Two things extraction.md leaves unresolved but which do not change any score: no verbatim participant-facing briefing sheet exists (the five headings are quoted from the evaluator-facing description), and no time limit is stated, so the ~25-minute figure used in the D3 reasoning is the control-group mean time actually spent rather than an allotment."
+  },
+  {
+    "task_id": "dellacqua_jagged_frontier_2023__footwear_product_innovation",
+    "task_name": "Footwear new-product innovation and go-to-market workflow (18 questions, \"inside the frontier\")",
+    "slug": "dellacqua_jagged_frontier_2023",
+    "paper_short": "Dell'Acqua et al. (2023), Navigating the Jagged Technological Frontier",
+    "task_summary": "BCG consultants invented a footwear product for an underserved niche and carried it from prototype description through market segmentation to market entry, answering 18 separately posed questions in a fixed sequence spanning creativity, analytical thinking, writing proficiency and persuasiveness, ending in an outline for a ~2,500-word HBR-style article. Answers were rated 1-10 by three MBA graders per question against simple rubrics, with a binding time window that prevented early finishing.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field states a participant needed \"working command of new-product development and go-to-market practice in a business-consulting register: generating product concepts against a market gap, segmenting a consumer market by user type, describing a prototype, planning a market entry, writing external marketing copy such as a press release, writing internal persuasive communication ... and finally structuring a long-form business-magazine argument.\" Market segmentation by user type and go-to-market planning are specialised business-domain content rather than general first-year material, and \"Writing fluently in professional business English was part of the demand.\" The scaffolding does not lower the bar: the warm-up beverage task \"taught the format but not the content,\" the prompt-engineering overview is training on the treatment tool, and there was \"No worked example of a good or correct answer, no template, no cheat-sheet, and no reference material on footwear or on market segmentation.\" After scaffolding the participant \"still had to bring the substantive business knowledge, the writing craft, and the judgement.\" The population (top-university degrees, economics/finance/engineering majors) is consistent with this but is not itself the basis for the score.",
+        "confidence": "medium"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The Goal & path specification field opens by saying \"The route was largely laid out rather than discovered.\" The experimenters decomposed the assignment into \"18 separately posed questions delivered in a fixed sequence, and each question named its own deliverable in one line\" (\"Propose at least 10 ideas...\", \"Segment the footwear industry market based on users\", \"Draft a press release...\", \"Pen an inspirational memo...\"), so \"A participant therefore never had to work out what step came next, only how to execute the step in front of them,\" and some questions even carried explicit minimum quantities. Critically for the D2 trap, openness of the answer space here does not create a failure route: \"a participant could not commit to a route that was objectively wrong and fail on it; the ways to do badly were to write a weak answer or to leave questions unanswered.\" The holistic 1-10 rubric grading and the absence of a single right answer are evidence of openness but, per the rubric, are not sufficient on their own when each step's deliverable is named and readily executed.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "Yes",
+        "reasoning": "The Interdependence field establishes both halves of the test. Different kinds of subtask: \"The 18 questions fell into four different kinds of work - idea generation, market analysis, external marketing writing, and internal persuasive writing - and the last question required synthesising the earlier ones.\" Propagation: \"the product concept, target segment and positioning a participant chose early were the material every later question had to build on, so a weak or ill-chosen concept propagated forward through segmentation, press release, memo and article outline.\" And correction is absent, not merely slow: \"There was no counterpart, client, teammate or supervisor to push back, no executable check to rerun, no scoring shown in-session, and no ground truth against which an early choice could be validated. All grading ... happened after the session was over.\" The only interactive counterpart is the AI, which is the treatment. With a binding clock and a fixed question sequence, revising an early concept would force redoing the downstream answers rather than a local patch. I did not score from the grading structure (the per-question averaging into a composite is a measurement property and was ignored).",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field is explicit: \"This task was self-contained in the instructions. No spreadsheet, data set, interview transcripts, document library, codebase or client materials were handed to participants, and the company and product were fictional, so there was nothing external to search for or reconcile.\" What the participant supplied was \"general market knowledge, consumer intuition about underserved sports and niches, standard consulting frameworks for segmentation and launch planning, and the writing conventions of press releases, internal memos and business-magazine articles\" - general professional knowledge rather than firm-specific, study-specific or otherwise substantial context-specific knowledge. The custom GPT-4 platform is the treatment, not a resource, and the prompt-engineering videos are training on that treatment. The only genuinely context-specific item named is the employer's evaluation culture, which is an incentive condition rather than knowledge the task requires.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 2,
+      "label": "Simple"
+    },
+    "scoring_notes": "D3 was the close call. The 18 items could be read as a stream of near-homogeneous written answers where a weak answer stays local, which would score No; I scored Yes because the extraction names four genuinely different kinds of work plus an explicit synthesis question, states that the early concept choice propagated into every later answer, and reports a complete absence of in-session correction. Because D2 and D4 are firmly No, the label is Simple either way, so this call does not change the classification. D1 is a mild call too: the individual deliverables (idea lists, a press release, a memo) are not exotic, but segmentation and go-to-market planning with no reference material supplied put it above first-year level. extraction.md notes the Online Appendix with the literal 18 questions, the grading rubrics and the exact time allotment is absent from the supplied PDF, so the wording of 13 of the 18 questions is unseen; the four quoted examples plus the final question are consistent enough in shape that this did not change any score."
+  },
+  {
+    "task_id": "dellacqua_jagged_frontier_2023__brand_growth_strategy_case",
+    "task_name": "Brand-growth strategy case: recommendation to a CEO from spreadsheet data plus insider interviews (\"outside the frontier\")",
+    "slug": "dellacqua_jagged_frontier_2023",
+    "paper_short": "Dell'Acqua et al. (2023), Navigating the Jagged Technological Frontier",
+    "task_summary": "BCG consultants worked a consulting-style case on a fictional company, analysing a financial spreadsheet together with a file of insider interviews to recommend to the CEO which brand held the most growth potential and what actions would improve it. The materials were built so the spreadsheet looked comprehensive while the interview notes carried the decisive details, so taking the numbers at face value produced a confidently wrong recommendation; answers were graded binary correct/incorrect plus a separate 1-10 coherence score.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field states the task \"required the specific professional competence of case-based strategy analysis, which is what this firm screens for at hiring: reading brand- and channel-level financial performance out of a spreadsheet, extracting evidence from transcripts of interviews with company insiders, reconciling numeric and testimonial evidence against each other, forming a growth recommendation, and defending it in writing to a chief executive.\" The instrument was built from \"the type of business cases that BCG uses for its highly competitive job interviews\" - cases explicitly designed \"to gauge the skill and knowledge fit\" of professional consultants - and was chosen as work \"at which knowledge workers would excel.\" Scaffolding was only a structurally identical baseline task on the same fictional company, with \"No worked solution, model answer, analytic template, or hint about where the decisive evidence sat\"; after it the participant still had to bring \"the analytic technique for interrogating the numbers, the discipline to read the qualitative material closely, and the judgement to notice that the two sources did not agree.\" That is well above first-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "This is exactly the case the rubric warns not to close on the metric: correctness was \"a binary variable, 1 if the subject provided an accurate recommendation and 0 otherwise,\" yet the extraction says \"the path to it was not signposted.\" The materials were \"deliberately built so that the obvious route led to the wrong destination\": the spreadsheet \"alone were designed to seem to be comprehensive\" while \"a careful review of the interview notes revealed crucial details,\" and taking instructions, data and interviews at face value \"produced an incorrect conclusion.\" The failure mode the rubric asks for is present and quantified: \"Someone could commit confidently to a plausible wrong route and fail: about 15.5% of the unassisted control group did, and 29-40% of the AI-assisted groups did.\" A solver \"had to discover for themselves that the quantitative picture was incomplete\" - the route was undiscovered even though the end-state and metric were perfectly clear.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "Yes",
+        "reasoning": "The Interdependence field names parts of genuinely different kinds, not a trivial ordering: \"quantitative analysis of a financial spreadsheet, close qualitative reading of a file of insider interviews, an inference step reconciling the two where they pointed in different directions, and a persuasive written argument addressed to a CEO ... It was not a repeated homogeneous unit; it was one integrated deliverable resting on one pivotal judgement.\" The upstream error is hard to catch by construction - the whole design makes the wrong read look well-supported - and there is no correction channel at all: \"no counterpart to argue with, no client to check the read against, no executable test, no partial score, and no confirmation that the chosen brand was the right one ... whether it was right surfaced only at grading, after submission.\" Choosing the wrong brand invalidates the improvement actions and the entire written argument built on it, which is a restart of the analysis rather than a local patch. I ignored the grading structure (the deliberate separation of correctness graders from coherence graders is a measurement property, and the extraction's own framing of it as design was set aside).",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field describes two documents handed directly to the participant - \"a spreadsheet of quantitative financial data and a separate file presenting interviews with company insiders\" - and then closes the boundary: \"Nothing beyond those documents was supplied: no market data, no external databases, no client contact to interview further.\" That is a few materials sitting directly in front of the participant rather than a corpus to search, a large context to synthesise across, or specialist data sources; there was no browsing and nothing external to reconcile. What participants brought themselves - \"consulting case technique, financial-analysis fluency, the habit of reading qualitative evidence against quantitative evidence, and business writing aimed at an executive audience\" - is professional skill already captured by D1, not firm-specific tacit or study-specific context; the company was fictional, so no real organisational knowledge applied. The GPT-4 platform is the treatment, not a resource. The employer's evaluation stakes are an incentive condition, not task knowledge.",
+        "confidence": "medium"
+      }
+    },
+    "classification": {
+      "yes_count": 3,
+      "label": "Complex"
+    },
+    "scoring_notes": "Two close calls, neither of which flips the label. (1) D4: cross-referencing evidence unevenly distributed across a spreadsheet and an interview file is genuine search-and-synthesise work, and the extraction says \"finding and cross-checking evidence inside the supplied materials was itself part of the work\" - but two documents handed straight to the participant with nothing external to consult reads as self-contained under the rubric's \"a few materials sitting directly in front of the participant\" clause. Scored No; Yes would make it 4/4, still Complex. (2) D2: 84.5% of the unassisted control group answered correctly, which is some evidence the route was readily found by trained consultants; I still scored Yes because the design deliberately planted a plausible wrong route that made the task fail outright, and a clean binary metric does not close a task whose route must be discovered. D3 was scored on the absence of any in-session correction rather than on the deliberate separation of the two grading streams. extraction.md carries no participant-facing wording for this task at all (Online Appendix B is absent from the supplied PDF), the time allotment and the identity of the correct brand are undisclosed, and its own extraction confidence is medium - hence medium confidence on the three dimensions that lean on the authors' third-person account rather than on the instrument."
+  },
+  {
+    "task_id": "noy_writing_productivity_2023__occupation_specific_writing",
+    "task_name": "Occupation-specific mid-level professional writing assignment",
+    "slug": "noy_writing_productivity_2023",
+    "paper_short": "Noy & Zhang (2023), Experimental Evidence on the Productivity Effects of Generative AI",
+    "task_summary": "Each participant, an experienced college-educated professional in one of six white-collar occupations, composed a short occupation-matched work document (press release, short report, analysis plan, or delicate email) inside an online survey, designed as a 20-30 minute assignment and submitted for blinded grading by professionals in the same occupation on a 1-7 scale.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field states the prompt 'was matched to their own occupation, so the required knowledge was the genre knowledge of that occupation's routine documents: what belongs in a press release, how a short report or an analysis plan is laid out and what it should cover, and how to strike an appropriate tone in a sensitive workplace email,' and that a participant 'had to bring fluent professional written English and the conventions of that specific document type.' Recruitment was restricted to college-educated professionals with ~10 years of tenure (10.49 control / 10.07 treatment), grading was by 'blinded experienced professionals working in the same occupations,' and the field records that the knowledge required 'sat inside their existing occupational repertoire.' Command of the document conventions of a specific white-collar occupation, judged against the standards of practitioners in that occupation, is specialization within a knowledge domain rather than general first-year competence. Scaffolding does not lower the bar here: the field explicitly reports 'No worked examples, templates, cheat-sheets, model answers, or reference materials' beyond the short prompt itself, and treats the ChatGPT registration guidance as the treatment, not task scaffolding.",
+        "confidence": "medium"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The Goal & path field reports that 'the objective was stated up front in the prompt: produce one specified document ... for a described scenario, as a 20-30 minute assignment,' and quotes the authors that the tasks 'could also be described through short, self-contained prompts,' explicitly contrasted with real-world tasks that 'involve vaguer objectives and instructions, requiring workers to exercise initiative in determining what to do.' The field concludes the route 'was therefore not something a participant had to discover: it was to compose the document.' The rubric's D2 trap cuts the other way here as well: the field notes there was 'no single correct answer' and that grading was continuous and holistic across three evaluators, but it states plainly that there was 'no branch point at which a participant could commit to a wrong method and fail outright; a poor choice of framing, structure, or tone showed up as a lower grade, not as a failure to produce output.' Openness of the quality metric without any wrong-route failure mode is exactly the case the rubric says is still No.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field describes 'a single homogeneous unit of production: one person, working alone, composing one continuous piece of prose from opening to submission,' with 'no parts of different kinds to coordinate, no sub-deliverables, no handoffs, and no counterpart of any sort.' The first prong of D3 therefore fails outright: there are no genuinely different kinds of subtask, only continuous prose within one 20-30 minute sitting, so there is no upstream component whose error could propagate into a downstream one of another nature. The field does note real absence of correction — no evaluator or check available during the work, and no grade returned on the first assignment before the second — but under the rubric that absence cannot by itself create interdependence where the work is one homogeneous unit; an error in framing or tone stays local to the single document and is revised, if at all, by rereading the draft in front of the writer. Per the rubric's fourth D3 rule I ignore the conjunctive/holistic grading structure (three evaluators, 1-7 overall plus writing, content, and originality subgrades) as a measurement property. The post-hoc revision offer to a 30% treatment subsample occurred after both tasks were complete and is not mid-task coupling.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field states that 'everything needed to produce the deliverable was contained in the assignment prompt,' with 'no background documents, source materials, client briefs, datasets, codebase, firm records, or specialist software' supplied or required, and 'no search, retrieval, fact-checking, or citation step' in the work; it quotes the authors that the tasks 'did not require context-specific knowledge or precise factual accuracy.' The field further reports that follow-up non-users attributed the tool's lesser real-job usefulness precisely to the context-specific knowledge the experimental tasks lacked ('specifically tailored to [their] customers ... real time information'), confirming the experimental version was stripped of firm-specific context. Participants supplied only their own occupational experience, a computer, and an internet connection, with open-internet access 'neither restricted nor reported as necessary.' Per the rubric, ChatGPT is the treatment and not counted; the only other named software, Overleaf, was a signup-cost control that the control group was not told it could use and that fewer than 5% reported using.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 1,
+      "label": "Simple"
+    },
+    "scoring_notes": "Close call on D1. The occupational specialization (matched prompts, decade-tenured professionals, same-occupation expert graders, document-type conventions) supports Yes, but the same field records that the writing was 'relatively generic' and required no context-specific knowledge or factual accuracy, which is the strongest available argument that first-year-undergraduate writing competence would suffice. I scored Yes because the extraction's own characterization of what participants had to bring is the conventions of a specific professional document type, not general composition, and lowered confidence to medium. The label is robust to this call: flipping D1 to No moves yes_count from 1 to 0 and the task remains Simple. Left unresolved by extraction.md: no verbatim participant-facing task instructions exist anywhere in the workspace source (the supplementary materials with the actual prompts are absent), so all four dimensions were scored from the authors' own summary of the instrument rather than the instrument. That limitation bears most on D1 and D2 — the actual prompt wording could reveal more or less scaffolding and more or less route specification than the summary implies — and is the reason D1 is medium rather than high. D2, D3, and D4 are nevertheless well supported because the authors make direct structural claims about them (short self-contained prompts; isolated individual workers with no counterpart; no context-specific knowledge required)."
+  },
+  {
+    "task_id": "otis_entrepreneurial_performance_2023__run_own_business_with_ai_mentor",
+    "task_name": "Improving one's own small business with an AI business mentor over WhatsApp",
+    "slug": "otis_entrepreneurial_performance_2023",
+    "paper_short": "Otis et al. (2023), The Uneven Impact of Generative AI on Entrepreneurial Performance",
+    "task_summary": "Kenyan SME owner-operators continued running their own real businesses for roughly two months while randomized to free unlimited access to a GPT-4 'business mentor' over WhatsApp (treatment) or ILO business-training PDFs (control). No problem, deliverable, or deadline was assigned: participants chose whether and what to ask, which of the enumerated suggestions to act on, and implemented any changes themselves in a live firm, with outcomes measured as self-reported revenue and profit in four survey waves.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "No",
+        "reasoning": "The Knowledge & education field names only two actual prerequisites: 'The work was conducted in written English over WhatsApp, so functional literacy and smartphone messaging skill were prerequisites,' plus 'enough grasp of weekly and monthly revenue and profit to report them in surveys.' Everything else it lists is firm-inside knowledge ('its products, prices, costs, stock, suppliers, staff, premises, customer flow and local competition') and the demand to 'supply every fact about their own firm, judge whether a generic suggestion applied to their own market' — experiential, context-specific knowledge rather than educational specialization, which the rubric routes to D4. The field is explicit that no domain training was delivered or tested: 'No accounting, marketing, operations or strategy training was delivered, and no knowledge test was administered,' and the scaffolding was 'thin and generic' (a 5-10 minute page, two worked example questions, a two-line summary). The firms are micro-enterprises (64% no employees, most one year old or less) in food and beverage, clothing, agriculture and cybershops; the reported 53% college completion is a demographic of the recruited sample, not a requirement of the work. The everyday commerce involved — pricing, stock, adding a product, marketing — is at or below first-year undergraduate business content.",
+        "confidence": "medium"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "This is the rubric's own paradigm case ('improve firm profit'). The Goal & path specification field states 'The stated objective was open-ended and self-set: improve the performance and profitability of your own business... No problem was assigned, no route was prescribed, and there was no submission or defined done-state.' Every step was discovered by the participant — 'whether to engage at all (47 of 322 treated participants never sent a message), what problem to raise, how to frame it, how many exchanges to have... which of the roughly 24 suggestions received over the study to act on, and how to implement it in a live firm' — across a question space spanning new business opportunities, farm management, financial management, customer acquisition, marketing, inventory and risk management, so 'the objective admitted many valid approaches simultaneously.' Critically, wrong routes were reachable and caused real failure: 'below-median performers who took up generic advice to cut prices, discount, or spend on advertising ended the period with lower revenue and profit than their control counterparts (-0.09 s.d., ~ -8%)' while high performers pursuing firm-specific changes gained ~ +15%. Success 'was defined only after the fact and externally,' so a clean ex post metric coexists with an undiscovered route.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "Yes",
+        "reasoning": "The Interdependence field describes parts of genuinely different kinds, not trivial sequencing: 'composing a question that carried enough context about a specific firm; reading a multi-part reply of three to five enumerated strategies...; deciding which suggestion, if any, to keep; and then executing that decision inside a running business — buying stock, changing prices, adding a product or service, marketing, renting equipment, changing processes — which involved money, suppliers, staff and customers rather than text.' The correction test fails on every count: 'The counterpart could not check anything: it knew only what the entrepreneur typed, had no access to current events or to the firm's books, and gave no correction, verification, or grading... There was no test to rerun and no visible intermediate score.' Feedback arrived only from the market: 'a misjudged change — a price cut that did not raise volume, advertising spend that did not convert — therefore surfaced as lower profit at the end of the period rather than during the interaction,' recorded in 30-day-recall waves three to seven weeks apart. That is exactly the slow, noisy, confounded market signal the rubric says does not count as correction, and the errors are costly to undo because they commit real capital, stock, and customer-facing prices. The extraction notes the conversational loop itself was a homogeneous repeated unit with fast replies, which is the main counterweight, but it also locates the divergence downstream — 'questions asked and advice received did not distinguish low from high performers, indicating the divergence arose at the selection-and-implementation stage' — i.e. in the uncorrected, capital-committing part. Scored on task structure, not on the researchers' index.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "The Resources & context field is unambiguous: 'Almost everything needed beyond the instructions had to be supplied by the participant. They brought the firm itself — premises, inventory, working capital, any employees, customer base, supplier relationships — and all firm-specific and local-market knowledge, since nothing about their business was given to them and the assistant learned about it only from what they typed.' Acting on advice 'required their own money, time, and access to local suppliers, markets and customers spread across 44 of Kenya's 47 counties.' What was actually handed over was minimal — a WhatsApp number, KSh 30-200 airtime, a 5-10 minute training page, reminders — and 'No data sources, documents, dashboards, bookkeeping software, specialist tools, or research materials were provided.' The tacit, firm-specific knowledge that would have to be supplied to a model to do this task is substantial. Per the rubric, the AI assistant itself is the treatment and is not counted as a resource (nor were the control arm's ILO PDFs a resource for the treated task).",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 3,
+      "label": "Complex"
+    },
+    "scoring_notes": "D1 is the close call and the only dimension that could flip; it does not change the label, since D2-D4 are Yes. The case for Yes on D1 is that the question topics the extraction lists (financial management, business planning, market research, inventory and operations, risk management) map onto second-year undergraduate business coursework, and that 90% of participants had at least some college. It was scored No because the extraction names only functional literacy, smartphone messaging, and basic revenue/profit arithmetic as prerequisites, explicitly records that no business training was delivered or tested, and characterizes the substantive requirement as knowledge of one's own firm and local market — context-specific rather than educational specialization, and already credited under D4. Confidence lowered to medium accordingly. Second, smaller note: the extraction reports the conversational component as a homogeneous repeated unit with sub-two-minute replies, which cuts against D3; D3 was still scored Yes because the different-in-kind implementation stage in a live business carries no verification, no rerunnable test, and only slow confounded market feedback, which the rubric explicitly disqualifies as correction. Nothing material was left unresolved by extraction.md for scoring purposes (per-subgroup Ns for the median split are missing, but those are results, not task evidence)."
+  },
+  {
+    "task_id": "roldanmones_genai_inequality_2024__one_on_one_policy_debate",
+    "task_name": "One-on-one spoken public-policy debate (prepare and deliver assigned position)",
+    "slug": "roldanmones_genai_inequality_2024",
+    "paper_short": "Roldán-Monés (2024), When GenAI Increases Inequality",
+    "task_summary": "Undergraduates were told a public-policy question and a randomly assigned side, given a short solitary preparation window at a laptop, and then delivered a 3-minute opening plus a 2-minute refutation against a randomly assigned opponent, repeated over three to four rounds. Recordings were scored weeks later by blind expert judges on a five-category rubric.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field says a participant 'had to hold a defensible thesis on a live public-policy question in economics and social policy' — rent price controls, a state job guarantee, political control of the ECB, whether lowering the retirement age creates youth jobs, whether tax cuts raise revenue, family background and social mobility, grade repetition, and trade protection. Arguing the ECB's political independence or the revenue effect of tax cuts credibly enough that expert judges score the evidence as 'credible and well-presented' is applied-economics and policy-argument content beyond high-school or first-year general knowledge, and it had to be done in a second language for two of three sessions. The field also records that scaffolding was 'thin and procedural rather than substantive' — a topic list, timings, recording procedure and a list of evaluation criteria, with 'no reading list, briefing pack, evidence dossier, worked example, or model speech' — so after the scaffolding the participant still had to supply 'the arguments themselves, the empirical evidence for them, the anticipation of the opposing case, and the delivery.' The population was recruited from Debating courses and an Economic Policy class, with ~47% already having debating experience, i.e. specialization within the domain rather than generic ability.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The Goal & path field states the objective plainly (persuade judges on a randomly assigned side within a fixed speech structure) but records that 'the route to that objective was left entirely open': 'nothing specified which arguments to make, what evidence to cite, where to find it, how to allocate the three minutes, or how much of the preparation window to spend anticipating the opponent versus building one's own case,' and 'there is no single correct answer' — the same position could be argued from theory, empirics, examples or framing. Critically, the wrong route makes the task fail: positions were assigned at random and by design one side of every topic was 'supported by weak or no evidence,' so about half the rounds required building a case the evidence base does not support; 'a participant could commit the preparation window to an argument that the opponent dismantled, or cite evidence the judges scored as not credible,' with only a single 2-minute rebuttal for recovery. The known rubric 'named the dimensions of quality rather than the content that would satisfy them,' so it does not function as a key or answer route. This is openness of route, not merely holistic grading — the No-side trap (a concrete problem rated holistically) does not apply because the content of a winning case was genuinely undiscovered at the outset.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field does describe two parts of different kinds — 'a solitary, silent preparation phase at a laptop, and then a live spoken exchange' — and preparation was blind ('no counterpart, no test to rerun and no visible intermediate output'). But the field also says 'the round then repeated three to four times with a new topic, a new randomly assigned position, and a new randomly assigned opponent,' which is the rubric's case (a): a stream of repeated homogeneous units where an error stays local. A badly chosen argument line damages one round's score and does not propagate into the next round, which starts from a fresh topic, side and opponent — there is nothing to unwind and no partial restart. Within a round the horizon is roughly 15-20 minutes of preparation and 5 minutes of speaking, and correction is fast and same-session: the participant 'heard the opponent's own 3-minute opening and could observe in real time which of their own arguments had been countered or ignored, then had exactly 2 minutes to respond and close.' The absence of judge scores until three to four weeks later is a measurement/grading property, and the rubric explicitly says not to score from grading structure. Scored No, but see scoring_notes — this is the close call.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "The Resources & context field is explicit that nothing substantive was supplied: 'not handed to them: any evidence, sources, background reading, briefing notes or preparation materials of any kind. Everything substantive had to be found or already known.' What was handed over was purely procedural — the regulation with topic questions, format and criteria, an ID number, a briefing on rules and recording, the projected matching, the room and the upload channel. The field states participants 'had to supply their own stock of policy and economics knowledge... as well as their prior debating training,' and the baseline survey deliberately measured prior topic knowledge, degree subject, high-school grade, news consumption and political position as the relevant endowment. That is substantial participant-supplied domain knowledge plus open search of outside sources (control students used 'conventional internet resources'), not a self-contained packet of a few materials. ChatGPT is excluded here as the treatment, per the rubric; the excluded item does not change the score because the shortfall of supplied material is what drives it. Participants also had to bring their own laptop and recording-capable cellphone, named as 'essential for participation.'",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 3,
+      "label": "Complex"
+    },
+    "scoring_notes": "D3 is the genuine close call and the reason confidence there is medium. The Yes case: the two phases are of different kinds (blind solitary preparation, then live adversarial delivery), preparation had 'no test to rerun and no visible intermediate output,' and an argument-selection error made in preparation is discovered only if the opponent attacks it and can only be patched inside a 2-minute window. The No case, which I took: the rounds are repeated homogeneous units with fresh topic, side and opponent each time, so an error stays inside one round and never propagates or forces a restart; the whole coupled unit lasts well under an hour; and the opponent's opening is exactly the kind of fast in-task feedback the rubric says defeats coupling. The three-to-four-week delay before judges' scores is grading latency, which rule four tells me to ignore. If one weighted the blindness of preparation over the locality and repetition of rounds, D3 would flip to Yes and the label would stay Complex (4/4), so the classification is not sensitive to this call.\n\nOther notes: extraction.md flags that preparation time is reported inconsistently (15, 20 or 45 minutes), which slightly affects how much search the Resources dimension implies, but not enough to change D4 given that no substantive material at all was supplied. The extraction also flags a possibly mislabelled Figure A3 and differing effect magnitudes between front matter and results — these are results-side issues and bear on no dimension. D1 spans a wide population (about 47% had prior debating experience, about 21% had won a prize, but others were complete novices); I scored the knowledge the task demands rather than the median participant's preparedness, as the rubric directs."
+  },
+  {
+    "task_id": "schwarcz_ai_powered_lawyering_2025__draft_client_email",
+    "task_name": "Draft an email for a client",
+    "slug": "schwarcz_ai_powered_lawyering_2025",
+    "paper_short": "Schwarcz et al. (2025), AI-Powered Lawyering",
+    "task_summary": "Upper-level law students, working alone and remotely for at most 60 minutes, had to identify the precedents governing a client's situation and write a client-facing email explaining them in plain language for a non-lawyer.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field states the task 'Requires US law school doctrinal training at upper-level (2L/3L/LL.M.) standard: the participant had to be able to locate and read the precedents governing the client's question, extract their holdings, and judge which of them apply to the facts given,' plus 'the professional convention of client correspondence.' The only scaffolding was three 20-30 minute videos about the AI tools; the extraction is explicit that 'This scaffolding concerned the tools, not the law' and that after it 'the participant still had to bring the doctrine itself, the case-reading skill, and the judgement about which authorities matter.' Graduate professional legal training is far above second-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The Goal & path field records that 'The objective, the document type and the audience were fixed by the assignment - explain the relevant precedents to a non-lawyer client by email - so the target output form was not something the participant had to invent,' and the authors describe the underlying material as 'a relatively straightforward set of legal precedents.' The route is the standard, readily-found one for a trained lawyer: research the client's question, find the controlling cases, translate them. The openness the field identifies is in wording and structure ('Many wordings and structures could count as a correct answer'), which is variation in expression against a rubric rather than an undiscovered route. Per the D2 trap, holistic/rubric grading of a concrete deliverable is not sufficient for Yes.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field describes a research step feeding a writing step - 'finding and reading the governing precedents, deciding which are material, then re-expressing them for a lay reader' - which is close to the 'A before B' trivial decomposition the rubric excludes. Feedback is genuinely absent (no counterpart, no rerunnable check, grades withheld), which supports coupling, but the second leg fails: the deliverable is one short email produced in at most 60 minutes, so an upstream misjudgement about which precedent governs is cheap to unwind - the writing built on it is a few paragraphs, not a structure that must be partially restarted. Errors stay local and bounded.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "The Resources & context field says only 'the client's fact pattern and the assignment text' were handed over, while the participant had to supply 'the legal authorities themselves, which had to be located and verified,' with 'no client available to answer questions about the facts and no firm precedent file.' The extraction also notes this was one of the four tasks 'designed as research-oriented tasks for which retrieval of legal source materials was expected to matter.' Locating and verifying case law in legal databases is a specialist source outside the handed materials. The AI tool itself is the treatment and is not counted.",
+        "confidence": "medium"
+      }
+    },
+    "classification": {
+      "yes_count": 2,
+      "label": "Simple"
+    },
+    "scoring_notes": "Two close calls. D2: the field notes a real failure mode (fixing on the wrong line of authority loses Accuracy points 'with no chance to recover'), but the objective, deliverable and audience are all fixed and the authors call the precedents 'relatively straightforward,' so the route is readily inferable - scored No. D3: had it gone Yes the task would be Complex; it was scored No because the short 60-minute email makes an upstream error cheap to unwind, notwithstanding the total absence of mid-task feedback. The literal instrument (Appendix B) is not in the extracted PDF, so all task content comes from the authors' one-sentence descriptions; confidence lowered accordingly on the two contested dimensions.",
+    "extraction_confidence": "medium"
+  },
+  {
+    "task_id": "schwarcz_ai_powered_lawyering_2025__draft_legal_memo",
+    "task_name": "Draft a legal memo for a partner",
+    "slug": "schwarcz_ai_powered_lawyering_2025",
+    "paper_short": "Schwarcz et al. (2025), AI-Powered Lawyering",
+    "task_summary": "Over a maximum of 240 minutes, participants had to research a contract-interpretation question, compare competing case law across jurisdictions, apply it to the insurance policy language and facts, and write an internal memorandum for a partner.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The field requires 'upper-level US law school doctrinal training plus specific competence in contract interpretation and, on the evidence of the grading rubric, insurance policy language,' including recognising 'that authority differs across jurisdictions and that the jurisdictions therefore have to be sorted and weighed rather than pooled,' plus the internal-memorandum convention. Scaffolding was tool training only; 'What remained with the participant was the doctrine, the research strategy, and the judgement about which of the competing authorities should govern.' Well above second-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The field states that while the deliverable and audience were fixed, 'How to get there was not: the participant had to decide which jurisdictions' case law to collect, how to characterise a split, which reading of the policy language to adopt, and how to present a recommendation.' It records both openness ('There is no single right answer') and a concrete failure from a wrong route: a participant 'researching the wrong doctrinal frame, missing a competing jurisdiction, or resolving the ambiguity without noticing the contrary line of cases - would produce a coherent memo that still failed.' It also notes participants 'could spend so long floundering in the research stage that too little time was left to write.' That is a route that is genuinely hard to discover, with a wrong commitment causing failure.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "Yes",
+        "reasoning": "The field lists 'distinct stages of different kinds: reading the contract language, searching for and reading authority in more than one jurisdiction, resolving the conflict between them, then structuring and writing a memo' - not repeated homogeneous units and not mere sequencing. On error detection it is explicit: 'A wrong research frame chosen in the first hour could not be detected by anything in the task itself,' with 'no counterpart... no automated check to re-run, and no visible score while working' and grades withheld until after the experiment. Cost of unwinding is high: this is the longest task at 240 minutes, 'the one where the research stage and the writing stage compete most directly for time,' so a frame discovered to be wrong late forces a partial restart of research with no time left to write.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "Only 'the assignment, the underlying facts and the contract/policy language at issue' were handed over; the participant had to supply 'all case law across the relevant jurisdictions, which had to be searched for, read and checked,' with 'No partner... available to answer questions and no research memo bank.' Searching and synthesising multi-jurisdiction case law is exactly the corpus-search / specialist-source case in the rubric. The AI tool is excluded as the treatment.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 4,
+      "label": "Complex"
+    },
+    "scoring_notes": "No close calls; all four dimensions are directly supported by the extraction's own fields. The one caveat is that the literal instrument is unavailable (Appendix B not in the PDF), so the multi-jurisdiction and insurance-policy content is known only from the authors' description on p. 5 and their characterisation of the Accuracy rubric - but that description is specific enough to score from.",
+    "extraction_confidence": "medium"
+  },
+  {
+    "task_id": "schwarcz_ai_powered_lawyering_2025__analyze_complaint",
+    "task_name": "Analyze a complaint and draft a written analysis",
+    "slug": "schwarcz_ai_powered_lawyering_2025",
+    "paper_short": "Schwarcz et al. (2025), AI-Powered Lawyering",
+    "task_summary": "Given a complaint supplied by the researchers, participants had 120 minutes to identify its key features, test the allegations against the elements of the claim, weigh legal and non-legal considerations, and write up a recommended response strategy.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The field requires 'upper-level US law school training in civil procedure and in the substantive law of the claim pleaded: the participant had to know the elements of the cause of action well enough to test each one against the allegations, to recognise procedural postures and available responses.' Supplying the complaint lowered the search burden but not the doctrinal bar - 'The participant still had to supply the doctrinal framework against which the complaint is read.' Graduate legal training, above second-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The field records that beyond the concrete starting document 'the route had to be worked out: which of the allegations matter, which elements are vulnerable, whether to attack the pleading or answer it, and which non-legal considerations should shape the recommendation,' and states plainly that 'There is no single right answer to the strategy question.' It also names the wrong-route failure the rubric asks for: a participant could commit to 'misreading which claim is actually pleaded, or building a response around a defence the allegations foreclose - and would not learn of it during the work.' Formulating a litigation response strategy across legal and non-legal factors is the kind of objective where many approaches are defensible and a wrong commitment causes failure.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The parts are of somewhat different kinds ('close reading of a long adversary document, element-by-element legal evaluation, weighing of non-legal considerations, and then the writing'), and mid-task feedback is absent. But the correction leg is much weaker here than in the research tasks: the key source material sits in front of the participant - the extraction stresses this is 'the one task on which the researchers note they directly provided the key source material to all participants' - so a misread is checkable by re-reading the complaint rather than being undetectable. The field also notes 'The element analysis has a repetitive quality - each element checked against the allegations,' which is closer to homogeneous units whose errors stay local. Within a bounded 120-minute analysis of a supplied document, an early error is neither hard to spot nor expensive to unwind.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field is explicit that 'the complaint itself, described by the authors as the key source material for this task,' was handed over with the assignment, and that 'the search burden here was inside a supplied document rather than out in the case law.' This was not one of the four tasks the authors designed as research-oriented. What the participant supplied - the governing law and procedural rules - is their trained general legal knowledge, already scored under D1, rather than a corpus to search, a specialist data source, or firm-specific tacit knowledge. A single complaint, even a long one, is 'a few materials sitting directly in front of the participant.'",
+        "confidence": "medium"
+      }
+    },
+    "classification": {
+      "yes_count": 2,
+      "label": "Simple"
+    },
+    "scoring_notes": "D2 was the closest call: the bounded, concrete starting point (a supplied complaint with a determinate set of elements to engage) pulls toward No, but the explicit 'no single right answer to the strategy question' plus a named wrong-route failure mode tipped it to Yes. The label is robust to that call - the task is Simple either way, since D3 and D4 are both No. D4 turns on the researchers' own statement that the key source material was provided; if in practice participants also had to research the substantive claim externally, D4 could flip and the task would become Complex, but the extraction gives no evidence of that and says the opposite.",
+    "extraction_confidence": "medium"
+  },
+  {
+    "task_id": "schwarcz_ai_powered_lawyering_2025__draft_nda",
+    "task_name": "Draft a nondisclosure agreement for a client",
+    "slug": "schwarcz_ai_powered_lawyering_2025",
+    "paper_short": "Schwarcz et al. (2025), AI-Powered Lawyering",
+    "task_summary": "Participants had up to 180 minutes to adapt a researcher-supplied NDA template to a new client's factual context, altering the provisions the new parties and purpose required.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The field requires 'familiarity with transactional contract drafting: how NDA provisions operate (definition of confidential information, permitted disclosures, term, remedies), what has to change when a template is moved to a different party and purpose, and the conventions of contract language.' The extraction adds that 'transactional drafting receives less emphasis in typical law school training than litigation work, so this was the task furthest from the participants' coursework' - i.e. specialised even relative to a graduate legal cohort. The template supplied structure and operative language, but what remained was 'the judgement about which clauses the new context makes wrong, inadequate or unnecessary,' which is still specialist professional knowledge well beyond first-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The field is unambiguous: 'the path was largely laid out by the supplied template: the participant knew the document to produce and had a working starting draft, so the work was located in identifying and making the changes the new context demands rather than in discovering how to proceed.' The authors themselves state that supplying the template 'left participants less discretion in drafting and that the task required only modest factual customization.' The field also rules out the wrong-route failure mode: 'There is a bounded set of edits a correct answer makes; failure modes are omission... rather than committing to a wrong overall route.' Corroborating behavioural evidence: the control group used only 0.54 of the allotted time, the lowest share of the six tasks.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The field describes exactly the homogeneous-units case the rubric puts under No: 'The work is close to one repeated kind of unit: reading through a template clause by clause and deciding for each whether it needs changing. It does not split into stages of different kinds the way the research-and-write tasks do - there is no separate research phase feeding a drafting phase.' An error in one clause stays in that clause. The first leg of the dimension (genuinely different kinds of subtask) fails outright, so the absence of feedback does not matter.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The field records that both the NDA template and the client's factual context were handed over, and that 'No outside legal research was structurally required, which distinguishes this from the four tasks the authors designed as research-oriented.' What the participant supplied - transactional drafting judgement - is professional knowledge already scored under D1, not a corpus, specialist data source, or firm-specific tacit knowledge. This is the rubric's self-contained case: a few materials directly in front of the participant suffice.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 1,
+      "label": "Simple"
+    },
+    "scoring_notes": "No close calls; this is the clearest Simple of the six, and the extraction's own fields (supplied template, 'modest factual customization,' clause-by-clause repeated units, no research required) point the same way on D2, D3 and D4. The only tension is that D1 is Yes on knowledge the extraction says was furthest from participants' coursework, which is a knowledge-depth point and does not bear on the other three dimensions.",
+    "extraction_confidence": "medium"
+  },
+  {
+    "task_id": "schwarcz_ai_powered_lawyering_2025__draft_motion_to_consolidate",
+    "task_name": "Draft a motion to consolidate",
+    "slug": "schwarcz_ai_powered_lawyering_2025",
+    "paper_short": "Schwarcz et al. (2025), AI-Powered Lawyering",
+    "task_summary": "In up to 150 minutes participants had to work out the grounds for consolidation on given case facts, find supporting authority, and cast the argument into a motion meeting a court's formal filing requirements.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The field requires 'upper-level US law school training in civil procedure - the standard for consolidation, what makes actions share common questions, and the discretion a court exercises - together with knowledge of motion practice: caption, statement of facts, argument, prayer for relief, certifications, and the local formal requirements a filing must satisfy.' It notes 'No model motion or form book is mentioned as being supplied, so the participant had to bring or find both the procedural standard and the filing conventions.' Specialised professional procedural knowledge, above second-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The field states 'The objective and the deliverable were fixed - a motion to consolidate that a court would accept - and the form is heavily conventionalised, so a participant who knows motion practice has much of the route determined for them.' The open element is only 'the argument: the participant had to work out on the facts why consolidation is warranted and marshal authority for it' - but the consolidation standard is a defined legal test, so the route (state the standard, show common questions of law or fact, address efficiency and prejudice) is readily inferable. The field's remaining point, that 'Two distinct standards of success apply at once... and a submission can satisfy one while failing the other,' is a statement about how a submission is judged, not about difficulty of discovering the route; the rubric warns that grading properties do not by themselves establish openness.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The field does identify 'two parts of different kinds bolted together: developing and supporting a procedural argument, and executing a formal document to a court's specification,' so the first leg is arguably met. The second leg is not. 'The formal part is largely a checklist of conventions' - a participant can check it against a known specification, and a defect (a missing certification, a wrong caption) is a local patch that does not corrupt the argument; conversely a weak argument does not invalidate the form. The parts sit alongside each other rather than one feeding the other, so no early error propagates or forces a partial restart. Per the rubric's trivial-decomposition rule, 'bolted together' is not interdependence, and the absent external feedback ('No clerk, court or opposing counsel returned any signal') cannot carry the dimension on its own.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "Only 'the case facts and the assignment' were handed over. The participant had to supply 'the procedural authority for consolidation, any local rules or formal requirements the motion had to meet, and the structural conventions of a motion.' Local court rules and filing conventions are precisely the rubric's 'specialist data sources' and 'substantial context-specific... procedural' knowledge that must be brought or supplied to a model, and the extraction confirms this was one of the four tasks 'designed as research-oriented tasks for which retrieval of legal source materials was expected to matter.'",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 2,
+      "label": "Simple"
+    },
+    "scoring_notes": "D3 is the close call and the one that decides the label: a Yes would make this Complex at 3/4. It was scored No because, although the argument and the formal-compliance work are of different kinds, the extraction describes the formal half as 'largely a checklist of conventions' checkable against a known standard, and neither half's errors propagate into the other or force a partial restart. The extraction's D3 field spends most of its length on the absence of external feedback, which is shared boilerplate across all six tasks and cannot on its own satisfy the dimension's first leg. D2 is secondarily close: 'two distinct standards of success' reads as openness but is a grading property the rubric tells us to discount.",
+    "extraction_confidence": "medium"
+  },
+  {
+    "task_id": "schwarcz_ai_powered_lawyering_2025__draft_persuasive_letter",
+    "task_name": "Draft a persuasive letter on enforceability of a covenant not to compete",
+    "slug": "schwarcz_ai_powered_lawyering_2025",
+    "paper_short": "Schwarcz et al. (2025), AI-Powered Lawyering",
+    "task_summary": "In up to 150 minutes participants had to research the law on restrictive covenants as it bore on a given non-compete, weigh the competing arguments on each side, and take and defend a position on enforceability in a persuasive letter akin to a legal opinion.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The field requires 'upper-level US law school training in contract law and specifically in the doctrine governing restrictive covenants - reasonableness of scope, duration and geography, the protectable interest requirement, consideration, and the jurisdiction-dependent treatment of such clauses including whether a court will reform or refuse to enforce them,' plus 'persuasive legal writing that still reads as an opinion.' Scaffolding was tool-only; 'the participant had to bring the doctrine, the research, and the sense of which arguments are strong enough to lead with.' Clearly above second-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The field states 'the answer was genuinely contestable and the participant had to reach a position rather than report one,' requiring them to decide 'which factors the governing jurisdiction weighs, finding the authority, assessing the arguments available to both sides, and then choosing how much of the opposing case to concede.' It records both legs of the rubric's Yes: 'Multiple defensible positions exist' and a wrong route that fails - 'a participant who researched the wrong jurisdiction's standard, or built the letter on a factor that does not control, could write a fluent document that fails on the merits.' The end-state is clear but the route to it is undiscovered.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "Yes",
+        "reasoning": "The field names parts of genuinely different kinds - 'doctrinal research, a two-sided assessment weighing competing arguments against each other, and then persuasive drafting that has to absorb that assessment without reading as a memo' - and rules out the homogeneous-units alternative: 'The middle part is comparative rather than additive - each argument has to be scored against its counter - so it cannot be produced in independent chunks.' The error leg is also met: a wrong jurisdictional standard or a non-controlling lead factor is chosen upstream, is undetectable during the work (no counterpart, no rerunnable check, grades withheld, and 'No opposing counsel pushed back and no recipient responded, so the persuasive effect of the letter was never tested'), and propagates into the letter's whole argumentative architecture - the position taken determines what is conceded and what is led with, so discovering it late means rebuilding the document rather than patching a paragraph.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "Handed over were only 'the covenant not to compete and the surrounding facts, with the assignment.' The participant had to supply 'the governing law on restrictive covenants in the relevant jurisdiction, which had to be researched and verified, and the judgement about relative argument strength.' Non-compete enforceability is heavily jurisdiction-dependent, so this is substantial external case-law search in specialist sources, not a self-contained packet; the extraction confirms it was one of the four research-oriented tasks. The AI tool is the treatment and is not counted as a resource.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 4,
+      "label": "Complex"
+    },
+    "scoring_notes": "D3 is the one call worth flagging, though the label is robust to it (the task is Complex at 3/4 even if D3 flipped). It was scored Yes on the strength of the extraction's specific, non-boilerplate observation that the comparative assessment 'cannot be produced in independent chunks' and that an upstream jurisdictional or controlling-factor error yields 'a fluent document that fails on the merits' - i.e. an error that is invisible precisely because the downstream work looks fine. Distinguishing note for consistency: the same absence-of-feedback boilerplate appears in all six tasks and was not treated as sufficient anywhere; D3 turned on whether the upstream error was expensive to unwind, which it is here (150 minutes, position-dependent document structure) and is not for the short client email or the template-driven NDA.",
+    "extraction_confidence": "medium"
+  }
+]

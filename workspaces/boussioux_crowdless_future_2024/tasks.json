@@ -1,0 +1,70 @@
+[
+  {
+    "task_id": "boussioux_crowdless_future_2024__circular_economy_idea_generation",
+    "task_name": "Circular-economy business idea generation (crowdsourcing challenge)",
+    "slug": "boussioux_crowdless_future_2024",
+    "paper_short": "Boussioux et al. (2024), The Crowdless Future?",
+    "task_summary": "A solver produced one written business idea for the circular economy — a real-life use case of how a company could implement circular-economy concepts, stating the problem and the proposed solution — and submitted it on a Google Form with demographic and solution-maturity fields, knowing in advance the five criteria (novelty, strategic viability, environmental value, financial value, overall quality) it would be judged on. The same challenge was answered in a parallel AI-assisted arm in which a coauthor generated 730 solutions with the GPT-4 API.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field states a solver 'had to arrive already knowing enough about the circular economy ... to name a concrete company-level use case rather than a generic sustainability sentiment, and to argue that the idea would be feasible and scalable, would benefit the environment, and would create financial value for a business,' and that the authors chose the domain because 'it bridges environmental science, economics, design and engineering, so a credible answer draws on more than one of those.' Solvers 'typically brought industry-specific working knowledge of the sector they wrote about.' Scaffolding was explicitly thin — 'a short description of the circular economy challenge ... the list of five evaluation criteria, and a structured Google Form,' with 'no worked example, template answer, training material, or reference reading' given to the crowd — so what a participant had to bring after scaffolding was the whole substantive content. The bar was demonstrably not automatic: '23 of 148 paid submissions were removed as off-topic or insufficiently detailed.' That is specialization within a knowledge domain, above first-year undergraduate general knowledge.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The Goal & path field says outright that 'the objective was stated but the route to it was not': solvers were 'given no method, no steps, and no worked procedure for finding an idea,' and 'every choice of framing was theirs: which industry among 23, which problem to attack, which solution to propose.' It records 'no single correct answer' and that the paper treats the work as 'an open-ended search over a solution landscape with many valid paths.' Crucially for the rubric's requirement that a wrong route can make the task fail, a bad commitment did cause outright failure — 'submissions judged off-topic or insufficiently detailed were removed before evaluation' — and the criteria 'pull in tension,' so a route optimising one criterion scored poorly on others. The done-state was 'purely self-declared.' This is not merely holistic grading: the route itself is undiscovered.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field is explicit that the first conjunct fails: 'the unit of work was one self-contained written idea — a single problem statement and its proposed solution, averaging about 204 words — rather than a set of parts of different kinds that had to fit together,' and 'within a submission the components were homogeneous prose: describe the problem, describe the solution, address the criteria.' The rubric requires parts of genuinely different kinds AND an early error that is hard to spot and costly to undo; here only the second half holds ('an early misjudgement ... would not surface during the work at all'). Absence of feedback alone is not interdependence, and describe-problem-then-describe-solution is exactly the 'A before B' trivial decomposition the rubric excludes. An early misconception in a ~204-word write-up is also cheap to unwind — rewriting is a local patch, not a partial restart. Scored No on task structure, not on the grading instrument.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field states 'nothing was handed to a human solver beyond the challenge description, the five criteria, and the Google Form,' and that 'no data set, document library, codebase, reference materials, market data, or specialist software were provided, and none are described as required.' It also states 'the only study-specific knowledge participants needed was the framing of the circular economy given in the challenge text plus the evaluation criteria.' There is no corpus to search, no hour of browsing, no specialist data source. The pull toward Yes is the line that whatever a solver used — 'their own industry experience, their employer's or clients' context, published material, or web search — they had to supply themselves,' but that reads as general professional familiarity rather than the firm-specific tacit or study-specific knowledge the rubric targets, and the extraction does not describe any such resource as required. The GPT-4 arm answered the identical challenge from a prompt containing only the problem description, the criteria and a one-shot example, which further indicates the task is self-contained. The AI tool itself is the treatment and is not counted as a resource.",
+        "confidence": "medium"
+      }
+    },
+    "classification": {
+      "yes_count": 2,
+      "label": "Simple"
+    },
+    "scoring_notes": "Closest call is D4. The task requires real domain content that the participant must bring, and D1 was scored Yes for exactly that; but D4 asks about resources and context beyond what is handed over, and the extraction negates every material one ('none are described as required') and limits study-specific knowledge to the challenge framing itself. Industry working knowledge of one's own sector was read as general professional knowledge rather than firm-specific tacit knowledge, so D4 is No at medium confidence; a Yes there would flip the task to Complex. D3 also deserves a note: the total absence of in-task feedback (solvers worked alone for a 3.5-month window, ratings never shown to them) is real evidence of uncorrectable error, but the rubric's conjunctive test fails on 'different kinds of subtask' — the extraction describes homogeneous prose in a single ~204-word deliverable — so it scores No. The AI-assisted arm has a different internal rhythm (a visible candidate solution every ~27 seconds, prompt chaining) which if anything strengthens No, but it was not the basis for the score since the arms are treated as one task. Extraction confidence is medium because the literal challenge brief given to the crowd is in an online appendix not present in the workspace PDF; the evidence fields nonetheless describe the scaffolding, route and resources in enough detail to score all four dimensions."
+  },
+  {
+    "task_id": "boussioux_crowdless_future_2024__blind_solution_evaluation",
+    "task_name": "Blind evaluation of circular-economy solutions",
+    "slug": "boussioux_crowdless_future_2024",
+    "paper_short": "Boussioux et al. (2024), The Crowdless Future?",
+    "task_summary": "A screened Prolific evaluator was randomly assigned one block of 13 circular-economy solution write-ups and, blind to whether each came from a human solver or GPT-4, rated every one on five-point Likert scales for novelty, strategic viability, environmental value, financial value and overall quality — 65 rating items per evaluator, plus demographics. Payment was $12 for completion plus $1 per solution whose quality rating matched the modal rating.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field says the requirement 'was enforced rather than assumed': candidates took 'a five-item multiple-choice skills test on the circular economy plus questions on interest and work experience,' and admission required at least moderate interest plus either 2+ years of work experience or 3/5 on the test — '700 of 1,000 recruited candidates were excluded.' The judgements themselves demand domain benchmarks: 'How different is it from existing solutions?' cannot be answered without knowing the existing circular-economy solution space, and strategic viability and financial value require business judgement. The field also notes that in-task scaffolding was minimal — 'the five named criteria, each accompanied by a one-sentence gloss' with 'no rubric anchors, benchmark solutions, or worked example ratings' — so after scaffolding the evaluator supplied their own domain standard. Against this: admitted evaluators averaged only 2.447/5 on the knowledge test, only 61.7% held a bachelor's or higher, and the authors describe them as 'crowd rather than domain experts,' which is why confidence is medium rather than high.",
+        "confidence": "medium"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The Goal & path field states plainly that 'the route through the work was fully specified': a fixed set of five questions, in a fixed order, on a five-point scale, for each of 13 supplied solutions, with 'no discovery of method, no choice of approach, and no possibility of pursuing a wrong strategy,' and a done-state 'mechanically defined as having answered all 65 rating items and submitted the survey.' The rubric's trap applies directly here: there is no objectively correct rating and the judgement is subjective, but subjective grading is evidence of openness and not sufficient on its own — the route is trivially inferable. The consensus-matching bonus even supplied a de facto target. This is the rubric's 'defined deliverable against a rubric' case.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field describes 'one repeated homogeneous unit: read a solution, answer the same five rating questions, move to the next, thirteen times,' with 'no part of the task differed in kind from any other part, and no rating depended on any other rating being right.' That is the rubric's case (a) exactly — a stream of repeated homogeneous units where an error stays local. The field does note that an early miscalibration of the scale 'would persist unnoticed through all 13 solutions and surface only in the final bonus,' which is genuine absence of timely feedback, but that alone cannot carry the dimension when there are no subtasks of different kinds and no upstream component whose failure forces a restart.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field states 'everything needed was inside the survey': the 13 solution texts (roughly 204-265 words each) plus the five criterion questions, and ratings had to be produced 'from those alone.' It records that 'no supporting documents, market data, technical references, background reading on the circular economy, or specialist tools were supplied, and none are described as needed,' and that 'the evaluator was not asked to research the ideas, verify claims, or look anything up.' The only thing brought from outside is 'their own general and work-derived familiarity with the circular economy' — which the screening test was designed to establish and which D1 already accounts for. This is the rubric's self-contained case: a few materials sitting directly in front of the participant suffice.",
+        "confidence": "high"
+      }
+    },
+    "classification": {
+      "yes_count": 1,
+      "label": "Simple"
+    },
+    "scoring_notes": "Only D1 is close. The knowledge screen was real and hard (30% pass rate), and 'how different is it from existing solutions?' presumes familiarity with the circular-economy solution space, which is what tipped it to Yes. But the evidence cuts both ways within the same field: admitted evaluators scored a mean 2.447/5 on the very knowledge test used to screen them (below the 3/5 pass threshold, so many entered on the work-experience branch instead), and the authors themselves characterise the pool as crowd members rather than domain experts and flag this as a limitation. Confidence is therefore medium. The score does not change the label either way: with D2, D3 and D4 all clearly No, a D1 of No would give yes_count 0 and the task stays Simple. The extraction notes that the full screening and evaluation instruments (online Appendix C) and the five knowledge-test items are not in the workspace PDF, so the exact difficulty of the screen cannot be inspected; the five criterion questions are quoted verbatim from the body text and were sufficient to score D2."
+  }
+]

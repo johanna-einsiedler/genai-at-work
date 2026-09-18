@@ -1,0 +1,207 @@
+{
+  "slug": "caplin_who_benefits_2024",
+  "paper": {
+    "short": "Caplin et al. (2024), The ABC's of Who Benefits from Working with AI",
+    "authors": "Andrew Caplin, David J. Deming, Shangwen Li, Daniel J. Martin, Philip Marx, Ben Weidmann, Kadachi Jiada Ye",
+    "year": 2024,
+    "venue_or_series": "NBER Working Paper No. 33021",
+    "study_type": "lab experiment",
+    "n_participants": 732
+  },
+  "na_reason": null,
+  "tasks": [
+    {
+      "task_id": "caplin_who_benefits_2024__age_classification_probability",
+      "task_name": "Probabilistic age classification of face photographs (over/under 21), with and without an AI confidence score",
+      "task_literal": {
+        "verbatim_instructions": [
+          {
+            "quote": "In each round of our experiment, participants were presented with an image of a human face and were asked to report the probability that the individual was over 21 years old at the time the image was taken. Participants were informed that all images were taken between 2010 and 2014, with half of the images depicting individuals who were under 21 years old and the other half depicting individuals over 21 at the time the image was taken.",
+            "page": 10
+          },
+          {
+            "quote": "In half of the rounds, participants in the treatment group were also shown an “AI Assistant guess,” which was an AI prediction of whether the individual was over 21 (a percentage between 0 and 100). Participants were told that the AI Assistant guesses were more accurate than the average human, but worse than the most skilled human. See the Appendix for screenshots of choices with and without AI predictions.",
+            "page": 10
+          },
+          {
+            "quote": "The rest of the experiment began with several pages of instructions, which provided an estimate of the session length (30-35 minutes), the possible bonus payments ($5 and $1), an explanation of the task they would complete in each round, the total number of rounds (160), and how the bonus payments would be awarded.",
+            "page": 11
+          },
+          {
+            "quote": "Following Danz, Vesterlund and Wilson (2022), we provided few details about the scoring rule but indicated that the likelihood of receiving the bonus was maximized by truthful reporting of their belief in each round.",
+            "page": 11
+          },
+          {
+            "quote": "In these rounds, participants were provided with a slider bar that ranged from 0 to 100 for reporting the probability that the person in the image was over 21 years old. To minimize anchoring effects, the slider bar did not have a starting location. Participants could click anywhere on the bar to select a probability and adjust it before clicking the submit button to record their choice and proceed to the next round. They could not go back to previous rounds once the submit button was pressed, and they were given a time limit of 60 seconds for each round.",
+            "page": 11
+          },
+          {
+            "quote": "In addition to being told that the AI Assistant performs better than the average human but not as well as the best human, they were also told that the AI predictions were calibrated, and they were given the option to learn what it means for the AI to be calibrated.",
+            "page": 12
+          }
+        ],
+        "description": "A participant recruited on Prolific consented, passed a two-question unincentivized attention check (one attempt only), read several pages of instructions covering session length, the bonus scheme and the number of rounds, and completed four unincentivized practice rounds with no feedback. They then faced 160 incentivized rounds, arranged in eight blocks of 20, with optional pauses between blocks. In each round a single photograph of a human face appeared and the participant moved an unanchored 0-100 slider to report the probability that the pictured person was over 21 years old when the photo was taken, then pressed submit; there was a 60-second per-round limit, no going back to earlier rounds, and no feedback at any point about correctness or the person's true age. Participants had been told that half the images were of people under 21 and half over 21, and that all photos were taken 2010-2014 (the underlying images were drawn from IMDB-WIKI, restricted to ages 16-19 and 23-26). Truthful probability reporting was incentivized with a binarized scoring rule applied to one randomly chosen round for a $5 bonus, described to participants only as a rule under which honest reporting maximized the chance of the bonus. Control-group participants did this unaided for all 160 rounds. Treatment-group participants were not told in advance that AI would appear; after finishing block 1 they were informed that an \"AI Assistant guess\" (a percentage 0-100 from a Caffe age-prediction model) would be displayed alongside the image for the coming block, that the assistant was better than the average human but worse than the best human, and that its predictions were calibrated, with an optional explanation of calibration. They saw the AI guess in blocks 2, 3, 5 and 8 (80 of the 160 rounds) and worked alone in the other four blocks, which is what lets the authors measure each person's unaided accuracy and confidence. After the 160 rounds, all participants answered 14 Raven's Progressive Matrices items (one randomly selected item paid a $1 bonus) and a short feedback survey about their experience and fatigue; these are covariate/debrief instruments rather than the experimental task itself.",
+        "who": "732 adults recruited from the Prolific online panel, restricted to U.S. residents aged 18 or over. No occupational, educational or expertise requirement; participants were paid a $5 participation fee plus performance bonuses ($5 for the scoring-rule round, $1 for the Raven's round).",
+        "n": 732,
+        "time_allotted": "60 seconds per round (reached in only 0.23% of subject-rounds); instructions estimated a session of 30-35 minutes, and the authors report participants completing the 160 rounds in approximately 25 minutes on average.",
+        "deliverable": "One submitted probability (an integer-scale slider value from 0 to 100) per round that the pictured person was over 21, for each of 160 rounds; plus 14 Raven's matrix answers and survey responses afterwards.",
+        "graded_how": "Automatically against objective ground truth: the recorded age label of the photographed person in the IMDB-WIKI dataset (ages 16-19 counted as under 21, ages 23-26 as over 21; ambiguous 20-22 cases excluded). A report was scored correct if it fell on the correct side of 50% (0.5 credit for exactly 50%). Accuracy over a block of images defines 'ability'; the gap between average stated confidence (max{B, 1-B}) and average correctness defines net confidence, and minus its absolute value defines 'calibration'. Payment used a binarized scoring rule on one randomly drawn round.",
+        "setting": "online panel"
+      },
+      "results": [
+        {
+          "outcome": "Accuracy on treated-block images (percent of images classified correctly)",
+          "metric": "percentage points of accuracy",
+          "comparison": "AI-assisted treatment group vs never-AI control group (bivariate, Table 1 col. 1)",
+          "effect": "+6.93 pp (reported in text as 6.9 pp, more than a 10 percent increase over the control mean of 65.5 percent)",
+          "se_or_ci": "0.56 (robust SE)",
+          "p_value": null,
+          "n": 732,
+          "is_headline": true,
+          "quote": "AI improves participants’ ability to accurately identify an image by 6.9 percentage points, an increase of more than 10 percent relative to the control mean of 65.5 percent.",
+          "page": 16
+        },
+        {
+          "outcome": "Treatment effect heterogeneity by baseline accuracy (ability measured in control blocks)",
+          "metric": "percentage points of accuracy per 1 SD of standardized baseline accuracy",
+          "comparison": "Accuracy x Treatment interaction (Table 1 col. 2; col. 3 = -2.16 (0.57); col. 4 = -1.83 (0.57))",
+          "effect": "-1.57 (col. 2); described in text as a one standard deviation increase in accuracy decreasing the impact of AI assistance by 1.6 percentage points",
+          "se_or_ci": "0.50 (robust SE, col. 2)",
+          "p_value": "reported only as significant at less than the five percent level (for the col. 3 interactions)",
+          "n": 732,
+          "is_headline": true,
+          "quote": "Consistent with past work, we find that AI improves accuracy more for participants with low baseline skill – a one standard deviation increase in accuracy decreases the impact of AI assistance by 1.6 percentage points.",
+          "page": 17
+        },
+        {
+          "outcome": "Treatment effect heterogeneity by baseline belief calibration",
+          "metric": "percentage points of accuracy per 1 SD of standardized calibration",
+          "comparison": "Calibration x Treatment interaction (Table 1 col. 3; col. 4 = 1.40 (0.54))",
+          "effect": "+1.35 (col. 3), described in text as 1.4 percentage points, about 20 percent of the total treatment effect of 6.9 percentage points",
+          "se_or_ci": "0.54 (robust SE)",
+          "p_value": "< 0.05",
+          "n": 732,
+          "is_headline": true,
+          "quote": "A one standard deviation increase in calibration increase the impact of AI assistance by 1.4 percentage points, or about 20 percent of the total treatment effect of 6.9 percentage points. Both interaction terms are statistically significant at the less than five percent level.",
+          "page": 17
+        },
+        {
+          "outcome": "Main effect of baseline calibration on treated-block accuracy (i.e. among controls)",
+          "metric": "percentage points of accuracy per 1 SD of calibration",
+          "comparison": "Calibration level term, Table 1 col. 3 (col. 4 = 0.11 (0.43))",
+          "effect": "0.19",
+          "se_or_ci": "0.44 (robust SE)",
+          "p_value": "described as economically and statistically insignificant",
+          "n": 732,
+          "is_headline": false,
+          "quote": "the coefficient on standardized calibration alone is economically and statistically insignificant across specifications in Table 1",
+          "page": 18
+        },
+        {
+          "outcome": "Main effect of baseline accuracy on treated-block accuracy",
+          "metric": "percentage points of accuracy per 1 SD of baseline accuracy",
+          "comparison": "Accuracy level term, Table 1 (col. 2 / col. 3 / col. 4)",
+          "effect": "4.05 / 3.96 / 3.60",
+          "se_or_ci": "(0.38) / (0.45) / (0.45) robust SEs",
+          "p_value": null,
+          "n": 732,
+          "is_headline": false,
+          "quote": "Accuracy 4.05 3.96 3.60 (0.38) (0.45) (0.45)",
+          "page": 16
+        },
+        {
+          "outcome": "Treatment effect heterogeneity by general cognitive ability (14-item Raven's Progressive Matrices score)",
+          "metric": "percentage points of accuracy per 1 SD of standardized IQ score",
+          "comparison": "IQ x Treatment interaction, Table 1 col. 4 (IQ level term = 1.17 (0.43))",
+          "effect": "-1.01",
+          "se_or_ci": "0.51 (robust SE)",
+          "p_value": null,
+          "n": 732,
+          "is_headline": false,
+          "quote": "IQ × Treatment -1.01 (0.51)",
+          "page": 16
+        },
+        {
+          "outcome": "Joint heterogeneity: treatment effect for participants one SD below the mean in ability and one SD above in calibration",
+          "metric": "percentage points of accuracy",
+          "comparison": "Low-ability/high-calibration participants vs high-ability/miscalibrated participants (linear projections from Table 1 col. 3, plotted in Figure 2)",
+          "effect": "nearly 10 percentage points for low-ability, well-calibrated participants; smallest gains for high-accuracy, miscalibrated participants (exact endpoint values are only in the figure, which is an image)",
+          "se_or_ci": "95 percent confidence intervals shown in Figure 2 but not given numerically in the text",
+          "p_value": null,
+          "n": 732,
+          "is_headline": true,
+          "quote": "Participants with low ability but accurate beliefs benefit the most – nearly 10 percentage points – from AI assistance. By contrast, participants with high accuracy but miscalibrated beliefs benefit the least.",
+          "page": 18
+        },
+        {
+          "outcome": "Performance inequality (interquartile range of predicted accuracy across participants), actual calibration",
+          "metric": "IQR in percentage points of accuracy; percent reduction",
+          "comparison": "Working with AI vs working without AI",
+          "effect": "IQR 5.84 without AI vs 3.86 with AI, a 34% reduction",
+          "se_or_ci": null,
+          "p_value": null,
+          "n": 732,
+          "is_headline": true,
+          "quote": "We estimate an IQR of 5.84 when participants work without AI, compared to an IQR of 3.86 with AI, representing a 34% reduction in performance inequality from AI assistance.",
+          "page": 20
+        },
+        {
+          "outcome": "Counterfactual performance inequality if all participants were perfectly calibrated",
+          "metric": "IQR in percentage points of accuracy; percent reduction relative to the no-AI baseline",
+          "comparison": "Simulated perfect-calibration scenario, with AI vs without AI, against the actual no-AI baseline",
+          "effect": "IQR 5.80 without AI and 2.30 with AI, a 61% reduction relative to baseline; i.e. an additional 27 percentage points of inequality reduction beyond the 34 point reduction from AI alone",
+          "se_or_ci": null,
+          "p_value": null,
+          "n": 732,
+          "is_headline": true,
+          "quote": "We estimate an IQR of 5.80 without AI. Thus, relative to the first scenario, improving calibration has no impact on accuracy when there is no AI assistance. However, with AI assistance, perfect calibration reduces the IQR to 2.30, which represents a 61% reduction in performance inequality relative to baseline (Scenario 1).",
+          "page": 20
+        },
+        {
+          "outcome": "Relative standing of the AI, dispersion in human performance with AI, and prevalence of overconfidence",
+          "metric": "percentiles / percent of subjects / percentage points",
+          "comparison": "AI accuracy vs distribution of unaided human accuracy; treated subjects vs wholesale AI-following; confidence vs correctness",
+          "effect": "AI in the top 6% of human performers working alone; 68% of treated subjects still performed worse than if they had followed the AI recommendations wholesale; 79.5% of humans over-confident, with confidence exceeding accuracy by 10.6 percentage points on average",
+          "se_or_ci": null,
+          "p_value": null,
+          "n": 732,
+          "is_headline": false,
+          "quote": "First, the AI has ability in the top 6% of human performers working alone, and working with the AI significantly improves average human performance in our task. However, there remains dispersion in human performance when working with AI, with 68% of treated subjects still performing worse than if they had followed the AI recommendations wholesale. Finally, there is sizeable dispersion in humans’ net confidence when working alone, with 79.5% of humans over-confident in their own ability, and with individual confidence exceeding accuracy by 10.6 percentage points on average.",
+          "page": 15
+        },
+        {
+          "outcome": "Rate of copying the AI's number exactly",
+          "metric": "percent of rounds in which the reported probability matched the AI recommendation within a percentage point",
+          "comparison": "Rounds with AI shown vs rounds without",
+          "effect": "6% with AI vs 2% without AI",
+          "se_or_ci": null,
+          "p_value": null,
+          "n": null,
+          "is_headline": false,
+          "quote": "Subjects repeat the AI recommendation exactly (i.e., within a percentage point) 6% of the time with AI and 2% of the time without AI.",
+          "page": 15
+        },
+        {
+          "outcome": "Direction of miscalibration penalty, split by whether the AI's prediction was ex post correct",
+          "metric": "regression with net confidence in place of calibration, disaggregated by AI correctness (Appendix Table 4, not included in this PDF)",
+          "comparison": "Less-confident vs more-confident participants, on images where the AI was ex post incorrect vs correct",
+          "effect": "Less confident participants relatively more disadvantaged on images where the AI is ex post incorrect; more confident participants more disadvantaged where the AI is ex post correct. Numeric coefficients are in Appendix Table 4, which is not part of this file.",
+          "se_or_ci": null,
+          "p_value": null,
+          "n": 732,
+          "is_headline": false,
+          "quote": "We find that the less confident are relatively more disadvantaged for images where the AI is ex post incorrect, whereas the more confident are more disadvantaged for images where the AI is ex post correct.",
+          "page": 18
+        }
+      ],
+      "evidence_fields": {
+        "knowledge_education": "The work is visual judgment of a stranger's age from a single photograph, converted into a probability. The domain is everyday perception rather than any occupational or academic field: participants were general Prolific panel members, U.S. residents aged 18+, recruited with no schooling, occupational or expertise screen, and the authors selected the task on the grounds that it originates from a real-world setting (guessing whether someone is under or over 21, as in liquor sales) and that people judge ages in daily life. Scaffolding supplied before the incentivized rounds: several pages of written instructions describing the round structure and payment; the base-rate fact that exactly half the 160 images were of people under 21 and half over 21 and that all photos date from 2010-2014; four unincentivized practice rounds (with no feedback on correctness); a two-question attention check; and, for the treated group from block 2 onward, a statement that the AI Assistant was better than the average human but not as good as the best human, that its predictions were calibrated, and an optional on-demand explanation of what calibration means. What a participant still had to bring after that: the perceptual judgment itself, and the numeracy to express a degree of belief as a number between 0 and 100 on a slider, since the incentive scheme rewarded honest graded probabilities rather than a yes/no call. No training in probability, no worked examples of correct answers, and no detail on the binarized scoring rule were given; participants were told only that honest reporting maximized their chance of the bonus.",
+        "goal_path_specification": "The objective was stated exactly and identically in every round: report the probability that the pictured person was over 21 years old when the photo was taken. There is one objectively correct side per image, fixed by the photographed person's recorded age (images of 16-19-year-olds and 23-26-year-olds only; borderline 20-22 cases were deliberately excluded), so there is a defined right answer, though the response is a graded 0-100 probability rather than a binary choice. There is no route to discover and no method to select: no search, no intermediate steps, no plan spanning rounds. The done-state is unambiguous and externally imposed - a submitted slider value per round, 160 rounds, with a 60-second cap per round and no ability to return to a previous round. The only latitude a participant has is how far from 50 to place the slider, and, in treated rounds, how much weight to give the AI Assistant's percentage relative to their own impression; the authors' framing states the AI beats the average human but not the best, so deferring wholesale and ignoring the AI entirely are both available and both potentially costly. A participant cannot commit to a wrong route that spoils the whole session: each round is scored on its own, one round is drawn at random for payment, and an error on one image does not propagate to any other.",
+        "interdependence": "The work is one homogeneous unit repeated 160 times: look at a face, move a slider, submit. There are no parts of different kinds, no components that must be assembled, and no ordering constraints beyond the block structure imposed by the experimenters (eight blocks of 20, with optional pauses between blocks to limit fatigue, and for the treated group AI shown in blocks 2, 3, 5 and 8 only). Feedback while working is essentially absent by design: participants received no feedback about their choices or the true age during the four practice rounds and none during the 160 incentivized rounds, and results pages appeared only at the very end of the session. There is no counterpart, no collaborator, no test to rerun, and no visible intermediate output that would reveal whether a judgment was right. Consequently an early mistake never surfaces during the work - a participant who is systematically mis-reading apparent age, or systematically over-stating their confidence, has no signal to correct against and will simply repeat the error across rounds. The only new information arriving mid-session is the AI Assistant's percentage in treated rounds, which is an input to the judgment rather than a correction of it: it is shown before the participant answers and is never confirmed or disconfirmed afterwards. Each round is scored independently, and the analysis aggregates within-person accuracy and confidence across blocks.",
+        "resources_context": "Almost nothing beyond the screen in front of the participant. Everything needed was handed to them: the photograph, the fixed 50/50 base rate, the 2010-2014 date range, the instructions, the practice rounds, and the 0-100 slider. There were no documents to search, no data sources, no codebase, no specialist software, no reference materials, and no firm-specific or study-specific background knowledge that had to be acquired elsewhere; the study was run remotely on Prolific, so nothing about a particular workplace or client mattered. Participants brought only their own everyday familiarity with how faces of teenagers and young adults look, and their own sense of how reliable that judgment is - the latter being precisely what the study measures as calibration. Internet access was not part of the design and could not help, since the photographs are unlabeled crops from the IMDB-WIKI dataset and each round was capped at 60 seconds with the researchers noting the limit was chosen partly so that participants would not set the study aside for other tasks. The AI Assistant's confidence score is the experimental treatment and is not counted here as a resource. Two ancillary instruments were administered after the main task and required nothing external either: 14 Raven's Progressive Matrices items (abstract pattern completion, incentivized with a $1 bonus on one randomly drawn item) used to construct the IQ covariate, and a short self-report survey on experience and fatigue."
+      },
+      "extraction_confidence": "high",
+      "extraction_notes": "The PDF in this workspace is the 24-page NBER working paper and ends with the reference list; the Appendix it repeatedly points to (screenshots of the decision screen with and without AI predictions, the pilot details, summary-statistics Table 2, demographic-controls Table 3, net-confidence Table 4, and the ORIV and alternative-measure robustness checks in A.1-A.4) is not included in this file. As a result no participant-facing instrument text exists in the source: the entries in verbatim_instructions are verbatim sentences from the paper's own Experimental Design section reporting what participants were shown and told, not screen text copied from the instrument. Figures 1, 2 and 3 are raster images with no extractable text, so the Figure 2 subgroup treatment effects are recorded only as the text's characterization ('nearly 10 percentage points') and the Figure 3 IQR values come from the body text on page 20 rather than the figure. Quotes are copied from the PDF text layer with encoding artifacts repaired to the characters they clearly stand for (fi/ff ligatures rendered as garbage, and the multiplication sign in Table 1); no wording was changed. Pages are PDF-sequential (page 1 = NBER cover sheet). Only one task record is emitted: the 160-round age-classification task. The 14 Raven's Progressive Matrices items and the closing feedback survey are administered to all participants after the main task, carry no treatment and no reported outcome of their own (Raven's enters the analysis only as the IQ covariate in Table 1 column 4), so they are documented inside this record rather than split off as separate tasks. Design note for anyone reading the results: AI assistance was randomized between participants (493 treated, 239 control) but delivered within-participant in blocks 2, 3, 5 and 8, with the untreated blocks used to estimate each person's baseline ability and calibration; skill measures are standardized within session. 275 of 117,120 subject-rounds hit the 60-second limit and were dropped, leaving 116,845 responses."
+    }
+  ]
+}

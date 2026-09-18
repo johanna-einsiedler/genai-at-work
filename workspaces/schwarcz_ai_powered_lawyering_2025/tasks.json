@@ -1,0 +1,194 @@
+[
+  {
+    "task_id": "schwarcz_ai_powered_lawyering_2025__draft_client_email",
+    "task_name": "Draft an email for a client",
+    "slug": "schwarcz_ai_powered_lawyering_2025",
+    "paper_short": "Schwarcz et al. (2025), AI-Powered Lawyering",
+    "task_summary": "Upper-level law students, working alone and remotely for at most 60 minutes, had to identify the precedents governing a client's situation and write a client-facing email explaining them in plain language for a non-lawyer.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The Knowledge & education field states the task 'Requires US law school doctrinal training at upper-level (2L/3L/LL.M.) standard: the participant had to be able to locate and read the precedents governing the client's question, extract their holdings, and judge which of them apply to the facts given,' plus 'the professional convention of client correspondence.' The only scaffolding was three 20-30 minute videos about the AI tools; the extraction is explicit that 'This scaffolding concerned the tools, not the law' and that after it 'the participant still had to bring the doctrine itself, the case-reading skill, and the judgement about which authorities matter.' Graduate professional legal training is far above second-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The Goal & path field records that 'The objective, the document type and the audience were fixed by the assignment - explain the relevant precedents to a non-lawyer client by email - so the target output form was not something the participant had to invent,' and the authors describe the underlying material as 'a relatively straightforward set of legal precedents.' The route is the standard, readily-found one for a trained lawyer: research the client's question, find the controlling cases, translate them. The openness the field identifies is in wording and structure ('Many wordings and structures could count as a correct answer'), which is variation in expression against a rubric rather than an undiscovered route. Per the D2 trap, holistic/rubric grading of a concrete deliverable is not sufficient for Yes.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The Interdependence field describes a research step feeding a writing step - 'finding and reading the governing precedents, deciding which are material, then re-expressing them for a lay reader' - which is close to the 'A before B' trivial decomposition the rubric excludes. Feedback is genuinely absent (no counterpart, no rerunnable check, grades withheld), which supports coupling, but the second leg fails: the deliverable is one short email produced in at most 60 minutes, so an upstream misjudgement about which precedent governs is cheap to unwind - the writing built on it is a few paragraphs, not a structure that must be partially restarted. Errors stay local and bounded.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "The Resources & context field says only 'the client's fact pattern and the assignment text' were handed over, while the participant had to supply 'the legal authorities themselves, which had to be located and verified,' with 'no client available to answer questions about the facts and no firm precedent file.' The extraction also notes this was one of the four tasks 'designed as research-oriented tasks for which retrieval of legal source materials was expected to matter.' Locating and verifying case law in legal databases is a specialist source outside the handed materials. The AI tool itself is the treatment and is not counted.",
+        "confidence": "medium"
+      }
+    },
+    "classification": {"yes_count": 2, "label": "Simple"},
+    "scoring_notes": "Two close calls. D2: the field notes a real failure mode (fixing on the wrong line of authority loses Accuracy points 'with no chance to recover'), but the objective, deliverable and audience are all fixed and the authors call the precedents 'relatively straightforward,' so the route is readily inferable - scored No. D3: had it gone Yes the task would be Complex; it was scored No because the short 60-minute email makes an upstream error cheap to unwind, notwithstanding the total absence of mid-task feedback. The literal instrument (Appendix B) is not in the extracted PDF, so all task content comes from the authors' one-sentence descriptions; confidence lowered accordingly on the two contested dimensions.",
+    "extraction_confidence": "medium"
+  },
+  {
+    "task_id": "schwarcz_ai_powered_lawyering_2025__draft_legal_memo",
+    "task_name": "Draft a legal memo for a partner",
+    "slug": "schwarcz_ai_powered_lawyering_2025",
+    "paper_short": "Schwarcz et al. (2025), AI-Powered Lawyering",
+    "task_summary": "Over a maximum of 240 minutes, participants had to research a contract-interpretation question, compare competing case law across jurisdictions, apply it to the insurance policy language and facts, and write an internal memorandum for a partner.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The field requires 'upper-level US law school doctrinal training plus specific competence in contract interpretation and, on the evidence of the grading rubric, insurance policy language,' including recognising 'that authority differs across jurisdictions and that the jurisdictions therefore have to be sorted and weighed rather than pooled,' plus the internal-memorandum convention. Scaffolding was tool training only; 'What remained with the participant was the doctrine, the research strategy, and the judgement about which of the competing authorities should govern.' Well above second-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The field states that while the deliverable and audience were fixed, 'How to get there was not: the participant had to decide which jurisdictions' case law to collect, how to characterise a split, which reading of the policy language to adopt, and how to present a recommendation.' It records both openness ('There is no single right answer') and a concrete failure from a wrong route: a participant 'researching the wrong doctrinal frame, missing a competing jurisdiction, or resolving the ambiguity without noticing the contrary line of cases - would produce a coherent memo that still failed.' It also notes participants 'could spend so long floundering in the research stage that too little time was left to write.' That is a route that is genuinely hard to discover, with a wrong commitment causing failure.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "Yes",
+        "reasoning": "The field lists 'distinct stages of different kinds: reading the contract language, searching for and reading authority in more than one jurisdiction, resolving the conflict between them, then structuring and writing a memo' - not repeated homogeneous units and not mere sequencing. On error detection it is explicit: 'A wrong research frame chosen in the first hour could not be detected by anything in the task itself,' with 'no counterpart... no automated check to re-run, and no visible score while working' and grades withheld until after the experiment. Cost of unwinding is high: this is the longest task at 240 minutes, 'the one where the research stage and the writing stage compete most directly for time,' so a frame discovered to be wrong late forces a partial restart of research with no time left to write.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "Only 'the assignment, the underlying facts and the contract/policy language at issue' were handed over; the participant had to supply 'all case law across the relevant jurisdictions, which had to be searched for, read and checked,' with 'No partner... available to answer questions and no research memo bank.' Searching and synthesising multi-jurisdiction case law is exactly the corpus-search / specialist-source case in the rubric. The AI tool is excluded as the treatment.",
+        "confidence": "high"
+      }
+    },
+    "classification": {"yes_count": 4, "label": "Complex"},
+    "scoring_notes": "No close calls; all four dimensions are directly supported by the extraction's own fields. The one caveat is that the literal instrument is unavailable (Appendix B not in the PDF), so the multi-jurisdiction and insurance-policy content is known only from the authors' description on p. 5 and their characterisation of the Accuracy rubric - but that description is specific enough to score from.",
+    "extraction_confidence": "medium"
+  },
+  {
+    "task_id": "schwarcz_ai_powered_lawyering_2025__analyze_complaint",
+    "task_name": "Analyze a complaint and draft a written analysis",
+    "slug": "schwarcz_ai_powered_lawyering_2025",
+    "paper_short": "Schwarcz et al. (2025), AI-Powered Lawyering",
+    "task_summary": "Given a complaint supplied by the researchers, participants had 120 minutes to identify its key features, test the allegations against the elements of the claim, weigh legal and non-legal considerations, and write up a recommended response strategy.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The field requires 'upper-level US law school training in civil procedure and in the substantive law of the claim pleaded: the participant had to know the elements of the cause of action well enough to test each one against the allegations, to recognise procedural postures and available responses.' Supplying the complaint lowered the search burden but not the doctrinal bar - 'The participant still had to supply the doctrinal framework against which the complaint is read.' Graduate legal training, above second-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The field records that beyond the concrete starting document 'the route had to be worked out: which of the allegations matter, which elements are vulnerable, whether to attack the pleading or answer it, and which non-legal considerations should shape the recommendation,' and states plainly that 'There is no single right answer to the strategy question.' It also names the wrong-route failure the rubric asks for: a participant could commit to 'misreading which claim is actually pleaded, or building a response around a defence the allegations foreclose - and would not learn of it during the work.' Formulating a litigation response strategy across legal and non-legal factors is the kind of objective where many approaches are defensible and a wrong commitment causes failure.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The parts are of somewhat different kinds ('close reading of a long adversary document, element-by-element legal evaluation, weighing of non-legal considerations, and then the writing'), and mid-task feedback is absent. But the correction leg is much weaker here than in the research tasks: the key source material sits in front of the participant - the extraction stresses this is 'the one task on which the researchers note they directly provided the key source material to all participants' - so a misread is checkable by re-reading the complaint rather than being undetectable. The field also notes 'The element analysis has a repetitive quality - each element checked against the allegations,' which is closer to homogeneous units whose errors stay local. Within a bounded 120-minute analysis of a supplied document, an early error is neither hard to spot nor expensive to unwind.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The Resources & context field is explicit that 'the complaint itself, described by the authors as the key source material for this task,' was handed over with the assignment, and that 'the search burden here was inside a supplied document rather than out in the case law.' This was not one of the four tasks the authors designed as research-oriented. What the participant supplied - the governing law and procedural rules - is their trained general legal knowledge, already scored under D1, rather than a corpus to search, a specialist data source, or firm-specific tacit knowledge. A single complaint, even a long one, is 'a few materials sitting directly in front of the participant.'",
+        "confidence": "medium"
+      }
+    },
+    "classification": {"yes_count": 2, "label": "Simple"},
+    "scoring_notes": "D2 was the closest call: the bounded, concrete starting point (a supplied complaint with a determinate set of elements to engage) pulls toward No, but the explicit 'no single right answer to the strategy question' plus a named wrong-route failure mode tipped it to Yes. The label is robust to that call - the task is Simple either way, since D3 and D4 are both No. D4 turns on the researchers' own statement that the key source material was provided; if in practice participants also had to research the substantive claim externally, D4 could flip and the task would become Complex, but the extraction gives no evidence of that and says the opposite.",
+    "extraction_confidence": "medium"
+  },
+  {
+    "task_id": "schwarcz_ai_powered_lawyering_2025__draft_nda",
+    "task_name": "Draft a nondisclosure agreement for a client",
+    "slug": "schwarcz_ai_powered_lawyering_2025",
+    "paper_short": "Schwarcz et al. (2025), AI-Powered Lawyering",
+    "task_summary": "Participants had up to 180 minutes to adapt a researcher-supplied NDA template to a new client's factual context, altering the provisions the new parties and purpose required.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The field requires 'familiarity with transactional contract drafting: how NDA provisions operate (definition of confidential information, permitted disclosures, term, remedies), what has to change when a template is moved to a different party and purpose, and the conventions of contract language.' The extraction adds that 'transactional drafting receives less emphasis in typical law school training than litigation work, so this was the task furthest from the participants' coursework' - i.e. specialised even relative to a graduate legal cohort. The template supplied structure and operative language, but what remained was 'the judgement about which clauses the new context makes wrong, inadequate or unnecessary,' which is still specialist professional knowledge well beyond first-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The field is unambiguous: 'the path was largely laid out by the supplied template: the participant knew the document to produce and had a working starting draft, so the work was located in identifying and making the changes the new context demands rather than in discovering how to proceed.' The authors themselves state that supplying the template 'left participants less discretion in drafting and that the task required only modest factual customization.' The field also rules out the wrong-route failure mode: 'There is a bounded set of edits a correct answer makes; failure modes are omission... rather than committing to a wrong overall route.' Corroborating behavioural evidence: the control group used only 0.54 of the allotted time, the lowest share of the six tasks.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The field describes exactly the homogeneous-units case the rubric puts under No: 'The work is close to one repeated kind of unit: reading through a template clause by clause and deciding for each whether it needs changing. It does not split into stages of different kinds the way the research-and-write tasks do - there is no separate research phase feeding a drafting phase.' An error in one clause stays in that clause. The first leg of the dimension (genuinely different kinds of subtask) fails outright, so the absence of feedback does not matter.",
+        "confidence": "high"
+      },
+      "resources_context": {
+        "score": "No",
+        "reasoning": "The field records that both the NDA template and the client's factual context were handed over, and that 'No outside legal research was structurally required, which distinguishes this from the four tasks the authors designed as research-oriented.' What the participant supplied - transactional drafting judgement - is professional knowledge already scored under D1, not a corpus, specialist data source, or firm-specific tacit knowledge. This is the rubric's self-contained case: a few materials directly in front of the participant suffice.",
+        "confidence": "high"
+      }
+    },
+    "classification": {"yes_count": 1, "label": "Simple"},
+    "scoring_notes": "No close calls; this is the clearest Simple of the six, and the extraction's own fields (supplied template, 'modest factual customization,' clause-by-clause repeated units, no research required) point the same way on D2, D3 and D4. The only tension is that D1 is Yes on knowledge the extraction says was furthest from participants' coursework, which is a knowledge-depth point and does not bear on the other three dimensions.",
+    "extraction_confidence": "medium"
+  },
+  {
+    "task_id": "schwarcz_ai_powered_lawyering_2025__draft_motion_to_consolidate",
+    "task_name": "Draft a motion to consolidate",
+    "slug": "schwarcz_ai_powered_lawyering_2025",
+    "paper_short": "Schwarcz et al. (2025), AI-Powered Lawyering",
+    "task_summary": "In up to 150 minutes participants had to work out the grounds for consolidation on given case facts, find supporting authority, and cast the argument into a motion meeting a court's formal filing requirements.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The field requires 'upper-level US law school training in civil procedure - the standard for consolidation, what makes actions share common questions, and the discretion a court exercises - together with knowledge of motion practice: caption, statement of facts, argument, prayer for relief, certifications, and the local formal requirements a filing must satisfy.' It notes 'No model motion or form book is mentioned as being supplied, so the participant had to bring or find both the procedural standard and the filing conventions.' Specialised professional procedural knowledge, above second-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "No",
+        "reasoning": "The field states 'The objective and the deliverable were fixed - a motion to consolidate that a court would accept - and the form is heavily conventionalised, so a participant who knows motion practice has much of the route determined for them.' The open element is only 'the argument: the participant had to work out on the facts why consolidation is warranted and marshal authority for it' - but the consolidation standard is a defined legal test, so the route (state the standard, show common questions of law or fact, address efficiency and prejudice) is readily inferable. The field's remaining point, that 'Two distinct standards of success apply at once... and a submission can satisfy one while failing the other,' is a statement about how a submission is judged, not about difficulty of discovering the route; the rubric warns that grading properties do not by themselves establish openness.",
+        "confidence": "medium"
+      },
+      "interdependence": {
+        "score": "No",
+        "reasoning": "The field does identify 'two parts of different kinds bolted together: developing and supporting a procedural argument, and executing a formal document to a court's specification,' so the first leg is arguably met. The second leg is not. 'The formal part is largely a checklist of conventions' - a participant can check it against a known specification, and a defect (a missing certification, a wrong caption) is a local patch that does not corrupt the argument; conversely a weak argument does not invalidate the form. The parts sit alongside each other rather than one feeding the other, so no early error propagates or forces a partial restart. Per the rubric's trivial-decomposition rule, 'bolted together' is not interdependence, and the absent external feedback ('No clerk, court or opposing counsel returned any signal') cannot carry the dimension on its own.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "Only 'the case facts and the assignment' were handed over. The participant had to supply 'the procedural authority for consolidation, any local rules or formal requirements the motion had to meet, and the structural conventions of a motion.' Local court rules and filing conventions are precisely the rubric's 'specialist data sources' and 'substantial context-specific... procedural' knowledge that must be brought or supplied to a model, and the extraction confirms this was one of the four tasks 'designed as research-oriented tasks for which retrieval of legal source materials was expected to matter.'",
+        "confidence": "high"
+      }
+    },
+    "classification": {"yes_count": 2, "label": "Simple"},
+    "scoring_notes": "D3 is the close call and the one that decides the label: a Yes would make this Complex at 3/4. It was scored No because, although the argument and the formal-compliance work are of different kinds, the extraction describes the formal half as 'largely a checklist of conventions' checkable against a known standard, and neither half's errors propagate into the other or force a partial restart. The extraction's D3 field spends most of its length on the absence of external feedback, which is shared boilerplate across all six tasks and cannot on its own satisfy the dimension's first leg. D2 is secondarily close: 'two distinct standards of success' reads as openness but is a grading property the rubric tells us to discount.",
+    "extraction_confidence": "medium"
+  },
+  {
+    "task_id": "schwarcz_ai_powered_lawyering_2025__draft_persuasive_letter",
+    "task_name": "Draft a persuasive letter on enforceability of a covenant not to compete",
+    "slug": "schwarcz_ai_powered_lawyering_2025",
+    "paper_short": "Schwarcz et al. (2025), AI-Powered Lawyering",
+    "task_summary": "In up to 150 minutes participants had to research the law on restrictive covenants as it bore on a given non-compete, weigh the competing arguments on each side, and take and defend a position on enforceability in a persuasive letter akin to a legal opinion.",
+    "dimensions": {
+      "knowledge_education": {
+        "score": "Yes",
+        "reasoning": "The field requires 'upper-level US law school training in contract law and specifically in the doctrine governing restrictive covenants - reasonableness of scope, duration and geography, the protectable interest requirement, consideration, and the jurisdiction-dependent treatment of such clauses including whether a court will reform or refuse to enforce them,' plus 'persuasive legal writing that still reads as an opinion.' Scaffolding was tool-only; 'the participant had to bring the doctrine, the research, and the sense of which arguments are strong enough to lead with.' Clearly above second-year undergraduate.",
+        "confidence": "high"
+      },
+      "goal_path_specification": {
+        "score": "Yes",
+        "reasoning": "The field states 'the answer was genuinely contestable and the participant had to reach a position rather than report one,' requiring them to decide 'which factors the governing jurisdiction weighs, finding the authority, assessing the arguments available to both sides, and then choosing how much of the opposing case to concede.' It records both legs of the rubric's Yes: 'Multiple defensible positions exist' and a wrong route that fails - 'a participant who researched the wrong jurisdiction's standard, or built the letter on a factor that does not control, could write a fluent document that fails on the merits.' The end-state is clear but the route to it is undiscovered.",
+        "confidence": "high"
+      },
+      "interdependence": {
+        "score": "Yes",
+        "reasoning": "The field names parts of genuinely different kinds - 'doctrinal research, a two-sided assessment weighing competing arguments against each other, and then persuasive drafting that has to absorb that assessment without reading as a memo' - and rules out the homogeneous-units alternative: 'The middle part is comparative rather than additive - each argument has to be scored against its counter - so it cannot be produced in independent chunks.' The error leg is also met: a wrong jurisdictional standard or a non-controlling lead factor is chosen upstream, is undetectable during the work (no counterpart, no rerunnable check, grades withheld, and 'No opposing counsel pushed back and no recipient responded, so the persuasive effect of the letter was never tested'), and propagates into the letter's whole argumentative architecture - the position taken determines what is conceded and what is led with, so discovering it late means rebuilding the document rather than patching a paragraph.",
+        "confidence": "medium"
+      },
+      "resources_context": {
+        "score": "Yes",
+        "reasoning": "Handed over were only 'the covenant not to compete and the surrounding facts, with the assignment.' The participant had to supply 'the governing law on restrictive covenants in the relevant jurisdiction, which had to be researched and verified, and the judgement about relative argument strength.' Non-compete enforceability is heavily jurisdiction-dependent, so this is substantial external case-law search in specialist sources, not a self-contained packet; the extraction confirms it was one of the four research-oriented tasks. The AI tool is the treatment and is not counted as a resource.",
+        "confidence": "high"
+      }
+    },
+    "classification": {"yes_count": 4, "label": "Complex"},
+    "scoring_notes": "D3 is the one call worth flagging, though the label is robust to it (the task is Complex at 3/4 even if D3 flipped). It was scored Yes on the strength of the extraction's specific, non-boilerplate observation that the comparative assessment 'cannot be produced in independent chunks' and that an upstream jurisdictional or controlling-factor error yields 'a fluent document that fails on the merits' - i.e. an error that is invisible precisely because the downstream work looks fine. Distinguishing note for consistency: the same absence-of-feedback boilerplate appears in all six tasks and was not treated as sufficient anywhere; D3 turned on whether the upstream error was expensive to unwind, which it is here (150 minutes, position-dependent document structure) and is not for the short client email or the template-driven NDA.",
+    "extraction_confidence": "medium"
+  }
+]

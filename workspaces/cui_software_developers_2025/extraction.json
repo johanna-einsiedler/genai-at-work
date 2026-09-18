@@ -1,0 +1,399 @@
+{
+  "slug": "cui_software_developers_2025",
+  "paper": {
+    "short": "Cui et al. (2025), Generative AI and High-Skilled Work: Software Developers",
+    "authors": "Kevin Zheyuan Cui, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, Tobias Salz",
+    "year": 2025,
+    "venue_or_series": "Working paper, August 2025 (\"The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers\"); post-registered as AEA RCT Registry AEARCTR-0014530",
+    "study_type": "field experiment",
+    "n_participants": 4867
+  },
+  "na_reason": null,
+  "tasks": [
+    {
+      "task_id": "cui_software_developers_2025__on_the_job_software_development",
+      "task_name": "Ordinary on-the-job software development (pull requests in the employer's production codebase)",
+      "task_literal": {
+        "verbatim_instructions": [
+          {
+            "quote": "We would like to invite you to use Github Copilot for your day to day work as part of our Copilot research project with Office of Chief Economist. Dogfooding is an important step to ensure we are using our own product and providing feedback to the Copilot team. This is a key step for us to make Copilot better for all developers.",
+            "page": 34
+          },
+          {
+            "quote": "Please visit: <link to onboarding experience> to learn more. If you agree to take part in this study you must first consent to participation, fill out the onboarding form and review the usage guideline. After submitting your onboard form, your account will be manually activated within 3 days and you will get a welcome email with installation instructions.",
+            "page": 34
+          },
+          {
+            "quote": "Thanks for your interest in Copilot. Your division is participating in an internal controlled research study. Your team was randomly selected to not yet receive Copilot access. As the study concludes, you will be notified that Copilot is now available for your use.",
+            "page": 34
+          },
+          {
+            "quote": "Beyond this email, treated participants received no speciﬁc instructions regarding their workload or workﬂow to ensure they used GitHub Copilot in their natural work environment.",
+            "page": 5
+          },
+          {
+            "quote": "They also participated in a training session, which explained what GitHub Copilot is, how to use it, and its potential beneﬁts.",
+            "page": 6
+          },
+          {
+            "quote": "This was an online training session with voluntary participation. The participants attended an online call and received instructions about what Copilot is, how to install it, how to use it, and the advantages and disadvantages of using the tool.",
+            "page": 6
+          }
+        ],
+        "description": "The researchers assigned no task. Employed software developers at three companies continued their normal paid work over experiment windows of two to eight months, while a randomly selected subset was given access to GitHub Copilot (an in-IDE code-completion assistant). A participant's work consisted of picking up whatever the employer's ordinary process assigned — feature work, maintenance, bug fixes, client deliverables, firmware or factory-automation code depending on the firm — writing and editing code inside a large existing proprietary codebase, committing incremental changes to version control, compiling/building the code to check it, and eventually opening a pull request. The pull request is the unit of completed work: it triggers automated builds and tests, is reviewed and commented on by peers or a more senior developer (at Microsoft at least one approval is required; at Accenture multiple review and validation stages are required because the code lands in a client's live codebase), and if it passes, it is merged into the main project. Treated participants received one email inviting them to use Copilot for their day-to-day work and, at Accenture, an optional online training session about the tool; no instructions were given about the work itself. Nothing was submitted to the researchers: outcomes were measured from GitHub telemetry at the developer-week level.",
+        "who": "4,867 professional software developers employed at three firms: 1,746 at Microsoft (1,521 after cleaning), primarily US-based, engineers and program managers ranging from entry-level to managers, working on first-party products and cloud services; 320 at Accenture (316 after cleaning) in Southeast Asian offices, staffed on external client engagements across banking, insurance, telecommunications and public services; and 3,054 (3,030 after cleaning) at an anonymous Fortune 100 electronics manufacturer, described as firmware developers, factory-automation engineers and integration engineers. Recruitment was not by panel or advertisement: participants were the firms' own employees, enrolled by their employer as part of business-as-usual experiments.",
+        "n": 4867,
+        "time_allotted": "No per-task time limit. Experiment windows: Microsoft Sept 2022-Apr 2023 (eight months), Accenture Jul 2023-Dec 2023 (five months), Anonymous Company Sept/Oct 2023 (six-week staggered rollout); outcomes observed weekly over longer sample periods.",
+        "deliverable": "Pull requests merged into the employer's codebase (the paper's 'unit of work'), plus the intermediate artifacts of commits and successful builds. Nothing was handed to the researchers; all outputs are the firm's own code artifacts observed through GitHub.",
+        "graded_how": "By the employer's normal code-review and build machinery, not by the researchers: automated builds and tests must pass branch policies, then peers or supervisors review the pull request, leave comments and approve or decline it (Microsoft requires at least one approval; Accenture requires multiple review and validation stages). The researchers measured counts (pull requests, commits, builds) and quality proxies derived from that process (approval rate, any approver, comments received, merge conflicts, hours to completion, build success rate).",
+        "setting": "on the job"
+      },
+      "results": [
+        {
+          "outcome": "Completed pull requests (the paper's measure of completed tasks)",
+          "metric": "% change relative to pre-treatment control mean, developer-week",
+          "comparison": "Copilot adopters vs non-adopters, weighted-IV (LATE), pooled across the three experiments",
+          "effect": "+26.08%",
+          "se_or_ci": "SE 10.3%",
+          "p_value": "significant at 5% (**)",
+          "n": "4,867 developers (analysis samples 1,521 + 316 + 3,030)",
+          "is_headline": true,
+          "quote": "on average, the number of weekly pull requests made by developers increases by 26.08% (SE: 10.3%), the number of weekly commits increases by 13.55% (SE: 10.0%)",
+          "page": 12
+        },
+        {
+          "outcome": "Commits",
+          "metric": "% change vs pre-treatment control mean, developer-week",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, pooled",
+          "effect": "+13.55%",
+          "se_or_ci": "SE 10.0%",
+          "p_value": "not significant at 10%",
+          "n": null,
+          "is_headline": true,
+          "quote": "Commits 7.03*** 18.32 12.85 -4.48 - - 7.25*** 13.55",
+          "page": 12
+        },
+        {
+          "outcome": "Builds (code compilations)",
+          "metric": "% change vs pre-treatment control mean, developer-week",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, pooled",
+          "effect": "+38.38%",
+          "se_or_ci": "SE 12.55%",
+          "p_value": "significant at 1% (***)",
+          "n": null,
+          "is_headline": true,
+          "quote": "the number of weekly builds increases by 38.38% (SE: 12.55%).",
+          "page": 13
+        },
+        {
+          "outcome": "Build success rate",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, pooled",
+          "effect": "-5.53%",
+          "se_or_ci": "SE 3.64%",
+          "p_value": "not significant at 10%",
+          "n": null,
+          "is_headline": false,
+          "quote": "Build Success -0.65 -1.34 -20.72*** -17.40** - - -1.13 -5.53",
+          "page": 12
+        },
+        {
+          "outcome": "Completed pull requests",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Copilot adopters vs non-adopters, difference-in-differences (non-experimental), pooled",
+          "effect": "+6.24%",
+          "se_or_ci": "SE 1.72%",
+          "p_value": "significant at 1% (***)",
+          "n": null,
+          "is_headline": false,
+          "quote": "Pull Requests 7.63*** 27.38** 52.65*** 17.94 1.70 54.03 6.24*** 26.08**",
+          "page": 12
+        },
+        {
+          "outcome": "Completed pull requests, Microsoft experiment",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, Microsoft only",
+          "effect": "+27.38%",
+          "se_or_ci": "SE 12.88%",
+          "p_value": "significant at 5% (**)",
+          "n": "1,521 developers",
+          "is_headline": false,
+          "quote": "Pull Requests 7.63*** 27.38** 52.65*** 17.94 1.70 54.03 6.24*** 26.08**",
+          "page": 12
+        },
+        {
+          "outcome": "Completed pull requests, Accenture experiment",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, Accenture only",
+          "effect": "+17.94%",
+          "se_or_ci": "SE 18.72%",
+          "p_value": "not significant at 10%",
+          "n": "316 developers",
+          "is_headline": false,
+          "quote": "Pull Requests 7.63*** 27.38** 52.65*** 17.94 1.70 54.03 6.24*** 26.08**",
+          "page": 12
+        },
+        {
+          "outcome": "Completed pull requests, Anonymous Company experiment",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, Anonymous Company only (randomized staggered rollout)",
+          "effect": "+54.03%",
+          "se_or_ci": "SE 42.63%",
+          "p_value": "not significant at 10%",
+          "n": "3,030 developers",
+          "is_headline": false,
+          "quote": "Pull Requests 7.63*** 27.38** 52.65*** 17.94 1.70 54.03 6.24*** 26.08**",
+          "page": 12
+        },
+        {
+          "outcome": "Builds, Accenture experiment",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, Accenture only",
+          "effect": "+92.40%",
+          "se_or_ci": "SE 26.78%",
+          "p_value": "significant at 1% (***)",
+          "n": "316 developers",
+          "is_headline": false,
+          "quote": "Builds 7.11*** 23.19 39.66*** 92.40*** - - 8.23*** 38.38***",
+          "page": 12
+        },
+        {
+          "outcome": "Build success rate, Accenture experiment",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, Accenture only",
+          "effect": "-17.40%",
+          "se_or_ci": "SE 7.12%",
+          "p_value": "significant at 5% (**)",
+          "n": "316 developers",
+          "is_headline": false,
+          "quote": "Build Success -0.65 -1.34 -20.72*** -17.40** - - -1.13 -5.53",
+          "page": 12
+        },
+        {
+          "outcome": "Pull request approval rate (share of reviewers who approved the PR) — code quality proxy, Microsoft",
+          "metric": "% change vs pre-treatment mean (mean 0.60)",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, Microsoft",
+          "effect": "+9.88%",
+          "se_or_ci": "SE 3.28%",
+          "p_value": "significant at 1% (***)",
+          "n": "Microsoft sample",
+          "is_headline": false,
+          "quote": "We ﬁnd that the approval rate of pull requests goes up by about 10%, suggesting that the code produced after adoption of Copilot is more likely to be merged into the main codebase, a positive signal of quality",
+          "page": 13
+        },
+        {
+          "outcome": "Pull request received at least one approver — code quality proxy, Microsoft",
+          "metric": "% change vs pre-treatment mean (mean 0.37)",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, Microsoft",
+          "effect": "+6.87%",
+          "se_or_ci": "SE 4.08%",
+          "p_value": "significant at 10% (*)",
+          "n": null,
+          "is_headline": false,
+          "quote": "Any Approver? 0.37 4.01** 17.83 6.87*",
+          "page": 14
+        },
+        {
+          "outcome": "Number of review comments received per pull request, Microsoft",
+          "metric": "% change vs pre-treatment mean (mean 0.92)",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, Microsoft",
+          "effect": "+22.65%",
+          "se_or_ci": "SE 28.07%",
+          "p_value": "not significant at 10%",
+          "n": null,
+          "is_headline": false,
+          "quote": "# Comments Received 0.92 11.98 120.34 22.65",
+          "page": 14
+        },
+        {
+          "outcome": "Merge conflicts per pull request, Microsoft",
+          "metric": "% change vs pre-treatment mean (mean 0.02)",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, Microsoft",
+          "effect": "+7.52%",
+          "se_or_ci": "SE 50.16%",
+          "p_value": "not significant at 10%",
+          "n": null,
+          "is_headline": false,
+          "quote": "# Conﬂicts 0.02 -3.05 -126.81 7.52",
+          "page": 14
+        },
+        {
+          "outcome": "Merge conflicts per file, Microsoft",
+          "metric": "% change vs pre-treatment mean (mean 0.01)",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, Microsoft",
+          "effect": "-9.50%",
+          "se_or_ci": "SE 23.92%",
+          "p_value": "not significant at 10%",
+          "n": null,
+          "is_headline": false,
+          "quote": "# Conﬂicts Per File 0.01 1.65 -31.40 -9.50",
+          "page": 14
+        },
+        {
+          "outcome": "Hours from pull request submission to merge, Microsoft",
+          "metric": "% change vs pre-treatment mean (mean 21.84 hours)",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, Microsoft",
+          "effect": "-7.02%",
+          "se_or_ci": "SE 25.27%",
+          "p_value": "not significant at 10%",
+          "n": null,
+          "is_headline": false,
+          "quote": "Hours To PR Completion 21.84 8.74 58.77 -7.02",
+          "page": 14
+        },
+        {
+          "outcome": "Output (pull requests, commits, builds) by developer tenure — heterogeneity, Microsoft",
+          "metric": "% change vs pre-treatment control mean, ranges across the three outcomes",
+          "comparison": "Short-tenure (below median tenure) vs long-tenure adopters, weighted IV",
+          "effect": "short tenure +27% to +39%; long tenure +8% to +13%",
+          "se_or_ci": null,
+          "p_value": "differences not statistically significant at conventional levels",
+          "n": "Microsoft sample",
+          "is_headline": true,
+          "quote": "short-tenure developers increase their output by 27% to 39% while long-tenure developers experience smaller gains of 8% to 13%",
+          "page": 19
+        },
+        {
+          "outcome": "Output (pull requests, commits, builds) by job level — heterogeneity, Microsoft",
+          "metric": "% change vs pre-treatment control mean, ranges across the three outcomes",
+          "comparison": "Junior-level vs senior-level adopters, weighted IV",
+          "effect": "junior +21% to +40%; senior +7% to +16%",
+          "se_or_ci": null,
+          "p_value": "differences not statistically significant at conventional levels",
+          "n": "Microsoft sample",
+          "is_headline": true,
+          "quote": "developers increase their output by 21% to 40% while senior developers have more marginal gains of 7% to 16%",
+          "page": 19
+        },
+        {
+          "outcome": "Output by pre-experiment productivity — heterogeneity, Microsoft",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Below-median vs above-median pre-experiment pull requests, weighted IV",
+          "effect": "directionally consistent with larger gains for less productive developers; no point estimates given in text",
+          "se_or_ci": null,
+          "p_value": "not significant",
+          "n": null,
+          "is_headline": false,
+          "quote": "The estimates for above- and below-median productivity developers are even noisier but directionally consistent.",
+          "page": 19
+        },
+        {
+          "outcome": "Copilot adoption by tenure, Microsoft",
+          "metric": "percentage points; cumulative adoption by end of sample",
+          "comparison": "Short-tenure vs long-tenure developers",
+          "effect": "+9.4 pp (81.6% vs 72.1%)",
+          "se_or_ci": "SE 2.2pp",
+          "p_value": null,
+          "n": "Microsoft sample",
+          "is_headline": false,
+          "quote": "likely to adopt Copilot by the end of our sample period (81.6% vs 72.1%)",
+          "page": 19
+        },
+        {
+          "outcome": "Copilot adoption by job level, Microsoft",
+          "metric": "percentage points; cumulative adoption by end of sample",
+          "comparison": "Junior vs senior developers",
+          "effect": "+4.7 pp (79.2% vs 74.4%)",
+          "se_or_ci": "SE 2.2pp",
+          "p_value": null,
+          "n": "Microsoft sample",
+          "is_headline": false,
+          "quote": "The same effect is at play for junior developers, who are 4.7pp (SE: 2.2pp) more likely to adopt (79.2% vs. 74.4%)",
+          "page": 19
+        },
+        {
+          "outcome": "Fraction of Copilot suggestions accepted, by tenure, Microsoft",
+          "metric": "% of suggestions accepted",
+          "comparison": "Higher-tenure vs lower-tenure adopters",
+          "effect": "higher tenure 4.3% (1.0pp) less likely to accept",
+          "se_or_ci": null,
+          "p_value": null,
+          "n": null,
+          "is_headline": false,
+          "quote": "higher-tenure developers are approximately 4.3% (or 1.0pp) less likely to accept Copilot’s code suggestions",
+          "page": 19
+        },
+        {
+          "outcome": "Fraction of Copilot suggestions accepted, by pre-experiment productivity, Microsoft",
+          "metric": "% of suggestions accepted",
+          "comparison": "Below-median vs above-median pre-experiment productivity",
+          "effect": "less productive developers accept significantly more",
+          "se_or_ci": null,
+          "p_value": "significant (per authors' text)",
+          "n": null,
+          "is_headline": false,
+          "quote": "developers who were less productive before the experiment are signiﬁcantly more likely to accept any given suggestion.",
+          "page": 19
+        },
+        {
+          "outcome": "Completed pull requests — intent to treat",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Assigned to treatment vs control (first 29 weeks Microsoft / 21 weeks Accenture), pooled",
+          "effect": "+4.66%",
+          "se_or_ci": "SE 3.56%",
+          "p_value": "not significant at 10%",
+          "n": null,
+          "is_headline": false,
+          "quote": "Pull Requests 3.91 22.19 9.41 18.65 4.66 20.16",
+          "page": 25
+        },
+        {
+          "outcome": "Builds — intent to treat",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Assigned to treatment vs control, pooled Microsoft + Accenture",
+          "effect": "+9.49%",
+          "se_or_ci": "SE 4.04%",
+          "p_value": "significant at 5% (**)",
+          "n": null,
+          "is_headline": false,
+          "quote": "Builds 5.09 28.89 56.45*** 111.90*** 9.49** 64.84***",
+          "page": 25
+        },
+        {
+          "outcome": "Completed pull requests, first three months after adoption vs later",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Short term (<3 months since adoption) vs long term (>=3 months), weighted IV",
+          "effect": "short term +32.39%; long term +31.51%",
+          "se_or_ci": "SE 18.39% / 22.17%",
+          "p_value": "short term significant at 10% (*)",
+          "n": null,
+          "is_headline": false,
+          "quote": "Pull Requests 2.16 10.55*** 32.39* 31.51",
+          "page": 27
+        },
+        {
+          "outcome": "Completed pull requests, abandoned first Accenture experiment",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, first Accenture experiment (imputed adoption)",
+          "effect": "-39.18%",
+          "se_or_ci": "SE 36.78%",
+          "p_value": "not significant",
+          "n": "204 developers",
+          "is_headline": false,
+          "quote": "we ﬁnd a negative and statistically insigniﬁcant point estimate of -39.18% (SE: 36.78%) on the number of completed pull requests.",
+          "page": 13
+        },
+        {
+          "outcome": "Pooled estimates including the abandoned first Accenture experiment",
+          "metric": "% change vs pre-treatment control mean",
+          "comparison": "Copilot adopters vs non-adopters, weighted IV, all four experiments",
+          "effect": "pull requests +21.34%; commits +15.39%; builds +37.03%",
+          "se_or_ci": "SE 9.92% / 9.69% / 12.22%",
+          "p_value": null,
+          "n": null,
+          "is_headline": false,
+          "quote": "the number of pull requests made by developers increases by 21.34% (SE: 9.92%), the number of commits increases by 15.39% (SE: 9.69%), and the number of builds increases by 37.03% (SE: 12.22%).",
+          "page": 13
+        }
+      ],
+      "evidence_fields": {
+        "knowledge_education": "Participants were employed professional software developers doing their own jobs; no study-supplied task materials, worked examples, templates or reference sheets accompanied the work. At Microsoft the sample were engineers and program managers ranging \"from entry-level developers to managers\" (p.5) building, designing and testing first-party products and cloud services; median tenure at the company is stated only as being between two and four years (p.16, footnote). At Accenture developers were staffed on external client engagements \"spanning various industries, including banking, insurance, telecommunications, and public services\" (p.29), needing to \"understand the client's business needs, design solutions, write code, and test that everything works properly\" and to work in \"multiple programming languages\" across many client systems (p.29). At the anonymous Fortune 100 electronics manufacturer the roles described are firmware developers writing code for chips that control hardware, factory-automation engineers building supervisory control software for assembly lines, and integration engineers linking production equipment to plant-wide IT and quality systems (p.29). The only instruction any participant received was an email inviting them to use GitHub Copilot \"for your day to day work\" (p.34); Accenture additionally offered a voluntary online training session covering \"what Copilot is, how to install it, how to use it, and the advantages and disadvantages of using the tool\" (p.6, footnote 9). That scaffolding concerns the tool, not the work: after it, participants still had to bring their entire professional engineering competence, the languages and frameworks of their employer's stack, and their accumulated familiarity with the specific proprietary codebase and its conventions.",
+        "goal_path_specification": "The researchers assigned no task, no goal and no route: \"Beyond this email, treated participants received no specific instructions regarding their workload or workflow to ensure they used GitHub Copilot in their natural work environment\" (p.5). What to build came from each employer's ordinary assignment process — product roadmaps at Microsoft, client engagements at Accenture, planned firmware and factory-automation releases at the manufacturer. The done-state is organisationally defined rather than researcher-defined: a unit of work is a pull request, which \"will lead to a code review, often by a more senior software developer. If this review is passed, the code will be merged and thereby become part of the larger software project\" (p.6); at Microsoft each pull request first triggers automated builds and tests to enforce branch policies and then requires at least one human approval before merging (p.30); at Accenture, where pull requests modify a client's live codebase, \"every PR at Accenture must pass through multiple review and validation stages before approval, making them far less frequent\" (p.30). Within those constraints there is no single prescribed solution: developers choose the design and implementation themselves, and a chosen approach can fail — code can fail to compile (build success rate is measured and averages 0.72 at Microsoft and about 0.51 at Accenture pre-treatment, p.7), can be rejected or sent back in review (only about 60% of reviewers approve a given PR at Microsoft and only 37% of PRs have any approver, p.14), and can create merge conflicts with other developers' concurrent changes. There is no deadline attached to any single unit; output is simply counted per developer-week over experiments lasting two to eight months (p.2). Coding is also only one part of the job: \"coding is only one part of a developer's responsibilities\" (p.20).",
+        "interdependence": "The work is not one repeated homogeneous unit. A single pull request bundles activities of different kinds — understanding a requirement or client need, design, implementation, writing and running tests, responding to review, fixing breakage — and at Microsoft \"the teams own design, implementation, automated testing, and post-release telemetry in a single, tight feedback loop\" (p.29); Accenture developers \"might build entirely new software systems, improve existing ones, or fix problems when things break\" (p.29). Feedback while working is layered and mostly fast. Locally, developers commit small changes and compile: \"Before submitting a pull request, a developer will work separately on her code, tracking smaller changes through 'commits.' Periodically, the developer will 'build' the code they are working on, and we can observe whether it compiled successfully\" (p.6) — so a compile error surfaces within minutes, and builds averaged roughly 7.8 per developer-week at Microsoft against 0.86 pull requests. At pull-request time, automated builds and tests run on every submission and CI/CD pipelines plus real-time monitoring dashboards report on behaviour after release at Microsoft (p.29). Human feedback comes from peers and supervisors: reviewers approve or decline and leave comments (the paper measures number of reviewers, approvers and comments per PR, p.13), 36% of Microsoft developers review code multiple times per day (p.30), and the mean time from posting a pull request to it being merged is 21.84 hours (p.14) — so review feedback typically arrives within a day at Microsoft, while at Accenture multiple review and validation stages make it slower. Work is also coupled to other people's work: merge conflicts are tracked as a proxy for how tightly code is coupled across modules (p.13), and developers \"may work in a team or individually, depending on their task and team structure\" (p.5), with team-level randomisation used at Microsoft (average team size 6.2) and at the Anonymous Company. An early mistake can therefore surface within minutes (failed build), within a day (review), or only after release (telemetry).",
+        "resources_context": "Everything beyond the instructions was the employer's normal working environment, supplied by the firm rather than by the researchers: a large proprietary codebase the developer did not write, GitHub/Azure DevOps version control with branch policies, automated build and test pipelines (CI/CD), monitoring dashboards, an IDE, and colleagues and reviewers. At Accenture the relevant material is external — client requirements and a client's live production codebase, with the paper noting that modifying it \"substantially increases the consequences of coding errors\" (p.30) — and developers work across many industries and programming languages. At the manufacturer, work is tied to physical hardware and production equipment (firmware for chips, assembly-line control software, integration with plant-wide IT and quality systems, p.29). Participants had to supply firm-specific and project-specific knowledge accumulated on the job — familiarity with the codebase, its conventions, review culture and release schedule — which the study measures indirectly through tenure (median between two and four years at Microsoft) and job level. Nothing was handed to participants by the researchers except the email describing the AI tool and, at Accenture, an optional session on installing and using it; the study's data are workflow telemetry (pull requests, commits, builds, build success, reviewer approvals) rather than anything participants submitted to the researchers. The AI coding assistant itself is the treatment and is not counted here as a resource."
+      },
+      "extraction_confidence": "high",
+      "extraction_notes": "Borderline case for the 'no task assigned' rule: this is a randomized field experiment in which the randomized object is access to an AI coding assistant, not a task. The researchers assigned no task, gave no task instructions, set no deliverable and imposed no deadline; participants did their ordinary paid jobs and outcomes were captured from GitHub telemetry on naturally occurring activity. A task record is emitted anyway because participants did perform substantive work whose demands are documented in detail (Appendix D, pp.28-31), and because reporting 'no task' would discard that evidence; a downstream user who reads the rule strictly may prefer to treat this paper as having no assigned task. The three experiments are kept as ONE record because the work is the same in kind at all three firms (writing code in a professional codebase and submitting pull requests); firm-level differences in domain, language mix and review process are described in the evidence fields, and per-firm results are reported separately in the results array. The verbatim instructions were transcribed from Figure 9 on PDF page 34, which is a scanned image of the participant email (the text layer of that page contains only the figure caption); redacted names appear as black bars in the original. Note that this email is the entire participant-facing communication and contains no task assignment. Quotes taken from running prose have had end-of-line hyphenation joined (e.g. 're- garding' -> 'regarding'); table-cell quotes are reproduced as the row reads in the extracted text. The sentence reporting the tenure adoption gap begins on PDF page 16 ('short-tenure developers are 9.4 percentage points (pp) (SE: 2.2pp) more') and completes on PDF page 19; the quote cited is the page-19 portion. Heterogeneity effects by tenure, level and pre-productivity are reported in the text only as ranges (Figure 6 has no numeric labels in the text layer), so exact point estimates and standard errors for those splits are unavailable. The Anonymous Company data cover pull requests only; commits, builds and build success rate are unobserved there, and code-quality proxies exist only for Microsoft."
+    }
+  ]
+}
