@@ -77,6 +77,76 @@ def s2_url(groups, limit=100, date_from="2022", drop=frozenset()):
     })
 
 
+PREAMBLE = """## How to run each engine
+
+**arXiv: use the ADVANCED form, not the search box.** <https://arxiv.org/search/advanced>.
+The simple box returns `INVALID-QUERY` on parentheses and ignores `abs:` prefixes.
+The advanced form works because each row's term box takes a whole OR-group and
+rows are ANDed. Put one block in each row and set the field to Abstract.
+
+**Semantic Scholar: use the BULK API URL, not the website.** The relevance endpoint
+behind semanticscholar.org rejects `+ | ( )` with an HTTP error; only
+`/paper/search/bulk` honours it. Open the link in a browser; with
+`fields=title,year,venue` the JSON is a browsable title list. `limit` goes to 1000.
+
+## Stemming and ambiguity: what these rows avoid
+
+Both engines stem, and quoting does **not** suppress it: `"randomized"` returns
+the same count as `randomized`. Measured on arXiv abstracts, 2022+:
+
+| term | count | collapses to | count |
+|---|---:|---|---:|
+| `performance` | 334,278 | `perform` | 334,278 |
+| `developer` | 198,005 | `develop` | 198,005 |
+| `efficiency` | 192,845 | `efficient` | 192,845 |
+| `quality` | 89,583 | `qualities` | 89,583 |
+| `randomized` | 63,186 | `random` | 63,186 |
+| `productivity` | 63,531 | `productive` | 63,531 |
+| `participant` | 20,324 | `participate` | 20,324 |
+
+Bare `randomized` matched "**random** access" and bare `developer` matched "we
+**develop** a protocol". Stemming applies per word *inside* a phrase, so
+`"random assignment"` is safe where bare `randomized` is not. `blocks.json ->
+stem_unsafe` lists the dropped terms per source. The list differs by source:
+Semantic Scholar keeps `developer` distinct from `develop` but stems `randomized`.
+
+Ambiguous acronyms: bare `SOC` matches 2,526 arXiv abstracts, most of them about
+spin-orbit coupling or system-on-chip, so only the phrases `"SOC code"` and
+`"Standard Occupational Classification"` are used. `O*NET` is rendered as `"O NET"`
+(58) plus `ONET` (12); stripping the `*` alone left 12.
+
+## Record as you iterate
+
+| date | variant | change | arXiv | S2 | judgement from titles |
+|---|---|---|---:|---:|---|
+|  |  |  |  |  |  |
+"""
+
+
+def markdown(blocks):
+    """The full worksheet as Markdown: preamble plus every variant's rows and links."""
+    unsafe = _stem_unsafe(blocks)
+    d_ax, d_s2 = unsafe.get("arxiv", frozenset()), unsafe.get("semanticscholar", frozenset())
+    out = [
+        "# Manual search worksheet\n",
+        f"Generated from `scripts/search/blocks.json` v{blocks['version']}. Regenerate after "
+        "any edit with `python3 -m scripts.search.worksheet --all --markdown "
+        f"search/MANUAL_SEARCH.md`. Window: from {blocks['date_from']}.\n",
+        PREAMBLE,
+    ]
+    for v, spec in blocks["variants"].items():
+        g = variant_groups(v, blocks)
+        out.append(f"\n---\n\n## `{v}`\n\n{spec['label']}\n")
+        out.append("### arXiv advanced form: one row per block, field = Abstract, operator AND\n")
+        for i, row in enumerate(arxiv_rows(g, d_ax), 1):
+            out.append(f"**Row {i}**\n\n```\n{row}\n```\n")
+        out.append(f"[Open prefilled in arXiv]({arxiv_url(g, 'abstract', drop=d_ax)})\n")
+        out.append("### Semantic Scholar bulk query\n")
+        out.append(f"```\n{s2_string(g, d_s2)}\n```\n")
+        out.append(f"[Open in Semantic Scholar]({s2_url(g, drop=d_s2)})\n")
+    return "\n".join(out)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -89,9 +159,15 @@ def main() -> int:
                     help="arXiv field to search (default abstract; 'all' is much broader)")
     ap.add_argument("--urls-only", action="store_true")
     ap.add_argument("--blocks")
+    ap.add_argument("--markdown", metavar="PATH",
+                    help="write the full worksheet (all variants) to PATH instead of printing")
     args = ap.parse_args()
 
     blocks = load_blocks(args.blocks)
+    if args.markdown:
+        Path(args.markdown).write_text(markdown(blocks))
+        print(f"wrote {args.markdown}")
+        return 0
     if args.all:
         variants = list(blocks["variants"])
     elif args.tier:

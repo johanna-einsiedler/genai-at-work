@@ -73,7 +73,9 @@ RESERVED = {
 
 
 def _sanitize(term, source):
-    out = "".join(c for c in term if c not in RESERVED.get(source, ""))
+    # Replace, don't delete: O*NET -> "O NET" (58 arXiv abstracts), whereas
+    # deleting gives ONET (12). The space also makes _quote treat it as a phrase.
+    out = "".join(" " if c in RESERVED.get(source, "") else c for c in term)
     return " ".join(out.split())
 
 
