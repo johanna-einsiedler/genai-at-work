@@ -19,7 +19,7 @@ outcome - not the authors' own summary of their contribution.
 | Noy & Zhang (2023) | Experimental Evidence on the Productivity Effects of Generative AI | RCT | 453 | 1 | 1 Simple | Time taken on the task and output quality (headline summar: **time taken -40%; output quality +18%**<br>Time taken on the post-treatment task: **-11 minutes (-0.75 SDs) relative to a control mean of 27 m**<br>Time taken on the post-treatment task (figure estimate, li: **-0.75 SDs** |
 | Otis et al. (2023) | The Uneven Impact of Generative AI on Entrepreneurial Performance | field experiment | 640 | 1 | 1 Complex | Business performance index (standardized weekly/monthly re: **0.05 s.d. (99% winsorization); -0.01 s.d. (95% winsorizati**<br>Business performance index - effect for initially low perf: **-0.09 s.d.**<br>Business performance index - effect for initially high per: **0.19 s.d.** |
 | Roldán-Monés (2024) | When GenAI Increases Inequality | RCT | 142 | 1 | 1 Complex | Total debate points (average of three judges' rubric score: **+0.518 points without additional controls; +0.672 points w**<br>Total debate points, overall treatment effect (regression : **Treat = 0.518 (col. 1) and 0.672 (col. 2)**<br>Probability of winning the debate, overall treatment effec: **+3.9 to +4.6 percentage points (≈ 9.2% more likely to win)** |
-| Schwarcz et al. (2025) | AI-Powered Lawyering | RCT | 137 | 6 | 2C / 4S | Overall work-product quality on this task (mean of the fiv: **0.28***<br>Time spent on the task, as a share of the allotted time: **−0.17*** (−20.2% change relative to control)**<br>Task-level productivity (sum of the five quality attribute: **17.16*** (+72.8%)** |
+| Schwarcz et al. (2025) | AI-Powered Lawyering | RCT | 137 | 6 | 0 Complex | Overall work-product quality on this task (mean of the fiv: **0.28***<br>Time spent on the task, as a share of the allotted time: **−0.17*** (−20.2% change relative to control)**<br>Task-level productivity (sum of the five quality attribute: **17.16*** (+72.8%)** |
 
 ## Tasks
 
@@ -68,12 +68,12 @@ Dimensions in order: Knowledge / Goal-path / Interdependence / Resources.
 - One-on-one spoken public-policy debate (prepare and deliver assigned position) — YYNY (3/4) **Complex** · 24 results
 
 **Schwarcz et al. (2025)**
-- Draft an email for a client — YNNY (2/4) **Simple** · 16 results
-- Draft a legal memo for a partner — YYYY (4/4) **Complex** · 16 results
-- Analyze a complaint and draft a written analysis — YYNN (2/4) **Simple** · 16 results
-- Draft a nondisclosure agreement for a client — YNNN (1/4) **Simple** · 16 results
-- Draft a motion to consolidate — YNNY (2/4) **Simple** · 16 results
-- Draft a persuasive letter on enforceability of a covenant not to compete — YYYY (4/4) **Complex** · 16 results
+- Draft an email for a client — ???? (None/4) **None** · 16 results
+- Draft a legal memo for a partner — ???? (None/4) **None** · 16 results
+- Analyze a complaint and draft a written analysis — ???? (None/4) **None** · 16 results
+- Draft a nondisclosure agreement for a client — ???? (None/4) **None** · 16 results
+- Draft a motion to consolidate — ???? (None/4) **None** · 16 results
+- Draft a persuasive letter on enforceability of a covenant not to compete — ???? (None/4) **None** · 16 results
 
 ## Papers with no assigned task
 

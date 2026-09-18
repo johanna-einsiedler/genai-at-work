@@ -8,6 +8,7 @@ Complements results/summary.md, which is one row per *task*.
 import glob
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,7 +88,17 @@ def collect():
         ext = json.loads(Path(f).read_text())
         if not ext.get("tasks"):
             continue
-        scored = {t["task_id"]: t for t in json.loads((ws / "tasks.json").read_text())}
+        # A workspace may be extracted but not yet classified. Render it with
+        # null scores rather than crashing — monitoring a run in progress is
+        # the entire point of processing the corpus in batches.
+        tasks_path = ws / "tasks.json"
+        scored = {}
+        if tasks_path.exists():
+            try:
+                scored = {t["task_id"]: t for t in json.loads(tasks_path.read_text())}
+            except (json.JSONDecodeError, KeyError, TypeError):
+                print(f"  warning: {ws.name}/tasks.json unreadable, scores left null",
+                      file=sys.stderr)
         tasks = []
         for t in ext["tasks"]:
             s = scored.get(t["task_id"], {})
@@ -130,7 +141,8 @@ def collect():
         ext = json.loads(Path(f).read_text())
         if ext.get("tasks"):
             continue
-        reason = (ext.get("na_reason") or "").split(". ")[0] + "."
+        na_reason = ext.get("na_reason") or ""
+        reason = na_reason.split(". ")[0] + "." if na_reason.strip() else "—"
         na.append({"slug": ws.name, "cite": cite(ext["paper"]),
                    "title": short_title(ext["paper"]), "reason": reason,
                    "study_type": ext["paper"].get("study_type") or "—"})

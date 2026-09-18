@@ -3,18 +3,11 @@
 
 import glob
 import json
-import re
-import unicodedata
 from pathlib import Path
 
+from textnorm import norm  # canonical — must match audit.py's comparator exactly
+
 ROOT = Path(__file__).resolve().parent.parent
-LIGATURES = {"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl"}
-
-
-def norm(s):
-    for lig, rep in LIGATURES.items():
-        s = s.replace(lig, rep)
-    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s).lower())
 
 
 kinds = {}
