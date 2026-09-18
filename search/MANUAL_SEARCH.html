@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>manual_search</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="MANUAL_SEARCH_files/libs/clipboard/clipboard.min.js"></script>
+<script src="MANUAL_SEARCH_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="MANUAL_SEARCH_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="MANUAL_SEARCH_files/libs/quarto-html/popper.min.js"></script>
+<script src="MANUAL_SEARCH_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="MANUAL_SEARCH_files/libs/quarto-html/anchor.min.js"></script>
+<link href="MANUAL_SEARCH_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="MANUAL_SEARCH_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="MANUAL_SEARCH_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="MANUAL_SEARCH_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="MANUAL_SEARCH_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="manual-search-worksheet" class="level1">
+<h1>Manual search worksheet</h1>
+<p>Generated from <code>scripts/search/blocks.json</code> v0.1.0-draft (<code>python3 -m scripts.search.worksheet --all</code>). Window: from 2022-01-01.</p>
+<section id="how-to-run-each-engine" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-run-each-engine">How to run each engine</h2>
+<p><strong>arXiv — use the ADVANCED form, not the search box.</strong> <a href="https://arxiv.org/search/advanced" class="uri">https://arxiv.org/search/advanced</a>. The simple box returns <code>INVALID-QUERY</code> on parentheses and does not parse <code>abs:</code> prefixes. The advanced form works because each row’s term box accepts a whole OR-group, and rows are ANDed. So: one block per row, field set to Abstract. (All fields returns ~4% more and much noise.)</p>
+<p><strong>Semantic Scholar — use the BULK API URL, not the website.</strong> The relevance endpoint behind semanticscholar.org rejects the <code>+ | ( )</code> syntax with an HTTP error; only <code>/paper/search/bulk</code> honours it. Open the link in a browser: with <code>fields=title,year,venue</code> the JSON renders as a browsable title list in Firefox/Chrome. Change <code>limit</code> up to 1000 to see more.</p>
+</section>
+<section id="verified-counts-at-generation-time" class="level2">
+<h2 class="anchored" data-anchor-id="verified-counts-at-generation-time">Verified counts at generation time</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>variant</th>
+<th style="text-align: right;">arXiv (abstract)</th>
+<th style="text-align: right;">arXiv (all fields)</th>
+<th style="text-align: right;">Semantic Scholar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1.primary</td>
+<td style="text-align: right;">752</td>
+<td style="text-align: right;">777</td>
+<td style="text-align: right;">2,045</td>
+</tr>
+<tr class="even">
+<td>T1.sens_noC</td>
+<td style="text-align: right;">1,098</td>
+<td style="text-align: right;">1,141</td>
+<td style="text-align: right;">3,372</td>
+</tr>
+<tr class="odd">
+<td>T2.primary</td>
+<td style="text-align: right;">5,161</td>
+<td style="text-align: right;">5,437</td>
+<td style="text-align: right;">2,574</td>
+</tr>
+<tr class="even">
+<td>T3.primary</td>
+<td style="text-align: right;">837</td>
+<td style="text-align: right;">903</td>
+<td style="text-align: right;">1,357</td>
+</tr>
+<tr class="odd">
+<td>S5.agentic</td>
+<td style="text-align: right;">2,020</td>
+<td style="text-align: right;">2,196</td>
+<td style="text-align: right;">1,799</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="record-as-you-iterate" class="level2">
+<h2 class="anchored" data-anchor-id="record-as-you-iterate">Record as you iterate</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>date</th>
+<th>variant</th>
+<th>change made</th>
+<th style="text-align: right;">arXiv</th>
+<th style="text-align: right;">S2</th>
+<th>judgement from titles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="t1.primary" class="level2">
+<h2 class="anchored" data-anchor-id="t1.primary"><code>T1.primary</code></h2>
+<p>T1 primary — technology AND workers AND performance AND design</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>worker OR workers OR employee OR employees OR professional OR professionals OR participant OR participants OR freelancer OR freelancers OR developer OR developers OR consultant OR consultants OR lawyer OR physician OR clinician OR writer OR translator OR team OR teams OR workplace</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>productivity OR performance OR efficiency OR "task completion" OR "completion time" OR "time to complete" OR "output quality" OR quality OR accuracy OR throughput OR creativity OR novelty OR "error rate"</code></pre>
+<p><strong>Row 4</strong></p>
+<pre><code>"randomized controlled trial" OR "randomised controlled trial" OR "randomized experiment" OR randomized OR randomised OR "field experiment" OR "laboratory experiment" OR "lab experiment" OR "pre-registered" OR preregistered OR "treatment group" OR "control group" OR "natural experiment" OR "quasi-experiment" OR "difference-in-differences"</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+GenAI+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22foundation+model%22+OR+%22AI+assistant%22+OR+%22AI+agent%22+OR+%22agentic+AI%22+OR+%22AI+tool%22+OR+chatbot+OR+ChatGPT+OR+%22GPT-4%22+OR+%22GitHub+Copilot%22+OR+%22Microsoft+365+Copilot%22+OR+%22M365+Copilot%22+OR+%22Security+Copilot%22+OR+%22Cursor+IDE%22+OR+%22Cursor+AI%22+OR+%22Claude+Code%22+OR+%22Anthropic+Claude%22+OR+DeepSeek+OR+Midjourney+OR+%22Stable+Diffusion%22+OR+%22DALL-E%22+OR+%22Google+Translate%22+OR+%22machine+translation%22+OR+%22AI+scribe%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=worker+OR+workers+OR+employee+OR+employees+OR+professional+OR+professionals+OR+participant+OR+participants+OR+freelancer+OR+freelancers+OR+developer+OR+developers+OR+consultant+OR+consultants+OR+lawyer+OR+physician+OR+clinician+OR+writer+OR+translator+OR+team+OR+teams+OR+workplace&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=productivity+OR+performance+OR+efficiency+OR+%22task+completion%22+OR+%22completion+time%22+OR+%22time+to+complete%22+OR+%22output+quality%22+OR+quality+OR+accuracy+OR+throughput+OR+creativity+OR+novelty+OR+%22error+rate%22&amp;terms-2-field=abstract&amp;terms-3-operator=AND&amp;terms-3-term=%22randomized+controlled+trial%22+OR+%22randomised+controlled+trial%22+OR+%22randomized+experiment%22+OR+randomized+OR+randomised+OR+%22field+experiment%22+OR+%22laboratory+experiment%22+OR+%22lab+experiment%22+OR+%22pre-registered%22+OR+preregistered+OR+%22treatment+group%22+OR+%22control+group%22+OR+%22natural+experiment%22+OR+%22quasi-experiment%22+OR+%22difference-in-differences%22&amp;terms-3-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query">Semantic Scholar bulk query</h3>
+<pre><code>("generative AI" | "generative artificial intelligence" | GenAI | "large language model" | "large language models" | LLM | "foundation model" | "AI assistant" | "AI agent" | "agentic AI" | "AI tool" | chatbot | ChatGPT | "GPT-4" | "GitHub Copilot" | "Microsoft 365 Copilot" | "M365 Copilot" | "Security Copilot" | "Cursor IDE" | "Cursor AI" | "Claude Code" | "Anthropic Claude" | DeepSeek | Midjourney | "Stable Diffusion" | "DALL-E" | "Google Translate" | "machine translation" | "AI scribe") +(worker | workers | employee | employees | professional | professionals | participant | participants | freelancer | freelancers | developer | developers | consultant | consultants | lawyer | physician | clinician | writer | translator | team | teams | workplace) +(productivity | performance | efficiency | "task completion" | "completion time" | "time to complete" | "output quality" | quality | accuracy | throughput | creativity | novelty | "error rate") +("randomized controlled trial" | "randomised controlled trial" | "randomized experiment" | randomized | randomised | "field experiment" | "laboratory experiment" | "lab experiment" | "pre-registered" | preregistered | "treatment group" | "control group" | "natural experiment" | "quasi-experiment" | "difference-in-differences")</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22generative+AI%22+%7C+%22generative+artificial+intelligence%22+%7C+GenAI+%7C+%22large+language+model%22+%7C+%22large+language+models%22+%7C+LLM+%7C+%22foundation+model%22+%7C+%22AI+assistant%22+%7C+%22AI+agent%22+%7C+%22agentic+AI%22+%7C+%22AI+tool%22+%7C+chatbot+%7C+ChatGPT+%7C+%22GPT-4%22+%7C+%22GitHub+Copilot%22+%7C+%22Microsoft+365+Copilot%22+%7C+%22M365+Copilot%22+%7C+%22Security+Copilot%22+%7C+%22Cursor+IDE%22+%7C+%22Cursor+AI%22+%7C+%22Claude+Code%22+%7C+%22Anthropic+Claude%22+%7C+DeepSeek+%7C+Midjourney+%7C+%22Stable+Diffusion%22+%7C+%22DALL-E%22+%7C+%22Google+Translate%22+%7C+%22machine+translation%22+%7C+%22AI+scribe%22%29+%2B%28worker+%7C+workers+%7C+employee+%7C+employees+%7C+professional+%7C+professionals+%7C+participant+%7C+participants+%7C+freelancer+%7C+freelancers+%7C+developer+%7C+developers+%7C+consultant+%7C+consultants+%7C+lawyer+%7C+physician+%7C+clinician+%7C+writer+%7C+translator+%7C+team+%7C+teams+%7C+workplace%29+%2B%28productivity+%7C+performance+%7C+efficiency+%7C+%22task+completion%22+%7C+%22completion+time%22+%7C+%22time+to+complete%22+%7C+%22output+quality%22+%7C+quality+%7C+accuracy+%7C+throughput+%7C+creativity+%7C+novelty+%7C+%22error+rate%22%29+%2B%28%22randomized+controlled+trial%22+%7C+%22randomised+controlled+trial%22+%7C+%22randomized+experiment%22+%7C+randomized+%7C+randomised+%7C+%22field+experiment%22+%7C+%22laboratory+experiment%22+%7C+%22lab+experiment%22+%7C+%22pre-registered%22+%7C+preregistered+%7C+%22treatment+group%22+%7C+%22control+group%22+%7C+%22natural+experiment%22+%7C+%22quasi-experiment%22+%7C+%22difference-in-differences%22%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="t1.sens_noc" class="level2">
+<h2 class="anchored" data-anchor-id="t1.sens_noc"><code>T1.sens_noC</code></h2>
+<p>T1 sensitivity — drop the outcome block (outcome vocabulary is idiosyncratic)</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-1" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-1">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>worker OR workers OR employee OR employees OR professional OR professionals OR participant OR participants OR freelancer OR freelancers OR developer OR developers OR consultant OR consultants OR lawyer OR physician OR clinician OR writer OR translator OR team OR teams OR workplace</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>"randomized controlled trial" OR "randomised controlled trial" OR "randomized experiment" OR randomized OR randomised OR "field experiment" OR "laboratory experiment" OR "lab experiment" OR "pre-registered" OR preregistered OR "treatment group" OR "control group" OR "natural experiment" OR "quasi-experiment" OR "difference-in-differences"</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+GenAI+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22foundation+model%22+OR+%22AI+assistant%22+OR+%22AI+agent%22+OR+%22agentic+AI%22+OR+%22AI+tool%22+OR+chatbot+OR+ChatGPT+OR+%22GPT-4%22+OR+%22GitHub+Copilot%22+OR+%22Microsoft+365+Copilot%22+OR+%22M365+Copilot%22+OR+%22Security+Copilot%22+OR+%22Cursor+IDE%22+OR+%22Cursor+AI%22+OR+%22Claude+Code%22+OR+%22Anthropic+Claude%22+OR+DeepSeek+OR+Midjourney+OR+%22Stable+Diffusion%22+OR+%22DALL-E%22+OR+%22Google+Translate%22+OR+%22machine+translation%22+OR+%22AI+scribe%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=worker+OR+workers+OR+employee+OR+employees+OR+professional+OR+professionals+OR+participant+OR+participants+OR+freelancer+OR+freelancers+OR+developer+OR+developers+OR+consultant+OR+consultants+OR+lawyer+OR+physician+OR+clinician+OR+writer+OR+translator+OR+team+OR+teams+OR+workplace&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=%22randomized+controlled+trial%22+OR+%22randomised+controlled+trial%22+OR+%22randomized+experiment%22+OR+randomized+OR+randomised+OR+%22field+experiment%22+OR+%22laboratory+experiment%22+OR+%22lab+experiment%22+OR+%22pre-registered%22+OR+preregistered+OR+%22treatment+group%22+OR+%22control+group%22+OR+%22natural+experiment%22+OR+%22quasi-experiment%22+OR+%22difference-in-differences%22&amp;terms-2-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-1" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-1">Semantic Scholar bulk query</h3>
+<pre><code>("generative AI" | "generative artificial intelligence" | GenAI | "large language model" | "large language models" | LLM | "foundation model" | "AI assistant" | "AI agent" | "agentic AI" | "AI tool" | chatbot | ChatGPT | "GPT-4" | "GitHub Copilot" | "Microsoft 365 Copilot" | "M365 Copilot" | "Security Copilot" | "Cursor IDE" | "Cursor AI" | "Claude Code" | "Anthropic Claude" | DeepSeek | Midjourney | "Stable Diffusion" | "DALL-E" | "Google Translate" | "machine translation" | "AI scribe") +(worker | workers | employee | employees | professional | professionals | participant | participants | freelancer | freelancers | developer | developers | consultant | consultants | lawyer | physician | clinician | writer | translator | team | teams | workplace) +("randomized controlled trial" | "randomised controlled trial" | "randomized experiment" | randomized | randomised | "field experiment" | "laboratory experiment" | "lab experiment" | "pre-registered" | preregistered | "treatment group" | "control group" | "natural experiment" | "quasi-experiment" | "difference-in-differences")</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22generative+AI%22+%7C+%22generative+artificial+intelligence%22+%7C+GenAI+%7C+%22large+language+model%22+%7C+%22large+language+models%22+%7C+LLM+%7C+%22foundation+model%22+%7C+%22AI+assistant%22+%7C+%22AI+agent%22+%7C+%22agentic+AI%22+%7C+%22AI+tool%22+%7C+chatbot+%7C+ChatGPT+%7C+%22GPT-4%22+%7C+%22GitHub+Copilot%22+%7C+%22Microsoft+365+Copilot%22+%7C+%22M365+Copilot%22+%7C+%22Security+Copilot%22+%7C+%22Cursor+IDE%22+%7C+%22Cursor+AI%22+%7C+%22Claude+Code%22+%7C+%22Anthropic+Claude%22+%7C+DeepSeek+%7C+Midjourney+%7C+%22Stable+Diffusion%22+%7C+%22DALL-E%22+%7C+%22Google+Translate%22+%7C+%22machine+translation%22+%7C+%22AI+scribe%22%29+%2B%28worker+%7C+workers+%7C+employee+%7C+employees+%7C+professional+%7C+professionals+%7C+participant+%7C+participants+%7C+freelancer+%7C+freelancers+%7C+developer+%7C+developers+%7C+consultant+%7C+consultants+%7C+lawyer+%7C+physician+%7C+clinician+%7C+writer+%7C+translator+%7C+team+%7C+teams+%7C+workplace%29+%2B%28%22randomized+controlled+trial%22+%7C+%22randomised+controlled+trial%22+%7C+%22randomized+experiment%22+%7C+randomized+%7C+randomised+%7C+%22field+experiment%22+%7C+%22laboratory+experiment%22+%7C+%22lab+experiment%22+%7C+%22pre-registered%22+%7C+preregistered+%7C+%22treatment+group%22+%7C+%22control+group%22+%7C+%22natural+experiment%22+%7C+%22quasi-experiment%22+%7C+%22difference-in-differences%22%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="t1.sens_nod" class="level2">
+<h2 class="anchored" data-anchor-id="t1.sens_nod"><code>T1.sens_noD</code></h2>
+<p>T1 sensitivity — drop the design block</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-2" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-2">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>worker OR workers OR employee OR employees OR professional OR professionals OR participant OR participants OR freelancer OR freelancers OR developer OR developers OR consultant OR consultants OR lawyer OR physician OR clinician OR writer OR translator OR team OR teams OR workplace</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>productivity OR performance OR efficiency OR "task completion" OR "completion time" OR "time to complete" OR "output quality" OR quality OR accuracy OR throughput OR creativity OR novelty OR "error rate"</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+GenAI+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22foundation+model%22+OR+%22AI+assistant%22+OR+%22AI+agent%22+OR+%22agentic+AI%22+OR+%22AI+tool%22+OR+chatbot+OR+ChatGPT+OR+%22GPT-4%22+OR+%22GitHub+Copilot%22+OR+%22Microsoft+365+Copilot%22+OR+%22M365+Copilot%22+OR+%22Security+Copilot%22+OR+%22Cursor+IDE%22+OR+%22Cursor+AI%22+OR+%22Claude+Code%22+OR+%22Anthropic+Claude%22+OR+DeepSeek+OR+Midjourney+OR+%22Stable+Diffusion%22+OR+%22DALL-E%22+OR+%22Google+Translate%22+OR+%22machine+translation%22+OR+%22AI+scribe%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=worker+OR+workers+OR+employee+OR+employees+OR+professional+OR+professionals+OR+participant+OR+participants+OR+freelancer+OR+freelancers+OR+developer+OR+developers+OR+consultant+OR+consultants+OR+lawyer+OR+physician+OR+clinician+OR+writer+OR+translator+OR+team+OR+teams+OR+workplace&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=productivity+OR+performance+OR+efficiency+OR+%22task+completion%22+OR+%22completion+time%22+OR+%22time+to+complete%22+OR+%22output+quality%22+OR+quality+OR+accuracy+OR+throughput+OR+creativity+OR+novelty+OR+%22error+rate%22&amp;terms-2-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-2" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-2">Semantic Scholar bulk query</h3>
+<pre><code>("generative AI" | "generative artificial intelligence" | GenAI | "large language model" | "large language models" | LLM | "foundation model" | "AI assistant" | "AI agent" | "agentic AI" | "AI tool" | chatbot | ChatGPT | "GPT-4" | "GitHub Copilot" | "Microsoft 365 Copilot" | "M365 Copilot" | "Security Copilot" | "Cursor IDE" | "Cursor AI" | "Claude Code" | "Anthropic Claude" | DeepSeek | Midjourney | "Stable Diffusion" | "DALL-E" | "Google Translate" | "machine translation" | "AI scribe") +(worker | workers | employee | employees | professional | professionals | participant | participants | freelancer | freelancers | developer | developers | consultant | consultants | lawyer | physician | clinician | writer | translator | team | teams | workplace) +(productivity | performance | efficiency | "task completion" | "completion time" | "time to complete" | "output quality" | quality | accuracy | throughput | creativity | novelty | "error rate")</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22generative+AI%22+%7C+%22generative+artificial+intelligence%22+%7C+GenAI+%7C+%22large+language+model%22+%7C+%22large+language+models%22+%7C+LLM+%7C+%22foundation+model%22+%7C+%22AI+assistant%22+%7C+%22AI+agent%22+%7C+%22agentic+AI%22+%7C+%22AI+tool%22+%7C+chatbot+%7C+ChatGPT+%7C+%22GPT-4%22+%7C+%22GitHub+Copilot%22+%7C+%22Microsoft+365+Copilot%22+%7C+%22M365+Copilot%22+%7C+%22Security+Copilot%22+%7C+%22Cursor+IDE%22+%7C+%22Cursor+AI%22+%7C+%22Claude+Code%22+%7C+%22Anthropic+Claude%22+%7C+DeepSeek+%7C+Midjourney+%7C+%22Stable+Diffusion%22+%7C+%22DALL-E%22+%7C+%22Google+Translate%22+%7C+%22machine+translation%22+%7C+%22AI+scribe%22%29+%2B%28worker+%7C+workers+%7C+employee+%7C+employees+%7C+professional+%7C+professionals+%7C+participant+%7C+participants+%7C+freelancer+%7C+freelancers+%7C+developer+%7C+developers+%7C+consultant+%7C+consultants+%7C+lawyer+%7C+physician+%7C+clinician+%7C+writer+%7C+translator+%7C+team+%7C+teams+%7C+workplace%29+%2B%28productivity+%7C+performance+%7C+efficiency+%7C+%22task+completion%22+%7C+%22completion+time%22+%7C+%22time+to+complete%22+%7C+%22output+quality%22+%7C+quality+%7C+accuracy+%7C+throughput+%7C+creativity+%7C+novelty+%7C+%22error+rate%22%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="t1.generic_only" class="level2">
+<h2 class="anchored" data-anchor-id="t1.generic_only"><code>T1.generic_only</code></h2>
+<p>T1 diagnostic — v1-style, no named systems (measures what A2 adds)</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-3" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-3">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>worker OR workers OR employee OR employees OR professional OR professionals OR participant OR participants OR freelancer OR freelancers OR developer OR developers OR consultant OR consultants OR lawyer OR physician OR clinician OR writer OR translator OR team OR teams OR workplace</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>productivity OR performance OR efficiency OR "task completion" OR "completion time" OR "time to complete" OR "output quality" OR quality OR accuracy OR throughput OR creativity OR novelty OR "error rate"</code></pre>
+<p><strong>Row 4</strong></p>
+<pre><code>"randomized controlled trial" OR "randomised controlled trial" OR "randomized experiment" OR randomized OR randomised OR "field experiment" OR "laboratory experiment" OR "lab experiment" OR "pre-registered" OR preregistered OR "treatment group" OR "control group" OR "natural experiment" OR "quasi-experiment" OR "difference-in-differences"</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+GenAI+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22foundation+model%22+OR+%22AI+assistant%22+OR+%22AI+agent%22+OR+%22agentic+AI%22+OR+%22AI+tool%22+OR+chatbot&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=worker+OR+workers+OR+employee+OR+employees+OR+professional+OR+professionals+OR+participant+OR+participants+OR+freelancer+OR+freelancers+OR+developer+OR+developers+OR+consultant+OR+consultants+OR+lawyer+OR+physician+OR+clinician+OR+writer+OR+translator+OR+team+OR+teams+OR+workplace&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=productivity+OR+performance+OR+efficiency+OR+%22task+completion%22+OR+%22completion+time%22+OR+%22time+to+complete%22+OR+%22output+quality%22+OR+quality+OR+accuracy+OR+throughput+OR+creativity+OR+novelty+OR+%22error+rate%22&amp;terms-2-field=abstract&amp;terms-3-operator=AND&amp;terms-3-term=%22randomized+controlled+trial%22+OR+%22randomised+controlled+trial%22+OR+%22randomized+experiment%22+OR+randomized+OR+randomised+OR+%22field+experiment%22+OR+%22laboratory+experiment%22+OR+%22lab+experiment%22+OR+%22pre-registered%22+OR+preregistered+OR+%22treatment+group%22+OR+%22control+group%22+OR+%22natural+experiment%22+OR+%22quasi-experiment%22+OR+%22difference-in-differences%22&amp;terms-3-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-3" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-3">Semantic Scholar bulk query</h3>
+<pre><code>("generative AI" | "generative artificial intelligence" | GenAI | "large language model" | "large language models" | LLM | "foundation model" | "AI assistant" | "AI agent" | "agentic AI" | "AI tool" | chatbot) +(worker | workers | employee | employees | professional | professionals | participant | participants | freelancer | freelancers | developer | developers | consultant | consultants | lawyer | physician | clinician | writer | translator | team | teams | workplace) +(productivity | performance | efficiency | "task completion" | "completion time" | "time to complete" | "output quality" | quality | accuracy | throughput | creativity | novelty | "error rate") +("randomized controlled trial" | "randomised controlled trial" | "randomized experiment" | randomized | randomised | "field experiment" | "laboratory experiment" | "lab experiment" | "pre-registered" | preregistered | "treatment group" | "control group" | "natural experiment" | "quasi-experiment" | "difference-in-differences")</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22generative+AI%22+%7C+%22generative+artificial+intelligence%22+%7C+GenAI+%7C+%22large+language+model%22+%7C+%22large+language+models%22+%7C+LLM+%7C+%22foundation+model%22+%7C+%22AI+assistant%22+%7C+%22AI+agent%22+%7C+%22agentic+AI%22+%7C+%22AI+tool%22+%7C+chatbot%29+%2B%28worker+%7C+workers+%7C+employee+%7C+employees+%7C+professional+%7C+professionals+%7C+participant+%7C+participants+%7C+freelancer+%7C+freelancers+%7C+developer+%7C+developers+%7C+consultant+%7C+consultants+%7C+lawyer+%7C+physician+%7C+clinician+%7C+writer+%7C+translator+%7C+team+%7C+teams+%7C+workplace%29+%2B%28productivity+%7C+performance+%7C+efficiency+%7C+%22task+completion%22+%7C+%22completion+time%22+%7C+%22time+to+complete%22+%7C+%22output+quality%22+%7C+quality+%7C+accuracy+%7C+throughput+%7C+creativity+%7C+novelty+%7C+%22error+rate%22%29+%2B%28%22randomized+controlled+trial%22+%7C+%22randomised+controlled+trial%22+%7C+%22randomized+experiment%22+%7C+randomized+%7C+randomised+%7C+%22field+experiment%22+%7C+%22laboratory+experiment%22+%7C+%22lab+experiment%22+%7C+%22pre-registered%22+%7C+preregistered+%7C+%22treatment+group%22+%7C+%22control+group%22+%7C+%22natural+experiment%22+%7C+%22quasi-experiment%22+%7C+%22difference-in-differences%22%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="t2.primary" class="level2">
+<h2 class="anchored" data-anchor-id="t2.primary"><code>T2.primary</code></h2>
+<p>T2 primary — technology AND occupations AND exposure constructs</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-4" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-4">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>occupation OR occupations OR occupational OR task OR tasks OR job OR jobs OR skill OR skills OR ONET OR ISCO OR SOC OR "task content" OR "job content"</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>exposure OR "AI exposure" OR "occupational exposure" OR automatability OR "automation potential" OR susceptibility OR "susceptible to automation" OR "displacement risk" OR complementarity OR substitutability OR "exposure index" OR "exposure measure" OR "exposure score" OR "task-based measure" OR "expert labeling" OR "expert labelling"</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+GenAI+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22foundation+model%22+OR+%22AI+assistant%22+OR+%22AI+agent%22+OR+%22agentic+AI%22+OR+%22AI+tool%22+OR+chatbot+OR+ChatGPT+OR+%22GPT-4%22+OR+%22GitHub+Copilot%22+OR+%22Microsoft+365+Copilot%22+OR+%22M365+Copilot%22+OR+%22Security+Copilot%22+OR+%22Cursor+IDE%22+OR+%22Cursor+AI%22+OR+%22Claude+Code%22+OR+%22Anthropic+Claude%22+OR+DeepSeek+OR+Midjourney+OR+%22Stable+Diffusion%22+OR+%22DALL-E%22+OR+%22Google+Translate%22+OR+%22machine+translation%22+OR+%22AI+scribe%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=occupation+OR+occupations+OR+occupational+OR+task+OR+tasks+OR+job+OR+jobs+OR+skill+OR+skills+OR+ONET+OR+ISCO+OR+SOC+OR+%22task+content%22+OR+%22job+content%22&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=exposure+OR+%22AI+exposure%22+OR+%22occupational+exposure%22+OR+automatability+OR+%22automation+potential%22+OR+susceptibility+OR+%22susceptible+to+automation%22+OR+%22displacement+risk%22+OR+complementarity+OR+substitutability+OR+%22exposure+index%22+OR+%22exposure+measure%22+OR+%22exposure+score%22+OR+%22task-based+measure%22+OR+%22expert+labeling%22+OR+%22expert+labelling%22&amp;terms-2-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-4" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-4">Semantic Scholar bulk query</h3>
+<pre><code>("generative AI" | "generative artificial intelligence" | GenAI | "large language model" | "large language models" | LLM | "foundation model" | "AI assistant" | "AI agent" | "agentic AI" | "AI tool" | chatbot | ChatGPT | "GPT-4" | "GitHub Copilot" | "Microsoft 365 Copilot" | "M365 Copilot" | "Security Copilot" | "Cursor IDE" | "Cursor AI" | "Claude Code" | "Anthropic Claude" | DeepSeek | Midjourney | "Stable Diffusion" | "DALL-E" | "Google Translate" | "machine translation" | "AI scribe") +(occupation | occupations | occupational | task | tasks | job | jobs | skill | skills | ONET | ISCO | SOC | "task content" | "job content") +(exposure | "AI exposure" | "occupational exposure" | automatability | "automation potential" | susceptibility | "susceptible to automation" | "displacement risk" | complementarity | substitutability | "exposure index" | "exposure measure" | "exposure score" | "task-based measure" | "expert labeling" | "expert labelling")</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22generative+AI%22+%7C+%22generative+artificial+intelligence%22+%7C+GenAI+%7C+%22large+language+model%22+%7C+%22large+language+models%22+%7C+LLM+%7C+%22foundation+model%22+%7C+%22AI+assistant%22+%7C+%22AI+agent%22+%7C+%22agentic+AI%22+%7C+%22AI+tool%22+%7C+chatbot+%7C+ChatGPT+%7C+%22GPT-4%22+%7C+%22GitHub+Copilot%22+%7C+%22Microsoft+365+Copilot%22+%7C+%22M365+Copilot%22+%7C+%22Security+Copilot%22+%7C+%22Cursor+IDE%22+%7C+%22Cursor+AI%22+%7C+%22Claude+Code%22+%7C+%22Anthropic+Claude%22+%7C+DeepSeek+%7C+Midjourney+%7C+%22Stable+Diffusion%22+%7C+%22DALL-E%22+%7C+%22Google+Translate%22+%7C+%22machine+translation%22+%7C+%22AI+scribe%22%29+%2B%28occupation+%7C+occupations+%7C+occupational+%7C+task+%7C+tasks+%7C+job+%7C+jobs+%7C+skill+%7C+skills+%7C+ONET+%7C+ISCO+%7C+SOC+%7C+%22task+content%22+%7C+%22job+content%22%29+%2B%28exposure+%7C+%22AI+exposure%22+%7C+%22occupational+exposure%22+%7C+automatability+%7C+%22automation+potential%22+%7C+susceptibility+%7C+%22susceptible+to+automation%22+%7C+%22displacement+risk%22+%7C+complementarity+%7C+substitutability+%7C+%22exposure+index%22+%7C+%22exposure+measure%22+%7C+%22exposure+score%22+%7C+%22task-based+measure%22+%7C+%22expert+labeling%22+%7C+%22expert+labelling%22%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="t2.sens_broad" class="level2">
+<h2 class="anchored" data-anchor-id="t2.sens_broad"><code>T2.sens_broad</code></h2>
+<p>T2 sensitivity — exposure constructs without the technology block</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-5" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-5">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>occupation OR occupations OR occupational OR task OR tasks OR job OR jobs OR skill OR skills OR ONET OR ISCO OR SOC OR "task content" OR "job content"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>exposure OR "AI exposure" OR "occupational exposure" OR automatability OR "automation potential" OR susceptibility OR "susceptible to automation" OR "displacement risk" OR complementarity OR substitutability OR "exposure index" OR "exposure measure" OR "exposure score" OR "task-based measure" OR "expert labeling" OR "expert labelling"</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=occupation+OR+occupations+OR+occupational+OR+task+OR+tasks+OR+job+OR+jobs+OR+skill+OR+skills+OR+ONET+OR+ISCO+OR+SOC+OR+%22task+content%22+OR+%22job+content%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=exposure+OR+%22AI+exposure%22+OR+%22occupational+exposure%22+OR+automatability+OR+%22automation+potential%22+OR+susceptibility+OR+%22susceptible+to+automation%22+OR+%22displacement+risk%22+OR+complementarity+OR+substitutability+OR+%22exposure+index%22+OR+%22exposure+measure%22+OR+%22exposure+score%22+OR+%22task-based+measure%22+OR+%22expert+labeling%22+OR+%22expert+labelling%22&amp;terms-1-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-5" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-5">Semantic Scholar bulk query</h3>
+<pre><code>(occupation | occupations | occupational | task | tasks | job | jobs | skill | skills | ONET | ISCO | SOC | "task content" | "job content") +(exposure | "AI exposure" | "occupational exposure" | automatability | "automation potential" | susceptibility | "susceptible to automation" | "displacement risk" | complementarity | substitutability | "exposure index" | "exposure measure" | "exposure score" | "task-based measure" | "expert labeling" | "expert labelling")</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28occupation+%7C+occupations+%7C+occupational+%7C+task+%7C+tasks+%7C+job+%7C+jobs+%7C+skill+%7C+skills+%7C+ONET+%7C+ISCO+%7C+SOC+%7C+%22task+content%22+%7C+%22job+content%22%29+%2B%28exposure+%7C+%22AI+exposure%22+%7C+%22occupational+exposure%22+%7C+automatability+%7C+%22automation+potential%22+%7C+susceptibility+%7C+%22susceptible+to+automation%22+%7C+%22displacement+risk%22+%7C+complementarity+%7C+substitutability+%7C+%22exposure+index%22+%7C+%22exposure+measure%22+%7C+%22exposure+score%22+%7C+%22task-based+measure%22+%7C+%22expert+labeling%22+%7C+%22expert+labelling%22%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="t3.primary" class="level2">
+<h2 class="anchored" data-anchor-id="t3.primary"><code>T3.primary</code></h2>
+<p>T3 primary — technology AND labour market AND outcomes (no design block)</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-6" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-6">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>"labor market" OR "labour market" OR employment OR vacancy OR vacancies OR "job posting" OR "job postings" OR "job advertisement" OR "job ads" OR "freelance platform" OR "online labor market" OR "online labour market" OR firm OR firms OR establishment OR industry OR workforce</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>"labor demand" OR "labour demand" OR hiring OR recruitment OR earnings OR wages OR wage OR separations OR layoffs OR "entry-level" OR junior OR "job ladder" OR substitution OR complementarity OR displacement OR "employment effects" OR "skill demand"</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+GenAI+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22foundation+model%22+OR+%22AI+assistant%22+OR+%22AI+agent%22+OR+%22agentic+AI%22+OR+%22AI+tool%22+OR+chatbot+OR+ChatGPT+OR+%22GPT-4%22+OR+%22GitHub+Copilot%22+OR+%22Microsoft+365+Copilot%22+OR+%22M365+Copilot%22+OR+%22Security+Copilot%22+OR+%22Cursor+IDE%22+OR+%22Cursor+AI%22+OR+%22Claude+Code%22+OR+%22Anthropic+Claude%22+OR+DeepSeek+OR+Midjourney+OR+%22Stable+Diffusion%22+OR+%22DALL-E%22+OR+%22Google+Translate%22+OR+%22machine+translation%22+OR+%22AI+scribe%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=%22labor+market%22+OR+%22labour+market%22+OR+employment+OR+vacancy+OR+vacancies+OR+%22job+posting%22+OR+%22job+postings%22+OR+%22job+advertisement%22+OR+%22job+ads%22+OR+%22freelance+platform%22+OR+%22online+labor+market%22+OR+%22online+labour+market%22+OR+firm+OR+firms+OR+establishment+OR+industry+OR+workforce&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=%22labor+demand%22+OR+%22labour+demand%22+OR+hiring+OR+recruitment+OR+earnings+OR+wages+OR+wage+OR+separations+OR+layoffs+OR+%22entry-level%22+OR+junior+OR+%22job+ladder%22+OR+substitution+OR+complementarity+OR+displacement+OR+%22employment+effects%22+OR+%22skill+demand%22&amp;terms-2-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-6" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-6">Semantic Scholar bulk query</h3>
+<pre><code>("generative AI" | "generative artificial intelligence" | GenAI | "large language model" | "large language models" | LLM | "foundation model" | "AI assistant" | "AI agent" | "agentic AI" | "AI tool" | chatbot | ChatGPT | "GPT-4" | "GitHub Copilot" | "Microsoft 365 Copilot" | "M365 Copilot" | "Security Copilot" | "Cursor IDE" | "Cursor AI" | "Claude Code" | "Anthropic Claude" | DeepSeek | Midjourney | "Stable Diffusion" | "DALL-E" | "Google Translate" | "machine translation" | "AI scribe") +("labor market" | "labour market" | employment | vacancy | vacancies | "job posting" | "job postings" | "job advertisement" | "job ads" | "freelance platform" | "online labor market" | "online labour market" | firm | firms | establishment | industry | workforce) +("labor demand" | "labour demand" | hiring | recruitment | earnings | wages | wage | separations | layoffs | "entry-level" | junior | "job ladder" | substitution | complementarity | displacement | "employment effects" | "skill demand")</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22generative+AI%22+%7C+%22generative+artificial+intelligence%22+%7C+GenAI+%7C+%22large+language+model%22+%7C+%22large+language+models%22+%7C+LLM+%7C+%22foundation+model%22+%7C+%22AI+assistant%22+%7C+%22AI+agent%22+%7C+%22agentic+AI%22+%7C+%22AI+tool%22+%7C+chatbot+%7C+ChatGPT+%7C+%22GPT-4%22+%7C+%22GitHub+Copilot%22+%7C+%22Microsoft+365+Copilot%22+%7C+%22M365+Copilot%22+%7C+%22Security+Copilot%22+%7C+%22Cursor+IDE%22+%7C+%22Cursor+AI%22+%7C+%22Claude+Code%22+%7C+%22Anthropic+Claude%22+%7C+DeepSeek+%7C+Midjourney+%7C+%22Stable+Diffusion%22+%7C+%22DALL-E%22+%7C+%22Google+Translate%22+%7C+%22machine+translation%22+%7C+%22AI+scribe%22%29+%2B%28%22labor+market%22+%7C+%22labour+market%22+%7C+employment+%7C+vacancy+%7C+vacancies+%7C+%22job+posting%22+%7C+%22job+postings%22+%7C+%22job+advertisement%22+%7C+%22job+ads%22+%7C+%22freelance+platform%22+%7C+%22online+labor+market%22+%7C+%22online+labour+market%22+%7C+firm+%7C+firms+%7C+establishment+%7C+industry+%7C+workforce%29+%2B%28%22labor+demand%22+%7C+%22labour+demand%22+%7C+hiring+%7C+recruitment+%7C+earnings+%7C+wages+%7C+wage+%7C+separations+%7C+layoffs+%7C+%22entry-level%22+%7C+junior+%7C+%22job+ladder%22+%7C+substitution+%7C+complementarity+%7C+displacement+%7C+%22employment+effects%22+%7C+%22skill+demand%22%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="t3.highprec" class="level2">
+<h2 class="anchored" data-anchor-id="t3.highprec"><code>T3.highprec</code></h2>
+<p>T3 high precision — adds the identification block (known to over-restrict)</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-7" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-7">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>"labor market" OR "labour market" OR employment OR vacancy OR vacancies OR "job posting" OR "job postings" OR "job advertisement" OR "job ads" OR "freelance platform" OR "online labor market" OR "online labour market" OR firm OR firms OR establishment OR industry OR workforce</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>"labor demand" OR "labour demand" OR hiring OR recruitment OR earnings OR wages OR wage OR separations OR layoffs OR "entry-level" OR junior OR "job ladder" OR substitution OR complementarity OR displacement OR "employment effects" OR "skill demand"</code></pre>
+<p><strong>Row 4</strong></p>
+<pre><code>"difference-in-differences" OR "differences-in-differences" OR "event study" OR "synthetic control" OR "instrumental variable" OR "regression discontinuity" OR "staggered adoption" OR "staggered rollout" OR "natural experiment" OR "administrative data" OR "panel data" OR "shift-share" OR "causal effect" OR "treatment effect"</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+GenAI+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22foundation+model%22+OR+%22AI+assistant%22+OR+%22AI+agent%22+OR+%22agentic+AI%22+OR+%22AI+tool%22+OR+chatbot+OR+ChatGPT+OR+%22GPT-4%22+OR+%22GitHub+Copilot%22+OR+%22Microsoft+365+Copilot%22+OR+%22M365+Copilot%22+OR+%22Security+Copilot%22+OR+%22Cursor+IDE%22+OR+%22Cursor+AI%22+OR+%22Claude+Code%22+OR+%22Anthropic+Claude%22+OR+DeepSeek+OR+Midjourney+OR+%22Stable+Diffusion%22+OR+%22DALL-E%22+OR+%22Google+Translate%22+OR+%22machine+translation%22+OR+%22AI+scribe%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=%22labor+market%22+OR+%22labour+market%22+OR+employment+OR+vacancy+OR+vacancies+OR+%22job+posting%22+OR+%22job+postings%22+OR+%22job+advertisement%22+OR+%22job+ads%22+OR+%22freelance+platform%22+OR+%22online+labor+market%22+OR+%22online+labour+market%22+OR+firm+OR+firms+OR+establishment+OR+industry+OR+workforce&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=%22labor+demand%22+OR+%22labour+demand%22+OR+hiring+OR+recruitment+OR+earnings+OR+wages+OR+wage+OR+separations+OR+layoffs+OR+%22entry-level%22+OR+junior+OR+%22job+ladder%22+OR+substitution+OR+complementarity+OR+displacement+OR+%22employment+effects%22+OR+%22skill+demand%22&amp;terms-2-field=abstract&amp;terms-3-operator=AND&amp;terms-3-term=%22difference-in-differences%22+OR+%22differences-in-differences%22+OR+%22event+study%22+OR+%22synthetic+control%22+OR+%22instrumental+variable%22+OR+%22regression+discontinuity%22+OR+%22staggered+adoption%22+OR+%22staggered+rollout%22+OR+%22natural+experiment%22+OR+%22administrative+data%22+OR+%22panel+data%22+OR+%22shift-share%22+OR+%22causal+effect%22+OR+%22treatment+effect%22&amp;terms-3-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-7" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-7">Semantic Scholar bulk query</h3>
+<pre><code>("generative AI" | "generative artificial intelligence" | GenAI | "large language model" | "large language models" | LLM | "foundation model" | "AI assistant" | "AI agent" | "agentic AI" | "AI tool" | chatbot | ChatGPT | "GPT-4" | "GitHub Copilot" | "Microsoft 365 Copilot" | "M365 Copilot" | "Security Copilot" | "Cursor IDE" | "Cursor AI" | "Claude Code" | "Anthropic Claude" | DeepSeek | Midjourney | "Stable Diffusion" | "DALL-E" | "Google Translate" | "machine translation" | "AI scribe") +("labor market" | "labour market" | employment | vacancy | vacancies | "job posting" | "job postings" | "job advertisement" | "job ads" | "freelance platform" | "online labor market" | "online labour market" | firm | firms | establishment | industry | workforce) +("labor demand" | "labour demand" | hiring | recruitment | earnings | wages | wage | separations | layoffs | "entry-level" | junior | "job ladder" | substitution | complementarity | displacement | "employment effects" | "skill demand") +("difference-in-differences" | "differences-in-differences" | "event study" | "synthetic control" | "instrumental variable" | "regression discontinuity" | "staggered adoption" | "staggered rollout" | "natural experiment" | "administrative data" | "panel data" | "shift-share" | "causal effect" | "treatment effect")</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22generative+AI%22+%7C+%22generative+artificial+intelligence%22+%7C+GenAI+%7C+%22large+language+model%22+%7C+%22large+language+models%22+%7C+LLM+%7C+%22foundation+model%22+%7C+%22AI+assistant%22+%7C+%22AI+agent%22+%7C+%22agentic+AI%22+%7C+%22AI+tool%22+%7C+chatbot+%7C+ChatGPT+%7C+%22GPT-4%22+%7C+%22GitHub+Copilot%22+%7C+%22Microsoft+365+Copilot%22+%7C+%22M365+Copilot%22+%7C+%22Security+Copilot%22+%7C+%22Cursor+IDE%22+%7C+%22Cursor+AI%22+%7C+%22Claude+Code%22+%7C+%22Anthropic+Claude%22+%7C+DeepSeek+%7C+Midjourney+%7C+%22Stable+Diffusion%22+%7C+%22DALL-E%22+%7C+%22Google+Translate%22+%7C+%22machine+translation%22+%7C+%22AI+scribe%22%29+%2B%28%22labor+market%22+%7C+%22labour+market%22+%7C+employment+%7C+vacancy+%7C+vacancies+%7C+%22job+posting%22+%7C+%22job+postings%22+%7C+%22job+advertisement%22+%7C+%22job+ads%22+%7C+%22freelance+platform%22+%7C+%22online+labor+market%22+%7C+%22online+labour+market%22+%7C+firm+%7C+firms+%7C+establishment+%7C+industry+%7C+workforce%29+%2B%28%22labor+demand%22+%7C+%22labour+demand%22+%7C+hiring+%7C+recruitment+%7C+earnings+%7C+wages+%7C+wage+%7C+separations+%7C+layoffs+%7C+%22entry-level%22+%7C+junior+%7C+%22job+ladder%22+%7C+substitution+%7C+complementarity+%7C+displacement+%7C+%22employment+effects%22+%7C+%22skill+demand%22%29+%2B%28%22difference-in-differences%22+%7C+%22differences-in-differences%22+%7C+%22event+study%22+%7C+%22synthetic+control%22+%7C+%22instrumental+variable%22+%7C+%22regression+discontinuity%22+%7C+%22staggered+adoption%22+%7C+%22staggered+rollout%22+%7C+%22natural+experiment%22+%7C+%22administrative+data%22+%7C+%22panel+data%22+%7C+%22shift-share%22+%7C+%22causal+effect%22+%7C+%22treatment+effect%22%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="t3.sens_noc" class="level2">
+<h2 class="anchored" data-anchor-id="t3.sens_noc"><code>T3.sens_noC</code></h2>
+<p>T3 sensitivity — drop the outcome block, keep design</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-8" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-8">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>"labor market" OR "labour market" OR employment OR vacancy OR vacancies OR "job posting" OR "job postings" OR "job advertisement" OR "job ads" OR "freelance platform" OR "online labor market" OR "online labour market" OR firm OR firms OR establishment OR industry OR workforce</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>"difference-in-differences" OR "differences-in-differences" OR "event study" OR "synthetic control" OR "instrumental variable" OR "regression discontinuity" OR "staggered adoption" OR "staggered rollout" OR "natural experiment" OR "administrative data" OR "panel data" OR "shift-share" OR "causal effect" OR "treatment effect"</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+GenAI+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22foundation+model%22+OR+%22AI+assistant%22+OR+%22AI+agent%22+OR+%22agentic+AI%22+OR+%22AI+tool%22+OR+chatbot+OR+ChatGPT+OR+%22GPT-4%22+OR+%22GitHub+Copilot%22+OR+%22Microsoft+365+Copilot%22+OR+%22M365+Copilot%22+OR+%22Security+Copilot%22+OR+%22Cursor+IDE%22+OR+%22Cursor+AI%22+OR+%22Claude+Code%22+OR+%22Anthropic+Claude%22+OR+DeepSeek+OR+Midjourney+OR+%22Stable+Diffusion%22+OR+%22DALL-E%22+OR+%22Google+Translate%22+OR+%22machine+translation%22+OR+%22AI+scribe%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=%22labor+market%22+OR+%22labour+market%22+OR+employment+OR+vacancy+OR+vacancies+OR+%22job+posting%22+OR+%22job+postings%22+OR+%22job+advertisement%22+OR+%22job+ads%22+OR+%22freelance+platform%22+OR+%22online+labor+market%22+OR+%22online+labour+market%22+OR+firm+OR+firms+OR+establishment+OR+industry+OR+workforce&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=%22difference-in-differences%22+OR+%22differences-in-differences%22+OR+%22event+study%22+OR+%22synthetic+control%22+OR+%22instrumental+variable%22+OR+%22regression+discontinuity%22+OR+%22staggered+adoption%22+OR+%22staggered+rollout%22+OR+%22natural+experiment%22+OR+%22administrative+data%22+OR+%22panel+data%22+OR+%22shift-share%22+OR+%22causal+effect%22+OR+%22treatment+effect%22&amp;terms-2-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-8" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-8">Semantic Scholar bulk query</h3>
+<pre><code>("generative AI" | "generative artificial intelligence" | GenAI | "large language model" | "large language models" | LLM | "foundation model" | "AI assistant" | "AI agent" | "agentic AI" | "AI tool" | chatbot | ChatGPT | "GPT-4" | "GitHub Copilot" | "Microsoft 365 Copilot" | "M365 Copilot" | "Security Copilot" | "Cursor IDE" | "Cursor AI" | "Claude Code" | "Anthropic Claude" | DeepSeek | Midjourney | "Stable Diffusion" | "DALL-E" | "Google Translate" | "machine translation" | "AI scribe") +("labor market" | "labour market" | employment | vacancy | vacancies | "job posting" | "job postings" | "job advertisement" | "job ads" | "freelance platform" | "online labor market" | "online labour market" | firm | firms | establishment | industry | workforce) +("difference-in-differences" | "differences-in-differences" | "event study" | "synthetic control" | "instrumental variable" | "regression discontinuity" | "staggered adoption" | "staggered rollout" | "natural experiment" | "administrative data" | "panel data" | "shift-share" | "causal effect" | "treatment effect")</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22generative+AI%22+%7C+%22generative+artificial+intelligence%22+%7C+GenAI+%7C+%22large+language+model%22+%7C+%22large+language+models%22+%7C+LLM+%7C+%22foundation+model%22+%7C+%22AI+assistant%22+%7C+%22AI+agent%22+%7C+%22agentic+AI%22+%7C+%22AI+tool%22+%7C+chatbot+%7C+ChatGPT+%7C+%22GPT-4%22+%7C+%22GitHub+Copilot%22+%7C+%22Microsoft+365+Copilot%22+%7C+%22M365+Copilot%22+%7C+%22Security+Copilot%22+%7C+%22Cursor+IDE%22+%7C+%22Cursor+AI%22+%7C+%22Claude+Code%22+%7C+%22Anthropic+Claude%22+%7C+DeepSeek+%7C+Midjourney+%7C+%22Stable+Diffusion%22+%7C+%22DALL-E%22+%7C+%22Google+Translate%22+%7C+%22machine+translation%22+%7C+%22AI+scribe%22%29+%2B%28%22labor+market%22+%7C+%22labour+market%22+%7C+employment+%7C+vacancy+%7C+vacancies+%7C+%22job+posting%22+%7C+%22job+postings%22+%7C+%22job+advertisement%22+%7C+%22job+ads%22+%7C+%22freelance+platform%22+%7C+%22online+labor+market%22+%7C+%22online+labour+market%22+%7C+firm+%7C+firms+%7C+establishment+%7C+industry+%7C+workforce%29+%2B%28%22difference-in-differences%22+%7C+%22differences-in-differences%22+%7C+%22event+study%22+%7C+%22synthetic+control%22+%7C+%22instrumental+variable%22+%7C+%22regression+discontinuity%22+%7C+%22staggered+adoption%22+%7C+%22staggered+rollout%22+%7C+%22natural+experiment%22+%7C+%22administrative+data%22+%7C+%22panel+data%22+%7C+%22shift-share%22+%7C+%22causal+effect%22+%7C+%22treatment+effect%22%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="t3.broad" class="level2">
+<h2 class="anchored" data-anchor-id="t3.broad"><code>T3.broad</code></h2>
+<p>T3 recall ceiling — technology AND labour market only</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-9" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-9">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>"labor market" OR "labour market" OR employment OR vacancy OR vacancies OR "job posting" OR "job postings" OR "job advertisement" OR "job ads" OR "freelance platform" OR "online labor market" OR "online labour market" OR firm OR firms OR establishment OR industry OR workforce</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+GenAI+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22foundation+model%22+OR+%22AI+assistant%22+OR+%22AI+agent%22+OR+%22agentic+AI%22+OR+%22AI+tool%22+OR+chatbot+OR+ChatGPT+OR+%22GPT-4%22+OR+%22GitHub+Copilot%22+OR+%22Microsoft+365+Copilot%22+OR+%22M365+Copilot%22+OR+%22Security+Copilot%22+OR+%22Cursor+IDE%22+OR+%22Cursor+AI%22+OR+%22Claude+Code%22+OR+%22Anthropic+Claude%22+OR+DeepSeek+OR+Midjourney+OR+%22Stable+Diffusion%22+OR+%22DALL-E%22+OR+%22Google+Translate%22+OR+%22machine+translation%22+OR+%22AI+scribe%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=%22labor+market%22+OR+%22labour+market%22+OR+employment+OR+vacancy+OR+vacancies+OR+%22job+posting%22+OR+%22job+postings%22+OR+%22job+advertisement%22+OR+%22job+ads%22+OR+%22freelance+platform%22+OR+%22online+labor+market%22+OR+%22online+labour+market%22+OR+firm+OR+firms+OR+establishment+OR+industry+OR+workforce&amp;terms-1-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-9" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-9">Semantic Scholar bulk query</h3>
+<pre><code>("generative AI" | "generative artificial intelligence" | GenAI | "large language model" | "large language models" | LLM | "foundation model" | "AI assistant" | "AI agent" | "agentic AI" | "AI tool" | chatbot | ChatGPT | "GPT-4" | "GitHub Copilot" | "Microsoft 365 Copilot" | "M365 Copilot" | "Security Copilot" | "Cursor IDE" | "Cursor AI" | "Claude Code" | "Anthropic Claude" | DeepSeek | Midjourney | "Stable Diffusion" | "DALL-E" | "Google Translate" | "machine translation" | "AI scribe") +("labor market" | "labour market" | employment | vacancy | vacancies | "job posting" | "job postings" | "job advertisement" | "job ads" | "freelance platform" | "online labor market" | "online labour market" | firm | firms | establishment | industry | workforce)</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22generative+AI%22+%7C+%22generative+artificial+intelligence%22+%7C+GenAI+%7C+%22large+language+model%22+%7C+%22large+language+models%22+%7C+LLM+%7C+%22foundation+model%22+%7C+%22AI+assistant%22+%7C+%22AI+agent%22+%7C+%22agentic+AI%22+%7C+%22AI+tool%22+%7C+chatbot+%7C+ChatGPT+%7C+%22GPT-4%22+%7C+%22GitHub+Copilot%22+%7C+%22Microsoft+365+Copilot%22+%7C+%22M365+Copilot%22+%7C+%22Security+Copilot%22+%7C+%22Cursor+IDE%22+%7C+%22Cursor+AI%22+%7C+%22Claude+Code%22+%7C+%22Anthropic+Claude%22+%7C+DeepSeek+%7C+Midjourney+%7C+%22Stable+Diffusion%22+%7C+%22DALL-E%22+%7C+%22Google+Translate%22+%7C+%22machine+translation%22+%7C+%22AI+scribe%22%29+%2B%28%22labor+market%22+%7C+%22labour+market%22+%7C+employment+%7C+vacancy+%7C+vacancies+%7C+%22job+posting%22+%7C+%22job+postings%22+%7C+%22job+advertisement%22+%7C+%22job+ads%22+%7C+%22freelance+platform%22+%7C+%22online+labor+market%22+%7C+%22online+labour+market%22+%7C+firm+%7C+firms+%7C+establishment+%7C+industry+%7C+workforce%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="s1.complex_tasks" class="level2">
+<h2 class="anchored" data-anchor-id="s1.complex_tasks"><code>S1.complex_tasks</code></h2>
+<p>Supplementary — complex and open-ended tasks</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-10" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-10">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>worker OR workers OR employee OR employees OR professional OR professionals OR participant OR participants OR freelancer OR freelancers OR developer OR developers OR consultant OR consultants OR lawyer OR physician OR clinician OR writer OR translator OR team OR teams OR workplace</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>"open-ended" OR "ill-defined" OR ambiguous OR "complex task" OR "complex tasks" OR "multi-step" OR "long-horizon" OR "professional judgment" OR "professional judgement" OR "expert task" OR "autonomous agent"</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+GenAI+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22foundation+model%22+OR+%22AI+assistant%22+OR+%22AI+agent%22+OR+%22agentic+AI%22+OR+%22AI+tool%22+OR+chatbot+OR+ChatGPT+OR+%22GPT-4%22+OR+%22GitHub+Copilot%22+OR+%22Microsoft+365+Copilot%22+OR+%22M365+Copilot%22+OR+%22Security+Copilot%22+OR+%22Cursor+IDE%22+OR+%22Cursor+AI%22+OR+%22Claude+Code%22+OR+%22Anthropic+Claude%22+OR+DeepSeek+OR+Midjourney+OR+%22Stable+Diffusion%22+OR+%22DALL-E%22+OR+%22Google+Translate%22+OR+%22machine+translation%22+OR+%22AI+scribe%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=worker+OR+workers+OR+employee+OR+employees+OR+professional+OR+professionals+OR+participant+OR+participants+OR+freelancer+OR+freelancers+OR+developer+OR+developers+OR+consultant+OR+consultants+OR+lawyer+OR+physician+OR+clinician+OR+writer+OR+translator+OR+team+OR+teams+OR+workplace&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=%22open-ended%22+OR+%22ill-defined%22+OR+ambiguous+OR+%22complex+task%22+OR+%22complex+tasks%22+OR+%22multi-step%22+OR+%22long-horizon%22+OR+%22professional+judgment%22+OR+%22professional+judgement%22+OR+%22expert+task%22+OR+%22autonomous+agent%22&amp;terms-2-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-10" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-10">Semantic Scholar bulk query</h3>
+<pre><code>("generative AI" | "generative artificial intelligence" | GenAI | "large language model" | "large language models" | LLM | "foundation model" | "AI assistant" | "AI agent" | "agentic AI" | "AI tool" | chatbot | ChatGPT | "GPT-4" | "GitHub Copilot" | "Microsoft 365 Copilot" | "M365 Copilot" | "Security Copilot" | "Cursor IDE" | "Cursor AI" | "Claude Code" | "Anthropic Claude" | DeepSeek | Midjourney | "Stable Diffusion" | "DALL-E" | "Google Translate" | "machine translation" | "AI scribe") +(worker | workers | employee | employees | professional | professionals | participant | participants | freelancer | freelancers | developer | developers | consultant | consultants | lawyer | physician | clinician | writer | translator | team | teams | workplace) +("open-ended" | "ill-defined" | ambiguous | "complex task" | "complex tasks" | "multi-step" | "long-horizon" | "professional judgment" | "professional judgement" | "expert task" | "autonomous agent")</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22generative+AI%22+%7C+%22generative+artificial+intelligence%22+%7C+GenAI+%7C+%22large+language+model%22+%7C+%22large+language+models%22+%7C+LLM+%7C+%22foundation+model%22+%7C+%22AI+assistant%22+%7C+%22AI+agent%22+%7C+%22agentic+AI%22+%7C+%22AI+tool%22+%7C+chatbot+%7C+ChatGPT+%7C+%22GPT-4%22+%7C+%22GitHub+Copilot%22+%7C+%22Microsoft+365+Copilot%22+%7C+%22M365+Copilot%22+%7C+%22Security+Copilot%22+%7C+%22Cursor+IDE%22+%7C+%22Cursor+AI%22+%7C+%22Claude+Code%22+%7C+%22Anthropic+Claude%22+%7C+DeepSeek+%7C+Midjourney+%7C+%22Stable+Diffusion%22+%7C+%22DALL-E%22+%7C+%22Google+Translate%22+%7C+%22machine+translation%22+%7C+%22AI+scribe%22%29+%2B%28worker+%7C+workers+%7C+employee+%7C+employees+%7C+professional+%7C+professionals+%7C+participant+%7C+participants+%7C+freelancer+%7C+freelancers+%7C+developer+%7C+developers+%7C+consultant+%7C+consultants+%7C+lawyer+%7C+physician+%7C+clinician+%7C+writer+%7C+translator+%7C+team+%7C+teams+%7C+workplace%29+%2B%28%22open-ended%22+%7C+%22ill-defined%22+%7C+ambiguous+%7C+%22complex+task%22+%7C+%22complex+tasks%22+%7C+%22multi-step%22+%7C+%22long-horizon%22+%7C+%22professional+judgment%22+%7C+%22professional+judgement%22+%7C+%22expert+task%22+%7C+%22autonomous+agent%22%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="s2.model_diversity" class="level2">
+<h2 class="anchored" data-anchor-id="s2.model_diversity"><code>S2.model_diversity</code></h2>
+<p>Supplementary — models beyond GPT</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-11" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-11">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"Anthropic Claude" OR "Claude Code" OR DeepSeek OR Llama OR Mistral OR Qwen OR "open-weight model" OR "open-source model"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>worker OR workers OR employee OR employees OR professional OR professionals OR participant OR participants OR freelancer OR freelancers OR developer OR developers OR consultant OR consultants OR lawyer OR physician OR clinician OR writer OR translator OR team OR teams OR workplace</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>productivity OR performance OR efficiency OR "task completion" OR "completion time" OR "time to complete" OR "output quality" OR quality OR accuracy OR throughput OR creativity OR novelty OR "error rate" OR "randomized controlled trial" OR "randomised controlled trial" OR "randomized experiment" OR randomized OR randomised OR "field experiment" OR "laboratory experiment" OR "lab experiment" OR "pre-registered" OR preregistered OR "treatment group" OR "control group" OR "natural experiment" OR "quasi-experiment" OR "difference-in-differences"</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22Anthropic+Claude%22+OR+%22Claude+Code%22+OR+DeepSeek+OR+Llama+OR+Mistral+OR+Qwen+OR+%22open-weight+model%22+OR+%22open-source+model%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=worker+OR+workers+OR+employee+OR+employees+OR+professional+OR+professionals+OR+participant+OR+participants+OR+freelancer+OR+freelancers+OR+developer+OR+developers+OR+consultant+OR+consultants+OR+lawyer+OR+physician+OR+clinician+OR+writer+OR+translator+OR+team+OR+teams+OR+workplace&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=productivity+OR+performance+OR+efficiency+OR+%22task+completion%22+OR+%22completion+time%22+OR+%22time+to+complete%22+OR+%22output+quality%22+OR+quality+OR+accuracy+OR+throughput+OR+creativity+OR+novelty+OR+%22error+rate%22+OR+%22randomized+controlled+trial%22+OR+%22randomised+controlled+trial%22+OR+%22randomized+experiment%22+OR+randomized+OR+randomised+OR+%22field+experiment%22+OR+%22laboratory+experiment%22+OR+%22lab+experiment%22+OR+%22pre-registered%22+OR+preregistered+OR+%22treatment+group%22+OR+%22control+group%22+OR+%22natural+experiment%22+OR+%22quasi-experiment%22+OR+%22difference-in-differences%22&amp;terms-2-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-11" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-11">Semantic Scholar bulk query</h3>
+<pre><code>("Anthropic Claude" | "Claude Code" | DeepSeek | Llama | Mistral | Qwen | "open-weight model" | "open-source model") +(worker | workers | employee | employees | professional | professionals | participant | participants | freelancer | freelancers | developer | developers | consultant | consultants | lawyer | physician | clinician | writer | translator | team | teams | workplace) +(productivity | performance | efficiency | "task completion" | "completion time" | "time to complete" | "output quality" | quality | accuracy | throughput | creativity | novelty | "error rate" | "randomized controlled trial" | "randomised controlled trial" | "randomized experiment" | randomized | randomised | "field experiment" | "laboratory experiment" | "lab experiment" | "pre-registered" | preregistered | "treatment group" | "control group" | "natural experiment" | "quasi-experiment" | "difference-in-differences")</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22Anthropic+Claude%22+%7C+%22Claude+Code%22+%7C+DeepSeek+%7C+Llama+%7C+Mistral+%7C+Qwen+%7C+%22open-weight+model%22+%7C+%22open-source+model%22%29+%2B%28worker+%7C+workers+%7C+employee+%7C+employees+%7C+professional+%7C+professionals+%7C+participant+%7C+participants+%7C+freelancer+%7C+freelancers+%7C+developer+%7C+developers+%7C+consultant+%7C+consultants+%7C+lawyer+%7C+physician+%7C+clinician+%7C+writer+%7C+translator+%7C+team+%7C+teams+%7C+workplace%29+%2B%28productivity+%7C+performance+%7C+efficiency+%7C+%22task+completion%22+%7C+%22completion+time%22+%7C+%22time+to+complete%22+%7C+%22output+quality%22+%7C+quality+%7C+accuracy+%7C+throughput+%7C+creativity+%7C+novelty+%7C+%22error+rate%22+%7C+%22randomized+controlled+trial%22+%7C+%22randomised+controlled+trial%22+%7C+%22randomized+experiment%22+%7C+randomized+%7C+randomised+%7C+%22field+experiment%22+%7C+%22laboratory+experiment%22+%7C+%22lab+experiment%22+%7C+%22pre-registered%22+%7C+preregistered+%7C+%22treatment+group%22+%7C+%22control+group%22+%7C+%22natural+experiment%22+%7C+%22quasi-experiment%22+%7C+%22difference-in-differences%22%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="s3.entry_level" class="level2">
+<h2 class="anchored" data-anchor-id="s3.entry_level"><code>S3.entry_level</code></h2>
+<p>Supplementary — entry-level and skill formation</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-12" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-12">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>"entry-level" OR "early career" OR junior OR novice OR apprentice OR apprenticeship OR "skill formation" OR "on-the-job learning" OR "career ladder" OR deskilling OR "graduate hiring"</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>"labor market" OR "labour market" OR employment OR vacancy OR vacancies OR "job posting" OR "job postings" OR "job advertisement" OR "job ads" OR "freelance platform" OR "online labor market" OR "online labour market" OR firm OR firms OR establishment OR industry OR workforce OR worker OR workers OR employee OR employees OR professional OR professionals OR participant OR participants OR freelancer OR freelancers OR developer OR developers OR consultant OR consultants OR lawyer OR physician OR clinician OR writer OR translator OR team OR teams OR workplace</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+GenAI+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22foundation+model%22+OR+%22AI+assistant%22+OR+%22AI+agent%22+OR+%22agentic+AI%22+OR+%22AI+tool%22+OR+chatbot+OR+ChatGPT+OR+%22GPT-4%22+OR+%22GitHub+Copilot%22+OR+%22Microsoft+365+Copilot%22+OR+%22M365+Copilot%22+OR+%22Security+Copilot%22+OR+%22Cursor+IDE%22+OR+%22Cursor+AI%22+OR+%22Claude+Code%22+OR+%22Anthropic+Claude%22+OR+DeepSeek+OR+Midjourney+OR+%22Stable+Diffusion%22+OR+%22DALL-E%22+OR+%22Google+Translate%22+OR+%22machine+translation%22+OR+%22AI+scribe%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=%22entry-level%22+OR+%22early+career%22+OR+junior+OR+novice+OR+apprentice+OR+apprenticeship+OR+%22skill+formation%22+OR+%22on-the-job+learning%22+OR+%22career+ladder%22+OR+deskilling+OR+%22graduate+hiring%22&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=%22labor+market%22+OR+%22labour+market%22+OR+employment+OR+vacancy+OR+vacancies+OR+%22job+posting%22+OR+%22job+postings%22+OR+%22job+advertisement%22+OR+%22job+ads%22+OR+%22freelance+platform%22+OR+%22online+labor+market%22+OR+%22online+labour+market%22+OR+firm+OR+firms+OR+establishment+OR+industry+OR+workforce+OR+worker+OR+workers+OR+employee+OR+employees+OR+professional+OR+professionals+OR+participant+OR+participants+OR+freelancer+OR+freelancers+OR+developer+OR+developers+OR+consultant+OR+consultants+OR+lawyer+OR+physician+OR+clinician+OR+writer+OR+translator+OR+team+OR+teams+OR+workplace&amp;terms-2-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-12" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-12">Semantic Scholar bulk query</h3>
+<pre><code>("generative AI" | "generative artificial intelligence" | GenAI | "large language model" | "large language models" | LLM | "foundation model" | "AI assistant" | "AI agent" | "agentic AI" | "AI tool" | chatbot | ChatGPT | "GPT-4" | "GitHub Copilot" | "Microsoft 365 Copilot" | "M365 Copilot" | "Security Copilot" | "Cursor IDE" | "Cursor AI" | "Claude Code" | "Anthropic Claude" | DeepSeek | Midjourney | "Stable Diffusion" | "DALL-E" | "Google Translate" | "machine translation" | "AI scribe") +("entry-level" | "early career" | junior | novice | apprentice | apprenticeship | "skill formation" | "on-the-job learning" | "career ladder" | deskilling | "graduate hiring") +("labor market" | "labour market" | employment | vacancy | vacancies | "job posting" | "job postings" | "job advertisement" | "job ads" | "freelance platform" | "online labor market" | "online labour market" | firm | firms | establishment | industry | workforce | worker | workers | employee | employees | professional | professionals | participant | participants | freelancer | freelancers | developer | developers | consultant | consultants | lawyer | physician | clinician | writer | translator | team | teams | workplace)</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22generative+AI%22+%7C+%22generative+artificial+intelligence%22+%7C+GenAI+%7C+%22large+language+model%22+%7C+%22large+language+models%22+%7C+LLM+%7C+%22foundation+model%22+%7C+%22AI+assistant%22+%7C+%22AI+agent%22+%7C+%22agentic+AI%22+%7C+%22AI+tool%22+%7C+chatbot+%7C+ChatGPT+%7C+%22GPT-4%22+%7C+%22GitHub+Copilot%22+%7C+%22Microsoft+365+Copilot%22+%7C+%22M365+Copilot%22+%7C+%22Security+Copilot%22+%7C+%22Cursor+IDE%22+%7C+%22Cursor+AI%22+%7C+%22Claude+Code%22+%7C+%22Anthropic+Claude%22+%7C+DeepSeek+%7C+Midjourney+%7C+%22Stable+Diffusion%22+%7C+%22DALL-E%22+%7C+%22Google+Translate%22+%7C+%22machine+translation%22+%7C+%22AI+scribe%22%29+%2B%28%22entry-level%22+%7C+%22early+career%22+%7C+junior+%7C+novice+%7C+apprentice+%7C+apprenticeship+%7C+%22skill+formation%22+%7C+%22on-the-job+learning%22+%7C+%22career+ladder%22+%7C+deskilling+%7C+%22graduate+hiring%22%29+%2B%28%22labor+market%22+%7C+%22labour+market%22+%7C+employment+%7C+vacancy+%7C+vacancies+%7C+%22job+posting%22+%7C+%22job+postings%22+%7C+%22job+advertisement%22+%7C+%22job+ads%22+%7C+%22freelance+platform%22+%7C+%22online+labor+market%22+%7C+%22online+labour+market%22+%7C+firm+%7C+firms+%7C+establishment+%7C+industry+%7C+workforce+%7C+worker+%7C+workers+%7C+employee+%7C+employees+%7C+professional+%7C+professionals+%7C+participant+%7C+participants+%7C+freelancer+%7C+freelancers+%7C+developer+%7C+developers+%7C+consultant+%7C+consultants+%7C+lawyer+%7C+physician+%7C+clinician+%7C+writer+%7C+translator+%7C+team+%7C+teams+%7C+workplace%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="s4.global_south" class="level2">
+<h2 class="anchored" data-anchor-id="s4.global_south"><code>S4.global_south</code></h2>
+<p>Supplementary — developing countries</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-13" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-13">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>"developing country" OR "developing countries" OR "low-income country" OR "middle-income country" OR "Global South" OR Africa OR Kenya OR Nigeria OR India OR Brazil OR Indonesia OR "emerging economy"</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>worker OR workers OR employee OR employees OR professional OR professionals OR participant OR participants OR freelancer OR freelancers OR developer OR developers OR consultant OR consultants OR lawyer OR physician OR clinician OR writer OR translator OR team OR teams OR workplace OR "labor market" OR "labour market" OR employment OR vacancy OR vacancies OR "job posting" OR "job postings" OR "job advertisement" OR "job ads" OR "freelance platform" OR "online labor market" OR "online labour market" OR firm OR firms OR establishment OR industry OR workforce</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+GenAI+OR+%22large+language+model%22+OR+%22large+language+models%22+OR+LLM+OR+%22foundation+model%22+OR+%22AI+assistant%22+OR+%22AI+agent%22+OR+%22agentic+AI%22+OR+%22AI+tool%22+OR+chatbot+OR+ChatGPT+OR+%22GPT-4%22+OR+%22GitHub+Copilot%22+OR+%22Microsoft+365+Copilot%22+OR+%22M365+Copilot%22+OR+%22Security+Copilot%22+OR+%22Cursor+IDE%22+OR+%22Cursor+AI%22+OR+%22Claude+Code%22+OR+%22Anthropic+Claude%22+OR+DeepSeek+OR+Midjourney+OR+%22Stable+Diffusion%22+OR+%22DALL-E%22+OR+%22Google+Translate%22+OR+%22machine+translation%22+OR+%22AI+scribe%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=%22developing+country%22+OR+%22developing+countries%22+OR+%22low-income+country%22+OR+%22middle-income+country%22+OR+%22Global+South%22+OR+Africa+OR+Kenya+OR+Nigeria+OR+India+OR+Brazil+OR+Indonesia+OR+%22emerging+economy%22&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=worker+OR+workers+OR+employee+OR+employees+OR+professional+OR+professionals+OR+participant+OR+participants+OR+freelancer+OR+freelancers+OR+developer+OR+developers+OR+consultant+OR+consultants+OR+lawyer+OR+physician+OR+clinician+OR+writer+OR+translator+OR+team+OR+teams+OR+workplace+OR+%22labor+market%22+OR+%22labour+market%22+OR+employment+OR+vacancy+OR+vacancies+OR+%22job+posting%22+OR+%22job+postings%22+OR+%22job+advertisement%22+OR+%22job+ads%22+OR+%22freelance+platform%22+OR+%22online+labor+market%22+OR+%22online+labour+market%22+OR+firm+OR+firms+OR+establishment+OR+industry+OR+workforce&amp;terms-2-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-13" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-13">Semantic Scholar bulk query</h3>
+<pre><code>("generative AI" | "generative artificial intelligence" | GenAI | "large language model" | "large language models" | LLM | "foundation model" | "AI assistant" | "AI agent" | "agentic AI" | "AI tool" | chatbot | ChatGPT | "GPT-4" | "GitHub Copilot" | "Microsoft 365 Copilot" | "M365 Copilot" | "Security Copilot" | "Cursor IDE" | "Cursor AI" | "Claude Code" | "Anthropic Claude" | DeepSeek | Midjourney | "Stable Diffusion" | "DALL-E" | "Google Translate" | "machine translation" | "AI scribe") +("developing country" | "developing countries" | "low-income country" | "middle-income country" | "Global South" | Africa | Kenya | Nigeria | India | Brazil | Indonesia | "emerging economy") +(worker | workers | employee | employees | professional | professionals | participant | participants | freelancer | freelancers | developer | developers | consultant | consultants | lawyer | physician | clinician | writer | translator | team | teams | workplace | "labor market" | "labour market" | employment | vacancy | vacancies | "job posting" | "job postings" | "job advertisement" | "job ads" | "freelance platform" | "online labor market" | "online labour market" | firm | firms | establishment | industry | workforce)</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22generative+AI%22+%7C+%22generative+artificial+intelligence%22+%7C+GenAI+%7C+%22large+language+model%22+%7C+%22large+language+models%22+%7C+LLM+%7C+%22foundation+model%22+%7C+%22AI+assistant%22+%7C+%22AI+agent%22+%7C+%22agentic+AI%22+%7C+%22AI+tool%22+%7C+chatbot+%7C+ChatGPT+%7C+%22GPT-4%22+%7C+%22GitHub+Copilot%22+%7C+%22Microsoft+365+Copilot%22+%7C+%22M365+Copilot%22+%7C+%22Security+Copilot%22+%7C+%22Cursor+IDE%22+%7C+%22Cursor+AI%22+%7C+%22Claude+Code%22+%7C+%22Anthropic+Claude%22+%7C+DeepSeek+%7C+Midjourney+%7C+%22Stable+Diffusion%22+%7C+%22DALL-E%22+%7C+%22Google+Translate%22+%7C+%22machine+translation%22+%7C+%22AI+scribe%22%29+%2B%28%22developing+country%22+%7C+%22developing+countries%22+%7C+%22low-income+country%22+%7C+%22middle-income+country%22+%7C+%22Global+South%22+%7C+Africa+%7C+Kenya+%7C+Nigeria+%7C+India+%7C+Brazil+%7C+Indonesia+%7C+%22emerging+economy%22%29+%2B%28worker+%7C+workers+%7C+employee+%7C+employees+%7C+professional+%7C+professionals+%7C+participant+%7C+participants+%7C+freelancer+%7C+freelancers+%7C+developer+%7C+developers+%7C+consultant+%7C+consultants+%7C+lawyer+%7C+physician+%7C+clinician+%7C+writer+%7C+translator+%7C+team+%7C+teams+%7C+workplace+%7C+%22labor+market%22+%7C+%22labour+market%22+%7C+employment+%7C+vacancy+%7C+vacancies+%7C+%22job+posting%22+%7C+%22job+postings%22+%7C+%22job+advertisement%22+%7C+%22job+ads%22+%7C+%22freelance+platform%22+%7C+%22online+labor+market%22+%7C+%22online+labour+market%22+%7C+firm+%7C+firms+%7C+establishment+%7C+industry+%7C+workforce%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+<hr>
+</section>
+</section>
+<section id="s5.agentic" class="level2">
+<h2 class="anchored" data-anchor-id="s5.agentic"><code>S5.agentic</code></h2>
+<p>Supplementary — agentic and autonomous coding agents</p>
+<section id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-14" class="level3">
+<h3 class="anchored" data-anchor-id="arxiv-advanced-form-one-row-per-block-field-abstract-operator-and-14">arXiv advanced form — one row per block, field = Abstract, operator AND</h3>
+<p><strong>Row 1</strong></p>
+<pre><code>"agentic AI" OR "AI agent" OR "autonomous agent" OR "coding agent" OR "software agent" OR "agent workflow" OR "Claude Code" OR "Cursor IDE" OR "agentic coding" OR "AI teammate"</code></pre>
+<p><strong>Row 2</strong></p>
+<pre><code>worker OR workers OR employee OR employees OR professional OR professionals OR participant OR participants OR freelancer OR freelancers OR developer OR developers OR consultant OR consultants OR lawyer OR physician OR clinician OR writer OR translator OR team OR teams OR workplace</code></pre>
+<p><strong>Row 3</strong></p>
+<pre><code>productivity OR performance OR efficiency OR "task completion" OR "completion time" OR "time to complete" OR "output quality" OR quality OR accuracy OR throughput OR creativity OR novelty OR "error rate" OR "randomized controlled trial" OR "randomised controlled trial" OR "randomized experiment" OR randomized OR randomised OR "field experiment" OR "laboratory experiment" OR "lab experiment" OR "pre-registered" OR preregistered OR "treatment group" OR "control group" OR "natural experiment" OR "quasi-experiment" OR "difference-in-differences"</code></pre>
+<p><a href="https://arxiv.org/search/advanced?advanced=&amp;classification-include_cross_list=include&amp;start=0&amp;size=50&amp;date-filter_by=date_range&amp;date-from_date=2022-01-01&amp;date-date_type=submitted_date&amp;terms-0-operator=AND&amp;terms-0-term=%22agentic+AI%22+OR+%22AI+agent%22+OR+%22autonomous+agent%22+OR+%22coding+agent%22+OR+%22software+agent%22+OR+%22agent+workflow%22+OR+%22Claude+Code%22+OR+%22Cursor+IDE%22+OR+%22agentic+coding%22+OR+%22AI+teammate%22&amp;terms-0-field=abstract&amp;terms-1-operator=AND&amp;terms-1-term=worker+OR+workers+OR+employee+OR+employees+OR+professional+OR+professionals+OR+participant+OR+participants+OR+freelancer+OR+freelancers+OR+developer+OR+developers+OR+consultant+OR+consultants+OR+lawyer+OR+physician+OR+clinician+OR+writer+OR+translator+OR+team+OR+teams+OR+workplace&amp;terms-1-field=abstract&amp;terms-2-operator=AND&amp;terms-2-term=productivity+OR+performance+OR+efficiency+OR+%22task+completion%22+OR+%22completion+time%22+OR+%22time+to+complete%22+OR+%22output+quality%22+OR+quality+OR+accuracy+OR+throughput+OR+creativity+OR+novelty+OR+%22error+rate%22+OR+%22randomized+controlled+trial%22+OR+%22randomised+controlled+trial%22+OR+%22randomized+experiment%22+OR+randomized+OR+randomised+OR+%22field+experiment%22+OR+%22laboratory+experiment%22+OR+%22lab+experiment%22+OR+%22pre-registered%22+OR+preregistered+OR+%22treatment+group%22+OR+%22control+group%22+OR+%22natural+experiment%22+OR+%22quasi-experiment%22+OR+%22difference-in-differences%22&amp;terms-2-field=abstract">Open prefilled in arXiv</a></p>
+</section>
+<section id="semantic-scholar-bulk-query-14" class="level3">
+<h3 class="anchored" data-anchor-id="semantic-scholar-bulk-query-14">Semantic Scholar bulk query</h3>
+<pre><code>("agentic AI" | "AI agent" | "autonomous agent" | "coding agent" | "software agent" | "agent workflow" | "Claude Code" | "Cursor IDE" | "agentic coding" | "AI teammate") +(worker | workers | employee | employees | professional | professionals | participant | participants | freelancer | freelancers | developer | developers | consultant | consultants | lawyer | physician | clinician | writer | translator | team | teams | workplace) +(productivity | performance | efficiency | "task completion" | "completion time" | "time to complete" | "output quality" | quality | accuracy | throughput | creativity | novelty | "error rate" | "randomized controlled trial" | "randomised controlled trial" | "randomized experiment" | randomized | randomised | "field experiment" | "laboratory experiment" | "lab experiment" | "pre-registered" | preregistered | "treatment group" | "control group" | "natural experiment" | "quasi-experiment" | "difference-in-differences")</code></pre>
+<p><a href="https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22agentic+AI%22+%7C+%22AI+agent%22+%7C+%22autonomous+agent%22+%7C+%22coding+agent%22+%7C+%22software+agent%22+%7C+%22agent+workflow%22+%7C+%22Claude+Code%22+%7C+%22Cursor+IDE%22+%7C+%22agentic+coding%22+%7C+%22AI+teammate%22%29+%2B%28worker+%7C+workers+%7C+employee+%7C+employees+%7C+professional+%7C+professionals+%7C+participant+%7C+participants+%7C+freelancer+%7C+freelancers+%7C+developer+%7C+developers+%7C+consultant+%7C+consultants+%7C+lawyer+%7C+physician+%7C+clinician+%7C+writer+%7C+translator+%7C+team+%7C+teams+%7C+workplace%29+%2B%28productivity+%7C+performance+%7C+efficiency+%7C+%22task+completion%22+%7C+%22completion+time%22+%7C+%22time+to+complete%22+%7C+%22output+quality%22+%7C+quality+%7C+accuracy+%7C+throughput+%7C+creativity+%7C+novelty+%7C+%22error+rate%22+%7C+%22randomized+controlled+trial%22+%7C+%22randomised+controlled+trial%22+%7C+%22randomized+experiment%22+%7C+randomized+%7C+randomised+%7C+%22field+experiment%22+%7C+%22laboratory+experiment%22+%7C+%22lab+experiment%22+%7C+%22pre-registered%22+%7C+preregistered+%7C+%22treatment+group%22+%7C+%22control+group%22+%7C+%22natural+experiment%22+%7C+%22quasi-experiment%22+%7C+%22difference-in-differences%22%29&amp;year=2022-&amp;fields=title%2Cyear%2Cvenue%2CexternalIds&amp;limit=100">Open in Semantic Scholar</a></p>
+</section>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

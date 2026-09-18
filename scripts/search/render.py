@@ -77,8 +77,38 @@ def _sanitize(term, source):
     return " ".join(out.split())
 
 
-def _clause(group, source, quote=_quote, joiner=" OR "):
-    terms = [t for t in (_sanitize(x, source) for x in group) if t]
+def _stem_unsafe(blocks):
+    """{source: {lowercased terms to drop}} from blocks.json's stem_unsafe list.
+
+    Engines stem, and some of our terms collapse onto a stem so common the term
+    stops discriminating. Measured on arXiv abstracts, 2022+:
+
+        developer   198,005  ==  develop     198,005   ("we develop a protocol")
+        performance 334,278  ==  perform     334,278
+        efficiency  192,845  ==  efficient   192,845
+        quality      89,583  ==  qualities    89,583
+        randomized   63,186  ==  random       63,186   ("random access")
+        productivity 63,531  ==  productive   63,531
+
+    Quoting does not suppress it — "randomized" returns the identical 63,186.
+    But stemming applies per word INSIDE a phrase, so "random assignment" is
+    safe where bare randomized is not. Hence: drop the bare term for the
+    affected engine and carry the meaning in a phrase instead.
+
+    Source-specific because engines differ: Semantic Scholar keeps developer
+    (63,268) distinct from develop (3,279,051), but stems randomized to random
+    just as arXiv does.
+    """
+    out = {}
+    for spec in blocks.get("stem_unsafe", []):
+        for src in spec["sources"]:
+            out.setdefault(src, set()).update(t.lower() for t in spec["terms"])
+    return out
+
+
+def _clause(group, source, quote=_quote, joiner=" OR ", drop=frozenset()):
+    terms = [t for t in (_sanitize(x, source) for x in group)
+             if t and t.lower() not in drop]
     seen, uniq = set(), []
     for t in terms:                       # sanitizing can collide, e.g. O*NET -> ONET
         if t.lower() not in seen:
@@ -88,25 +118,26 @@ def _clause(group, source, quote=_quote, joiner=" OR "):
     return "(" + joiner.join(rendered) + ")" if len(rendered) > 1 else rendered[0]
 
 
-def render_openalex(groups):
-    return [" AND ".join(_clause(g, "openalex") for g in groups)]
+def render_openalex(groups, drop=frozenset()):
+    return [" AND ".join(_clause(g, "openalex", drop=drop) for g in groups)]
 
 
-def render_semanticscholar(groups):
+def render_semanticscholar(groups, drop=frozenset()):
     # S2 bulk syntax: + is AND, | is OR, "..." is a phrase, () groups.
     out = []
     for i, g in enumerate(groups):
-        clause = _clause(g, "semanticscholar", joiner=" | ")
+        clause = _clause(g, "semanticscholar", joiner=" | ", drop=drop)
         out.append(clause if i == 0 else f"+{clause}")
     return [" ".join(out)]
 
 
-def render_arxiv(groups):
+def render_arxiv(groups, drop=frozenset()):
     # arXiv needs a field prefix on every term, and does honour quoted phrases:
     # all:"generative artificial intelligence" returns ~1.6k where the three
     # words ANDed return ~98k.
     return [" AND ".join(
-        _clause(g, "arxiv", quote=lambda t: f"all:{_quote(t)}") for g in groups
+        _clause(g, "arxiv", quote=lambda t: f"all:{_quote(t)}", drop=drop)
+        for g in groups
     )]
 
 
@@ -130,11 +161,11 @@ def _decompose(groups, anchors_from=1, max_queries=60):
     return queries
 
 
-def render_crossref(groups):
+def render_crossref(groups, drop=frozenset()):
     return _decompose(groups)
 
 
-def render_nber(groups):
+def render_nber(groups, drop=frozenset()):
     return _decompose(groups)
 
 
@@ -155,7 +186,8 @@ def render(variant_id, source, blocks=None):
     if source not in RENDERERS:
         raise KeyError(f"no renderer for {source!r} (have: {sorted(RENDERERS)})")
     groups = variant_groups(variant_id, blocks)
-    queries = RENDERERS[source](groups)
+    drop = _stem_unsafe(blocks).get(source, frozenset())
+    queries = RENDERERS[source](groups, drop)
     return queries, source not in BOOLEAN_SOURCES
 
 
