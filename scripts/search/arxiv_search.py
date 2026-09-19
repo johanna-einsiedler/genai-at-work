@@ -57,6 +57,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.search"
 
 from .render import _sanitize, group_terms, load_blocks, variant_groups  # noqa: E402
+from .localfilter import refine, store, term_regex  # noqa: E402,F401
 from .sources.base import SourceError, fetch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -280,96 +281,13 @@ def harvest(terms, d0, d1, refresh=False, offline=False, log=print):
     return list(records.values()), info
 
 
-# ---------------------------------------------------------------- 3. refine
-
-def term_regex(term):
-    """Exact, case-insensitive, word-bounded; see module docstring for the rules."""
-    words = [w for w in re.split(r"[\s\-]+", term.strip()) if w]
-    parts = []
-    for i, w in enumerate(words):
-        p = re.escape(w).replace(r"\*", r"[\*\s\-]?")
-        if i == len(words) - 1 and w[-1:].isalpha():
-            p += r"(?:s|es)?"
-        parts.append(p)
-    return re.compile(r"(?<![A-Za-z0-9])" + r"[\s\-]+".join(parts) + r"(?![A-Za-z0-9])",
-                      re.IGNORECASE)
-
-
-def _norm_text(r):
-    t = f"{r.get('title', '')} \n {r.get('abstract', '')}"
-    return re.sub(r"[‐-―−]", "-", t)
-
-
-def refine(records, groups, exclude=()):
-    excl = {e.lower() for e in exclude}
-    rows = [[(t, term_regex(t)) for t in g if t.lower() not in excl] for g in groups]
-    kept, cumulative = [], [0] * len(rows)
-    for r in records:
-        text = _norm_text(r)
-        matched, ok = {}, True
-        for i, row in enumerate(rows):
-            hits = [t for t, rx in row if rx.search(text)]
-            if not hits:
-                ok = False
-                break
-            cumulative[i] += 1
-            matched[f"row{i + 1}"] = hits
-        if ok:
-            kept.append(dict(r, matched=matched))
-    return kept, cumulative, [[t for t, _ in row] for row in rows]
-
-
-# ----------------------------------------------------------------- 4. store
+# ------------------------------------------------------- 3 + 4. refine, store
+# Shared with every source: see localfilter.py.
 
 def run_variant(variant, blocks, records, harvest_info, q, anchor, d0, d1, exclude):
-    groups = variant_groups(variant, blocks)
-    kept, cumulative, used = refine(records, groups, exclude)
-    kept.sort(key=lambda r: r["published"], reverse=True)
-
-    term_hits = {}
-    for i in range(len(groups)):
-        c = Counter(t for r in kept for t in r["matched"].get(f"row{i + 1}", []))
-        term_hits[f"row{i + 1}"] = dict(c.most_common())
-
-    spec = blocks["variants"][variant]
-    out = {
-        "source": "arxiv",
-        "variant": variant,
-        "variant_label": spec["label"],
-        "blocks_version": blocks["version"],
-        "blocks_frozen": blocks.get("frozen", False),
-        "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "window": [str(d0), str(d1)],
-        "broad_query": {"anchor_block": anchor, "query": q, **harvest_info},
-        "filter": {
-            "fields": "title + abstract",
-            "matching": ("exact, case-insensitive, word-bounded; hyphen and space "
-                         "interchangeable; optional plural s/es on the final word; "
-                         "'*' matches '*', '-', space or nothing"),
-            "rows": [{"row": i + 1, "block": spec["groups"][i], "terms": used[i]}
-                     for i in range(len(groups))],
-            "excluded_terms": sorted(exclude),
-        },
-        "counts": {"broad": len(records),
-                   **{f"after_row{i + 1}": n for i, n in enumerate(cumulative)},
-                   "final": len(kept)},
-        "term_hits_in_final": term_hits,
-        "records": kept,
-    }
-    OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"arxiv_{variant}_{date.today()}.json"
-    path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
-
-    print(f"\n{variant}  ({spec['label']})")
-    print(f"   broad {len(records):>8,}")
-    for i, n in enumerate(cumulative):
-        print(f"   + row {i + 1:<3}{n:>8,}   ({spec['groups'][i]})")
-    print(f"   final {len(kept):>8,}   -> {path.relative_to(ROOT)}")
-    for i in range(len(groups)):
-        top = list(term_hits[f"row{i + 1}"].items())[:5]
-        if top:
-            print(f"   row {i + 1} carried by: " + ", ".join(f"{t} {n}" for t, n in top))
-    return path
+    info = {"anchor_block": anchor, "query": q, **harvest_info}
+    return store("arxiv", variant, blocks, records, info, d0, d1, exclude,
+                 sort_key="published")[0]
 
 
 def main() -> int:
