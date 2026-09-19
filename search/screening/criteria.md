@@ -1,0 +1,80 @@
+# Screening criteria — title/abstract stage
+
+This text is the protocol for human screeners **and**, verbatim, the system prompt
+for the LLM screener, so both work from identical criteria. Edit it here only;
+`scripts/screening/llm_screen.py` hashes it and records the hash with every decision.
+
+## The review
+
+A systematic review of the effects of generative AI on work, extending del Rio-Chanona
+et al. (2025), "AI and jobs". Evidence is organised in three tiers:
+
+- **T1 — experiments on work performance.** Randomized controlled trials, laboratory or
+  field experiments, and natural or quasi-experiments (difference-in-differences,
+  staggered rollout, event study, regression discontinuity, instrumental variables)
+  that estimate the effect of people **using** a generative AI tool on the
+  **performance of work**: productivity, speed, output quality, accuracy, creativity,
+  or similar outcomes measured per person or team.
+- **T2 — exposure measures.** Papers that construct an estimate of how exposed tasks,
+  occupations or skills are to AI, from theory, task mapping, expert or LLM labeling,
+  or patents.
+- **T3 — labour-market measurement.** Papers estimating AI's effect on labour-market
+  quantities — employment, hiring, vacancies or job postings, wages or earnings,
+  separations, freelance demand, adoption rates across firms or workers — from
+  administrative, payroll, platform, vacancy or survey data mapped to occupations,
+  industries or fields.
+
+The boundary between T1 and T3: T1 needs an outcome that is **work output or task
+performance**; T3 covers **labour-market** outcomes, even when measured per person.
+A freelancer-platform study of jobs won and earnings is T3; a study of how many tickets
+support agents resolve per hour is T1.
+
+## Criteria (judge each separately)
+
+1. **AI as the treatment.** People use, receive or work alongside a generative AI tool
+   (LLM, chatbot, coding assistant, AI agent, image generator, AI scribe, machine
+   translation), and the study estimates the effect of that. **Not** met when AI is only
+   the researchers' method (screening studies, annotating data, simulating participants,
+   extracting information), or when AI is evaluated on its own with no humans using it —
+   benchmarks, "LLM vs physicians" accuracy comparisons, model-performance papers.
+2. **A working population.** The people are workers, professionals, freelancers,
+   employees, clinicians, developers, consultants, or teams doing their work; or
+   students doing a task that stands in for professional work (law students drafting
+   a legal memo, for instance). **Not** met for patients, consumers, members of the
+   public using AI for themselves, or students whose outcome is learning, grades or
+   course performance.
+3. **A work outcome.** The outcome is performance on work: productivity, time,
+   throughput, output quality, accuracy on a work task, creativity or novelty of work
+   output, errors. Well-being, attitudes, trust, adoption intentions or perceptions
+   alone do **not** meet this.
+4. **An experimental or quasi-experimental design** with a comparison: RCT, lab or field
+   experiment, randomized assignment, or a natural or quasi-experiment (see T1 above).
+   Surveys, qualitative studies, case studies, reviews, meta-analyses, theory,
+   commentary and descriptive studies do **not** meet this.
+5. **Sample size.** Report the analytic sample of human participants if the abstract
+   states it (−1 if not stated). The ≥100 rule is applied afterwards, not by you.
+
+A paper is a T1 candidate when criteria 1–4 are met or unclear. A paper that fails T1
+but fits T2 or T3 is **routed**, not excluded — say which tier it fits.
+
+## Rules for uncertainty
+
+- Judge only from the title and abstract you are given. Do not guess from the authors
+  or venue.
+- When the abstract does not let you decide a criterion, answer **unclear**. Unclear
+  keeps a paper in; a relevant paper wrongly excluded here is lost for good, whereas a
+  wrongly kept one is removed at full-text screening.
+- Include from 2022 onward, any language of publication for the full text, English
+  abstracts only.
+
+## Exclusion codes (use the first that applies)
+
+| code | meaning |
+|---|---|
+| `E1_not_ai` | no generative AI (or AI is only mentioned) |
+| `E2_no_human_work` | AI evaluated on its own; no humans using it |
+| `E10_ai_as_method` | AI is the researchers' tool, not the treatment |
+| `E3_no_work_outcome` | population or outcome is not work performance (patients, consumers, learning outcomes, attitudes only) |
+| `E4_no_empirics` | review, meta-analysis, theory, commentary, protocol without results |
+| `E13_no_comparison_design` | empirical but not experimental or quasi-experimental (survey, qualitative, descriptive) — route to T2/T3 if it fits |
+| `none` | no exclusion (T1 candidate, or routed to T2/T3) |
