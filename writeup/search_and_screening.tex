@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\terms}[1]{{\small #1}}
+
+\title{AI at Work, v2: Search Strategy, T1 Search Results,\\ and Screening Setup}
+\author{Working draft}
+\date{19 September 2026}
+
+\begin{document}
+\maketitle
+
+\noindent Search window: 1 January 2022 to 19 September 2026. Term blocks are version
+\texttt{0.1.0-draft} of \texttt{scripts/search/blocks.json}; they are not yet frozen.
+T1 has been run on every scripted source; the T2 and T3 blocks are specified but not
+yet run.
+
+%==========================================================================
+\section{Search terms}
+%==========================================================================
+
+Evidence is organised in three tiers, each with its own search:
+\textbf{T1}, experiments and quasi-experiments on the effect of using generative AI on
+the performance of work;
+\textbf{T2}, measures of how exposed tasks or occupations are to AI; and
+\textbf{T3}, labour-market measurement (employment, hiring, vacancies, wages) from
+administrative, platform, vacancy or survey data.
+
+A search is a conjunction of rows; the terms within a row are joined by OR. All tiers
+share the technology row (A1 $\cup$ A2).
+
+\noindent\textbf{Decisions recorded with the terms.}
+The T3 primary search omits its design row: requiring an estimator term in the abstract
+cut Semantic Scholar hits from 1{,}357 to 31, far fewer than known T3 papers.
+\emph{Staggered introduction} was added to the T1 design row because it is how Brynjolfsson,
+Li and Raymond (\emph{Generative AI at Work}) describe their design, and every source
+missed that paper without it. Bare \emph{adoption} and \emph{rollout} were tested for the
+T1 design row and rejected: \emph{adoption} added 2{,}972 records on Semantic Scholar,
+mostly reviews and surveys, because it names a topic rather than a design. Bare
+\emph{SOC} is excluded throughout: it mostly matches spin-orbit coupling and
+system-on-chip.
+
+\noindent\textbf{Open.} Bare \emph{artificial intelligence} is not in the technology row,
+although v1's keyword list began with it. Adding it matters most for T2 and T3: without
+it, 16 IMF and 19 ILO papers on AI and labour markets are missed. \emph{Adoption} is
+proposed for the T3 outcome row.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{12.1cm}@{}}
+\toprule
+Block & Terms \\
+\midrule
+\endhead
+A1 technology, generic &
+\terms{generative AI; generative artificial intelligence; GenAI; large language
+model(s); LLM; foundation model; AI assistant; AI agent; agentic AI; AI tool; chatbot} \\[3pt]
+A2 technology, named systems &
+\terms{ChatGPT; GPT-4; GitHub Copilot; Microsoft 365 Copilot; M365 Copilot; Security
+Copilot; Cursor IDE; Cursor AI; Claude Code; Anthropic Claude; DeepSeek; Midjourney;
+Stable Diffusion; DALL-E; Google Translate; machine translation; AI scribe} \\
+\midrule
+T1 population &
+\terms{worker(s); employee(s); professional(s); participant(s); freelancer(s);
+developer(s); consultant(s); lawyer; physician; clinician; writer; translator;
+team(s); workplace; software developer(s); professional developers; knowledge
+worker(s); study / human / experiment participants; occupation(s); job(s); O*NET;
+ONET; SOC code(s); Standard Occupational Classification; occupational classification} \\[3pt]
+T1 outcome &
+\terms{productivity; performance; efficiency; task completion; completion time; time to
+complete; output quality; quality; accuracy; throughput; creativity; novelty; error rate;
+task performance; work quality; worker productivity; labor productivity; productivity
+gains; time savings; completion rate; task accuracy} \\[3pt]
+T1 design &
+\terms{randomized / randomised controlled trial; randomized experiment; randomized;
+randomised; randomized trial; field experiment; laboratory experiment; lab experiment;
+pre-registered; preregistered; treatment group; control group; treated group; treatment
+effect; random assignment; randomly assigned; natural experiment; quasi-experiment;
+quasi-experimental; difference-in-differences; staggered introduction; staggered
+rollout; staggered adoption} \\
+\midrule
+T2 population &
+\terms{occupation(s); occupational; task(s); job(s); skill(s); O*NET; ONET; ISCO; task
+content; job content; SOC code(s); Standard Occupational Classification; occupational
+classification} \\[3pt]
+T2 outcome &
+\terms{exposure; AI exposure; occupational exposure; automatability; automation
+potential; susceptibility; susceptible to automation; displacement risk;
+complementarity; substitutability; exposure index; exposure measure; exposure score;
+task-based measure; expert labeling / labelling} \\
+\midrule
+T3 population &
+\terms{labor / labour market; employment; vacancy; vacancies; job posting(s); job
+advertisement; job ads; freelance platform; online labor / labour market; firm(s);
+establishment; industry; workforce} \\[3pt]
+T3 outcome &
+\terms{labor / labour demand; hiring; recruitment; earnings; wage(s); separations;
+layoffs; entry-level; junior; job ladder; substitution; complementarity; displacement;
+employment effects; skill demand} \\[3pt]
+T3 design &
+\terms{difference(s)-in-differences; event study; synthetic control; instrumental
+variable; regression discontinuity; staggered adoption; staggered rollout; natural
+experiment; administrative data; panel data; shift-share; causal effect; treatment
+effect} \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}llY@{}}
+\toprule
+Tier & Search & Rows combined with AND \\
+\midrule
+T1 & primary & technology $\wedge$ population $\wedge$ outcome $\wedge$ design \\
+   & sensitivity & without outcome; without design; technology limited to A1 (as in v1) \\
+T2 & primary & technology $\wedge$ population $\wedge$ outcome \\
+   & sensitivity & population $\wedge$ outcome (no technology row) \\
+T3 & primary & technology $\wedge$ population $\wedge$ outcome \\
+   & sensitivity & $+$ design (high precision); without outcome; technology $\wedge$ population \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+%==========================================================================
+\section{Search procedure}
+%==========================================================================
+
+Search engines stem their queries: on arXiv, \emph{developer} returns exactly the same
+records as \emph{develop}, and \emph{randomized} the same as \emph{random}, and quoting
+does not prevent it. We therefore let each source return a broad superset and apply the
+full Boolean ourselves, identically for every source. Stemming only ever adds matches,
+so the superset contains every exact match. Matching is exact, case-insensitive and
+whole-word, on title and abstract. It treats hyphens and spaces as equivalent, allows a
+plural \emph{s/es} on the last word of a term, and matches O*NET written as ONET, O-NET
+or O NET.
+
+\begin{itemize}
+\item \textbf{arXiv} (own API): every record matching any technology term, one query per
+term. The combined query exceeds the server's time limit.
+\item \textbf{Semantic Scholar} (bulk API): technology $\wedge$ population, full term lists.
+\item \textbf{NBER, IMF, Brookings, ILO}: each whole series since 2022, downloaded through
+OpenAlex (NBER, IMF, \emph{Brookings Papers on Economic Activity}, Brookings Institution
+Press) or Crossref (ILO), then filtered. No search engine selects these records.
+\item \textbf{SSRN}: too large to download whole, and its abstracts are not redistributed,
+so records are OpenAlex's own Boolean match within SSRN.
+\end{itemize}
+
+\noindent Records that arrive without an abstract are backfilled by DOI from Crossref, then
+from publisher landing pages, and re-filtered once an abstract is found. Records from all
+sources are de-duplicated on DOI, arXiv identifier and normalised title.
+\textbf{Not scripted:} CEPR (its \texttt{robots.txt} disallows crawling, and its papers carry
+no DOIs), Brookings website reports, and Google Scholar (its terms prohibit automated
+querying). These will be searched by hand, with Google Scholar capped at the first 200
+results per query, and each will be reported by the papers only it contributed. Citation
+snowballing follows as a check on recall.
+
+%==========================================================================
+\section{Results for T1}
+%==========================================================================
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Downloaded & Primary & Without outcome & Without design & A1 only \\
+\midrule
+Semantic Scholar & 56{,}864 & 1{,}257 + 95 & 2{,}288 + 150 & 28{,}686 + 1{,}528 & 1{,}106 + 85 \\
+arXiv            & 123{,}124 & 185 & 333 & 6{,}290 & 180 \\
+SSRN (OpenAlex)  & $^\dagger$ & 1 + 212 & 3 + 370 & 35 + 2{,}052 & 1 + 186 \\
+NBER             & 5{,}957 & 6 + 3 & 8 + 3 & 15 + 3 & 6 + 3 \\
+ILO              & 1{,}205 & 1 + 1 & 1 + 1 & 7 + 1 & 1 + 1 \\
+IMF              & 1{,}230 & 0 & 0 & 1 & 0 \\
+Brookings (BPEA, Press) & 149 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\textwidth}{\footnotesize Cells give records confirmed by the exact filter
+$+$ records kept because the abstract was unavailable and the source's own engine (or,
+for whole-series sources, the title) matched. $^\dagger$SSRN is searched per variant, not
+downloaded; 214 records matched the primary search.}
+\end{center}
+
+\noindent\textbf{From results to screening pool (primary search).}
+The sources return 1{,}761 records, which are 1{,}529 unique papers after
+de-duplication. Backfilling found abstracts for 124 records that had none (97 from
+Crossref, 27 from publisher pages). Of the records that had lacked an abstract, 55 then
+failed the exact filter and were removed, with the reason recorded. This leaves
+\textbf{1{,}474 papers to screen}: 1{,}387 confirmed by the filter, and 87 still without
+an abstract, which will be completed by hand.
+
+\noindent\textbf{What each source adds.} Semantic Scholar contributes 1{,}121 papers found
+nowhere else, SSRN 141, arXiv 7, NBER 4 and ILO 1. Semantic Scholar contains 173 of
+arXiv's 180 results under the pre-revision design row, so arXiv adds little on top.
+SSRN supplies the economics working papers that Semantic Scholar largely lacks (it holds
+only 258 SSRN papers across the whole T1 download). The named-systems block matters on
+Semantic Scholar (1{,}257 vs.\ 1{,}106 with A1 only), mostly through \emph{ChatGPT} in the
+medical and education literature, but hardly on arXiv (185 vs.\ 180). About half of the
+Semantic Scholar results use clinical vocabulary; many are patient-facing or educational
+studies, and screening will remove those.
+
+%==========================================================================
+\section{Screening and labelling setup}
+%==========================================================================
+
+Title/abstract screening follows Henninger, Radek, Snijder-Steinhilber and Pauly (2026),
+with one addition. An LLM (Claude Opus 5, low effort, Batches API) receives the screening
+criteria, verbatim as the human protocol, and answers each criterion separately: AI as the
+treatment, a working population, a work outcome, an experimental design, the sample size,
+and the tier. A fixed rule in code turns the answers into a decision, and \emph{unclear}
+counts as passing a criterion. Each record is screened 10 times; records whose runs
+disagree go to a human. The $n \geq 100$ rule (with $n \geq 50$ and no minimum as
+sensitivity analyses) is applied at full text.
+
+\noindent\textbf{Labelled set.} One author labels 200 records (include/exclude, optionally
+tier and exclusion code), drawn with seed 20260919 from five strata that oversample
+likely includes:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Stratum & Pool & Labelled & Weight \\
+\midrule
+From SSRN or NBER & 181 & 49 & 0.50 \\
+Population row met by a work term & 624 & 73 & 1.16 \\
+Clinical or health vocabulary & 629 & 43 & 1.98 \\
+Population row met only by \emph{participant(s)} or \emph{team(s)} & 11 & 11 & 0.14 \\
+No abstract available & 29 & 24 & 0.16 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Each stratum is split evenly into a tuning set (102) and a test set (98). The
+prompt is revised only against the tuning set; the test set is scored once, and its
+sensitivity and specificity (Wilson intervals, reweighted by stratum to describe the pool)
+are what we report. Our addition: a human also reads a random sample of 150 of the LLM's
+exclusions, which estimates how many relevant papers it misses in our data. LLM
+inclusions go to full-text screening. The LLM has not yet been run.
+
+\end{document}
