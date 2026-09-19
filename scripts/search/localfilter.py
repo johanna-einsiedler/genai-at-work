@@ -126,10 +126,9 @@ def store(source, variant, blocks, records, broad_info, d0, d1, exclude=(),
     if unverified is not None:
         out["counts"]["unverified_engine_matched"] = len(unverified)
         out["unverified_note"] = (
-            "Records with no abstract from the source (publisher licensing), whose "
-            "title alone does not satisfy every row, but which the source's own "
-            "search engine matched on the full variant. Kept for screening; not "
-            "verified by the local filter.")
+            "Records with no abstract from the source, whose title alone does not "
+            "satisfy every row. Kept for screening, not verified by the local filter. "
+            "Why each is kept is in its `engine_matched` / `unverified_reason` field.")
         out["unverified"] = unverified
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -142,7 +141,7 @@ def store(source, variant, blocks, records, broad_info, d0, d1, exclude=(),
         print(f"   + row {i + 1:<3}{n:>8,}   ({spec['groups'][i]})")
     print(f"   final {len(kept):>8,}   -> {path.relative_to(ROOT)}")
     if unverified is not None:
-        print(f"   + {len(unverified):,} unverified (no abstract; engine-matched), kept separately")
+        print(f"   + {len(unverified):,} unverified (no abstract), kept separately")
     for i in range(len(groups)):
         top = list(term_hits[f"row{i + 1}"].items())[:5]
         if top:
