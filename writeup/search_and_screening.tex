@@ -38,8 +38,8 @@ the performance of work;
 \textbf{T3}, labour-market measurement (employment, hiring, vacancies, wages) from
 administrative, platform, vacancy or survey data.
 
-A search is a conjunction of rows; the terms within a row are joined by OR. All tiers
-share the technology row (A1 $\cup$ A2).
+A search is a conjunction of rows; the terms within a row are joined by OR. T1 uses the
+technology row A1 $\cup$ A2; T2 and T3 add A3.
 
 \noindent\textbf{Decisions recorded with the terms.}
 The T3 primary search omits its design row: requiring an estimator term in the abstract
@@ -52,10 +52,16 @@ mostly reviews and surveys, because it names a topic rather than a design. Bare
 \emph{SOC} is excluded throughout: it mostly matches spin-orbit coupling and
 system-on-chip.
 
-\noindent\textbf{Open.} Bare \emph{artificial intelligence} is not in the technology row,
-although v1's keyword list began with it. Adding it matters most for T2 and T3: without
-it, 16 IMF and 19 ILO papers on AI and labour markets are missed. \emph{Adoption} is
-proposed for the T3 outcome row.
+\noindent\textbf{Broad AI terms, in T2 and T3 only.} Exposure and labour-market papers
+write \emph{artificial intelligence}, not \emph{generative AI}, so a third technology
+block (A3) is added to the T2 and T3 searches. On the fully downloaded series it raises
+T2 from 4 to 13 records at NBER, 0 to 5 at the IMF and 8 to 10 at the ILO, and T3 from
+7 to 19, 0 to 5 and 3 to 6; the additions include Acemoglu's \emph{The Simple
+Macroeconomics of AI}, the IMF's \emph{Labor Market Exposure to AI} and \emph{AI Adoption
+and Inequality}. A3 is deliberately kept out of T1, where it would admit pre-generative-AI
+studies. Bare \emph{AI} is excluded everywhere: exact word matching would also catch
+artificial insemination and the surname Ai. \emph{Adoption} remains proposed for the T3
+outcome row.
 
 {\small
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{12.1cm}@{}}
@@ -69,7 +75,9 @@ model(s); LLM; foundation model; AI assistant; AI agent; agentic AI; AI tool; ch
 A2 technology, named systems &
 \terms{ChatGPT; GPT-4; GitHub Copilot; Microsoft 365 Copilot; M365 Copilot; Security
 Copilot; Cursor IDE; Cursor AI; Claude Code; Anthropic Claude; DeepSeek; Midjourney;
-Stable Diffusion; DALL-E; Google Translate; machine translation; AI scribe} \\
+Stable Diffusion; DALL-E; Google Translate; machine translation; AI scribe} \\[3pt]
+A3 technology, broad (T2/T3 only) &
+\terms{artificial intelligence; AI adoption; AI exposure; AI technology; AI technologies} \\
 \midrule
 T1 population &
 \terms{worker(s); employee(s); professional(s); participant(s); freelancer(s);
@@ -124,9 +132,9 @@ Tier & Search & Rows combined with AND \\
 \midrule
 T1 & primary & technology $\wedge$ population $\wedge$ outcome $\wedge$ design \\
    & sensitivity & without outcome; without design; technology limited to A1 (as in v1) \\
-T2 & primary & technology $\wedge$ population $\wedge$ outcome \\
+T2 & primary & technology (with A3) $\wedge$ population $\wedge$ outcome \\
    & sensitivity & population $\wedge$ outcome (no technology row) \\
-T3 & primary & technology $\wedge$ population $\wedge$ outcome \\
+T3 & primary & technology (with A3) $\wedge$ population $\wedge$ outcome \\
    & sensitivity & $+$ design (high precision); without outcome; technology $\wedge$ population \\
 \bottomrule
 \end{tabularx}
@@ -222,6 +230,12 @@ counts as passing a criterion. Each record is screened 10 times; records whose r
 disagree go to a human. The $n \geq 100$ rule (with $n \geq 50$ and no minimum as
 sensitivity analyses) is applied at full text.
 
+\noindent\textbf{What an abstract cannot settle.} A participant count appears in only about
+half the abstracts, and in 39\% of the SSRN and NBER papers. This stage is therefore a
+liberal sieve, not a verdict: any criterion may be answered \emph{unclear}, which keeps
+the record, and criteria abstracts cannot support --- above all sample size --- are
+settled at full text, where exclusions are counted with reasons in the PRISMA flow.
+
 \noindent\textbf{Labelled set.} One author labels 200 records (include/exclude, optionally
 tier and exclusion code), drawn with seed 20260919 from five strata that oversample
 likely includes:
@@ -240,11 +254,11 @@ No abstract available & 29 & 24 & 0.16 \\
 \end{tabular}
 \end{center}
 
-\noindent Each stratum is split evenly into a tuning set (102) and a test set (98). The
-prompt is revised only against the tuning set; the test set is scored once, and its
-sensitivity and specificity (Wilson intervals, reweighted by stratum to describe the pool)
-are what we report. Our addition: a human also reads a random sample of 150 of the LLM's
-exclusions, which estimates how many relevant papers it misses in our data. LLM
-inclusions go to full-text screening. The LLM has not yet been run.
+\noindent Each stratum is split evenly into a tuning set (102) and a test set (98); the
+prompt is revised only against the tuning set, and the test set is scored once. We report
+its sensitivity and specificity with Wilson intervals, reweighted by stratum to describe
+the pool. Our addition to the procedure: a human also reads a random sample of 150 of the
+LLM's exclusions, which estimates how many relevant papers it misses in our data. LLM
+inclusions go to full text. The LLM has not yet been run.
 
 \end{document}
