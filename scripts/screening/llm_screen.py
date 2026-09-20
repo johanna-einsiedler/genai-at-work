@@ -58,7 +58,8 @@ SCHEMA = {
         "tier": {"type": "string", "enum": ["T1", "T2", "T3", "none", "unclear"]},
         "exclusion_code": {"type": "string", "enum": [
             "none", "E1_not_ai", "E2_no_human_work", "E10_ai_as_method",
-            "E3_no_work_outcome", "E4_no_empirics", "E13_no_comparison_design"]},
+            "E3_no_work_outcome", "E4_no_empirics", "E13_no_comparison_design",
+            "E14_no_measure", "E15_not_labour_outcome"]},
         "rationale": {"type": "string"},
     },
     "required": ["ai_as_treatment", "population", "work_outcome", "design",

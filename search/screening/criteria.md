@@ -55,7 +55,46 @@ support agents resolve per hour is T1.
    states it (−1 if not stated). The ≥100 rule is applied afterwards, not by you.
 
 A paper is a T1 candidate when criteria 1–4 are met or unclear. A paper that fails T1
-but fits T2 or T3 is **routed**, not excluded — say which tier it fits.
+but fits T2 or T3 is **routed**, not excluded — say which tier it fits. The tiers are
+screened in one pass over the pooled records, so judge every record against all three.
+
+## T2 criteria — exposure measures
+
+A paper is T2 when it **constructs, validates or substantively applies a measure of how
+exposed work is to AI**. All of:
+
+1. **An exposure construct.** An index, score, probability, rubric or labeling of how far
+   tasks, occupations, skills or jobs can be done, assisted or displaced by AI. Built from
+   theory, task descriptions (O*NET, ISCO, SOC), expert judgement, patents, LLM labeling,
+   or a mapping of model capabilities onto work.
+2. **The unit is work, not a person.** Tasks, occupations, skills, jobs, industries.
+3. **Measurement is the contribution.** Constructing a measure, validating one, comparing
+   or reconciling existing ones, or mapping one onto wages, demographics or geography.
+   A paper that merely uses somebody else's index as a control belongs in T3 if its
+   outcome is a labour-market quantity, and is otherwise excluded.
+4. **Quantitative.** An essay arguing which jobs are at risk, with no measure, is not T2.
+
+Record for each: the measure's name, how it was built, its unit, the occupational
+taxonomy, its coverage (countries, occupations, years), and whether it was validated.
+
+## T3 criteria — labour-market measurement
+
+A paper is T3 when it **estimates AI's association with a labour-market quantity**. All of:
+
+1. **AI as the treatment or exposure**, in the broad sense: generative AI, or AI and
+   machine learning more generally, including adoption of AI tools by firms or workers.
+2. **A labour-market outcome.** Employment, hiring, vacancies or job postings, wages or
+   earnings, hours, separations or layoffs, entry-level or junior hiring, freelance demand,
+   skill demand, occupational mobility, or the rate of AI adoption across firms or workers.
+   Outcomes about firm value, revenue or macroeconomic growth alone are not T3.
+3. **Quantitative evidence from data** — administrative, payroll, platform, vacancy,
+   survey, telemetry or census. Unlike T1, **no experimental design is required**: T3
+   covers measurement, so descriptive and correlational work is in scope. Record the
+   design so it can be reported.
+4. **Mapped to work units.** Occupations, industries, firms, regions, platforms, or
+   workers in aggregate.
+
+Simulations and forecasts with no data, and commentary, are excluded.
 
 ## Rules for uncertainty
 
@@ -77,4 +116,6 @@ but fits T2 or T3 is **routed**, not excluded — say which tier it fits.
 | `E3_no_work_outcome` | population or outcome is not work performance (patients, consumers, learning outcomes, attitudes only) |
 | `E4_no_empirics` | review, meta-analysis, theory, commentary, protocol without results |
 | `E13_no_comparison_design` | empirical but not experimental or quasi-experimental (survey, qualitative, descriptive) — route to T2/T3 if it fits |
+| `E14_no_measure` | T2 only: discusses exposure or automation without constructing or applying a measure |
+| `E15_not_labour_outcome` | T3 only: AI and data, but the outcome is not a labour-market quantity |
 | `none` | no exclusion (T1 candidate, or routed to T2/T3) |
