@@ -159,6 +159,12 @@ def main() -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--variant")
     g.add_argument("--tier")
+    ap.add_argument("--download-rows", type=int, default=2,
+                    help="how many of the variant's rows to put in the engine query "
+                         "(default 2: technology AND population). More rows means a much "
+                         "smaller download and is still a guaranteed superset, because the "
+                         "query uses the full term lists and stemming only adds matches — "
+                         "for T2, rows 1-3 give 4,199 records instead of 163,743.")
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--refine-only", action="store_true",
                     help="never hit the network; refine whatever is cached")
@@ -180,26 +186,29 @@ def main() -> int:
     if not KEY and not a.refine_only:
         print("note: no S2_API_KEY; unkeyed access is slow and 429-prone", file=sys.stderr)
 
-    # Group variants by their first two rows. generic_only's A1 is a subset of
-    # A1|A2, so a variant whose rows are subsets of another's rides along.
+    # Group variants by the rows that go into the engine query, then merge a
+    # group into a broader one whose every row is a superset of it (T1's
+    # generic_only uses A1 where primary uses A1|A2, so it rides along).
+    def rows_of(v):
+        return tuple(blocks["variants"][v]["groups"][:a.download_rows])
+
     by_dl = {}
     for v in variants:
-        gs = blocks["variants"][v]["groups"]
-        key = gs[0] + " AND " + (gs[1] if len(gs) > 1 else "")
-        by_dl.setdefault(key, []).append(v)
-    # Merge a download into a broader one when its row-1 blocks are a subset.
+        by_dl.setdefault(rows_of(v), []).append(v)
+
+    def covered_by(small, big):
+        return len(small) == len(big) and all(
+            set(s.split("|")) <= set(bg.split("|")) for s, bg in zip(small, big))
+
     merged = {}
-    for key, vs in sorted(by_dl.items(), key=lambda kv: -len(kv[0])):
-        r1, r2 = key.split(" AND ")
-        host = next((k for k in merged if k.split(" AND ")[1] == r2
-                     and set(r1.split("|")) <= set(k.split(" AND ")[0].split("|"))), None)
-        merged.setdefault(host or key, []).extend(vs)
+    for key in sorted(by_dl, key=lambda k: -sum(len(x) for x in k)):
+        host = next((h for h in merged if covered_by(key, h)), None)
+        merged.setdefault(host or key, []).extend(by_dl[key])
 
     for key, vs in merged.items():
-        r1, r2 = key.split(" AND ")
-        dl_groups = [group_terms(r1, blocks)] + ([group_terms(r2, blocks)] if r2 else [])
+        dl_groups = [group_terms(g, blocks) for g in key]
         q = s2_query(dl_groups)
-        print(f"download on [{key}], years {years[0]}..{years[-1]}")
+        print(f"download on [{' AND '.join(key)}], years {years[0]}..{years[-1]}")
         raw, info = cached_pull("download", q, years, FIELDS, a.refresh, a.refine_only)
         records = [_record(p) for p in raw.values()]   # year param already enforces the window
         no_abs = sum(1 for r in records if not r["abstract"])
@@ -221,7 +230,7 @@ def main() -> int:
             unverified = [dict(r, engine_matched=True) for r in records
                           if not r["abstract"] and r["s2_id"] not in kept_ids
                           and r["s2_id"] in engine_ids]
-            broad = {"download_rows": key, **info,
+            broad = {"download_rows": list(key), **info,
                      "engine_variant_query": vq, "engine_variant_hits": vinfo["retrieved"]}
             store("s2", v, blocks, records, broad, d0, d1, exclude,
                   sort_key="date", unverified=unverified)
