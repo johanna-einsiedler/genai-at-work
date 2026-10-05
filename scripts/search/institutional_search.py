@@ -45,6 +45,7 @@ import argparse
 import html
 import json
 import re
+import shutil
 import sys
 import time
 import urllib.parse
@@ -58,7 +59,7 @@ if __package__ in (None, ""):
 from .localfilter import in_window, refine, store, term_regex  # noqa: E402
 from .render import (frozen_window, load_blocks, render_openalex,  # noqa: E402
                      variant_groups)
-from .sources.base import SourceError, fetch, with_contact  # noqa: E402
+from .sources.base import RateLimitError, SourceError, fetch, with_contact  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "search" / "raw" / "institutional"
@@ -130,19 +131,64 @@ def _cr_record(it, source):
 
 # --------------------------------------------------------------- downloads
 
-def _oa_pages(filt, search=None, log=print):
+def _oa_pages(filt, search=None, log=print, state_dir=None):
+    """Cursor-paged download of one OpenAlex query.
+
+    OpenAlex meters requests (about 1,000 credits per window; a search page of
+    200 records costs 10), so a whole-index query can outrun one window. With
+    `state_dir`, every page is appended to disk and the next cursor is kept in
+    state.json; a quota hit or an interrupt then loses nothing, and rerunning
+    the same command resumes where it stopped. A stale cursor that OpenAlex
+    rejects restarts the query from the beginning.
+    """
     params = with_contact({
         "filter": filt + (f",title_and_abstract.search:{search}" if search else ""),
         "per-page": 200, "select": OA_FIELDS, "cursor": "*"})
     out, total = [], None
+    sp = pp = None
+    if state_dir:
+        state_dir.mkdir(parents=True, exist_ok=True)
+        sp, pp = state_dir / "state.json", state_dir / "pages.jsonl"
+        if sp.exists():
+            st = json.loads(sp.read_text())
+            if st.get("query") == params["filter"] and pp.exists():
+                for line in pp.open():
+                    out.extend(json.loads(line)["results"])
+                total, params["cursor"] = st["total"], st["next_cursor"]
+                log(f"   resuming: {len(out):,} of {total:,} records already on disk")
+            else:
+                pp.unlink(missing_ok=True)
+    resumed = bool(out)
     while params["cursor"]:
         time.sleep(0.3)
-        d = fetch("https://api.openalex.org/works?" + urllib.parse.urlencode(params), timeout=120)
+        url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
+        try:
+            d = fetch(url, timeout=120)
+        except RateLimitError as e:
+            if sp:
+                log(f"   quota: {len(out):,} of {total or '?'} records saved in {state_dir}; "
+                    f"rerun the same command after the reset to resume")
+            raise
+        except SourceError:
+            if resumed and sp and params["cursor"] != "*":
+                log("   OpenAlex rejected the saved cursor; starting the query over")
+                pp.unlink(missing_ok=True)
+                out, total, params["cursor"], resumed = [], None, "*", False
+                continue
+            raise
         total = d["meta"]["count"] if total is None else total
-        out.extend(d.get("results") or [])
-        params["cursor"] = d["meta"].get("next_cursor")
-        if not d.get("results"):
-            break
+        results = d.get("results") or []
+        out.extend(results)
+        nxt = d["meta"].get("next_cursor") if results else None
+        if sp:
+            with pp.open("a") as fh:
+                fh.write(json.dumps({"cursor": params["cursor"], "next": nxt,
+                                     "results": results}) + "\n")
+            sp.write_text(json.dumps({"query": params["filter"], "total": total,
+                                      "next_cursor": nxt, "retrieved": len(out),
+                                      "at": datetime.now(timezone.utc).isoformat(
+                                          timespec="seconds")}, indent=1))
+        params["cursor"] = nxt
     return out, total
 
 
@@ -249,8 +295,10 @@ def download(name, d0, refresh, offline, log=print):
     if offline:
         raise SystemExit(f"--refine-only: {name} not cached; run without it")
     if spec["route"] == "openalex":
-        raw, total = _oa_pages(f"{spec['filter']},from_publication_date:{d0}", log=log)
+        raw, total = _oa_pages(f"{spec['filter']},from_publication_date:{d0}", log=log,
+                               state_dir=cdir / "all.state")
         recs = [_oa_record(w, name) for w in raw]
+        shutil.rmtree(cdir / "all.state", ignore_errors=True)
     else:
         raw, total = _cr_pages(spec["member"], d0, log=log)
         recs = [_cr_record(it, name) for it in raw]
@@ -284,8 +332,9 @@ def engine_variant(name, variant, blocks, d0, refresh, offline, log=print):
     if offline:
         raise SystemExit(f"--refine-only: {name} {variant} not cached; run without it")
     filt = ",".join(x for x in (spec["filter"], f"from_publication_date:{d0}") if x)
-    raw, total = _oa_pages(filt, search=q, log=log)
+    raw, total = _oa_pages(filt, search=q, log=log, state_dir=cdir / f"{key}.state")
     recs = list({r["id"]: r for r in (_oa_record(w, name) for w in raw)}.values())
+    shutil.rmtree(cdir / f"{key}.state", ignore_errors=True)
     with f.open("w") as fh:
         for r in recs:
             fh.write(json.dumps(r) + "\n")
@@ -328,6 +377,19 @@ def main() -> int:
                   f"manual: {MANUAL}", file=sys.stderr)
             return 2
 
+    try:
+        run_sources(names, variants, blocks, d0, d1, exclude, a)
+    except RateLimitError as e:
+        print(f"\n{e}\nthe pages fetched so far are saved; rerun the same command "
+              "after the reset to resume", file=sys.stderr)
+        return 4
+    print("\nnot scripted (manual):")
+    for k, why in MANUAL.items():
+        print(f"   {k:<14} {why}")
+    return 0
+
+
+def run_sources(names, variants, blocks, d0, d1, exclude, a):
     for n in names:
         print(f"\n######## {n}  ({SOURCES[n]['route']})")
         engine = SOURCES[n]["route"] == "openalex_engine"
@@ -352,10 +414,6 @@ def main() -> int:
                           and (engine or any(rx.search(r["title"]) for rx in tech))]
             store(n, v, blocks, records, {"series": n, **info}, d0, d1, exclude,
                   sort_key="date", unverified=unverified)
-    print("\nnot scripted (manual):")
-    for k, why in MANUAL.items():
-        print(f"   {k:<14} {why}")
-    return 0
 
 
 if __name__ == "__main__":

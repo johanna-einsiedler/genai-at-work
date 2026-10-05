@@ -216,7 +216,7 @@
         "occupational automation",
         "AI occupational impact"
       ],
-      "note": "Bare 'exposure', 'susceptibility', 'complementarity' and 'substitutability' were removed 2026-09-20: on Semantic Scholar they carried 2,082 of 2,388 T2 hits (87%), almost all irrelevant \u2014 'exposure' is an epidemiology and occupational-health word (chemical exposure), and the others are generic economics vocabulary. The meaning is carried by phrases instead. 'occupational exposure' is kept despite its occupational-health sense because the technology row is ANDed in. Cost of the tightening, measured on the whole-series sources: 5 papers lost (NBER 13->11, IMF 5->4, ILO 9->7). Three are retrieved by the T3 search and so still reach the pooled screening set; two are not ('Generative AI and jobs in Viet Nam', 'AI and Economic Divergence in Asia'), because their abstracts say only 'exposure' with nothing to anchor a phrase on. Open question for T3: whether to add bare 'exposure' to T3_C, where the population row is labour-market-specific and the medical sense is far less likely."
+      "note": "Bare 'exposure', 'susceptibility', 'complementarity' and 'substitutability' were removed 2026-09-20: on Semantic Scholar they carried 2,082 of 2,388 T2 hits (87%), almost all irrelevant \u2014 'exposure' is an epidemiology and occupational-health word (chemical exposure), and the others are generic economics vocabulary. The meaning is carried by phrases instead. 'occupational exposure' is kept despite its occupational-health sense because the technology row is ANDed in. Cost of the tightening, measured on the whole-series sources: 5 papers lost (NBER 13->11, IMF 5->4, ILO 9->7). Three are retrieved by the T3 search and so still reach the pooled screening set; two are not ('Generative AI and jobs in Viet Nam', 'AI and Economic Divergence in Asia'), because their abstracts say only 'exposure' with nothing to anchor a phrase on. Decided 2026-10-06: bare 'exposure' is not added to T3_C_outcome either; the T3 outcome row stays phrase-based."
     },
     "T3_B_population": {
       "label": "T3 population \u2014 labour markets and firms",
@@ -421,9 +421,8 @@
         "most labour-market papers do not name their estimator there \u2014 they write",
         "'we study the effect of AI on employment using administrative data'.",
         "31 hits cannot possibly be the T3 literature; initial_set/ alone holds",
-        "roughly 30 such papers. The design block is therefore demoted to an",
-        "optional precision filter (T3.highprec) rather than a primary criterion,",
-        "and study design is established at screening instead."
+        "roughly 30 such papers. The design block was therefore dropped (see",
+        "_dropped.T3_D_design) and study design is established at screening instead."
       ],
       "groups": [
         "A1_generic|A2_systems|A3_broad_ai",
@@ -531,6 +530,26 @@
       ],
       "terms_fingerprint": "3011aef7c84e780c",
       "note": "T1 terms and window locked for the final dated run. GPT-4o added immediately before the freeze: exact matching means GPT-4 does not match GPT-4o."
+    },
+    "T2": {
+      "variant": "T2.primary",
+      "frozen_on": "2026-10-06",
+      "window": [
+        "2022-01-01",
+        "2026-10-04"
+      ],
+      "terms_fingerprint": "862c6e5b40c77918",
+      "note": "Same window as T1. Outcome row is phrase-based (see T2_C_outcome.note); GPT-4o is in A2 since 2026-10-05, so the September T2 run is superseded."
+    },
+    "T3": {
+      "variant": "T3.primary",
+      "frozen_on": "2026-10-06",
+      "window": [
+        "2022-01-01",
+        "2026-10-04"
+      ],
+      "terms_fingerprint": "7130a83ab11e13be",
+      "note": "Same window as T1. Outcome row stays phrase-based: bare 'exposure' and 'adoption' were not added (decided 2026-10-06). No design row (see _dropped.T3_D_design)."
     }
   }
 }
