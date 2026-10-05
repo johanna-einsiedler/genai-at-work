@@ -82,6 +82,22 @@ def refine(records, groups, exclude=()):
     return kept, cumulative, rows
 
 
+def in_window(record, d1, key="date"):
+    """True unless the record is dated after the window's end.
+
+    Sources that cannot filter by day in the query (Semantic Scholar by year,
+    whole-series downloads) are cut here instead, so every source shares one
+    closed window. A record with only a year is kept if the year is in range;
+    an undated record is kept and left to screening.
+    """
+    v = str(record.get(key) or "")
+    if len(v) >= 10:
+        return v[:10] <= str(d1)
+    if len(v) >= 4 and v[:4].isdigit():
+        return int(v[:4]) <= d1.year
+    return True
+
+
 def store(source, variant, blocks, records, broad_info, d0, d1, exclude=(),
           sort_key="date", unverified=None):
     """Refine `records` with `variant`, write the result JSON, print a summary.

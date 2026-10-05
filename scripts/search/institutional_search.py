@@ -48,8 +48,9 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.search"
 
-from .localfilter import refine, store, term_regex  # noqa: E402
-from .render import load_blocks, render_openalex, variant_groups  # noqa: E402
+from .localfilter import in_window, refine, store, term_regex  # noqa: E402
+from .render import (frozen_window, load_blocks, render_openalex,  # noqa: E402
+                     variant_groups)
 from .sources.base import CONTACT, fetch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -220,6 +221,7 @@ def main() -> int:
     g.add_argument("--tier")
     ap.add_argument("--sources", default=",".join(SOURCES),
                     help=f"comma-separated; default all: {','.join(SOURCES)}")
+    ap.add_argument("--date-to", help="window end (default: the frozen window, else today)")
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--refine-only", action="store_true")
     ap.add_argument("--exclude", default="")
@@ -229,8 +231,9 @@ def main() -> int:
     blocks = load_blocks(a.blocks)
     variants = ([a.variant] if a.variant else
                 [k for k, v in blocks["variants"].items() if v.get("tier") == a.tier])
-    d0 = date.fromisoformat(blocks["date_from"])
-    d1 = date.today()
+    fz = next((w for w in (frozen_window(v, blocks) for v in variants) if w), None)
+    d0 = date.fromisoformat(fz[0] if fz else blocks["date_from"])
+    d1 = date.fromisoformat(a.date_to or (fz[1] if fz else str(date.today())))
     exclude = [t.strip() for t in a.exclude.split(",") if t.strip()]
     names = [s.strip() for s in a.sources.split(",") if s.strip()]
     for n in names:
@@ -244,12 +247,14 @@ def main() -> int:
         engine = SOURCES[n]["route"] == "openalex_engine"
         if not engine:
             records, info = download(n, d0, a.refresh, a.refine_only)
+            records = [r for r in records if in_window(r, d1)]
             print(f"   {len(records):,} records since {d0}; "
                   f"{info['with_abstract']:,} with abstract")
         for v in variants:
             groups = variant_groups(v, blocks)
             if engine:
                 records, info = engine_variant(n, v, blocks, d0, a.refresh, a.refine_only)
+                records = [r for r in records if in_window(r, d1)]
             kept, _, _ = refine(records, groups, exclude)
             kept_ids = {r["id"] for r in kept}
             tech = [term_regex(t) for t in groups[0]]

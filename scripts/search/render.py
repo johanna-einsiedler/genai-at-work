@@ -18,6 +18,7 @@ they can express, so each gets one of two renderings:
 Nothing here talks to the network; see sources/ for that.
 """
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -41,12 +42,47 @@ def group_terms(spec, blocks):
     return terms
 
 
+def terms_fingerprint(groups):
+    """Stable hash of a variant's resolved terms: what a freeze pins."""
+    return hashlib.sha1(json.dumps(groups, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def frozen_entry(variant_id, blocks):
+    """The freeze record covering this variant, or None.
+
+    blocks.json `frozen_tiers` pins one variant per tier: its resolved terms
+    (by fingerprint) and its search window. T2 and T3 can keep changing while
+    T1 is locked; shared blocks (A1, A2) are covered because the fingerprint is
+    taken over the resolved terms, not over block names.
+    """
+    tier = blocks["variants"][variant_id].get("tier")
+    fz = (blocks.get("frozen_tiers") or {}).get(tier)
+    return fz if fz and fz.get("variant") == variant_id else None
+
+
 def variant_groups(variant_id, blocks):
-    """Resolve a variant to a list of term lists, one per AND-group."""
+    """Resolve a variant to a list of term lists, one per AND-group.
+
+    If the variant is frozen and its terms no longer match the fingerprint
+    recorded at the freeze, stop: a frozen search must not drift silently.
+    """
     if variant_id not in blocks["variants"]:
         raise KeyError(f"unknown variant {variant_id!r} (have: {sorted(blocks['variants'])})")
     v = blocks["variants"][variant_id]
-    return [group_terms(g, blocks) for g in v["groups"]]
+    groups = [group_terms(g, blocks) for g in v["groups"]]
+    fz = frozen_entry(variant_id, blocks)
+    if fz and terms_fingerprint(groups) != fz["terms_fingerprint"]:
+        raise SystemExit(
+            f"{variant_id} was frozen on {fz['frozen_on']} but its terms have changed since "
+            f"(fingerprint {terms_fingerprint(groups)} != {fz['terms_fingerprint']}). "
+            "Restore the terms, or record a new freeze deliberately.")
+    return groups
+
+
+def frozen_window(variant_id, blocks):
+    """(date_from, date_to) of a frozen variant's search window, or None."""
+    fz = frozen_entry(variant_id, blocks)
+    return (fz["window"][0], fz["window"][1]) if fz else None
 
 
 # --- per-source renderers -------------------------------------------------

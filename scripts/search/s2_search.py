@@ -41,8 +41,9 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.search"
 
-from .localfilter import refine, store  # noqa: E402
-from .render import _clause, group_terms, load_blocks, variant_groups  # noqa: E402
+from .localfilter import in_window, refine, store  # noqa: E402
+from .render import (_clause, frozen_window, group_terms, load_blocks,  # noqa: E402
+                     variant_groups)
 from .sources.base import SourceError, fetch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -165,6 +166,7 @@ def main() -> int:
                          "smaller download and is still a guaranteed superset, because the "
                          "query uses the full term lists and stemming only adds matches — "
                          "for T2, rows 1-3 give 4,199 records instead of 163,743.")
+    ap.add_argument("--date-to", help="window end (default: the frozen window, else today)")
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--refine-only", action="store_true",
                     help="never hit the network; refine whatever is cached")
@@ -179,8 +181,9 @@ def main() -> int:
     if not variants:
         print(f"no variants for tier {a.tier!r}", file=sys.stderr)
         return 2
-    d0 = date.fromisoformat(blocks["date_from"])
-    d1 = date.today()
+    fz = next((w for w in (frozen_window(v, blocks) for v in variants) if w), None)
+    d0 = date.fromisoformat(fz[0] if fz else blocks["date_from"])
+    d1 = date.fromisoformat(a.date_to or (fz[1] if fz else str(date.today())))
     years = list(range(d0.year, d1.year + 1))
     exclude = [t.strip() for t in a.exclude.split(",") if t.strip()]
     if not KEY and not a.refine_only:
@@ -210,7 +213,8 @@ def main() -> int:
         q = s2_query(dl_groups)
         print(f"download on [{' AND '.join(key)}], years {years[0]}..{years[-1]}")
         raw, info = cached_pull("download", q, years, FIELDS, a.refresh, a.refine_only)
-        records = [_record(p) for p in raw.values()]   # year param already enforces the window
+        # The query filters by year only, so the window's end is enforced here.
+        records = [r for r in (_record(p) for p in raw.values()) if in_window(r, d1)]
         no_abs = sum(1 for r in records if not r["abstract"])
         print(f"   {len(records):,} records; {no_abs:,} ({no_abs / max(len(records), 1):.1%}) "
               "without an abstract")

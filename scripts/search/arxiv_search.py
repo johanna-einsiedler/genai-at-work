@@ -56,7 +56,8 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.search"
 
-from .render import _sanitize, group_terms, load_blocks, variant_groups  # noqa: E402
+from .render import (_sanitize, frozen_window, group_terms, load_blocks,  # noqa: E402
+                     variant_groups)
 from .localfilter import refine, store, term_regex  # noqa: E402,F401
 from .sources.base import SourceError, fetch  # noqa: E402
 
@@ -312,8 +313,11 @@ def main() -> int:
     if not variants:
         print(f"no variants for tier {a.tier!r}", file=sys.stderr)
         return 2
-    d0 = date.fromisoformat(a.date_from or blocks["date_from"])
-    d1 = date.fromisoformat(a.date_to) if a.date_to else date.today()
+    fz = next((w for w in (frozen_window(v, blocks) for v in variants) if w), None)
+    d0 = date.fromisoformat(a.date_from or (fz[0] if fz else blocks["date_from"]))
+    d1 = date.fromisoformat(a.date_to or (fz[1] if fz else str(date.today())))
+    if fz and not (a.date_from or a.date_to):
+        print(f"frozen window {fz[0]} .. {fz[1]}")
     exclude = [t.strip() for t in a.exclude.split(",") if t.strip()]
 
     # Variants sharing an anchor block share one harvest.
