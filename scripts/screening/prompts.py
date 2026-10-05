@@ -79,12 +79,12 @@ def prompt_hash(text, extra=""):
     return hashlib.sha1((text + extra).encode("utf-8")).hexdigest()[:10]
 
 
-def write_prompt(version, guidance, parent=None, note=""):
+def write_prompt(version, guidance, parent=None, note="", output=OUTPUT_BLOCK):
     PROMPTS.mkdir(parents=True, exist_ok=True)
     p = PROMPTS / f"{version}.md"
     if p.exists():
         raise SystemExit(f"{p.name} exists; prompt versions are never overwritten")
-    text = assemble(CRITERIA.read_text(encoding="utf-8"), guidance)
+    text = assemble(CRITERIA.read_text(encoding="utf-8"), guidance, output)
     p.write_text(text, encoding="utf-8")
     with LOG.open("a", encoding="utf-8") as f:
         f.write(json.dumps({"version": version, "hash": prompt_hash(text), "parent": parent,
@@ -98,9 +98,11 @@ def versions():
     return [json.loads(l) for l in LOG.open(encoding="utf-8")] if LOG.exists() else []
 
 
-def next_version():
-    nums = [int(m.group(1)) for v in versions() for m in [re.match(r"v(\d+)$", v["version"])] if m]
-    return f"v{max(nums) + 1 if nums else 0}"
+def next_version(prefix="v"):
+    """Next free number for a prefix: v0, v1, ... for abstracts; f0, f1, ... for full text."""
+    nums = [int(m.group(1)) for v in versions()
+            for m in [re.match(rf"{prefix}(\d+)$", v["version"])] if m]
+    return f"{prefix}{max(nums) + 1 if nums else 0}"
 
 
 def main() -> int:

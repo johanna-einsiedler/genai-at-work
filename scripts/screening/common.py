@@ -103,15 +103,15 @@ def first_false(agg, tier):
     return next((c for c in CRITERIA[tier] if agg.get(c) == "false"), None)
 
 
-def decide(agg):
-    """Verdicts for every tier and the record-level consequence."""
-    verdicts = {t: tier_verdict(agg, t) for t in TIERS}
-    reasons = {t: first_false(agg, t) for t in TIERS if verdicts[t] == "exclude"}
-    code = next((EXCLUSION_CODE.get(reasons[t]) or reasons[t] for t in TIERS if t in reasons),
+def decide(agg, tiers=TIERS):
+    """Verdicts for the tiers assessed and the record-level consequence."""
+    verdicts = {t: tier_verdict(agg, t) for t in tiers}
+    reasons = {t: first_false(agg, t) for t in tiers if verdicts[t] == "exclude"}
+    code = next((EXCLUSION_CODE.get(reasons[t]) or reasons[t] for t in tiers if t in reasons),
                 None)
     return {"verdicts": verdicts,
-            "included_tiers": [t for t in TIERS if verdicts[t] == "include"],
-            "fulltext_tiers": [t for t in TIERS if verdicts[t] == "full_text"],
+            "included_tiers": [t for t in tiers if verdicts[t] == "include"],
+            "fulltext_tiers": [t for t in tiers if verdicts[t] == "full_text"],
             "excluded": all(v == "exclude" for v in verdicts.values()),
             "reasons": reasons,
             "exclusion_code": code if all(v == "exclude" for v in verdicts.values()) else None}

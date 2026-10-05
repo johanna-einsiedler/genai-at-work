@@ -110,7 +110,10 @@ def metrics(decisions, reference, sample):
     ids = [rid for rid in reference if rid in decisions]
     weight = {rid: float(sample.get(rid, {}).get("weight", 1) or 1) for rid in ids}
     ref_agg = {rid: reference_agg(reference[rid]) for rid in ids}
-    ref_dec = {rid: decide(ref_agg[rid]) for rid in ids}
+    # The reference is decided over the same tiers the model assessed (all three at
+    # the abstract stage; only the tiers that reached full text afterwards).
+    assessed = {rid: list(decisions[rid]["decision"]["verdicts"]) for rid in ids}
+    ref_dec = {rid: decide(ref_agg[rid], assessed[rid]) for rid in ids}
     out = {"n": len(ids), "criteria": {}, "tiers": {}, "record": {}, "lost": [],
            "run_to_run": {}}
 
@@ -149,11 +152,12 @@ def metrics(decisions, reference, sample):
 
     lost_total = 0
     for t in TIERS:
-        rv = {rid: ref_dec[rid]["verdicts"][t] for rid in ids}
-        mv = {rid: decisions[rid]["decision"]["verdicts"][t] for rid in ids}
-        not_excl = binary([(rv[r] != "exclude", mv[r] != "exclude", weight[r]) for r in ids])
-        incl = binary([(rv[r] == "include", mv[r] == "include", weight[r]) for r in ids])
-        lost = [r for r in ids if rv[r] == "include" and mv[r] == "exclude"]
+        ids_t = [rid for rid in ids if t in assessed[rid]]
+        rv = {rid: ref_dec[rid]["verdicts"][t] for rid in ids_t}
+        mv = {rid: decisions[rid]["decision"]["verdicts"][t] for rid in ids_t}
+        not_excl = binary([(rv[r] != "exclude", mv[r] != "exclude", weight[r]) for r in ids_t])
+        incl = binary([(rv[r] == "include", mv[r] == "include", weight[r]) for r in ids_t])
+        lost = [r for r in ids_t if rv[r] == "include" and mv[r] == "exclude"]
         lost_total += len(lost)
         out["tiers"][t] = {"reference": dict(Counter(rv.values())),
                            "model": dict(Counter(mv.values())),
@@ -171,9 +175,10 @@ def metrics(decisions, reference, sample):
         "lost_records": sum(1 for r in ids if not ref_dec[r]["excluded"]
                             and decisions[r]["decision"]["excluded"])}
     out["lost_total"] = lost_total
-    una = [decisions[r]["unanimous"][c] for r in ids for c in ALL_CRITERIA]
-    mixed = sum(1 for r in ids for c in ALL_CRITERIA
-                if decisions[r]["agg"][c] == "unclear"
+    una = [decisions[r]["unanimous"][c] for r in ids for c in ALL_CRITERIA
+           if c in decisions[r]["unanimous"]]
+    mixed = sum(1 for r in ids for c in ALL_CRITERIA if c in decisions[r]["per_run"]
+                and decisions[r]["agg"].get(c) == "unclear"
                 and "unclear" not in decisions[r]["per_run"][c])
     out["run_to_run"] = {"unanimous_share": mean(una),
                          "unclear_from_disagreement": mixed}

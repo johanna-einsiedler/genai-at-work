@@ -4,6 +4,11 @@
     python3 -m scripts.screening.adjudicate              # (re)write the disagreement sheet;
                                                          # write the reference once it is filled
     python3 -m scripts.screening.adjudicate --mock-fill  # tests only: fabricate A, B and 'agreed'
+    python3 -m scripts.screening.adjudicate --dir search/fulltext --a validation_A.csv --b validation_B.csv
+                                                         # the full-text reviewers' sheets
+
+A sheet row may carry a `tiers` column (full text: only the tiers that reached
+it); then only those tiers' criteria need to be filled and are compared.
 
 Steps:
   1. Validate every filled cell of labels_A.csv and labels_B.csv (T/F/U, an
@@ -32,14 +37,24 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from .common import (ALL_CRITERIA, LABEL_COLS, PARTICIPANTS, SCREEN, TIERS, TRI,  # noqa: E402
-                     decide, kappa, load_sample, pabak, parse_n, read_csv,
+from .common import (ALL_CRITERIA, CRITERIA, LABEL_COLS, PARTICIPANTS, SCREEN, TIERS,  # noqa: E402
+                     TRI, decide, kappa, load_sample, pabak, parse_n, read_csv,
                      reference_agg, tri, write_csv)
 
-A, B = SCREEN / "labels_A.csv", SCREEN / "labels_B.csv"
-DIS = SCREEN / "labels_disagreements.csv"
-REF = SCREEN / "labels_reference.csv"
-REPORT = SCREEN / "reports" / "human_agreement.md"
+DIR = SCREEN
+A, B = DIR / "labels_A.csv", DIR / "labels_B.csv"
+DIS = DIR / "labels_disagreements.csv"
+REF = DIR / "labels_reference.csv"
+REPORT = DIR / "reports" / "human_agreement.md"
+
+
+RECORDED_COLS = ["t1_n", "participants"]
+
+
+def criteria_for(row):
+    """The criteria a row must answer: those of its `tiers` column, else all."""
+    tiers = [t for t in (row.get("tiers") or "").split("|") if t]
+    return [c for t in tiers for c in CRITERIA[t]] if tiers else ALL_CRITERIA
 
 
 def validate(rows, name):
@@ -69,17 +84,17 @@ def norm_cell(col, value):
 
 
 def labelled(r):
-    return all((r.get(c) or "").strip() for c in ALL_CRITERIA)
+    return all((r.get(c) or "").strip() for c in criteria_for(r))
 
 
 def mock_fill(seed=7):
     """Fabricated labels, for exercising the pipeline. Refuses outside SCREENING_DIR."""
-    if not os.environ.get("SCREENING_DIR"):
-        raise SystemExit("--mock-fill only runs with SCREENING_DIR set to a scratch directory")
+    if not (os.environ.get("SCREENING_DIR") or os.environ.get("FULLTEXT_DIR")):
+        raise SystemExit("--mock-fill only runs with SCREENING_DIR/FULLTEXT_DIR set to a scratch directory")
     rng = random.Random(seed)
     rows_a, rows_b = read_csv(A), read_csv(B)
     for ra, rb in zip(rows_a, rows_b):
-        for c in ALL_CRITERIA:
+        for c in criteria_for(ra):
             v = rng.choices(TRI, weights=[0.25, 0.55, 0.2])[0]
             ra[c] = v
             rb[c] = v if rng.random() < 0.85 else rng.choice(TRI)
@@ -95,7 +110,16 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mock-fill", action="store_true")
+    ap.add_argument("--dir", help="directory holding the sheets (default: the screening dir)")
+    ap.add_argument("--a", default="labels_A.csv")
+    ap.add_argument("--b", default="labels_B.csv")
     a = ap.parse_args()
+    global DIR, A, B, DIS, REF, REPORT
+    if a.dir:
+        DIR = Path(a.dir)
+    A, B = DIR / a.a, DIR / a.b
+    DIS, REF = DIR / "labels_disagreements.csv", DIR / "labels_reference.csv"
+    REPORT = DIR / "reports" / "human_agreement.md"
     if a.mock_fill:
         mock_fill()
 
@@ -120,7 +144,7 @@ def main() -> int:
         if DIS.exists() else {}
     dis = []
     for rid in done:
-        for c in LABEL_COLS:
+        for c in criteria_for(ra[rid]) + RECORDED_COLS:
             va, vb = norm_cell(c, ra[rid].get(c)), norm_cell(c, rb[rid].get(c))
             if va != vb:
                 dis.append({"record_id": rid, "criterion": c, "A": va, "B": vb,
@@ -150,12 +174,16 @@ def main() -> int:
         if bad:
             print("agreed values that are not T/F/U:\n" + "\n".join(bad), file=sys.stderr)
             return 2
-        sample = load_sample()
+        sample = load_sample() if DIR == SCREEN else \
+            {r["record_id"]: dict(r, weight="1") for r in read_csv(DIR / "validation_sample.csv")} \
+            if (DIR / "validation_sample.csv").exists() else {}
         ref = []
         for rid in done:
             row = {"record_id": rid}
             row.update({k: sample.get(rid, {}).get(k, "") for k in
                         ("stratum", "weight", "split", "tiers")})
+            if not row["tiers"]:
+                row["tiers"] = ra[rid].get("tiers", "")
             row["title"], row["link"] = ra[rid].get("title"), ra[rid].get("link")
             for c in LABEL_COLS:
                 v = agreed.get((rid, c))
@@ -173,10 +201,13 @@ def main() -> int:
              f"{len(done)} records labelled by both.", "",
              "| criterion | n | raw agreement | kappa | PABAK |", "|---|---|---|---|---|"]
     for c in ALL_CRITERIA:
-        xa = [tri(ra[rid][c]) for rid in done]
-        xb = [tri(rb[rid][c]) for rid in done]
-        po = sum(x == y for x, y in zip(xa, xb)) / len(done)
-        lines.append(f"| {c} | {len(done)} | {po:.2f} | {kappa(xa, xb):.2f} | {pabak(po):.2f} |")
+        ids_c = [rid for rid in done if c in criteria_for(ra[rid])]
+        if not ids_c:
+            continue
+        xa = [tri(ra[rid][c]) for rid in ids_c]
+        xb = [tri(rb[rid][c]) for rid in ids_c]
+        po = sum(x == y for x, y in zip(xa, xb)) / len(ids_c)
+        lines.append(f"| {c} | {len(ids_c)} | {po:.2f} | {kappa(xa, xb):.2f} | {pabak(po):.2f} |")
     pa = [ra[rid].get("participants", "").strip() for rid in done]
     pb = [rb[rid].get("participants", "").strip() for rid in done]
     lines.append(f"| participants (7 classes) | {len(done)} | "

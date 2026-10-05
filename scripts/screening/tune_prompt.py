@@ -71,6 +71,8 @@ LETTER = {"true": "T", "false": "F", "unclear": "U", None: "-"}
 def _flags(dec, ref):
     out = []
     for c in ALL_CRITERIA:
+        if c not in dec["agg"]:
+            continue
         r, m = ref.get(c), dec["agg"].get(c)
         if r == "true" and m == "false":
             out.append(f"LOST {c}")
@@ -96,11 +98,13 @@ def agent_payload(prompt, records, decisions, reference, extra=None):
         parts.append(f"--- {rid}: {rec.get('title') or ''}")
         parts.append((rec.get("abstract") or "(no abstract)")[:1500])
         if dec:
-            for t in TIERS:
-                cells = [f"{c}: {''.join(LETTER.get(v) for v in dec['per_run'][c])}/{LETTER.get(ref.get(c))}"
-                         for c in CRITERIA[t]]
+            assessed = [t for t in TIERS if t in dec["decision"]["verdicts"]]
+            for t in assessed:
+                cells = [f"{c}: {''.join(LETTER.get(v) for v in dec['per_run'].get(c, []))}"
+                         f"/{LETTER.get(ref.get(c))}" for c in CRITERIA[t]]
                 parts.append(f"{t}  " + "  ".join(cells))
-            parts.append(f"reference: {', '.join(f'{c}={LETTER.get(ref.get(c))}' for c in ALL_CRITERIA)}")
+            parts.append("reference: " + ", ".join(
+                f"{c}={LETTER.get(ref.get(c))}" for t in assessed for c in CRITERIA[t]))
             fl = _flags(dec, ref)
             if fl:
                 parts.append("FLAGS: " + "; ".join(fl))
@@ -162,7 +166,7 @@ def main() -> int:
         stage = None
     TUNING.mkdir(parents=True, exist_ok=True)
     log_path = TUNING / "tuning_log.jsonl"
-    sample, reference = load_sample(), load_reference()
+    sample, reference = stage.sample_and_reference() if stage else (load_sample(), load_reference())
     if not reference:
         raise SystemExit("no labels_reference.csv yet; run adjudicate.py first")
     seen_ids = {rid for rid, r in sample.items() if r["split"] == "tune_seen" and rid in reference}
@@ -233,9 +237,9 @@ def main() -> int:
         (TUNING / f"iter_{it}_agent.json").write_text(json.dumps(
             {"iter": it, "from": version, "payload_chars": len(payload), "usage": usage,
              "answer": answer}, indent=1, ensure_ascii=False))
-        version = next_version()
+        version = next_version("f" if stage else "v")
         write_prompt(version, answer["guidance"], parent=prompt["version"],
-                     note=f"round {it}: {answer['change_summary'][:200]}")
+                     note=f"round {it}: {answer['change_summary'][:200]}", output=prompt["output"])
         print(f"   wrote prompt {version}")
 
     best_out = {**best, "key": list(best["key"]), "stage": a.stage,
