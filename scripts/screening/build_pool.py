@@ -329,6 +329,9 @@ def main() -> int:
             "doc_types": sorted({str(r["type"]) for _, _, r in members if r.get("type")}),
             "sources": sorted({s for s, _, _ in members}),
             "verified_by_filter": any(v for _, v, _ in members),
+            # which terms matched in each row, from a version the filter verified
+            "matched": next((r["matched"] for _, v, r in members if v and r.get("matched")),
+                            None),
         }
         if not entry["abstract"]:
             need.append(entry)
