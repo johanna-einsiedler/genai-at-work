@@ -8,14 +8,24 @@ until a string is frozen.
 """
 
 import json
+import os
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-CONTACT = "j.eremita@gmx.at"
-USER_AGENT = f"49-AI-review-systematic-search (mailto:{CONTACT})"
+# A contact address is sent to the services we query only if the researcher opts
+# in by setting REVIEW_CONTACT. OpenAlex and Crossref ask for one ("polite pool"),
+# but it is the researcher's address going to third parties, so it is their call.
+CONTACT = os.environ.get("REVIEW_CONTACT", "").strip()
+USER_AGENT = ("49-AI-review-systematic-search"
+              + (f" (mailto:{CONTACT})" if CONTACT else ""))
+
+
+def with_contact(params):
+    """Add the opt-in contact address to a query-parameter dict, if one is set."""
+    return dict(params, mailto=CONTACT) if CONTACT else dict(params)
 
 
 class SourceError(RuntimeError):

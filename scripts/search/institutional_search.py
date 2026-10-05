@@ -12,15 +12,17 @@ filter (localfilter.py) is applied. Routes, each established by probing:
   bpea        OpenAlex source S4210173904 (Brookings Papers on Econ. Activity).
   brookings   OpenAlex publisher P4310321493 (Brookings Institution Press).
   ilo         Crossref member 32269 (ILO, DOI prefix 10.54394). ~55% abstracts.
+  cepr        EconPapers (RePEc) static pages, one per discussion paper, fetched by DP
+              number at one request per second. cepr.org itself disallows all
+              crawling in robots.txt and IDEAS sits behind a CAPTCHA, but
+              EconPapers' robots.txt blocks only its search scripts, and each
+              paper page carries title, month and full abstract.
   ssrn        OpenAlex source S4210172589, ENGINE MODE: ~1.7M works is too many
               to take whole, and OpenAlex withholds SSRN abstracts, so records
               come from OpenAlex's own Boolean search on the full variant and
               cannot be verified locally.
 
 Not scripted, by design:
-  cepr        robots.txt on cepr.org disallows all crawling; not in OpenAlex or
-              Crossref (no DOIs). Manual search; many CEPR DPs are co-issued as
-              NBER/IMF/SSRN papers and arrive through those routes.
   brookings website reports / Hutchins working papers: in neither index. Manual.
 
 Records without an abstract cannot be verified. Those whose TITLE matches the
@@ -36,6 +38,7 @@ free allowance of ~1000 per window; downloads here are filter-only except SSRN.
 """
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -51,7 +54,7 @@ if __package__ in (None, ""):
 from .localfilter import in_window, refine, store, term_regex  # noqa: E402
 from .render import (frozen_window, load_blocks, render_openalex,  # noqa: E402
                      variant_groups)
-from .sources.base import CONTACT, fetch  # noqa: E402
+from .sources.base import SourceError, fetch, with_contact  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "search" / "raw" / "institutional"
@@ -63,10 +66,11 @@ SOURCES = {
     "brookings": {"route": "openalex", "filter": "primary_location.source.host_organization:P4310321493"},
     "ilo":       {"route": "crossref", "member": 32269},
     "ssrn":      {"route": "openalex_engine", "filter": "primary_location.source.id:S4210172589"},
+    "cepr":      {"route": "econpapers", "series": "cprceprdp", "first_2022": 16800},
 }
 MANUAL = {
-    "cepr": "cepr.org robots.txt disallows crawling; not in OpenAlex or Crossref. Manual.",
-    "brookings_web": "Brookings website reports/working papers: not indexed. Manual.",
+    "brookings_web": "Brookings website reports/working papers: not indexed, and "
+                     "brookings.edu robots.txt disallows its site search. Manual.",
 }
 OA_FIELDS = "id,doi,display_name,publication_date,abstract_inverted_index,authorships,primary_location,type"
 
@@ -120,8 +124,9 @@ def _cr_record(it, source):
 # --------------------------------------------------------------- downloads
 
 def _oa_pages(filt, search=None, log=print):
-    params = {"filter": filt + (f",title_and_abstract.search:{search}" if search else ""),
-              "per-page": 200, "select": OA_FIELDS, "mailto": CONTACT, "cursor": "*"}
+    params = with_contact({
+        "filter": filt + (f",title_and_abstract.search:{search}" if search else ""),
+        "per-page": 200, "select": OA_FIELDS, "cursor": "*"})
     out, total = [], None
     while params["cursor"]:
         time.sleep(0.3)
@@ -135,8 +140,8 @@ def _oa_pages(filt, search=None, log=print):
 
 
 def _cr_pages(member, d0, log=print):
-    params = {"filter": f"member:{member},from-pub-date:{d0}", "rows": 1000,
-              "cursor": "*", "mailto": CONTACT}
+    params = with_contact({"filter": f"member:{member},from-pub-date:{d0}", "rows": 1000,
+                           "cursor": "*"})
     out, total = [], None
     while True:
         time.sleep(0.5)
@@ -151,9 +156,82 @@ def _cr_pages(member, d0, log=print):
     return out, total
 
 
+EP = "https://econpapers.repec.org/paper/{series}/{n}.htm"
+
+
+def _demojibake(s):
+    """EconPapers serves some UTF-8 text mis-labelled, so a hyphen arrives as 'â€‘'."""
+    if s and ("â€" in s or "Ã" in s):
+        try:
+            return s.encode("cp1252").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return s
+    return s
+
+
+def _ep_parse(page, n, series):
+    title = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
+    when = re.search(r"<b>Date:</b>\s*([\d-]+)", page)
+    ab = re.search(r"<b>Abstract:</b>(.*?)</p>", page, re.S)
+    clean = lambda m: _demojibake(html.unescape(" ".join(re.sub(r"<[^>]+>", " ", m.group(1)).split())))
+    if not title:
+        return None
+    return {
+        "id": f"{series}:{n}", "source_series": "cepr", "title": clean(title),
+        "abstract": clean(ab) if ab else None, "date": when.group(1) if when else None,
+        "doi": None, "venue": "CEPR Discussion Paper",
+        "authors": [_demojibake(html.unescape(a)) for a in
+                    re.findall(r'<meta name="citation_author" content="([^"]+)"', page)],
+        "type": "working-paper", "url": EP.format(series=series, n=n),
+    }
+
+
+def download_econpapers(name, d0, refresh, offline, log=print):
+    """Whole series by paper number, cached page by page so a long crawl can resume."""
+    spec = SOURCES[name]
+    cdir = CACHE / name
+    cdir.mkdir(parents=True, exist_ok=True)
+    pages = cdir / "pages.jsonl"
+    seen = {}
+    if pages.exists() and not refresh:
+        for line in pages.open():
+            r = json.loads(line)
+            seen[r["n"]] = r
+    if not offline:
+        index = fetch(f"https://econpapers.repec.org/paper/{spec['series']}/", parse="text")
+        latest = max(int(x) for x in re.findall(r'href="(\d+)\.htm"', index))
+        todo = [n for n in range(spec["first_2022"], latest + 1) if n not in seen]
+        log(f"   {name}: papers {spec['first_2022']}..{latest}; {len(todo):,} pages to fetch "
+            f"(~{len(todo) * 1.3 / 60:.0f} min at one request per second)")
+        with pages.open("a") as fh:
+            for i, n in enumerate(todo, 1):
+                time.sleep(1.0)
+                try:
+                    rec, status = _ep_parse(fetch(EP.format(series=spec["series"], n=n),
+                                                  parse="text"), n, spec["series"]), 200
+                except SourceError as e:        # a gap in the numbering answers 404
+                    rec, status = None, str(e)[-12:]
+                seen[n] = {"n": n, "status": status, "rec": rec}
+                fh.write(json.dumps(seen[n], ensure_ascii=False) + "\n")
+                if i % 500 == 0:
+                    fh.flush()
+                    log(f"   {name}: {i:,}/{len(todo):,}")
+    recs = [r["rec"] for r in seen.values()
+            if r["rec"] and (r["rec"]["date"] or "9999") >= f"{d0:%Y-%m}"]
+    info = {"route": "econpapers", "date_from": str(d0), "expected": len(recs),
+            "retrieved": len(recs), "pages_fetched": len(seen),
+            "pages_without_a_paper": sum(1 for r in seen.values() if not r["rec"]),
+            "with_abstract": sum(1 for r in recs if r["abstract"]),
+            "harvested_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    (cdir / "manifest.json").write_text(json.dumps(info, indent=1))
+    return recs, info
+
+
 def download(name, d0, refresh, offline, log=print):
     """Whole series since d0, cached. Returns (records, info)."""
     spec = SOURCES[name]
+    if spec["route"] == "econpapers":
+        return download_econpapers(name, d0, refresh, offline, log)
     cdir = CACHE / name
     cdir.mkdir(parents=True, exist_ok=True)
     f, mpath = cdir / "all.jsonl", cdir / "manifest.json"

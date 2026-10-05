@@ -10,7 +10,7 @@ Abstracts arrive as an inverted index and are reconstructed here.
 
 import urllib.parse
 
-from .base import CONTACT, Source, fetch, hit
+from .base import Source, fetch, hit, with_contact
 
 API = "https://api.openalex.org/works"
 
@@ -39,11 +39,10 @@ class OpenAlex(Source):
     supports_boolean = True
 
     def _url(self, query, date_from, date_to, per_page=1, cursor=None):
-        params = {
+        params = with_contact({
             "filter": _filter(query, date_from, date_to),
             "per-page": per_page,
-            "mailto": CONTACT,
-        }
+        })
         if cursor:
             params["cursor"] = cursor
         return f"{API}?{urllib.parse.urlencode(params)}"

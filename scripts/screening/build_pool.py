@@ -29,6 +29,7 @@ Writes:
 
 import argparse
 import csv
+import difflib
 import glob
 import hashlib
 import html
@@ -38,6 +39,7 @@ import re
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -49,15 +51,14 @@ if __package__ in (None, ""):
 
 from ..search.localfilter import refine  # noqa: E402
 from ..search.render import load_blocks, variant_groups  # noqa: E402
-from ..search.sources.base import CONTACT  # noqa: E402
+from ..search.sources.base import USER_AGENT, with_contact  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "search" / "results"
 OUT = ROOT / "search" / "screening"
 BACKFILL = OUT / "abstract_backfill.json"
 MANUAL = OUT / "manual_abstracts.csv"
-SOURCES = ["s2", "arxiv", "nber", "ssrn", "ilo", "imf", "bpea", "brookings"]
-UA = f"49-AI-review-screening (mailto:{CONTACT})"
+UA = USER_AGENT
 META = [r'<meta[^>]+name="citation_abstract"[^>]+content="([^"]{150,})"',
         r'<meta[^>]+name="dc\.description"[^>]+content="([^"]{150,})"',
         r'<meta[^>]+property="og:description"[^>]+content="([^"]{150,})"']
@@ -80,6 +81,13 @@ def keys(r):
     return ks
 
 
+def sources_for(variant):
+    """Every source with a result file for this variant — scripted or hand-imported."""
+    names = {Path(f).name.split(f"_{variant}_")[0]
+             for f in glob.glob(str(RESULTS / f"*_{variant}_*.json"))}
+    return sorted(names)
+
+
 def latest(source, variant):
     files = glob.glob(str(RESULTS / f"{source}_{variant}_*.json"))
     return max(files, key=os.path.getmtime) if files else None
@@ -88,7 +96,9 @@ def latest(source, variant):
 # ----------------------------------------------------------------- backfill
 
 def _crossref(doi):
-    url = f"https://api.crossref.org/works/{urllib.parse.quote(doi)}?mailto={CONTACT}"
+    url = f"https://api.crossref.org/works/{urllib.parse.quote(doi)}"
+    q = urllib.parse.urlencode(with_contact({}))
+    url += f"?{q}" if q else ""
     m = json.loads(urllib.request.urlopen(urllib.request.Request(
         url, headers={"User-Agent": UA}), timeout=60).read())["message"]
     ab = m.get("abstract")
@@ -104,6 +114,57 @@ def _landing(doi):
         if m:
             return html.unescape(" ".join(m.group(1).split()))
     return None
+
+
+def _s2_title(title):
+    """Abstract of the best title match on Semantic Scholar, if it is the same paper.
+
+    A paper with no abstract under its SSRN DOI often exists as an arXiv, NBER or
+    journal version that has one. The match is accepted only if the normalized
+    titles are near-identical, so a different paper cannot donate its abstract.
+    """
+    url = ("https://api.semanticscholar.org/graph/v1/paper/search/match?"
+           + urllib.parse.urlencode({"query": title, "fields": "title,abstract"}))
+    for attempt in range(6):
+        try:
+            d = json.loads(urllib.request.urlopen(urllib.request.Request(
+                url, headers={"User-Agent": UA}), timeout=60).read())
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None                      # no match at all
+            if e.code != 429 or attempt == 5:
+                raise
+            time.sleep(30)                       # shared unkeyed pool: congestion
+    hit = (d.get("data") or [None])[0]
+    if not hit or not hit.get("abstract"):
+        return None
+    same = difflib.SequenceMatcher(None, norm_title(title), norm_title(hit["title"])).ratio()
+    return " ".join(hit["abstract"].split()) if same >= 0.92 else None
+
+
+def backfill_titles(entries, cache, log=print):
+    """Title-match route for records still without an abstract after the DOI routes."""
+    todo = [e for e in entries if not e["abstract"] and e.get("title")
+            and "title:" + norm_title(e["title"]) not in cache]
+    for i, e in enumerate(todo, 1):
+        key = "title:" + norm_title(e["title"])
+        entry = {"abstract": None, "via": None, "status": [],
+                 "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        try:
+            ab = _s2_title(e["title"])
+            entry["status"].append(f"s2_title_match:{'hit' if ab else 'none'}")
+            if ab:
+                entry.update(abstract=ab, via="s2_title_match")
+        except Exception as ex:  # noqa: BLE001 — record and move on
+            entry["status"].append(f"s2_title_match:{getattr(ex, 'code', type(ex).__name__)}")
+        cache[key] = entry
+        time.sleep(1.5)
+        if i % 20 == 0:
+            BACKFILL.write_text(json.dumps(cache, indent=1))
+            log(f"   title-matched {i}/{len(todo)}")
+    BACKFILL.write_text(json.dumps(cache, indent=1))
+    return cache
 
 
 def backfill(dois, cache, log=print):
@@ -154,7 +215,7 @@ def main() -> int:
 
     # 1. load
     rows = []
-    for s in SOURCES:
+    for s in sources_for(a.variant):
         f = latest(s, a.variant)
         if not f:
             continue
@@ -224,12 +285,25 @@ def main() -> int:
         dois = [e["doi"] for e in need if e["doi"]]
         print(f"backfilling abstracts for {len(dois)} DOIs (cached where known)")
         cache = backfill(dois, cache)
-    for e in need:
+    def apply(e):
+        tkey = "title:" + norm_title(e.get("title"))
         if e["record_id"] in manual:
             e["abstract"], e["abstract_source"] = manual[e["record_id"]], "manual"
         elif e["doi"] and (cache.get(e["doi"]) or {}).get("abstract"):
             e["abstract"] = cache[e["doi"]]["abstract"]
             e["abstract_source"] = cache[e["doi"]]["via"]
+        elif (cache.get(tkey) or {}).get("abstract"):
+            e["abstract"] = cache[tkey]["abstract"]
+            e["abstract_source"] = cache[tkey]["via"]
+
+    for e in need:
+        apply(e)
+    if a.backfill:
+        still = [e for e in need if not e["abstract"]]
+        print(f"title-matching {len(still)} records still without an abstract")
+        cache = backfill_titles(still, cache)
+        for e in still:
+            apply(e)
 
     # 4. re-filter records that entered flagged but now have an abstract
     groups = variant_groups(a.variant, load_blocks())

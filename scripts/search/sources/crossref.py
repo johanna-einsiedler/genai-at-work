@@ -9,7 +9,7 @@ indicative only and say so in the protocol.
 
 import urllib.parse
 
-from .base import CONTACT, Source, fetch, hit
+from .base import Source, fetch, hit, with_contact
 
 API = "https://api.crossref.org/works"
 
@@ -20,7 +20,7 @@ class Crossref(Source):
     supports_boolean = False
 
     def _url(self, query, date_from, date_to, rows=0, cursor=None):
-        params = {"query.bibliographic": query, "rows": rows, "mailto": CONTACT}
+        params = with_contact({"query.bibliographic": query, "rows": rows})
         filters = []
         if date_from:
             filters.append(f"from-pub-date:{date_from}")
