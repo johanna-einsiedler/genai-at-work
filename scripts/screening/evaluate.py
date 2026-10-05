@@ -1,195 +1,381 @@
 #!/usr/bin/env python3
-"""Turn LLM screening runs into decisions, score them against human labels, and
-produce the reading lists.
+"""Turn screening runs into decisions, score them against the reference labels,
+and write the pool's reading lists.
 
-    python3 -m scripts.screening.evaluate --tier T1 --split train     # tune the prompt here
-    python3 -m scripts.screening.evaluate --tier T1 --split test      # report this, once
-    python3 -m scripts.screening.evaluate --tier T1 --pool --audit 150
+    python3 -m scripts.screening.evaluate --prompt v0 --split tune_dev     # pick the prompt here
+    python3 -m scripts.screening.evaluate --prompt v3 --split test         # report this, once
+    python3 -m scripts.screening.evaluate --prompt v3 --pool --audit 150   # decisions + queues
+    python3 -m scripts.screening.evaluate --elusion [--found K]            # after the audit sheet is filled
 
-Decision rule, per run (fixed, and the thing to report in the methods section):
-  T1 candidate  <=>  ai_as_treatment in {yes, unclear}
-                 AND work_outcome in {yes, unclear}
-                 AND per_person_or_team in {yes, unclear}
-                 AND design in {rct_or_randomized, lab_experiment, field_experiment,
-                                natural_or_quasi_experiment, unclear}
-Across a record's runs:
-  include    every run says candidate
-  exclude    no run says candidate
-  uncertain  runs disagree  -> read by a human
-The n >= 100 rule is not applied here; n is reported so it can be applied, and
-varied (>=100, >=50, none) as a sensitivity analysis, at full text.
+Decision rule (common.decide), fixed and reported in the methods section:
+  criterion over runs   all true -> true; all false -> false; otherwise unclear
+  tier                  all true -> include directly; any false -> exclude; else full text
+  record                excluded only if every tier excludes it
 
-Metrics are reported twice: as sampled, and reweighted by each labelled record's
-stratum weight so they describe the pool rather than the oversampled label set.
+Metrics against the reference labels (labels_reference.csv), per criterion and
+at the decision level, reweighted by each record's stratum weight so they
+describe the pool rather than the oversampled labelled set. The test split is
+scored once; a repeat is logged and warned about.
+
+The audit of exclusions estimates what the screener loses: a human reads a
+random sample of the records it excluded, and the share found relevant times the
+number excluded is the estimated number of misses (an "elusion" test).
 """
 
 import argparse
-import csv
 import json
-import math
 import random
+import statistics
 import sys
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.screening"
+
+from .common import (ALL_CRITERIA, LABEL_COLS, SCREEN, TIERS, TRI,  # noqa: E402
+                     aggregate, decide, kappa, load_pool, load_reference, load_sample,
+                     mean, read_csv, reference_agg, wilson, write_csv, write_jsonl)
+from .llm_screen import MODEL, request_hash  # noqa: E402
+from .prompts import load_prompt  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
-SCREEN = ROOT / "search" / "screening"
-OK_DESIGN = {"rct_or_randomized", "lab_experiment", "field_experiment",
-             "natural_or_quasi_experiment", "unclear"}
+REPORTS = SCREEN / "reports"
+QUEUES = SCREEN / "queues"
+TUNING = SCREEN / "tuning"
 
 
-def candidate(a):
-    ok = ("yes", "unclear")
-    return (a["ai_as_treatment"] in ok and a["work_outcome"] in ok
-            and a["per_person_or_team"] in ok and a["design"] in OK_DESIGN)
+# ------------------------------------------------------------------ decisions
+
+def run_dir(prompt, model, effort, root=None):
+    d = (root or SCREEN / "llm") / f"{request_hash(prompt['text'])}_{model}_{effort}"
+    if not d.exists():
+        raise SystemExit(f"no runs under {d}; run llm_screen.py with this prompt first")
+    return d
 
 
-def run_dir(tier, which):
-    base = SCREEN / "llm" / tier
-    dirs = sorted(base.glob("*"), key=lambda p: p.stat().st_mtime) if base.exists() else []
-    if which:
-        dirs = [d for d in dirs if d.name.startswith(which)]
-    if not dirs:
-        raise SystemExit(f"no LLM runs under {base}; run llm_screen.py first")
-    return dirs[-1]
-
-
-def decide(runs):
+def record_decision(runs):
+    """Aggregate a record's runs: per-criterion answers, recorded fields, decision."""
     ans = [r["answer"] for r in runs if r.get("answer")]
     if not ans:
         return None
-    c = sum(candidate(a) for a in ans)
-    verdict = "include" if c == len(ans) else "exclude" if c == 0 else "uncertain"
-    tiers = Counter(a["tier"] for a in ans)
-    codes = Counter(a["exclusion_code"] for a in ans if a["exclusion_code"] != "none")
-    ns = sorted(a["n_participants"] for a in ans if a["n_participants"] >= 0)
-    return {"verdict": verdict, "share_candidate": round(c / len(ans), 2), "runs": len(ans),
-            "tier": tiers.most_common(1)[0][0],
-            "exclusion_code": codes.most_common(1)[0][0] if codes else "none",
-            "n_participants": ns[len(ns) // 2] if ns else None,
-            "rationale": ans[0]["rationale"]}
+    agg = {c: aggregate([a.get(c) for a in ans]) for c in ALL_CRITERIA}
+    ns = [a["t1_n"] for a in ans if isinstance(a.get("t1_n"), int) and a["t1_n"] >= 0]
+    return {"agg": agg, "decision": decide(agg), "runs": len(ans),
+            "per_run": {c: [a.get(c) for a in ans] for c in ALL_CRITERIA},
+            "unanimous": {c: len(set(a.get(c) for a in ans)) == 1 for c in ALL_CRITERIA},
+            "t1_n": int(statistics.median(ns)) if ns else -1,
+            "participants": Counter(a.get("participants") for a in ans).most_common(1)[0][0],
+            "rationale": ans[0].get("rationale", ""),
+            "errors": [r["error"] for r in runs if r.get("error")]}
 
 
 def load_decisions(d):
     out = {}
     for f in d.glob("*.jsonl"):
-        runs = [json.loads(l) for l in f.open()]
-        dec = decide(runs)
+        if f.name == "batches.jsonl":
+            continue
+        dec = record_decision([json.loads(l) for l in f.open(encoding="utf-8")])
         if dec:
             out[f.stem] = dec
     return out
 
 
-def wilson(k, n, z=1.96):
-    if n == 0:
-        return (float("nan"),) * 3
-    p = k / n
-    den = 1 + z * z / n
-    c = (p + z * z / (2 * n)) / den
-    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
-    return p, max(0.0, c - h), min(1.0, c + h)
+# -------------------------------------------------------------------- metrics
+
+def binary(pairs):
+    """pairs: (reference_positive, predicted_positive, weight) -> counts and rates."""
+    c = Counter()
+    w = Counter()
+    for ref, pred, wt in pairs:
+        k = ("tp" if pred else "fn") if ref else ("fp" if pred else "tn")
+        c[k] += 1
+        w[k] += wt
+
+    def rate(a, b, wa, wb):
+        p, lo, hi = wilson(a, a + b)
+        return {"n": a + b, "value": p, "ci": [lo, hi],
+                "weighted": wa / (wa + wb) if wa + wb else float("nan")}
+    return {"counts": dict(c),
+            "sensitivity": rate(c["tp"], c["fn"], w["tp"], w["fn"]),
+            "specificity": rate(c["tn"], c["fp"], w["tn"], w["fp"]),
+            "ppv": rate(c["tp"], c["fp"], w["tp"], w["fp"]),
+            "npv": rate(c["tn"], c["fn"], w["tn"], w["fn"])}
 
 
-def score(pairs, rule):
-    """pairs: (human_include, decision, weight). rule maps a decision to predicted include."""
-    tp = fn = tn = fp = 0
-    wtp = wfn = wtn = wfp = 0.0
-    for h, dec, w in pairs:
-        pred = rule(dec)
-        if h and pred:
-            tp += 1; wtp += w
-        elif h:
-            fn += 1; wfn += w
-        elif pred:
-            fp += 1; wfp += w
-        else:
-            tn += 1; wtn += w
-    sens, slo, shi = wilson(tp, tp + fn)
-    spec, plo, phi = wilson(tn, tn + fp)
-    wsens = wtp / (wtp + wfn) if wtp + wfn else float("nan")
-    wspec = wtn / (wtn + wfp) if wtn + wfp else float("nan")
-    return dict(tp=tp, fn=fn, tn=tn, fp=fp, sens=sens, sens_ci=(slo, shi),
-                spec=spec, spec_ci=(plo, phi), w_sens=wsens, w_spec=wspec)
+def metrics(decisions, reference, sample):
+    """Score model decisions against the reference labels, record by record."""
+    ids = [rid for rid in reference if rid in decisions]
+    weight = {rid: float(sample.get(rid, {}).get("weight", 1) or 1) for rid in ids}
+    ref_agg = {rid: reference_agg(reference[rid]) for rid in ids}
+    ref_dec = {rid: decide(ref_agg[rid]) for rid in ids}
+    out = {"n": len(ids), "criteria": {}, "tiers": {}, "record": {}, "lost": [],
+           "run_to_run": {}}
+
+    for c in ALL_CRITERIA:
+        conf = {r: {m: 0 for m in TRI} for r in TRI}
+        agree = wagree = wtot = 0.0
+        xr, xm = [], []
+        lost_n = ref_true = unclear_n = decided = 0
+        for rid in ids:
+            r, m = ref_agg[rid].get(c), decisions[rid]["agg"].get(c)
+            if not r or not m:
+                continue
+            conf[r][m] += 1
+            xr.append(r)
+            xm.append(m)
+            wtot += weight[rid]
+            if r == m:
+                agree += 1
+                wagree += weight[rid]
+            if r == "true":
+                ref_true += 1
+                lost_n += m == "false"
+            if r != "unclear":
+                decided += 1
+                unclear_n += m == "unclear"
+        n = len(xr)
+        p, lo, hi = wilson(lost_n, ref_true)
+        out["criteria"][c] = {
+            "n": n, "confusion": conf,
+            "agreement": agree / n if n else float("nan"),
+            "agreement_weighted": wagree / wtot if wtot else float("nan"),
+            "kappa": kappa(xr, xm),
+            "lost": {"n": ref_true, "count": lost_n, "rate": p, "ci": [lo, hi]},
+            "unclear_when_decided": unclear_n / decided if decided else float("nan")}
+    out["mean_agreement"] = mean(v["agreement"] for v in out["criteria"].values())
+
+    lost_total = 0
+    for t in TIERS:
+        rv = {rid: ref_dec[rid]["verdicts"][t] for rid in ids}
+        mv = {rid: decisions[rid]["decision"]["verdicts"][t] for rid in ids}
+        not_excl = binary([(rv[r] != "exclude", mv[r] != "exclude", weight[r]) for r in ids])
+        incl = binary([(rv[r] == "include", mv[r] == "include", weight[r]) for r in ids])
+        lost = [r for r in ids if rv[r] == "include" and mv[r] == "exclude"]
+        lost_total += len(lost)
+        out["tiers"][t] = {"reference": dict(Counter(rv.values())),
+                           "model": dict(Counter(mv.values())),
+                           "not_excluded": not_excl, "included_directly": incl,
+                           "lost": lost}
+        for r in lost:
+            out["lost"].append({"record_id": r, "tier": t,
+                                "criteria": decisions[r]["decision"]["reasons"].get(t),
+                                "title": reference[r].get("title", ""),
+                                "rationale": decisions[r]["rationale"]})
+    out["record"] = {
+        "not_excluded": binary([(not ref_dec[r]["excluded"],
+                                 not decisions[r]["decision"]["excluded"], weight[r])
+                                for r in ids]),
+        "lost_records": sum(1 for r in ids if not ref_dec[r]["excluded"]
+                            and decisions[r]["decision"]["excluded"])}
+    out["lost_total"] = lost_total
+    una = [decisions[r]["unanimous"][c] for r in ids for c in ALL_CRITERIA]
+    mixed = sum(1 for r in ids for c in ALL_CRITERIA
+                if decisions[r]["agg"][c] == "unclear"
+                and "unclear" not in decisions[r]["per_run"][c])
+    out["run_to_run"] = {"unanimous_share": mean(una),
+                         "unclear_from_disagreement": mixed}
+    return out
+
+
+def fmt_rate(r):
+    return (f"{r['value']:.2f} [{r['ci'][0]:.2f}, {r['ci'][1]:.2f}] "
+            f"(weighted {r['weighted']:.2f}, n={r['n']})")
+
+
+def report(m, title):
+    lines = [f"# {title}", "", f"{m['n']} labelled records with decisions.", "",
+             f"Primary tuning metric: reference includes the model excludes = {m['lost_total']} "
+             f"(records lost from the review: {m['record']['lost_records']}); "
+             f"mean per-criterion agreement {m['mean_agreement']:.3f}.", "",
+             "## Per criterion", "",
+             "| criterion | n | agreement | weighted | kappa | lost (ref true -> model false) "
+             "| unclear when ref decided |",
+             "|---|---|---|---|---|---|---|"]
+    for c, v in m["criteria"].items():
+        lines.append(f"| {c} | {v['n']} | {v['agreement']:.2f} | {v['agreement_weighted']:.2f} | "
+                     f"{v['kappa']:.2f} | {v['lost']['count']}/{v['lost']['n']} = "
+                     f"{v['lost']['rate']:.2f} [{v['lost']['ci'][0]:.2f}, {v['lost']['ci'][1]:.2f}] | "
+                     f"{v['unclear_when_decided']:.2f} |")
+    lines += ["", "## Decision level", ""]
+    for t in TIERS:
+        v = m["tiers"][t]
+        lines += [f"### {t}  (reference {v['reference']}; model {v['model']})", "",
+                  f"- not excluded: sensitivity {fmt_rate(v['not_excluded']['sensitivity'])}; "
+                  f"specificity {fmt_rate(v['not_excluded']['specificity'])}; "
+                  f"PPV {fmt_rate(v['not_excluded']['ppv'])}; NPV {fmt_rate(v['not_excluded']['npv'])}",
+                  f"- included directly: sensitivity "
+                  f"{fmt_rate(v['included_directly']['sensitivity'])}; "
+                  f"PPV {fmt_rate(v['included_directly']['ppv'])}",
+                  f"- reference includes the model excludes: {len(v['lost'])}", ""]
+    r = m["record"]["not_excluded"]
+    lines += ["### Record (any tier)", "",
+              f"- not excluded: sensitivity {fmt_rate(r['sensitivity'])}; "
+              f"specificity {fmt_rate(r['specificity'])}", "",
+              "## Run to run", "",
+              f"- share of (record, criterion) with unanimous runs: "
+              f"{m['run_to_run']['unanimous_share']:.2f}",
+              f"- aggregated 'unclear' caused by run disagreement alone: "
+              f"{m['run_to_run']['unclear_from_disagreement']}", ""]
+    if m["lost"]:
+        lines += ["## Read these: reference includes the model excluded", ""]
+        for x in m["lost"]:
+            lines.append(f"- [{x['tier']}] {x['title'][:90]} — {x['criteria']}: "
+                         f"{x['rationale'][:120]}")
+    return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------------- pool
+
+def pool_decisions(decisions, pool):
+    rows = []
+    for rid, e in pool.items():
+        d = decisions.get(rid)
+        base = {"record_id": rid, "title": e.get("title"), "doi": e.get("doi"),
+                "url": e.get("url"), "retrieved_by": "|".join(e.get("retrieved_by", []))}
+        if not d:
+            rows.append({**base, "status": "no_decision"})
+            continue
+        dec = d["decision"]
+        rows.append({**base, "status": "excluded" if dec["excluded"] else "kept",
+                     "included_tiers": "|".join(dec["included_tiers"]),
+                     "fulltext_tiers": "|".join(dec["fulltext_tiers"]),
+                     "verdicts": dec["verdicts"], "reasons": dec["reasons"],
+                     "exclusion_code": dec["exclusion_code"], "agg": d["agg"],
+                     "t1_n": d["t1_n"], "participants": d["participants"], "runs": d["runs"],
+                     "rationale": d["rationale"]})
+    return rows
+
+
+def elusion(found=None):
+    """Misses estimated from the audit sheet: elusion rate x number excluded."""
+    sheet = QUEUES / "audit_excludes.csv"
+    rows = [r for r in read_csv(sheet) if all((r.get(c) or "").strip() for c in ALL_CRITERIA)]
+    if not rows:
+        print(f"no filled rows in {sheet}", file=sys.stderr)
+        return 1
+    relevant = sum(1 for r in rows if not decide(reference_agg(r))["excluded"])
+    p, lo, hi = wilson(relevant, len(rows))
+    dec = [json.loads(l) for l in (SCREEN / "decisions.jsonl").open()]
+    n_excl = sum(1 for r in dec if r["status"] == "excluded")
+    n_kept = sum(1 for r in dec if r["status"] == "kept")
+    misses = (p * n_excl, lo * n_excl, hi * n_excl)
+    note = ""
+    if found is None:
+        tests = sorted(REPORTS.glob("eval_test_*.json"))
+        ppv = json.loads(tests[-1].read_text())["record"]["not_excluded"]["ppv"]["weighted"] \
+            if tests else float("nan")
+        found = ppv * n_kept
+        note = (f" (estimated as PPV of 'not excluded' on the test split, {ppv:.2f}, x "
+                f"{n_kept:,} kept; pass --found K once full text has confirmed the includes)")
+    recall = (found / (found + misses[0]), found / (found + misses[2]),
+              found / (found + misses[1]))
+    lines = ["# Audit of exclusions (elusion)", "",
+             f"- audit sheet: {len(rows)} excluded records read; {relevant} relevant "
+             "(not excluded under the decision rule applied to the reader's answers)",
+             f"- elusion rate {p:.3f} [{lo:.3f}, {hi:.3f}]",
+             f"- excluded by the screener: {n_excl:,} -> estimated misses "
+             f"{misses[0]:.0f} [{misses[1]:.0f}, {misses[2]:.0f}]",
+             f"- relevant records found: {found:.0f}{note}",
+             f"- recall of the abstract stage: {recall[0]:.2f} [{recall[1]:.2f}, {recall[2]:.2f}]",
+             ""]
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    (REPORTS / "elusion.md").write_text("\n".join(lines))
+    print("\n".join(lines))
+    return 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tier", default="T1")
-    ap.add_argument("--split", choices=["train", "test", "all"])
-    ap.add_argument("--pool", action="store_true", help="write the reading lists for the pool")
-    ap.add_argument("--audit", type=int, default=150, help="random sample of excludes to audit")
+    ap.add_argument("--prompt", help="prompt version whose runs to evaluate")
+    ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--effort", default="low")
+    ap.add_argument("--mock", action="store_true", help="use the mock runs")
+    ap.add_argument("--split", help="score this split (tune_seen, tune_dev, test, or all)")
+    ap.add_argument("--pool", action="store_true", help="write decisions and queues for the pool")
+    ap.add_argument("--audit", type=int, default=150,
+                    help="with --pool: size of the exclusion audit sheet")
     ap.add_argument("--seed", type=int, default=20260919)
-    ap.add_argument("--run", help="prompt-hash prefix of the run directory (default: latest)")
+    ap.add_argument("--elusion", action="store_true",
+                    help="estimate misses from the filled audit sheet")
+    ap.add_argument("--found", type=int,
+                    help="with --elusion: relevant records confirmed at full text")
     a = ap.parse_args()
 
-    d = run_dir(a.tier, a.run)
-    dec = load_decisions(d)
-    print(f"run {d.name}: decisions for {len(dec):,} records")
+    if a.elusion:
+        return elusion(a.found)
+    if not a.prompt:
+        ap.error("--prompt is required unless --elusion")
+    prompt = load_prompt(a.prompt)
+    d = run_dir(prompt, "mock" if a.mock else a.model, a.effort)
+    decisions = load_decisions(d)
+    print(f"{d.name}: decisions for {len(decisions):,} records")
 
     if a.split:
-        labels = list(csv.DictReader((SCREEN / f"{a.tier}_labels.csv").open()))
-        labels = [r for r in labels if (r["label_include"] or "").strip()
-                  and (a.split == "all" or r["split"] == a.split)]
-        pairs = [((r["label_include"].strip().lower() in ("y", "yes", "1", "true")),
-                  dec[r["record_id"]], float(r["weight"] or 1))
-                 for r in labels if r["record_id"] in dec]
-        if not pairs:
-            print("no labelled records with LLM decisions yet", file=sys.stderr)
+        reference, sample = load_reference(), load_sample()
+        if not reference:
+            print("no labels_reference.csv yet (run adjudicate.py)", file=sys.stderr)
             return 1
-        unc = sum(1 for _, x, _ in pairs if x["verdict"] == "uncertain")
-        print(f"{a.split}: {len(pairs)} labelled records "
-              f"({sum(h for h, _, _ in pairs)} human includes); "
-              f"uncertain {unc} ({unc / len(pairs):.0%})")
-        # Two readings of 'uncertain': sent to a human (treated as include), or a
-        # strict majority vote. The first is how the procedure is actually run.
-        for name, rule in [("uncertain -> human (as run)", lambda x: x["verdict"] != "exclude"),
-                           ("majority vote", lambda x: x["share_candidate"] >= 0.5)]:
-            s = score(pairs, rule)
-            print(f"  {name:<28} sensitivity {s['sens']:.2f} [{s['sens_ci'][0]:.2f}-"
-                  f"{s['sens_ci'][1]:.2f}]  specificity {s['spec']:.2f} "
-                  f"[{s['spec_ci'][0]:.2f}-{s['spec_ci'][1]:.2f}]   "
-                  f"pool-weighted {s['w_sens']:.2f} / {s['w_spec']:.2f}   "
-                  f"(TP {s['tp']} FN {s['fn']} TN {s['tn']} FP {s['fp']})")
-        misses = [(r, dec[r["record_id"]]) for r in labels if r["record_id"] in dec
-                  and r["label_include"].strip().lower() in ("y", "yes", "1", "true")
-                  and dec[r["record_id"]]["verdict"] == "exclude"]
-        if misses:
-            print("  human includes the LLM excluded (read these to fix the prompt):")
-            for r, x in misses:
-                print(f"    - {r['title'][:80]}  [{x['exclusion_code']}] {x['rationale'][:90]}")
+        if a.split != "all":
+            reference = {rid: r for rid, r in reference.items()
+                         if sample.get(rid, {}).get("split") == a.split}
+        m = metrics(decisions, reference, sample)
+        if a.split == "test":
+            TUNING.mkdir(parents=True, exist_ok=True)
+            marker = TUNING / "test_scored.jsonl"
+            prior = [json.loads(l) for l in marker.open()] if marker.exists() else []
+            if prior:
+                print("WARNING: the test split has been scored before:\n" +
+                      "\n".join(f"   {p['at']}  prompt {p['prompt']}" for p in prior) +
+                      "\nreport only the first scoring, or justify the repeat", file=sys.stderr)
+            with marker.open("a") as f:
+                f.write(json.dumps({"prompt": a.prompt, "hash": d.name,
+                                    "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                    "lost_total": m["lost_total"],
+                                    "mean_agreement": m["mean_agreement"]}) + "\n")
+        REPORTS.mkdir(parents=True, exist_ok=True)
+        text = report(m, f"Screener {a.prompt} ({d.name}) on split '{a.split}'")
+        (REPORTS / f"eval_{a.split}_{a.prompt}.md").write_text(text)
+        (REPORTS / f"eval_{a.split}_{a.prompt}.json").write_text(
+            json.dumps(m, indent=1, default=str))
+        print(text)
 
     if a.pool:
-        pool = {json.loads(l)["record_id"]: json.loads(l)
-                for l in (SCREEN / f"{a.tier}_pool.jsonl").open()}
-        missing = [rid for rid in pool if rid not in dec]
-        if missing:
-            print(f"warning: {len(missing):,} pool records have no LLM decision yet")
-        rows = {"include": [], "exclude": [], "uncertain": []}
-        for rid, x in dec.items():
-            if rid in pool:
-                rows[x["verdict"]].append({**{k: pool[rid].get(k) for k in
-                                              ("record_id", "title", "doi", "url")}, **x})
-        routed = [r for r in rows["exclude"] if r["tier"] in ("T2", "T3")]
+        pool = load_pool()
+        rows = pool_decisions(decisions, pool)
+        write_jsonl(SCREEN / "decisions.jsonl", rows)
+        kept = [r for r in rows if r["status"] == "kept"]
+        excl = [r for r in rows if r["status"] == "excluded"]
+        none = [r for r in rows if r["status"] == "no_decision"]
+        QUEUES.mkdir(parents=True, exist_ok=True)
+        cols = ["record_id", "title", "doi", "url", "retrieved_by", "included_tiers",
+                "fulltext_tiers", "exclusion_code", "t1_n", "participants", "runs", "rationale"]
+        write_csv(QUEUES / "fulltext_queue.csv", kept, cols)
+        write_csv(QUEUES / "excluded.csv", excl, cols)
+        write_csv(SCREEN / "fulltext_set.csv",
+                  [{"record_id": r["record_id"], "fulltext_tiers": r["fulltext_tiers"]}
+                   for r in kept if r["fulltext_tiers"]], ["record_id", "fulltext_tiers"])
+        labelled = set(load_sample())
         rng = random.Random(a.seed)
-        audit = rng.sample(sorted(rows["exclude"], key=lambda r: r["record_id"]),
-                           min(a.audit, len(rows["exclude"])))
-        outdir = SCREEN / f"{a.tier}_queues"
-        outdir.mkdir(exist_ok=True)
-        for name, rs, extra in [("fulltext_queue", rows["include"], []),
-                                ("review_uncertain", rows["uncertain"], ["label_include"]),
-                                ("audit_excludes", audit, ["label_include"]),
-                                ("routed_T2_T3", routed, [])]:
-            with (outdir / f"{name}.csv").open("w", newline="") as f:
-                cols = ["record_id", "title", "doi", "url", "verdict", "share_candidate",
-                        "tier", "exclusion_code", "n_participants", "rationale"] + extra
-                w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
-                w.writeheader()
-                w.writerows(rs)
-        print(f"pool: include {len(rows['include']):,}  exclude {len(rows['exclude']):,}  "
-              f"uncertain {len(rows['uncertain']):,}  (routed to T2/T3: {len(routed):,})")
-        print(f"   human reading: {len(rows['uncertain']):,} uncertain + {len(audit)} audit "
-              f"sample of excludes -> {outdir.relative_to(ROOT)}/")
+        cand = sorted(r["record_id"] for r in excl if r["record_id"] not in labelled)
+        audit = rng.sample(cand, min(a.audit, len(cand)))
+        sheet = [{"record_id": rid, "title": pool[rid].get("title"),
+                  "abstract": pool[rid].get("abstract") or "",
+                  "link": f"https://doi.org/{pool[rid]['doi']}" if pool[rid].get("doi")
+                  else (pool[rid].get("url") or ""),
+                  **{c: "" for c in LABEL_COLS}, "notes": ""} for rid in audit]
+        write_csv(QUEUES / "audit_excludes.csv", sheet,
+                  ["record_id", "title", "abstract", "link"] + LABEL_COLS + ["notes"])
+        direct = sum(1 for r in kept if r["included_tiers"])
+        ft = sum(1 for r in kept if r["fulltext_tiers"])
+        print(f"pool {len(rows):,}: excluded {len(excl):,}, kept {len(kept):,} "
+              f"(included directly in some tier {direct:,}; to full text {ft:,}); "
+              f"no decision {len(none):,}")
+        print(f"   -> decisions.jsonl, fulltext_set.csv, queues/fulltext_queue.csv, "
+              f"queues/excluded.csv, queues/audit_excludes.csv ({len(audit)} to read)")
     return 0
 
 

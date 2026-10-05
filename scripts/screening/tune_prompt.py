@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Prompt improvement loop: an agent rewrites the Guidance block, a held-out part picks.
+
+    python3 -m scripts.screening.tune_prompt --start v0 [--runs 5 --max-iter 15 --patience 5]
+    python3 -m scripts.screening.tune_prompt --start v0 --mock          # no API, exercises the loop
+    python3 -m scripts.screening.tune_prompt --start f0 --stage fulltext
+
+Each round:
+  1. Screen the tuning set (tune_seen + tune_dev) with the current prompt
+     (5 runs per abstract; one run per paper at full text). Runs are cached, so
+     a round that changes nothing costs nothing.
+  2. Score the prompt on tune_dev, which the agent never sees:
+       primary    reference includes the model would exclude (lost_total; lower is better)
+       secondary  mean per-criterion agreement with the reference labels
+  3. Stop when the dev score has not improved for --patience rounds, or after
+     --max-iter rounds. The best dev prompt is recorded in tuning/best.json;
+     the test split is scored afterwards, once, by evaluate.py.
+  4. Otherwise show the agent the tune_seen records — title, abstract, the
+     model's answers per run, the reference labels, and which cells lost a paper
+     (reference true, model false) or cost a full-text read (model unclear
+     where the reference decided) — and ask for a revised Guidance block.
+     The agent may rewrite explanations and examples only; the criteria are
+     fixed, and it is told that a wrong "false" loses a paper for good while a
+     wrong "unclear" costs one full-text read.
+
+Every prompt version is written by prompts.write_prompt with its hash and parent;
+tuning/tuning_log.jsonl keeps the per-round scores and tuning/iter_<i>_agent.json
+the agent's input summary and output.
+"""
+
+import argparse
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.screening"
+
+from .common import (ALL_CRITERIA, CRITERIA, SCREEN, TIERS, load_pool, load_reference,  # noqa: E402
+                     load_sample, reference_agg, write_jsonl)
+from .evaluate import load_decisions, metrics  # noqa: E402
+from .llm_screen import MODEL, screen, select  # noqa: E402
+from .prompts import CRITERIA as CRITERIA_FILE, load_prompt, next_version, write_prompt  # noqa: E402
+
+TUNING = SCREEN / "tuning"
+AGENT_MODEL = MODEL
+AGENT_SYSTEM = """You improve the system prompt of a literature screener for a systematic review.
+
+The prompt has three blocks. The CRITERIA block is the review protocol: you may not change,
+restate, shorten or weaken it, and you may not copy its sentences into your text. The OUTPUT
+block is fixed. You rewrite only the GUIDANCE block: clarifications, boundary cases and short
+examples that help the model apply the criteria the way the human reference labels do.
+
+Costs are not symmetric. A wrong "false" removes a paper from the review for good. A wrong
+"unclear" only costs one full-text read. A wrong "true" costs a full-text read as well. So:
+prefer guidance that turns wrong "false" answers into "unclear" or "true", and only then
+guidance that turns needless "unclear" answers into decided ones. Do not add rules that fit
+single records; add rules that generalise. Keep the Guidance block under 6,000 characters,
+written as a "## Guidance" section in Markdown.
+
+Return JSON with two fields: "guidance" (the complete new Guidance block, starting with
+"## Guidance") and "change_summary" (two or three sentences on what you changed and why)."""
+AGENT_SCHEMA = {"type": "object",
+                "properties": {"guidance": {"type": "string"}, "change_summary": {"type": "string"}},
+                "required": ["guidance", "change_summary"], "additionalProperties": False}
+LETTER = {"true": "T", "false": "F", "unclear": "U", None: "-"}
+
+
+def _flags(dec, ref):
+    out = []
+    for c in ALL_CRITERIA:
+        r, m = ref.get(c), dec["agg"].get(c)
+        if r == "true" and m == "false":
+            out.append(f"LOST {c}")
+        elif r in ("true", "false") and m == "unclear":
+            out.append(f"COST {c}")
+        elif r == "false" and m == "true":
+            out.append(f"KEPT {c}")
+    return out
+
+
+def agent_payload(prompt, records, decisions, reference, extra=None):
+    """What the agent sees: fixed criteria, current Guidance, and the seen records."""
+    parts = ["=== CRITERIA (fixed; read only) ===", prompt["fixed"], "",
+             "=== CURRENT GUIDANCE (rewrite this) ===", prompt["guidance"], "",
+             "=== OUTPUT RULES (fixed) ===", prompt["output"], "",
+             f"=== TUNING RECORDS ({len(records)}) ===",
+             "Per criterion: the model's answer in each run (T/F/U), then the reference label.",
+             "Flags: LOST = reference true, model false (a paper lost); COST = reference decided, "
+             "model unclear (a needless full-text read); KEPT = reference false, model true.", ""]
+    for rec in records:
+        rid = rec["record_id"]
+        dec, ref = decisions.get(rid), reference_agg(reference[rid])
+        parts.append(f"--- {rid}: {rec.get('title') or ''}")
+        parts.append((rec.get("abstract") or "(no abstract)")[:1500])
+        if dec:
+            for t in TIERS:
+                cells = [f"{c}: {''.join(LETTER.get(v) for v in dec['per_run'][c])}/{LETTER.get(ref.get(c))}"
+                         for c in CRITERIA[t]]
+                parts.append(f"{t}  " + "  ".join(cells))
+            parts.append(f"reference: {', '.join(f'{c}={LETTER.get(ref.get(c))}' for c in ALL_CRITERIA)}")
+            fl = _flags(dec, ref)
+            if fl:
+                parts.append("FLAGS: " + "; ".join(fl))
+            if extra and extra.get(rid):
+                parts.append(extra[rid])
+        else:
+            parts.append("(no model decision)")
+        parts.append("")
+    return "\n".join(parts)
+
+
+def call_agent(payload, model=AGENT_MODEL):
+    import anthropic
+    client = anthropic.Anthropic(max_retries=5)
+    with client.messages.stream(
+            model=model, max_tokens=16000,
+            system=[{"type": "text", "text": AGENT_SYSTEM, "cache_control": {"type": "ephemeral"}}],
+            messages=[{"role": "user", "content": payload}],
+            output_config={"effort": "high",
+                           "format": {"type": "json_schema", "schema": AGENT_SCHEMA}}) as s:
+        msg = s.get_final_message()
+    text = next((b.text for b in msg.content if b.type == "text"), "")
+    return json.loads(text), {k: getattr(msg.usage, k, 0) for k in ("input_tokens", "output_tokens")}
+
+
+def guard(guidance, max_chars=8000):
+    """Refuse guidance that is too long or restates the protocol."""
+    if len(guidance) > max_chars:
+        return f"guidance is {len(guidance):,} characters; the cap is {max_chars:,}"
+    crit = CRITERIA_FILE.read_text(encoding="utf-8")
+    sentences = [s.strip() for s in crit.replace("\n", " ").split(". ") if len(s.strip()) > 60]
+    hits = [s[:60] for s in sentences if s in guidance.replace("\n", " ")]
+    if hits:
+        return "guidance copies protocol sentences: " + " | ".join(hits[:3])
+    if not guidance.lstrip().startswith("## Guidance"):
+        return "guidance must start with '## Guidance'"
+    return None
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--start", required=True, help="prompt version to start from, e.g. v0")
+    ap.add_argument("--stage", default="abstract", choices=["abstract", "fulltext"])
+    ap.add_argument("--runs", type=int, default=5)
+    ap.add_argument("--max-iter", type=int, default=15)
+    ap.add_argument("--patience", type=int, default=5)
+    ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--effort", default="low")
+    ap.add_argument("--agent-model", default=AGENT_MODEL)
+    ap.add_argument("--batch", action="store_true")
+    ap.add_argument("--mock", action="store_true", help="no API: mock screener and mock agent")
+    a = ap.parse_args()
+
+    if a.stage == "fulltext":
+        from . import fulltext_screen as ft
+        stage = ft.TuningStage(a)
+    else:
+        stage = None
+    TUNING.mkdir(parents=True, exist_ok=True)
+    log_path = TUNING / "tuning_log.jsonl"
+    sample, reference = load_sample(), load_reference()
+    if not reference:
+        raise SystemExit("no labels_reference.csv yet; run adjudicate.py first")
+    seen_ids = {rid for rid, r in sample.items() if r["split"] == "tune_seen" and rid in reference}
+    dev_ids = {rid for rid, r in sample.items() if r["split"] == "tune_dev" and rid in reference}
+    print(f"tuning: {len(seen_ids)} seen records (shown to the agent), {len(dev_ids)} dev records "
+          f"(held out); start {a.start}, max {a.max_iter} rounds, patience {a.patience}")
+
+    version, best, since_best = a.start, None, 0
+    history = []
+    for it in range(1, a.max_iter + 1):
+        prompt = load_prompt(version)
+        if stage:
+            decisions = stage.screen_and_decide(prompt, sorted(seen_ids | dev_ids))
+        else:
+            pool = load_pool()
+            records = [pool[rid] for rid in sorted(seen_ids | dev_ids) if rid in pool]
+            store = screen(records, prompt, runs=a.runs, model=a.model, effort=a.effort,
+                           batch=a.batch, mock=a.mock, log=lambda s: print("   " + s))
+            decisions = load_decisions(store.dir)
+        dev = metrics(decisions, {r: reference[r] for r in dev_ids}, sample)
+        seen = metrics(decisions, {r: reference[r] for r in seen_ids}, sample)
+        key = (dev["lost_total"], -round(dev["mean_agreement"], 4))
+        improved = best is None or key < best["key"]
+        entry = {"iter": it, "version": version, "stage": a.stage,
+                 "dev": {"lost_total": dev["lost_total"], "lost_records": dev["record"]["lost_records"],
+                         "mean_agreement": dev["mean_agreement"]},
+                 "seen": {"lost_total": seen["lost_total"], "mean_agreement": seen["mean_agreement"]},
+                 "improved": improved,
+                 "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        history.append(entry)
+        with log_path.open("a") as f:
+            f.write(json.dumps(entry) + "\n")
+        print(f"round {it}: {version}  dev lost={dev['lost_total']} agreement={dev['mean_agreement']:.3f}"
+              f"  seen lost={seen['lost_total']} agreement={seen['mean_agreement']:.3f}"
+              f"{'  <- best' if improved else ''}")
+        if improved:
+            best, since_best = {"version": version, "key": key, "dev": entry["dev"], "iter": it}, 0
+        else:
+            since_best += 1
+        if since_best >= a.patience:
+            print(f"no dev improvement for {a.patience} rounds; stopping")
+            break
+        if it == a.max_iter:
+            print("reached --max-iter; stopping")
+            break
+
+        # ask the agent for a new Guidance block
+        pool = load_pool()
+        seen_records = [pool[rid] for rid in sorted(seen_ids) if rid in pool]
+        extra = stage.extra_for_agent(sorted(seen_ids)) if stage else None
+        payload = agent_payload(prompt, seen_records, decisions, reference, extra)
+        if a.mock:
+            answer = {"guidance": f"## Guidance\n\nMock guidance, round {it}: no real content.",
+                      "change_summary": "mock"}
+            usage = {}
+        else:
+            answer, usage = call_agent(payload, a.agent_model)
+            problem = guard(answer["guidance"])
+            if problem:
+                print(f"   agent output rejected ({problem}); asking once more")
+                answer, usage = call_agent(payload + f"\n\nYour previous answer was rejected: {problem}. "
+                                           "Return a shorter Guidance block that does not restate "
+                                           "the criteria.", a.agent_model)
+                problem = guard(answer["guidance"])
+                if problem:
+                    print(f"   rejected again ({problem}); stopping")
+                    break
+        (TUNING / f"iter_{it}_agent.json").write_text(json.dumps(
+            {"iter": it, "from": version, "payload_chars": len(payload), "usage": usage,
+             "answer": answer}, indent=1, ensure_ascii=False))
+        version = next_version()
+        write_prompt(version, answer["guidance"], parent=prompt["version"],
+                     note=f"round {it}: {answer['change_summary'][:200]}")
+        print(f"   wrote prompt {version}")
+
+    best_out = {**best, "key": list(best["key"]), "stage": a.stage,
+                "rounds": len(history), "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    (TUNING / f"best_{a.stage}.json").write_text(json.dumps(best_out, indent=1))
+    print(f"best prompt: {best['version']} (dev lost={best['dev']['lost_total']}, "
+          f"agreement={best['dev']['mean_agreement']:.3f}) -> tuning/best_{a.stage}.json\n"
+          f"next: python3 -m scripts.screening.evaluate --prompt {best['version']} --split test   (once)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
