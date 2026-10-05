@@ -45,25 +45,28 @@ SCHEMA = {
     "type": "object",
     "properties": {
         "ai_as_treatment": {"type": "string", "enum": YN},
-        "population": {"type": "string", "enum": [
-            "workers_professionals", "students_work_task", "students_coursework",
-            "patients_or_consumers", "no_humans", "other", "unclear"]},
         "work_outcome": {"type": "string", "enum": YN},
+        "per_person_or_team": {"type": "string", "enum": YN},
         "design": {"type": "string", "enum": [
             "rct_or_randomized", "lab_experiment", "field_experiment",
             "natural_or_quasi_experiment", "observational", "survey", "qualitative",
             "review_or_meta", "benchmark_or_model_evaluation", "theory_or_commentary",
             "other", "unclear"]},
         "n_participants": {"type": "integer"},
+        # recorded, not a criterion: who did the task
+        "participants": {"type": "string", "enum": [
+            "workers_professionals", "students", "online_or_crowd_participants",
+            "patients_or_consumers", "no_humans", "other", "unclear"]},
         "tier": {"type": "string", "enum": ["T1", "T2", "T3", "none", "unclear"]},
         "exclusion_code": {"type": "string", "enum": [
             "none", "E1_not_ai", "E2_no_human_work", "E10_ai_as_method",
-            "E3_no_work_outcome", "E4_no_empirics", "E13_no_comparison_design",
+            "E3_no_work_outcome", "E16_not_per_person_or_team", "E4_no_empirics",
+            "E13_no_comparison_design",
             "E14_no_measure", "E15_not_labour_outcome"]},
         "rationale": {"type": "string"},
     },
-    "required": ["ai_as_treatment", "population", "work_outcome", "design",
-                 "n_participants", "tier", "exclusion_code", "rationale"],
+    "required": ["ai_as_treatment", "work_outcome", "per_person_or_team", "design",
+                 "n_participants", "participants", "tier", "exclusion_code", "rationale"],
     "additionalProperties": False,
 }
 INSTRUCTION = (

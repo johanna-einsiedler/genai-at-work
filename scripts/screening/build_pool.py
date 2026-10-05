@@ -19,11 +19,23 @@ Steps:
   4. A record that only came in flagged, but now has an abstract, is re-run
      through the exact filter: it becomes verified or is dropped with the
      reason recorded. The filter is the same one every source used.
+  5. Records published in a journal on the predatory-journal list
+     (search/screening/predatory_journals.csv; its origin and retrieval date
+     are in predatory_journals.source.json) are removed before screening and
+     written to their own file. A record is removed if any of its versions
+     appeared in a listed journal. Journal names are compared after
+     normalization; entries the list marks as hijackers of a legitimate
+     journal are skipped, because the legitimate journal carries the same name.
+     The list gives names only, and some are shared with unrelated venues
+     ("Healthcare" is an MDPI journal and an Elsevier one), so matches checked
+     by hand and found to be a different venue are listed in
+     predatory_exceptions.csv and kept.
 
 Writes:
   search/screening/<tier>_pool.jsonl        one line per unique paper
   search/screening/<tier>_pool_dropped.jsonl flagged records that failed the
                                              filter once their abstract was found
+  search/screening/<tier>_pool_excluded.jsonl records in a listed predatory journal
   search/screening/manual_abstracts.csv     rows still needing an abstract
 """
 
@@ -58,6 +70,8 @@ RESULTS = ROOT / "search" / "results"
 OUT = ROOT / "search" / "screening"
 BACKFILL = OUT / "abstract_backfill.json"
 MANUAL = OUT / "manual_abstracts.csv"
+PREDATORY = OUT / "predatory_journals.csv"
+PREDATORY_EXCEPTIONS = OUT / "predatory_exceptions.csv"
 UA = USER_AGENT
 META = [r'<meta[^>]+name="citation_abstract"[^>]+content="([^"]{150,})"',
         r'<meta[^>]+name="dc\.description"[^>]+content="([^"]{150,})"',
@@ -81,6 +95,40 @@ def keys(r):
     if not ks:      # no DOI, and a title too short or not in Latin script to match on
         ks.append("id:" + str(r.get("id") or r.get("url") or r.get("title")))
     return ks
+
+
+def norm_journal(name):
+    """Journal name reduced to what should match across sources and lists."""
+    s = unicodedata.normalize("NFKD", html.unescape(name or "")).lower()
+    s = re.sub(r"\([^)]*\)", " ", s)             # acronyms and notes in parentheses
+    s = re.sub(r"[^a-z0-9]+", " ", s.replace("&", " and ")).strip()
+    return re.sub(r"^the ", "", s)
+
+
+def predatory_names():
+    """{normalized name: name as listed} for the predatory-journal list, if present."""
+    if not PREDATORY.exists():
+        return {}
+    out = {}
+    for row in csv.reader(PREDATORY.open(encoding="utf-8")):
+        name = row[-1].strip() if row else ""
+        # A hijacker trades under a legitimate journal's name; a name match would
+        # remove the legitimate journal, so those entries cannot be used.
+        if name and "hijack" not in name.lower() and norm_journal(name):
+            out.setdefault(norm_journal(name), name)
+    return out
+
+
+def predatory_exceptions():
+    """Hand-checked name matches that are a different venue from the listed journal.
+
+    Each row names the journal as normalized and either a DOI prefix (every record
+    of that venue) or one record id (a record without a DOI).
+    """
+    if not PREDATORY_EXCEPTIONS.exists():
+        return []
+    return [(norm_journal(r["journal_as_listed"]), r["doi_prefix"].strip().lower(),
+             r["record_id"].strip()) for r in csv.DictReader(PREDATORY_EXCEPTIONS.open())]
 
 
 def sources_for(variant):
@@ -272,9 +320,11 @@ def main() -> int:
             "abstract_source": "search" if rep.get("abstract") else None,
             "date": rep.get("date") or rep.get("published"),
             "doi": dois[0] if dois else None,
+            "dois": dois,
             "arxiv_id": next((r.get("arxiv_id") for _, _, r in members if r.get("arxiv_id")), None),
             "url": rep.get("url"),
             "venue": rep.get("venue"),
+            "venues": sorted({r["venue"] for _, _, r in members if r.get("venue")}),
             "authors": rep.get("authors") or [],
             "doc_types": sorted({str(r["type"]) for _, _, r in members if r.get("type")}),
             "sources": sorted({s for s, _, _ in members}),
@@ -323,6 +373,29 @@ def main() -> int:
                 continue
         kept.append(e)
 
+    # 5. remove records published in a journal on the predatory-journal list
+    listed, excluded = predatory_names(), []
+    exceptions = predatory_exceptions()
+
+    def other_venue(e, name):
+        return any(j == name and ((pre and any(d.startswith(pre) for d in e["dois"]))
+                                  or rid == e["record_id"]) for j, pre, rid in exceptions)
+
+    if listed:
+        screened = []
+        for e in kept:
+            hit = next((listed[n] for n in map(norm_journal, e["venues"])
+                        if n in listed and not other_venue(e, n)), None)
+            if hit:
+                excluded.append(dict(e, exclude_reason="journal on the predatory-journal "
+                                     f"list: {hit}"))
+            else:
+                screened.append(e)
+        kept = screened
+    with (OUT / f"{tier}_pool_excluded.jsonl").open("w") as f:
+        for e in excluded:
+            f.write(json.dumps(e, ensure_ascii=False) + "\n")
+
     missing = [e for e in kept if not e["abstract"]]
     for e in kept:
         e["needs_manual_abstract"] = not e["abstract"]
@@ -356,6 +429,8 @@ def main() -> int:
     print(f"{a.variant}: {len(rows):,} records from {len({r[0] for r in rows})} sources "
           f"-> {len(clusters):,} unique papers")
     print(f"   dropped after abstract backfill (failed exact filter): {len(dropped):,}")
+    print(f"   removed, journal on the predatory-journal list: {len(excluded):,}"
+          + ("" if listed else f"   (no list at {PREDATORY.relative_to(ROOT)}; step skipped)"))
     print(f"   pool: {len(kept):,}   abstracts by source: {src}")
     print(f"   still without an abstract: {len(missing):,} -> {MANUAL.relative_to(ROOT)}")
     print(f"   wrote {(OUT / f'{tier}_pool.jsonl').relative_to(ROOT)}")

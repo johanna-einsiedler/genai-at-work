@@ -8,8 +8,8 @@ produce the reading lists.
 
 Decision rule, per run (fixed, and the thing to report in the methods section):
   T1 candidate  <=>  ai_as_treatment in {yes, unclear}
-                 AND population in {workers_professionals, students_work_task, unclear}
                  AND work_outcome in {yes, unclear}
+                 AND per_person_or_team in {yes, unclear}
                  AND design in {rct_or_randomized, lab_experiment, field_experiment,
                                 natural_or_quasi_experiment, unclear}
 Across a record's runs:
@@ -34,14 +34,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCREEN = ROOT / "search" / "screening"
-OK_POP = {"workers_professionals", "students_work_task", "unclear"}
 OK_DESIGN = {"rct_or_randomized", "lab_experiment", "field_experiment",
              "natural_or_quasi_experiment", "unclear"}
 
 
 def candidate(a):
-    return (a["ai_as_treatment"] in ("yes", "unclear") and a["population"] in OK_POP
-            and a["work_outcome"] in ("yes", "unclear") and a["design"] in OK_DESIGN)
+    ok = ("yes", "unclear")
+    return (a["ai_as_treatment"] in ok and a["work_outcome"] in ok
+            and a["per_person_or_team"] in ok and a["design"] in OK_DESIGN)
 
 
 def run_dir(tier, which):

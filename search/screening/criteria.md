@@ -37,22 +37,29 @@ support agents resolve per hour is T1.
    the researchers' method (screening studies, annotating data, simulating participants,
    extracting information), or when AI is evaluated on its own with no humans using it —
    benchmarks, "LLM vs physicians" accuracy comparisons, model-performance papers.
-2. **A working population.** The people are workers, professionals, freelancers,
-   employees, clinicians, developers, consultants, or teams doing their work; or
-   students doing a task that stands in for professional work (law students drafting
-   a legal memo, for instance). **Not** met for patients, consumers, members of the
-   public using AI for themselves, or students whose outcome is learning, grades or
-   course performance.
-3. **A work outcome.** The outcome is performance on work: productivity, time,
-   throughput, output quality, accuracy on a work task, creativity or novelty of work
-   output, errors. Well-being, attitudes, trust, adoption intentions or perceptions
-   alone do **not** meet this.
+2. **A work outcome.** The outcome is performance on a work task: productivity, time,
+   throughput, output quality, accuracy, creativity or novelty of the work produced,
+   errors. What matters is the task, not who performs it: students or online
+   participants doing a task that stands in for professional work (law students
+   drafting a legal memo, for instance) meet this. **Not** met when the outcome is
+   learning, grades or course performance; a patient's health or a consumer's
+   experience; or well-being, attitudes, trust, adoption intentions or perceptions
+   alone.
+3. **Measured per person or team.** The outcome is observed for the individual people
+   or teams doing the task, so that those using AI can be compared with those who are
+   not. **Not** met when the outcome exists only as an aggregate for firms,
+   occupations, industries, regions or markets.
 4. **An experimental or quasi-experimental design** with a comparison: RCT, lab or field
    experiment, randomized assignment, or a natural or quasi-experiment (see T1 above).
    Surveys, qualitative studies, case studies, reviews, meta-analyses, theory,
    commentary and descriptive studies do **not** meet this.
 5. **Sample size.** Report the analytic sample of human participants if the abstract
    states it (−1 if not stated). The ≥100 rule is applied afterwards, not by you.
+
+Also record **who the participants are**: workers or professionals, students, online
+or crowd participants, patients or consumers, or other. This is not a criterion and
+excludes nothing; it is recorded so that results can be reported separately for
+working professionals.
 
 A paper is a T1 candidate when criteria 1–4 are met or unclear. A paper that fails T1
 but fits T2 or T3 is **routed**, not excluded — say which tier it fits. The tiers are
@@ -113,7 +120,8 @@ Simulations and forecasts with no data, and commentary, are excluded.
 | `E1_not_ai` | no generative AI (or AI is only mentioned) |
 | `E2_no_human_work` | AI evaluated on its own; no humans using it |
 | `E10_ai_as_method` | AI is the researchers' tool, not the treatment |
-| `E3_no_work_outcome` | population or outcome is not work performance (patients, consumers, learning outcomes, attitudes only) |
+| `E3_no_work_outcome` | outcome is not performance on a work task (learning outcomes, patient or consumer outcomes, attitudes only) |
+| `E16_not_per_person_or_team` | work outcome measured only for firms, occupations, industries or markets — route to T3 if it fits |
 | `E4_no_empirics` | review, meta-analysis, theory, commentary, protocol without results |
 | `E13_no_comparison_design` | empirical but not experimental or quasi-experimental (survey, qualitative, descriptive) — route to T2/T3 if it fits |
 | `E14_no_measure` | T2 only: discusses exposure or automation without constructing or applying a measure |

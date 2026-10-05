@@ -103,6 +103,8 @@ def sources_table(blocks, variant="T1.primary"):
     pool_file = POOL / f"{tier}_pool.jsonl"
     pool = [json.loads(line) for line in pool_file.open()]
     dropped = sum(1 for _ in (POOL / f"{tier}_pool_dropped.jsonl").open())
+    ex_file = POOL / f"{tier}_pool_excluded.jsonl"      # journal on the predatory list
+    excluded = [json.loads(line) for line in ex_file.open()] if ex_file.exists() else []
     body, total, run_dates, newest = [], 0, [], 0.0
     for group, rows in SOURCES:
         body.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{group}}}}} \\\\")
@@ -126,15 +128,17 @@ def sources_table(blocks, variant="T1.primary"):
         print("WARNING: a result file is newer than the pool; rebuild it first "
               "(scripts.screening.build_pool), or the last column is out of date",
               file=sys.stderr)
-    filled = sum(1 for p in pool if p["abstract_source"] not in ("search", None)) + dropped
+    filled = sum(1 for p in pool + excluded
+                 if p["abstract_source"] not in ("search", None)) + dropped
     missing = sum(1 for p in pool if not p["abstract"])
     fz = frozen_entry(variant, blocks)
     window = (f"{_long_date(fz['window'][0])} to {_long_date(fz['window'][1])}" if fz
               else "not yet frozen")
     tail = [("All sources, before de-duplication", total),
-            ("Unique records", len(pool) + dropped),
+            ("Unique records", len(pool) + dropped + len(excluded)),
             ("\\quad missing abstracts filled in", filled),
-            ("\\quad of which then failed the search terms and were dropped", dropped),
+            ("\\quad removed: failed the search terms once the abstract was filled in", dropped),
+            ("\\quad removed: journal on the predatory-journal list", len(excluded)),
             ("Records for screening", len(pool)),
             ("\\quad of which still without an abstract", missing)]
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{4.6cm}"
