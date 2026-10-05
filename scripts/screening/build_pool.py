@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Merge one tier's search results across all sources into the screening pool.
 
-    python3 -m scripts.screening.build_pool --variant T1.primary
     python3 -m scripts.screening.build_pool --variant T1.primary --backfill
+    python3 -m scripts.screening.build_pool --variants T1.primary,T2.primary,T3.primary --backfill
 
 Steps:
   1. Load the latest result file per source for the variant (records the local
@@ -31,8 +31,18 @@ Steps:
      by hand and found to be a different venue are listed in
      predatory_exceptions.csv and kept.
 
+With --variants the three tier searches are merged into ONE pool: the same
+paper retrieved by two tiers is one record, carrying `retrieved_by` (the tiers
+whose search found it) and `matched` per tier. Record ids are kept stable
+across rebuilds by reusing the id an existing pool file already gave a paper,
+because the label sheets, the manual abstract sheet and the Zotero exports all
+refer to them.
+
 Writes:
-  search/screening/<tier>_pool.jsonl        one line per unique paper
+  search/screening/pool.jsonl                the merged pool (--variants), one line per paper
+  search/screening/pool_dropped.jsonl        papers dropped from every tier they were in
+  search/screening/pool_excluded.jsonl       papers in a listed predatory journal
+  search/screening/<tier>_pool.jsonl        per-tier view (flat schema), one line per unique paper
   search/screening/<tier>_pool_dropped.jsonl flagged records that failed the
                                              filter once their abstract was found
   search/screening/<tier>_pool_excluded.jsonl records in a listed predatory journal
@@ -253,30 +263,59 @@ def backfill(dois, cache, log=print):
 
 # --------------------------------------------------------------------- main
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--variant", default="T1.primary")
-    ap.add_argument("--backfill", action="store_true",
-                    help="fetch missing abstracts (Crossref, then landing page); cached")
-    a = ap.parse_args()
-    tier = a.variant.split(".")[0]
-    OUT.mkdir(parents=True, exist_ok=True)
+POOL_FILES = ("pool.jsonl", "pool_dropped.jsonl", "pool_excluded.jsonl",
+              "T1_pool.jsonl", "T2_pool.jsonl", "T3_pool.jsonl",
+              "T1_pool_dropped.jsonl", "T2_pool_dropped.jsonl", "T3_pool_dropped.jsonl",
+              "T1_pool_excluded.jsonl", "T2_pool_excluded.jsonl", "T3_pool_excluded.jsonl")
 
-    # 1. load
-    rows = []
-    for s in sources_for(a.variant):
-        f = latest(s, a.variant)
-        if not f:
+
+def prior_ids():
+    """{key: record_id} from every pool file already on disk, so ids stay stable."""
+    out = {}
+    for name in POOL_FILES:
+        f = OUT / name
+        if not f.exists():
             continue
-        d = json.load(open(f))
-        rows += [(s, True, r) for r in d["records"]]
-        rows += [(s, False, r) for r in d.get("unverified", [])]
-    if not rows:
-        print(f"no result files for {a.variant} in {RESULTS}", file=sys.stderr)
-        return 1
+        for line in f.open(encoding="utf-8"):
+            e = json.loads(line)
+            for k in keys(e):
+                out.setdefault(k, e["record_id"])
+            for d in e.get("dois") or []:
+                out.setdefault("doi:" + d.lower(), e["record_id"])
+    return out
 
-    # 2. de-duplicate
+
+def record_id(members, prior):
+    """The id an earlier pool gave any version of this paper, else sha1 of the best key."""
+    ks = sorted({k for _, _, r, _ in members for k in keys(r)})
+    seen = sorted({prior[k] for k in ks if k in prior})
+    if seen:
+        return seen[0], seen[1:], True
+    best = next((k for k in ks if k.startswith("doi:")), None) or \
+        next((k for k in ks if k.startswith("arxiv:")), None) or ks[0]
+    return hashlib.sha1(best.encode()).hexdigest()[:12], [], False
+
+
+def load_rows(variants):
+    rows, windows = [], {}
+    for v in variants:
+        tier = v.split(".")[0]
+        for s in sources_for(v):
+            f = latest(s, v)
+            if not f:
+                continue
+            d = json.load(open(f))
+            windows[f"{s}/{v}"] = tuple(d.get("window") or ())
+            rows += [(s, True, r, tier) for r in d["records"]]
+            rows += [(s, False, r, tier) for r in d.get("unverified", [])]
+    if len(set(windows.values())) > 1:
+        print("WARNING: the result files do not share one search window:", file=sys.stderr)
+        for k, w in sorted(windows.items()):
+            print(f"   {k:<28} {w}", file=sys.stderr)
+    return rows
+
+
+def cluster(rows):
     parent = {}
 
     def find(x):
@@ -285,12 +324,64 @@ def main() -> int:
             x = parent[x]
         return x
 
-    for i, (_, _, r) in enumerate(rows):
+    for i, (_, _, r, _) in enumerate(rows):
         for k in keys(r):
             parent[find(f"#{i}")] = find(k)
     clusters = {}
     for i, row in enumerate(rows):
         clusters.setdefault(find(f"#{i}"), []).append(row)
+    return clusters
+
+
+def projection(e, tier):
+    """The flat, single-tier view of a merged entry (what the per-tier files hold)."""
+    return dict(e, sources=e["sources_by_tier"].get(tier, []),
+                verified_by_filter=e["verified_by_filter"].get(tier, False),
+                matched=e["matched"].get(tier))
+
+
+def write_manual_sheet(missing, cache):
+    """One sheet for all tiers; a row typed by hand is never dropped."""
+    prior = {m["record_id"]: m for m in csv.DictReader(MANUAL.open())} if MANUAL.exists() else {}
+    rows = {}
+    for e in sorted(missing, key=lambda e: e["title"] or ""):
+        link = f"https://doi.org/{e['doi']}" if e["doi"] else (e["url"] or "")
+        why = "; ".join((cache.get(e["doi"]) or {}).get("status", [])) if e["doi"] else "no DOI"
+        rows[e["record_id"]] = {"record_id": e["record_id"],
+                                "tier": "|".join(e["retrieved_by"]), "title": e["title"],
+                                "link": link, "why_missing": why,
+                                "abstract": (prior.get(e["record_id"]) or {}).get("abstract", "")}
+    for rid, m in prior.items():
+        if rid not in rows and (m.get("abstract") or "").strip():
+            rows[rid] = m
+    with MANUAL.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["record_id", "tier", "title", "link", "why_missing",
+                                          "abstract"])
+        w.writeheader()
+        w.writerows(rows.values())
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--variant", help="one tier's search, e.g. T1.primary (per-tier files only)")
+    g.add_argument("--variants", help="comma-separated, e.g. T1.primary,T2.primary,T3.primary "
+                                      "(merged pool plus per-tier files)")
+    ap.add_argument("--backfill", action="store_true",
+                    help="fetch missing abstracts (Crossref, then landing page); cached")
+    a = ap.parse_args()
+    variants = [v.strip() for v in (a.variants or a.variant or "T1.primary").split(",")]
+    merged = bool(a.variants)
+    tiers = [v.split(".")[0] for v in variants]
+    OUT.mkdir(parents=True, exist_ok=True)
+
+    # 1. load, 2. de-duplicate (across tiers too)
+    rows = load_rows(variants)
+    if not rows:
+        print(f"no result files for {variants} in {RESULTS}", file=sys.stderr)
+        return 1
+    clusters = cluster(rows)
 
     # 3. abstracts
     cache = json.loads(BACKFILL.read_text()) if BACKFILL.exists() else {}
@@ -299,20 +390,16 @@ def main() -> int:
         for m in csv.DictReader(MANUAL.open()):
             if (m.get("abstract") or "").strip():
                 manual[m["record_id"]] = m["abstract"].strip()
-
-    def record_id(members):
-        ks = sorted({k for _, _, r in members for k in keys(r)})
-        best = next((k for k in ks if k.startswith("doi:")), None) or \
-            next((k for k in ks if k.startswith("arxiv:")), None) or ks[0]
-        return hashlib.sha1(best.encode()).hexdigest()[:12]
+    prior = prior_ids()
 
     pool, need = [], []
     for members in clusters.values():
-        with_abs = [r for _, _, r in members if r.get("abstract")]
+        with_abs = [r for _, _, r, _ in members if r.get("abstract")]
         rep = dict(max(with_abs or [m[2] for m in members],
                        key=lambda r: len(r.get("abstract") or "")))
-        rid = record_id(members)
-        dois = sorted({(r.get("doi") or "").lower() for _, _, r in members if r.get("doi")})
+        rid, other_ids, reused = record_id(members, prior)
+        dois = sorted({(r.get("doi") or "").lower() for _, _, r, _ in members if r.get("doi")})
+        here = sorted({t for _, _, _, t in members})
         entry = {
             "record_id": rid,
             "title": rep.get("title"),
@@ -321,18 +408,24 @@ def main() -> int:
             "date": rep.get("date") or rep.get("published"),
             "doi": dois[0] if dois else None,
             "dois": dois,
-            "arxiv_id": next((r.get("arxiv_id") for _, _, r in members if r.get("arxiv_id")), None),
+            "arxiv_id": next((r.get("arxiv_id") for _, _, r, _ in members if r.get("arxiv_id")),
+                             None),
             "url": rep.get("url"),
             "venue": rep.get("venue"),
-            "venues": sorted({r["venue"] for _, _, r in members if r.get("venue")}),
+            "venues": sorted({r["venue"] for _, _, r, _ in members if r.get("venue")}),
             "authors": rep.get("authors") or [],
-            "doc_types": sorted({str(r["type"]) for _, _, r in members if r.get("type")}),
-            "sources": sorted({s for s, _, _ in members}),
-            "verified_by_filter": any(v for _, v, _ in members),
+            "doc_types": sorted({str(r["type"]) for _, _, r, _ in members if r.get("type")}),
+            "sources": sorted({s for s, _, _, _ in members}),
+            "sources_by_tier": {t: sorted({s for s, _, _, tt in members if tt == t}) for t in here},
+            "retrieved_by": here,
+            "verified_by_filter": {t: any(v for _, v, _, tt in members if tt == t) for t in here},
             # which terms matched in each row, from a version the filter verified
-            "matched": next((r["matched"] for _, v, r in members if v and r.get("matched")),
-                            None),
+            "matched": {t: next((r["matched"] for _, v, r, tt in members
+                                 if tt == t and v and r.get("matched")), None) for t in here},
+            "merged_ids": other_ids,
+            "dropped_tiers": {},
         }
+        entry["_reused"] = reused
         if not entry["abstract"]:
             need.append(entry)
         pool.append(entry)
@@ -341,6 +434,7 @@ def main() -> int:
         dois = [e["doi"] for e in need if e["doi"]]
         print(f"backfilling abstracts for {len(dois)} DOIs (cached where known)")
         cache = backfill(dois, cache)
+
     def apply(e):
         tkey = "title:" + norm_title(e.get("title"))
         if e["record_id"] in manual:
@@ -361,20 +455,26 @@ def main() -> int:
         for e in still:
             apply(e)
 
-    # 4. re-filter records that entered flagged but now have an abstract
-    groups = variant_groups(a.variant, load_blocks())
+    # 4. re-filter, per tier, records that entered flagged but now have an abstract
+    blocks = load_blocks()
+    groups = {v.split(".")[0]: variant_groups(v, blocks) for v in variants}
     kept, dropped = [], []
     for e in pool:
-        if not e["verified_by_filter"] and e["abstract"]:
-            ok = refine([e], groups)[0]
-            if ok:
-                e["verified_by_filter"] = True
-                e["matched"] = ok[0]["matched"]
-            else:
-                dropped.append(dict(e, drop_reason="failed the exact filter once its "
-                                    f"abstract was found ({e['abstract_source']})"))
-                continue
-        kept.append(e)
+        for t in list(e["retrieved_by"]):
+            if not e["verified_by_filter"][t] and e["abstract"]:
+                ok = refine([e], groups[t])[0]
+                if ok:
+                    e["verified_by_filter"][t] = True
+                    e["matched"][t] = ok[0]["matched"]
+                else:
+                    e["dropped_tiers"][t] = ("failed the exact filter once its abstract was "
+                                             f"found ({e['abstract_source']})")
+                    e["retrieved_by"].remove(t)
+        if e["retrieved_by"]:
+            kept.append(e)
+        else:
+            dropped.append(dict(e, drop_reason="failed the exact filter of every tier that "
+                                               f"retrieved it ({e['abstract_source']})"))
 
     # 5. remove records published in a journal on the predatory-journal list
     listed, excluded = predatory_names(), []
@@ -395,48 +495,50 @@ def main() -> int:
             else:
                 screened.append(e)
         kept = screened
-    with (OUT / f"{tier}_pool_excluded.jsonl").open("w") as f:
-        for e in excluded:
-            f.write(json.dumps(e, ensure_ascii=False) + "\n")
 
     missing = [e for e in kept if not e["abstract"]]
     for e in kept:
         e["needs_manual_abstract"] = not e["abstract"]
 
-    with (OUT / f"{tier}_pool.jsonl").open("w") as f:
-        for e in sorted(kept, key=lambda e: e["record_id"]):
-            f.write(json.dumps(e, ensure_ascii=False) + "\n")
-    with (OUT / f"{tier}_pool_dropped.jsonl").open("w") as f:
-        for e in dropped:
-            f.write(json.dumps(e, ensure_ascii=False) + "\n")
+    def dump(path, entries, key=lambda e: e["record_id"]):
+        with path.open("w", encoding="utf-8") as f:
+            for e in sorted(entries, key=key):
+                f.write(json.dumps({k: v for k, v in e.items() if not k.startswith("_")},
+                                   ensure_ascii=False) + "\n")
 
-    # Manual sheet: keep whatever a person already typed.
-    prior = {}
-    if MANUAL.exists():
-        prior = {m["record_id"]: m for m in csv.DictReader(MANUAL.open())}
-    with MANUAL.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["record_id", "tier", "title", "link", "why_missing",
-                                          "abstract"])
-        w.writeheader()
-        for e in sorted(missing, key=lambda e: e["title"] or ""):
-            link = f"https://doi.org/{e['doi']}" if e["doi"] else (e["url"] or "")
-            why = "; ".join((cache.get(e["doi"]) or {}).get("status", [])) if e["doi"] \
-                else "no DOI"
-            w.writerow({"record_id": e["record_id"], "tier": tier, "title": e["title"],
-                        "link": link, "why_missing": why,
-                        "abstract": (prior.get(e["record_id"]) or {}).get("abstract", "")})
+    if merged:
+        dump(OUT / "pool.jsonl", kept)
+        dump(OUT / "pool_dropped.jsonl", dropped)
+        dump(OUT / "pool_excluded.jsonl", excluded)
+    for t in tiers:
+        dump(OUT / f"{t}_pool.jsonl", [projection(e, t) for e in kept if t in e["retrieved_by"]])
+        dump(OUT / f"{t}_pool_dropped.jsonl",
+             [dict(projection(e, t), drop_reason=e["dropped_tiers"][t])
+              for e in kept + dropped + excluded if t in e["dropped_tiers"]])
+        dump(OUT / f"{t}_pool_excluded.jsonl",
+             [projection(e, t) for e in excluded if t in e["retrieved_by"]])
+    write_manual_sheet(missing, cache)
 
     src = {}
     for e in kept:
         src[e["abstract_source"] or "none"] = src.get(e["abstract_source"] or "none", 0) + 1
-    print(f"{a.variant}: {len(rows):,} records from {len({r[0] for r in rows})} sources "
-          f"-> {len(clusters):,} unique papers")
-    print(f"   dropped after abstract backfill (failed exact filter): {len(dropped):,}")
+    print(f"{', '.join(variants)}: {len(rows):,} records from "
+          f"{len({r[0] for r in rows})} sources -> {len(clusters):,} unique papers")
+    print(f"   dropped after abstract backfill (failed the exact filter): {len(dropped):,} papers"
+          + (f"; dropped from one tier only: "
+             f"{sum(1 for e in kept if e['dropped_tiers']):,}" if merged else ""))
     print(f"   removed, journal on the predatory-journal list: {len(excluded):,}"
           + ("" if listed else f"   (no list at {PREDATORY.relative_to(ROOT)}; step skipped)"))
     print(f"   pool: {len(kept):,}   abstracts by source: {src}")
+    if merged:
+        by = {t: sum(1 for e in kept if t in e["retrieved_by"]) for t in tiers}
+        only = {t: sum(1 for e in kept if e["retrieved_by"] == [t]) for t in tiers}
+        print(f"   by tier: {by}   only that tier: {only}")
+        print(f"   record ids reused from earlier pool files: "
+              f"{sum(1 for e in kept if e['_reused']):,} of {len(kept):,}")
     print(f"   still without an abstract: {len(missing):,} -> {MANUAL.relative_to(ROOT)}")
-    print(f"   wrote {(OUT / f'{tier}_pool.jsonl').relative_to(ROOT)}")
+    print(f"   wrote {(OUT / 'pool.jsonl').relative_to(ROOT) if merged else ''} "
+          f"{' '.join(f'{t}_pool.jsonl' for t in tiers)}")
     return 0
 
 

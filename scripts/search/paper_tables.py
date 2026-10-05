@@ -7,8 +7,8 @@ The paper's Table of terms and its appendix of full strings are generated from
 scripts/search/blocks.json, and its table of sources from the result files and
 the screening pool, so what the paper reports is what the code ran. Run this
 after any change to the terms or any new search run; it rewrites only those
-blocks (found by \\label{tab:terms}, \\label{tab:sources} and
-\\label{app:strings}) and leaves the prose alone.
+blocks (found by \\label{tab:terms}, \\label{tab:sources_<tier>} for each tier
+whose pool exists, and \\label{app:strings}) and leaves the prose alone.
 """
 
 import argparse
@@ -97,7 +97,7 @@ def _long_date(iso):
     return f"{d.day} {d.strftime('%B %Y')}"
 
 
-def sources_table(blocks, variant="T1.primary"):
+def sources_table(blocks, variant="T1.primary", label="tab:sources"):
     """Per-source counts for one tier, from the latest result files and the pool."""
     tier = variant.split(".")[0]
     pool_file = POOL / f"{tier}_pool.jsonl"
@@ -149,7 +149,7 @@ def sources_table(blocks, variant="T1.primary"):
             "source returned without an abstract, so the match is the source's own and "
             "is verified once the abstract is filled in. \\emph{Only here} counts records "
             "for screening that no other source returned. \\emph{Full series}: every paper "
-            "issued since 2022.}\\label{tab:sources}\\\\\n"
+            f"issued since 2022.}}\\label{{{label}}}\\\\\n"
             "\\toprule\nSource & Access & Records & No abstract & Only here \\\\\n\\midrule\n\\endfirsthead\n"
             "\\toprule\nSource & Access & Records & No abstract & Only here \\\\\n\\midrule\n\\endhead\n"
             + "\n".join(body) + "\n\\midrule\n"
@@ -185,11 +185,17 @@ def main() -> int:
     e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
     t = t[:s] + terms_table(blocks) + t[e:]
 
-    if "\\label{tab:sources}" in t:
-        lab = t.index("\\label{tab:sources}")
+    for variant, tier in TIERS:
+        label = f"\\label{{tab:sources_{tier}}}"
+        if label not in t:
+            continue
+        if not (POOL / f"{tier}_pool.jsonl").exists():
+            print(f"no {tier} pool yet; leaving {label} as it is", file=sys.stderr)
+            continue
+        lab = t.index(label)
         s = t.rindex("\\begin{longtable}", 0, lab)
         e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
-        t = t[:s] + sources_table(blocks) + t[e:]
+        t = t[:s] + sources_table(blocks, variant, f"tab:sources_{tier}") + t[e:]
 
     s = t.index("\\section{Search strings}")
     e = t.index("\\end{document}")

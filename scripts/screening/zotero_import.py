@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Bring the PDFs Zotero retrieved back into the pipeline, with page-marked text.
+
+    python3 -m scripts.screening.zotero_import --csv ~/Downloads/zotero.csv [--link] [--force]
+    python3 -m scripts.screening.zotero_import --scan            # PDFs dropped by hand into pdf/
+
+The round trip: export_bibtex.py writes a .bib whose entries carry a tag
+rid:<record_id>; Zotero imports it, "Find Available PDF" fetches what it can,
+and File > Export Library as CSV gives one row per item with the tag in
+"Manual Tags" and the stored file path in "File Attachments". This script maps
+each row back to its pool record by that tag (falling back to DOI, arXiv id or
+normalised title if the tag was lost), copies the PDF to
+search/fulltext/pdf/<rid>.pdf and extracts its text with "=== PAGE n ===" markers
+to search/fulltext/txt/<rid>.txt — the same layout the quote checker expects.
+
+Writes search/fulltext/status.csv (one row per record seen) and
+search/fulltext/missing_pdf.csv (records of the requested set without a PDF,
+for hand retrieval).
+"""
+
+import argparse
+import re
+import shutil
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.screening"
+
+from .common import SCREEN, load_pool, read_csv, write_csv  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+FULL = ROOT / "search" / "fulltext"
+PDF, TXT = FULL / "pdf", FULL / "txt"
+STATUS_COLS = ["rid", "pdf_found", "pdf_path", "pages", "chars", "chars_per_page", "text_ok",
+               "zotero_key", "match", "note", "at"]
+
+
+def norm_title(t):
+    import unicodedata
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", t or "").lower())[:90]
+
+
+def norm_doi(d):
+    d = (d or "").strip().lower()
+    return re.sub(r"^https?://(dx\.)?doi\.org/", "", d) or None
+
+
+def page_text(pdf_path):
+    """Text with '=== PAGE n ===' markers, as scripts/build_workspaces.py writes it."""
+    from pypdf import PdfReader
+    reader = PdfReader(str(pdf_path))
+    out = []
+    for i, page in enumerate(reader.pages, start=1):
+        out.append(f"\n=== PAGE {i} ===\n")
+        out.append(page.extract_text() or "")
+    return "".join(out), len(reader.pages)
+
+
+def rids_from_tags(row):
+    tags = (row.get("Manual Tags") or "") + ";" + (row.get("Automatic Tags") or "")
+    return [t.strip()[4:] for t in tags.split(";") if t.strip().startswith("rid:")]
+
+
+def index_pool(pool):
+    by_doi, by_arxiv, by_title = {}, {}, {}
+    for rid, e in pool.items():
+        for d in (e.get("dois") or ([e["doi"]] if e.get("doi") else [])):
+            by_doi[norm_doi(d)] = rid
+        if e.get("arxiv_id"):
+            by_arxiv[re.sub(r"v\d+$", "", str(e["arxiv_id"]).lower())] = rid
+        t = norm_title(e.get("title"))
+        if len(t) > 20:
+            by_title[t] = rid
+    return by_doi, by_arxiv, by_title
+
+
+def match_row(row, idx):
+    """(record_id, how) for a Zotero CSV row."""
+    rids = rids_from_tags(row)
+    if rids:
+        return rids[0], "tag"
+    by_doi, by_arxiv, by_title = idx
+    d = norm_doi(row.get("DOI"))
+    if d and d in by_doi:
+        return by_doi[d], "doi"
+    m = re.search(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", row.get("Url") or "")
+    if m and m.group(1) in by_arxiv:
+        return by_arxiv[m.group(1)], "arxiv"
+    t = norm_title(row.get("Title"))
+    if t in by_title:
+        return by_title[t], "title"
+    return None, None
+
+
+def attachments(row):
+    paths = [Path(p.strip()) for p in (row.get("File Attachments") or "").split(";") if p.strip()]
+    pdfs = [p for p in paths if p.suffix.lower() == ".pdf" and p.exists()]
+    return sorted(pdfs, key=lambda p: -p.stat().st_size)
+
+
+def place(src, rid, link, force):
+    dst = PDF / f"{rid}.pdf"
+    if dst.exists() and not force:
+        return dst, False
+    if dst.exists() or dst.is_symlink():
+        dst.unlink()
+    if link:
+        dst.symlink_to(src.resolve())
+    else:
+        shutil.copy2(src, dst)
+    return dst, True
+
+
+def extract(rid, force):
+    pdf, txt = PDF / f"{rid}.pdf", TXT / f"{rid}.txt"
+    if txt.exists() and not force:
+        text = txt.read_text(encoding="utf-8", errors="replace")
+        return text.count("=== PAGE "), len(text), ""
+    try:
+        text, pages = page_text(pdf)
+    except Exception as e:  # noqa: BLE001 — encrypted or broken PDFs are reported, not fatal
+        return 0, 0, f"{type(e).__name__}: {e}"[:120]
+    txt.write_text(text, encoding="utf-8")
+    return pages, len(text), ""
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--csv", help="Zotero CSV export")
+    ap.add_argument("--scan", action="store_true", help="only pick up PDFs already in pdf/")
+    ap.add_argument("--pool", help="pool file (default: pool.jsonl, else T1_pool.jsonl)")
+    ap.add_argument("--set", default=str(SCREEN / "fulltext_set.csv"),
+                    help="CSV with a record_id column: the records that need full text")
+    ap.add_argument("--link", action="store_true", help="symlink into Zotero storage instead of copying")
+    ap.add_argument("--force", action="store_true", help="re-copy and re-extract")
+    a = ap.parse_args()
+    if not a.csv and not a.scan:
+        ap.error("give --csv <zotero export> or --scan")
+    PDF.mkdir(parents=True, exist_ok=True)
+    TXT.mkdir(parents=True, exist_ok=True)
+    pool = load_pool(a.pool)
+    idx = index_pool(pool)
+    status = {r["rid"]: r for r in read_csv(FULL / "status.csv")} if (FULL / "status.csv").exists() else {}
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    unmatched, no_file = [], 0
+    if a.csv:
+        for row in read_csv(a.csv):
+            rid, how = match_row(row, idx)
+            if not rid or rid not in pool:
+                unmatched.append(row.get("Title", "")[:80])
+                continue
+            pdfs = attachments(row)
+            if not pdfs:
+                no_file += 1
+                status.setdefault(rid, {"rid": rid})
+                status[rid].update(pdf_found=0, zotero_key=row.get("Key", ""), match=how,
+                                   note="no PDF attached in Zotero", at=now)
+                continue
+            dst, _ = place(pdfs[0], rid, a.link, a.force)
+            pages, chars, note = extract(rid, a.force)
+            status[rid] = {"rid": rid, "pdf_found": 1, "pdf_path": str(dst.relative_to(ROOT)),
+                           "pages": pages, "chars": chars,
+                           "chars_per_page": round(chars / pages) if pages else 0,
+                           "text_ok": int(pages > 0 and chars / pages >= 200),
+                           "zotero_key": row.get("Key", ""), "match": how, "note": note, "at": now}
+    for pdf in sorted(PDF.glob("*.pdf")):          # anything placed by hand, or by --link earlier
+        rid = pdf.stem
+        if rid in pool and (rid not in status or not status[rid].get("pdf_found")):
+            pages, chars, note = extract(rid, a.force)
+            status[rid] = {"rid": rid, "pdf_found": 1, "pdf_path": str(pdf.relative_to(ROOT)),
+                           "pages": pages, "chars": chars,
+                           "chars_per_page": round(chars / pages) if pages else 0,
+                           "text_ok": int(pages > 0 and chars / pages >= 200),
+                           "zotero_key": "", "match": "hand", "note": note, "at": now}
+    write_csv(FULL / "status.csv", sorted(status.values(), key=lambda r: r["rid"]), STATUS_COLS)
+
+    wanted = [r["record_id"] for r in read_csv(a.set)] if Path(a.set).exists() else list(pool)
+    missing = [{"rid": rid, "title": pool[rid].get("title"), "doi": pool[rid].get("doi"),
+                "url": pool[rid].get("url"), "tiers": "|".join(pool[rid].get("retrieved_by", []))}
+               for rid in wanted if rid in pool and not status.get(rid, {}).get("pdf_found")]
+    write_csv(FULL / "missing_pdf.csv", missing, ["rid", "title", "doi", "url", "tiers"])
+    found = sum(1 for rid in wanted if status.get(rid, {}).get("pdf_found"))
+    bad = sum(1 for rid in wanted if status.get(rid, {}).get("pdf_found")
+              and not int(status[rid].get("text_ok") or 0))
+    print(f"requested set: {len(wanted):,} records; PDF present {found:,} "
+          f"(text too thin — likely scanned — {bad:,}); missing {len(missing):,} -> missing_pdf.csv")
+    if a.csv:
+        print(f"Zotero rows: unmatched {len(unmatched):,}, matched without a PDF {no_file:,}")
+        for t in unmatched[:5]:
+            print(f"   unmatched: {t}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

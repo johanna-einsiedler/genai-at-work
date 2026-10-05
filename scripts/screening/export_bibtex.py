@@ -3,7 +3,8 @@
 
     python3 -m scripts.screening.export_bibtex --tier T1                    # the whole pool
     python3 -m scripts.screening.export_bibtex --tier T1 --missing-abstract # records with no abstract
-    python3 -m scripts.screening.export_bibtex --tier T1 --ids ids.txt      # one record id per line
+    python3 -m scripts.screening.export_bibtex --ids search/screening/fulltext_set.csv
+                                                 # a CSV with a record_id column, or ids one per line
 
 Writes search/screening/zotero/<tier>_<what>.bib. In Zotero: File > Import, then
 select the imported items and choose "Find Available PDF".
@@ -15,13 +16,17 @@ PDFs can be matched back to pool records exactly rather than by title.
 """
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.screening"
+
+from .common import SCREEN, load_pool, read_csv  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
-SCREEN = ROOT / "search" / "screening"
 OUT = SCREEN / "zotero"
 
 
@@ -33,7 +38,7 @@ def tex(s):
     return " ".join(s.split())
 
 
-def entry(p, tier):
+def entry(p, tiers):
     arxiv = re.sub(r"v\d+$", "", str(p.get("arxiv_id") or ""))
     doi = p.get("doi") or ""
     url = (f"https://doi.org/{doi}" if doi else f"https://arxiv.org/abs/{arxiv}" if arxiv
@@ -47,7 +52,7 @@ def entry(p, tier):
               ("doi", doi), ("url", url),
               ("eprint", arxiv), ("archiveprefix", "arXiv" if arxiv else ""),
               ("abstract", tex(p.get("abstract"))),
-              ("keywords", f"rid:{p['record_id']}, tier:{tier}")]
+              ("keywords", ", ".join([f"rid:{p['record_id']}"] + [f"tier:{t}" for t in tiers]))]
     body = ",\n".join(f"  {k} = {{{v}}}" for k, v in fields if v)
     return f"@{'article' if venue else 'misc'}{{rid_{p['record_id']},\n{body}\n}}\n"
 
@@ -55,18 +60,24 @@ def entry(p, tier):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tier", default="T1")
+    ap.add_argument("--tier", default="T1", help="only used to name the output when no --ids")
+    ap.add_argument("--pool", help="pool file (default: pool.jsonl, else <tier>_pool.jsonl)")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--missing-abstract", action="store_true")
-    g.add_argument("--ids", help="file with one record id per line")
+    g.add_argument("--ids", help="CSV with a record_id column, or a file with one id per line")
     a = ap.parse_args()
 
-    pool = [json.loads(line) for line in (SCREEN / f"{a.tier}_pool.jsonl").open()]
+    pool_path = a.pool or ((SCREEN / "pool.jsonl") if (SCREEN / "pool.jsonl").exists()
+                           else SCREEN / f"{a.tier}_pool.jsonl")
+    pool = list(load_pool(pool_path).values())
     what = "pool"
     if a.missing_abstract:
         pool, what = [p for p in pool if not p.get("abstract")], "missing_abstract"
     elif a.ids:
-        want = {x.strip() for x in Path(a.ids).read_text().split() if x.strip()}
+        if Path(a.ids).suffix.lower() == ".csv":
+            want = {r["record_id"] for r in read_csv(a.ids)}
+        else:
+            want = {x.strip() for x in Path(a.ids).read_text().split() if x.strip()}
         unknown = want - {p["record_id"] for p in pool}
         if unknown:
             print(f"{len(unknown)} ids are not in the {a.tier} pool, e.g. {sorted(unknown)[:3]}",
@@ -74,7 +85,8 @@ def main() -> int:
         pool, what = [p for p in pool if p["record_id"] in want], Path(a.ids).stem
     OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / f"{a.tier}_{what}.bib"
-    out.write_text("\n".join(entry(p, a.tier) for p in sorted(pool, key=lambda p: p["record_id"])),
+    out.write_text("\n".join(entry(p, p.get("retrieved_by") or [a.tier])
+                             for p in sorted(pool, key=lambda p: p["record_id"])),
                    encoding="utf-8")
     n_doi = sum(1 for p in pool if p.get("doi"))
     n_arx = sum(1 for p in pool if p.get("arxiv_id") and not p.get("doi"))
