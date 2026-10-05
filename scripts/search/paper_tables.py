@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Regenerate the search-terms table and the search-string appendix in the paper.
+
+    python3 -m scripts.search.paper_tables --tex overleaf/main.tex
+
+The paper's Table of terms and its appendix of full strings are generated from
+scripts/search/blocks.json, and its table of sources from the result files and
+the screening pool, so what the paper reports is what the code ran. Run this
+after any change to the terms or any new search run; it rewrites only those
+blocks (found by \\label{tab:terms}, \\label{tab:sources} and
+\\label{app:strings}) and leaves the prose alone.
+"""
+
+import argparse
+import glob
+import json
+import os
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.search"
+
+from .render import frozen_entry, load_blocks, render_openalex, variant_groups  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+RESULTS = ROOT / "search" / "results"
+POOL = ROOT / "search" / "screening"
+
+ROWS = [("Technology, generic (A1)", "all", "A1_generic"),
+        ("Technology, named systems (A2)", "all", "A2_systems"),
+        ("Technology, broad AI (A3)", "T2, T3", "A3_broad_ai"),
+        ("Population", "T1", "T1_B_population"), ("Population", "T2", "T2_B_population"),
+        ("Population", "T3", "T3_B_population"),
+        ("Outcome", "T1", "T1_C_outcome"), ("Outcome", "T2", "T2_C_outcome"),
+        ("Outcome", "T3", "T3_C_outcome"),
+        ("Design", "T1", "T1_D_design")]
+TIERS = [("T1.primary", "T1"), ("T2.primary", "T2"), ("T3.primary", "T3")]
+
+
+def esc(s):
+    return re.sub(r"([&%#_])", r"\\\1", s)
+
+
+def terms_table(blocks):
+    body, prev = [], None
+    for role, tier, key in ROWS:
+        if key not in blocks["blocks"]:
+            continue
+        if prev and role.split(",")[0] != prev.split(",")[0]:
+            body.append("\\midrule")
+        body.append(f"{role} & {tier} & \\terms{{{esc('; '.join(blocks['blocks'][key]['terms']))}}} \\\\[3pt]")
+        prev = role
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{3.5cm}"
+            ">{\\raggedright\\arraybackslash}p{1.3cm}>{\\raggedright\\arraybackslash}p{10.6cm}@{}}\n"
+            "\\caption{Search terms by role and tier. Within a row the terms are joined by OR; "
+            "a record must match every row of its tier's search. Matching is exact and "
+            "whole-word on title and abstract. The full search strings are given in "
+            "Appendix~\\ref{app:strings}.}\\label{tab:terms}\\\\\n"
+            "\\toprule\nRole & Tier & Terms \\\\\n\\midrule\n\\endfirsthead\n"
+            "\\toprule\nRole & Tier & Terms \\\\\n\\midrule\n\\endhead\n"
+            + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
+
+
+# (group, [(name in the paper, how it is accessed, result-file source names)])
+SOURCES = [
+    ("General indexes", [
+        ("arXiv", "API", ["arxiv"]),
+        ("Semantic Scholar", "API", ["s2"]),
+        ("OpenAlex", "API", ["openalex"])]),
+    ("Working-paper series", [
+        ("NBER", "full series, OpenAlex API", ["nber"]),
+        ("IMF", "full series, OpenAlex API", ["imf"]),
+        ("Brookings", "full series, OpenAlex API", ["bpea", "brookings"]),
+        ("ILO", "full series, Crossref API", ["ilo"]),
+        ("CEPR", "full series, EconPapers", ["cepr"]),
+        ("SSRN", "OpenAlex API", ["ssrn"])]),
+    ("Searched by hand", [
+        ("Scopus", "manual export", ["scopus"]),
+        ("Web of Science", "manual export", ["wos"]),
+        ("ACM Digital Library", "manual export", ["acm"]),
+        ("EBSCO Business Source", "manual export", ["ebsco"]),
+        ("Google Scholar", "manual, first 200 results per query", ["google_scholar"]),
+        ("Brookings website", "manual", ["brookings_web"])]),
+]
+
+
+def _num(x):
+    return f"{x:,}".replace(",", "{,}")
+
+
+def _long_date(iso):
+    d = date.fromisoformat(str(iso)[:10])
+    return f"{d.day} {d.strftime('%B %Y')}"
+
+
+def sources_table(blocks, variant="T1.primary"):
+    """Per-source counts for one tier, from the latest result files and the pool."""
+    tier = variant.split(".")[0]
+    pool_file = POOL / f"{tier}_pool.jsonl"
+    pool = [json.loads(line) for line in pool_file.open()]
+    dropped = sum(1 for _ in (POOL / f"{tier}_pool_dropped.jsonl").open())
+    body, total, run_dates, newest = [], 0, [], 0.0
+    for group, rows in SOURCES:
+        body.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{group}}}}} \\\\")
+        for name, access, keys in rows:
+            files = [max(fs, key=os.path.getmtime) for fs in
+                     (glob.glob(str(RESULTS / f"{k}_{variant}_*.json")) for k in keys) if fs]
+            if not files:
+                body.append(f"\\quad {name} & {access} & \\multicolumn{{3}}{{c}}{{pending}} \\\\")
+                continue
+            found = flagged = 0
+            for f in files:
+                d = json.load(open(f))
+                found += len(d["records"]) + len(d.get("unverified", []))
+                flagged += len(d.get("unverified", []))
+                run_dates.append(d["run_at"][:10])
+                newest = max(newest, os.path.getmtime(f))
+            only = sum(1 for p in pool if set(p["sources"]) <= set(keys))
+            total += found
+            body.append(f"\\quad {name} & {access} & {_num(found)} & {_num(flagged)} & {_num(only)} \\\\")
+    if newest > os.path.getmtime(pool_file):
+        print("WARNING: a result file is newer than the pool; rebuild it first "
+              "(scripts.screening.build_pool), or the last column is out of date",
+              file=sys.stderr)
+    filled = sum(1 for p in pool if p["abstract_source"] not in ("search", None)) + dropped
+    missing = sum(1 for p in pool if not p["abstract"])
+    fz = frozen_entry(variant, blocks)
+    window = (f"{_long_date(fz['window'][0])} to {_long_date(fz['window'][1])}" if fz
+              else "not yet frozen")
+    tail = [("All sources, before de-duplication", total),
+            ("Unique records", len(pool) + dropped),
+            ("\\quad missing abstracts filled in", filled),
+            ("\\quad of which then failed the search terms and were dropped", dropped),
+            ("Records for screening", len(pool)),
+            ("\\quad of which still without an abstract", missing)]
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{4.6cm}"
+            ">{\\raggedright\\arraybackslash}p{5.6cm}rrr@{}}\n"
+            f"\\caption{{Sources searched for {tier} and the records each returned (window {window}; "
+            f"searched {_long_date(max(run_dates))}). \\emph{{Records}} match the {tier} search terms of "
+            "Table~\\ref{tab:terms}. \\emph{No abstract} counts those among them that the "
+            "source returned without an abstract, so the match is the source's own and "
+            "is verified once the abstract is filled in. \\emph{Only here} counts records "
+            "for screening that no other source returned. \\emph{Full series}: every paper "
+            "issued since 2022.}\\label{tab:sources}\\\\\n"
+            "\\toprule\nSource & Access & Records & No abstract & Only here \\\\\n\\midrule\n\\endfirsthead\n"
+            "\\toprule\nSource & Access & Records & No abstract & Only here \\\\\n\\midrule\n\\endhead\n"
+            + "\n".join(body) + "\n\\midrule\n"
+            + "\n".join(f"\\multicolumn{{2}}{{@{{}}l}}{{{label}}} & {_num(v)} & & \\\\"
+                        for label, v in tail)
+            + "\n\\bottomrule\n\\end{longtable}")
+
+
+def appendix(blocks):
+    out = ["\\section{Search strings}\\label{app:strings}\n"
+           "%==========================================================================\n\n"
+           "The strings below are the searches of Table~\\ref{tab:terms} as rendered for "
+           "OpenAlex; the\nother sources use the same terms in their own syntax. They are "
+           "generated from the term\ndefinitions used by the search code, so the two cannot "
+           "diverge.\n"]
+    for variant, label in TIERS:
+        q = esc(render_openalex(variant_groups(variant, blocks))[0])
+        out.append(f"\\subsection*{{{label}}}\n\n{{\\footnotesize\\ttfamily\\sloppy\\noindent {q}\\par}}\n")
+    return "\n".join(out)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--tex", required=True)
+    a = ap.parse_args()
+    blocks = load_blocks()
+    p = Path(a.tex)
+    t = p.read_text()
+
+    lab = t.index("\\label{tab:terms}")
+    s = t.rindex("\\begin{longtable}", 0, lab)
+    e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
+    t = t[:s] + terms_table(blocks) + t[e:]
+
+    if "\\label{tab:sources}" in t:
+        lab = t.index("\\label{tab:sources}")
+        s = t.rindex("\\begin{longtable}", 0, lab)
+        e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
+        t = t[:s] + sources_table(blocks) + t[e:]
+
+    s = t.index("\\section{Search strings}")
+    e = t.index("\\end{document}")
+    t = t[:s] + appendix(blocks) + "\n" + t[e:]
+
+    p.write_text(t)
+    print(f"rewrote the terms table, the sources table and the string appendix in {p}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

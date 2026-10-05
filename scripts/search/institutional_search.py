@@ -17,6 +17,10 @@ filter (localfilter.py) is applied. Routes, each established by probing:
               crawling in robots.txt and IDEAS sits behind a CAPTCHA, but
               EconPapers' robots.txt blocks only its search scripts, and each
               paper page carries title, month and full abstract.
+  openalex    The whole OpenAlex index, ENGINE MODE: its Boolean search on the full
+              variant (full term lists, so a superset), then the local filter on
+              every record that has an abstract (~83%); the rest are flagged.
+              A search page costs 10 credits of the free 1,000 per window.
   ssrn        OpenAlex source S4210172589, ENGINE MODE: ~1.7M works is too many
               to take whole, and OpenAlex withholds SSRN abstracts, so records
               come from OpenAlex's own Boolean search on the full variant and
@@ -67,6 +71,9 @@ SOURCES = {
     "ilo":       {"route": "crossref", "member": 32269},
     "ssrn":      {"route": "openalex_engine", "filter": "primary_location.source.id:S4210172589"},
     "cepr":      {"route": "econpapers", "series": "cprceprdp", "first_2022": 16800},
+    # The whole OpenAlex index, searched with the full variant. Unlike SSRN, most of
+    # these records come with an abstract, so the local filter verifies them.
+    "openalex":  {"route": "openalex_engine", "filter": ""},
 }
 MANUAL = {
     "brookings_web": "Brookings website reports/working papers: not indexed, and "
@@ -276,7 +283,8 @@ def engine_variant(name, variant, blocks, d0, refresh, offline, log=print):
         return [json.loads(line) for line in f.open()], json.loads(mpath.read_text())
     if offline:
         raise SystemExit(f"--refine-only: {name} {variant} not cached; run without it")
-    raw, total = _oa_pages(f"{spec['filter']},from_publication_date:{d0}", search=q, log=log)
+    filt = ",".join(x for x in (spec["filter"], f"from_publication_date:{d0}") if x)
+    raw, total = _oa_pages(filt, search=q, log=log)
     recs = list({r["id"]: r for r in (_oa_record(w, name) for w in raw)}.values())
     with f.open("w") as fh:
         for r in recs:

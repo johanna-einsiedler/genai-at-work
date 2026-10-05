@@ -78,6 +78,8 @@ def keys(r):
     t = norm_title(r.get("title"))
     if len(t) > 20:
         ks.append("title:" + t)
+    if not ks:      # no DOI, and a title too short or not in Latin script to match on
+        ks.append("id:" + str(r.get("id") or r.get("url") or r.get("title")))
     return ks
 
 
@@ -274,6 +276,7 @@ def main() -> int:
             "url": rep.get("url"),
             "venue": rep.get("venue"),
             "authors": rep.get("authors") or [],
+            "doc_types": sorted({str(r["type"]) for _, _, r in members if r.get("type")}),
             "sources": sorted({s for s, _, _ in members}),
             "verified_by_filter": any(v for _, v, _ in members),
         }
