@@ -1,8 +1,10 @@
 # Screening criteria — title/abstract stage
 
-This text is the protocol for human screeners **and**, verbatim, the system prompt
-for the LLM screener, so both work from identical criteria. Edit it here only;
-`scripts/screening/llm_screen.py` hashes it and records the hash with every decision.
+This text is the protocol for human screeners **and** the fixed block of the LLM
+screener's system prompt (`prompts/<version>.md`), so both work from identical
+criteria. Edit it here only; the prompt files carry it verbatim, and only their
+Guidance block may change between prompt versions. Every decision records the
+prompt version and its hash.
 
 ## The review
 

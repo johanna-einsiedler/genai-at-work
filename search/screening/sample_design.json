@@ -1,0 +1,15 @@
+{
+  "_comment": [
+    "Design of the human-labelled sample. Strata are matched in this order, first match",
+    "wins; the rules are defined in scripts/screening/sample_labels.py. Allocations are",
+    "records per stratum; the pool share over the sample share is the record's weight.",
+    "T2/T3 strata are added once their pools exist, e.g. {\"name\": \"T2_all\", \"rule\": \"in_tier:T2\", \"n\": 40}."
+  ],
+  "seed": 20260919,
+  "strata": [
+    {"name": "T1_keyword", "rule": "t1_keyword", "n": 140,
+     "note": "population row matched a work term (not only participant/team) with no clinical vocabulary; or a productivity/time-saving outcome term; or from SSRN/NBER"},
+    {"name": "T1_rest", "rule": "in_tier:T1", "n": 60}
+  ],
+  "split": {"test_share": 0.5, "dev_share_of_tuning": 0.3}
+}

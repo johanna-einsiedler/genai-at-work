@@ -1,112 +1,159 @@
 #!/usr/bin/env python3
-"""Draw the human-labelled set for tuning (train) and validating (test) the LLM screener.
+"""Draw the human-labelled sample and write the two labellers' sheets.
 
-    python3 -m scripts.screening.sample_labels --tier T1 --n 200 --seed 20260919
+    python3 -m scripts.screening.sample_labels [--design search/screening/sample_design.json]
 
-Relevant papers are a minority of the pool, so a simple random sample of 200 would
-hold too few includes to estimate sensitivity. Records are therefore drawn from
-strata defined by cheap signals, oversampling the likely-relevant ones, and each
-carries a weight (pool share / sample share of its stratum). Weighting the
-confusion matrix by it turns sample metrics back into pool-level estimates.
+Relevant papers are a minority of the pool, so a simple random sample of 200
+would hold too few includes to tune on or to measure how many the screener
+loses. Records are therefore drawn from strata (search/screening/sample_design.json
+names them and gives each its allocation; the rules are defined below), and each
+record carries a weight (pool share / sample share of its stratum) that turns
+sample metrics back into pool-level estimates.
 
-Strata, assigned in this order (first match wins):
-  econ_wp          came from SSRN or NBER
-  no_abstract      no abstract available — judged from the title
-  medical          clinical / health vocabulary
-  participant_only row 2 met only through participant(s)/team — no work term
-  work_term        everything else (row 2 met through a work term)
+Three-way split, per stratum: half tuning, half test. Within tuning, 70% is
+shown to the prompt-tuning agent ("tune_seen") and 30% is held out from it
+("tune_dev") to pick the prompt. The test half is scored once, at the end.
 
-Each stratum is split 50/50 into train and test. Writes <tier>_labels.csv with
-empty label columns to fill in; never overwrites labels already entered.
+Writes:
+  labels_sample.csv   record_id, stratum, weight, split, tiers, sources, title, link
+                      (the design; not given to the labellers)
+  labels_A.csv        the sheet for labeller A: title, abstract, link, one column
+  labels_B.csv        per criterion of every tier (T / F / U), t1_n, participants,
+                      notes. Byte-identical, same row order.
+Never overwrites a sheet that already holds labels.
 """
 
 import argparse
-import csv
 import json
 import random
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-SCREEN = ROOT / "search" / "screening"
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.screening"
+
+from .common import (ALL_CRITERIA, LABEL_COLS, SCREEN, load_pool, read_csv,  # noqa: E402
+                     write_csv)
+
 MED = re.compile(r"\b(clinic\w*|patient\w*|medic\w*|health\w*|nurs\w*|surg\w*|hospital\w*|"
                  r"physician\w*|dental|radiolog\w*|diagnos\w*|oncolog\w*)", re.I)
 GENERIC = {"participant", "participants", "study participants", "human participants",
            "experiment participants", "team", "teams"}
-ALLOC = {"econ_wp": 40, "work_term": 60, "medical": 35, "participant_only": 45,
-         "no_abstract": 20}
-LABEL_COLS = ["label_include", "label_tier", "label_exclusion_code", "label_n", "label_notes"]
+PRODUCTIVITY = {"productivity", "worker productivity", "labor productivity", "productivity gains",
+                "completion time", "time savings", "task completion"}
+SHEET_COLS = ["record_id", "title", "abstract", "link"] + LABEL_COLS + ["notes"]
 
 
-def stratum(e):
-    if {"ssrn", "nber"} & set(e.get("sources") or []):
-        return "econ_wp"
-    if not e.get("abstract"):
-        return "no_abstract"
-    if MED.search(f"{e.get('title') or ''} {e.get('abstract') or ''}"):
-        return "medical"
-    row2 = set(((e.get("matched") or {}).get("row2")) or [])
-    if row2 and row2 <= GENERIC:
-        return "participant_only"
-    return "work_term"
+def _rows(e, tier):
+    m = (e.get("matched") or {}).get(tier) or {}
+    return {k: set(x.lower() for x in (m.get(k) or [])) for k in ("row1", "row2", "row3", "row4")}
+
+
+def t1_keyword(e):
+    """Where the T1 includes are expected to sit (a judgement, not a finding)."""
+    if "T1" not in e.get("retrieved_by", []):
+        return False
+    r = _rows(e, "T1")
+    text = f"{e.get('title') or ''} {e.get('abstract') or ''}"
+    return (bool(r["row2"] - GENERIC) and not MED.search(text)) \
+        or bool(r["row3"] & PRODUCTIVITY) \
+        or bool({"ssrn", "nber"} & set(e.get("sources") or []))
+
+
+def rule(name):
+    if name == "t1_keyword":
+        return t1_keyword
+    if name.startswith("in_tier:"):
+        tier = name.split(":", 1)[1]
+        return lambda e: tier in e.get("retrieved_by", [])
+    raise SystemExit(f"unknown stratum rule {name!r}")
+
+
+def stratify(pool, design):
+    rules = [(s["name"], rule(s["rule"])) for s in design["strata"]]
+    by = {s["name"]: [] for s in design["strata"]}
+    for e in pool.values():
+        for name, fn in rules:
+            if fn(e):
+                by[name].append(e)
+                break
+    return by
+
+
+def allocate(by, design):
+    """Planned sizes, capped at what each stratum holds; shortfall goes to strata with room."""
+    alloc = {s["name"]: s["n"] for s in design["strata"]}
+    n = sum(alloc.values())
+    size = {s: min(len(by[s]), alloc[s]) for s in alloc}
+    while sum(size.values()) < n:
+        room = {s: alloc[s] for s in alloc if size[s] < len(by[s])}
+        if not room:
+            break
+        s = max(room, key=lambda s: room[s] / (size[s] + 1))
+        size[s] += 1
+    return size
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tier", default="T1")
-    ap.add_argument("--n", type=int, default=200)
-    ap.add_argument("--seed", type=int, default=20260919)
+    ap.add_argument("--design", default=str(SCREEN / "sample_design.json"))
+    ap.add_argument("--pool", help="pool file (default: pool.jsonl, else T1_pool.jsonl)")
     a = ap.parse_args()
+    design = json.loads(Path(a.design).read_text())
+    pool = load_pool(a.pool)
 
-    pool = [json.loads(l) for l in (SCREEN / f"{a.tier}_pool.jsonl").open()]
-    out = SCREEN / f"{a.tier}_labels.csv"
-    prior = {}
-    if out.exists():
-        prior = {r["record_id"]: r for r in csv.DictReader(out.open())}
-        if any(any((r.get(c) or "").strip() for c in LABEL_COLS) for r in prior.values()):
-            print(f"{out.name} already holds labels — refusing to redraw the sample. "
-                  "Delete it deliberately if you really want a new draw.", file=sys.stderr)
+    for name in ("labels_A.csv", "labels_B.csv", "labels_reference.csv"):
+        p = SCREEN / name
+        if p.exists() and any((r.get(c) or "").strip() for r in read_csv(p) for c in LABEL_COLS):
+            print(f"{name} already holds labels — refusing to redraw the sample. "
+                  "Delete the sheets deliberately if you really want a new draw.", file=sys.stderr)
             return 3
 
-    by = {}
-    for e in pool:
-        by.setdefault(stratum(e), []).append(e)
-    scale = a.n / sum(ALLOC.values())
-    rng = random.Random(a.seed)
-    rows = []
-    # Planned sizes, capped at what each stratum holds; any shortfall (a stratum
-    # smaller than its allocation) is handed to the strata that still have room,
-    # in proportion to their allocation, so the sample reaches --n.
-    size = {s: min(len(by.get(s, [])), round(w * scale)) for s, w in ALLOC.items()}
-    while sum(size.values()) < a.n:
-        room = {s: ALLOC[s] for s in ALLOC if size[s] < len(by.get(s, []))}
-        if not room:
-            break
-        s = max(room, key=lambda s: room[s] / (size[s] + 1))
-        size[s] += 1
-    print(f"{'stratum':<18}{'pool':>7}{'sampled':>9}{'weight':>9}")
-    for s in ALLOC:
-        members = sorted(by.get(s, []), key=lambda e: e["record_id"])
-        k = size[s]
+    by = stratify(pool, design)
+    size = allocate(by, design)
+    n = sum(size.values())
+    rng = random.Random(design["seed"])
+    test_share = design["split"]["test_share"]
+    dev_share = design["split"]["dev_share_of_tuning"]
+    sample = []
+    print(f"{'stratum':<14}{'pool':>7}{'sampled':>9}{'weight':>8}{'seen':>6}{'dev':>5}{'test':>6}")
+    for s in design["strata"]:
+        name = s["name"]
+        members = sorted(by[name], key=lambda e: e["record_id"])
+        k = size[name]
         pick = rng.sample(members, k) if k else []
-        weight = (len(members) / len(pool)) / (k / a.n) if k else 0
-        print(f"{s:<18}{len(members):>7,}{k:>9}{weight:>9.2f}")
+        rng.shuffle(pick)
+        weight = (len(members) / len(pool)) / (k / n) if k else 0
+        n_test = round(k * test_share)
+        n_dev = round((k - n_test) * dev_share)
+        counts = {"tune_seen": 0, "tune_dev": 0, "test": 0}
         for i, e in enumerate(pick):
-            link = f"https://doi.org/{e['doi']}" if e.get("doi") else (e.get("url") or "")
-            rows.append({"record_id": e["record_id"], "split": "train" if i % 2 == 0 else "test",
-                         "stratum": s, "weight": round(weight, 4), "title": e.get("title"),
-                         "abstract": e.get("abstract") or "", "link": link,
-                         **{c: "" for c in LABEL_COLS}})
-    rng.shuffle(rows)                    # so the labeller does not see strata in blocks
-    with out.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-        w.writeheader()
-        w.writerows(rows)
-    print(f"{len(rows)} records -> {out.relative_to(ROOT)} "
-          f"({sum(r['split'] == 'train' for r in rows)} train / "
-          f"{sum(r['split'] == 'test' for r in rows)} test), seed {a.seed}")
+            split = "test" if i < n_test else "tune_dev" if i < n_test + n_dev else "tune_seen"
+            counts[split] += 1
+            sample.append({"record_id": e["record_id"], "stratum": name,
+                           "weight": round(weight, 4), "split": split,
+                           "tiers": "|".join(e.get("retrieved_by", [])),
+                           "sources": "|".join(e.get("sources") or []),
+                           "title": e.get("title"),
+                           "link": (f"https://doi.org/{e['doi']}" if e.get("doi")
+                                    else (e.get("url") or "")),
+                           "abstract": e.get("abstract") or ""})
+        print(f"{name:<14}{len(members):>7,}{k:>9}{weight:>8.2f}{counts['tune_seen']:>6}"
+              f"{counts['tune_dev']:>5}{counts['test']:>6}")
+    rng.shuffle(sample)                   # the labellers must not see strata in blocks
+
+    write_csv(SCREEN / "labels_sample.csv", sample,
+              ["record_id", "stratum", "weight", "split", "tiers", "sources", "title", "link"])
+    sheet = [{**{c: "" for c in SHEET_COLS}, **{k: r[k] for k in ("record_id", "title",
+                                                                  "abstract", "link")}}
+             for r in sample]
+    for name in ("labels_A.csv", "labels_B.csv"):
+        write_csv(SCREEN / name, sheet, SHEET_COLS)
+    print(f"{len(sample)} records -> labels_sample.csv, labels_A.csv, labels_B.csv "
+          f"(seed {design['seed']}; {len(ALL_CRITERIA)} criteria + t1_n + participants per record)")
     return 0
 
 
