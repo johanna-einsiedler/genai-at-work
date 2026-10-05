@@ -3,6 +3,7 @@
 
     python3 -m scripts.screening.prompts --init v0      # first version: criteria + empty Guidance
     python3 -m scripts.screening.prompts --list
+    python3 -m scripts.screening.prompts --approve v3 --by "JE"   # a human read it in full
 
 A prompt file (search/screening/prompts/<version>.md) has three blocks:
 
@@ -14,7 +15,10 @@ A prompt file (search/screening/prompts/<version>.md) has three blocks:
     output     how to answer (three-valued answers, recorded fields). Fixed.
 
 Every version is logged in prompts/versions.jsonl with its hash, parent and a
-note, so the paper can say which prompt produced which decisions.
+note, so the paper can say which prompt produced which decisions. The prompts
+the tuning agent writes are read by the authors before use: --approve records
+who read a version and when, and the screener warns before applying an
+unapproved version to the pool or scoring it on the test split.
 """
 
 import argparse
@@ -98,6 +102,19 @@ def versions():
     return [json.loads(l) for l in LOG.open(encoding="utf-8")] if LOG.exists() else []
 
 
+def approve(version, by, note=""):
+    """Record that a person read this version in full and accepted its Guidance."""
+    load_prompt(version)                                   # must exist and match criteria.md
+    with LOG.open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"version": version, "approved_by": by, "note": note,
+                            "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+                + "\n")
+
+
+def approvals(version):
+    return [v for v in versions() if v.get("version") == version and v.get("approved_by")]
+
+
 def next_version(prefix="v"):
     """Next free number for a prefix: v0, v1, ... for abstracts; f0, f1, ... for full text."""
     nums = [int(m.group(1)) for v in versions()
@@ -110,13 +127,24 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--init", metavar="VERSION", help="write the first version (empty Guidance)")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--approve", metavar="VERSION", help="record a human approval of this version")
+    ap.add_argument("--by", help="with --approve: who read it")
+    ap.add_argument("--note", default="")
     a = ap.parse_args()
+    if a.approve:
+        if not a.by:
+            ap.error("--approve needs --by <name or initials>")
+        approve(a.approve, a.by, a.note)
+        print(f"approved {a.approve} by {a.by}")
     if a.init:
         p = write_prompt(a.init, "", note="initial: criteria.md + empty Guidance")
         print(f"wrote {p.relative_to(SCREEN.parent.parent) if SCREEN.is_relative_to(SCREEN.parent.parent) else p}")
-    if a.list or not a.init:
+    if a.list or not (a.init or a.approve):
         for v in versions():
-            print(f"{v['version']:<6} {v['hash']}  parent={v['parent'] or '-':<6} {v['note'][:70]}")
+            if v.get("approved_by"):
+                print(f"{v['version']:<6} approved by {v['approved_by']} at {v['at']}  {v['note'][:50]}")
+            else:
+                print(f"{v['version']:<6} {v['hash']}  parent={v['parent'] or '-':<6} {v['note'][:70]}")
     return 0
 
 

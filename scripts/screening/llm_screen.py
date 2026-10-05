@@ -38,7 +38,7 @@ if __package__ in (None, ""):
 
 from .common import (ALL_CRITERIA, PARTICIPANTS, SCREEN, TRI, load_pool,  # noqa: E402
                      load_reference, load_sample, read_csv)
-from .prompts import load_prompt, prompt_hash  # noqa: E402
+from .prompts import approvals, load_prompt, prompt_hash  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = "claude-opus-5-5"
@@ -402,6 +402,10 @@ def main() -> int:
     a = ap.parse_args()
 
     prompt = load_prompt(a.prompt)
+    if a.ids == "pool" and not approvals(a.prompt) and not a.mock:
+        print(f"WARNING: prompt {a.prompt} has no recorded human approval "
+              f"(python3 -m scripts.screening.prompts --approve {a.prompt} --by <initials>)",
+              file=sys.stderr)
     recs = select(a.ids, a.split.split(",") if a.split else None)
     if a.limit:
         recs = recs[:a.limit]

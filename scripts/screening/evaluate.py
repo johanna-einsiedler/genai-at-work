@@ -39,7 +39,7 @@ from .common import (ALL_CRITERIA, LABEL_COLS, SCREEN, TIERS, TRI,  # noqa: E402
                      aggregate, decide, kappa, load_pool, load_reference, load_sample,
                      mean, read_csv, reference_agg, wilson, write_csv, write_jsonl)
 from .llm_screen import MODEL, request_hash  # noqa: E402
-from .prompts import load_prompt  # noqa: E402
+from .prompts import approvals, load_prompt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORTS = SCREEN / "reports"
@@ -329,6 +329,9 @@ def main() -> int:
                          if sample.get(rid, {}).get("split") == a.split}
         m = metrics(decisions, reference, sample)
         if a.split == "test":
+            if not approvals(a.prompt):
+                print(f"WARNING: prompt {a.prompt} has no recorded human approval; the test split "
+                      "is meant to be scored once, with the approved prompt", file=sys.stderr)
             TUNING.mkdir(parents=True, exist_ok=True)
             marker = TUNING / "test_scored.jsonl"
             prior = [json.loads(l) for l in marker.open()] if marker.exists() else []
