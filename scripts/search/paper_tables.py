@@ -170,13 +170,16 @@ LEVEL = {
 }
 SKIP = {"sample population type - free text", "finding type labels"}   # effect level: see EFFECT_ROWS
 EFFECT_ROWS = [
+    ("Claim", "one per finding the abstract states: a directional statement, its sign, the verbatim "
+              "abstract sentence, the number the abstract gives, the introduction sentence that completes it"),
     ("Finding type", "productivity: time, volume or quality; employment or hiring; wages or earnings; "
                      "labour demand; skill split; task shift; output diversity; performance dispersion; "
                      "adoption or usage; secondary outcome; other"),
     ("Outcome, contrast, subgroup, horizon", "free text, as the paper names them; together they define "
                                              "the estimand"),
-    ("Role", "main (the paper's preferred estimate of the estimand, exactly one per estimand); "
-             "supporting (another specification of the same estimand)"),
+    ("Claim and role", "the claim the estimate operationalises; main (the estimate the authors point "
+                       "to for that claim, exactly one per estimand), supporting (another specification "
+                       "of the same estimand) or unclaimed (reported, not claimed)"),
     ("Effect", "as printed; as a number; type (mean difference, percent change, ratio, standardised "
                "difference, regression coefficient, difference-in-differences, elasticity, "
                "interaction, simulated, other); units; sign"),
