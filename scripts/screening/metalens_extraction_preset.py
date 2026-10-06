@@ -228,7 +228,7 @@ def claim_fields():
         f("statement", "string", "Statement", "'<cause> increases | decreases | has no effect on | has "
           "mixed effects on <effect>' — no numbers, no 'significantly', no method or setting",
           required=True, evidence="row", confidence="claims"),
-        f("sign", "enum", "Sign", "in the paper's own orientation: + increases, - decreases, 0 the "
+        f("claim_sign", "enum", "Sign", "in the paper's own orientation: + increases, - decreases, 0 the "
           "authors report finding no effect, mixed the sign differs across groups and the text says so",
           options=["+", "-", "0", "mixed"], required=True, evidence="none"),
         f("anchor_quote", "text", "Abstract sentence", "the abstract sentence that states or announces "
@@ -243,7 +243,7 @@ def claim_fields():
         f("intro_sentence", "text", "Introduction sentence", "the introduction sentence that completes "
           "the claim or says how it was obtained, VERBATIM; null when the abstract alone carries it",
           evidence="value"),
-        f("subgroup", "string", "Subgroup", "when the abstract states the finding for a subgroup "
+        f("claim_subgroup", "string", "Subgroup", "when the abstract states the finding for a subgroup "
           "('for less experienced workers'); 'full sample' otherwise", evidence="row"),
         f("unit_claimed", "string", "Unit", "the unit_id this claim is about", evidence="none"),
     ]
@@ -273,7 +273,7 @@ def effect_fields():
           "<subgroup> | <horizon>'. Rows that estimate the SAME quantity in different "
           "specifications share the key; a different outcome, contrast, subgroup or horizon is a "
           "different estimand", evidence="none"),
-        f("claim_id", "string", "Claim", "the claim (C1, C2, ...) this estimate operationalises: the "
+        f("claim", "string", "Claim", "the claim id (C1, C2, ...) this estimate operationalises: the "
           "row's regressor measures the claim's cause, its outcome the claim's effect, and its "
           "subgroup and horizon fall inside the claim's scope; null when no abstract claim rests on "
           "it", evidence="none"),
