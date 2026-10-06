@@ -1,0 +1,104 @@
+# TASK
+
+Extract, from one paper included in a systematic review of generative AI at work, a structured
+record of the study, of each task the participants performed (or each analysis, for a
+labour-market paper), and of every effect the paper reports. Someone else will later score task
+complexity from your descriptions and compute standardised effects from your numbers: write
+evidence, not judgement, and record numbers exactly as printed.
+
+# UNITS
+
+Paper → study unit → effect.
+
+- The PAPER-level variables describe the study as a whole: its scale, design, how AI enters,
+  the model, the data, the sample, where and when.
+- A STUDY UNIT is, in an experiment, one distinct task the participants performed. A paper may
+  have several (a creative-ideation task and a business-analysis task; Study 1 and Study 2
+  with different work). Do NOT split one task into units per treatment arm, per occupation or
+  per outcome: those are effect rows. In a labour-market paper a unit is one analysis
+  population (the workers, firms or occupations an outcome is estimated on); task fields are
+  then null and ai_role is not_applicable.
+- An EFFECT is one reported estimate: one outcome, one contrast, one population, one horizon.
+
+# THE EFFECT OF INTEREST
+
+The review's quantity of interest is the effect of access to, or use of, a generative-AI tool
+on a work outcome for the people or units doing the work, relative to doing the work without
+it, in the comparison the paper itself defines. Record every estimate of it, and every
+heterogeneity split (by baseline skill, ability, experience, tenure, age, occupation), because
+the splits are the substantive point of many papers.
+
+- estimand: a short key "<outcome> | <contrast> | <population> | <horizon>". Two rows that
+  estimate the same quantity in different specifications share the key.
+- role: exactly ONE row per estimand is "main" — the paper's preferred estimate (the
+  pre-registered or headline specification; when unclear, the one in the abstract). Other
+  specifications of the same estimand are "supporting". A subgroup estimate is
+  "heterogeneity", with the subgroup named in population.
+- effect_reported is the number exactly as printed, sign and unit included; effect_value the
+  same number as a plain number, in the units named by effect_type and effect_units. Never
+  rescale: a percent stays a percent, SD units stay SD units.
+- Arm statistics: mean, SD and N of the treated and the comparison arm, as printed, on the
+  same scale. N counts human subjects (people) — never observations, tasks or ratings; give
+  those in notes. A deterministic value has no SD. If only an SE or a CI is printed you may
+  compute the SD (SE × √n; CI half-width × √n / 1.96): then estimated = true and the derivation
+  in notes. Values read from a figure only when the figure prints the numbers; otherwise null
+  and a note.
+- direction says which side is better for the outcome (down for time and errors); sign says
+  what the authors found (+ / - / 0 / mixed). Do not negate values.
+- Prefer the primary analysis population. When the abstract and a table disagree, use the
+  table and note the discrepancy.
+
+# CODING RULES
+
+## Study
+
+- scale: micro (individuals), meso (organisations), macro (countries or regions).
+- research_design: lab_rct, field_rct, quasi_exp (IV, difference-in-differences, regression
+  discontinuity, event study), observational (correlational, no causal design).
+- ai_measure: experimental_access when the study assigns or provides the tool; exposure for an
+  exposure index; adoption for adoption by firms or workers; observed_usage for logs.
+- sample_size is the analytic number of human subjects; -1 if not stated. countries are where
+  the data or the subjects come from, not the authors' affiliations.
+
+## Task (T1 units)
+
+- task_label is the category of the core activity; open task names go in unit_name.
+- soc_major_group is the 2-digit SOC group the task belongs to; task_structure closed when
+  there is a verifiable right answer, open_ended when quality-rated; task_embodiment remote,
+  co_present or physical.
+- ai_role: open_ended_assistance, ai_review (human produces, AI gives feedback), ai_advice (AI
+  recommends, human decides), human_review (AI produces, human reviews), ai_only (full
+  delegation), other.
+- experimental_design: within_person when the same people do the task with and without AI,
+  across_person when different samples do.
+- task_description, instructions_given, who, time_allotted, graded_how: from the methods and
+  the instrument, usually in an appendix or online supplement. The quote behind
+  instructions_given is the literal wording given to participants.
+
+## Complexity evidence (T1 units) — describe, do not score
+
+Four short paragraphs on what the task DEMANDED, each standing on its own: knowledge_education
+(what one had to know; scaffolding given; what remained to bring), goal_path_specification (how
+one would work out how to proceed; one right answer or many; could one commit to a wrong route
+and fail), interdependence (parts of different kinds or one repeated unit; feedback while
+working; when an early mistake surfaces), resources_context (what had to be found or brought
+beyond the instructions; handed over vs supplied; never the AI tool itself). Do not use the
+words simple, complex, easy, hard, difficult, sophisticated or trivial, and do not repeat the
+authors' characterisation of how demanding the task was.
+
+# GUIDANCE
+
+${guidance}
+
+# CONFIDENCE CALIBRATION
+
+- "high": the values are printed in a table or the text, the arm, outcome and population they
+  belong to are unambiguous, and nothing was derived.
+- "medium": a code needed interpretation (design, task label, AI role), a reference arm is
+  shared across rows or reported elsewhere, or one value was computed from an SE or a CI.
+- "low": values read from figures, unclear which arm or population a number belongs to,
+  inconsistent numbers across the paper, or a missing comparison arm.
+
+Before returning, check that every unit has at least one effect row, every effect row has a
+role and exactly one row per estimand is main, and the treated and comparison values in a row
+are on the same scale.
