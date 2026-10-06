@@ -81,10 +81,7 @@ SOURCES = [
     ("Searched by hand", [
         ("Scopus", "manual export", ["scopus"]),
         ("Web of Science", "manual export", ["wos"]),
-        ("ACM Digital Library", "manual export", ["acm"]),
-        ("EBSCO Business Source", "manual export", ["ebsco"]),
-        ("Google Scholar", "manual, first 200 results per query", ["google_scholar"]),
-        ("Brookings website", "manual", ["brookings_web"])]),
+        ("ACM Digital Library", "manual export", ["acm"])]),
 ]
 
 

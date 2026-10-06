@@ -48,45 +48,11 @@ This is the route to the CHI, CSCW and ICSE papers.
 ("generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GPT-4o" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe" OR "artificial intelligence" OR "AI adoption" OR "AI exposure" OR "AI technology" OR "AI technologies") AND (occupation OR occupations OR occupational OR task OR tasks OR job OR jobs OR skill OR skills OR "O NET" OR ONET OR ISCO OR "task content" OR "job content" OR "SOC code" OR "SOC codes" OR "Standard Occupational Classification" OR "occupational classification") AND ("AI exposure" OR "exposure to AI" OR "exposure to artificial intelligence" OR "occupational exposure" OR "task exposure" OR "labor market exposure" OR "labour market exposure" OR "exposure index" OR "exposure measure" OR "exposure score" OR "exposure scores" OR "automation exposure" OR automatability OR "automation potential" OR "automation risk" OR "risk of automation" OR "susceptible to automation" OR "susceptibility to automation" OR "AI susceptibility" OR "displacement risk" OR "technological displacement" OR "task-based measure" OR "expert labeling" OR "expert labelling" OR "occupational automation" OR "AI occupational impact")
 ```
 
-## EBSCO (Business Source) / ProQuest (ABI/INFORM)
+## Not searched by hand
 
-Paste into the main search box with the default fields, limit the date to 2022-01-01 – 2026-10-04,
-and export as **RIS**. This is the route to the information-systems journals.
-
-```
-("generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GPT-4o" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe" OR "artificial intelligence" OR "AI adoption" OR "AI exposure" OR "AI technology" OR "AI technologies") AND (occupation OR occupations OR occupational OR task OR tasks OR job OR jobs OR skill OR skills OR "O NET" OR ONET OR ISCO OR "task content" OR "job content" OR "SOC code" OR "SOC codes" OR "Standard Occupational Classification" OR "occupational classification") AND ("AI exposure" OR "exposure to AI" OR "exposure to artificial intelligence" OR "occupational exposure" OR "task exposure" OR "labor market exposure" OR "labour market exposure" OR "exposure index" OR "exposure measure" OR "exposure score" OR "exposure scores" OR "automation exposure" OR automatability OR "automation potential" OR "automation risk" OR "risk of automation" OR "susceptible to automation" OR "susceptibility to automation" OR "AI susceptibility" OR "displacement risk" OR "technological displacement" OR "task-based measure" OR "expert labeling" OR "expert labelling" OR "occupational automation" OR "AI occupational impact")
-```
-
-## Google Scholar — supplementary, capped
-
-Google Scholar's terms forbid automated querying, it truncates long queries, and it shows
-no abstracts, so it is a supplementary source with a pre-set stopping rule: **the first
-200 results of each query, no more**. Use [Publish or Perish](https://harzing.com/resources/publish-or-perish)
-(*Google Scholar search*, years 2022–2026, maximum results 200) and
-save each result list as **CSV**. Record the hit count it reports; those counts are not
-reproducible, which is why they are logged with a date.
-
-1. `"AI exposure" OR "exposure to AI" occupations tasks index`
-2. `"generative AI" OR "large language models" occupational exposure measure`
-3. `"artificial intelligence" "automation risk" OR automatability occupations tasks`
-4. `"AI exposure" occupations "O*NET" OR ONET OR ISCO wages`
-5. `"large language models" "labor market" OR "labour market" exposure tasks skills`
-
-Scholar exports have no abstracts, so the importer cannot verify them: records whose
-title matches a technology term go on the flagged list, and the pool builder then tries
-to find their abstracts elsewhere.
-
-## Brookings website
-
-brookings.edu disallows scripted use of its site search, and its reports are in no
-index. Search by hand at <https://www.brookings.edu/search/> with each query below, and
-for every research report or working paper from 2022 on that looks relevant, add a
-row to a copy of `search/manual/hand_template.csv` saved in
-`search/manual/exports/T2/brookings_web/` (paste the summary as the abstract).
-
-1. `AI exposure occupations`
-2. `generative AI occupational exposure`
-3. `automation risk jobs AI`
+EBSCO/ProQuest, Google Scholar and the Brookings website were dropped on 2026-10-06:
+the effort is not justified next to the three databases above and the scripted sources.
+Google Scholar can still serve for e-mail alerts of new papers (no export needed).
 
 ## Not needed by hand
 

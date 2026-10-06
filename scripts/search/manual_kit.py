@@ -25,7 +25,8 @@ from .render import frozen_entry, load_blocks, variant_groups  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MANUAL = ROOT / "search" / "manual"
-SOURCES = ["scopus", "wos", "acm", "ebsco", "google_scholar", "brookings_web"]
+SOURCES = ["scopus", "wos", "acm"]
+# Dropped 2026-10-06 (effort): EBSCO/ProQuest, Google Scholar, the Brookings website.
 
 # Google Scholar truncates queries at ~256 characters and does not parse nested
 # parentheses reliably, so it gets short queries aimed at different angles
@@ -145,39 +146,11 @@ This is the route to the CHI, CSCW and ICSE papers.
 {acm}
 ```
 
-## EBSCO (Business Source) / ProQuest (ABI/INFORM)
+## Not searched by hand
 
-Paste into the main search box with the default fields, limit the date to {d0} – {d1},
-and export as **RIS**. This is the route to the information-systems journals.
-
-```
-{core}
-```
-
-## Google Scholar — supplementary, capped
-
-Google Scholar's terms forbid automated querying, it truncates long queries, and it shows
-no abstracts, so it is a supplementary source with a pre-set stopping rule: **the first
-200 results of each query, no more**. Use [Publish or Perish](https://harzing.com/resources/publish-or-perish)
-(*Google Scholar search*, years {str(d0)[:4]}–{str(d1)[:4]}, maximum results 200) and
-save each result list as **CSV**. Record the hit count it reports; those counts are not
-reproducible, which is why they are logged with a date.
-
-""" + "\n".join(f"{i}. `{q}`" for i, q in enumerate(SCHOLAR[tier], 1)) + f"""
-
-Scholar exports have no abstracts, so the importer cannot verify them: records whose
-title matches a technology term go on the flagged list, and the pool builder then tries
-to find their abstracts elsewhere.
-
-## Brookings website
-
-brookings.edu disallows scripted use of its site search, and its reports are in no
-index. Search by hand at <https://www.brookings.edu/search/> with each query below, and
-for every research report or working paper from {str(d0)[:4]} on that looks relevant, add a
-row to a copy of `search/manual/hand_template.csv` saved in
-`search/manual/exports/{tier}/brookings_web/` (paste the summary as the abstract).
-
-""" + "\n".join(f"{i}. `{q}`" for i, q in enumerate(BROOKINGS[tier], 1)) + """
+EBSCO/ProQuest, Google Scholar and the Brookings website were dropped on 2026-10-06:
+the effort is not justified next to the three databases above and the scripted sources.
+Google Scholar can still serve for e-mail alerts of new papers (no export needed).
 
 ## Not needed by hand
 
