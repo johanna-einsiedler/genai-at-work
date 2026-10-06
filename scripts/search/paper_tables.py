@@ -8,7 +8,8 @@ scripts/search/blocks.json, and its table of sources from the result files and
 the screening pool, so what the paper reports is what the code ran. Run this
 after any change to the terms or any new search run; it rewrites only those
 blocks (found by \\label{tab:terms}, \\label{tab:sources_<tier>} for each tier
-whose pool exists, and \\label{app:strings}) and leaves the prose alone.
+whose pool exists, \\label{tab:taxonomy} from variable_taxonomy.xlsx, and
+\\label{app:strings}) and leaves the prose alone.
 """
 
 import argparse
@@ -154,6 +155,89 @@ def sources_table(blocks, variant="T1.primary", label="tab:sources"):
             + "\n\\bottomrule\n\\end{longtable}")
 
 
+# ---------------------------------------------------------------- taxonomy
+
+TAXONOMY = ROOT / "variable_taxonomy.xlsx"
+# which level of the extraction each variable of the workbook belongs to
+LEVEL = {
+    "study": ["Scale", "Research design", "is_agentic", "AI Model", "AI measure",
+              "Data Source", "Unit of analysis", "sample population type", "sample population expertise",
+              "sample size", "Sample representativeness", "countries", "Time period of data",
+              "focus topic", "focus dimension", "peer-reviewed"],
+    "task": ["Task label", "Open task label", "SOC major group (2 digit)", "Task structure",
+             "Task embodiment", "Intermediate Work Activities (IWA from O*NET)", "AI role",
+             "experimental design", "Task complexity"],
+}
+SKIP = {"sample population type - free text", "finding type labels"}   # effect level: see EFFECT_ROWS
+EFFECT_ROWS = [
+    ("Finding type", "productivity: time, volume or quality; employment or hiring; wages or earnings; "
+                     "labour demand; skill split; task shift; output diversity; performance dispersion; "
+                     "adoption or usage; secondary outcome; other"),
+    ("Outcome, contrast, subgroup, horizon", "free text, as the paper names them; together they define "
+                                             "the estimand"),
+    ("Role", "main (the paper's preferred estimate of the estimand, exactly one per estimand); "
+             "supporting (another specification of the same estimand)"),
+    ("Effect", "as printed; as a number; type (mean difference, percent change, ratio, standardised "
+               "difference, regression coefficient, difference-in-differences, elasticity, "
+               "interaction, simulated, other); units; sign"),
+    ("Uncertainty", "standard error, 95\\% interval, $p$, as printed"),
+    ("Arm statistics", "$n$, mean and SD of the treated and the comparison arm, as printed; Hedges' $g$ "
+                       "is derived from them in code"),
+    ("Provenance", "estimated (read from a figure or computed); table, figure or page"),
+]
+
+
+def _tex_cell(s):
+    return esc(" ".join(str(s).split()))
+
+
+def taxonomy_rows():
+    """[(level, variable, categories)] from the workbook, in its order."""
+    import openpyxl
+    ws = openpyxl.load_workbook(TAXONOMY, read_only=True, data_only=True)["taxonomy"]
+    rows = list(ws.iter_rows(values_only=True))[1:]
+    by, order, var = {}, [], None
+    for r in rows:
+        if r[0] and str(r[0]).strip():
+            var = str(r[0]).strip()
+        if not var or var in SKIP or not (r[1] and str(r[1]).strip()):
+            continue
+        if var not in by:
+            by[var], order = [], order + [var]
+        by[var].append(str(r[1]).strip())
+    level = {v: lvl for lvl, vs in LEVEL.items() for v in vs}
+    out = []
+    for v in order:
+        cats = by[v]
+        if v == "Task complexity":
+            cats = [c + " (yes/no, scored blind from the descriptive fields)" for c in cats]
+        if v == "SOC major group (2 digit)":
+            cats = [c.replace(" Occupations", "") for c in cats]
+        out.append((level.get(v, "study"), v, "; ".join(cats)))
+    return out
+
+
+def taxonomy_table():
+    rows = taxonomy_rows()
+    body = []
+    for lvl, head in (("study", "Study (once per paper)"),
+                      ("task", "Unit (one per task or analysis population)")):
+        body.append(f"\\multicolumn{{2}}{{@{{}}l}}{{\\emph{{{head}}}}} \\\\")
+        body += [f"\\quad {_tex_cell(v)} & {_tex_cell(c)} \\\\" for l, v, c in rows if l == lvl]
+    body.append("\\multicolumn{2}{@{}l}{\\emph{Effect (one per reported estimate)}} \\\\")
+    body += [f"\\quad {v} & {c} \\\\" for v, c in EFFECT_ROWS]
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{3.6cm}"
+            ">{\\raggedright\\arraybackslash}p{11.8cm}@{}}\n"
+            "\\caption{Variables labelled or extracted per included paper, by level. Study and unit "
+            "variables follow the review's variable taxonomy; effect variables follow the effect "
+            "record of Section~\\ref{sec:effects}. Categorical variables list their categories; the "
+            "others are free text or numbers, always with a verbatim quote and page.}"
+            "\\label{tab:taxonomy}\\\\\n"
+            "\\toprule\nVariable & Categories or content \\\\\n\\midrule\n\\endfirsthead\n"
+            "\\toprule\nVariable & Categories or content \\\\\n\\midrule\n\\endhead\n"
+            + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
+
+
 def appendix(blocks):
     out = ["\\section{Search strings}\\label{app:strings}\n"
            "%==========================================================================\n\n"
@@ -192,6 +276,12 @@ def main() -> int:
         s = t.rindex("\\begin{longtable}", 0, lab)
         e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
         t = t[:s] + sources_table(blocks, variant, f"tab:sources_{tier}") + t[e:]
+
+    if "\\label{tab:taxonomy}" in t and TAXONOMY.exists():
+        lab = t.index("\\label{tab:taxonomy}")
+        s = t.rindex("\\begin{longtable}", 0, lab)
+        e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
+        t = t[:s] + taxonomy_table() + t[e:]
 
     s = t.index("\\section{Search strings}")
     e = t.index("\\end{document}")
