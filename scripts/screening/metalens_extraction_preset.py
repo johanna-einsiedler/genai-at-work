@@ -75,10 +75,14 @@ FINDING_TYPES = [
     {"value": "skill_split", "label": "Lower- vs higher-skill effect"},
     {"value": "task_shift", "label": "Change in the share or volume of a kind of work"},
     {"value": "output_diversity", "label": "Collective output diversity"},
+    {"value": "performance_dispersion", "label": "Dispersion or inequality of performance across people"},
+    {"value": "adoption_usage", "label": "Adoption or usage of AI as the outcome"},
+    {"value": "secondary_outcome", "label": "Secondary outcome (well-being, attitudes, beliefs)"},
     {"value": "other", "label": "Other"},
 ]
 EFFECT_TYPES = ["mean_difference", "percent_change", "ratio", "standardized_difference",
-                "regression_coefficient", "difference_in_differences", "elasticity", "other"]
+                "regression_coefficient", "difference_in_differences", "elasticity", "interaction",
+                "simulated", "other"]
 
 
 def f(name, type_, label, help_, **kw):
@@ -222,20 +226,22 @@ def effect_fields():
         f("contrast", "string", "Contrast", "what is compared with what: 'ChatGPT access vs no access, "
           "second task'; 'high- vs low-exposure occupations, 2022-2024 vs 2018-2021'",
           required=True, evidence="row", confidence="results"),
-        f("population", "string", "Population", "'full sample' or the subgroup this row is for: 'bottom "
-          "half of baseline ability', 'workers under 30', 'junior developers'",
+        f("subgroup", "string", "Subgroup", "'full sample', or the subset this row is for — of people "
+          "('bottom half of baseline ability', 'junior developers'), of tasks ('routine topics'), of "
+          "sites ('Microsoft experiment') or of time since treatment ('first 3 months')",
           required=True, evidence="row", confidence="results"),
         f("horizon", "string", "Horizon", "when the outcome is measured relative to AI access: 'same "
           "session', '8 weeks after rollout', '2 years'; null if a single cross-section",
           evidence="row"),
         f("estimand", "string", "Estimand", "a short key naming the quantity: '<outcome> | <contrast> | "
-          "<population> | <horizon>'. Rows that estimate the SAME quantity in different "
-          "specifications share the key; a different outcome, contrast, population or horizon is a "
+          "<subgroup> | <horizon>'. Rows that estimate the SAME quantity in different "
+          "specifications share the key; a different outcome, contrast, subgroup or horizon is a "
           "different estimand", evidence="none"),
         f("role", "enum", "Role", "main = the paper's preferred estimate of this estimand (pre-registered "
-          "or headline specification) — exactly one per estimand; supporting = a robustness or "
-          "alternative specification of the same estimand; heterogeneity = a subgroup estimate",
-          options=["main", "supporting", "heterogeneity"], evidence="none"),
+          "or headline specification; the abstract's number when unclear) — exactly one per estimand, "
+          "subgroup estimands included; supporting = a robustness, alternative-scale or alternative-"
+          "specification estimate of the same estimand", options=["main", "supporting"],
+          evidence="none"),
         f("effect_reported", "string", "Effect as reported", "the number exactly as printed, with its "
           "sign and unit: '-40%', '+0.41 SDs', '0.18 (0.05)'", required=True, evidence="row",
           confidence="results"),
@@ -316,7 +322,7 @@ def build_spec():
                 "help": "one row per reported estimate: every main estimate, every robustness "
                         "specification worth a row, and every heterogeneity split (by baseline skill, "
                         "ability, tenure, age) — the splits are the substantive point of many papers",
-                "title": "{outcome} — {population}",
+                "title": "{outcome} — {subgroup}",
                 "evidence": "row",
                 "layout": "table",
                 "fields": effect_fields(),
@@ -406,12 +412,35 @@ it, in the comparison the paper itself defines. Record every estimate of it, and
 heterogeneity split (by baseline skill, ability, experience, tenure, age, occupation), because
 the splits are the substantive point of many papers.
 
-- estimand: a short key "<outcome> | <contrast> | <population> | <horizon>". Two rows that
-  estimate the same quantity in different specifications share the key.
+- One row = one outcome, one contrast, one subgroup, one horizon. A sentence such as "time
+  fell 40% and quality rose 18%" is two rows; a table cell giving two arms is two rows.
+- estimand: a short key "<outcome> | <contrast> | <subgroup> | <horizon>". Two rows that
+  estimate the same quantity in different specifications (another scale, another estimator,
+  a robustness check, a re-grading) share the key.
 - role: exactly ONE row per estimand is "main" — the paper's preferred estimate (the
-  pre-registered or headline specification; when unclear, the one in the abstract). Other
-  specifications of the same estimand are "supporting". A subgroup estimate is
-  "heterogeneity", with the subgroup named in population.
+  pre-registered or headline specification; when unclear, the one in the abstract). Every
+  other row of that estimand is "supporting". Subgroup estimands follow the same rule: the
+  bottom-half-skill estimate is its own estimand with its own main.
+- Heterogeneity is a subgroup, not a role: splits by people (skill, tenure, age, gender),
+  by tasks or topics, by site or firm, or by time since treatment ("first three months")
+  are rows whose subgroup names the split. An INTERACTION coefficient (the difference
+  between two subgroup effects, "AI x high baseline") is a row of its own with
+  effect_type = interaction and the two subgroups named in contrast.
+- Different contrasts are different estimands: intent-to-treat (assigned vs not) and
+  treatment-on-the-treated or LATE (users vs non-users) each get their own main; so do
+  two AI arms (GPT only; GPT with a guide) against the same control, and an AI arm against
+  another AI arm.
+- horizon belongs to the estimand only when the paper measured the outcome at separately
+  designed times (two weeks and two months after the experiment); a split of one pooled
+  estimate by time since adoption is a subgroup.
+- What is NOT an effect row: statistics within one arm with no with-versus-without-AI
+  contrast — take-up, adherence, usage intensity, balance checks, attrition rates, the
+  coefficient of a covariate, a correlation inside the control group, an AI-alone score.
+  Put what matters in the unit's notes. Effects of AI on such things (attrition, later
+  adoption, satisfaction) ARE rows, with finding_type adoption_usage or secondary_outcome.
+- Outcomes about the DISPERSION of performance (a narrower interquartile range with AI, a
+  flatter slope of second-task on first-task grade) are rows with finding_type
+  performance_dispersion; a simulated or counterfactual version is effect_type simulated.
 - effect_reported is the number exactly as printed, sign and unit included; effect_value the
   same number as a plain number, in the units named by effect_type and effect_units. Never
   rescale: a percent stays a percent, SD units stay SD units.
@@ -424,7 +453,9 @@ the splits are the substantive point of many papers.
 - direction says which side is better for the outcome (down for time and errors); sign says
   what the authors found (+ / - / 0 / mixed). Do not negate values.
 - Prefer the primary analysis population. When the abstract and a table disagree, use the
-  table and note the discrepancy.
+  table and note the discrepancy. An event-study or experience curve is not one row:
+  record the endpoints the paper highlights (with their horizon) and describe the curve
+  in notes.
 
 # CODING RULES
 
@@ -478,8 +509,8 @@ ${guidance}
   inconsistent numbers across the paper, or a missing comparison arm.
 
 Before returning, check that every unit has at least one effect row, every effect row has a
-role and exactly one row per estimand is main, and the treated and comparison values in a row
-are on the same scale.
+role, exactly one row per estimand is main, no row mixes two outcomes or two arms, and the
+treated and comparison values in a row are on the same scale.
 """
 
 

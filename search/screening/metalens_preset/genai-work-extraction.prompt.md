@@ -28,12 +28,35 @@ it, in the comparison the paper itself defines. Record every estimate of it, and
 heterogeneity split (by baseline skill, ability, experience, tenure, age, occupation), because
 the splits are the substantive point of many papers.
 
-- estimand: a short key "<outcome> | <contrast> | <population> | <horizon>". Two rows that
-  estimate the same quantity in different specifications share the key.
+- One row = one outcome, one contrast, one subgroup, one horizon. A sentence such as "time
+  fell 40% and quality rose 18%" is two rows; a table cell giving two arms is two rows.
+- estimand: a short key "<outcome> | <contrast> | <subgroup> | <horizon>". Two rows that
+  estimate the same quantity in different specifications (another scale, another estimator,
+  a robustness check, a re-grading) share the key.
 - role: exactly ONE row per estimand is "main" — the paper's preferred estimate (the
-  pre-registered or headline specification; when unclear, the one in the abstract). Other
-  specifications of the same estimand are "supporting". A subgroup estimate is
-  "heterogeneity", with the subgroup named in population.
+  pre-registered or headline specification; when unclear, the one in the abstract). Every
+  other row of that estimand is "supporting". Subgroup estimands follow the same rule: the
+  bottom-half-skill estimate is its own estimand with its own main.
+- Heterogeneity is a subgroup, not a role: splits by people (skill, tenure, age, gender),
+  by tasks or topics, by site or firm, or by time since treatment ("first three months")
+  are rows whose subgroup names the split. An INTERACTION coefficient (the difference
+  between two subgroup effects, "AI x high baseline") is a row of its own with
+  effect_type = interaction and the two subgroups named in contrast.
+- Different contrasts are different estimands: intent-to-treat (assigned vs not) and
+  treatment-on-the-treated or LATE (users vs non-users) each get their own main; so do
+  two AI arms (GPT only; GPT with a guide) against the same control, and an AI arm against
+  another AI arm.
+- horizon belongs to the estimand only when the paper measured the outcome at separately
+  designed times (two weeks and two months after the experiment); a split of one pooled
+  estimate by time since adoption is a subgroup.
+- What is NOT an effect row: statistics within one arm with no with-versus-without-AI
+  contrast — take-up, adherence, usage intensity, balance checks, attrition rates, the
+  coefficient of a covariate, a correlation inside the control group, an AI-alone score.
+  Put what matters in the unit's notes. Effects of AI on such things (attrition, later
+  adoption, satisfaction) ARE rows, with finding_type adoption_usage or secondary_outcome.
+- Outcomes about the DISPERSION of performance (a narrower interquartile range with AI, a
+  flatter slope of second-task on first-task grade) are rows with finding_type
+  performance_dispersion; a simulated or counterfactual version is effect_type simulated.
 - effect_reported is the number exactly as printed, sign and unit included; effect_value the
   same number as a plain number, in the units named by effect_type and effect_units. Never
   rescale: a percent stays a percent, SD units stay SD units.
@@ -46,7 +69,9 @@ the splits are the substantive point of many papers.
 - direction says which side is better for the outcome (down for time and errors); sign says
   what the authors found (+ / - / 0 / mixed). Do not negate values.
 - Prefer the primary analysis population. When the abstract and a table disagree, use the
-  table and note the discrepancy.
+  table and note the discrepancy. An event-study or experience curve is not one row:
+  record the endpoints the paper highlights (with their horizon) and describe the curve
+  in notes.
 
 # CODING RULES
 
@@ -100,5 +125,5 @@ ${guidance}
   inconsistent numbers across the paper, or a missing comparison arm.
 
 Before returning, check that every unit has at least one effect row, every effect row has a
-role and exactly one row per estimand is main, and the treated and comparison values in a row
-are on the same scale.
+role, exactly one row per estimand is main, no row mixes two outcomes or two arms, and the
+treated and comparison values in a row are on the same scale.

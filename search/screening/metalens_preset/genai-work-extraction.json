@@ -460,7 +460,7 @@
         "key": "effects",
         "label": "Effect",
         "help": "one row per reported estimate: every main estimate, every robustness specification worth a row, and every heterogeneity split (by baseline skill, ability, tenure, age) — the splits are the substantive point of many papers",
-        "title": "{outcome} — {population}",
+        "title": "{outcome} — {subgroup}",
         "evidence": "row",
         "layout": "table",
         "fields": [
@@ -507,6 +507,18 @@
                 "label": "Collective output diversity"
               },
               {
+                "value": "performance_dispersion",
+                "label": "Dispersion or inequality of performance across people"
+              },
+              {
+                "value": "adoption_usage",
+                "label": "Adoption or usage of AI as the outcome"
+              },
+              {
+                "value": "secondary_outcome",
+                "label": "Secondary outcome (well-being, attitudes, beliefs)"
+              },
+              {
                 "value": "other",
                 "label": "Other"
               }
@@ -546,10 +558,10 @@
             "confidence": "results"
           },
           {
-            "name": "population",
+            "name": "subgroup",
             "type": "string",
-            "label": "Population",
-            "help": "'full sample' or the subgroup this row is for: 'bottom half of baseline ability', 'workers under 30', 'junior developers'",
+            "label": "Subgroup",
+            "help": "'full sample', or the subset this row is for — of people ('bottom half of baseline ability', 'junior developers'), of tasks ('routine topics'), of sites ('Microsoft experiment') or of time since treatment ('first 3 months')",
             "required": true,
             "evidence": "row",
             "confidence": "results"
@@ -565,18 +577,17 @@
             "name": "estimand",
             "type": "string",
             "label": "Estimand",
-            "help": "a short key naming the quantity: '<outcome> | <contrast> | <population> | <horizon>'. Rows that estimate the SAME quantity in different specifications share the key; a different outcome, contrast, population or horizon is a different estimand",
+            "help": "a short key naming the quantity: '<outcome> | <contrast> | <subgroup> | <horizon>'. Rows that estimate the SAME quantity in different specifications share the key; a different outcome, contrast, subgroup or horizon is a different estimand",
             "evidence": "none"
           },
           {
             "name": "role",
             "type": "enum",
             "label": "Role",
-            "help": "main = the paper's preferred estimate of this estimand (pre-registered or headline specification) — exactly one per estimand; supporting = a robustness or alternative specification of the same estimand; heterogeneity = a subgroup estimate",
+            "help": "main = the paper's preferred estimate of this estimand (pre-registered or headline specification; the abstract's number when unclear) — exactly one per estimand, subgroup estimands included; supporting = a robustness, alternative-scale or alternative-specification estimate of the same estimand",
             "options": [
               "main",
-              "supporting",
-              "heterogeneity"
+              "supporting"
             ],
             "evidence": "none"
           },
@@ -610,6 +621,8 @@
               "regression_coefficient",
               "difference_in_differences",
               "elasticity",
+              "interaction",
+              "simulated",
               "other"
             ],
             "evidence": "none"
