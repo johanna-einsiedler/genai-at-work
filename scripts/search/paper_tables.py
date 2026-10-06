@@ -210,7 +210,7 @@ def taxonomy_rows():
     for v in order:
         cats = by[v]
         if v == "Task complexity":
-            cats = [c + " (yes/no, scored blind from the descriptive fields)" for c in cats]
+            cats = cats[:-1] + [cats[-1] + " (each yes/no, scored blind from the descriptive fields)"]
         if v == "SOC major group (2 digit)":
             cats = [c.replace(" Occupations", "") for c in cats]
         out.append((level.get(v, "study"), v, "; ".join(cats)))
@@ -226,8 +226,8 @@ def taxonomy_table():
         body += [f"\\quad {_tex_cell(v)} & {_tex_cell(c)} \\\\" for l, v, c in rows if l == lvl]
     body.append("\\multicolumn{2}{@{}l}{\\emph{Effect (one per reported estimate)}} \\\\")
     body += [f"\\quad {v} & {c} \\\\" for v, c in EFFECT_ROWS]
-    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{3.6cm}"
-            ">{\\raggedright\\arraybackslash}p{11.8cm}@{}}\n"
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{4.3cm}"
+            ">{\\raggedright\\arraybackslash}p{11.1cm}@{}}\n"
             "\\caption{Variables labelled or extracted per included paper, by level. Study and unit "
             "variables follow the review's variable taxonomy; effect variables follow the effect "
             "record of Section~\\ref{sec:effects}. Categorical variables list their categories; the "
