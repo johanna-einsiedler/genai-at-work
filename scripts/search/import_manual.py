@@ -7,7 +7,7 @@ results; this script does the rest:
 
     python3 -m scripts.search.import_manual --variant T1.primary
 
-It reads every export under  search/manual/exports/<source>/  where <source> is
+It reads every export under  search/manual/exports/<tier>/<source>/  where <source> is
 the directory name (scopus, wos, acm, ebsco, google_scholar, brookings_web, ...),
 in any of these formats, detected by extension:
 
@@ -176,9 +176,10 @@ def main() -> int:
     d1 = date.fromisoformat(fz[1]) if fz else date.today()
     tier = a.variant.split(".")[0]
     tech = [term_regex(t) for t in groups[0]]
+    exports = EXPORTS / tier
 
-    if not EXPORTS.exists() or not any(EXPORTS.iterdir()):
-        print(f"nothing to import: put exports under {EXPORTS.relative_to(ROOT)}/<source>/")
+    if not exports.exists() or not any(exports.iterdir()):
+        print(f"nothing to import: put exports under {exports.relative_to(ROOT)}/<source>/")
         return 0
 
     pool_keys = set()
@@ -191,7 +192,7 @@ def main() -> int:
             pool_keys.update(k for k in ((p.get("doi") or "").lower(), norm_title(p.get("title")))
                              if k)
 
-    for sdir in sorted(d for d in EXPORTS.iterdir() if d.is_dir()):
+    for sdir in sorted(d for d in exports.iterdir() if d.is_dir()):
         records, files = load_source(sdir)
         if not records:
             continue

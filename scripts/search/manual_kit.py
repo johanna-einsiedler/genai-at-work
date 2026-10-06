@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Write the hand-search kit: one ready-to-paste string per database, plus instructions.
 
-    python3 -m scripts.search.manual_kit --variant T1.primary
+    python3 -m scripts.search.manual_kit --variant T1.primary      # also T2.primary, T3.primary
 
-Generates search/manual/README.md from the frozen term blocks, so the strings a
+Generates search/manual/README_<tier>.md from the frozen term blocks, so the strings a
 person pastes into Scopus or Web of Science are the same terms the scripted
 sources used. Also creates the export folders, a log sheet, and a CSV template
 for sources with no export function.
@@ -30,15 +30,35 @@ SOURCES = ["scopus", "wos", "acm", "ebsco", "google_scholar", "brookings_web"]
 # Google Scholar truncates queries at ~256 characters and does not parse nested
 # parentheses reliably, so it gets short queries aimed at different angles
 # instead of the full string. It is a supplementary source: first 200 results each.
-SCHOLAR = [
-    '"generative AI" OR ChatGPT OR "large language model" productivity experiment workers',
-    '"generative AI" OR LLM "field experiment" OR "randomized controlled trial" workers productivity',
-    '"GitHub Copilot" OR "AI coding assistant" developers productivity "randomized" OR "experiment"',
-    'ChatGPT OR "generative AI" professionals OR freelancers "task performance" experiment',
-    '"generative AI" OR ChatGPT "difference-in-differences" OR "natural experiment" workers productivity',
-]
-BROOKINGS = ["generative AI productivity experiment", "generative AI workers randomized",
-             "ChatGPT productivity workers evidence", "AI assistant field experiment"]
+SCHOLAR = {
+    "T1": [
+        '"generative AI" OR ChatGPT OR "large language model" productivity experiment workers',
+        '"generative AI" OR LLM "field experiment" OR "randomized controlled trial" workers productivity',
+        '"GitHub Copilot" OR "AI coding assistant" developers productivity "randomized" OR "experiment"',
+        'ChatGPT OR "generative AI" professionals OR freelancers "task performance" experiment',
+        '"generative AI" OR ChatGPT "difference-in-differences" OR "natural experiment" workers productivity',
+    ],
+    "T2": [
+        '"AI exposure" OR "exposure to AI" occupations tasks index',
+        '"generative AI" OR "large language models" occupational exposure measure',
+        '"artificial intelligence" "automation risk" OR automatability occupations tasks',
+        '"AI exposure" occupations "O*NET" OR ONET OR ISCO wages',
+        '"large language models" "labor market" OR "labour market" exposure tasks skills',
+    ],
+    "T3": [
+        '"generative AI" OR ChatGPT employment "job postings" OR vacancies',
+        '"artificial intelligence" "labor demand" OR "labour demand" occupations evidence',
+        '"generative AI" OR "large language models" freelancers earnings "online labor market"',
+        '"AI adoption" firms employment wages "difference-in-differences" OR "event study"',
+        '"generative AI" "entry-level" OR junior hiring employment',
+    ],
+}
+BROOKINGS = {
+    "T1": ["generative AI productivity experiment", "generative AI workers randomized",
+           "ChatGPT productivity workers evidence", "AI assistant field experiment"],
+    "T2": ["AI exposure occupations", "generative AI occupational exposure", "automation risk jobs AI"],
+    "T3": ["AI labor market employment", "generative AI jobs wages", "AI job postings hiring"],
+}
 
 
 def _term(t):
@@ -57,6 +77,7 @@ def main() -> int:
     ap.add_argument("--variant", default="T1.primary")
     a = ap.parse_args()
     blocks = load_blocks()
+    tier = a.variant.split(".")[0]
     groups = variant_groups(a.variant, blocks)
     fz = frozen_entry(a.variant, blocks)
     d0, d1 = (fz["window"] if fz else (blocks["date_from"], "today"))
@@ -64,17 +85,20 @@ def main() -> int:
     acm = " AND ".join("(" + " OR ".join(dict.fromkeys(_term(t) for t in g)) + ")" for g in groups)
 
     for s in SOURCES:
-        (MANUAL / "exports" / s).mkdir(parents=True, exist_ok=True)
-        (MANUAL / "exports" / s / ".gitkeep").touch()
+        (MANUAL / "exports" / tier / s).mkdir(parents=True, exist_ok=True)
+        (MANUAL / "exports" / tier / s / ".gitkeep").touch()
     log = MANUAL / "log.csv"
-    if not log.exists():
-        log.write_text("date,source,query_or_string,limits_applied,hits_shown,records_exported,"
-                       "export_file,notes\n")
+    if not log.exists() or log.read_text().strip().count("\n") == 0:
+        log.write_text("date,tier,source,query_or_string,limits_applied,hits_shown,"
+                       "records_exported,export_file,notes\n")
     (MANUAL / "hand_template.csv").write_text("title,authors,year,url,doi,abstract\n")
 
     frozen = (f"frozen on {fz['frozen_on']}, fingerprint `{fz['terms_fingerprint']}`"
               if fz else "NOT FROZEN — draft terms")
     md = f"""# Hand-search kit — {a.variant}
+
+One kit per tier: README_T1.md, README_T2.md, README_T3.md. Each database is searched
+once per tier, and each tier's exports go in their own folder.
 
 Generated by `python3 -m scripts.search.manual_kit --variant {a.variant}` from
 `scripts/search/blocks.json` ({frozen}). **Window: {d0} to {d1}.**
@@ -82,8 +106,8 @@ Generated by `python3 -m scripts.search.manual_kit --variant {a.variant}` from
 ## How this works
 
 1. Run the search in each database below and export **all** results, with abstracts.
-2. Save each export, under any file name, in `search/manual/exports/<source>/`.
-3. Add one line per search to `search/manual/log.csv` (date, string used, hits shown,
+2. Save each export, under any file name, in `search/manual/exports/{tier}/<source>/`.
+3. Add one line per search to `search/manual/log.csv` (date, tier, string used, hits shown,
    records exported). PRISMA needs these numbers.
 4. Run `python3 -m scripts.search.import_manual --variant {a.variant}`.
 
@@ -139,7 +163,7 @@ no abstracts, so it is a supplementary source with a pre-set stopping rule: **th
 save each result list as **CSV**. Record the hit count it reports; those counts are not
 reproducible, which is why they are logged with a date.
 
-""" + "\n".join(f"{i}. `{q}`" for i, q in enumerate(SCHOLAR, 1)) + f"""
+""" + "\n".join(f"{i}. `{q}`" for i, q in enumerate(SCHOLAR[tier], 1)) + f"""
 
 Scholar exports have no abstracts, so the importer cannot verify them: records whose
 title matches a technology term go on the flagged list, and the pool builder then tries
@@ -151,17 +175,17 @@ brookings.edu disallows scripted use of its site search, and its reports are in 
 index. Search by hand at <https://www.brookings.edu/search/> with each query below, and
 for every research report or working paper from {str(d0)[:4]} on that looks relevant, add a
 row to a copy of `search/manual/hand_template.csv` saved in
-`search/manual/exports/brookings_web/` (paste the summary as the abstract).
+`search/manual/exports/{tier}/brookings_web/` (paste the summary as the abstract).
 
-""" + "\n".join(f"{i}. `{q}`" for i, q in enumerate(BROOKINGS, 1)) + """
+""" + "\n".join(f"{i}. `{q}`" for i, q in enumerate(BROOKINGS[tier], 1)) + """
 
 ## Not needed by hand
 
 CEPR discussion papers are downloaded whole from EconPapers by
 `institutional_search.py --sources cepr` and filtered like every other scripted source.
 """
-    (MANUAL / "README.md").write_text(md)
-    print(f"wrote {(MANUAL / 'README.md').relative_to(ROOT)}  "
+    (MANUAL / f"README_{tier}.md").write_text(md)
+    print(f"wrote {(MANUAL / f'README_{tier}.md').relative_to(ROOT)}  "
           f"(string length {len(core):,} characters)")
     return 0
 
