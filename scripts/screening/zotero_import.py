@@ -3,6 +3,8 @@
 
     python3 -m scripts.screening.zotero_import --csv ~/Downloads/zotero.csv [--link] [--force]
     python3 -m scripts.screening.zotero_import --scan            # PDFs dropped by hand into pdf/
+    python3 -m scripts.screening.zotero_import --csv ~/Downloads/zotero.csv --abstracts
+                                                                 # only copy abstracts into manual_abstracts.csv
 
 The round trip: export_bibtex.py writes a .bib whose entries carry a tag
 rid:<record_id>; Zotero imports it, "Find Available PDF" fetches what it can,
@@ -16,6 +18,11 @@ to search/fulltext/txt/<rid>.txt — the same layout the quote checker expects.
 Writes search/fulltext/status.csv (one row per record seen) and
 search/fulltext/missing_pdf.csv (records of the requested set without a PDF,
 for hand retrieval).
+
+With --abstracts, the export's "Abstract Note" column is copied into
+search/screening/manual_abstracts.csv for the matching records (only where the
+sheet's abstract is still empty), and nothing else is touched; the next
+build_pool run picks them up and re-filters those records.
 """
 
 import argparse
@@ -127,6 +134,39 @@ def extract(rid, force):
     return pages, len(text), ""
 
 
+def import_abstracts(csv_path, pool):
+    """Zotero's 'Abstract Note' -> manual_abstracts.csv, for records still without one."""
+    sheet = SCREEN / "manual_abstracts.csv"
+    rows = read_csv(sheet) if sheet.exists() else []
+    by_id = {r["record_id"]: r for r in rows}
+    idx = index_pool(pool)
+    filled, seen = 0, 0
+    for row in read_csv(csv_path):
+        ab = " ".join((row.get("Abstract Note") or "").split())
+        if not ab:
+            continue
+        rid, _how = match_row(row, idx)
+        if not rid:
+            continue
+        seen += 1
+        r = by_id.get(rid)
+        if r is None:
+            if pool.get(rid, {}).get("abstract"):
+                continue                        # already has one from the search
+            r = {"record_id": rid, "tier": "|".join(pool[rid].get("retrieved_by", [])),
+                 "title": pool[rid].get("title"), "link": "", "why_missing": "", "abstract": ""}
+            rows.append(r)
+            by_id[rid] = r
+        if not (r.get("abstract") or "").strip():
+            r["abstract"] = ab
+            filled += 1
+    write_csv(sheet, rows, ["record_id", "tier", "title", "link", "why_missing", "abstract"])
+    print(f"{seen} Zotero rows with an abstract matched the pool; {filled} abstracts written to "
+          f"{sheet.relative_to(ROOT)}. Next: python3 -m scripts.screening.build_pool "
+          "--variants T1.primary,T2.primary,T3.primary")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -137,9 +177,13 @@ def main() -> int:
                     help="CSV with a record_id column: the records that need full text")
     ap.add_argument("--link", action="store_true", help="symlink into Zotero storage instead of copying")
     ap.add_argument("--force", action="store_true", help="re-copy and re-extract")
+    ap.add_argument("--abstracts", action="store_true",
+                    help="with --csv: copy abstracts into manual_abstracts.csv and stop")
     a = ap.parse_args()
     if not a.csv and not a.scan:
         ap.error("give --csv <zotero export> or --scan")
+    if a.abstracts:
+        return import_abstracts(a.csv, load_pool(a.pool))
     PDF.mkdir(parents=True, exist_ok=True)
     TXT.mkdir(parents=True, exist_ok=True)
     pool = load_pool(a.pool)
