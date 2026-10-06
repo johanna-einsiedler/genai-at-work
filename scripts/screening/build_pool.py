@@ -19,6 +19,10 @@ Steps:
   4. A record that only came in flagged, but now has an abstract, is re-run
      through the exact filter: it becomes verified or is dropped with the
      reason recorded. The filter is the same one every source used.
+  6. With --drop-no-abstract, records that still have no abstract after every
+     route (Crossref, landing page, Semantic Scholar, the Zotero Connector by
+     hand) are set aside as not retrievable (pool_no_abstract.jsonl) instead
+     of being screened from the title alone.
   5. Records published in a journal on the predatory-journal list
      (search/screening/predatory_journals.csv; its origin and retrieval date
      are in predatory_journals.source.json) are removed before screening and
@@ -42,6 +46,7 @@ Writes:
   search/screening/pool.jsonl                the merged pool (--variants), one line per paper
   search/screening/pool_dropped.jsonl        papers dropped from every tier they were in
   search/screening/pool_excluded.jsonl       papers in a listed predatory journal
+  search/screening/pool_no_abstract.jsonl    papers set aside as not retrievable (--drop-no-abstract)
   search/screening/<tier>_pool.jsonl        per-tier view (flat schema), one line per unique paper
   search/screening/<tier>_pool_dropped.jsonl flagged records that failed the
                                              filter once their abstract was found
@@ -370,6 +375,8 @@ def main() -> int:
                                       "(merged pool plus per-tier files)")
     ap.add_argument("--backfill", action="store_true",
                     help="fetch missing abstracts (Crossref, then landing page); cached")
+    ap.add_argument("--drop-no-abstract", action="store_true",
+                    help="set aside records that still have no abstract as not retrievable")
     a = ap.parse_args()
     variants = [v.strip() for v in (a.variants or a.variant or "T1.primary").split(",")]
     merged = bool(a.variants)
@@ -496,6 +503,13 @@ def main() -> int:
                 screened.append(e)
         kept = screened
 
+    # 6. not retrievable: no abstract after every route; set aside, not screened from the title
+    unretrievable = []
+    if a.drop_no_abstract:
+        unretrievable = [dict(e, exclude_reason="no abstract retrievable (Crossref, landing page, "
+                              "Semantic Scholar, Zotero Connector, hand search)")
+                         for e in kept if not e["abstract"]]
+        kept = [e for e in kept if e["abstract"]]
     missing = [e for e in kept if not e["abstract"]]
     for e in kept:
         e["needs_manual_abstract"] = not e["abstract"]
@@ -510,6 +524,7 @@ def main() -> int:
         dump(OUT / "pool.jsonl", kept)
         dump(OUT / "pool_dropped.jsonl", dropped)
         dump(OUT / "pool_excluded.jsonl", excluded)
+        dump(OUT / "pool_no_abstract.jsonl", unretrievable)
     for t in tiers:
         dump(OUT / f"{t}_pool.jsonl", [projection(e, t) for e in kept if t in e["retrieved_by"]])
         dump(OUT / f"{t}_pool_dropped.jsonl",
@@ -517,7 +532,9 @@ def main() -> int:
               for e in kept + dropped + excluded if t in e["dropped_tiers"]])
         dump(OUT / f"{t}_pool_excluded.jsonl",
              [projection(e, t) for e in excluded if t in e["retrieved_by"]])
-    write_manual_sheet(missing, cache)
+        dump(OUT / f"{t}_pool_no_abstract.jsonl",
+             [projection(e, t) for e in unretrievable if t in e["retrieved_by"]])
+    write_manual_sheet(missing or unretrievable, cache)
 
     src = {}
     for e in kept:
@@ -529,6 +546,8 @@ def main() -> int:
              f"{sum(1 for e in kept if e['dropped_tiers']):,}" if merged else ""))
     print(f"   removed, journal on the predatory-journal list: {len(excluded):,}"
           + ("" if listed else f"   (no list at {PREDATORY.relative_to(ROOT)}; step skipped)"))
+    if a.drop_no_abstract:
+        print(f"   set aside as not retrievable (no abstract after every route): {len(unretrievable):,}")
     print(f"   pool: {len(kept):,}   abstracts by source: {src}")
     if merged:
         by = {t: sum(1 for e in kept if t in e["retrieved_by"]) for t in tiers}

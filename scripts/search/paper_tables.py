@@ -102,6 +102,8 @@ def sources_table(blocks, variant="T1.primary", label="tab:sources"):
     dropped = sum(1 for _ in (POOL / f"{tier}_pool_dropped.jsonl").open())
     ex_file = POOL / f"{tier}_pool_excluded.jsonl"      # journal on the predatory list
     excluded = [json.loads(line) for line in ex_file.open()] if ex_file.exists() else []
+    na_file = POOL / f"{tier}_pool_no_abstract.jsonl"   # not retrievable
+    unretrievable = [json.loads(line) for line in na_file.open()] if na_file.exists() else []
     body, total, run_dates, newest = [], 0, [], 0.0
     for group, rows in SOURCES:
         body.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{group}}}}} \\\\")
@@ -132,12 +134,14 @@ def sources_table(blocks, variant="T1.primary", label="tab:sources"):
     window = (f"{_long_date(fz['window'][0])} to {_long_date(fz['window'][1])}" if fz
               else "not yet frozen")
     tail = [("All sources, before de-duplication", total),
-            ("Unique records", len(pool) + dropped + len(excluded)),
+            ("Unique records", len(pool) + dropped + len(excluded) + len(unretrievable)),
             ("\\quad missing abstracts filled in", filled),
             ("\\quad removed: failed the search terms once the abstract was filled in", dropped),
             ("\\quad removed: journal on the predatory-journal list", len(excluded)),
-            ("Records for screening", len(pool)),
-            ("\\quad of which still without an abstract", missing)]
+            ("\\quad set aside: no abstract retrievable", len(unretrievable)),
+            ("Records for screening", len(pool))]
+    if missing:
+        tail.append(("\\quad of which still without an abstract", missing))
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{4.6cm}"
             ">{\\raggedright\\arraybackslash}p{5.6cm}rrr@{}}\n"
             f"\\caption{{Sources searched for {tier} and the records each returned (window {window}; "

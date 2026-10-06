@@ -42,6 +42,10 @@ def main() -> int:
     ap.add_argument("--out", default=str(SCREEN / "zotero" / "abstract_worklist.html"))
     a = ap.parse_args()
     miss = [e for e in load_pool().values() if not e.get("abstract") and page_url(e)]
+    na = SCREEN / "pool_no_abstract.jsonl"           # set aside as not retrievable: still listed,
+    if na.exists():                                   # so a second pass can recover them
+        import json
+        miss += [e for e in (json.loads(l) for l in na.open()) if page_url(e)]
     miss.sort(key=lambda e: (min(ORDER[t] for t in e["retrieved_by"]),
                              0 if (e.get("doi") or "").startswith("10.2139") else 1, e["title"] or ""))
     rows = []
