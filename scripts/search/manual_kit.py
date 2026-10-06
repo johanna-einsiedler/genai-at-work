@@ -25,8 +25,9 @@ from .render import frozen_entry, load_blocks, variant_groups  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MANUAL = ROOT / "search" / "manual"
-SOURCES = ["scopus", "wos", "acm"]
-# Dropped 2026-10-06 (effort): EBSCO/ProQuest, Google Scholar, the Brookings website.
+SOURCES = ["scopus", "wos"]
+# Dropped 2026-10-06: EBSCO/ProQuest, Google Scholar, the Brookings website (effort);
+# the ACM Digital Library (Scopus indexes its proceedings; it added 1 of 56 T1 records).
 
 # Google Scholar truncates queries at ~256 characters and does not parse nested
 # parentheses reliably, so it gets short queries aimed at different angles
@@ -83,7 +84,6 @@ def main() -> int:
     fz = frozen_entry(a.variant, blocks)
     d0, d1 = (fz["window"] if fz else (blocks["date_from"], "today"))
     core = boolean(groups)
-    acm = " AND ".join("(" + " OR ".join(dict.fromkeys(_term(t) for t in g)) + ")" for g in groups)
 
     for s in SOURCES:
         (MANUAL / "exports" / tier / s).mkdir(parents=True, exist_ok=True)
@@ -136,20 +136,11 @@ Advanced search, Core Collection. Set the date range to {d0} – {d1}. Export as
 TS=( {core} )
 ```
 
-## ACM Digital Library
-
-Advanced Search → *Search within*: **Abstract**. Paste, set the publication date from
-{str(d0)[:4]}, and export all results as **BibTeX** (select all → Export Citations).
-This is the route to the CHI, CSCW and ICSE papers.
-
-```
-{acm}
-```
-
 ## Not searched by hand
 
-EBSCO/ProQuest, Google Scholar and the Brookings website were dropped on 2026-10-06:
-the effort is not justified next to the three databases above and the scripted sources.
+EBSCO/ProQuest, Google Scholar and the Brookings website were dropped on 2026-10-06
+(effort), and the ACM Digital Library too: Scopus indexes its proceedings, and the ACM
+export added 1 record in 56 for T1 and none for T2.
 Google Scholar can still serve for e-mail alerts of new papers (no export needed).
 
 ## Not needed by hand

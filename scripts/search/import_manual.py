@@ -8,12 +8,12 @@ results; this script does the rest:
     python3 -m scripts.search.import_manual --variant T1.primary
 
 It reads every export under  search/manual/exports/<tier>/<source>/  where <source> is
-the directory name (scopus, wos, acm, ebsco, google_scholar, brookings_web, ...),
+the directory name (scopus, wos, ...),
 in any of these formats, detected by extension:
 
-    .ris          Scopus, Web of Science, EBSCO, ProQuest, Zotero
-    .bib          ACM Digital Library, Google Scholar
-    .csv          Scopus CSV, Publish or Perish, or the hand-filled template
+    .ris          Scopus, Web of Science, Zotero
+    .bib          BibTeX exports
+    .csv          Scopus CSV or the hand-filled template
                   (columns: title, authors, year, url, doi, abstract)
 
 Each record then gets exactly the treatment a scripted source gets: the frozen

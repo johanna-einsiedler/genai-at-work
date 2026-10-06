@@ -38,20 +38,11 @@ Advanced search, Core Collection. Set the date range to 2022-01-01 – 2026-10-0
 TS=( ("generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GPT-4o" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe" OR "artificial intelligence" OR "AI adoption" OR "AI exposure" OR "AI technology" OR "AI technologies") AND ("labor market" OR "labour market" OR employment OR vacancy OR vacancies OR "job posting" OR "job postings" OR "job advertisement" OR "job ads" OR "freelance platform" OR "online labor market" OR "online labour market" OR firm OR firms OR establishment OR industry OR workforce) AND ("labor demand" OR "labour demand" OR hiring OR recruitment OR earnings OR wages OR wage OR separations OR layoffs OR "entry-level" OR junior OR "job ladder" OR substitution OR complementarity OR displacement OR "employment effects" OR "skill demand") )
 ```
 
-## ACM Digital Library
-
-Advanced Search → *Search within*: **Abstract**. Paste, set the publication date from
-2022, and export all results as **BibTeX** (select all → Export Citations).
-This is the route to the CHI, CSCW and ICSE papers.
-
-```
-("generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GPT-4o" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe" OR "artificial intelligence" OR "AI adoption" OR "AI exposure" OR "AI technology" OR "AI technologies") AND ("labor market" OR "labour market" OR employment OR vacancy OR vacancies OR "job posting" OR "job postings" OR "job advertisement" OR "job ads" OR "freelance platform" OR "online labor market" OR "online labour market" OR firm OR firms OR establishment OR industry OR workforce) AND ("labor demand" OR "labour demand" OR hiring OR recruitment OR earnings OR wages OR wage OR separations OR layoffs OR "entry-level" OR junior OR "job ladder" OR substitution OR complementarity OR displacement OR "employment effects" OR "skill demand")
-```
-
 ## Not searched by hand
 
-EBSCO/ProQuest, Google Scholar and the Brookings website were dropped on 2026-10-06:
-the effort is not justified next to the three databases above and the scripted sources.
+EBSCO/ProQuest, Google Scholar and the Brookings website were dropped on 2026-10-06
+(effort), and the ACM Digital Library too: Scopus indexes its proceedings, and the ACM
+export added 1 record in 56 for T1 and none for T2.
 Google Scholar can still serve for e-mail alerts of new papers (no export needed).
 
 ## Not needed by hand

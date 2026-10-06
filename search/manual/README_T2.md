@@ -38,20 +38,11 @@ Advanced search, Core Collection. Set the date range to 2022-01-01 – 2026-10-0
 TS=( ("generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GPT-4o" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe" OR "artificial intelligence" OR "AI adoption" OR "AI exposure" OR "AI technology" OR "AI technologies") AND (occupation OR occupations OR occupational OR task OR tasks OR job OR jobs OR skill OR skills OR "O NET" OR ONET OR ISCO OR "task content" OR "job content" OR "SOC code" OR "SOC codes" OR "Standard Occupational Classification" OR "occupational classification") AND ("AI exposure" OR "exposure to AI" OR "exposure to artificial intelligence" OR "occupational exposure" OR "task exposure" OR "labor market exposure" OR "labour market exposure" OR "exposure index" OR "exposure measure" OR "exposure score" OR "exposure scores" OR "automation exposure" OR automatability OR "automation potential" OR "automation risk" OR "risk of automation" OR "susceptible to automation" OR "susceptibility to automation" OR "AI susceptibility" OR "displacement risk" OR "technological displacement" OR "task-based measure" OR "expert labeling" OR "expert labelling" OR "occupational automation" OR "AI occupational impact") )
 ```
 
-## ACM Digital Library
-
-Advanced Search → *Search within*: **Abstract**. Paste, set the publication date from
-2022, and export all results as **BibTeX** (select all → Export Citations).
-This is the route to the CHI, CSCW and ICSE papers.
-
-```
-("generative AI" OR "generative artificial intelligence" OR GenAI OR "large language model" OR "large language models" OR LLM OR "foundation model" OR "AI assistant" OR "AI agent" OR "agentic AI" OR "AI tool" OR chatbot OR ChatGPT OR "GPT-4" OR "GPT-4o" OR "GitHub Copilot" OR "Microsoft 365 Copilot" OR "M365 Copilot" OR "Security Copilot" OR "Cursor IDE" OR "Cursor AI" OR "Claude Code" OR "Anthropic Claude" OR DeepSeek OR Midjourney OR "Stable Diffusion" OR "DALL-E" OR "Google Translate" OR "machine translation" OR "AI scribe" OR "artificial intelligence" OR "AI adoption" OR "AI exposure" OR "AI technology" OR "AI technologies") AND (occupation OR occupations OR occupational OR task OR tasks OR job OR jobs OR skill OR skills OR "O NET" OR ONET OR ISCO OR "task content" OR "job content" OR "SOC code" OR "SOC codes" OR "Standard Occupational Classification" OR "occupational classification") AND ("AI exposure" OR "exposure to AI" OR "exposure to artificial intelligence" OR "occupational exposure" OR "task exposure" OR "labor market exposure" OR "labour market exposure" OR "exposure index" OR "exposure measure" OR "exposure score" OR "exposure scores" OR "automation exposure" OR automatability OR "automation potential" OR "automation risk" OR "risk of automation" OR "susceptible to automation" OR "susceptibility to automation" OR "AI susceptibility" OR "displacement risk" OR "technological displacement" OR "task-based measure" OR "expert labeling" OR "expert labelling" OR "occupational automation" OR "AI occupational impact")
-```
-
 ## Not searched by hand
 
-EBSCO/ProQuest, Google Scholar and the Brookings website were dropped on 2026-10-06:
-the effort is not justified next to the three databases above and the scripted sources.
+EBSCO/ProQuest, Google Scholar and the Brookings website were dropped on 2026-10-06
+(effort), and the ACM Digital Library too: Scopus indexes its proceedings, and the ACM
+export added 1 record in 56 for T1 and none for T2.
 Google Scholar can still serve for e-mail alerts of new papers (no export needed).
 
 ## Not needed by hand

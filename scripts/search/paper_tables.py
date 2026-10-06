@@ -80,8 +80,7 @@ SOURCES = [
         ("SSRN", "OpenAlex API", ["ssrn"])]),
     ("Searched by hand", [
         ("Scopus", "manual export", ["scopus"]),
-        ("Web of Science", "manual export", ["wos"]),
-        ("ACM Digital Library", "manual export", ["acm"])]),
+        ("Web of Science", "manual export", ["wos"])]),
 ]
 
 
