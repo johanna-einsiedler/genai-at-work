@@ -5,6 +5,7 @@
     python3 -m scripts.screening.zotero_import --scan            # PDFs dropped by hand into pdf/
     python3 -m scripts.screening.zotero_import --csv ~/Downloads/zotero.csv --abstracts
                                                                  # only copy abstracts into manual_abstracts.csv
+    python3 -m scripts.screening.zotero_import --csv export.ris --abstracts   # a RIS export works too
 
 The round trip: export_bibtex.py writes a .bib whose entries carry a tag
 rid:<record_id>; Zotero imports it, "Find Available PDF" fetches what it can,
@@ -69,6 +70,27 @@ def page_text(pdf_path):
 def rids_from_tags(row):
     tags = (row.get("Manual Tags") or "") + ";" + (row.get("Automatic Tags") or "")
     return [t.strip()[4:] for t in tags.split(";") if t.strip().startswith("rid:")]
+
+
+def read_export(path):
+    """Rows of a Zotero export in the CSV column vocabulary, from CSV or RIS."""
+    path = Path(path)
+    if path.suffix.lower() != ".ris":
+        return read_csv(path)
+    import re
+    from ..search.import_manual import parse_ris
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
+    chunks = [c for c in re.split(r"^ER  -.*$", text, flags=re.M) if c.strip()]
+    rows = []
+    for rec, raw in zip(parse_ris(text), chunks):
+        kws = re.findall(r"^KW  - (.*)$", raw, re.M)
+        urls = re.findall(r"^(?:UR|L1|L2)  - (.*)$", raw, re.M)
+        rows.append({"Key": "", "Title": rec.get("title") or "", "DOI": rec.get("doi") or "",
+                     "Url": rec.get("url") or (urls[0] if urls else ""),
+                     "Abstract Note": rec.get("abstract") or "",
+                     "Manual Tags": "; ".join(kws), "Automatic Tags": "",
+                     "File Attachments": "; ".join(u for u in urls if u.lower().endswith(".pdf"))})
+    return rows
 
 
 def index_pool(pool):
@@ -141,7 +163,7 @@ def import_abstracts(csv_path, pool):
     by_id = {r["record_id"]: r for r in rows}
     idx = index_pool(pool)
     filled, seen = 0, 0
-    for row in read_csv(csv_path):
+    for row in read_export(csv_path):
         ab = " ".join((row.get("Abstract Note") or "").split())
         if not ab:
             continue
@@ -193,7 +215,7 @@ def main() -> int:
 
     unmatched, no_file = [], 0
     if a.csv:
-        for row in read_csv(a.csv):
+        for row in read_export(a.csv):
             rid, how = match_row(row, idx)
             if not rid or rid not in pool:
                 unmatched.append(row.get("Title", "")[:80])
