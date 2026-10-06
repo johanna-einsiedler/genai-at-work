@@ -1,0 +1,423 @@
+{
+  "format": 2,
+  "id": "genai-work-screening",
+  "version": 1,
+  "meta": {
+    "title": "GenAI at work — full-text screening",
+    "tagline": "Does the paper meet the inclusion criteria of the three tiers (experiments on work performance, exposure measures, labour-market measurement)? Every answer with its quote and page.",
+    "description": "Full-text screening for the systematic review of generative AI at work (extending del Rio-Chanona et al. 2025). One screening per paper: the twelve criteria of the three tiers answered true / false / unclear, each anchored to a verbatim passage with its page and rated for confidence; the analytic sample size, who did the task, the exposure measure and the labour-market design recorded. The preset never decides inclusion: verdicts are derived afterwards in code by one fixed rule (all criteria of a tier true = include; any false = exclude; otherwise uncertain), and the n >= 100 rule is applied there too.",
+    "mode": "extraction",
+    "hidden": false,
+    "brands": [
+      "metalens"
+    ]
+  },
+  "prompt": {
+    "file": "genai-work-screening.prompt.md",
+    "params": {
+      "guidance": {
+        "type": "text",
+        "label": "Guidance",
+        "help": "clarifications and examples from the prompt-improvement loop; the criteria themselves stay fixed",
+        "default": ""
+      }
+    }
+  },
+  "paper": {
+    "fields": []
+  },
+  "entries": {
+    "key": "screening",
+    "label": "Screening",
+    "help": "exactly one per paper: the criteria of all three tiers, answered from the full text",
+    "cardinality": "one",
+    "title": "Screening",
+    "evidence": "none",
+    "fields": [
+      {
+        "name": "t1_ai_treatment",
+        "type": "enum",
+        "required": true,
+        "label": "AI as the treatment",
+        "help": "people use, receive or work alongside a generative AI tool and the study estimates the effect of that; false when AI is only the researchers' method or is evaluated on its own",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t1_ai_treatment"
+      },
+      {
+        "name": "t1_work_outcome",
+        "type": "enum",
+        "required": true,
+        "label": "A work outcome",
+        "help": "performance on a work task (productivity, time, quality, accuracy, creativity, errors); false for learning outcomes, patient or consumer outcomes, attitudes alone",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t1_work_outcome"
+      },
+      {
+        "name": "t1_per_person_team",
+        "type": "enum",
+        "required": true,
+        "label": "Measured per person or team",
+        "help": "the outcome is observed for the individual people or teams doing the task; false when it exists only as an aggregate for firms, occupations or markets",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t1_per_person_team"
+      },
+      {
+        "name": "t1_design",
+        "type": "enum",
+        "required": true,
+        "label": "Experimental or quasi-experimental design",
+        "help": "RCT, lab or field experiment, randomized assignment, or a natural or quasi-experiment with a comparison; false for surveys, qualitative, descriptive, reviews, theory",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t1_design"
+      },
+      {
+        "name": "t2_construct",
+        "type": "enum",
+        "required": true,
+        "label": "An exposure construct",
+        "help": "an index, score, probability, rubric or labeling of how far tasks, occupations, skills or jobs can be done, assisted or displaced by AI",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t2_construct"
+      },
+      {
+        "name": "t2_unit_work",
+        "type": "enum",
+        "required": true,
+        "label": "Unit is work, not a person",
+        "help": "tasks, occupations, skills, jobs, industries",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t2_unit_work"
+      },
+      {
+        "name": "t2_measurement_contribution",
+        "type": "enum",
+        "required": true,
+        "label": "Measurement is the contribution",
+        "help": "constructs, validates, compares or maps a measure; false when it only uses somebody else's index",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t2_measurement_contribution"
+      },
+      {
+        "name": "t2_quantitative",
+        "type": "enum",
+        "required": true,
+        "label": "Quantitative",
+        "help": "an essay arguing which jobs are at risk, with no measure, is false",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t2_quantitative"
+      },
+      {
+        "name": "t3_ai_treatment_exposure",
+        "type": "enum",
+        "required": true,
+        "label": "AI as treatment or exposure (broad)",
+        "help": "generative AI, or AI and machine learning more generally, including adoption",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t3_ai_treatment_exposure"
+      },
+      {
+        "name": "t3_labour_outcome",
+        "type": "enum",
+        "required": true,
+        "label": "A labour-market outcome",
+        "help": "employment, hiring, vacancies or postings, wages or earnings, hours, separations, entry-level hiring, freelance demand, skill demand, mobility, adoption rates; false for firm value, revenue or growth alone",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t3_labour_outcome"
+      },
+      {
+        "name": "t3_data",
+        "type": "enum",
+        "required": true,
+        "label": "Quantitative evidence from data",
+        "help": "administrative, payroll, platform, vacancy, survey, telemetry or census data; no experimental design required; false for simulations without data and commentary",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t3_data"
+      },
+      {
+        "name": "t3_mapped_units",
+        "type": "enum",
+        "required": true,
+        "label": "Mapped to work units",
+        "help": "occupations, industries, firms, regions, platforms, or workers in aggregate",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t3_mapped_units"
+      },
+      {
+        "name": "t1_n",
+        "type": "integer",
+        "label": "Analytic sample (n)",
+        "help": "the number of human participants in the analytic sample of the T1 experiment, as an integer; -1 when the paper does not state it; do not apply any threshold",
+        "evidence": "value",
+        "confidence": "n"
+      },
+      {
+        "name": "participants",
+        "type": "enum",
+        "label": "Who did the task",
+        "help": "recorded, not a criterion",
+        "options": [
+          "workers_professionals",
+          "students",
+          "online_or_crowd_participants",
+          "patients_or_consumers",
+          "no_humans",
+          "other",
+          "unclear"
+        ],
+        "evidence": "value"
+      },
+      {
+        "name": "t2_measure_name",
+        "type": "string",
+        "label": "T2 measure",
+        "help": "the exposure measure's name as the paper calls it; null unless the paper constructs or applies one",
+        "evidence": "value"
+      },
+      {
+        "name": "t2_how_built",
+        "type": "string",
+        "label": "T2 measure built from",
+        "help": "theory, task descriptions (O*NET, ISCO, SOC), expert judgement, patents, LLM labeling, model capabilities; null unless t2_construct is true",
+        "evidence": "value"
+      },
+      {
+        "name": "t3_design",
+        "type": "enum",
+        "label": "T3 design",
+        "help": "how the labour-market quantity is related to AI; not_assessed when the paper is not a T3 paper",
+        "options": [
+          "rct",
+          "quasi_experiment",
+          "panel_fixed_effects",
+          "cross_section",
+          "descriptive",
+          "other",
+          "not_assessed"
+        ],
+        "evidence": "value"
+      },
+      {
+        "name": "t3_data_source",
+        "type": "string",
+        "label": "T3 data source",
+        "help": "the dataset(s): administrative registers, job postings, platform data, survey; null unless t3_data is true",
+        "evidence": "value"
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "label": "Language",
+        "help": "of the full text",
+        "evidence": "none"
+      },
+      {
+        "name": "rationale",
+        "type": "text",
+        "label": "Rationale",
+        "help": "two or three sentences on what the paper does and which criteria it meets or fails; no verdict — that is derived in code",
+        "evidence": "none"
+      }
+    ],
+    "children": []
+  },
+  "confidence": {
+    "levels": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "notes": true,
+    "groups": [
+      {
+        "id": "t1_ai_treatment",
+        "label": "AI as the treatment",
+        "scope": "entry",
+        "help": "T1: people use, receive or work alongside a generative AI tool and the study estimates the effect of that; false when AI is only the researchers' method or is evaluated on its own"
+      },
+      {
+        "id": "t1_work_outcome",
+        "label": "A work outcome",
+        "scope": "entry",
+        "help": "T1: performance on a work task (productivity, time, quality, accuracy, creativity, errors); false for learning outcomes, patient or consumer outcomes, attitudes alone"
+      },
+      {
+        "id": "t1_per_person_team",
+        "label": "Measured per person or team",
+        "scope": "entry",
+        "help": "T1: the outcome is observed for the individual people or teams doing the task; false when it exists only as an aggregate for firms, occupations or markets"
+      },
+      {
+        "id": "t1_design",
+        "label": "Experimental or quasi-experimental design",
+        "scope": "entry",
+        "help": "T1: RCT, lab or field experiment, randomized assignment, or a natural or quasi-experiment with a comparison; false for surveys, qualitative, descriptive, reviews, theory"
+      },
+      {
+        "id": "t2_construct",
+        "label": "An exposure construct",
+        "scope": "entry",
+        "help": "T2: an index, score, probability, rubric or labeling of how far tasks, occupations, skills or jobs can be done, assisted or displaced by AI"
+      },
+      {
+        "id": "t2_unit_work",
+        "label": "Unit is work, not a person",
+        "scope": "entry",
+        "help": "T2: tasks, occupations, skills, jobs, industries"
+      },
+      {
+        "id": "t2_measurement_contribution",
+        "label": "Measurement is the contribution",
+        "scope": "entry",
+        "help": "T2: constructs, validates, compares or maps a measure; false when it only uses somebody else's index"
+      },
+      {
+        "id": "t2_quantitative",
+        "label": "Quantitative",
+        "scope": "entry",
+        "help": "T2: an essay arguing which jobs are at risk, with no measure, is false"
+      },
+      {
+        "id": "t3_ai_treatment_exposure",
+        "label": "AI as treatment or exposure (broad)",
+        "scope": "entry",
+        "help": "T3: generative AI, or AI and machine learning more generally, including adoption"
+      },
+      {
+        "id": "t3_labour_outcome",
+        "label": "A labour-market outcome",
+        "scope": "entry",
+        "help": "T3: employment, hiring, vacancies or postings, wages or earnings, hours, separations, entry-level hiring, freelance demand, skill demand, mobility, adoption rates; false for firm value, revenue or growth alone"
+      },
+      {
+        "id": "t3_data",
+        "label": "Quantitative evidence from data",
+        "scope": "entry",
+        "help": "T3: administrative, payroll, platform, vacancy, survey, telemetry or census data; no experimental design required; false for simulations without data and commentary"
+      },
+      {
+        "id": "t3_mapped_units",
+        "label": "Mapped to work units",
+        "scope": "entry",
+        "help": "T3: occupations, industries, firms, regions, platforms, or workers in aggregate"
+      },
+      {
+        "id": "n",
+        "label": "Sample size",
+        "scope": "entry",
+        "help": "the analytic number of human participants"
+      }
+    ]
+  },
+  "display": {
+    "tabs": [
+      {
+        "id": "t1",
+        "label": "T1 — experiments on work performance",
+        "fields": [
+          "t1_ai_treatment",
+          "t1_work_outcome",
+          "t1_per_person_team",
+          "t1_design",
+          "t1_n",
+          "participants"
+        ]
+      },
+      {
+        "id": "t2",
+        "label": "T2 — exposure measures",
+        "fields": [
+          "t2_construct",
+          "t2_unit_work",
+          "t2_measurement_contribution",
+          "t2_quantitative",
+          "t2_measure_name",
+          "t2_how_built"
+        ]
+      },
+      {
+        "id": "t3",
+        "label": "T3 — labour-market measurement",
+        "fields": [
+          "t3_ai_treatment_exposure",
+          "t3_labour_outcome",
+          "t3_data",
+          "t3_mapped_units",
+          "t3_design",
+          "t3_data_source"
+        ]
+      },
+      {
+        "id": "paper",
+        "label": "Paper",
+        "fields": [
+          "language",
+          "rationale"
+        ]
+      }
+    ],
+    "entries": "cards",
+    "grid_rows": "entries",
+    "triage": "low_confidence_first",
+    "paper_panel": "open"
+  }
+}
