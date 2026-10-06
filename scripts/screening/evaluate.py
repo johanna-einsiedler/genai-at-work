@@ -19,7 +19,10 @@ scored once; a repeat is logged and warned about.
 
 The audit of exclusions estimates what the screener loses: a human reads a
 random sample of the records it excluded, and the share found relevant times the
-number excluded is the estimated number of misses (an "elusion" test).
+number excluded is the estimated number of misses (an "elusion" test). Records
+without an abstract are screened from the title alone, so their exclusions are
+audited separately (--audit-title-only): the reader retrieves the abstract by
+hand and judges from it, which is the validation the title cannot give.
 """
 
 import argparse
@@ -255,18 +258,32 @@ def pool_decisions(decisions, pool):
 
 
 def elusion(found=None):
-    """Misses estimated from the audit sheet: elusion rate x number excluded."""
-    sheet = QUEUES / "audit_excludes.csv"
-    rows = [r for r in read_csv(sheet) if all((r.get(c) or "").strip() for c in ALL_CRITERIA)]
-    if not rows:
-        print(f"no filled rows in {sheet}", file=sys.stderr)
-        return 1
-    relevant = sum(1 for r in rows if not decide(reference_agg(r))["excluded"])
-    p, lo, hi = wilson(relevant, len(rows))
+    """Misses estimated from the audit sheets: elusion rate x number excluded, separately
+    for exclusions judged from an abstract and from a title alone."""
+    pool = load_pool()
     dec = [json.loads(l) for l in (SCREEN / "decisions.jsonl").open()]
-    n_excl = sum(1 for r in dec if r["status"] == "excluded")
     n_kept = sum(1 for r in dec if r["status"] == "kept")
-    misses = (p * n_excl, lo * n_excl, hi * n_excl)
+    parts, lines = [], ["# Audit of exclusions (elusion)", ""]
+    for name, label, has_abs in (("audit_excludes", "with an abstract", True),
+                                 ("audit_title_only", "screened from the title alone", False)):
+        sheet = QUEUES / f"{name}.csv"
+        rows = [r for r in read_csv(sheet)
+                if all((r.get(c) or "").strip() for c in ALL_CRITERIA)] if sheet.exists() else []
+        n_excl = sum(1 for r in dec if r["status"] == "excluded"
+                     and bool(pool.get(r["record_id"], {}).get("abstract")) == has_abs)
+        if not rows:
+            lines.append(f"- exclusions {label}: {n_excl:,}; audit sheet not filled yet")
+            continue
+        relevant = sum(1 for r in rows if not decide(reference_agg(r))["excluded"])
+        p, lo, hi = wilson(relevant, len(rows))
+        parts.append((p * n_excl, lo * n_excl, hi * n_excl))
+        lines += [f"- exclusions {label}: {n_excl:,}; audit {len(rows)} read, {relevant} relevant "
+                  f"-> elusion {p:.3f} [{lo:.3f}, {hi:.3f}] -> misses "
+                  f"{p * n_excl:.0f} [{lo * n_excl:.0f}, {hi * n_excl:.0f}]"]
+    if not parts:
+        print("\n".join(lines), file=sys.stderr)
+        return 1
+    misses = tuple(sum(x[i] for x in parts) for i in range(3))
     note = ""
     if found is None:
         tests = sorted(REPORTS.glob("eval_test_*.json"))
@@ -277,15 +294,10 @@ def elusion(found=None):
                 f"{n_kept:,} kept; pass --found K once full text has confirmed the includes)")
     recall = (found / (found + misses[0]), found / (found + misses[2]),
               found / (found + misses[1]))
-    lines = ["# Audit of exclusions (elusion)", "",
-             f"- audit sheet: {len(rows)} excluded records read; {relevant} relevant "
-             "(not excluded under the decision rule applied to the reader's answers)",
-             f"- elusion rate {p:.3f} [{lo:.3f}, {hi:.3f}]",
-             f"- excluded by the screener: {n_excl:,} -> estimated misses "
-             f"{misses[0]:.0f} [{misses[1]:.0f}, {misses[2]:.0f}]",
-             f"- relevant records found: {found:.0f}{note}",
-             f"- recall of the abstract stage: {recall[0]:.2f} [{recall[1]:.2f}, {recall[2]:.2f}]",
-             ""]
+    lines += [f"- estimated misses, all exclusions: {misses[0]:.0f} [{misses[1]:.0f}, {misses[2]:.0f}]",
+              f"- relevant records found: {found:.0f}{note}",
+              f"- recall of the abstract stage: {recall[0]:.2f} [{recall[1]:.2f}, {recall[2]:.2f}]",
+              ""]
     REPORTS.mkdir(parents=True, exist_ok=True)
     (REPORTS / "elusion.md").write_text("\n".join(lines))
     print("\n".join(lines))
@@ -302,7 +314,9 @@ def main() -> int:
     ap.add_argument("--split", help="score this split (tune_seen, tune_dev, test, or all)")
     ap.add_argument("--pool", action="store_true", help="write decisions and queues for the pool")
     ap.add_argument("--audit", type=int, default=150,
-                    help="with --pool: size of the exclusion audit sheet")
+                    help="with --pool: size of the exclusion audit sheet (records with an abstract)")
+    ap.add_argument("--audit-title-only", type=int, default=50,
+                    help="with --pool: size of the audit of exclusions screened from the title alone")
     ap.add_argument("--seed", type=int, default=20260919)
     ap.add_argument("--elusion", action="store_true",
                     help="estimate misses from the filled audit sheet")
@@ -368,22 +382,32 @@ def main() -> int:
                    for r in kept if r["fulltext_tiers"]], ["record_id", "fulltext_tiers"])
         labelled = set(load_sample())
         rng = random.Random(a.seed)
-        cand = sorted(r["record_id"] for r in excl if r["record_id"] not in labelled)
-        audit = rng.sample(cand, min(a.audit, len(cand)))
-        sheet = [{"record_id": rid, "title": pool[rid].get("title"),
-                  "abstract": pool[rid].get("abstract") or "",
-                  "link": f"https://doi.org/{pool[rid]['doi']}" if pool[rid].get("doi")
-                  else (pool[rid].get("url") or ""),
-                  **{c: "" for c in LABEL_COLS}, "notes": ""} for rid in audit]
-        write_csv(QUEUES / "audit_excludes.csv", sheet,
-                  ["record_id", "title", "abstract", "link"] + LABEL_COLS + ["notes"])
+        with_abs = sorted(r["record_id"] for r in excl
+                          if r["record_id"] not in labelled and pool[r["record_id"]].get("abstract"))
+        title_only = sorted(r["record_id"] for r in excl
+                            if r["record_id"] not in labelled and not pool[r["record_id"]].get("abstract"))
+        audit = rng.sample(with_abs, min(a.audit, len(with_abs)))
+        audit_t = rng.sample(title_only, min(a.audit_title_only, len(title_only)))
+
+        def sheet(ids):
+            return [{"record_id": rid, "title": pool[rid].get("title"),
+                     "abstract": pool[rid].get("abstract") or "",
+                     "link": f"https://doi.org/{pool[rid]['doi']}" if pool[rid].get("doi")
+                     else (pool[rid].get("url") or ""),
+                     **{c: "" for c in LABEL_COLS}, "notes": ""} for rid in ids]
+        cols = ["record_id", "title", "abstract", "link"] + LABEL_COLS + ["notes"]
+        write_csv(QUEUES / "audit_excludes.csv", sheet(audit), cols)
+        # title-only exclusions: the reader pastes the abstract they find into the sheet
+        write_csv(QUEUES / "audit_title_only.csv", sheet(audit_t), cols)
         direct = sum(1 for r in kept if r["included_tiers"])
         ft = sum(1 for r in kept if r["fulltext_tiers"])
         print(f"pool {len(rows):,}: excluded {len(excl):,}, kept {len(kept):,} "
               f"(included directly in some tier {direct:,}; to full text {ft:,}); "
               f"no decision {len(none):,}")
         print(f"   -> decisions.jsonl, fulltext_set.csv, queues/fulltext_queue.csv, "
-              f"queues/excluded.csv, queues/audit_excludes.csv ({len(audit)} to read)")
+              f"queues/excluded.csv, queues/audit_excludes.csv ({len(audit)} to read), "
+              f"queues/audit_title_only.csv ({len(audit_t)} excluded from the title alone: "
+              f"look the abstract up, paste it in, then judge)")
     return 0
 
 
