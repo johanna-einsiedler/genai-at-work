@@ -457,6 +457,91 @@
     ],
     "children": [
       {
+        "key": "claims",
+        "label": "Claim",
+        "help": "what the paper says it found: one row per finding the abstract states about this unit, anchored to the verbatim abstract sentence",
+        "title": "{claim_id}: {statement}",
+        "evidence": "row",
+        "layout": "cards",
+        "fields": [
+          {
+            "name": "claim_id",
+            "type": "string",
+            "label": "Claim id",
+            "help": "C1, C2, ... in the order of the abstract",
+            "required": true,
+            "evidence": "row"
+          },
+          {
+            "name": "statement",
+            "type": "string",
+            "label": "Statement",
+            "help": "'<cause> increases | decreases | has no effect on | has mixed effects on <effect>' — no numbers, no 'significantly', no method or setting",
+            "required": true,
+            "evidence": "row",
+            "confidence": "claims"
+          },
+          {
+            "name": "sign",
+            "type": "enum",
+            "label": "Sign",
+            "help": "in the paper's own orientation: + increases, - decreases, 0 the authors report finding no effect, mixed the sign differs across groups and the text says so",
+            "options": [
+              "+",
+              "-",
+              "0",
+              "mixed"
+            ],
+            "required": true,
+            "evidence": "none"
+          },
+          {
+            "name": "anchor_quote",
+            "type": "text",
+            "label": "Abstract sentence",
+            "help": "the abstract sentence that states or announces this finding, VERBATIM (at most 60 words); the quote behind this field is that sentence",
+            "required": true,
+            "evidence": "value",
+            "confidence": "claims"
+          },
+          {
+            "name": "magnitude_stated",
+            "type": "string",
+            "label": "Number stated",
+            "help": "the number the abstract gives for this finding, exactly as printed ('40%', '0.41 SDs', '15 percent'); null when the abstract gives none",
+            "evidence": "row"
+          },
+          {
+            "name": "refined_by_introduction",
+            "type": "boolean",
+            "label": "Refined by introduction",
+            "help": "true when the abstract only announces the finding and the introduction supplied the variables, the direction or the number",
+            "evidence": "none"
+          },
+          {
+            "name": "intro_sentence",
+            "type": "text",
+            "label": "Introduction sentence",
+            "help": "the introduction sentence that completes the claim or says how it was obtained, VERBATIM; null when the abstract alone carries it",
+            "evidence": "value"
+          },
+          {
+            "name": "subgroup",
+            "type": "string",
+            "label": "Subgroup",
+            "help": "when the abstract states the finding for a subgroup ('for less experienced workers'); 'full sample' otherwise",
+            "evidence": "row"
+          },
+          {
+            "name": "unit_claimed",
+            "type": "string",
+            "label": "Unit",
+            "help": "the unit_id this claim is about",
+            "evidence": "none"
+          }
+        ]
+      },
+      {
         "key": "effects",
         "label": "Effect",
         "help": "one row per reported estimate: every main estimate, every robustness specification worth a row, and every heterogeneity split (by baseline skill, ability, tenure, age) — the splits are the substantive point of many papers",
@@ -581,14 +666,29 @@
             "evidence": "none"
           },
           {
+            "name": "claim_id",
+            "type": "string",
+            "label": "Claim",
+            "help": "the claim (C1, C2, ...) this estimate operationalises: the row's regressor measures the claim's cause, its outcome the claim's effect, and its subgroup and horizon fall inside the claim's scope; null when no abstract claim rests on it",
+            "evidence": "none"
+          },
+          {
             "name": "role",
             "type": "enum",
             "label": "Role",
-            "help": "main = the paper's preferred estimate of this estimand (pre-registered or headline specification; the abstract's number when unclear) — exactly one per estimand, subgroup estimands included; supporting = a robustness, alternative-scale or alternative-specification estimate of the same estimand",
+            "help": "main = the estimate the authors point to for the claim: the row whose number the abstract states or derives from (carries_stated_number), else the exhibit the abstract or introduction names, else the paper's main-table full-sample specification — exactly one per estimand; supporting = another specification of the same estimand; unclaimed = no abstract claim rests on this estimate",
             "options": [
               "main",
-              "supporting"
+              "supporting",
+              "unclaimed"
             ],
+            "evidence": "none"
+          },
+          {
+            "name": "carries_stated_number",
+            "type": "boolean",
+            "label": "Carries the stated number",
+            "help": "true on the one row whose estimate reproduces the claim's magnitude_stated as printed, or derives it (the arithmetic in notes); null elsewhere",
             "evidence": "none"
           },
           {
@@ -775,10 +875,16 @@
         "help": "the four descriptive fields the rubric is scored from"
       },
       {
+        "id": "claims",
+        "label": "Claims",
+        "scope": "child",
+        "help": "the abstract's findings as atomic directional statements with their sentence"
+      },
+      {
         "id": "results",
         "label": "Effects",
         "scope": "child",
-        "help": "right outcome, contrast and population; value, uncertainty and arm statistics as printed; one main row per estimand"
+        "help": "right outcome, contrast and subgroup; value, uncertainty and arm statistics as printed; one main row per claimed estimand"
       }
     ]
   },
@@ -789,6 +895,13 @@
         "label": "Effects",
         "fields": [
           "effects"
+        ]
+      },
+      {
+        "id": "claims",
+        "label": "Claims",
+        "fields": [
+          "claims"
         ]
       },
       {

@@ -8,7 +8,7 @@ evidence, not judgement, and record numbers exactly as printed.
 
 # UNITS
 
-Paper → study unit → effect.
+Paper → study unit → claims and effects.
 
 - The PAPER-level variables describe the study as a whole: its scale, design, how AI enters,
   the model, the data, the sample, where and when.
@@ -18,7 +18,19 @@ Paper → study unit → effect.
   per outcome: those are effect rows. In a labour-market paper a unit is one analysis
   population (the workers, firms or occupations an outcome is estimated on); task fields are
   then null and ai_role is not_applicable.
-- An EFFECT is one reported estimate: one outcome, one contrast, one population, one horizon.
+- A CLAIM is one finding the paper states in its abstract, as an atomic directional
+  statement anchored to the verbatim abstract sentence (the introduction may complete it).
+- An EFFECT is one reported estimate: one outcome, one contrast, one subgroup, one horizon.
+
+# CLAIMS — WHAT THE PAPER SAYS IT FOUND
+
+Claims come from the abstract; the introduction only refines them. One claim per finding
+the abstract states, in abstract order: a statement of the form "<cause> increases |
+decreases | has no effect on | has mixed effects on <effect>", its sign, the abstract
+sentence VERBATIM, the number the abstract states for it as printed, and the introduction
+sentence that supplies what the abstract only announces (set refined_by_introduction).
+Never infer a claim the abstract does not make, and never attach a method or setting to the
+statement. A claim about a subgroup names it. Each claim names the unit it is about.
 
 # THE EFFECT OF INTEREST
 
@@ -33,10 +45,14 @@ the splits are the substantive point of many papers.
 - estimand: a short key "<outcome> | <contrast> | <subgroup> | <horizon>". Two rows that
   estimate the same quantity in different specifications (another scale, another estimator,
   a robustness check, a re-grading) share the key.
-- role: exactly ONE row per estimand is "main" — the paper's preferred estimate (the
-  pre-registered or headline specification; when unclear, the one in the abstract). Every
-  other row of that estimand is "supporting". Subgroup estimands follow the same rule: the
-  bottom-half-skill estimate is its own estimand with its own main.
+- role: "main" is the estimate the authors point to for a claim — exactly ONE row per
+  estimand. It is the row whose number the abstract states or derives from
+  (carries_stated_number = true); when the abstract states no number, the exhibit the
+  abstract or introduction names; failing both, the main table's full-sample specification.
+  Every other row of that estimand is "supporting". A row no abstract claim rests on is
+  "unclaimed" (reported, not claimed); it still gets its estimand. Subgroup estimands
+  follow the same rule: the bottom-half-skill estimate is its own estimand with its own main
+  when the abstract claims it.
 - Heterogeneity is a subgroup, not a role: splits by people (skill, tenure, age, gender),
   by tasks or topics, by site or firm, or by time since treatment ("first three months")
   are rows whose subgroup names the split. An INTERACTION coefficient (the difference

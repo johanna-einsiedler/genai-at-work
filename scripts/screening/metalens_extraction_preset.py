@@ -21,12 +21,20 @@ The declaration follows variable_taxonomy.xlsx, in three levels:
             fields the complexity rubric is scored from later. The scores
             themselves (K / G / I / R) are NOT asked for here: the rubric is
             applied blind, from these descriptions, in a separate step.
+  claims    what the paper SAYS it found, one row per finding the abstract
+            states (the claim chain of the danish-register-econ pipeline): a
+            directional statement, the verbatim abstract sentence it rests on,
+            the number the abstract states, and the introduction sentence that
+            completes it when the abstract only announces it.
   effects   one row per reported estimate — the effect of interest, defined as
-            an ESTIMAND (outcome family x contrast x population x horizon) with
-            a ROLE (main / supporting / heterogeneity), the value exactly as
-            printed plus its numeric decomposition, uncertainty, and the arm
-            means / SDs / Ns from which a standardised effect (Hedges' g) is
-            derived downstream. Nothing is rescaled at extraction.
+            an ESTIMAND (outcome x contrast x subgroup x horizon) with a ROLE:
+            main = the estimate the authors point to for a claim (the row whose
+            number the abstract states, or derives from), supporting = another
+            specification of the same estimand, unclaimed = an estimate no
+            abstract claim rests on. The value exactly as printed plus its
+            numeric decomposition, uncertainty, and the arm means / SDs / Ns
+            from which a standardised effect (Hedges' g) is derived downstream.
+            Nothing is rescaled at extraction.
 
 T2 (exposure measures) has a different shape (measure construction) and gets
 its own, smaller preset.
@@ -213,6 +221,34 @@ def unit_fields():
     ]
 
 
+def claim_fields():
+    return [
+        f("claim_id", "string", "Claim id", "C1, C2, ... in the order of the abstract", required=True,
+          evidence="row"),
+        f("statement", "string", "Statement", "'<cause> increases | decreases | has no effect on | has "
+          "mixed effects on <effect>' — no numbers, no 'significantly', no method or setting",
+          required=True, evidence="row", confidence="claims"),
+        f("sign", "enum", "Sign", "in the paper's own orientation: + increases, - decreases, 0 the "
+          "authors report finding no effect, mixed the sign differs across groups and the text says so",
+          options=["+", "-", "0", "mixed"], required=True, evidence="none"),
+        f("anchor_quote", "text", "Abstract sentence", "the abstract sentence that states or announces "
+          "this finding, VERBATIM (at most 60 words); the quote behind this field is that sentence",
+          required=True, evidence="value", confidence="claims"),
+        f("magnitude_stated", "string", "Number stated", "the number the abstract gives for this "
+          "finding, exactly as printed ('40%', '0.41 SDs', '15 percent'); null when the abstract "
+          "gives none", evidence="row"),
+        f("refined_by_introduction", "boolean", "Refined by introduction", "true when the abstract "
+          "only announces the finding and the introduction supplied the variables, the direction or "
+          "the number", evidence="none"),
+        f("intro_sentence", "text", "Introduction sentence", "the introduction sentence that completes "
+          "the claim or says how it was obtained, VERBATIM; null when the abstract alone carries it",
+          evidence="value"),
+        f("subgroup", "string", "Subgroup", "when the abstract states the finding for a subgroup "
+          "('for less experienced workers'); 'full sample' otherwise", evidence="row"),
+        f("unit_claimed", "string", "Unit", "the unit_id this claim is about", evidence="none"),
+    ]
+
+
 def effect_fields():
     return [
         f("finding_type", "enum", "Finding type", "what kind of effect this row reports",
@@ -237,11 +273,19 @@ def effect_fields():
           "<subgroup> | <horizon>'. Rows that estimate the SAME quantity in different "
           "specifications share the key; a different outcome, contrast, subgroup or horizon is a "
           "different estimand", evidence="none"),
-        f("role", "enum", "Role", "main = the paper's preferred estimate of this estimand (pre-registered "
-          "or headline specification; the abstract's number when unclear) — exactly one per estimand, "
-          "subgroup estimands included; supporting = a robustness, alternative-scale or alternative-"
-          "specification estimate of the same estimand", options=["main", "supporting"],
-          evidence="none"),
+        f("claim_id", "string", "Claim", "the claim (C1, C2, ...) this estimate operationalises: the "
+          "row's regressor measures the claim's cause, its outcome the claim's effect, and its "
+          "subgroup and horizon fall inside the claim's scope; null when no abstract claim rests on "
+          "it", evidence="none"),
+        f("role", "enum", "Role", "main = the estimate the authors point to for the claim: the row whose "
+          "number the abstract states or derives from (carries_stated_number), else the exhibit the "
+          "abstract or introduction names, else the paper's main-table full-sample specification — "
+          "exactly one per estimand; supporting = another specification of the same estimand; "
+          "unclaimed = no abstract claim rests on this estimate",
+          options=["main", "supporting", "unclaimed"], evidence="none"),
+        f("carries_stated_number", "boolean", "Carries the stated number", "true on the one row whose "
+          "estimate reproduces the claim's magnitude_stated as printed, or derives it (the arithmetic "
+          "in notes); null elsewhere", evidence="none"),
         f("effect_reported", "string", "Effect as reported", "the number exactly as printed, with its "
           "sign and unit: '-40%', '+0.41 SDs', '0.18 (0.05)'", required=True, evidence="row",
           confidence="results"),
@@ -317,6 +361,15 @@ def build_spec():
             "evidence": "row",
             "fields": unit_fields(),
             "children": [{
+                "key": "claims",
+                "label": "Claim",
+                "help": "what the paper says it found: one row per finding the abstract states about "
+                        "this unit, anchored to the verbatim abstract sentence",
+                "title": "{claim_id}: {statement}",
+                "evidence": "row",
+                "layout": "cards",
+                "fields": claim_fields(),
+            }, {
                 "key": "effects",
                 "label": "Effect",
                 "help": "one row per reported estimate: every main estimate, every robustness "
@@ -340,14 +393,17 @@ def build_spec():
                  "help": "the task labels, AI role, design, what participants did and how it was graded"},
                 {"id": "complexity", "label": "Complexity evidence", "scope": "entry",
                  "help": "the four descriptive fields the rubric is scored from"},
+                {"id": "claims", "label": "Claims", "scope": "child",
+                 "help": "the abstract's findings as atomic directional statements with their sentence"},
                 {"id": "results", "label": "Effects", "scope": "child",
-                 "help": "right outcome, contrast and population; value, uncertainty and arm statistics "
-                         "as printed; one main row per estimand"},
+                 "help": "right outcome, contrast and subgroup; value, uncertainty and arm statistics "
+                         "as printed; one main row per claimed estimand"},
             ],
         },
         "display": {
             "tabs": [
                 {"id": "effects", "label": "Effects", "fields": ["effects"]},
+                {"id": "claims", "label": "Claims", "fields": ["claims"]},
                 {"id": "task", "label": "Task", "fields": [
                     "unit_id", "unit_name", "task_label", "soc_major_group",
                     "task_structure", "task_embodiment", "ai_role", "experimental_design",
@@ -392,7 +448,7 @@ evidence, not judgement, and record numbers exactly as printed.
 
 # UNITS
 
-Paper → study unit → effect.
+Paper → study unit → claims and effects.
 
 - The PAPER-level variables describe the study as a whole: its scale, design, how AI enters,
   the model, the data, the sample, where and when.
@@ -402,7 +458,19 @@ Paper → study unit → effect.
   per outcome: those are effect rows. In a labour-market paper a unit is one analysis
   population (the workers, firms or occupations an outcome is estimated on); task fields are
   then null and ai_role is not_applicable.
-- An EFFECT is one reported estimate: one outcome, one contrast, one population, one horizon.
+- A CLAIM is one finding the paper states in its abstract, as an atomic directional
+  statement anchored to the verbatim abstract sentence (the introduction may complete it).
+- An EFFECT is one reported estimate: one outcome, one contrast, one subgroup, one horizon.
+
+# CLAIMS — WHAT THE PAPER SAYS IT FOUND
+
+Claims come from the abstract; the introduction only refines them. One claim per finding
+the abstract states, in abstract order: a statement of the form "<cause> increases |
+decreases | has no effect on | has mixed effects on <effect>", its sign, the abstract
+sentence VERBATIM, the number the abstract states for it as printed, and the introduction
+sentence that supplies what the abstract only announces (set refined_by_introduction).
+Never infer a claim the abstract does not make, and never attach a method or setting to the
+statement. A claim about a subgroup names it. Each claim names the unit it is about.
 
 # THE EFFECT OF INTEREST
 
@@ -417,10 +485,14 @@ the splits are the substantive point of many papers.
 - estimand: a short key "<outcome> | <contrast> | <subgroup> | <horizon>". Two rows that
   estimate the same quantity in different specifications (another scale, another estimator,
   a robustness check, a re-grading) share the key.
-- role: exactly ONE row per estimand is "main" — the paper's preferred estimate (the
-  pre-registered or headline specification; when unclear, the one in the abstract). Every
-  other row of that estimand is "supporting". Subgroup estimands follow the same rule: the
-  bottom-half-skill estimate is its own estimand with its own main.
+- role: "main" is the estimate the authors point to for a claim — exactly ONE row per
+  estimand. It is the row whose number the abstract states or derives from
+  (carries_stated_number = true); when the abstract states no number, the exhibit the
+  abstract or introduction names; failing both, the main table's full-sample specification.
+  Every other row of that estimand is "supporting". A row no abstract claim rests on is
+  "unclaimed" (reported, not claimed); it still gets its estimand. Subgroup estimands
+  follow the same rule: the bottom-half-skill estimate is its own estimand with its own main
+  when the abstract claims it.
 - Heterogeneity is a subgroup, not a role: splits by people (skill, tenure, age, gender),
   by tasks or topics, by site or firm, or by time since treatment ("first three months")
   are rows whose subgroup names the split. An INTERACTION coefficient (the difference
