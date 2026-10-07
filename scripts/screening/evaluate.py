@@ -38,7 +38,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from .common import (ALL_CRITERIA, LABEL_COLS, SCREEN, TIERS, TRI,  # noqa: E402
+from .common import (ALL_CRITERIA, CRITERIA, LABEL_COLS, SCREEN, TIERS, TRI,  # noqa: E402
                      aggregate, decide, kappa, load_pool, load_reference, load_sample,
                      mean, read_csv, reference_agg, wilson, write_csv, write_jsonl)
 from .llm_screen import MODEL, request_hash  # noqa: E402
@@ -113,10 +113,13 @@ def metrics(decisions, reference, sample):
     ids = [rid for rid in reference if rid in decisions]
     weight = {rid: float(sample.get(rid, {}).get("weight", 1) or 1) for rid in ids}
     ref_agg = {rid: reference_agg(reference[rid]) for rid in ids}
-    # The reference is decided over the same tiers the model assessed (all three at
-    # the abstract stage; only the tiers that reached full text afterwards).
-    assessed = {rid: list(decisions[rid]["decision"]["verdicts"]) for rid in ids}
+    # A tier is compared only where the model assessed it AND the reference labelled
+    # all its criteria (humans label the tiers whose search retrieved the record; the
+    # model answers all three).
+    assessed = {rid: [t for t in decisions[rid]["decision"]["verdicts"]
+                      if all(c in ref_agg[rid] for c in CRITERIA[t])] for rid in ids}
     ref_dec = {rid: decide(ref_agg[rid], assessed[rid]) for rid in ids}
+    mod_dec = {rid: decide(decisions[rid]["agg"], assessed[rid]) for rid in ids}
     out = {"n": len(ids), "criteria": {}, "tiers": {}, "record": {}, "lost": [],
            "run_to_run": {}}
 
@@ -157,7 +160,7 @@ def metrics(decisions, reference, sample):
     for t in TIERS:
         ids_t = [rid for rid in ids if t in assessed[rid]]
         rv = {rid: ref_dec[rid]["verdicts"][t] for rid in ids_t}
-        mv = {rid: decisions[rid]["decision"]["verdicts"][t] for rid in ids_t}
+        mv = {rid: mod_dec[rid]["verdicts"][t] for rid in ids_t}
         not_excl = binary([(rv[r] != "exclude", mv[r] != "exclude", weight[r]) for r in ids_t])
         incl = binary([(rv[r] == "include", mv[r] == "include", weight[r]) for r in ids_t])
         lost = [r for r in ids_t if rv[r] == "include" and mv[r] == "exclude"]
@@ -171,12 +174,11 @@ def metrics(decisions, reference, sample):
                                 "criteria": decisions[r]["decision"]["reasons"].get(t),
                                 "title": reference[r].get("title", ""),
                                 "rationale": decisions[r]["rationale"]})
+    ids_r = [r for r in ids if assessed[r]]
     out["record"] = {
-        "not_excluded": binary([(not ref_dec[r]["excluded"],
-                                 not decisions[r]["decision"]["excluded"], weight[r])
-                                for r in ids]),
-        "lost_records": sum(1 for r in ids if not ref_dec[r]["excluded"]
-                            and decisions[r]["decision"]["excluded"])}
+        "not_excluded": binary([(not ref_dec[r]["excluded"], not mod_dec[r]["excluded"], weight[r])
+                                for r in ids_r]),
+        "lost_records": sum(1 for r in ids_r if not ref_dec[r]["excluded"] and mod_dec[r]["excluded"])}
     out["lost_total"] = lost_total
     una = [decisions[r]["unanimous"][c] for r in ids for c in ALL_CRITERIA
            if c in decisions[r]["unanimous"]]

@@ -6,7 +6,8 @@
 Each page (coder1.html, ...) carries the coder's records (from labels_assignment.csv
 and the pool), the criteria with short help, the protocol text (criteria.md), and
 the labelling interface: title, link, abstract; one true / false / unclear toggle
-per criterion of every tier; t1_n, participants, a flag, notes. Every change is
+per criterion of the tiers whose search retrieved the record (a T1-only record
+shows the four T1 criteria); t1_n, participants, a flag, notes. Every change is
 saved in the browser's localStorage at once (key label:<coder>:<record_id>, with
 timestamps); the page exports CSV or JSON at any time and can import a JSON
 export to continue on another machine (the newer change wins per record).
@@ -74,7 +75,7 @@ textarea{width:100%;min-height:70px} .prog{font-size:13px;color:var(--muted)} .b
   <div class="meta"><a id="link" href="#" target="_blank" rel="noopener">open the paper</a></div>
   <div class="abstract" id="abstract"></div>
   <details><summary>Screening criteria (the protocol)</summary><pre id="proto"></pre></details>
-  <p class="keys">Keys: <kbd>j</kbd>/<kbd>→</kbd> next · <kbd>k</kbd>/<kbd>←</kbd> previous · <kbd>n</kbd> next unlabelled · <kbd>1</kbd>–<kbd>9</kbd>,<kbd>0</kbd>,<kbd>-</kbd>,<kbd>=</kbd> pick criterion 1–12 · <kbd>t</kbd>/<kbd>f</kbd>/<kbd>u</kbd> set it. Everything is saved as you go; <b>export JSON at the end of each session</b>.</p>
+  <p class="keys">Only the criteria of the tiers that retrieved this record are shown. Keys: <kbd>j</kbd>/<kbd>→</kbd> next · <kbd>k</kbd>/<kbd>←</kbd> previous · <kbd>n</kbd> next unlabelled · <kbd>1</kbd>–<kbd>9</kbd> pick a criterion · <kbd>t</kbd>/<kbd>f</kbd>/<kbd>u</kbd> set it. Everything is saved as you go; <b>export JSON at the end of each session</b>.</p>
  </section>
  <section class="card" id="form"></section>
 </main>
@@ -85,39 +86,40 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 const key=id=>`label:${CODER}:${id}`;
 function blank(){return {labels:{},t1_n:"",participants:"",notes:"",flag:false,labelled_at:null,last_changed:null}}
 function load(id){const s=LS.get(key(id));return s?Object.assign(blank(),JSON.parse(s)):blank()}
-function complete(st){return CRIT.every(c=>st.labels[c.name])}
-function save(id,st){st.last_changed=new Date().toISOString();if(complete(st)&&!st.labelled_at)st.labelled_at=st.last_changed;LS.set(key(id),JSON.stringify(st));status('saved '+st.last_changed.slice(11,19));progress()}
+function crits(r){const ts=r.tiers.split('|');return CRIT.filter(c=>ts.includes(c.tier))}
+function complete(st,r){return crits(r).every(c=>st.labels[c.name])}
+function save(r,st){st.last_changed=new Date().toISOString();if(complete(st,r)&&!st.labelled_at)st.labelled_at=st.last_changed;LS.set(key(r.id),JSON.stringify(st));status('saved '+st.last_changed.slice(11,19));progress()}
 let idx=parseInt(LS.get(`pos:${CODER}`)||'0',10)||0, focusIdx=0;
 const $=s=>document.querySelector(s);
 function status(t){$('#status').textContent=t}
-function progress(){const done=RECS.filter(r=>complete(load(r.id))).length;const by={};for(const r of RECS){const t=r.tiers.split('|')[0];by[t]=by[t]||[0,0];by[t][1]++;if(complete(load(r.id)))by[t][0]++}
+function progress(){const done=RECS.filter(r=>complete(load(r.id),r)).length;const by={};for(const r of RECS){const t=r.tiers.split('|')[0];by[t]=by[t]||[0,0];by[t][1]++;if(complete(load(r.id),r))by[t][0]++}
  $('#prog').innerHTML=`${done} / ${RECS.length} labelled <span class=bar><i style="width:${100*done/RECS.length}%"></i></span> &nbsp; `+Object.keys(by).sort().map(t=>`${t} ${by[t][0]}/${by[t][1]}`).join(' · ')}
 function render(){const r=RECS[idx], st=load(r.id);LS.set(`pos:${CODER}`,String(idx));
  $('#pos').textContent=`${idx+1} of ${RECS.length}`;$('#rid').textContent=r.id;$('#tiers').textContent=r.tiers.replace(/\|/g,', ');
  $('#title').textContent=r.title;$('#link').href=r.link||'#';$('#link').style.display=r.link?'':'none';$('#abstract').textContent=r.abstract||'(no abstract)';
- const f=$('#form');let h='';let n=0;
- for(const tier of DATA.tiers){h+=`<div class=tier>${DATA.tier_label[tier]}</div>`;
-  for(const c of CRIT.filter(c=>c.tier===tier)){const v=st.labels[c.name]||'';const i=n++;
+ const f=$('#form');let h='';let n=0;const shown=crits(r);
+ for(const tier of DATA.tiers){if(!shown.some(c=>c.tier===tier))continue;h+=`<div class=tier>${DATA.tier_label[tier]}</div>`;
+  for(const c of shown.filter(c=>c.tier===tier)){const v=st.labels[c.name]||'';const i=n++;
    h+=`<div class="crit${i===focusIdx?' focus':''}" data-i="${i}"><div><span class=n>${DATA.keys[i]}</span><span class=lab>${c.label}</span></div>
    <div class=tog data-c="${c.name}">${['true','false','unclear'].map(o=>`<button class="${o[0]}${v===o?' on':''}" data-v="${o}">${o}</button>`).join('')}</div>
    <div class=help>${c.help}</div></div>`}}
- h+=`<div class=row><label>t1_n</label><input type=number id=t1n placeholder="-1 if not stated" value="${st.t1_n===''||st.t1_n===null?'':st.t1_n}"><span class=status>analytic sample of human participants (T1); −1 if not stated</span></div>`;
+ if(shown.some(c=>c.tier==='T1'))h+=`<div class=row><label>t1_n</label><input type=number id=t1n placeholder="-1 if not stated" value="${st.t1_n===''||st.t1_n===null?'':st.t1_n}"><span class=status>analytic sample of human participants; −1 if not stated</span></div>`;
  h+=`<div class=row><label>participants</label><select id=part><option value="">—</option>${PART.map(p=>`<option${st.participants===p?' selected':''}>${p}</option>`).join('')}</select></div>`;
  h+=`<div class=row><label><input type=checkbox id=flag${st.flag?' checked':''}> flag for discussion</label></div>`;
  h+=`<div class=row style="display:block"><label>notes</label><textarea id=notes placeholder="anything a second reader should know">${esc(st.notes||'')}</textarea></div>`;
- h+=`<div class=status>${complete(st)?'<span class=done>complete</span> — labelled '+st.labelled_at.slice(0,16).replace('T',' '):'incomplete: '+CRIT.filter(c=>!st.labels[c.name]).length+' criteria left'}</div>`;
+ h+=`<div class=status>${complete(st,r)?'<span class=done>complete</span> — labelled '+st.labelled_at.slice(0,16).replace('T',' '):'incomplete: '+shown.filter(c=>!st.labels[c.name]).length+' criteria left'}</div>`;
  f.innerHTML=h;
- f.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',e=>{const c=b.parentElement.dataset.c;const cur=load(r.id);cur.labels[c]=(cur.labels[c]===b.dataset.v)?'':b.dataset.v;if(!cur.labels[c])delete cur.labels[c];focusIdx=+b.closest('.crit').dataset.i;save(r.id,cur);render()}));
+ f.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',e=>{const c=b.parentElement.dataset.c;const cur=load(r.id);cur.labels[c]=(cur.labels[c]===b.dataset.v)?'':b.dataset.v;if(!cur.labels[c])delete cur.labels[c];focusIdx=+b.closest('.crit').dataset.i;save(r,cur);render()}));
  f.querySelectorAll('.crit').forEach(d=>d.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON'){focusIdx=+d.dataset.i;f.querySelectorAll('.crit').forEach(x=>x.classList.toggle('focus',+x.dataset.i===focusIdx))}}));
- $('#t1n').addEventListener('change',e=>{const cur=load(r.id);cur.t1_n=e.target.value;save(r.id,cur)});
- $('#part').addEventListener('change',e=>{const cur=load(r.id);cur.participants=e.target.value;save(r.id,cur)});
- $('#flag').addEventListener('change',e=>{const cur=load(r.id);cur.flag=e.target.checked;save(r.id,cur)});
- let tmr=null;$('#notes').addEventListener('input',e=>{clearTimeout(tmr);tmr=setTimeout(()=>{const cur=load(r.id);cur.notes=e.target.value;save(r.id,cur)},400)});
+ if($('#t1n'))$('#t1n').addEventListener('change',e=>{const cur=load(r.id);cur.t1_n=e.target.value;save(r,cur)});
+ $('#part').addEventListener('change',e=>{const cur=load(r.id);cur.participants=e.target.value;save(r,cur)});
+ $('#flag').addEventListener('change',e=>{const cur=load(r.id);cur.flag=e.target.checked;save(r,cur)});
+ let tmr=null;$('#notes').addEventListener('input',e=>{clearTimeout(tmr);tmr=setTimeout(()=>{const cur=load(r.id);cur.notes=e.target.value;save(r,cur)},400)});
  progress()}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function go(i){idx=Math.max(0,Math.min(RECS.length-1,i));focusIdx=0;render();window.scrollTo(0,0)}
-function nextUnlabelled(){for(let k=1;k<=RECS.length;k++){const j=(idx+k)%RECS.length;if(!complete(load(RECS[j].id))){go(j);return}}status('all records labelled')}
-function setFocused(v){const c=CRIT[focusIdx];const r=RECS[idx];const cur=load(r.id);cur.labels[c.name]=v;save(r.id,cur);focusIdx=Math.min(CRIT.length-1,focusIdx+1);render()}
+function nextUnlabelled(){for(let k=1;k<=RECS.length;k++){const j=(idx+k)%RECS.length;if(!complete(load(RECS[j].id),RECS[j])){go(j);return}}status('all records labelled')}
+function setFocused(v){const r=RECS[idx];const shown=crits(r);const c=shown[focusIdx];if(!c)return;const cur=load(r.id);cur.labels[c.name]=v;save(r,cur);focusIdx=Math.min(shown.length-1,focusIdx+1);render()}
 document.addEventListener('keydown',e=>{const tag=document.activeElement.tagName;if(tag==='TEXTAREA'||tag==='INPUT'||tag==='SELECT'){if(e.key==='Escape')document.activeElement.blur();return}
  const k=e.key;if(k==='j'||k==='ArrowRight'){go(idx+1)}else if(k==='k'||k==='ArrowLeft'){go(idx-1)}else if(k==='n'){nextUnlabelled()}
  else if(k==='t'){setFocused('true')}else if(k==='f'){setFocused('false')}else if(k==='u'){setFocused('unclear')}

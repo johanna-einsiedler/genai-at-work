@@ -80,7 +80,7 @@ def main() -> int:
             if not r:
                 missing[coder] += 1
             row = {"record_id": rid, "title": s.get("title", ""), "abstract": "", "link": s.get("link", ""),
-                   "tiers": "", "labeler": coder, "labelled_at": r.get("labelled_at", ""),
+                   "tiers": s.get("tiers", ""), "labeler": coder, "labelled_at": r.get("labelled_at", ""),
                    "notes": r.get("notes", ""), "flag": r.get("flag", "")}
             row.update({c: r.get(c, "") for c in LABEL_COLS})
             sheets[side].append(row)
