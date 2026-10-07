@@ -224,6 +224,16 @@ def main() -> int:
         lines.append(f"| {t} verdict (include / exclude / full text) | {same / len(done):.2f} |")
     same = sum(da[rid]["excluded"] == db[rid]["excluded"] for rid in done)
     lines.append(f"| record excluded from the review | {same / len(done):.2f} |")
+    asg_file = DIR / "labels_assignment.csv"
+    if asg_file.exists():                      # three coders in rotating pairs: agreement per pair
+        pair_of = {r["record_id"]: tuple(sorted((r["coder_a"], r["coder_b"]))) for r in read_csv(asg_file)}
+        lines += ["", "## Per coder pair (raw agreement over the criteria cells)", "",
+                  "| pair | records | agreement |", "|---|---|---|"]
+        for pair in sorted({pair_of[rid] for rid in done if rid in pair_of}):
+            ids_p = [rid for rid in done if pair_of.get(rid) == pair]
+            cells = [(tri(ra[rid][c]), tri(rb[rid][c])) for rid in ids_p for c in criteria_for(ra[rid])]
+            po = sum(x == y for x, y in cells) / len(cells) if cells else float("nan")
+            lines.append(f"| {' + '.join(pair)} | {len(ids_p)} | {po:.2f} |")
     lines += ["", f"Open disagreements: {len(open_cells)} cells."]
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text("\n".join(lines) + "\n")

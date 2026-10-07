@@ -3,32 +3,28 @@
     "Design of the human-labelled sample. Strata are matched in this order, first match",
     "wins; the rules are defined in scripts/screening/sample_labels.py. Allocations are",
     "records per stratum; the pool share over the sample share is the record's weight.",
-    "Allocations agreed 2026-10-06: T1 140 keyword / 60 rest, T2 60, T3 100 (360 per labeller)."
+    "Decided 2026-10-07: simple random sampling within tier, T1 200, T2 60, T3 100 (360 records;",
+    "each labelled by two of three coders, see assign_coders.py)."
   ],
   "seed": 20260919,
   "strata": [
     {
-      "name": "T1_keyword",
-      "rule": "t1_keyword",
-      "n": 140,
-      "note": "population row matched a work term (not only participant/team) with no clinical vocabulary; or a productivity/time-saving outcome term; or from SSRN/NBER"
-    },
-    {
-      "name": "T1_rest",
+      "name": "T1",
       "rule": "in_tier:T1",
-      "n": 60
+      "n": 200,
+      "note": "retrieved by the T1 search"
     },
     {
-      "name": "T2_all",
+      "name": "T2",
       "rule": "in_tier:T2",
       "n": 60,
-      "note": "records retrieved by the T2 search and not by T1"
+      "note": "retrieved by the T2 search and not by T1"
     },
     {
-      "name": "T3_all",
+      "name": "T3",
       "rule": "in_tier:T3",
       "n": 100,
-      "note": "records retrieved by the T3 search and not by T1 or T2"
+      "note": "retrieved by the T3 search and not by T1 or T2"
     }
   ],
   "split": {
