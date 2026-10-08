@@ -153,7 +153,7 @@ def main() -> int:
     for name in ("labels_A.csv", "labels_B.csv"):
         write_csv(SCREEN / name, sheet, SHEET_COLS)
     print(f"{len(sample)} records -> labels_sample.csv, labels_A.csv, labels_B.csv "
-          f"(seed {design['seed']}; {len(ALL_CRITERIA)} criteria + t1_n + participants per record)")
+          f"(seed {design['seed']}; {len(ALL_CRITERIA)} criteria + t1_n per record)")
     return 0
 
 
