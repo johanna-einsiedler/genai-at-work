@@ -39,9 +39,10 @@ CRITERIA = {
     "T3": ["t3_ai_treatment_exposure", "t3_labour_outcome", "t3_data", "t3_mapped_units"],
 }
 ALL_CRITERIA = [c for t in TIERS for c in CRITERIA[t]]
-# Recorded, never judged: the sample size (an integer, -1 if not stated) and who
-# did the task. The n >= 100 rule is applied in code, after full text.
-RECORDED = ["t1_n", "participants"]
+# Recorded, never judged: the sample size (an integer, -1 if not stated). The
+# n >= 100 rule is applied in code, after full text. Who did the task is an
+# extraction variable (sample population type), not a screening field.
+RECORDED = ["t1_n"]
 PARTICIPANTS = ["workers_professionals", "students", "online_or_crowd_participants",
                 "patients_or_consumers", "no_humans", "other", "unclear"]
 TRI = ("true", "false", "unclear")

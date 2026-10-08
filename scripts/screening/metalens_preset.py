@@ -15,7 +15,7 @@ Mapping to the screening design:
     tiers as true / false / unclear fields, each with a verbatim quote and page
     (Metalens's per-value evidence) and its own confidence group (Metalens's
     high / medium / low rating = our uncertainty label, inverted);
-  * t1_n recorded as a number with its quote; participants, the T2 measure and
+  * t1_n recorded as a number with its quote; the T2 measure and
     the T3 design and data source recorded as well; nothing decides a tier —
     verdicts are derived in code (common.decide) after the export is read back;
   * tabs per tier; records with a low rating are reviewed first.
@@ -34,7 +34,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from .common import CRITERIA, PARTICIPANTS, SCREEN, TIERS  # noqa: E402
+from .common import CRITERIA, SCREEN, TIERS  # noqa: E402
 from .prompts import load_prompt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -96,8 +96,6 @@ def build_spec():
          "help": "the number of human participants in the analytic sample of the T1 experiment, as an "
                  "integer; -1 when the paper does not state it; do not apply any threshold",
          "evidence": "value", "confidence": "n"},
-        {"name": "participants", "type": "enum", "label": "Who did the task",
-         "help": "recorded, not a criterion", "options": PARTICIPANTS, "evidence": "value"},
         {"name": "t2_measure_name", "type": "string", "label": "T2 measure",
          "help": "the exposure measure's name as the paper calls it; null unless the paper constructs or "
                  "applies one", "evidence": "value"},
@@ -123,7 +121,7 @@ def build_spec():
     groups.append({"id": "n", "label": "Sample size", "scope": "entry",
                    "help": "the analytic number of human participants"})
     tabs = [{"id": t.lower(), "label": TIER_LABEL[t],
-             "fields": CRITERIA[t] + (["t1_n", "participants"] if t == "T1" else
+             "fields": CRITERIA[t] + (["t1_n"] if t == "T1" else
                                       ["t2_measure_name", "t2_how_built"] if t == "T2" else
                                       ["t3_design", "t3_data_source"])} for t in TIERS]
     tabs.append({"id": "paper", "label": "Paper", "fields": ["language", "rationale"]})
@@ -203,7 +201,6 @@ ${guidance}
 # RECORDED, NOT JUDGED
 
 - t1_n: the analytic sample of human participants, as an integer; -1 if not stated.
-- participants: who did the task.
 - For a T2 paper, the measure's name and what it was built from; for a T3 paper, the design
   and the data source. Leave these null when the tier's criteria are false.
 - language: of the full text. rationale: two or three sentences, no verdict.

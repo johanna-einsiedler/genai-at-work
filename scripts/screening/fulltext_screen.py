@@ -32,7 +32,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from .common import (ALL_CRITERIA, CRITERIA, PARTICIPANTS, SCREEN, TIERS, TRI,  # noqa: E402
+from .common import (ALL_CRITERIA, CRITERIA, SCREEN, TIERS, TRI,  # noqa: E402
                      load_pool, read_csv)
 from .llm_screen import (PRICE, Store, _batches, _collect, _save_batches, parse,  # noqa: E402
                          system_blocks, usage_dict)
@@ -56,8 +56,7 @@ For criteria of tiers not named, answer "unclear", uncertainty "high", empty quo
 
 t1_n: the analytic sample of human participants as an integer (-1 if not stated), with its own
 quote and page. Do not apply any sample-size rule.
-participants: who did the task. For T2 papers fill the measure fields; for T3 the design and data
-source. language: of the full text. rationale: two or three sentences.
+For T2 papers fill the measure fields; for T3 the design and data source. language: of the full text. rationale: two or three sentences.
 Do not decide a tier or an exclusion; both are derived in code from your answers.
 """
 
@@ -74,7 +73,6 @@ SCHEMA = {
                  "properties": {"value": {"type": "integer"}, "quote": {"type": "string"},
                                 "page": {"type": "integer"}},
                  "required": ["value", "quote", "page"], "additionalProperties": False},
-        "participants": {"type": "string", "enum": PARTICIPANTS},
         "t2_measure": {"type": "object",
                        "properties": {k: {"type": "string"} for k in
                                       ("measure_name", "how_built", "unit", "taxonomy",
@@ -88,7 +86,7 @@ SCHEMA = {
         "language": {"type": "string"},
         "rationale": {"type": "string"},
     },
-    "required": ALL_CRITERIA + ["t1_n", "participants", "t2_measure", "t3_design",
+    "required": ALL_CRITERIA + ["t1_n", "t2_measure", "t3_design",
                                 "t3_data_source", "language", "rationale"],
     "additionalProperties": False,
 }
@@ -165,7 +163,6 @@ def mock_answer(rec, tiers, text, k):
     m = re.search(r"(\d[\d,]{1,6})\s+(participants|workers|employees|subjects)", text)
     n = int(m.group(1).replace(",", "")) if m else -1
     ans["t1_n"] = {"value": n, "quote": m.group(0) if m else "", "page": 1 if m else 0}
-    ans["participants"] = "workers_professionals"
     ans["t2_measure"] = {k2: "" for k2 in ("measure_name", "how_built", "unit", "taxonomy",
                                             "coverage", "validated")}
     ans["t3_design"], ans["t3_data_source"] = "not_assessed", ""

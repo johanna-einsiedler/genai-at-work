@@ -58,11 +58,6 @@ support agents resolve per hour is T1.
 5. **Sample size.** Report the analytic sample of human participants if the abstract
    states it (−1 if not stated). The ≥100 rule is applied afterwards, not by you.
 
-Also record **who the participants are**: workers or professionals, students, online
-or crowd participants, patients or consumers, or other. This is not a criterion and
-excludes nothing; it is recorded so that results can be reported separately for
-working professionals.
-
 A paper is a T1 candidate when criteria 1–4 are met or unclear. A paper that fails T1
 but fits T2 or T3 is **routed**, not excluded — say which tier it fits. The tiers are
 screened in one pass over the pooled records, so judge every record against all three.

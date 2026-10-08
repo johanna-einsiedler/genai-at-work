@@ -62,14 +62,14 @@ def main() -> int:
                "reviewed": int(reviewed),
                "included_tiers": "|".join(t for t, v in verdicts.items() if v == "include"),
                "first_false": "|".join(f"{t}:{c}" for t, c in (d.get("reasons") or {}).items()),
-               "participants": d.get("participants"), "t3_design": d.get("t3_design")}
+               "t3_design": d.get("t3_design")}
         if not reviewed and d["uncertain_tiers"]:
             unresolved.append(row)
         final.append(row)
 
     FINAL.mkdir(parents=True, exist_ok=True)
     cols = ["record_id", "title", "doi", "url", "tiers", "n", "reviewed", "included_tiers",
-            "participants", "t3_design"]
+            "t3_design"]
     t1 = [r for r in final if "T1" in r["included_tiers"].split("|")]
     write_csv(FINAL / "T1_includes_n100.csv", [r for r in t1 if r["n"] >= 100], cols)
     write_csv(FINAL / "T1_includes_n50.csv", [r for r in t1 if r["n"] >= 50], cols)

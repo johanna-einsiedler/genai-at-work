@@ -12,7 +12,7 @@ it); then only those tiers' criteria need to be filled and are compared.
 
 Steps:
   1. Validate every filled cell of labels_A.csv and labels_B.csv (T/F/U, an
-     integer for t1_n, a known category for participants). Any bad cell stops
+     integer for t1_n). Any bad cell stops
      the run with its location.
   2. A record counts as labelled when all criteria are filled in both sheets.
   3. labels_disagreements.csv lists every cell where A and B differ, with an
@@ -37,7 +37,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from .common import (ALL_CRITERIA, CRITERIA, LABEL_COLS, PARTICIPANTS, SCREEN, TIERS,  # noqa: E402
+from .common import (ALL_CRITERIA, CRITERIA, LABEL_COLS, SCREEN, TIERS,  # noqa: E402
                      TRI, decide, kappa, load_sample, pabak, parse_n, read_csv,
                      reference_agg, tri, write_csv)
 
@@ -48,7 +48,7 @@ REF = DIR / "labels_reference.csv"
 REPORT = DIR / "reports" / "human_agreement.md"
 
 
-RECORDED_COLS = ["t1_n", "participants"]
+RECORDED_COLS = ["t1_n"]
 
 
 def criteria_for(row):
@@ -69,9 +69,6 @@ def validate(rows, name):
             parse_n(r.get("t1_n"))
         except ValueError:
             errors.append(f"{name}:{i}:t1_n: not an integer: {r.get('t1_n')!r}")
-        p = (r.get("participants") or "").strip()
-        if p and p not in PARTICIPANTS:
-            errors.append(f"{name}:{i}:participants: {p!r} not in {PARTICIPANTS}")
     return errors
 
 
@@ -100,7 +97,6 @@ def mock_fill(seed=7):
             rb[c] = v if rng.random() < 0.85 else rng.choice(TRI)
         n = rng.choice([-1, -1, 48, 120, 300, 1200])
         ra["t1_n"], rb["t1_n"] = str(n), str(n if rng.random() < 0.9 else n + 1)
-        ra["participants"] = rb["participants"] = rng.choice(PARTICIPANTS)
     write_csv(A, rows_a, list(rows_a[0].keys()))
     write_csv(B, rows_b, list(rows_b[0].keys()))
     print(f"mock-filled {len(rows_a)} records in labels_A.csv and labels_B.csv")
@@ -208,11 +204,6 @@ def main() -> int:
         xb = [tri(rb[rid][c]) for rid in ids_c]
         po = sum(x == y for x, y in zip(xa, xb)) / len(ids_c)
         lines.append(f"| {c} | {len(ids_c)} | {po:.2f} | {kappa(xa, xb):.2f} | {pabak(po):.2f} |")
-    pa = [ra[rid].get("participants", "").strip() for rid in done]
-    pb = [rb[rid].get("participants", "").strip() for rid in done]
-    lines.append(f"| participants (7 classes) | {len(done)} | "
-                 f"{sum(x == y for x, y in zip(pa, pb)) / len(done):.2f} | "
-                 f"{kappa(pa, pb, PARTICIPANTS):.2f} | - |")
     n_same = sum(parse_n(ra[rid].get("t1_n")) == parse_n(rb[rid].get("t1_n")) for rid in done)
     lines.append(f"| t1_n (exact match) | {len(done)} | {n_same / len(done):.2f} | - | - |")
     lines += ["", "## Decision level (each labeller's own sheet through the decision rule)", "",

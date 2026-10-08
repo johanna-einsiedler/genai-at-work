@@ -70,7 +70,6 @@ def record_decision(runs):
             "per_run": {c: [a.get(c) for a in ans] for c in ALL_CRITERIA},
             "unanimous": {c: len(set(a.get(c) for a in ans)) == 1 for c in ALL_CRITERIA},
             "t1_n": int(statistics.median(ns)) if ns else -1,
-            "participants": Counter(a.get("participants") for a in ans).most_common(1)[0][0],
             "rationale": ans[0].get("rationale", ""),
             "errors": [r["error"] for r in runs if r.get("error")]}
 
@@ -254,7 +253,7 @@ def pool_decisions(decisions, pool):
                      "fulltext_tiers": "|".join(dec["fulltext_tiers"]),
                      "verdicts": dec["verdicts"], "reasons": dec["reasons"],
                      "exclusion_code": dec["exclusion_code"], "agg": d["agg"],
-                     "t1_n": d["t1_n"], "participants": d["participants"], "runs": d["runs"],
+                     "t1_n": d["t1_n"], "runs": d["runs"],
                      "rationale": d["rationale"]})
     return rows
 
@@ -376,7 +375,7 @@ def main() -> int:
         none = [r for r in rows if r["status"] == "no_decision"]
         QUEUES.mkdir(parents=True, exist_ok=True)
         cols = ["record_id", "title", "doi", "url", "retrieved_by", "included_tiers",
-                "fulltext_tiers", "exclusion_code", "t1_n", "participants", "runs", "rationale"]
+                "fulltext_tiers", "exclusion_code", "t1_n", "runs", "rationale"]
         write_csv(QUEUES / "fulltext_queue.csv", kept, cols)
         write_csv(QUEUES / "excluded.csv", excl, cols)
         write_csv(SCREEN / "fulltext_set.csv",

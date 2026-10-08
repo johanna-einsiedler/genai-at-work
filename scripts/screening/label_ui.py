@@ -7,7 +7,7 @@ Each page (coder1.html, ...) carries the coder's records (from labels_assignment
 and the pool), the criteria with short help, the protocol text (criteria.md), and
 the labelling interface: title, link, abstract; one true / false / unclear toggle
 per criterion of the tiers whose search retrieved the record (a T1-only record
-shows the four T1 criteria); t1_n, participants, a flag, notes. Every change is
+shows the four T1 criteria); t1_n, a flag, notes. Every change is
 saved in the browser's localStorage at once (key label:<coder>:<record_id>, with
 timestamps); the page exports CSV or JSON at any time and can import a JSON
 export to continue on another machine (the newer change wins per record).
@@ -27,7 +27,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from .common import ALL_CRITERIA, CRITERIA, PARTICIPANTS, SCREEN, TIERS, load_pool, read_csv  # noqa: E402
+from .common import ALL_CRITERIA, CRITERIA, SCREEN, TIERS, load_pool, read_csv  # noqa: E402
 from .metalens_preset import HELP  # noqa: E402  (short label + help per criterion)
 
 TIER_LABEL = {"T1": "T1 — experiments on work performance", "T2": "T2 — exposure measures",
@@ -81,10 +81,10 @@ textarea{width:100%;min-height:70px} .prog{font-size:13px;color:var(--muted)} .b
 </main>
 <script>
 const CODER="__CODER__", DATA=__DATA__;
-const CRIT=DATA.criteria, RECS=DATA.records, PART=DATA.participants;
+const CRIT=DATA.criteria, RECS=DATA.records;
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){document.getElementById('status').innerHTML='<span class=warn>cannot save in this browser — export often</span>'}}};
 const key=id=>`label:${CODER}:${id}`;
-function blank(){return {labels:{},t1_n:"",participants:"",notes:"",flag:false,labelled_at:null,last_changed:null}}
+function blank(){return {labels:{},t1_n:"",notes:"",flag:false,labelled_at:null,last_changed:null}}
 function load(id){const s=LS.get(key(id));return s?Object.assign(blank(),JSON.parse(s)):blank()}
 function crits(r){const ts=r.tiers.split('|');return CRIT.filter(c=>ts.includes(c.tier))}
 function complete(st,r){return crits(r).every(c=>st.labels[c.name])}
@@ -104,7 +104,6 @@ function render(){const r=RECS[idx], st=load(r.id);LS.set(`pos:${CODER}`,String(
    <div class=tog data-c="${c.name}">${['true','false','unclear'].map(o=>`<button class="${o[0]}${v===o?' on':''}" data-v="${o}">${o}</button>`).join('')}</div>
    <div class=help>${c.help}</div></div>`}}
  if(shown.some(c=>c.tier==='T1'))h+=`<div class=row><label>t1_n</label><input type=number id=t1n placeholder="-1 if not stated" value="${st.t1_n===''||st.t1_n===null?'':st.t1_n}"><span class=status>analytic sample of human participants; −1 if not stated</span></div>`;
- h+=`<div class=row><label>participants</label><select id=part><option value="">—</option>${PART.map(p=>`<option${st.participants===p?' selected':''}>${p}</option>`).join('')}</select></div>`;
  h+=`<div class=row><label><input type=checkbox id=flag${st.flag?' checked':''}> flag for discussion</label></div>`;
  h+=`<div class=row style="display:block"><label>notes</label><textarea id=notes placeholder="anything a second reader should know">${esc(st.notes||'')}</textarea></div>`;
  h+=`<div class=status>${complete(st,r)?'<span class=done>complete</span> — labelled '+st.labelled_at.slice(0,16).replace('T',' '):'incomplete: '+shown.filter(c=>!st.labels[c.name]).length+' criteria left'}</div>`;
@@ -112,7 +111,6 @@ function render(){const r=RECS[idx], st=load(r.id);LS.set(`pos:${CODER}`,String(
  f.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',e=>{const c=b.parentElement.dataset.c;const cur=load(r.id);cur.labels[c]=(cur.labels[c]===b.dataset.v)?'':b.dataset.v;if(!cur.labels[c])delete cur.labels[c];focusIdx=+b.closest('.crit').dataset.i;save(r,cur);render()}));
  f.querySelectorAll('.crit').forEach(d=>d.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON'){focusIdx=+d.dataset.i;f.querySelectorAll('.crit').forEach(x=>x.classList.toggle('focus',+x.dataset.i===focusIdx))}}));
  if($('#t1n'))$('#t1n').addEventListener('change',e=>{const cur=load(r.id);cur.t1_n=e.target.value;save(r,cur)});
- $('#part').addEventListener('change',e=>{const cur=load(r.id);cur.participants=e.target.value;save(r,cur)});
  $('#flag').addEventListener('change',e=>{const cur=load(r.id);cur.flag=e.target.checked;save(r,cur)});
  let tmr=null;$('#notes').addEventListener('input',e=>{clearTimeout(tmr);tmr=setTimeout(()=>{const cur=load(r.id);cur.notes=e.target.value;save(r,cur)},400)});
  progress()}
@@ -126,13 +124,13 @@ document.addEventListener('keydown',e=>{const tag=document.activeElement.tagName
  else{const p=DATA.keys.indexOf(k);if(p>=0){focusIdx=p;render()}}});
 $('#prev').onclick=()=>go(idx-1);$('#next').onclick=()=>go(idx+1);$('#nextun').onclick=nextUnlabelled;
 function rows(){return RECS.map(r=>{const st=load(r.id);return {record_id:r.id,labeler:$('#coder').value||CODER,labelled_at:st.labelled_at,last_changed:st.last_changed,title:r.title,abstract:r.abstract,link:r.link,tiers:r.tiers,
- ...Object.fromEntries(CRIT.map(c=>[c.name,st.labels[c.name]||''])),t1_n:st.t1_n,participants:st.participants,flag:st.flag?1:0,notes:st.notes}})}
+ ...Object.fromEntries(CRIT.map(c=>[c.name,st.labels[c.name]||''])),t1_n:st.t1_n,flag:st.flag?1:0,notes:st.notes}})}
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 const stamp=()=>new Date().toISOString().slice(0,10);
 $('#expjson').onclick=()=>download(`labels_${$('#coder').value||CODER}_${stamp()}.json`,JSON.stringify({coder:$('#coder').value||CODER,exported_at:new Date().toISOString(),records:rows()},null,1),'application/json');
 $('#expcsv').onclick=()=>{const rs=rows();const cols=Object.keys(rs[0]);const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download(`labels_${$('#coder').value||CODER}_${stamp()}.csv`,[cols.join(',')].concat(rs.map(r=>cols.map(c=>q(r[c])).join(','))).join('\n'),'text/csv')};
 $('#impbtn').onclick=()=>$('#imp').click();
-$('#imp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);let n=0;for(const row of (d.records||[])){const cur=load(row.record_id);if(row.last_changed&&(!cur.last_changed||row.last_changed>cur.last_changed)){const st=blank();for(const c of CRIT)if(row[c.name])st.labels[c.name]=row[c.name];st.t1_n=row.t1_n??'';st.participants=row.participants||'';st.notes=row.notes||'';st.flag=!!(+row.flag);st.labelled_at=row.labelled_at;st.last_changed=row.last_changed;LS.set(key(row.record_id),JSON.stringify(st));n++}}
+$('#imp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);let n=0;for(const row of (d.records||[])){const cur=load(row.record_id);if(row.last_changed&&(!cur.last_changed||row.last_changed>cur.last_changed)){const st=blank();for(const c of CRIT)if(row[c.name])st.labels[c.name]=row[c.name];st.t1_n=row.t1_n??'';st.notes=row.notes||'';st.flag=!!(+row.flag);st.labelled_at=row.labelled_at;st.last_changed=row.last_changed;LS.set(key(row.record_id),JSON.stringify(st));n++}}
  status(`imported ${n} newer records`);render()})});
 $('#coder').value=LS.get(`name:${CODER}`)||CODER;$('#coder').addEventListener('change',e=>LS.set(`name:${CODER}`,e.target.value));
 $('#proto').textContent=DATA.protocol;
@@ -157,7 +155,7 @@ def build(coder, assignment, pool, protocol, seed):
     data = {"criteria": [{"name": c, "tier": t, "label": HELP[c][0], "help": HELP[c][1]}
                          for t in TIERS for c in CRITERIA[t]],
             "tiers": TIERS, "tier_label": TIER_LABEL, "keys": keys[:len(ALL_CRITERIA)],
-            "participants": PARTICIPANTS, "records": recs, "protocol": protocol}
+            "records": recs, "protocol": protocol}
     html = TEMPLATE.replace("__CODER__", coder).replace(
         "__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     return html, len(recs)

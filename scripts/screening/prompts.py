@@ -48,8 +48,6 @@ experiment, and the T1 criteria even when it is plainly an exposure or labour-ma
 paper.
 
 t1_n: the analytic sample of human participants, as an integer; -1 if not stated.
-participants: who did the task (workers_professionals, students,
-online_or_crowd_participants, patients_or_consumers, no_humans, other, unclear).
 Do not decide a tier or an exclusion code; both are derived in code from your answers.
 rationale: one or two sentences.
 """

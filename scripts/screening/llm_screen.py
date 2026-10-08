@@ -36,7 +36,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from .common import (ALL_CRITERIA, PARTICIPANTS, SCREEN, TRI, load_pool,  # noqa: E402
+from .common import (ALL_CRITERIA, SCREEN, TRI, load_pool,  # noqa: E402
                      load_reference, load_sample, read_csv)
 from .prompts import approvals, load_prompt, prompt_hash  # noqa: E402
 
@@ -52,9 +52,8 @@ SCHEMA = {
     "type": "object",
     "properties": {**{c: {"type": "string", "enum": list(TRI)} for c in ALL_CRITERIA},
                    "t1_n": {"type": "integer"},
-                   "participants": {"type": "string", "enum": PARTICIPANTS},
                    "rationale": {"type": "string"}},
-    "required": ALL_CRITERIA + ["t1_n", "participants", "rationale"],
+    "required": ALL_CRITERIA + ["t1_n", "rationale"],
     "additionalProperties": False,
 }
 INSTRUCTION = (
@@ -183,7 +182,6 @@ def mock_answer(rec, run, phash, reference=None):
             ans[c] = rng.choices(TRI, weights=[0.2, 0.6, 0.2])[0]
     ans["t1_n"] = int(ref["t1_n"]) if ref and (ref.get("t1_n") or "").strip() else \
         rng.choice([-1, -1, -1, 60, 150, 400])
-    ans["participants"] = (ref.get("participants") or "unclear") if ref else rng.choice(PARTICIPANTS)
     ans["rationale"] = "mock"
     return ans
 
