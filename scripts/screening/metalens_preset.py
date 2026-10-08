@@ -49,9 +49,10 @@ HELP = {
     "t1_work_outcome": ("A work outcome",
                         "performance on a work task (productivity, time, quality, accuracy, creativity, errors); "
                         "false for learning outcomes, patient or consumer outcomes, attitudes alone"),
-    "t1_per_person_team": ("Measured per person or team",
-                           "the outcome is observed for the individual people or teams doing the task; false "
-                           "when it exists only as an aggregate for firms, occupations or markets"),
+    "t1_per_person_team": ("Measured per person, team or firm",
+                           "the outcome is observed for the individual people, teams or firms doing the task "
+                           "or work; false when it exists only as an aggregate for occupations, industries, "
+                           "markets or countries"),
     "t1_design": ("Experimental or quasi-experimental design",
                   "RCT, lab or field experiment, randomized assignment, or a natural or quasi-experiment with "
                   "a comparison; false for surveys, qualitative, descriptive, reviews, theory"),

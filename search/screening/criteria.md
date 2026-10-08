@@ -16,7 +16,7 @@ et al. (2025), "AI and jobs". Evidence is organised in three tiers:
   staggered rollout, event study, regression discontinuity, instrumental variables)
   that estimate the effect of people **using** a generative AI tool on the
   **performance of work**: productivity, speed, output quality, accuracy, creativity,
-  or similar outcomes measured per person or team.
+  or similar outcomes measured per person, team or firm.
 - **T2 — exposure measures.** Papers that construct an estimate of how exposed tasks,
   occupations or skills are to AI, from theory, task mapping, expert or LLM labeling,
   or patents.
@@ -47,10 +47,10 @@ support agents resolve per hour is T1.
    learning, grades or course performance; a patient's health or a consumer's
    experience; or well-being, attitudes, trust, adoption intentions or perceptions
    alone.
-3. **Measured per person or team.** The outcome is observed for the individual people
-   or teams doing the task, so that those using AI can be compared with those who are
-   not. **Not** met when the outcome exists only as an aggregate for firms,
-   occupations, industries, regions or markets.
+3. **Measured per person, team or firm.** The outcome is observed for the individual
+   people, teams or firms doing the task or work, so that those using AI can be compared
+   with those who are not. **Not** met when the outcome exists only as an aggregate for
+   occupations, industries, markets or countries.
 4. **An experimental or quasi-experimental design** with a comparison: RCT, lab or field
    experiment, randomized assignment, or a natural or quasi-experiment (see T1 above).
    Surveys, qualitative studies, case studies, reviews, meta-analyses, theory,
