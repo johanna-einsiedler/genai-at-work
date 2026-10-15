@@ -53,11 +53,27 @@ REASONS = [("slip", "slip — the abstract is clear, one coder overlooked it"),
            ("boundary", "boundary case — the criterion needs a rule for cases like this"),
            ("reading", "different reading — both defensible, one chosen"),
            ("order", "stop order only — both exclude, different first false")]
+THEMES = {  # discussion themes for the contested records (adjudication_themes.csv); one rule settles a theme
+    "classroom": "Classroom studies: learning outcome or work outcome",
+    "clinicians": "Clinicians using LLMs: work outcome or medical outcome",
+    "laypeople": "Laypeople doing a non-work task",
+    "not_genai": "AI that is not generative (diagnostic AI, robots)",
+    "contrast": "AI-vs-AI comparison without a no-AI arm",
+    "ai_method": "AI as the researchers' method, or a system evaluated on its own",
+    "behaviour": "Preferences, perceptions, intentions as the outcome",
+    "design": "Protocols, pilots, dissertations, single-group, qualitative",
+    "t2_contribution": "T2: applying vs contributing a measure; adoption vs exposure",
+    "t3_data": "T3: essays, white papers, syntheses, theory",
+    "t3_outcome": "T3: firm performance or HR process, not a labour-market outcome",
+    "period": "Pre-generative-AI data period",
+    "routing": "Fits a tier other than the one that retrieved it",
+    "language": "Non-English",
+}
 CAT_LABEL = {"verdict": "verdict differs", "reason": "same verdict, different criteria",
              "recorded": "only t1_n differs", "flagged": "flagged by a coder", "agreed": "agreed",
              "pending": "not yet labelled by both"}
 REF_COLS = ["record_id", "stratum", "weight", "split", "tiers", "title", "link"] + LABEL_COLS + ["notes"]
-ADJ_COLS = ["record_id", "split", "tiers", "category", "cells", "reasons", "rationale", "guidance",
+ADJ_COLS = ["record_id", "split", "tiers", "category", "theme", "cells", "reasons", "rationale", "guidance",
             "final_verdicts", "adjudicated_at", "adjudicators"]
 
 TEMPLATE = r"""<!doctype html>
@@ -96,6 +112,7 @@ textarea{width:100%;min-height:56px} .prog{font-size:13px;color:var(--muted)} .b
 <header>
  <b>Adjudication</b> <span>adjudicators: <input type="text" id="who" size="16" placeholder="names"></span>
  <span class="prog" id="prog"></span>
+ <span>theme: <select id="theme"></select></span>
  <span class="sp"></span>
  <button id="prev" title="k / ←">◀ prev</button><button id="next" title="j / →">next ▶</button><button id="nextun" title="n">next unresolved</button>
  <button id="expjson" class="primary">export JSON</button><button id="expcsv">export CSV</button>
@@ -105,7 +122,7 @@ textarea{width:100%;min-height:56px} .prog{font-size:13px;color:var(--muted)} .b
 <nav id="nav"></nav>
 <main>
  <section class="card">
-  <div class="meta"><span id="pos"></span> · record <span id="rid"></span> · retrieved by <span id="tiers"></span> · <span id="cat"></span></div>
+  <div class="meta"><span id="pos"></span> · record <span id="rid"></span> · retrieved by <span id="tiers"></span> · <span id="cat"></span> <span id="thm"></span></div>
   <h2 id="title"></h2>
   <div class="meta"><a id="link" href="#" target="_blank" rel="noopener">open the paper</a></div>
   <div class="abstract" id="abstract"></div>
@@ -117,7 +134,7 @@ textarea{width:100%;min-height:56px} .prog{font-size:13px;color:var(--muted)} .b
 </main>
 <script>
 const DATA=__DATA__;
-const CRIT=DATA.criteria, RECS=DATA.records, CATS=DATA.categories, REASONS=DATA.reasons;
+const CRIT=DATA.criteria, RECS=DATA.records, CATS=DATA.categories, REASONS=DATA.reasons, THEMES=DATA.themes;
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){document.getElementById('status').innerHTML='<span class=warn>cannot save in this browser — export often</span>'}}};
 const key=id=>`adj:${id}`;
 function blank(){return {final:{},t1_n:null,reasons:{},rationale:"",guidance:"",adjudicated_at:null,last_changed:null}}
@@ -130,10 +147,13 @@ function verdict(labels,tier){const cs=CRIT.filter(c=>c.tier===tier).map(c=>labe
 function tierDone(labels,tier){return verdict(labels,tier)!=='open'}
 function resolved(r,st){if(r.coders.length<2)return false;const f=finals(r,st);return r.tiers.split('|').every(t=>tierDone(f,t))}
 function save(r,st){st.last_changed=new Date().toISOString();if(resolved(r,st)&&!st.adjudicated_at)st.adjudicated_at=st.last_changed;LS.set(key(r.id),JSON.stringify(st));status('saved '+st.last_changed.slice(11,19));progress()}
-let cat=LS.get('adj:cat')||'verdict', idx=parseInt(LS.get('adj:pos:'+cat)||'0',10)||0, onlyOpen=LS.get('adj:onlyopen')==='1';
+let cat=LS.get('adj:cat')||'verdict', idx=parseInt(LS.get('adj:pos:'+cat)||'0',10)||0, onlyOpen=LS.get('adj:onlyopen')==='1', theme=LS.get('adj:theme')||'';
 const $=s=>document.querySelector(s);
 function status(t){$('#status').textContent=t}
-function queue(){let q=RECS.filter(r=>cat==='all'?true:r.category===cat);if(onlyOpen)q=q.filter(r=>!resolved(r,stored(r.id)));return q}
+function queue(){let q=RECS.filter(r=>cat==='all'?true:r.category===cat);if(theme)q=q.filter(r=>r.theme===theme);if(onlyOpen)q=q.filter(r=>!resolved(r,stored(r.id)));return q}
+function themeMenu(){const s=$('#theme');const counts={};for(const r of RECS)if(r.theme)counts[r.theme]=(counts[r.theme]||0)+1;
+ s.innerHTML='<option value="">all themes</option>'+Object.keys(THEMES).filter(k=>counts[k]).map(k=>`<option value="${k}"${theme===k?' selected':''}>${THEMES[k]} (${counts[k]})</option>`).join('');
+ s.onchange=e=>{theme=e.target.value;LS.set('adj:theme',theme);idx=0;render()}}
 function progress(){const both=RECS.filter(r=>r.coders.length>=2);const done=both.filter(r=>resolved(r,stored(r.id))).length;const contested=RECS.filter(r=>r.category==='verdict'||r.category==='reason');const cd=contested.filter(r=>resolved(r,stored(r.id))).length;
  $('#prog').innerHTML=`${cd} / ${contested.length} contested resolved <span class=bar><i style="width:${contested.length?100*cd/contested.length:0}%"></i></span> &nbsp; ${done} / ${both.length} records final`;
  $('#nav').innerHTML=CATS.map(c=>{const n=RECS.filter(r=>r.category===c).length;const o=RECS.filter(r=>r.category===c&&!resolved(r,stored(r.id))).length;return `<button data-cat="${c}" class="${cat===c?'sel':''}">${DATA.cat_label[c]} <b>${n}</b>${c!=='pending'&&c!=='agreed'?` <span class=status>(${o} open)</span>`:''}</button>`}).join('')+
@@ -145,7 +165,7 @@ function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function render(){progress();const q=queue();const f=$('#form');
  if(!q.length){$('#pos').textContent='0 of 0';$('#rid').textContent='';$('#title').textContent='(no records in this queue)';$('#abstract').textContent='';$('#cnotes').innerHTML='';$('#tiers').textContent='';$('#cat').textContent='';f.innerHTML='';return}
  idx=Math.max(0,Math.min(q.length-1,idx));LS.set('adj:pos:'+cat,String(idx));const r=q[idx], st=stored(r.id), fin=finals(r,st);
- $('#pos').textContent=`${idx+1} of ${q.length}`;$('#rid').textContent=r.id;$('#tiers').textContent=r.tiers.replace(/\|/g,', ');$('#cat').textContent=DATA.cat_label[r.category];
+ $('#pos').textContent=`${idx+1} of ${q.length}`;$('#rid').textContent=r.id;$('#tiers').textContent=r.tiers.replace(/\|/g,', ');$('#cat').textContent=DATA.cat_label[r.category];$('#thm').innerHTML=r.theme?`· <span class=chip title="discussion theme">${THEMES[r.theme]||r.theme}</span>`:'';
  $('#title').textContent=r.title;$('#link').href=r.link||'#';$('#link').style.display=r.link?'':'none';$('#abstract').textContent=r.abstract||'(no abstract)';
  $('#cnotes').innerHTML=r.coders.filter(c=>c.notes||c.flag).map(c=>`<div class=notes><b>${c.name}${c.flag?' ⚑':''}</b> ${esc(c.notes)}</div>`).join('');
  if(r.coders.length<2){f.innerHTML=`<p class=status>Not yet labelled by both coders (${r.coders.map(c=>c.name).join(', ')||'nobody'} so far). Regenerate the page once the exports are in.</p>`;return}
@@ -176,7 +196,7 @@ document.addEventListener('keydown',e=>{const tag=document.activeElement.tagName
  const k=e.key;if(k==='j'||k==='ArrowRight')go(idx+1);else if(k==='k'||k==='ArrowLeft')go(idx-1);else if(k==='n')nextUnresolved()});
 $('#prev').onclick=()=>go(idx-1);$('#next').onclick=()=>go(idx+1);$('#nextun').onclick=nextUnresolved;
 function rows(){return RECS.filter(r=>r.coders.length>=2).map(r=>{const st=stored(r.id);const fin=finals(r,st);const ex={};for(const c of CRIT)ex[c.name]=fin[c.name]||'';const rs={};for(const c of CRIT)rs['reason_'+c.name]=st.reasons[c.name]||'';
- return {record_id:r.id,resolved:resolved(r,st)?1:0,adjudicated_at:st.adjudicated_at,last_changed:st.last_changed,adjudicators:$('#who').value,tiers:r.tiers,category:r.category,cells:r.cells,...ex,t1_n:t1n(r,st),...rs,rationale:st.rationale,guidance:st.guidance}})}
+ return {record_id:r.id,resolved:resolved(r,st)?1:0,adjudicated_at:st.adjudicated_at,last_changed:st.last_changed,adjudicators:$('#who').value,tiers:r.tiers,category:r.category,theme:r.theme||'',cells:r.cells,...ex,t1_n:t1n(r,st),...rs,rationale:st.rationale,guidance:st.guidance}})}
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 const stamp=()=>new Date().toISOString().slice(0,10);
 $('#expjson').onclick=()=>download(`adjudication_${stamp()}.json`,JSON.stringify({adjudication:true,adjudicators:$('#who').value,exported_at:new Date().toISOString(),records:rows()},null,1),'application/json');
@@ -186,6 +206,7 @@ $('#imp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f
  status(`imported ${n} newer records`);render()})});
 $('#who').value=LS.get('adj:who')||'';$('#who').addEventListener('change',e=>LS.set('adj:who',e.target.value));
 $('#proto').textContent=DATA.protocol;
+themeMenu();
 render();
 </script></body></html>
 """
@@ -200,6 +221,8 @@ def build_page(out):
         if (SCREEN / "labels_long_raw.csv").exists() else {}
     queue = {r["record_id"]: r for r in read_csv(SCREEN / "adjudication_queue.csv")} \
         if (SCREEN / "adjudication_queue.csv").exists() else {}
+    themes = {r["record_id"]: r["theme"] for r in read_csv(SCREEN / "adjudication_themes.csv")} \
+        if (SCREEN / "adjudication_themes.csv").exists() else {}
     recs = []
     for rid, asg in assignment.items():
         e = pool.get(rid, {})
@@ -219,19 +242,21 @@ def build_page(out):
                      "abstract": e.get("abstract") or "",
                      "link": f"https://doi.org/{e['doi']}" if e.get("doi") else (e.get("url") or ""),
                      "tiers": "|".join(tiers), "category": q["category"] if (q and len(coders) == 2) else "pending",
-                     "cells": q["cells"] if q else "", "coders": coders})
+                     "cells": q["cells"] if q else "", "theme": themes.get(rid, ""), "coders": coders})
     order = {"verdict": 0, "reason": 1, "recorded": 2, "flagged": 3, "agreed": 4, "pending": 5}
-    recs.sort(key=lambda r: (order[r["category"]], r["tiers"], r["id"]))
+    torder = {k: i for i, k in enumerate(THEMES)}
+    recs.sort(key=lambda r: (order[r["category"]], torder.get(r["theme"], 99), r["tiers"], r["id"]))
     data = {"criteria": [{"name": c, "tier": t, "label": HELP[c][0], "help": HELP[c][1]}
                          for t in TIERS for c in CRITERIA[t]],
             "tier_label": TIER_LABEL, "categories": list(order), "cat_label": CAT_LABEL,
-            "reasons": REASONS, "records": recs,
+            "reasons": REASONS, "themes": THEMES, "records": recs,
             "protocol": (SCREEN / "criteria.md").read_text(encoding="utf-8")}
     html = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     cats = Counter(r["category"] for r in recs)
-    print(f"{out}  ({len(recs)} records, {out.stat().st_size // 1024} KB; {dict(cats)})")
+    print(f"{out}  ({len(recs)} records, {out.stat().st_size // 1024} KB; {dict(cats)}; "
+          f"{sum(1 for r in recs if r['theme'])} with a theme)")
 
 
 def collect(exports):
@@ -282,7 +307,7 @@ def write_reference(latest):
         ref.append(row)
         reasons = {c: r.get(f"reason_{c}") for c in ALL_CRITERIA if (r.get(f"reason_{c}") or "").strip()}
         adj.append({"record_id": rid, "split": s.get("split", ""), "tiers": "|".join(tiers),
-                    "category": r.get("category", ""), "cells": r.get("cells", ""),
+                    "category": r.get("category", ""), "theme": r.get("theme", ""), "cells": r.get("cells", ""),
                     "reasons": "|".join(f"{c}={v}" for c, v in reasons.items()),
                     "rationale": (r.get("rationale") or "").strip(), "guidance": (r.get("guidance") or "").strip(),
                     "final_verdicts": " ".join(f"{t}:{v}" for t, v in decide(agg, tiers)["verdicts"].items()),
@@ -307,6 +332,12 @@ def adjudication_report(adj, unresolved):
         row = [by_crit[(c, k)] for k, _ in REASONS]
         if sum(row):
             lines.append(f"| {c} | " + " | ".join(str(x) for x in row) + " |")
+    by_theme = Counter(a["theme"] for a in adj if a["theme"])
+    if by_theme:
+        lines += ["", "| theme | records | final: include / full text / exclude (first tier) |", "|---|---|---|"]
+        for k, n in by_theme.most_common():
+            v = Counter(a["final_verdicts"].split()[0].split(":")[1] for a in adj if a["theme"] == k and a["final_verdicts"])
+            lines.append(f"| {THEMES.get(k, k)} | {n} | {v['include']} / {v['full_text']} / {v['exclude']} |")
     lines += ["", "| split | resolved | with rationale | with a general rule |", "|---|---|---|---|"]
     for split in ("tune_seen", "tune_dev", "test"):
         rows = [a for a in adj if a["split"] == split]
