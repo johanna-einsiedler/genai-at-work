@@ -39,7 +39,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.screening"
 
 from .common import (ALL_CRITERIA, CRITERIA, LABEL_COLS, SCREEN, TIERS, TRI,  # noqa: E402
-                     aggregate, decide, kappa, load_pool, load_reference, load_sample,
+                     aggregate, decide, kappa, load_pool, load_reference, load_sample, tier_labelled,
                      mean, read_csv, reference_agg, wilson, write_csv, write_jsonl)
 from .llm_screen import MODEL, request_hash  # noqa: E402
 from .prompts import approvals, load_prompt  # noqa: E402
@@ -113,10 +113,11 @@ def metrics(decisions, reference, sample):
     weight = {rid: float(sample.get(rid, {}).get("weight", 1) or 1) for rid in ids}
     ref_agg = {rid: reference_agg(reference[rid]) for rid in ids}
     # A tier is compared only where the model assessed it AND the reference labelled
-    # all its criteria (humans label the tiers whose search retrieved the record; the
-    # model answers all three).
+    # it (humans label the tiers whose search retrieved the record, and stop at the
+    # first false: a tier is labelled when all criteria are filled or one is false;
+    # the model answers all three). Per criterion, only cells the reference holds.
     assessed = {rid: [t for t in decisions[rid]["decision"]["verdicts"]
-                      if all(c in ref_agg[rid] for c in CRITERIA[t])] for rid in ids}
+                      if tier_labelled(ref_agg[rid], t)] for rid in ids}
     ref_dec = {rid: decide(ref_agg[rid], assessed[rid]) for rid in ids}
     mod_dec = {rid: decide(decisions[rid]["agg"], assessed[rid]) for rid in ids}
     out = {"n": len(ids), "criteria": {}, "tiers": {}, "record": {}, "lost": [],
@@ -153,7 +154,7 @@ def metrics(decisions, reference, sample):
             "kappa": kappa(xr, xm),
             "lost": {"n": ref_true, "count": lost_n, "rate": p, "ci": [lo, hi]},
             "unclear_when_decided": unclear_n / decided if decided else float("nan")}
-    out["mean_agreement"] = mean(v["agreement"] for v in out["criteria"].values())
+    out["mean_agreement"] = mean(v["agreement"] for v in out["criteria"].values() if v["n"])
 
     lost_total = 0
     for t in TIERS:

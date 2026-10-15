@@ -39,7 +39,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.screening"
 
 from .common import (ALL_CRITERIA, CRITERIA, SCREEN, TIERS, load_pool, load_reference,  # noqa: E402
-                     load_sample, reference_agg, write_jsonl)
+                     load_sample, read_csv, reference_agg, write_jsonl)
 from .evaluate import load_decisions, metrics  # noqa: E402
 from .llm_screen import MODEL, screen, select  # noqa: E402
 from .prompts import CRITERIA as CRITERIA_FILE, load_prompt, next_version, write_prompt  # noqa: E402
@@ -59,6 +59,13 @@ prefer guidance that turns wrong "false" answers into "unclear" or "true", and o
 guidance that turns needless "unclear" answers into decided ones. Do not add rules that fit
 single records; add rules that generalise. Keep the Guidance block under 6,000 characters,
 written as a "## Guidance" section in Markdown.
+
+The reference labels come from two human coders and an adjudication meeting. Coders stop at
+the first unmet criterion of a tier, so a reference "-" after a false means "not assessed",
+not "unknown". Lines starting with HUMANS: say where the two coders disagreed, why
+(slip, ambiguous abstract, boundary case, different reading, stop order), and the rationale
+or general rule the meeting settled on. A boundary case or a general rule is the best
+material for guidance; a slip or an ambiguous abstract is not worth a rule.
 
 Return JSON with two fields: "guidance" (the complete new Guidance block, starting with
 "## Guidance") and "change_summary" (two or three sentences on what you changed and why)."""
@@ -83,13 +90,38 @@ def _flags(dec, ref):
     return out
 
 
+def adjudication_extra(ids):
+    """HUMANS: lines per record from adjudication.csv — tuning records only, never dev or test."""
+    p = SCREEN / "adjudication.csv"
+    if not p.exists():
+        return {}
+    out = {}
+    for r in read_csv(p):
+        if r["record_id"] not in ids or r.get("split") != "tune_seen":
+            continue
+        bits = []
+        if r.get("reasons"):
+            bits.append("coders disagreed on " + ", ".join(
+                f"{c} ({v.replace('=', ' ')})" for c, v in (x.split("=", 1) for x in r["reasons"].split("|"))))
+        elif r.get("category") in ("verdict", "reason"):
+            bits.append("coders disagreed (" + r["category"] + ")")
+        if r.get("rationale"):
+            bits.append("rationale: " + r["rationale"])
+        if r.get("guidance"):
+            bits.append("general rule: " + r["guidance"])
+        if bits:
+            out[r["record_id"]] = "HUMANS: " + "; ".join(bits)
+    return out
+
+
 def agent_payload(prompt, records, decisions, reference, extra=None):
     """What the agent sees: fixed criteria, current Guidance, and the seen records."""
     parts = ["=== CRITERIA (fixed; read only) ===", prompt["fixed"], "",
              "=== CURRENT GUIDANCE (rewrite this) ===", prompt["guidance"], "",
              "=== OUTPUT RULES (fixed) ===", prompt["output"], "",
              f"=== TUNING RECORDS ({len(records)}) ===",
-             "Per criterion: the model's answer in each run (T/F/U), then the reference label.",
+             "Per criterion: the model's answer in each run (T/F/U), then the reference label "
+             "(- = not assessed by the coders: they stop at the first false of a tier).",
              "Flags: LOST = reference true, model false (a paper lost); COST = reference decided, "
              "model unclear (a needless full-text read); KEPT = reference false, model true.", ""]
     for rec in records:
@@ -216,7 +248,9 @@ def main() -> int:
         # ask the agent for a new Guidance block
         pool = load_pool()
         seen_records = [pool[rid] for rid in sorted(seen_ids) if rid in pool]
-        extra = stage.extra_for_agent(sorted(seen_ids)) if stage else None
+        extra = dict(stage.extra_for_agent(sorted(seen_ids)) if stage else {})
+        for rid, line in adjudication_extra(seen_ids).items():
+            extra[rid] = (extra.get(rid, "") + "\n" + line).strip()
         payload = agent_payload(prompt, seen_records, decisions, reference, extra)
         if a.mock:
             answer = {"guidance": f"## Guidance\n\nMock guidance, round {it}: no real content.",

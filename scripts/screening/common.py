@@ -128,6 +128,35 @@ def reference_agg(row):
     return out
 
 
+# Stop-at-first-false. Coders stop assessing a tier once one of its criteria is
+# false (the tier is excluded whatever the rest says). So a tier counts as labelled
+# when every criterion has a value OR at least one is false, and the rule-applied
+# copy of a labelling blanks every non-false criterion of a tier that holds a false.
+def tier_labelled(agg, tier):
+    answers = [agg.get(c) for c in CRITERIA[tier]]
+    return any(a == "false" for a in answers) or all(answers)
+
+
+def record_labelled(agg, tiers):
+    return bool(tiers) and all(tier_labelled(agg, t) for t in tiers)
+
+
+def apply_stop_rule(agg, tiers=TIERS):
+    """{criterion: value} -> copy where, per tier, a false blanks the other criteria."""
+    out = dict(agg)
+    for t in tiers:
+        if any(agg.get(c) == "false" for c in CRITERIA[t]):
+            for c in CRITERIA[t]:
+                if agg.get(c) and agg[c] != "false":
+                    del out[c]
+    return out
+
+
+def row_tiers(row):
+    """The tiers a sheet row answers for: its `tiers` column, else all."""
+    return [t for t in (row.get("tiers") or "").split("|") if t] or list(TIERS)
+
+
 def parse_n(value):
     """t1_n as typed: integer, blank or '-1' -> -1."""
     s = (value or "").strip().replace(",", "")
@@ -231,6 +260,11 @@ def load_reference():
 # -------------------------------------------------------------------- selftest
 
 def _selftest():
+    agg = {"t1_ai_treatment": "true", "t1_work_outcome": "false", "t1_design": "true"}
+    assert tier_labelled(agg, "T1") and not tier_labelled({"t1_ai_treatment": "true"}, "T1")
+    assert apply_stop_rule(agg, ["T1"]) == {"t1_work_outcome": "false"}
+    assert apply_stop_rule({"t1_ai_treatment": "true"}, ["T1"]) == {"t1_ai_treatment": "true"}
+    assert record_labelled(agg, ["T1"]) and not record_labelled(agg, ["T1", "T3"])
     assert aggregate(["true", "true"]) == "true"
     assert aggregate(["false", "false"]) == "false"
     assert aggregate(["true", "false"]) == "unclear"

@@ -7,7 +7,8 @@ Each page (coder1.html, ...) carries the coder's records (from labels_assignment
 and the pool), the criteria with short help, the protocol text (criteria.md), and
 the labelling interface: title, link, abstract; one true / false / unclear toggle
 per criterion of the tiers whose search retrieved the record (a T1-only record
-shows the four T1 criteria); t1_n, a flag, notes. Every change is
+shows the four T1 criteria); t1_n, a flag, notes. A tier is complete once every
+criterion is set or one of them is false (coders stop at the first false). Every change is
 saved in the browser's localStorage at once (key label:<coder>:<record_id>, with
 timestamps); the page exports CSV or JSON at any time and can import a JSON
 export to continue on another machine (the newer change wins per record).
@@ -87,7 +88,7 @@ const key=id=>`label:${CODER}:${id}`;
 function blank(){return {labels:{},t1_n:"",notes:"",flag:false,labelled_at:null,last_changed:null}}
 function load(id){const s=LS.get(key(id));return s?Object.assign(blank(),JSON.parse(s)):blank()}
 function crits(r){const ts=r.tiers.split('|');return CRIT.filter(c=>ts.includes(c.tier))}
-function complete(st,r){return crits(r).every(c=>st.labels[c.name])}
+function complete(st,r){const ts=r.tiers.split('|');return ts.every(t=>{const cs=crits(r).filter(c=>c.tier===t);return cs.some(c=>st.labels[c.name]==='false')||cs.every(c=>st.labels[c.name])})}
 function save(r,st){st.last_changed=new Date().toISOString();if(complete(st,r)&&!st.labelled_at)st.labelled_at=st.last_changed;LS.set(key(r.id),JSON.stringify(st));status('saved '+st.last_changed.slice(11,19));progress()}
 let idx=parseInt(LS.get(`pos:${CODER}`)||'0',10)||0, focusIdx=0;
 const $=s=>document.querySelector(s);
@@ -106,7 +107,7 @@ function render(){const r=RECS[idx], st=load(r.id);LS.set(`pos:${CODER}`,String(
  if(shown.some(c=>c.tier==='T1'))h+=`<div class=row><label>t1_n</label><input type=number id=t1n placeholder="-1 if not stated" value="${st.t1_n===''||st.t1_n===null?'':st.t1_n}"><span class=status>analytic sample of human participants; −1 if not stated</span></div>`;
  h+=`<div class=row><label><input type=checkbox id=flag${st.flag?' checked':''}> flag for discussion</label></div>`;
  h+=`<div class=row style="display:block"><label>notes</label><textarea id=notes placeholder="anything a second reader should know">${esc(st.notes||'')}</textarea></div>`;
- h+=`<div class=status>${complete(st,r)?'<span class=done>complete</span> — labelled '+st.labelled_at.slice(0,16).replace('T',' '):'incomplete: '+shown.filter(c=>!st.labels[c.name]).length+' criteria left'}</div>`;
+ h+=`<div class=status>${complete(st,r)?'<span class=done>complete</span> — labelled '+st.labelled_at.slice(0,16).replace('T',' '):'incomplete: '+shown.filter(c=>!st.labels[c.name]).length+' criteria left (a false ends its tier)'}</div>`;
  f.innerHTML=h;
  f.querySelectorAll('.tog button').forEach(b=>b.addEventListener('click',e=>{const c=b.parentElement.dataset.c;const cur=load(r.id);cur.labels[c]=(cur.labels[c]===b.dataset.v)?'':b.dataset.v;if(!cur.labels[c])delete cur.labels[c];focusIdx=+b.closest('.crit').dataset.i;save(r,cur);render()}));
  f.querySelectorAll('.crit').forEach(d=>d.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON'){focusIdx=+d.dataset.i;f.querySelectorAll('.crit').forEach(x=>x.classList.toggle('focus',+x.dataset.i===focusIdx))}}));
