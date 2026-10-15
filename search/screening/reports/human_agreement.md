@@ -52,6 +52,17 @@ Record excluded from the review: agreement 0.83, kappa 0.52.
 | flagged | 6 |
 | recorded | 6 |
 
+## Per coder (own labels through the decision rule; A/B above are assignment sides and mix the coders)
+
+| coder | tier | records | include / full text / exclude |
+|---|---|---|---|
+| coder1 | T1 | 64 | 9 / 2 / 53 |
+| coder1 | T2 | 19 | 2 / 2 / 15 |
+| coder1 | T3 | 43 | 9 / 1 / 33 |
+| coder3 | T1 | 64 | 19 / 2 / 43 |
+| coder3 | T2 | 19 | 0 / 1 / 18 |
+| coder3 | T3 | 43 | 7 / 3 / 33 |
+
 ## Per coder pair
 
 | pair | records | cell agreement | verdict agreement (all tiers) | records in queue |

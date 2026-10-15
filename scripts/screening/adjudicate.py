@@ -218,7 +218,20 @@ def agreement_report(done, ra, rb, cmp, open_cells):
     for cat, n in Counter(cmp[rid]["category"] for rid in done).most_common():
         lines.append(f"| {cat} | {n} |")
     asg_file = DIR / "labels_assignment.csv"
-    if asg_file.exists():                      # three coders in rotating pairs: agreement per pair
+    if asg_file.exists():                      # three coders in rotating pairs: per coder, per pair
+        coder_of = {}
+        for r in read_csv(asg_file):
+            coder_of[("A", r["record_id"])], coder_of[("B", r["record_id"])] = r["coder_a"], r["coder_b"]
+        lines += ["", "## Per coder (own labels through the decision rule; A/B above are assignment "
+                  "sides and mix the coders)", "",
+                  "| coder | tier | records | include / full text / exclude |", "|---|---|---|---|"]
+        per = {}
+        for rid in done:
+            for side, v in (("A", cmp[rid]["verdicts_A"]), ("B", cmp[rid]["verdicts_B"])):
+                for t, verdict in v.items():
+                    per.setdefault((coder_of.get((side, rid), side), t), Counter())[verdict] += 1
+        for (coder, t), c in sorted(per.items()):
+            lines.append(f"| {coder} | {t} | {sum(c.values())} | {c['include']} / {c['full_text']} / {c['exclude']} |")
         pair_of = {r["record_id"]: tuple(sorted((r["coder_a"], r["coder_b"]))) for r in read_csv(asg_file)}
         lines += ["", "## Per coder pair", "",
                   "| pair | records | cell agreement | verdict agreement (all tiers) | records in queue |",
