@@ -128,7 +128,7 @@ textarea{width:100%;min-height:56px} .prog{font-size:13px;color:var(--muted)} .b
   <div class="abstract" id="abstract"></div>
   <div id="cnotes"></div>
   <details><summary>Screening criteria (the protocol)</summary><pre id="proto"></pre></details>
-  <p class="keys">Keys: <kbd>j</kbd>/<kbd>→</kbd> next · <kbd>k</kbd>/<kbd>←</kbd> previous · <kbd>n</kbd> next unresolved in this queue. Finals are prefilled where the coders agree (faded); contested rows are marked. A final <b>false</b> ends its tier, as for the coders. Everything is saved as you go; <b>export JSON at the end of the session</b>.</p>
+  <p class="keys">Keys: <kbd>j</kbd>/<kbd>→</kbd> next · <kbd>k</kbd>/<kbd>←</kbd> previous · <kbd>n</kbd> next unresolved in this queue. Finals are prefilled (faded) where the coders agree or where only one coder assessed the criterion and the other stopped earlier; contested rows are marked. A final <b>false</b> ends its tier, as for the coders. Everything is saved as you go; <b>export JSON at the end of the session</b>.</p>
  </section>
  <section class="card" id="form"></section>
 </main>
@@ -140,7 +140,7 @@ const key=id=>`adj:${id}`;
 function blank(){return {final:{},t1_n:null,reasons:{},rationale:"",guidance:"",adjudicated_at:null,last_changed:null}}
 function stored(id){const s=LS.get(key(id));return s?Object.assign(blank(),JSON.parse(s)):blank()}
 function crits(r){const ts=r.tiers.split('|');return CRIT.filter(c=>ts.includes(c.tier))}
-function prefill(r){const f={};if(r.coders.length<2)return f;for(const c of crits(r)){const a=r.coders[0].labels[c.name]||'',b=r.coders[1].labels[c.name]||'';if(a&&a===b)f[c.name]=a}return f}
+function prefill(r){const f={};if(r.coders.length<2)return f;for(const c of crits(r)){const a=r.coders[0].labels[c.name]||'',b=r.coders[1].labels[c.name]||'';if(a&&b){if(a===b)f[c.name]=a}else if(a||b)f[c.name]=a||b}return f}
 function finals(r,st){return Object.assign({},prefill(r),st.final)}   // stored decisions override prefills
 function t1n(r,st){if(st.t1_n!==null&&st.t1_n!=='')return st.t1_n;if(r.coders.length<2)return '';const a=r.coders[0].t1_n,b=r.coders[1].t1_n;return (a===b&&a!==null&&a!==undefined)?a:''}
 function verdict(labels,tier){const cs=CRIT.filter(c=>c.tier===tier).map(c=>labels[c.name]);if(cs.some(v=>v==='false'))return 'exclude';if(cs.every(v=>v==='true'))return 'include';return cs.every(v=>v)?'full_text':'open'}
@@ -165,7 +165,7 @@ function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function render(){progress();const q=queue();const f=$('#form');
  if(!q.length){$('#pos').textContent='0 of 0';$('#rid').textContent='';$('#title').textContent='(no records in this queue)';$('#abstract').textContent='';$('#cnotes').innerHTML='';$('#tiers').textContent='';$('#cat').textContent='';f.innerHTML='';return}
  idx=Math.max(0,Math.min(q.length-1,idx));LS.set('adj:pos:'+cat,String(idx));const r=q[idx], st=stored(r.id), fin=finals(r,st);
- $('#pos').textContent=`${idx+1} of ${q.length}`;$('#rid').textContent=r.id;$('#tiers').textContent=r.tiers.replace(/\|/g,', ');$('#cat').textContent=DATA.cat_label[r.category];$('#thm').innerHTML=r.theme?`· <span class=chip title="discussion theme">${THEMES[r.theme]||r.theme}</span>`:'';
+ $('#pos').textContent=`${idx+1} of ${q.length}`;$('#rid').textContent=r.id;$('#tiers').textContent=r.tiers.replace(/\|/g,', ');$('#cat').textContent=DATA.cat_label[r.category];$('#thm').innerHTML=r.theme?`· <span class=chip title="discussion theme">${THEMES[r.theme]||r.theme}</span>${r.group?`<span class=chip title="sub-group">${r.group}</span>`:''}`:'';
  $('#title').textContent=r.title;$('#link').href=r.link||'#';$('#link').style.display=r.link?'':'none';$('#abstract').textContent=r.abstract||'(no abstract)';
  $('#cnotes').innerHTML=r.coders.filter(c=>c.notes||c.flag).map(c=>`<div class=notes><b>${c.name}${c.flag?' ⚑':''}</b> ${esc(c.notes)}</div>`).join('');
  if(r.coders.length<2){f.innerHTML=`<p class=status>Not yet labelled by both coders (${r.coders.map(c=>c.name).join(', ')||'nobody'} so far). Regenerate the page once the exports are in.</p>`;return}
@@ -196,7 +196,7 @@ document.addEventListener('keydown',e=>{const tag=document.activeElement.tagName
  const k=e.key;if(k==='j'||k==='ArrowRight')go(idx+1);else if(k==='k'||k==='ArrowLeft')go(idx-1);else if(k==='n')nextUnresolved()});
 $('#prev').onclick=()=>go(idx-1);$('#next').onclick=()=>go(idx+1);$('#nextun').onclick=nextUnresolved;
 function rows(){return RECS.filter(r=>r.coders.length>=2).map(r=>{const st=stored(r.id);const fin=finals(r,st);const ex={};for(const c of CRIT)ex[c.name]=fin[c.name]||'';const rs={};for(const c of CRIT)rs['reason_'+c.name]=st.reasons[c.name]||'';
- return {record_id:r.id,resolved:resolved(r,st)?1:0,adjudicated_at:st.adjudicated_at,last_changed:st.last_changed,adjudicators:$('#who').value,tiers:r.tiers,category:r.category,theme:r.theme||'',cells:r.cells,...ex,t1_n:t1n(r,st),...rs,rationale:st.rationale,guidance:st.guidance}})}
+ return {record_id:r.id,resolved:resolved(r,st)?1:0,adjudicated_at:st.adjudicated_at,last_changed:st.last_changed,adjudicators:$('#who').value,tiers:r.tiers,category:r.category,theme:r.theme||'',group:r.group||'',cells:r.cells,...ex,t1_n:t1n(r,st),...rs,rationale:st.rationale,guidance:st.guidance}})}
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 const stamp=()=>new Date().toISOString().slice(0,10);
 $('#expjson').onclick=()=>download(`adjudication_${stamp()}.json`,JSON.stringify({adjudication:true,adjudicators:$('#who').value,exported_at:new Date().toISOString(),records:rows()},null,1),'application/json');
@@ -221,8 +221,10 @@ def build_page(out):
         if (SCREEN / "labels_long_raw.csv").exists() else {}
     queue = {r["record_id"]: r for r in read_csv(SCREEN / "adjudication_queue.csv")} \
         if (SCREEN / "adjudication_queue.csv").exists() else {}
-    themes = {r["record_id"]: r["theme"] for r in read_csv(SCREEN / "adjudication_themes.csv")} \
-        if (SCREEN / "adjudication_themes.csv").exists() else {}
+    themes, groups = {}, {}
+    if (SCREEN / "adjudication_themes.csv").exists():
+        for r in read_csv(SCREEN / "adjudication_themes.csv"):
+            themes[r["record_id"]], groups[r["record_id"]] = r["theme"], r.get("group", "")
     recs = []
     for rid, asg in assignment.items():
         e = pool.get(rid, {})
@@ -242,10 +244,11 @@ def build_page(out):
                      "abstract": e.get("abstract") or "",
                      "link": f"https://doi.org/{e['doi']}" if e.get("doi") else (e.get("url") or ""),
                      "tiers": "|".join(tiers), "category": q["category"] if (q and len(coders) == 2) else "pending",
-                     "cells": q["cells"] if q else "", "theme": themes.get(rid, ""), "coders": coders})
+                     "cells": q["cells"] if q else "", "theme": themes.get(rid, ""), "group": groups.get(rid, ""),
+                     "coders": coders})
     order = {"verdict": 0, "reason": 1, "recorded": 2, "flagged": 3, "agreed": 4, "pending": 5}
     torder = {k: i for i, k in enumerate(THEMES)}
-    recs.sort(key=lambda r: (order[r["category"]], torder.get(r["theme"], 99), r["tiers"], r["id"]))
+    recs.sort(key=lambda r: (order[r["category"]], torder.get(r["theme"], 99), r["group"], r["tiers"], r["id"]))
     data = {"criteria": [{"name": c, "tier": t, "label": HELP[c][0], "help": HELP[c][1]}
                          for t in TIERS for c in CRITERIA[t]],
             "tier_label": TIER_LABEL, "categories": list(order), "cat_label": CAT_LABEL,
@@ -260,18 +263,25 @@ def build_page(out):
 
 
 def collect(exports):
-    """Newest export row per record from adjudication_*.json (or any JSON flagged adjudication)."""
+    """Newest export row per record from adjudication_*.json / .csv (JSON flagged adjudication,
+    CSV with a 'resolved' column)."""
     latest = {}
     files = []
-    for f in sorted(Path(exports).glob("*.json")):
-        try:
-            d = json.loads(f.read_text(encoding="utf-8"))
-        except ValueError:
-            continue
-        if not d.get("adjudication"):
-            continue
+    for f in sorted(p for p in Path(exports).glob("*") if p.suffix.lower() in (".json", ".csv")):
+        if f.suffix.lower() == ".csv":
+            recs = read_csv(f)
+            if not recs or "resolved" not in recs[0]:
+                continue
+        else:
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            if not d.get("adjudication"):
+                continue
+            recs = d.get("records", [])
         files.append(f)
-        for r in d.get("records", []):
+        for r in recs:
             rid = r.get("record_id")
             if not rid:
                 continue
