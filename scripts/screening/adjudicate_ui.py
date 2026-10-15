@@ -68,6 +68,7 @@ THEMES = {  # discussion themes for the contested records (adjudication_themes.c
     "period": "Pre-generative-AI data period",
     "routing": "Fits a tier other than the one that retrieved it",
     "language": "Non-English",
+    "tutor_check": "Agreed records the tutor rule may flip (re-check)",
 }
 CAT_LABEL = {"verdict": "verdict differs", "reason": "same verdict, different criteria",
              "recorded": "only t1_n differs", "flagged": "flagged by a coder", "agreed": "agreed",
