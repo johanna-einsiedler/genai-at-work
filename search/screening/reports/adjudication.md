@@ -12,7 +12,7 @@
 
 | theme | records | final: include / full text / exclude (first tier) |
 |---|---|---|
-| Classroom studies: learning outcome or work outcome | 28 | 3 / 4 / 21 |
+| Classroom studies: learning outcome or work outcome | 28 | 3 / 5 / 20 |
 | T3: essays, white papers, syntheses, theory | 20 | 2 / 11 / 7 |
 | T2: applying vs contributing a measure; adoption vs exposure | 10 | 0 / 8 / 2 |
 | Protocols, pilots, dissertations, single-group, qualitative | 8 | 2 / 1 / 5 |

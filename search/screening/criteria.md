@@ -59,6 +59,8 @@ support agents resolve per hour is T1.
    experiment, randomized assignment, or a natural or quasi-experiment (see T1 above).
    Surveys, qualitative studies, case studies, reviews, meta-analyses, theory,
    commentary and descriptive studies do **not** meet this.
+   A single group measured before and after using the AI counts as a comparison; a
+   description or evaluation with no before/after or between-group contrast does not.
 5. **Sample size.** Report the analytic sample of human participants if the abstract
    states it (−1 if not stated). The ≥100 rule is applied afterwards, not by you.
 

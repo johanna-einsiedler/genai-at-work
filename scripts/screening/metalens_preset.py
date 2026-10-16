@@ -58,7 +58,8 @@ HELP = {
                            "markets or countries"),
     "t1_design": ("Experimental or quasi-experimental design",
                   "RCT, lab or field experiment, randomized assignment, or a natural or quasi-experiment with "
-                  "a comparison; false for surveys, qualitative, descriptive, reviews, theory"),
+                  "a comparison; a single group measured before and after using the AI counts; false for "
+                  "surveys, qualitative, descriptive, reviews, theory"),
     "t2_construct": ("An exposure construct",
                      "an index, score, probability, rubric or labeling of how far tasks, occupations, skills or "
                      "jobs can be done, assisted or displaced by AI"),
