@@ -245,6 +245,72 @@ def taxonomy_table():
             + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
 
 
+def agreement_table():
+    """Coder agreement before discussion, by tier and by coder pair, from the labelling files."""
+    sys.path.insert(0, str(ROOT))
+    from scripts.screening.common import (CRITERIA, TIERS, decide, kappa, read_csv, reference_agg,  # noqa
+                                          row_tiers, tri)
+    screen = ROOT / "search" / "screening"
+    long = {(r["labeler"], r["record_id"]): r for r in read_csv(screen / "labels_long.csv")}
+    asg = {r["record_id"]: r for r in read_csv(screen / "labels_assignment.csv")}
+    sample = {r["record_id"]: r for r in read_csv(screen / "labels_sample.csv")}
+    both = [rid for rid, a in asg.items() if all((c, rid) in long and int(long[(c, rid)]["complete"])
+                                                 for c in (a["coder_a"], a["coder_b"]))]
+    V = ("include", "exclude", "full_text")
+
+    def verdicts(rid, t):
+        a = asg[rid]
+        return (decide(reference_agg(long[(a["coder_a"], rid)]), [t])["verdicts"][t],
+                decide(reference_agg(long[(a["coder_b"], rid)]), [t])["verdicts"][t])
+
+    rows = []
+    for t in TIERS:
+        ids = [rid for rid in both if t in row_tiers(sample[rid])]
+        vs = [verdicts(rid, t) for rid in ids]
+        cells = [(tri(long[(asg[rid]["coder_a"], rid)][c]), tri(long[(asg[rid]["coder_b"], rid)][c]))
+                 for rid in ids for c in CRITERIA[t]]
+        cells = [(x, y) for x, y in cells if x and y]
+        rows.append((t, len(ids), sum(x == y for x, y in vs) / len(vs),
+                     kappa([v[0] for v in vs], [v[1] for v in vs], classes=V),
+                     kappa([v[0] == "exclude" for v in vs], [v[1] == "exclude" for v in vs], classes=(True, False)),
+                     len(cells), sum(x == y for x, y in cells) / len(cells),
+                     kappa([c[0] for c in cells], [c[1] for c in cells])))
+    ea, eb = [], []
+    for rid in both:
+        a = asg[rid]; ts = row_tiers(sample[rid])
+        ea.append(all(v == "exclude" for v in decide(reference_agg(long[(a["coder_a"], rid)]), ts)["verdicts"].values()))
+        eb.append(all(v == "exclude" for v in decide(reference_agg(long[(a["coder_b"], rid)]), ts)["verdicts"].values()))
+    pairs = []
+    for pair in sorted({tuple(sorted((a["coder_a"], a["coder_b"]))) for a in asg.values()}):
+        ids = [rid for rid in both if tuple(sorted((asg[rid]["coder_a"], asg[rid]["coder_b"]))) == pair]
+        vs = [verdicts(rid, t) for rid in ids for t in row_tiers(sample[rid])]
+        pairs.append((pair, len(ids), sum(x == y for x, y in vs) / len(vs),
+                      kappa([v[0] for v in vs], [v[1] for v in vs], classes=V)))
+    body = ["\\multicolumn{8}{@{}l}{\\emph{By tier}} \\\\"]
+    for t, n, po, k3, k2, nc, pc, kc in rows:
+        body.append(f"\\quad {t} & {n} & {po:.2f} & {k3:.2f} & {k2:.2f} & {nc} & {pc:.2f} & {kc:.2f} \\\\")
+    po = sum(x == y for x, y in zip(ea, eb)) / len(both)
+    body.append(f"\\quad Record excluded from the review & {len(both)} & {po:.2f} & "
+                f"{kappa(ea, eb, classes=(True, False)):.2f} & & & & \\\\")
+    body.append("\\multicolumn{8}{@{}l}{\\emph{By coder pair (all tiers of each record)}} \\\\")
+    for pair, n, pv, k3 in pairs:
+        body.append(f"\\quad {' and '.join(pair)} & {n} & {pv:.2f} & {k3:.2f} & & & & \\\\")
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{5.2cm}rrrrrrr@{}}\n"
+            "\\caption{Agreement between the two coders of each record before discussion. Verdicts are each "
+            "coder's own labels through the decision rule (include, exclude, full text); $\\kappa$ is Cohen's "
+            "kappa; \\emph{excluded} contrasts exclude with the other two verdicts; criterion cells are the "
+            "criteria both coders assessed (coders stop at the first false of a tier).}"
+            "\\label{tab:agreement}\\\\\n"
+            "\\toprule\n"
+            " & records & \\multicolumn{3}{c}{verdicts} & \\multicolumn{3}{c}{criterion cells} \\\\\n"
+            "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}\n"
+            " & & agreement & $\\kappa$ & $\\kappa$ excluded & n & agreement & $\\kappa$ \\\\\n"
+            "\\midrule\n\\endfirsthead\n"
+            "\\toprule\n & records & agreement & $\\kappa$ & $\\kappa$ excluded & n & agreement & $\\kappa$ \\\\\n"
+            "\\midrule\n\\endhead\n"
+            + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
+
+
 def appendix(blocks):
     out = ["\\section{Search strings}\\label{app:strings}\n"
            "%==========================================================================\n\n"
@@ -289,6 +355,12 @@ def main() -> int:
         s = t.rindex("\\begin{longtable}", 0, lab)
         e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
         t = t[:s] + taxonomy_table() + t[e:]
+
+    if "\\label{tab:agreement}" in t and (ROOT / "search" / "screening" / "labels_long.csv").exists():
+        lab = t.index("\\label{tab:agreement}")
+        s = t.rindex("\\begin{longtable}", 0, lab)
+        e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
+        t = t[:s] + agreement_table() + t[e:]
 
     s = t.index("\\section{Search strings}")
     e = t.index("\\end{document}")

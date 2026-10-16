@@ -48,7 +48,10 @@ HELP = {
                         "effect of that; false when AI is only the researchers' method or is evaluated on its own"),
     "t1_work_outcome": ("A work outcome",
                         "performance on a work task (productivity, time, quality, accuracy, creativity, errors); "
-                        "false for learning outcomes, patient or consumer outcomes, attitudes alone"),
+                        "writing and translation count, foreign-language learning does not; the AI must be used "
+                        "while the measured output is produced (a tutor, feedback tool or training measured "
+                        "afterwards is a learning outcome); false for learning outcomes, patient or consumer "
+                        "outcomes, attitudes alone"),
     "t1_per_person_team": ("Measured per person, team or firm",
                            "the outcome is observed for the individual people, teams or firms doing the task "
                            "or work; false when it exists only as an aggregate for occupations, industries, "

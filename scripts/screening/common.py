@@ -159,6 +159,8 @@ def row_tiers(row):
 
 def parse_n(value):
     """t1_n as typed: integer, blank or '-1' -> -1."""
+    if isinstance(value, (int, float)):
+        return int(value)
     s = (value or "").strip().replace(",", "")
     if not s:
         return -1

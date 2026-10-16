@@ -286,8 +286,8 @@ def collect(exports):
             rid = r.get("record_id")
             if not rid:
                 continue
-            if rid not in latest or (r.get("last_changed") or "") > (latest[rid].get("last_changed") or ""):
-                latest[rid] = r
+            if rid not in latest or (r.get("last_changed") or "") >= (latest[rid].get("last_changed") or ""):
+                latest[rid] = r                       # ties: the later export file wins
     return files, latest
 
 

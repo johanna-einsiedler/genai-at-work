@@ -47,6 +47,10 @@ support agents resolve per hour is T1.
    learning, grades or course performance; a patient's health or a consumer's
    experience; or well-being, attitudes, trust, adoption intentions or perceptions
    alone.
+   Writing and translation count as work tasks; foreign-language learning (EFL, ESL or L2
+   writing, grammar, speaking, reading) does not. The AI must be used while the measured
+   output is produced: an AI tutor, feedback tool or training whose effect is measured
+   afterwards, on unaided performance, gives a learning outcome and does **not** meet this.
 3. **Measured per person, team or firm.** The outcome is observed for the individual
    people, teams or firms doing the task or work, so that those using AI can be compared
    with those who are not. **Not** met when the outcome exists only as an aggregate for

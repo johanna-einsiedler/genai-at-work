@@ -46,7 +46,9 @@ def main() -> int:
         r = by.get(c["record_id"])
         if not r:
             raise SystemExit(f"{c['record_id']} not in {src.name}")
-        cur = r.get(c["field"], "")
+        cur = r.get(c["field"]) or ""
+        if cur == c["new"]:
+            continue                                  # already carries the correction
         if c["old"] and cur != c["old"]:
             raise SystemExit(f"{c['record_id']}.{c['field']}: expected {c['old']!r}, found {cur!r}")
         if cur != c["new"]:
