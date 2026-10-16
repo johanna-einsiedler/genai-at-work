@@ -1,6 +1,6 @@
 # Adjudication
 
-185 records resolved; 169 exported but unresolved.
+187 records resolved; 167 exported but unresolved.
 
 | reason | contested cells |
 |---|---|
@@ -20,8 +20,8 @@
 
 | split | resolved | with rationale | with a general rule |
 |---|---|---|---|
-| tune_seen | 67 | 11 | 0 |
-| tune_dev | 27 | 3 | 0 |
-| test | 91 | 13 | 1 |
+| tune_seen | 68 | 14 | 0 |
+| tune_dev | 28 | 6 | 0 |
+| test | 91 | 14 | 1 |
 
 1 general rules were written on dev or test records; they are kept in adjudication.csv but not shown to the agent.
