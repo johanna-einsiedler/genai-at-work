@@ -33,7 +33,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from .common import SCREEN  # noqa: E402
+from .common import SCREEN, TIERS  # noqa: E402
 
 CRITERIA = SCREEN / "criteria.md"
 PROMPTS = SCREEN / "prompts"
@@ -52,7 +52,47 @@ Do not decide a tier or an exclusion code; both are derived in code from your an
 rationale: one or two sentences.
 """
 
+OUTPUT_BLOCK_T1 = """## Output
+
+Answer each of the four T1 criteria as "true" (met), "false" (clearly not met from the
+title and abstract) or "unclear" (the text does not let you decide; unclear keeps the
+paper in).
+
+t1_n: the analytic sample of human participants, as an integer; -1 if not stated.
+Do not decide inclusion or an exclusion code; both are derived in code from your answers.
+rationale: one or two sentences.
+"""
+
 _BLOCK = re.compile(r"<!-- (fixed|guidance|output):begin -->\n(.*?)\n<!-- \1:end -->", re.S)
+_SECTION = re.compile(r"^## .*$", re.M)
+
+
+def fixed_text(tiers=None):
+    """criteria.md, or for a subset of tiers the same text without the other tiers' sections."""
+    text = CRITERIA.read_text(encoding="utf-8")
+    tiers = list(tiers or TIERS)
+    if set(tiers) == set(TIERS):
+        return text
+    drop = {"T2": "## T2 criteria", "T3": "## T3 criteria"}
+    for t, head in drop.items():
+        if t in tiers:
+            continue
+        m = re.search(re.escape(head) + r".*?(?=^## )", text, re.S | re.M)
+        if m:
+            text = text[:m.start()] + text[m.end():]
+    if tiers == ["T1"]:
+        text = text.replace(
+            "A paper is a T1 candidate when criteria 1–4 are met or unclear. A paper that fails T1\n"
+            "but fits T2 or T3 is **routed**, not excluded — say which tier it fits. The tiers are\n"
+            "screened in one pass over the pooled records, so judge every record against all three.",
+            "A paper is a T1 candidate when criteria 1–4 are met or unclear. Only the T1 criteria\n"
+            "are judged in this pass; the T2 and T3 criteria are screened separately.")
+        text = re.sub(r"^\| `E1[45]_[^\n]*\n", "", text, flags=re.M)
+    return text
+
+
+def output_block(tiers=None):
+    return OUTPUT_BLOCK_T1 if list(tiers or TIERS) == ["T1"] else OUTPUT_BLOCK
 
 
 def assemble(fixed, guidance, output=OUTPUT_BLOCK):
@@ -61,8 +101,16 @@ def assemble(fixed, guidance, output=OUTPUT_BLOCK):
             f"<!-- output:begin -->\n{output.strip()}\n<!-- output:end -->\n")
 
 
+def prompt_tiers(version):
+    """The tiers a prompt version screens (from versions.jsonl; all three by default)."""
+    for v in versions():
+        if v.get("version") == version and v.get("tiers"):
+            return list(v["tiers"])
+    return list(TIERS)
+
+
 def load_prompt(version):
-    """{"version", "text", "fixed", "guidance", "output"}; raises if fixed != criteria.md."""
+    """{"version", "text", "fixed", "guidance", "output", "tiers"}; raises if fixed != criteria.md."""
     p = PROMPTS / f"{version}.md"
     if not p.exists():
         raise SystemExit(f"no prompt version {version!r} under {PROMPTS}")
@@ -70,10 +118,11 @@ def load_prompt(version):
     blocks = {m.group(1): m.group(2) for m in _BLOCK.finditer(text)}
     if set(blocks) != {"fixed", "guidance", "output"}:
         raise SystemExit(f"{p.name}: expected fixed, guidance and output blocks")
-    if blocks["fixed"].strip() != CRITERIA.read_text(encoding="utf-8").strip():
+    tiers = prompt_tiers(version)
+    if blocks["fixed"].strip() != fixed_text(tiers).strip():
         raise SystemExit(f"{p.name}: its fixed block differs from criteria.md — the criteria "
                          "changed after this prompt was written; start a new version")
-    return {"version": version, "text": text, **blocks}
+    return {"version": version, "text": text, "tiers": tiers, **blocks}
 
 
 def prompt_hash(text, extra=""):
@@ -81,16 +130,17 @@ def prompt_hash(text, extra=""):
     return hashlib.sha1((text + extra).encode("utf-8")).hexdigest()[:10]
 
 
-def write_prompt(version, guidance, parent=None, note="", output=OUTPUT_BLOCK):
+def write_prompt(version, guidance, parent=None, note="", output=None, tiers=None):
     PROMPTS.mkdir(parents=True, exist_ok=True)
     p = PROMPTS / f"{version}.md"
     if p.exists():
         raise SystemExit(f"{p.name} exists; prompt versions are never overwritten")
-    text = assemble(CRITERIA.read_text(encoding="utf-8"), guidance, output)
+    tiers = list(tiers or (prompt_tiers(parent) if parent else TIERS))
+    text = assemble(fixed_text(tiers), guidance, output or output_block(tiers))
     p.write_text(text, encoding="utf-8")
     with LOG.open("a", encoding="utf-8") as f:
         f.write(json.dumps({"version": version, "hash": prompt_hash(text), "parent": parent,
-                            "note": note,
+                            "note": note, "tiers": tiers,
                             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
                 + "\n")
     return p
@@ -128,6 +178,7 @@ def main() -> int:
     ap.add_argument("--approve", metavar="VERSION", help="record a human approval of this version")
     ap.add_argument("--by", help="with --approve: who read it")
     ap.add_argument("--note", default="")
+    ap.add_argument("--tiers", help="with --init: comma-separated tiers the prompt screens, e.g. T1")
     a = ap.parse_args()
     if a.approve:
         if not a.by:
@@ -135,7 +186,9 @@ def main() -> int:
         approve(a.approve, a.by, a.note)
         print(f"approved {a.approve} by {a.by}")
     if a.init:
-        p = write_prompt(a.init, "", note="initial: criteria.md + empty Guidance")
+        tiers = [x.strip() for x in a.tiers.split(",")] if a.tiers else None
+        p = write_prompt(a.init, "", note=f"initial: criteria.md ({','.join(tiers) if tiers else 'all tiers'}) + empty Guidance",
+                         tiers=tiers)
         print(f"wrote {p.relative_to(SCREEN.parent.parent) if SCREEN.is_relative_to(SCREEN.parent.parent) else p}")
     if a.list or not (a.init or a.approve):
         for v in versions():

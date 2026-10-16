@@ -25,6 +25,7 @@ batches.jsonl and collected on the next invocation if the process is killed.
 
 import argparse
 import json
+import os
 import random
 import sys
 import time
@@ -36,7 +37,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from .common import (ALL_CRITERIA, SCREEN, TRI, load_pool,  # noqa: E402
+from .common import (ALL_CRITERIA, CRITERIA, SCREEN, TIERS, TRI, load_pool,  # noqa: E402
                      load_reference, load_sample, read_csv)
 from .prompts import approvals, load_prompt, prompt_hash  # noqa: E402
 
@@ -48,22 +49,42 @@ PRICE = {"claude-opus-5-5": (5.0, 25.0), "claude-opus-5": (5.0, 25.0),
          "claude-sonnet-5-5": (3.0, 15.0), "claude-sonnet-5": (2.0, 10.0),
          "claude-haiku-4-5": (1.0, 5.0)}
 
-SCHEMA = {
-    "type": "object",
-    "properties": {**{c: {"type": "string", "enum": list(TRI)} for c in ALL_CRITERIA},
-                   "t1_n": {"type": "integer"},
-                   "rationale": {"type": "string"}},
-    "required": ALL_CRITERIA + ["t1_n", "rationale"],
-    "additionalProperties": False,
-}
+def schema_for(tiers=None):
+    """The answer schema: the criteria of the tiers the prompt screens, t1_n for T1, a rationale."""
+    tiers = list(tiers or TIERS)
+    crits = [c for t in tiers for c in CRITERIA[t]]
+    props = {**{c: {"type": "string", "enum": list(TRI)} for c in crits}}
+    if "T1" in tiers:
+        props["t1_n"] = {"type": "integer"}
+    props["rationale"] = {"type": "string"}
+    return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
+
+
+SCHEMA = schema_for()                 # all tiers; prompts restricted to a tier use schema_for(tiers)
+
+
+def backend_for(model):
+    return "gemini" if model.startswith("gemini") else "anthropic"
+
+
+def load_dotenv(path=ROOT / ".env"):
+    """Export KEY=value lines of .env (never printed) into the environment, without overriding."""
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 INSTRUCTION = (
     "Screen the record below against the criteria. Judge each criterion separately "
     "from the title and abstract only. Keep the rationale to one or two sentences.")
 
 
-def request_hash(prompt_text):
+def request_hash(prompt_text, schema=None):
     """Everything that shapes a request: prompt text, instruction, schema."""
-    return prompt_hash(prompt_text, INSTRUCTION + json.dumps(SCHEMA, sort_keys=True))
+    return prompt_hash(prompt_text, INSTRUCTION + json.dumps(schema or SCHEMA, sort_keys=True))
 
 
 def system_blocks(text):
@@ -78,15 +99,74 @@ def user_message(rec):
     return f"{INSTRUCTION}\n\n{body}"
 
 
-def params(rec, prompt_text, model, effort, max_tokens):
+def params(rec, prompt_text, model, effort, max_tokens, schema=None):
     return {
         "model": model,
         "max_tokens": max_tokens,
         "system": system_blocks(prompt_text),
         "messages": [{"role": "user", "content": user_message(rec)}],
         "output_config": {"effort": effort,
-                          "format": {"type": "json_schema", "schema": SCHEMA}},
+                          "format": {"type": "json_schema", "schema": schema or SCHEMA}},
     }
+
+
+# ------------------------------------------------------------------ Gemini backend
+
+def gemini_client():
+    load_dotenv()
+    key = os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise SystemExit("no GOOGLE_API_KEY (put it in .env or the environment)")
+    from google import genai
+    return genai.Client(api_key=key)
+
+
+def gemini_call(client, rec, prompt_text, model, schema, max_tokens, tries=6):
+    """One screening call; returns (answer | None, error | None, usage, model_version)."""
+    from google.genai import types
+    cfg = types.GenerateContentConfig(system_instruction=prompt_text, response_mime_type="application/json",
+                                      response_json_schema=schema, max_output_tokens=max_tokens)
+    for attempt in range(tries):
+        try:
+            r = client.models.generate_content(model=model, contents=user_message(rec), config=cfg)
+            u = r.usage_metadata
+            usage = {"input_tokens": getattr(u, "prompt_token_count", 0) or 0,
+                     "output_tokens": getattr(u, "candidates_token_count", 0) or 0,
+                     "thinking_tokens": getattr(u, "thoughts_token_count", 0) or 0}
+            text = r.text
+            if not text:
+                return None, "no_text", usage, getattr(r, "model_version", None)
+            try:
+                return json.loads(text), None, usage, getattr(r, "model_version", None)
+            except json.JSONDecodeError as e:
+                return None, f"bad_json:{e}", usage, getattr(r, "model_version", None)
+        except Exception as e:                       # 429 / 503 / network: back off and retry
+            msg = str(e)
+            if attempt == tries - 1 or not any(x in msg for x in ("429", "503", "500", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "timed out", "Deadline")):
+                return None, f"api:{msg[:200]}", {}, None
+            time.sleep(min(60, 5 * 2 ** attempt))
+    return None, "gave_up", {}, None
+
+
+def run_gemini(client, store, todo, prompt_text, model, schema, max_tokens, workers):
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    def one(item):
+        rec, k = item
+        ans, err, usage, version = gemini_call(client, rec, prompt_text, model, schema, max_tokens)
+        return rec["record_id"], k, ans, err, usage, version
+    n = 0
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(one, item) for item in todo]
+        for f in as_completed(futs):
+            rid, k, ans, err, usage, version = f.result()
+            if err and err.startswith("api:"):
+                print(f"   {err}", file=sys.stderr)   # transient: not stored, retried next invocation
+                continue
+            store.add(rid, k, ans, err, {**usage, "model_version": version})
+            n += 1
+            if n % 50 == 0:
+                print(f"   {n:,}/{len(todo):,}", flush=True)
+    return n
 
 
 def parse(msg):
@@ -134,13 +214,15 @@ class Store:
     """Append-only run cache: one directory per (prompt, model, effort)."""
 
     def __init__(self, prompt, model, effort, root=None):
-        self.phash = request_hash(prompt["text"])
+        self.tiers = list(prompt.get("tiers") or TIERS)
+        self.schema = schema_for(self.tiers)
+        self.phash = request_hash(prompt["text"], self.schema)
         self.dir = (root or SCREEN / "llm") / f"{self.phash}_{model}_{effort}"
         self.dir.mkdir(parents=True, exist_ok=True)
         (self.dir / "prompt.md").write_text(prompt["text"], encoding="utf-8")
         (self.dir / "meta.json").write_text(json.dumps(
             {"prompt_version": prompt["version"], "hash": self.phash, "model": model,
-             "effort": effort, "schema": SCHEMA, "instruction": INSTRUCTION}, indent=1))
+             "effort": effort, "tiers": self.tiers, "schema": self.schema, "instruction": INSTRUCTION}, indent=1))
 
     def path(self, rid):
         return self.dir / f"{rid}.jsonl"
@@ -169,19 +251,20 @@ class Store:
 
 # -------------------------------------------------------------------- mock
 
-def mock_answer(rec, run, phash, reference=None):
+def mock_answer(rec, run, phash, reference=None, tiers=None):
     """Fabricated answer: follows the reference label with p=0.9 where one exists."""
     rng = random.Random(f"{rec['record_id']}|{run}|{phash}")
     ref = (reference or {}).get(rec["record_id"])
     ans = {}
-    for c in ALL_CRITERIA:
+    for c in [c for t in (tiers or TIERS) for c in CRITERIA[t]]:
         if ref and (ref.get(c) or "").strip():
             v = {"t": "true", "f": "false", "u": "unclear"}[ref[c].strip().lower()[0]]
             ans[c] = v if rng.random() < 0.9 else rng.choice(TRI)
         else:
             ans[c] = rng.choices(TRI, weights=[0.2, 0.6, 0.2])[0]
-    ans["t1_n"] = int(ref["t1_n"]) if ref and (ref.get("t1_n") or "").strip() else \
-        rng.choice([-1, -1, -1, 60, 150, 400])
+    if "T1" in (tiers or TIERS):
+        ans["t1_n"] = int(ref["t1_n"]) if ref and (ref.get("t1_n") or "").strip() else \
+            rng.choice([-1, -1, -1, 60, 150, 400])
     ans["rationale"] = "mock"
     return ans
 
@@ -189,7 +272,7 @@ def mock_answer(rec, run, phash, reference=None):
 def run_mock(store, todo):
     reference = load_reference()
     for rec, k in todo:
-        store.add(rec["record_id"], k, mock_answer(rec, k, store.phash, reference), None,
+        store.add(rec["record_id"], k, mock_answer(rec, k, store.phash, reference, store.tiers), None,
                   {"input_tokens": 0, "output_tokens": 0, "cache_read_input_tokens": 0,
                    "cache_creation_input_tokens": 0, "mock": True})
     return len(todo)
@@ -198,13 +281,14 @@ def run_mock(store, todo):
 # -------------------------------------------------------------------- runs
 
 def run_sync(client, store, todo, prompt_text, model, effort, max_tokens, workers):
+    schema = store.schema
     """Synchronous calls with a small thread pool. Transient API errors are not
     stored, so the next invocation retries them; refusals and malformed output
     are stored with their error."""
     import anthropic
 
     def one(rec, k):
-        msg = client.messages.create(**params(rec, prompt_text, model, effort, max_tokens))
+        msg = client.messages.create(**params(rec, prompt_text, model, effort, max_tokens, schema))
         ans, err = parse(msg)
         return rec["record_id"], k, ans, err, usage_dict(msg.usage)
 
@@ -279,7 +363,7 @@ def run_batch(client, store, todo, prompt_text, model, effort, max_tokens,
 
     reqs = [Request(custom_id=f"{rec['record_id']}__r{k}",
                     params=MessageCreateParamsNonStreaming(
-                        **params(rec, prompt_text, model, effort, max_tokens)))
+                        **params(rec, prompt_text, model, effort, max_tokens, store.schema)))
             for rec, k in todo]
     for i in range(0, len(reqs), 10000):
         chunk = reqs[i:i + 10000]
@@ -329,6 +413,13 @@ def estimate(client, recs, runs, prompt_text, model, effort, max_tokens, batch, 
         note = ""
     calls = len(recs) * runs
     out_guess = 600                     # JSON (~200) + low-effort thinking; check after a smoke test
+    if backend_for(model) == "gemini":
+        out_guess = 800                 # JSON + ~500 thinking tokens seen in the smoke test
+        print(f"   system prompt {sys_toks:,} tok + ~{per_user:,.0f} tok per record; ~{out_guess} output "
+              f"tok per call (assumed){note}")
+        print(f"   {len(recs):,} records x {runs} runs = {calls:,} calls with {model}; "
+              "no price table for Gemini here, so no dollar estimate")
+        return 0.0
     pin, pout = PRICE.get(model, (5.0, 25.0))
     # System prompt cached after the first call: reads bill at ~0.1x input.
     cost = calls * (sys_toks * 0.1 * pin + per_user * pin + out_guess * pout) / 1e6
@@ -359,6 +450,15 @@ def screen(records, prompt, runs=5, model=MODEL, effort="low", max_tokens=4000, 
         log(f"done: {n:,} mock runs written to {store.dir}")
         return store
 
+    if backend_for(model) == "gemini":
+        estimate(None, [r for r, _ in todo][:: runs] or records, runs, prompt["text"], model, effort,
+                 max_tokens, batch, offline=True)
+        if estimate_only:
+            return store
+        client = gemini_client()
+        n = run_gemini(client, store, todo, prompt["text"], model, store.schema, max_tokens, workers)
+        log(f"done: {n:,} runs written to {store.dir}")
+        return store
     import anthropic
     client = anthropic.Anthropic(max_retries=5)
     cost = estimate(client, [r for r, _ in todo][:: runs] or records, runs, prompt["text"],
@@ -385,7 +485,8 @@ def main() -> int:
     ap.add_argument("--split", help="with --ids labels: comma-separated splits, e.g. tune_seen,tune_dev")
     ap.add_argument("--runs", type=int, default=5)
     ap.add_argument("--model", default=MODEL)
-    ap.add_argument("--effort", default="low", choices=["low", "medium", "high", "xhigh", "max"])
+    ap.add_argument("--effort", default="low", choices=["low", "medium", "high", "xhigh", "max", "default"],
+                    help="Anthropic effort level; Gemini ignores it (use 'default')")
     ap.add_argument("--max-tokens", type=int, default=4000)
     ap.add_argument("--batch", action="store_true", help="use the Batches API (half price, async)")
     ap.add_argument("--submit-only", action="store_true", help="with --batch: submit and exit")

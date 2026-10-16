@@ -41,7 +41,7 @@ if __package__ in (None, ""):
 from .common import (ALL_CRITERIA, CRITERIA, LABEL_COLS, SCREEN, TIERS, TRI,  # noqa: E402
                      aggregate, decide, kappa, load_pool, load_reference, load_sample, tier_labelled,
                      mean, read_csv, reference_agg, wilson, write_csv, write_jsonl)
-from .llm_screen import MODEL, request_hash  # noqa: E402
+from .llm_screen import MODEL, request_hash, schema_for  # noqa: E402
 from .prompts import approvals, load_prompt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -53,7 +53,7 @@ TUNING = SCREEN / "tuning"
 # ------------------------------------------------------------------ decisions
 
 def run_dir(prompt, model, effort, root=None):
-    d = (root or SCREEN / "llm") / f"{request_hash(prompt['text'])}_{model}_{effort}"
+    d = (root or SCREEN / "llm") / f"{request_hash(prompt['text'], schema_for(prompt.get('tiers')))}_{model}_{effort}"
     if not d.exists():
         raise SystemExit(f"no runs under {d}; run llm_screen.py with this prompt first")
     return d
@@ -64,11 +64,14 @@ def record_decision(runs):
     ans = [r["answer"] for r in runs if r.get("answer")]
     if not ans:
         return None
-    agg = {c: aggregate([a.get(c) for a in ans]) for c in ALL_CRITERIA}
+    # the tiers this run screened: those whose criteria the answers carry
+    tiers = [t for t in TIERS if all(c in ans[0] for c in CRITERIA[t])] or list(TIERS)
+    crits = [c for t in tiers for c in CRITERIA[t]]
+    agg = {c: aggregate([a.get(c) for a in ans]) for c in crits}
     ns = [a["t1_n"] for a in ans if isinstance(a.get("t1_n"), int) and a["t1_n"] >= 0]
-    return {"agg": agg, "decision": decide(agg), "runs": len(ans),
-            "per_run": {c: [a.get(c) for a in ans] for c in ALL_CRITERIA},
-            "unanimous": {c: len(set(a.get(c) for a in ans)) == 1 for c in ALL_CRITERIA},
+    return {"agg": agg, "decision": decide(agg, tiers), "tiers": tiers, "runs": len(ans),
+            "per_run": {c: [a.get(c) for a in ans] for c in crits},
+            "unanimous": {c: len(set(a.get(c) for a in ans)) == 1 for c in crits},
             "t1_n": int(statistics.median(ns)) if ns else -1,
             "rationale": ans[0].get("rationale", ""),
             "errors": [r["error"] for r in runs if r.get("error")]}

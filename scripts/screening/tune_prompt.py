@@ -30,6 +30,7 @@ the agent's input summary and output.
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -148,6 +149,28 @@ def agent_payload(prompt, records, decisions, reference, extra=None):
     return "\n".join(parts)
 
 
+def call_agent_cli(payload, model=AGENT_MODEL):
+    """The improvement agent through the Claude Code CLI (the subscription), no tools, JSON output."""
+    import subprocess
+    deny = ("Bash,Read,Edit,Write,MultiEdit,Glob,Grep,LS,WebFetch,WebSearch,Agent,Task,NotebookEdit,"
+            "NotebookRead,TodoWrite,Skill")
+    cmd = ["claude", "-p", "--model", model, "--output-format", "json", "--json-schema",
+           json.dumps(AGENT_SCHEMA), "--system-prompt", AGENT_SYSTEM, "--no-session-persistence",
+           "--disallowedTools", deny, "--max-turns", "6"]
+    r = subprocess.run(cmd, input=payload, capture_output=True, text=True, timeout=3600)
+    try:
+        d = json.loads(r.stdout)
+    except json.JSONDecodeError:
+        raise SystemExit(f"claude CLI returned no JSON (rc {r.returncode}): {r.stderr[:300]} {r.stdout[:300]}")
+    if d.get("is_error") or not d.get("structured_output"):
+        raise SystemExit(f"claude CLI: {d.get('subtype')} {str(d.get('result'))[:300]}")
+    if d.get("permission_denials"):
+        print(f"   agent tried to use tools, denied: {len(d['permission_denials'])}", file=sys.stderr)
+    usage = {"models": list((d.get("modelUsage") or {}).keys()), "cost_usd": d.get("total_cost_usd"),
+             **{k: (d.get("usage") or {}).get(k) for k in ("input_tokens", "output_tokens")}}
+    return d["structured_output"], usage
+
+
 def call_agent(payload, model=AGENT_MODEL):
     import anthropic
     client = anthropic.Anthropic(max_retries=5)
@@ -187,6 +210,8 @@ def main() -> int:
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--effort", default="low")
     ap.add_argument("--agent-model", default=AGENT_MODEL)
+    ap.add_argument("--agent-backend", default="claude-cli", choices=["claude-cli", "sdk"],
+                    help="claude-cli: the Claude Code CLI under the subscription; sdk: the Anthropic API key")
     ap.add_argument("--batch", action="store_true")
     ap.add_argument("--mock", action="store_true", help="no API: mock screener and mock agent")
     ap.add_argument("--tiers", help="comma-separated tiers to tune for, e.g. T1: only records retrieved "
@@ -262,13 +287,14 @@ def main() -> int:
                       "change_summary": "mock"}
             usage = {}
         else:
-            answer, usage = call_agent(payload, a.agent_model)
+            agent = call_agent_cli if a.agent_backend == "claude-cli" else call_agent
+            answer, usage = agent(payload, a.agent_model)
             problem = guard(answer["guidance"])
             if problem:
                 print(f"   agent output rejected ({problem}); asking once more")
-                answer, usage = call_agent(payload + f"\n\nYour previous answer was rejected: {problem}. "
-                                           "Return a shorter Guidance block that does not restate "
-                                           "the criteria.", a.agent_model)
+                answer, usage = agent(payload + f"\n\nYour previous answer was rejected: {problem}. "
+                                      "Return a shorter Guidance block that does not restate "
+                                      "the criteria.", a.agent_model)
                 problem = guard(answer["guidance"])
                 if problem:
                     print(f"   rejected again ({problem}); stopping")
@@ -276,7 +302,7 @@ def main() -> int:
         (TUNING / f"iter_{it}_agent.json").write_text(json.dumps(
             {"iter": it, "from": version, "payload_chars": len(payload), "usage": usage,
              "answer": answer}, indent=1, ensure_ascii=False))
-        version = next_version("f" if stage else "v")
+        version = next_version("f" if stage else re.sub(r"\d+$", "", a.start) or "v")
         write_prompt(version, answer["guidance"], parent=prompt["version"],
                      note=f"round {it}: {answer['change_summary'][:200]}", output=prompt["output"])
         print(f"   wrote prompt {version}")
