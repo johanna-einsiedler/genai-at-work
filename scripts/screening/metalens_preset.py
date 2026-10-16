@@ -45,7 +45,9 @@ TRI = ["true", "false", "unclear"]
 HELP = {
     "t1_ai_treatment": ("AI as the treatment",
                         "people use, receive or work alongside a generative AI tool and the study estimates the "
-                        "effect of that; false when AI is only the researchers' method or is evaluated on its own"),
+                        "effect of that; a multimodal LLM or chatbot counts, image-analysis software alone does not; "
+                        "false when every arm uses AI or the treatment is training in AI use, when AI is only the "
+                        "researchers' method, or when it is evaluated on its own"),
     "t1_work_outcome": ("A work outcome",
                         "performance on a work task (productivity, time, quality, accuracy, creativity, errors); "
                         "writing and translation count, foreign-language learning does not; the AI must be used "

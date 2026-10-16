@@ -57,6 +57,11 @@ support agents resolve per hour is T1.
    the researchers' method (screening studies, annotating data, simulating participants,
    extracting information), or when AI is evaluated on its own with no humans using it —
    benchmarks, "LLM vs physicians" accuracy comparisons, model-performance papers.
+   A multimodal LLM or chatbot (a vision-language copilot, for instance) counts; image-analysis
+   or diagnostic prediction software on its own does not. The study must compare using the
+   AI with not using it: when every arm uses AI (two AI products, AI with and without a
+   feature, erroneous versus correct AI advice) or when the treatment is training in AI use,
+   AI is not the treatment.
 2. **A work outcome.** The outcome is performance on a work task: productivity, time,
    throughput, output quality, accuracy, creativity or novelty of the work produced,
    errors. What matters is the task, not who performs it: students or online
@@ -69,6 +74,10 @@ support agents resolve per hour is T1.
    writing, grammar, speaking, reading) does not. The AI must be used while the measured
    output is produced: an AI tutor, feedback tool or training whose effect is measured
    afterwards, on unaided performance, gives a learning outcome and does **not** meet this.
+   A task that laypeople do for themselves (patients deciding on their own care, bystanders
+   giving first aid, athletes training) is not a work task. Whether people take up, adopt
+   or act on the AI's output (revising a manuscript, delegating a decision) is behaviour,
+   not performance, and does not meet this.
 3. **Measured per person, team or firm.** The outcome is observed for the individual
    people, teams or firms doing the task or work, so that those using AI can be compared
    with those who are not. **Not** met when the outcome exists only as an aggregate for
@@ -79,6 +88,8 @@ support agents resolve per hour is T1.
    commentary and descriptive studies do **not** meet this.
    A single group measured before and after using the AI counts as a comparison; a
    description or evaluation with no before/after or between-group contrast does not.
+   A protocol or pre-registration with no results yet does not meet this. A paper with
+   several studies meets it when at least one study does.
 5. **Sample size.** Report the analytic sample of human participants if the abstract
    states it (−1 if not stated). The ≥100 rule is applied afterwards, not by you.
 
@@ -111,14 +122,19 @@ A paper is T3 when it **estimates AI's association with a labour-market quantity
 
 1. **AI as the treatment or exposure**, in the broad sense: generative AI, or AI and
    machine learning more generally, including adoption of AI tools by firms or workers.
+   Industrial robots or digital technology in general, without an AI measure, do not count.
 2. **A labour-market outcome.** Employment, hiring, vacancies or job postings, wages or
    earnings, hours, separations or layoffs, entry-level or junior hiring, freelance demand,
    skill demand, occupational mobility, or the rate of AI adoption across firms or workers.
-   Outcomes about firm value, revenue or macroeconomic growth alone are not T3.
+   Outcomes about firm value, revenue or macroeconomic growth alone are not T3, and neither
+   are perceived or intended outcomes (perceptions of job security, willingness to stay,
+   willingness to pay) on their own.
 3. **Quantitative evidence from data** — administrative, payroll, platform, vacancy,
    survey, telemetry or census. Unlike T1, **no experimental design is required**: T3
    covers measurement, so descriptive and correlational work is in scope. Record the
-   design so it can be reported.
+   design so it can be reported. An essay, white paper, framework or synthesis of
+   institutional reports that names no dataset and no analysis fails this criterion
+   (answer **false**, not unclear).
 4. **Mapped to work units.** Occupations, industries, firms, regions, platforms, or
    workers in aggregate.
 

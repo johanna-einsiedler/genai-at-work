@@ -107,8 +107,12 @@ def binary(pairs):
             "npv": rate(c["tn"], c["fn"], w["tn"], w["fn"])}
 
 
-def metrics(decisions, reference, sample):
-    """Score model decisions against the reference labels, record by record."""
+def metrics(decisions, reference, sample, tiers=None):
+    """Score model decisions against the reference labels, record by record.
+
+    tiers: restrict the tier-level metrics and the primary metric (lost_total) to these
+    tiers, e.g. ["T1"] for a T1-only tuning run; per-criterion metrics stay complete."""
+    tiers = list(tiers or TIERS)
     ids = [rid for rid in reference if rid in decisions]
     weight = {rid: float(sample.get(rid, {}).get("weight", 1) or 1) for rid in ids}
     ref_agg = {rid: reference_agg(reference[rid]) for rid in ids}
@@ -157,7 +161,7 @@ def metrics(decisions, reference, sample):
     out["mean_agreement"] = mean(v["agreement"] for v in out["criteria"].values() if v["n"])
 
     lost_total = 0
-    for t in TIERS:
+    for t in tiers:
         ids_t = [rid for rid in ids if t in assessed[rid]]
         rv = {rid: ref_dec[rid]["verdicts"][t] for rid in ids_t}
         mv = {rid: mod_dec[rid]["verdicts"][t] for rid in ids_t}

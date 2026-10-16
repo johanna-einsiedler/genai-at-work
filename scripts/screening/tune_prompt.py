@@ -189,6 +189,8 @@ def main() -> int:
     ap.add_argument("--agent-model", default=AGENT_MODEL)
     ap.add_argument("--batch", action="store_true")
     ap.add_argument("--mock", action="store_true", help="no API: mock screener and mock agent")
+    ap.add_argument("--tiers", help="comma-separated tiers to tune for, e.g. T1: only records retrieved "
+                                    "by these tiers are used and only their verdicts count in the metric")
     a = ap.parse_args()
 
     if a.stage == "fulltext":
@@ -201,10 +203,13 @@ def main() -> int:
     sample, reference = stage.sample_and_reference() if stage else (load_sample(), load_reference())
     if not reference:
         raise SystemExit("no labels_reference.csv yet; run adjudicate.py first")
-    seen_ids = {rid for rid, r in sample.items() if r["split"] == "tune_seen" and rid in reference}
-    dev_ids = {rid for rid, r in sample.items() if r["split"] == "tune_dev" and rid in reference}
-    print(f"tuning: {len(seen_ids)} seen records (shown to the agent), {len(dev_ids)} dev records "
-          f"(held out); start {a.start}, max {a.max_iter} rounds, patience {a.patience}")
+    tiers = [x.strip() for x in a.tiers.split(",")] if a.tiers else None
+    in_tiers = (lambda r: not tiers or any(t in (r.get("tiers") or "").split("|") for t in tiers))
+    seen_ids = {rid for rid, r in sample.items() if r["split"] == "tune_seen" and rid in reference and in_tiers(r)}
+    dev_ids = {rid for rid, r in sample.items() if r["split"] == "tune_dev" and rid in reference and in_tiers(r)}
+    print(f"tuning{' for ' + ','.join(tiers) if tiers else ''}: {len(seen_ids)} seen records (shown to the "
+          f"agent), {len(dev_ids)} dev records (held out); start {a.start}, max {a.max_iter} rounds, "
+          f"patience {a.patience}")
 
     version, best, since_best = a.start, None, 0
     history = []
@@ -218,11 +223,11 @@ def main() -> int:
             store = screen(records, prompt, runs=a.runs, model=a.model, effort=a.effort,
                            batch=a.batch, mock=a.mock, log=lambda s: print("   " + s))
             decisions = load_decisions(store.dir)
-        dev = metrics(decisions, {r: reference[r] for r in dev_ids}, sample)
-        seen = metrics(decisions, {r: reference[r] for r in seen_ids}, sample)
+        dev = metrics(decisions, {r: reference[r] for r in dev_ids}, sample, tiers)
+        seen = metrics(decisions, {r: reference[r] for r in seen_ids}, sample, tiers)
         key = (dev["lost_total"], -round(dev["mean_agreement"], 4))
         improved = best is None or key < best["key"]
-        entry = {"iter": it, "version": version, "stage": a.stage,
+        entry = {"iter": it, "version": version, "stage": a.stage, "tiers": tiers,
                  "dev": {"lost_total": dev["lost_total"], "lost_records": dev["record"]["lost_records"],
                          "mean_agreement": dev["mean_agreement"]},
                  "seen": {"lost_total": seen["lost_total"], "mean_agreement": seen["mean_agreement"]},
