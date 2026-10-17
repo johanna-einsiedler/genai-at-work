@@ -311,6 +311,75 @@ def agreement_table():
             + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
 
 
+def _ci(r):
+    return f"{r['value']:.2f} [{r['ci'][0]:.2f}, {r['ci'][1]:.2f}]"
+
+
+def t1_tuning_table():
+    """Rounds of the T1 prompt-optimisation loops, from tuning/tuning_log.jsonl."""
+    log = ROOT / "search" / "screening" / "tuning" / "tuning_log.jsonl"
+    rows = [json.loads(l) for l in log.open()]
+    rows = [r for r in rows if r.get("tiers") == ["T1"] and r.get("stage") == "abstract"]
+    body, loop, prev = [], 0, 99
+    for r in rows:
+        if r["iter"] == 1 and r["iter"] <= prev:
+            loop += 1
+        prev = r["iter"]
+        star = " $\\ast$" if r.get("improved") else ""
+        body.append(f"{loop} & {r['iter']} & {esc(r['version'])} & {r['seen']['mean_agreement']:.3f} & "
+                    f"{r['dev']['mean_agreement']:.3f} & {r['dev']['lost_total']}{star} \\\\")
+    return ("\\begin{longtable}{@{}rrlrrr@{}}\n"
+            "\\caption{Rounds of the prompt-improvement loop for T1 (Gemini 3.1 Pro screener, 5 runs per abstract; "
+            "Opus agent). Agreement is the mean per-criterion agreement with the reference labels over the 69 "
+            "records shown to the agent (seen) and the 30 held-out tuning records; $\\ast$ marks a new best on the "
+            "held-out records. Loop 2 showed the agent the trajectory of loop 1 and of its own rounds, with "
+            "whole-sample scores only.}\\label{tab:t1_tuning}\\\\\n"
+            "\\toprule\nloop & round & prompt & seen & held-out & held-out includes lost \\\\\n\\midrule\n\\endfirsthead\n"
+            "\\toprule\nloop & round & prompt & seen & held-out & held-out includes lost \\\\\n\\midrule\n\\endhead\n"
+            + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
+
+
+def t1_test_table(version="t1v0", model="gemini-3.1-pro-preview", effort="default"):
+    """The one-time scoring of the T1 test split with the approved prompt."""
+    sys.path.insert(0, str(ROOT))
+    from scripts.screening.common import CRITERIA, decide, load_reference, load_sample, reference_agg, row_tiers
+    from scripts.screening.evaluate import load_decisions, metrics, run_dir
+    from scripts.screening.prompts import load_prompt
+    from scripts.screening.metalens_preset import HELP
+    ref, sample = load_reference(), load_sample()
+    prompt = load_prompt(version)
+    dec = load_decisions(run_dir(prompt, model, effort))
+    test = {rid: r for rid, r in ref.items() if sample.get(rid, {}).get("split") == "test" and "T1" in row_tiers(r)}
+    m = metrics(dec, test, sample, ["T1"])
+    body = ["\\multicolumn{5}{@{}l}{\\emph{Per criterion (cells the coders assessed)}} \\\\"]
+    for c in CRITERIA["T1"]:
+        v = m["criteria"][c]
+        body.append(f"\\quad {esc(HELP[c][0])} & {v['n']} & {v['agreement']:.2f} & {v['kappa']:.2f} & "
+                    f"{v['lost']['count']}/{v['lost']['n']} \\\\")
+    t1 = m["tiers"]["T1"]; ne, inc = t1["not_excluded"], t1["included_directly"]
+    ids = [rid for rid in test if rid in dec]
+    same = sum(decide(reference_agg(ref[rid]), ["T1"])["verdicts"]["T1"] == dec[rid]["decision"]["verdicts"]["T1"] for rid in ids)
+    body += ["\\multicolumn{5}{@{}l}{\\emph{Decision level}} \\\\",
+             f"\\quad verdict identical to the reference (include / full text / exclude) & {len(ids)} & {same / len(ids):.2f} & & \\\\",
+             f"\\quad reference includes the model excludes & {len(ids)} & & & {len(t1['lost'])} \\\\",
+             f"\\quad not excluded: sensitivity (Wilson 95\\%) & {ne['sensitivity']['n']} & {_ci(ne['sensitivity'])} & & \\\\",
+             f"\\quad not excluded: specificity (Wilson 95\\%) & {ne['specificity']['n']} & {_ci(ne['specificity'])} & & \\\\",
+             f"\\quad included directly: sensitivity & {inc['sensitivity']['n']} & {_ci(inc['sensitivity'])} & & \\\\",
+             f"\\quad included directly: specificity & {inc['specificity']['n']} & {_ci(inc['specificity'])} & & \\\\",
+             "\\multicolumn{5}{@{}l}{\\emph{Stability across the 5 runs}} \\\\",
+             f"\\quad criterion cells answered identically in all runs & & {m['run_to_run']['unanimous_share']:.2f} & & \\\\"]
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{7.2cm}rrrr@{}}\n"
+            f"\\caption{{The approved T1 prompt ({esc(version)}, Gemini 3.1 Pro, 5 runs per abstract, unanimity "
+            "aggregation) scored once on the T1 test split of the labelled sample. Per criterion: agreement and "
+            "Cohen's $\\kappa$ with the adjudicated reference labels over the cells the coders assessed, and the "
+            "number of reference \\emph{true} cells answered \\emph{false} (a lost paper if it decides the "
+            "tier). Decision level: each record's T1 verdict from the decision rule; \\emph{not excluded} "
+            "treats include and full text as positive.}\\label{tab:t1_test}\\\\\n"
+            "\\toprule\n & n & agreement & $\\kappa$ & true $\\to$ false \\\\\n\\midrule\n\\endfirsthead\n"
+            "\\toprule\n & n & agreement & $\\kappa$ & true $\\to$ false \\\\\n\\midrule\n\\endhead\n"
+            + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
+
+
 def appendix(blocks):
     out = ["\\section{Search strings}\\label{app:strings}\n"
            "%==========================================================================\n\n"
@@ -361,6 +430,18 @@ def main() -> int:
         s = t.rindex("\\begin{longtable}", 0, lab)
         e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
         t = t[:s] + agreement_table() + t[e:]
+
+    for label, fn in (("\\label{tab:t1_tuning}", t1_tuning_table), ("\\label{tab:t1_test}", t1_test_table)):
+        if label in t:
+            try:
+                table = fn()
+            except SystemExit as e:
+                print(f"{label}: left as it is ({e})", file=sys.stderr)
+                continue
+            lab = t.index(label)
+            s = t.rindex("\\begin{longtable}", 0, lab)
+            e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
+            t = t[:s] + table + t[e:]
 
     s = t.index("\\section{Search strings}")
     e = t.index("\\end{document}")
