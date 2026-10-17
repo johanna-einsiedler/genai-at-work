@@ -106,13 +106,20 @@ def s2_index():
     return idx
 
 
-def s2_api(doi):
+def s2_api(ref):
+    """ref: a DOI, or an S2 paper id (40 hex characters) from a semanticscholar.org URL."""
+    key = ref if re.fullmatch(r"[0-9a-f]{40}", ref) else f"DOI:{urllib.parse.quote(ref)}"
     try:
-        body, _, _ = get(f"https://api.semanticscholar.org/graph/v1/paper/DOI:{urllib.parse.quote(doi)}?fields=openAccessPdf",
+        body, _, _ = get(f"https://api.semanticscholar.org/graph/v1/paper/{key}?fields=openAccessPdf",
                          accept="application/json")
         return ((json.loads(body).get("openAccessPdf") or {}).get("url"))
     except Exception:
         return None
+
+
+def s2_paper_id(e):
+    m = re.search(r"semanticscholar\.org/paper/(?:[^/]*/)?([0-9a-f]{40})", e.get("url") or "")
+    return m.group(1) if m else None
 
 
 def crossref_pdf(doi):
@@ -157,6 +164,9 @@ def routes(e, idx):
         out.append(("s2api", dois[0]))
         out.append(("crossref", dois[0]))
         out.append(("landing", dois[0]))
+    pid = s2_paper_id(e)
+    if pid:
+        out.append(("s2api", pid))
     return out
 
 
