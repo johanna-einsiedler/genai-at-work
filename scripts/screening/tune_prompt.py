@@ -68,6 +68,13 @@ not "unknown". Lines starting with HUMANS: say where the two coders disagreed, w
 or general rule the meeting settled on. A boundary case or a general rule is the best
 material for guidance; a slip or an ambiguous abstract is not worth a rule.
 
+When an OPTIMISATION HISTORY section is present, it lists every prompt version tried so far
+with its change summary and two whole-sample scores: on the records shown to you ("seen") and on
+a held-out set you never see ("held-out"). The held-out score decides which version is kept; a
+version that raises the seen score and lowers the held-out score has overfitted the examples.
+Use the history the way an optimiser uses its trajectory: do not repeat edits that did not help
+on the held-out set, and prefer general rules over rules that fit the shown records.
+
 Return JSON with two fields: "guidance" (the complete new Guidance block, starting with
 "## Guidance") and "change_summary" (two or three sentences on what you changed and why)."""
 AGENT_SCHEMA = {"type": "object",
@@ -115,11 +122,25 @@ def adjudication_extra(ids):
     return out
 
 
-def agent_payload(prompt, records, decisions, reference, extra=None):
-    """What the agent sees: fixed criteria, current Guidance, and the seen records."""
+def history_section(history, best_version):
+    """OPRO-style trajectory: every version so far with whole-sample scores, no record-level data."""
+    if not history:
+        return []
+    lines = ["=== OPTIMISATION HISTORY (whole-sample scores; the held-out set is never shown) ==="]
+    for h in history:
+        lines.append(f"{h['version']}{' (current best)' if h['version'] == best_version else ''}: "
+                     f"seen agreement {h['seen']['mean_agreement']:.3f}, seen includes lost {h['seen']['lost_total']}; "
+                     f"held-out agreement {h['dev']['mean_agreement']:.3f}, held-out includes lost {h['dev']['lost_total']}"
+                     + (f" — change: {h['change_summary']}" if h.get('change_summary') else ""))
+    return lines + [""]
+
+
+def agent_payload(prompt, records, decisions, reference, extra=None, history=None, best_version=None):
+    """What the agent sees: fixed criteria, the Guidance to improve, the trajectory, and the seen records."""
     parts = ["=== CRITERIA (fixed; read only) ===", prompt["fixed"], "",
              "=== CURRENT GUIDANCE (rewrite this) ===", prompt["guidance"], "",
              "=== OUTPUT RULES (fixed) ===", prompt["output"], "",
+             *history_section(history, best_version),
              f"=== TUNING RECORDS ({len(records)}) ===",
              "Per criterion: the model's answer in each run (T/F/U), then the reference label "
              "(- = not assessed by the coders: they stop at the first false of a tier).",
@@ -216,6 +237,8 @@ def main() -> int:
     ap.add_argument("--mock", action="store_true", help="no API: mock screener and mock agent")
     ap.add_argument("--tiers", help="comma-separated tiers to tune for, e.g. T1: only records retrieved "
                                     "by these tiers are used and only their verdicts count in the metric")
+    ap.add_argument("--no-history", action="store_true", help="do not show the agent the trajectory of versions and scores")
+    ap.add_argument("--from-latest", action="store_true", help="improve the latest version each round instead of the best so far")
     a = ap.parse_args()
 
     if a.stage == "fulltext":
@@ -238,6 +261,7 @@ def main() -> int:
 
     version, best, since_best = a.start, None, 0
     history = []
+    change_summary = {}
     for it in range(1, a.max_iter + 1):
         prompt = load_prompt(version)
         if stage:
@@ -258,6 +282,7 @@ def main() -> int:
                  "seen": {"lost_total": seen["lost_total"], "mean_agreement": seen["mean_agreement"]},
                  "improved": improved,
                  "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        entry["change_summary"] = change_summary.get(version, "")
         history.append(entry)
         with log_path.open("a") as f:
             f.write(json.dumps(entry) + "\n")
@@ -281,7 +306,16 @@ def main() -> int:
         extra = dict(stage.extra_for_agent(sorted(seen_ids)) if stage else {})
         for rid, line in adjudication_extra(seen_ids).items():
             extra[rid] = (extra.get(rid, "") + "\n" + line).strip()
-        payload = agent_payload(prompt, seen_records, decisions, reference, extra)
+        base_version = version if a.from_latest else best["version"]
+        if base_version != version:                       # improve the best so far, with its own answers
+            prompt = load_prompt(base_version)
+            if stage:
+                decisions = stage.screen_and_decide(prompt, sorted(seen_ids | dev_ids))
+            else:
+                decisions = load_decisions(screen(records, prompt, runs=a.runs, model=a.model, effort=a.effort,
+                                                  batch=a.batch, mock=a.mock, log=lambda s: None).dir)
+        payload = agent_payload(prompt, seen_records, decisions, reference, extra,
+                                history=None if a.no_history else history, best_version=best["version"])
         if a.mock:
             answer = {"guidance": f"## Guidance\n\nMock guidance, round {it}: no real content.",
                       "change_summary": "mock"}
@@ -303,6 +337,7 @@ def main() -> int:
             {"iter": it, "from": version, "payload_chars": len(payload), "usage": usage,
              "answer": answer}, indent=1, ensure_ascii=False))
         version = next_version("f" if stage else re.sub(r"\d+$", "", a.start) or "v")
+        change_summary[version] = answer["change_summary"][:300]
         write_prompt(version, answer["guidance"], parent=prompt["version"],
                      note=f"round {it}: {answer['change_summary'][:200]}", output=prompt["output"])
         print(f"   wrote prompt {version}")
