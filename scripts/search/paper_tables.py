@@ -346,6 +346,9 @@ def t1_test_table(version="t1v0", model="gemini-3.1-pro-preview", effort="defaul
     from scripts.screening.evaluate import load_decisions, metrics, run_dir
     from scripts.screening.prompts import load_prompt
     from scripts.screening.metalens_preset import HELP
+    marker = ROOT / "search" / "screening" / "tuning" / "test_scored.jsonl"
+    if not marker.exists() or version not in marker.read_text():
+        raise SystemExit(f"the test split has not been scored with {version} yet")
     ref, sample = load_reference(), load_sample()
     prompt = load_prompt(version)
     dec = load_decisions(run_dir(prompt, model, effort))
