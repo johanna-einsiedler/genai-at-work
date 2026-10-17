@@ -44,6 +44,7 @@ from .common import (ALL_CRITERIA, CRITERIA, SCREEN, TIERS, load_pool, load_refe
 from .evaluate import load_decisions, metrics  # noqa: E402
 from .llm_screen import MODEL, screen, select  # noqa: E402
 from .prompts import CRITERIA as CRITERIA_FILE, load_prompt, next_version, write_prompt  # noqa: E402
+from .prompts import versions as load_versions  # noqa: E402
 
 TUNING = SCREEN / "tuning"
 AGENT_MODEL = MODEL
@@ -127,8 +128,13 @@ def history_section(history, best_version):
     if not history:
         return []
     lines = ["=== OPTIMISATION HISTORY (whole-sample scores; the held-out set is never shown) ==="]
+    seen_versions = set()
     for h in history:
-        lines.append(f"{h['version']}{' (current best)' if h['version'] == best_version else ''}: "
+        if h["version"] in seen_versions:
+            continue
+        seen_versions.add(h["version"])
+        lines.append(f"{h['version']}{' (current best)' if h['version'] == best_version else ''}"
+                     f"{' [earlier run]' if h.get('earlier_run') else ''}: "
                      f"seen agreement {h['seen']['mean_agreement']:.3f}, seen includes lost {h['seen']['lost_total']}; "
                      f"held-out agreement {h['dev']['mean_agreement']:.3f}, held-out includes lost {h['dev']['lost_total']}"
                      + (f" — change: {h['change_summary']}" if h.get('change_summary') else ""))
@@ -262,6 +268,19 @@ def main() -> int:
     version, best, since_best = a.start, None, 0
     history = []
     change_summary = {}
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M")
+    prefix = "f" if stage else re.sub(r"\d+$", "", a.start) or "v"
+    if not a.no_history and log_path.exists():        # earlier runs of the same series: the agent sees them too
+        notes = {v["version"]: v.get("note", "") for v in load_versions() if v.get("version")}
+        for l in log_path.open():
+            e = json.loads(l)
+            if e.get("stage") == a.stage and (e.get("tiers") or None) == tiers and e["version"].startswith(prefix) \
+                    and e["version"] not in {h["version"] for h in history}:
+                e["change_summary"] = re.sub(r"^round \d+: ", "", notes.get(e["version"], ""))[:300]
+                e["earlier_run"] = True
+                history.append(e)
+        if history:
+            print(f"history seeded with {len(history)} versions from earlier runs")
     for it in range(1, a.max_iter + 1):
         prompt = load_prompt(version)
         if stage:
@@ -333,7 +352,7 @@ def main() -> int:
                 if problem:
                     print(f"   rejected again ({problem}); stopping")
                     break
-        (TUNING / f"iter_{it}_agent.json").write_text(json.dumps(
+        (TUNING / f"{run_id}_iter_{it}_agent.json").write_text(json.dumps(
             {"iter": it, "from": version, "payload_chars": len(payload), "usage": usage,
              "answer": answer}, indent=1, ensure_ascii=False))
         version = next_version("f" if stage else re.sub(r"\d+$", "", a.start) or "v")
