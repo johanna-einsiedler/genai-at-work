@@ -13,19 +13,38 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from datetime import datetime, timezone
 
 # A contact address is sent to the services we query only if the researcher opts
 # in by setting REVIEW_CONTACT. OpenAlex and Crossref ask for one ("polite pool"),
 # but it is the researcher's address going to third parties, so it is their call.
+def _load_dotenv(path=Path(__file__).resolve().parents[3] / ".env"):
+    """Export KEY=value lines of the project's .env (never printed), without overriding the environment."""
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+_load_dotenv()
 CONTACT = os.environ.get("REVIEW_CONTACT", "").strip()
+# OpenAlex meters requests per IP unless a key is sent: a free key from
+# https://openalex.org/settings/api carries its own daily budget. Set OPENALEX_API_KEY.
+OPENALEX_KEY = os.environ.get("OPENALEX_API_KEY", "").strip()
 USER_AGENT = ("49-AI-review-systematic-search"
               + (f" (mailto:{CONTACT})" if CONTACT else ""))
 
 
-def with_contact(params):
-    """Add the opt-in contact address to a query-parameter dict, if one is set."""
-    return dict(params, mailto=CONTACT) if CONTACT else dict(params)
+def with_contact(params, openalex=True):
+    """Add the opt-in contact address, and for OpenAlex the API key, to a query-parameter dict."""
+    out = dict(params, mailto=CONTACT) if CONTACT else dict(params)
+    if openalex and OPENALEX_KEY:
+        out["api_key"] = OPENALEX_KEY
+    return out
 
 
 class SourceError(RuntimeError):
