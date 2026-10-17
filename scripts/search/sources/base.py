@@ -39,7 +39,7 @@ USER_AGENT = ("49-AI-review-systematic-search"
               + (f" (mailto:{CONTACT})" if CONTACT else ""))
 
 
-def with_contact(params, openalex=True):
+def with_contact(params, openalex=False):
     """Add the opt-in contact address, and for OpenAlex the API key, to a query-parameter dict."""
     out = dict(params, mailto=CONTACT) if CONTACT else dict(params)
     if openalex and OPENALEX_KEY:

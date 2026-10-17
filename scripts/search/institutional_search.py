@@ -141,7 +141,7 @@ def _oa_pages(filt, search=None, log=print, state_dir=None):
     the same command resumes where it stopped. A stale cursor that OpenAlex
     rejects restarts the query from the beginning.
     """
-    params = with_contact({
+    params = with_contact(openalex=True, params={
         "filter": filt + (f",title_and_abstract.search:{search}" if search else ""),
         "per-page": 200, "select": OA_FIELDS, "cursor": "*"})
     out, total = [], None

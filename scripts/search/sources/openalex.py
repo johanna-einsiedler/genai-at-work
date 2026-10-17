@@ -39,7 +39,7 @@ class OpenAlex(Source):
     supports_boolean = True
 
     def _url(self, query, date_from, date_to, per_page=1, cursor=None):
-        params = with_contact({
+        params = with_contact(openalex=True, params={
             "filter": _filter(query, date_from, date_to),
             "per-page": per_page,
         })
