@@ -118,7 +118,9 @@ def gemini_client():
     if not key:
         raise SystemExit("no GOOGLE_API_KEY (put it in .env or the environment)")
     from google import genai
-    return genai.Client(api_key=key)
+    from google.genai import types
+    # a dead socket must not hang a worker: 120 s per request, then the retry loop decides
+    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=120_000))
 
 
 def gemini_call(client, rec, prompt_text, model, schema, max_tokens, tries=6):
@@ -155,13 +157,22 @@ def run_gemini(client, store, todo, prompt_text, model, schema, max_tokens, work
         ans, err, usage, version = gemini_call(client, rec, prompt_text, model, schema, max_tokens)
         return rec["record_id"], k, ans, err, usage, version
     n = 0
+    streak = 0                                      # consecutive transient failures
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = [ex.submit(one, item) for item in todo]
         for f in as_completed(futs):
             rid, k, ans, err, usage, version = f.result()
             if err and err.startswith("api:"):
                 print(f"   {err}", file=sys.stderr)   # transient: not stored, retried next invocation
+                streak += 1
+                if streak >= 40:                    # the connection is gone: stop instead of grinding
+                    print("   40 consecutive API failures; stopping — rerun the same command to resume",
+                          file=sys.stderr)
+                    for g in futs:
+                        g.cancel()
+                    break
                 continue
+            streak = 0
             store.add(rid, k, ans, err, {**usage, "model_version": version})
             n += 1
             if n % 50 == 0:
