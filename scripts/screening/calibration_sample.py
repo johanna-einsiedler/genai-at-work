@@ -47,7 +47,7 @@ N, RESERVE, DOUBLE = 150, 30, 30
 CODERS = ["coder1", "coder2", "coder3"]
 PAIRS = [("coder1", "coder2"), ("coder2", "coder3"), ("coder1", "coder3")]
 COLS = ["order", "record_id", "role", "stratum", "primary", "second", "pdf", "title", "doi", "link",
-        "predatory_list"]
+        "predatory_list", "replaces"]
 
 
 def population():
@@ -112,7 +112,7 @@ def write_missing_bib(rows):
     T1 record still without a PDF (the general list, without the calibration papers)."""
     sample = [r["record_id"] for r in rows if r["role"] == "sample" and not r["pdf"]]
     reserve = [r["record_id"] for r in rows if r["role"] == "reserve" and not r["pdf"]]
-    cal = {r["record_id"] for r in rows if r["role"] == "sample"}
+    cal = {r["record_id"] for r in rows if r["role"] in ("sample", "unobtainable")}   # tried already
     miss_csv = ROOT / "search" / "fulltext" / "missing_pdf.csv"
     rest = [r["rid"] for r in csv.DictReader(miss_csv.open()) if r["rid"] not in cal] if miss_csv.exists() else []
     old = ROOT / "search" / "screening" / "zotero" / "T1_calibration_T1_missing_pdf.bib"
@@ -196,12 +196,61 @@ paint();
     return len(sample), len(reserve)
 
 
+def replace_unobtainable(rows, pending):
+    """Sample papers without a PDF (other than `pending`, still being sought) become
+    'unobtainable'; each is replaced, in draw order, by the first unused reserve paper that has
+    a PDF, which takes over its coders. Reserve papers passed over for want of a PDF become
+    'unobtainable' too (they were on the download list). When the reserve runs out it is
+    extended from the kept records not yet drawn, in a second seeded random order; those
+    extension papers have not been tried yet, so the first one without a PDF stops the
+    replacement and is reported for download."""
+    for r in rows:
+        r["pdf"] = int((PDF / f"{r['record_id']}.pdf").exists())
+        r.setdefault("replaces", "")
+    gaps = [r for r in rows if r["role"] == "sample" and not r["pdf"] and r["record_id"] not in pending]
+    for r in gaps:
+        r["role"] = "unobtainable"
+    reserve = sorted([r for r in rows if r["role"] == "reserve"], key=lambda r: int(r["order"]))
+    drawn = {r["record_id"] for r in rows}
+    ext = [x for x in population() if x["record_id"] not in drawn]
+    random.Random(SEED + 1).shuffle(ext)
+    nxt = max(int(r["order"]) for r in rows)
+    filled, stopped = 0, None
+    for gap in gaps:
+        while True:
+            if not reserve:
+                if not ext:
+                    break
+                x = ext.pop(0); nxt += 1
+                new = {**x, "order": nxt, "role": "reserve", "primary": "", "second": "", "replaces": "",
+                       "pdf": int((PDF / f"{x['record_id']}.pdf").exists()), "extension": True}
+                rows.append(new); reserve.append(new)
+            cand = reserve[0]
+            if cand["pdf"]:
+                reserve.pop(0)
+                cand.update(role="sample", primary=gap["primary"], second=gap["second"], replaces=gap["record_id"])
+                filled += 1
+                break
+            if cand.get("extension"):
+                stopped = cand
+                break
+            reserve.pop(0)
+            cand["role"] = "unobtainable"
+        if stopped or (not reserve and not ext):
+            break
+    for r in rows:
+        r.pop("extension", None)
+    return len(gaps), filled, stopped
+
+
 def status(rows):
     for r in rows:
         r["pdf"] = int((PDF / f"{r['record_id']}.pdf").exists())
     s = [r for r in rows if r["role"] == "sample"]
+    res = [r for r in rows if r["role"] == "reserve"]
     print(f"sample {len(s)}: PDF present {sum(r['pdf'] for r in s)}, missing {sum(1 - r['pdf'] for r in s)}; "
-          f"reserve {len(rows) - len(s)}: PDF present {sum(r['pdf'] for r in rows if r['role'] == 'reserve')}")
+          f"reserve {len(res)}: PDF present {sum(r['pdf'] for r in res)}; "
+          f"unobtainable {sum(1 for r in rows if r['role'] == 'unobtainable')}")
     for c in CODERS:
         prim = [r for r in s if r["primary"] == c]
         sec = [r for r in s if r["second"] == c]
@@ -212,11 +261,21 @@ def status(rows):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--replace-unobtainable", action="store_true",
+                    help="replace sample papers without a PDF by reserve papers (see --pending)")
+    ap.add_argument("--pending", default="", help="comma-separated record ids still being sought")
     a = ap.parse_args()
     if a.status or OUT.exists():
         if not OUT.exists():
             raise SystemExit("no sample drawn yet")
         rows = [dict(r, order=int(r["order"])) for r in csv.DictReader(OUT.open())]
+        if a.replace_unobtainable:
+            pending = {x.strip() for x in a.pending.split(",") if x.strip()}
+            n, filled, stopped = replace_unobtainable(rows, pending)
+            print(f"{n} sample papers without a PDF marked unobtainable ({len(pending)} pending kept open); "
+                  f"{filled} replaced from the reserve"
+                  + (f"; the next reserve paper (order {stopped['order']}, {stopped['record_id']}) has no PDF yet: "
+                     "download it, then run this again" if stopped else ""))
         if not a.status:
             print(f"{OUT.relative_to(ROOT)} exists: the sample is drawn once and never redrawn")
         status(rows)
