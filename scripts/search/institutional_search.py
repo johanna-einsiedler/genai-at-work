@@ -49,7 +49,7 @@ import shutil
 import sys
 import time
 import urllib.parse
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 
 if __package__ in (None, ""):
@@ -132,18 +132,25 @@ def _cr_record(it, source):
 # --------------------------------------------------------------- downloads
 
 def _oa_pages(filt, search=None, log=print, state_dir=None):
-    """Cursor-paged download of one OpenAlex query.
+    """All pages of one OpenAlex works query.
 
-    OpenAlex meters requests (about 1,000 credits per window; a search page of
-    200 records costs 10), so a whole-index query can outrun one window. With
-    `state_dir`, every page is appended to disk and the next cursor is kept in
+    OpenAlex meters requests: a page of 200 records costs 10 credits of a daily
+    budget of 1,000 per IP without a key (100 pages), ten times that with a free
+    key sent as OPENALEX_API_KEY. Since October 2026 cursor paging past the
+    first page needs a key, so without one this pages by number, which OpenAlex
+    allows up to 10,000 results; a larger query is split by publication window
+    (below) until every part fits. With `state_dir`,
+    every page is appended to disk and the next position is kept in
     state.json; a quota hit or an interrupt then loses nothing, and rerunning
     the same command resumes where it stopped. A stale cursor that OpenAlex
     rejects restarts the query from the beginning.
     """
     params = with_contact(openalex=True, params={
         "filter": filt + (f",title_and_abstract.search:{search}" if search else ""),
-        "per-page": 200, "select": OA_FIELDS, "cursor": "*"})
+        "per-page": 200, "select": OA_FIELDS})
+    keyed = "api_key" in params
+    mode = "cursor" if keyed else "page"
+    pos = "*" if keyed else 1
     out, total = [], None
     sp = pp = None
     if state_dir:
@@ -151,16 +158,18 @@ def _oa_pages(filt, search=None, log=print, state_dir=None):
         sp, pp = state_dir / "state.json", state_dir / "pages.jsonl"
         if sp.exists():
             st = json.loads(sp.read_text())
-            if st.get("query") == params["filter"] and pp.exists():
+            if (st.get("query") == params["filter"] and st.get("mode") == mode
+                    and "next" in st and pp.exists()):
                 for line in pp.open():
                     out.extend(json.loads(line)["results"])
-                total, params["cursor"] = st["total"], st["next_cursor"]
+                total, pos = st["total"], st["next"]
                 log(f"   resuming: {len(out):,} of {total:,} records already on disk")
             else:
                 pp.unlink(missing_ok=True)
     resumed = bool(out)
-    while params["cursor"]:
+    while pos is not None:
         time.sleep(0.3)
+        params[mode] = pos
         url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
         try:
             d = fetch(url, timeout=120)
@@ -170,25 +179,52 @@ def _oa_pages(filt, search=None, log=print, state_dir=None):
                     f"rerun the same command after the reset to resume")
             raise
         except SourceError:
-            if resumed and sp and params["cursor"] != "*":
+            if resumed and sp and keyed and pos != "*":
                 log("   OpenAlex rejected the saved cursor; starting the query over")
                 pp.unlink(missing_ok=True)
-                out, total, params["cursor"], resumed = [], None, "*", False
+                out, total, pos, resumed = [], None, "*", False
                 continue
             raise
         total = d["meta"]["count"] if total is None else total
+        if not keyed and total > 10_000:
+            # keyless paging stops at 10,000 results: split the publication window
+            # in two and page each half (recursively, until every part fits)
+            m = re.search(r"from_publication_date:(\d{4}-\d{2}-\d{2})", params["filter"])
+            if state_dir is None or m is None:
+                raise SourceError(f"OpenAlex query has {total:,} results; paging past 10,000 "
+                                  "needs cursor paging, which needs OPENALEX_API_KEY")
+            m2 = re.search(r"to_publication_date:(\d{4}-\d{2}-\d{2})", params["filter"])
+            a = date.fromisoformat(m.group(1))
+            b = date.fromisoformat(m2.group(1)) if m2 else date.today()
+            if (b - a).days < 1:
+                raise SourceError(f"OpenAlex window {a}..{b} alone has {total:,} results; "
+                                  "needs OPENALEX_API_KEY")
+            mid = a + (b - a) // 2
+            log(f"   {total:,} results in {a}..{b} exceed the 10,000 keyless paging limit; "
+                f"splitting at {mid}")
+            out, total = [], 0
+            for wa, wb in ((a, mid), (mid + timedelta(days=1), b)):
+                f2 = re.sub(r"from_publication_date:\d{4}-\d{2}-\d{2}(,to_publication_date:\d{4}-\d{2}-\d{2})?",
+                            f"from_publication_date:{wa},to_publication_date:{wb}", params["filter"])
+                o, n = _oa_pages(f2, search=None, log=log, state_dir=state_dir / f"{wa}_{wb}")
+                out.extend(o); total += n or 0
+            return out, total
         results = d.get("results") or []
         out.extend(results)
-        nxt = d["meta"].get("next_cursor") if results else None
+        if not results:
+            nxt = None
+        elif keyed:
+            nxt = d["meta"].get("next_cursor")
+        else:
+            nxt = pos + 1 if len(out) < total else None
         if sp:
             with pp.open("a") as fh:
-                fh.write(json.dumps({"cursor": params["cursor"], "next": nxt,
-                                     "results": results}) + "\n")
-            sp.write_text(json.dumps({"query": params["filter"], "total": total,
-                                      "next_cursor": nxt, "retrieved": len(out),
+                fh.write(json.dumps({mode: pos, "next": nxt, "results": results}) + "\n")
+            sp.write_text(json.dumps({"query": params["filter"], "mode": mode, "total": total,
+                                      "next": nxt, "retrieved": len(out),
                                       "at": datetime.now(timezone.utc).isoformat(
                                           timespec="seconds")}, indent=1))
-        params["cursor"] = nxt
+        pos = nxt
     return out, total
 
 

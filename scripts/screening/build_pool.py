@@ -25,8 +25,10 @@ Steps:
      of being screened from the title alone.
   5. Records published in a journal on the predatory-journal list
      (search/screening/predatory_journals.csv; its origin and retrieval date
-     are in predatory_journals.source.json) are removed before screening and
-     written to their own file. A record is removed if any of its versions
+     are in predatory_journals.source.json) are kept and flagged: the field
+     `predatory_list` carries the journal name as listed (None otherwise), for
+     the sensitivity analysis that drops them. (Until 19 October 2026 they were
+     removed before screening.) A record is flagged if any of its versions
      appeared in a listed journal. Journal names are compared after
      normalization; entries the list marks as hijackers of a legitimate
      journal are skipped, because the legitimate journal carries the same name.
@@ -45,12 +47,12 @@ refer to them.
 Writes:
   search/screening/pool.jsonl                the merged pool (--variants), one line per paper
   search/screening/pool_dropped.jsonl        papers dropped from every tier they were in
-  search/screening/pool_excluded.jsonl       papers in a listed predatory journal
+  search/screening/pool_excluded.jsonl       empty since 19 Oct 2026 (listed journals are flagged, not removed)
   search/screening/pool_no_abstract.jsonl    papers set aside as not retrievable (--drop-no-abstract)
   search/screening/<tier>_pool.jsonl        per-tier view (flat schema), one line per unique paper
   search/screening/<tier>_pool_dropped.jsonl flagged records that failed the
                                              filter once their abstract was found
-  search/screening/<tier>_pool_excluded.jsonl records in a listed predatory journal
+  search/screening/<tier>_pool_excluded.jsonl empty, as above
   search/screening/manual_abstracts.csv     rows still needing an abstract
 """
 
@@ -229,6 +231,45 @@ def backfill_titles(entries, cache, log=print):
             BACKFILL.write_text(json.dumps(cache, indent=1))
             log(f"   title-matched {i}/{len(todo)}")
     BACKFILL.write_text(json.dumps(cache, indent=1))
+    return cache
+
+
+def backfill_s2_batch(dois, cache, log=print):
+    """Semantic Scholar by DOI, 500 per request, for DOIs Crossref and the landing page
+    could not fill (one request instead of one title search per record)."""
+    todo = [d for d in dois if d in cache and not cache[d].get("abstract")
+            and not any(s.startswith("s2_doi_batch") for s in cache[d].get("status", []))]
+    url = "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,abstract"
+    for i in range(0, len(todo), 500):
+        chunk = todo[i:i + 500]
+        body = json.dumps({"ids": [f"DOI:{d}" for d in chunk]}).encode()
+        res = None
+        for attempt in range(6):
+            try:
+                req = urllib.request.Request(url, data=body, method="POST",
+                                             headers={"User-Agent": UA, "Content-Type": "application/json"})
+                res = json.loads(urllib.request.urlopen(req, timeout=120).read())
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or attempt == 5:
+                    log(f"   s2 DOI batch: HTTP {e.code}; skipped {len(chunk)} DOIs")
+                    break
+                time.sleep(30)
+            except Exception as e:  # noqa: BLE001
+                log(f"   s2 DOI batch: {type(e).__name__}; skipped {len(chunk)} DOIs")
+                break
+        if res is None:
+            continue
+        hits = 0
+        for d, r in zip(chunk, res):
+            ab = " ".join(((r or {}).get("abstract") or "").split())
+            cache[d]["status"].append(f"s2_doi_batch:{'hit' if ab else 'none'}")
+            if ab:
+                cache[d].update(abstract=ab, via="s2_doi_batch")
+                hits += 1
+        log(f"   s2 DOI batch: {hits} of {len(chunk)} filled")
+        BACKFILL.write_text(json.dumps(cache, indent=1))
+        time.sleep(3)
     return cache
 
 
@@ -441,6 +482,7 @@ def main() -> int:
         dois = [e["doi"] for e in need if e["doi"]]
         print(f"backfilling abstracts for {len(dois)} DOIs (cached where known)")
         cache = backfill(dois, cache)
+        cache = backfill_s2_batch(dois, cache)
 
     def apply(e):
         tkey = "title:" + norm_title(e.get("title"))
@@ -483,7 +525,7 @@ def main() -> int:
             dropped.append(dict(e, drop_reason="failed the exact filter of every tier that "
                                                f"retrieved it ({e['abstract_source']})"))
 
-    # 5. remove records published in a journal on the predatory-journal list
+    # 5. flag records published in a journal on the predatory-journal list (kept)
     listed, excluded = predatory_names(), []
     exceptions = predatory_exceptions()
 
@@ -491,17 +533,9 @@ def main() -> int:
         return any(j == name and ((pre and any(d.startswith(pre) for d in e["dois"]))
                                   or rid == e["record_id"]) for j, pre, rid in exceptions)
 
-    if listed:
-        screened = []
-        for e in kept:
-            hit = next((listed[n] for n in map(norm_journal, e["venues"])
-                        if n in listed and not other_venue(e, n)), None)
-            if hit:
-                excluded.append(dict(e, exclude_reason="journal on the predatory-journal "
-                                     f"list: {hit}"))
-            else:
-                screened.append(e)
-        kept = screened
+    for e in kept:
+        e["predatory_list"] = next((listed[n] for n in map(norm_journal, e["venues"])
+                                    if n in listed and not other_venue(e, n)), None) if listed else None
 
     # 6. not retrievable: no abstract after every route; set aside, not screened from the title
     unretrievable = []
@@ -544,7 +578,8 @@ def main() -> int:
     print(f"   dropped after abstract backfill (failed the exact filter): {len(dropped):,} papers"
           + (f"; dropped from one tier only: "
              f"{sum(1 for e in kept if e['dropped_tiers']):,}" if merged else ""))
-    print(f"   removed, journal on the predatory-journal list: {len(excluded):,}"
+    print(f"   flagged and kept, journal on the predatory-journal list: "
+          f"{sum(1 for e in kept if e.get('predatory_list')):,}"
           + ("" if listed else f"   (no list at {PREDATORY.relative_to(ROOT)}; step skipped)"))
     if a.drop_no_abstract:
         print(f"   set aside as not retrievable (no abstract after every route): {len(unretrievable):,}")

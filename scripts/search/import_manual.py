@@ -41,6 +41,9 @@ if __package__ in (None, ""):
 from .localfilter import in_window, refine, store, term_regex  # noqa: E402
 from .render import frozen_window, load_blocks, variant_groups  # noqa: E402
 
+# databases whose own search covers the abstract (TITLE-ABS-KEY, TS=)
+ENGINE_MATCHED = {"scopus", "wos"}
+
 ROOT = Path(__file__).resolve().parents[2]
 EXPORTS = ROOT / "search" / "manual" / "exports"
 POOL = ROOT / "search" / "screening"
@@ -200,10 +203,17 @@ def main() -> int:
                  if in_window(r, d1) and (not r.get("date") or str(r["date"])[:4] >= str(d0.year))]
         kept, _, _ = refine(dated, groups)
         kept_ids = {r["id"] for r in kept}
-        unverified = [dict(r, unverified_reason="no abstract in the export; title matches "
-                           "the technology row")
+        # Scopus and Web of Science match the string on title, abstract and keywords
+        # themselves, so an export without abstracts is engine-matched like an
+        # OpenAlex record whose abstract is withheld: every such record is kept as
+        # unverified and checked once the pool backfill finds its abstract. Other
+        # exports (Google Scholar matches full text) keep the title rule.
+        engine = sdir.name in ENGINE_MATCHED
+        unverified = [dict(r, unverified_reason=(
+                          "no abstract in the export; matched by the database's own search" if engine
+                          else "no abstract in the export; title matches the technology row"))
                       for r in dated if not r["abstract"] and r["id"] not in kept_ids
-                      and any(rx.search(r["title"]) for rx in tech)]
+                      and (engine or any(rx.search(r["title"]) for rx in tech))]
         info = {"route": "manual export", "files": files, "exported_records": len(records),
                 "in_window": len(dated),
                 "with_abstract": sum(1 for r in dated if r["abstract"])}

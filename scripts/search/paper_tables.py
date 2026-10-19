@@ -94,6 +94,16 @@ def _long_date(iso):
     return f"{d.day} {d.strftime('%B %Y')}"
 
 
+def _date_range(a, b):
+    """'16 to 19 October 2026' (or one date when the runs share a day)."""
+    if a == b:
+        return _long_date(a)
+    la, lb = _long_date(a).split(" "), _long_date(b).split(" ")
+    if la[1:] == lb[1:]:
+        return f"{la[0]} to {_long_date(b)}"
+    return f"{_long_date(a)} to {_long_date(b)}"
+
+
 def sources_table(blocks, variant="T1.primary", label="tab:sources"):
     """Per-source counts for one tier, from the latest result files and the pool."""
     tier = variant.split(".")[0]
@@ -137,15 +147,16 @@ def sources_table(blocks, variant="T1.primary", label="tab:sources"):
             ("Unique records", len(pool) + dropped + len(excluded) + len(unretrievable)),
             ("\\quad missing abstracts filled in", filled),
             ("\\quad removed: failed the search terms once the abstract was filled in", dropped),
-            ("\\quad removed: journal on the predatory-journal list", len(excluded)),
             ("\\quad set aside: no abstract retrievable", len(unretrievable)),
-            ("Records for screening", len(pool))]
+            ("Records for screening", len(pool) + len(excluded)),
+            ("\\quad of which in a journal on the predatory-journal list (flagged)",
+             sum(1 for p in pool if p.get("predatory_list")) + len(excluded))]
     if missing:
         tail.append(("\\quad of which still without an abstract", missing))
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{4.6cm}"
             ">{\\raggedright\\arraybackslash}p{5.6cm}rrr@{}}\n"
             f"\\caption{{Sources searched for {tier} and the records each returned (window {window}; "
-            f"searched {_long_date(max(run_dates))}). \\emph{{Records}} match the {tier} search terms of "
+            f"searched {_date_range(min(run_dates), max(run_dates))}). \\emph{{Records}} match the {tier} search terms of "
             "Table~\\ref{tab:terms}. \\emph{No abstract} counts those among them that the "
             "source returned without an abstract, so the match is the source's own and "
             "is verified once the abstract is filled in. \\emph{Only here} counts records "

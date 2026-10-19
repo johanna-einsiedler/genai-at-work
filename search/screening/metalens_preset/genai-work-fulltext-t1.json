@@ -1,0 +1,244 @@
+{
+  "format": 2,
+  "id": "genai-work-fulltext-t1",
+  "version": 1,
+  "meta": {
+    "title": "GenAI at work — T1 full-text review",
+    "tagline": "Check the model's reading of each paper against the four T1 criteria; every call comes with the quoted passages for and against.",
+    "description": "Human review of the T1 full-text screening of the systematic review of generative AI at work. The model's calls are prefilled; the reviewer sets each criterion to their own judgement and records, when they change a call, whether the model missed the deciding passage or quoted one that does not support its call. Inclusion is derived in code: all four criteria true.",
+    "mode": "extraction",
+    "hidden": false,
+    "brands": [
+      "metalens"
+    ]
+  },
+  "prompt": {
+    "file": "genai-work-fulltext-t1.prompt.md",
+    "params": {}
+  },
+  "paper": {
+    "fields": []
+  },
+  "entries": {
+    "key": "screening",
+    "label": "Screening",
+    "help": "exactly one per paper: the four T1 criteria judged from the full text",
+    "cardinality": "one",
+    "title": "T1 full-text screening",
+    "evidence": "none",
+    "fields": [
+      {
+        "name": "t1_ai_treatment",
+        "type": "enum",
+        "required": true,
+        "label": "AI as the treatment",
+        "help": "people use, receive or work alongside a generative AI tool and the study estimates the effect of that; a multimodal LLM or chatbot counts, image-analysis software alone does not; false when every arm uses AI or the treatment is training in AI use, when AI is only the researchers' method, or when it is evaluated on its own. Prefilled with the model's call; set your own judgement from the paper.",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t1_ai_treatment"
+      },
+      {
+        "name": "t1_work_outcome",
+        "type": "enum",
+        "required": true,
+        "label": "A work outcome",
+        "help": "performance on a work task (productivity, time, quality, accuracy, creativity, errors); writing and translation count, foreign-language learning does not; the AI must be used while the measured output is produced (a tutor, feedback tool or training measured afterwards is a learning outcome); false for learning outcomes, patient or consumer outcomes, attitudes alone. Prefilled with the model's call; set your own judgement from the paper.",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t1_work_outcome"
+      },
+      {
+        "name": "t1_per_person_team",
+        "type": "enum",
+        "required": true,
+        "label": "Measured per person, team or firm",
+        "help": "the outcome is observed for the individual people, teams or firms doing the task or work; false when it exists only as an aggregate for occupations, industries, markets or countries. Prefilled with the model's call; set your own judgement from the paper.",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t1_per_person_team"
+      },
+      {
+        "name": "t1_design",
+        "type": "enum",
+        "required": true,
+        "label": "Experimental or quasi-experimental design",
+        "help": "RCT, lab or field experiment, randomized assignment, or a natural or quasi-experiment with a comparison; a single group measured before and after using the AI counts; false for surveys, qualitative, descriptive, reviews, theory. Prefilled with the model's call; set your own judgement from the paper.",
+        "options": [
+          "true",
+          "false",
+          "unclear"
+        ],
+        "evidence": "value",
+        "confidence": "t1_design"
+      },
+      {
+        "name": "t1_ai_treatment_overturn",
+        "type": "enum",
+        "label": "AI as the treatment: why changed",
+        "help": "only when you change the model's call: evidence_missing when the paper has the deciding passage but the model did not quote it; quote_unsupported when a quoted passage does not support the model's call",
+        "options": [
+          "none",
+          "evidence_missing",
+          "quote_unsupported"
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "t1_work_outcome_overturn",
+        "type": "enum",
+        "label": "A work outcome: why changed",
+        "help": "only when you change the model's call: evidence_missing when the paper has the deciding passage but the model did not quote it; quote_unsupported when a quoted passage does not support the model's call",
+        "options": [
+          "none",
+          "evidence_missing",
+          "quote_unsupported"
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "t1_per_person_team_overturn",
+        "type": "enum",
+        "label": "Measured per person, team or firm: why changed",
+        "help": "only when you change the model's call: evidence_missing when the paper has the deciding passage but the model did not quote it; quote_unsupported when a quoted passage does not support the model's call",
+        "options": [
+          "none",
+          "evidence_missing",
+          "quote_unsupported"
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "t1_design_overturn",
+        "type": "enum",
+        "label": "Experimental or quasi-experimental design: why changed",
+        "help": "only when you change the model's call: evidence_missing when the paper has the deciding passage but the model did not quote it; quote_unsupported when a quoted passage does not support the model's call",
+        "options": [
+          "none",
+          "evidence_missing",
+          "quote_unsupported"
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "t1_n",
+        "type": "integer",
+        "label": "Analytic sample (n)",
+        "help": "human participants in the main analysis; -1 when the paper does not state it",
+        "evidence": "value",
+        "confidence": "n"
+      },
+      {
+        "name": "ft_score",
+        "type": "string",
+        "label": "Model score",
+        "help": "mean over five judge runs of the minimum over criteria of the probability that the criterion is met; for information, do not edit",
+        "evidence": "none"
+      },
+      {
+        "name": "flagged_because",
+        "type": "string",
+        "label": "Flagged for review because",
+        "help": "a quote the script could not find in the PDF text, or no convergence between reader and judge; empty otherwise",
+        "evidence": "none"
+      },
+      {
+        "name": "review_notes",
+        "type": "text",
+        "label": "Reviewer notes",
+        "help": "anything worth recording",
+        "evidence": "none"
+      }
+    ],
+    "children": []
+  },
+  "confidence": {
+    "levels": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "notes": true,
+    "groups": [
+      {
+        "id": "t1_ai_treatment",
+        "label": "AI as the treatment",
+        "scope": "entry",
+        "help": "people use, receive or work alongside a generative AI tool and the study estimates the effect of that; a multimodal LLM or chatbot counts, image-analysis software alone does not; false when every arm uses AI or the treatment is training in AI use, when AI is only the researchers' method, or when it is evaluated on its own"
+      },
+      {
+        "id": "t1_work_outcome",
+        "label": "A work outcome",
+        "scope": "entry",
+        "help": "performance on a work task (productivity, time, quality, accuracy, creativity, errors); writing and translation count, foreign-language learning does not; the AI must be used while the measured output is produced (a tutor, feedback tool or training measured afterwards is a learning outcome); false for learning outcomes, patient or consumer outcomes, attitudes alone"
+      },
+      {
+        "id": "t1_per_person_team",
+        "label": "Measured per person, team or firm",
+        "scope": "entry",
+        "help": "the outcome is observed for the individual people, teams or firms doing the task or work; false when it exists only as an aggregate for occupations, industries, markets or countries"
+      },
+      {
+        "id": "t1_design",
+        "label": "Experimental or quasi-experimental design",
+        "scope": "entry",
+        "help": "RCT, lab or field experiment, randomized assignment, or a natural or quasi-experiment with a comparison; a single group measured before and after using the AI counts; false for surveys, qualitative, descriptive, reviews, theory"
+      },
+      {
+        "id": "n",
+        "label": "Sample size",
+        "scope": "entry",
+        "help": "the analytic number of human participants"
+      }
+    ]
+  },
+  "display": {
+    "tabs": [
+      {
+        "id": "criteria",
+        "label": "T1 criteria",
+        "fields": [
+          "t1_ai_treatment",
+          "t1_work_outcome",
+          "t1_per_person_team",
+          "t1_design",
+          "t1_n"
+        ]
+      },
+      {
+        "id": "changes",
+        "label": "Why changed",
+        "fields": [
+          "t1_ai_treatment_overturn",
+          "t1_work_outcome_overturn",
+          "t1_per_person_team_overturn",
+          "t1_design_overturn"
+        ]
+      },
+      {
+        "id": "model",
+        "label": "Model and notes",
+        "fields": [
+          "ft_score",
+          "flagged_because",
+          "review_notes"
+        ]
+      }
+    ],
+    "entries": "cards",
+    "grid_rows": "entries",
+    "triage": "low_confidence_first",
+    "paper_panel": "open"
+  }
+}

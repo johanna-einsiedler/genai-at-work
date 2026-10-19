@@ -144,7 +144,7 @@ def gemini_call(client, rec, prompt_text, model, schema, max_tokens, tries=6):
                 return None, f"bad_json:{e}", usage, getattr(r, "model_version", None)
         except Exception as e:                       # 429 / 503 / network: back off and retry
             msg = str(e)
-            if attempt == tries - 1 or not any(x in msg for x in ("429", "503", "500", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "timed out", "Deadline")):
+            if attempt == tries - 1 or not any(x in msg for x in ("429", "499", "503", "500", "CANCELLED", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "timed out", "Deadline")):
                 return None, f"api:{msg[:200]}", {}, None
             time.sleep(min(60, 5 * 2 ** attempt))
     return None, "gave_up", {}, None
