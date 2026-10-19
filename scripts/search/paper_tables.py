@@ -496,10 +496,10 @@ def t1_test_table(version="t1v0", model="gemini-3.1-pro-preview", effort="defaul
                for rid in ids)
     n_kept = sum(kept(decide(reference_agg(ref[rid]), ["T1"])["verdicts"]["T1"]) for rid in ids)
     body += ["\\multicolumn{5}{@{}l}{\\emph{Decision level: keep for full text or exclude}} \\\\",
-             f"\\quad same decision as the reference & {len(ids)} & {same / len(ids):.2f} & & \\\\",
-             f"\\quad records the coders kept that the model excludes & {n_kept} & & & {lost} \\\\",
-             f"\\quad kept: sensitivity (Wilson 95\\%) & {ne['sensitivity']['n']} & {_ci(ne['sensitivity'])} & & \\\\",
-             f"\\quad kept: specificity (Wilson 95\\%) & {ne['specificity']['n']} & {_ci(ne['specificity'])} & & \\\\",
+             f"\\quad same keep-or-exclude decision as the coders & {len(ids)} & {same / len(ids):.2f} & & \\\\",
+             f"\\quad records the coders kept that the screener excludes & {n_kept} & & & {lost} \\\\",
+             f"\\quad recall: share of the records the coders kept that the screener keeps & {ne['sensitivity']['n']} & {_ci(ne['sensitivity'])} & & \\\\",
+             f"\\quad specificity: share of the records the coders excluded that the screener excludes & {ne['specificity']['n']} & {_ci(ne['specificity'])} & & \\\\",
              "\\multicolumn{5}{@{}l}{\\emph{Stability across the 5 runs}} \\\\",
              f"\\quad criterion cells answered identically in all runs & & {m['run_to_run']['unanimous_share']:.2f} & & \\\\"]
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{7.2cm}rrrr@{}}\n"
@@ -509,7 +509,8 @@ def t1_test_table(version="t1v0", model="gemini-3.1-pro-preview", effort="defaul
             "Cohen's $\\kappa$ with the adjudicated reference labels over the cells the coders assessed, and the "
             "number of reference \\emph{true} cells answered \\emph{false} (a lost paper if it decides the "
             "tier). Decision level: each record is kept for full text screening (all criteria true, or some unclear) "
-            "or excluded (a criterion false); \\emph{kept} is the positive class.}\\label{tab:t1_test}\\\\\n"
+            "or excluded (a criterion false). Recall counts lost papers, specificity extra full-text reading; ranges in "
+            "brackets are 95\\% Wilson intervals, and $n$ is the number of records each share is taken over.}\\label{tab:t1_test}\\\\\n"
             "\\toprule\n & n & agreement & $\\kappa$ & true $\\to$ false \\\\\n\\midrule\n\\endfirsthead\n"
             "\\toprule\n & n & agreement & $\\kappa$ & true $\\to$ false \\\\\n\\midrule\n\\endhead\n"
             + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
