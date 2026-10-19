@@ -195,12 +195,18 @@ def fetch_one(e, idx, dry_run=False):
                 if not found:
                     log.append((rid, route, final or ref, "no-pdf-url", 0)); continue
                 if isinstance(found, tuple):
+                    from .common import rejected_pdfs, sha256_bytes
+                    if (rid, sha256_bytes(found[1])) in rejected_pdfs():
+                        log.append((rid, route, final, "rejected (wrong document)", len(found[1]))); continue
                     target.write_bytes(found[1]); log.append((rid, route, final, "ok", len(found[1]))); return log
                 url = urllib.parse.urljoin(final, found)
             if any(b in url for b in BLOCKED):
                 log.append((rid, route, url, "blocked-host", 0)); continue
             body, ctype, final = get(url)
             if is_pdf(body):
+                from .common import rejected_pdfs, sha256_bytes
+                if (rid, sha256_bytes(body)) in rejected_pdfs():
+                    log.append((rid, route, final, "rejected (wrong document)", len(body))); continue
                 target.write_bytes(body); log.append((rid, route, final, "ok", len(body))); return log
             log.append((rid, route, final, f"not-pdf ({ctype[:30]})", len(body)))
         except urllib.error.HTTPError as ex:

@@ -136,6 +136,10 @@ def place(src, rid, link, force):
     dst = PDF / f"{rid}.pdf"
     if dst.exists() and not force:
         return dst, False
+    from .common import rejected_pdfs, sha256_bytes
+    if (rid, sha256_bytes(Path(src).read_bytes())) in rejected_pdfs():
+        print(f"   {rid}: {Path(src).name} is on the rejected list (wrong document); skipped")
+        return None, False
     if dst.exists() or dst.is_symlink():
         dst.unlink()
     if link:
@@ -221,6 +225,8 @@ def main() -> int:
     pool = load_pool(a.pool)
     idx = index_pool(pool)
     status = {r["rid"]: r for r in read_csv(FULL / "status.csv")} if (FULL / "status.csv").exists() else {}
+    for r in status.values():                      # CSV text "0" must not read as found
+        r["pdf_found"] = int(str(r.get("pdf_found") or "0").strip() or 0)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     unmatched, no_file = [], 0
@@ -237,7 +243,16 @@ def main() -> int:
                 status[rid].update(pdf_found=0, zotero_key=row.get("Key", ""), match=how,
                                    note="no PDF attached in Zotero", at=now)
                 continue
-            dst, _ = place(pdfs[0], rid, a.link, a.force)
+            dst = None
+            for src in pdfs:                      # the first attachment that is not a rejected file
+                dst, _ = place(src, rid, a.link, a.force)
+                if dst:
+                    break
+            if not dst:
+                status.setdefault(rid, {"rid": rid})
+                status[rid].update(pdf_found=0, zotero_key=row.get("Key", ""), match=how,
+                                   note="attached PDF rejected (wrong document)", at=now)
+                continue
             pages, chars, note = extract(rid, a.force)
             status[rid] = {"rid": rid, "pdf_found": 1, "pdf_path": str(dst.relative_to(ROOT)),
                            "pages": pages, "chars": chars,
@@ -246,13 +261,17 @@ def main() -> int:
                            "zotero_key": row.get("Key", ""), "match": how, "note": note, "at": now}
     for pdf in sorted(PDF.glob("*.pdf")):          # anything placed by hand, or by --link earlier
         rid = pdf.stem
-        if rid in pool and (rid not in status or not status[rid].get("pdf_found")):
+        if rid in pool and (rid not in status or not status[rid].get("pdf_found")
+                            or not (TXT / f"{rid}.txt").exists()):
             pages, chars, note = extract(rid, a.force)
             status[rid] = {"rid": rid, "pdf_found": 1, "pdf_path": str(pdf.relative_to(ROOT)),
                            "pages": pages, "chars": chars,
                            "chars_per_page": round(chars / pages) if pages else 0,
                            "text_ok": int(pages > 0 and chars / pages >= 200),
                            "zotero_key": "", "match": "hand", "note": note, "at": now}
+    for rid, st in status.items():                 # a PDF removed since (e.g. rejected) is missing again
+        if st.get("pdf_found") and str(st.get("pdf_found")) == "1" and not (PDF / f"{rid}.pdf").exists():
+            st.update(pdf_found=0, note="PDF removed (see rejected_pdfs.csv)", at=now)
     write_csv(FULL / "status.csv", sorted(status.values(), key=lambda r: r["rid"]), STATUS_COLS)
 
     wanted = [r["record_id"] for r in read_csv(a.set)] if Path(a.set).exists() else list(pool)

@@ -317,3 +317,19 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+REJECTED = SCREEN.parent / "fulltext" / "rejected_pdfs.csv"
+
+
+def rejected_pdfs():
+    """{(record_id, sha256)} of PDFs found to be the wrong document (another paper, a
+    registration, a supplement): importers and the fetcher never place them again."""
+    if not REJECTED.exists():
+        return set()
+    return {(r["record_id"], r["sha256"]) for r in read_csv(REJECTED)}
+
+
+def sha256_bytes(b):
+    import hashlib
+    return hashlib.sha256(b).hexdigest()

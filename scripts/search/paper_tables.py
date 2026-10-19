@@ -383,12 +383,12 @@ def agreement_table():
     both = [rid for rid, a in asg.items() if all((c, rid) in long and int(long[(c, rid)]["complete"])
                                                  for c in (a["coder_a"], a["coder_b"]))
             and rid in sample and sample[rid].get("stratum") in TIERS and row_tiers(sample[rid])]
-    V = ("include", "exclude", "full_text")
+    V = ("keep", "exclude")
 
-    def verdicts(rid, t):
+    def verdicts(rid, t):                     # keep (include or full text) vs exclude
         a = asg[rid]
-        return (decide(reference_agg(long[(a["coder_a"], rid)]), [t])["verdicts"][t],
-                decide(reference_agg(long[(a["coder_b"], rid)]), [t])["verdicts"][t])
+        k = lambda c: "exclude" if decide(reference_agg(long[(c, rid)]), [t])["verdicts"][t] == "exclude" else "keep"
+        return k(a["coder_a"]), k(a["coder_b"])
 
     rows = []
     for t in TIERS:
@@ -399,7 +399,6 @@ def agreement_table():
         cells = [(x, y) for x, y in cells if x and y]
         rows.append((t, len(ids), sum(x == y for x, y in vs) / len(vs),
                      kappa([v[0] for v in vs], [v[1] for v in vs], classes=V),
-                     kappa([v[0] == "exclude" for v in vs], [v[1] == "exclude" for v in vs], classes=(True, False)),
                      len(cells), sum(x == y for x, y in cells) / len(cells),
                      kappa([c[0] for c in cells], [c[1] for c in cells])))
     ea, eb = [], []
@@ -413,27 +412,27 @@ def agreement_table():
         vs = [verdicts(rid, t) for rid in ids for t in row_tiers(sample[rid])]
         pairs.append((pair, len(ids), sum(x == y for x, y in vs) / len(vs),
                       kappa([v[0] for v in vs], [v[1] for v in vs], classes=V)))
-    body = ["\\multicolumn{8}{@{}l}{\\emph{By tier}} \\\\"]
-    for t, n, po, k3, k2, nc, pc, kc in rows:
-        body.append(f"\\quad {NAME[t]} & {n} & {po:.2f} & {k3:.2f} & {k2:.2f} & {nc} & {pc:.2f} & {kc:.2f} \\\\")
+    body = ["\\multicolumn{7}{@{}l}{\\emph{By tier}} \\\\"]
+    for t, n, po, k2, nc, pc, kc in rows:
+        body.append(f"\\quad {NAME[t]} & {n} & {po:.2f} & {k2:.2f} & {nc} & {pc:.2f} & {kc:.2f} \\\\")
     po = sum(x == y for x, y in zip(ea, eb)) / len(both)
     body.append(f"\\quad Record excluded from the review & {len(both)} & {po:.2f} & "
-                f"{kappa(ea, eb, classes=(True, False)):.2f} & & & & \\\\")
-    body.append("\\multicolumn{8}{@{}l}{\\emph{By coder pair (all tiers of each record)}} \\\\")
+                f"{kappa(ea, eb, classes=(True, False)):.2f} & & & \\\\")
+    body.append("\\multicolumn{7}{@{}l}{\\emph{By coder pair (all tiers of each record)}} \\\\")
     for pair, n, pv, k3 in pairs:
-        body.append(f"\\quad {' and '.join(pair)} & {n} & {pv:.2f} & {k3:.2f} & & & & \\\\")
-    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{5.2cm}rrrrrrr@{}}\n"
-            "\\caption{Agreement between the two coders of each record before discussion. Verdicts are each "
-            "coder's own labels through the decision rule (include, exclude, full text); $\\kappa$ is Cohen's "
-            "kappa; \\emph{excluded} contrasts exclude with the other two verdicts; criterion cells are the "
-            "criteria both coders assessed (coders stop at the first false of a tier).}"
+        body.append(f"\\quad {' and '.join(pair)} & {n} & {pv:.2f} & {k3:.2f} & & & \\\\")
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{5.6cm}rrrrrr@{}}\n"
+            "\\caption{Agreement between the two coders of each record before discussion. Decisions are each "
+            "coder's own labels through the decision rule: a record is kept for full text screening (all criteria "
+            "true, or some unclear) or excluded (a criterion false); $\\kappa$ is Cohen's kappa; criterion cells "
+            "are the criteria both coders assessed (coders stop at the first false of a tier).}"
             "\\label{tab:agreement}\\\\\n"
             "\\toprule\n"
-            " & records & \\multicolumn{3}{c}{verdicts} & \\multicolumn{3}{c}{criterion cells} \\\\\n"
-            "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}\n"
-            " & & agreement & $\\kappa$ & $\\kappa$ excluded & n & agreement & $\\kappa$ \\\\\n"
+            " & records & \\multicolumn{2}{c}{keep or exclude} & \\multicolumn{3}{c}{criterion cells} \\\\\n"
+            "\\cmidrule(lr){3-4}\\cmidrule(lr){5-7}\n"
+            " & & agreement & $\\kappa$ & n & agreement & $\\kappa$ \\\\\n"
             "\\midrule\n\\endfirsthead\n"
-            "\\toprule\n & records & agreement & $\\kappa$ & $\\kappa$ excluded & n & agreement & $\\kappa$ \\\\\n"
+            "\\toprule\n & records & agreement & $\\kappa$ & n & agreement & $\\kappa$ \\\\\n"
             "\\midrule\n\\endhead\n"
             + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
 
@@ -488,14 +487,17 @@ def t1_test_table(version="t1v0", model="gemini-3.1-pro-preview", effort="defaul
                     f"{v['lost']['count']}/{v['lost']['n']} \\\\")
     t1 = m["tiers"]["T1"]; ne, inc = t1["not_excluded"], t1["included_directly"]
     ids = [rid for rid in test if rid in dec]
-    same = sum(decide(reference_agg(ref[rid]), ["T1"])["verdicts"]["T1"] == dec[rid]["decision"]["verdicts"]["T1"] for rid in ids)
-    body += ["\\multicolumn{5}{@{}l}{\\emph{Decision level}} \\\\",
-             f"\\quad verdict identical to the reference (include / full text / exclude) & {len(ids)} & {same / len(ids):.2f} & & \\\\",
-             f"\\quad reference includes the model excludes & {len(ids)} & & & {len(t1['lost'])} \\\\",
-             f"\\quad not excluded: sensitivity (Wilson 95\\%) & {ne['sensitivity']['n']} & {_ci(ne['sensitivity'])} & & \\\\",
-             f"\\quad not excluded: specificity (Wilson 95\\%) & {ne['specificity']['n']} & {_ci(ne['specificity'])} & & \\\\",
-             f"\\quad included directly: sensitivity & {inc['sensitivity']['n']} & {_ci(inc['sensitivity'])} & & \\\\",
-             f"\\quad included directly: specificity & {inc['specificity']['n']} & {_ci(inc['specificity'])} & & \\\\",
+    kept = lambda v: v != "exclude"
+    same = sum(kept(decide(reference_agg(ref[rid]), ["T1"])["verdicts"]["T1"]) == kept(dec[rid]["decision"]["verdicts"]["T1"])
+               for rid in ids)
+    lost = sum(kept(decide(reference_agg(ref[rid]), ["T1"])["verdicts"]["T1"]) and not kept(dec[rid]["decision"]["verdicts"]["T1"])
+               for rid in ids)
+    n_kept = sum(kept(decide(reference_agg(ref[rid]), ["T1"])["verdicts"]["T1"]) for rid in ids)
+    body += ["\\multicolumn{5}{@{}l}{\\emph{Decision level: keep for full text or exclude}} \\\\",
+             f"\\quad same decision as the reference & {len(ids)} & {same / len(ids):.2f} & & \\\\",
+             f"\\quad records the coders kept that the model excludes & {n_kept} & & & {lost} \\\\",
+             f"\\quad kept: sensitivity (Wilson 95\\%) & {ne['sensitivity']['n']} & {_ci(ne['sensitivity'])} & & \\\\",
+             f"\\quad kept: specificity (Wilson 95\\%) & {ne['specificity']['n']} & {_ci(ne['specificity'])} & & \\\\",
              "\\multicolumn{5}{@{}l}{\\emph{Stability across the 5 runs}} \\\\",
              f"\\quad criterion cells answered identically in all runs & & {m['run_to_run']['unanimous_share']:.2f} & & \\\\"]
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{7.2cm}rrrr@{}}\n"
@@ -503,8 +505,8 @@ def t1_test_table(version="t1v0", model="gemini-3.1-pro-preview", effort="defaul
             f"aggregation) scored once on the {NAME['T1']} test split of the labelled sample. Per criterion: agreement and "
             "Cohen's $\\kappa$ with the adjudicated reference labels over the cells the coders assessed, and the "
             "number of reference \\emph{true} cells answered \\emph{false} (a lost paper if it decides the "
-            "tier). Decision level: each record's verdict from the decision rule; \\emph{not excluded} "
-            "treats include and full text as positive.}\\label{tab:t1_test}\\\\\n"
+            "tier). Decision level: each record is kept for full text screening (all criteria true, or some unclear) "
+            "or excluded (a criterion false); \\emph{kept} is the positive class.}\\label{tab:t1_test}\\\\\n"
             "\\toprule\n & n & agreement & $\\kappa$ & true $\\to$ false \\\\\n\\midrule\n\\endfirsthead\n"
             "\\toprule\n & n & agreement & $\\kappa$ & true $\\to$ false \\\\\n\\midrule\n\\endhead\n"
             + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
@@ -520,7 +522,45 @@ def appendix(blocks):
     for variant, label in TIERS:
         q = esc(render_openalex(variant_groups(variant, blocks))[0])
         out.append(f"\\subsection*{{{NAME[label]}}}\n\n{{\\footnotesize\\ttfamily\\sloppy\\noindent {q}\\par}}\n")
+    out.append(prompt_appendix())
     return "\n".join(out)
+
+
+def _verbatim(text, width=95):
+    """Text for a verbatim block: lines wrapped at spaces beyond `width`, nothing else changed."""
+    import textwrap
+    lines = []
+    for line in text.splitlines():
+        if len(line) <= width:
+            lines.append(line)
+            continue
+        indent = len(line) - len(line.lstrip())
+        lines += textwrap.wrap(line, width=width, subsequent_indent=" " * (indent + 2),
+                               break_long_words=False, break_on_hyphens=False, drop_whitespace=True)
+    return "\n".join(lines)
+
+
+def prompt_appendix(version="t1v0"):
+    """The abstract screener's request, verbatim: system prompt, user message, answer schema."""
+    sys.path.insert(0, str(ROOT))
+    from scripts.screening.llm_screen import INSTRUCTION, request_hash, schema_for, user_message
+    from scripts.screening.prompts import load_prompt
+    p = load_prompt(version)
+    schema = schema_for(p.get("tiers"))
+    msg = user_message({"title": "<title>", "abstract": "<abstract>"})
+    return ("%==========================================================================\n"
+            "\\section{Abstract screening prompt}\\label{app:prompt}\n"
+            "%==========================================================================\n\n"
+            f"The {NAME['T1']} screener (Gemini 3.1 Pro, default reasoning, 5 runs per abstract) receives the "
+            f"text below as its system instruction, verbatim (prompt version {esc(version)}, request hash "
+            f"{request_hash(p['text'], schema)}); lines longer than 95 characters are wrapped here. Each "
+            "record is sent as the user message that follows, and the answer must match the JSON schema at "
+            "the end. The criteria are those of Section~\\ref{sec:inclusion_criteria}; the Guidance block is empty "
+            "because the criteria text is used as it stands.\n\n"
+            "\\subsection*{System instruction}\n{\\footnotesize\n\\begin{verbatim}\n" + _verbatim(p["text"])
+            + "\n\\end{verbatim}\n}\n\n\\subsection*{User message}\n{\\footnotesize\n\\begin{verbatim}\n"
+            + _verbatim(msg) + "\n\\end{verbatim}\n}\n\n\\subsection*{Answer schema}\n{\\footnotesize\n\\begin{verbatim}\n"
+            + _verbatim(json.dumps(schema, indent=1)) + "\n\\end{verbatim}\n}\n")
 
 
 def main() -> int:

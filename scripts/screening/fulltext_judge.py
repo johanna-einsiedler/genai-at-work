@@ -316,6 +316,21 @@ def check_quote(quote, page, pages):
 FOUND = {"page", "near_page", "other_page", "elsewhere", "fragments", "snapped"}
 
 
+TITLE_MATCH = 0.35       # below this the PDF may be another document (a registration, an appendix, another paper)
+
+
+def title_match(title, raw):
+    """Share of the record's (normalised) title found as one block on the first pages."""
+    t = re.sub(r"[^a-z0-9]", "", (title or "").lower())[:70]
+    head = re.sub(r"[^a-z0-9]", "", raw[:6000].lower())
+    if not t:
+        return 1.0
+    if t[:40] in head:
+        return 1.0
+    m = SequenceMatcher(None, t, head, autojunk=False).find_longest_match(0, len(t), 0, len(head))
+    return m.size / len(t)
+
+
 # ------------------------------------------------------------------ calls and cache
 
 class Cache:
@@ -407,6 +422,12 @@ def screen_paper(rid, title, client, store_dir):
     _, rpages = raw_pages(rid)
     if raw is None:
         return {"record_id": rid, "status": "no_text"}
+    # the cache belongs to one text: if the PDF was replaced, set the old calls aside
+    text_id = hashlib.sha256(raw.encode()).hexdigest()[:16]
+    side = store_dir / f"{rid}.text"
+    if side.exists() and side.read_text().strip() != text_id and (store_dir / f"{rid}.jsonl").exists():
+        (store_dir / f"{rid}.jsonl").rename(store_dir / f"{rid}.jsonl.stale-{side.read_text().strip()[:8]}")
+    side.write_text(text_id)
     cache = Cache(store_dir / f"{rid}.jsonl")
     user_base = f"Title: {title}\n\nFull text:\n\n{raw}"
     readings, quotes = [], []
@@ -456,6 +477,9 @@ def screen_paper(rid, title, client, store_dir):
     n_ans = readings[-1].get("t1_n") or {}
     n_check = check_quote(n_ans.get("quote"), int(n_ans.get("page") or 0), pages) if n_ans.get("value", -1) >= 0 else "empty"
     reasons = []
+    tm = title_match(title, raw)
+    if tm < TITLE_MATCH:
+        reasons.append("title not found on the first pages: check the PDF is this paper")
     if failed:
         reasons.append(f"{len(failed)} quote(s) not found")
     if not converged:
@@ -466,7 +490,7 @@ def screen_paper(rid, title, client, store_dir):
             "reasons_extractor": {c: (readings[-1].get(c) or {}).get("reason", "") for c in CRITS},
             "t1_n": n_ans.get("value", -1), "t1_n_quote": n_ans.get("quote", ""), "t1_n_page": n_ans.get("page", 0),
             "t1_n_check": n_check, "quotes_total": len(quotes), "quotes_failed": len(failed),
-            "human_review": bool(reasons), "human_review_why": "; ".join(reasons)}
+            "title_match": round(tm, 2), "human_review": bool(reasons), "human_review_why": "; ".join(reasons)}
 
 
 # ------------------------------------------------------------------ selection and run
