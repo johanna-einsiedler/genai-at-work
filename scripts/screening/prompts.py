@@ -63,6 +63,16 @@ Do not decide inclusion or an exclusion code; both are derived in code from your
 rationale: one or two sentences.
 """
 
+OUTPUT_BLOCK_T3 = """## Output
+
+Answer each of the four T3 criteria as "true" (met), "false" (clearly not met from the
+title and abstract) or "unclear" (the text does not let you decide; unclear keeps the
+paper in).
+
+Do not decide inclusion or an exclusion code; both are derived in code from your answers.
+rationale: one or two sentences.
+"""
+
 _BLOCK = re.compile(r"<!-- (fixed|guidance|output):begin -->\n(.*?)\n<!-- \1:end -->", re.S)
 _SECTION = re.compile(r"^## .*$", re.M)
 
@@ -80,6 +90,17 @@ def fixed_text(tiers=None):
         m = re.search(re.escape(head) + r".*?(?=^## )", text, re.S | re.M)
         if m:
             text = text[:m.start()] + text[m.end():]
+    if tiers == ["T3"]:
+        # labour-market screening on its own: no T1 criteria, no exclusion codes (the model does
+        # not choose codes; the table's codes are T1 ones)
+        m = re.search(r"^## Criteria \(judge each separately\).*?(?=^## )", text, re.S | re.M)
+        text = text[:m.start()] + text[m.end():]
+        m = re.search(r"^## Exclusion codes.*", text, re.S | re.M)
+        if m:
+            text = text[:m.start()].rstrip() + "\n"
+        text = text.replace("Simulations and forecasts with no data, and commentary, are excluded.",
+                            "Simulations and forecasts with no data, and commentary, are excluded. Only the T3\n"
+                            "criteria are judged in this pass; the T1 criteria are screened separately.")
     if tiers == ["T1"]:
         text = text.replace(
             "A paper is a T1 candidate when criteria 1–4 are met or unclear. A paper that fails T1\n"
@@ -92,7 +113,8 @@ def fixed_text(tiers=None):
 
 
 def output_block(tiers=None):
-    return OUTPUT_BLOCK_T1 if list(tiers or TIERS) == ["T1"] else OUTPUT_BLOCK
+    tiers = list(tiers or TIERS)
+    return OUTPUT_BLOCK_T1 if tiers == ["T1"] else OUTPUT_BLOCK_T3 if tiers == ["T3"] else OUTPUT_BLOCK
 
 
 def assemble(fixed, guidance, output=OUTPUT_BLOCK):
