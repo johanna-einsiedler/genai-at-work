@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Read the coders' Metalens exports back into calibration labels.
+
+    python3 -m scripts.screening.calibration_collect [--exports search/fulltext/metalens/exports]
+
+Each coder reviews their papers in their own Metalens dataset and downloads it with the
+dataset page's "Export JSON" button. Put the files in the exports folder; the coder is read
+from the dataset title ("calibration coder1") or, failing that, from the file name. A
+paper's record id is its PDF's file name (<record_id>.pdf). A paper counts as reviewed once
+the coder pressed "verify" (or "flag") on it; the newest export of a coder wins.
+
+Writes search/fulltext/calibration_labels.csv, one row per (paper, coder): the coder's value
+for each criterion next to the model's call, the overturn reasons, the sample size, notes,
+and the paper-level label (include when all four criteria are true, exclude when any is
+false, unclear otherwise). Prints progress per coder, how often the coders changed the
+model's call and why, and agreement on the double-coded papers.
+"""
+
+import argparse
+import csv
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.screening"
+
+ROOT = Path(__file__).resolve().parents[2]
+FULL = ROOT / "search" / "fulltext"
+EXPORTS = FULL / "metalens" / "exports"
+OUT = FULL / "calibration_labels.csv"
+CRITS = ["t1_ai_treatment", "t1_work_outcome", "t1_per_person_team", "t1_design"]
+
+
+def model_calls():
+    out = {}
+    if (FULL / "fulltext_scores.jsonl").exists():
+        for line in (FULL / "fulltext_scores.jsonl").open():
+            r = json.loads(line)
+            if r.get("status") == "done":
+                out[r["record_id"]] = {c: ("true" if r["judge"][c] >= 0.6 else "false" if r["judge"][c] <= 0.4 else "unclear")
+                                       for c in CRITS} | {"score": r["score"], "flagged": int(r["human_review"])}
+    return out
+
+
+def paper_label(v):
+    vals = [v.get(c) for c in CRITS]
+    return "include" if all(x == "true" for x in vals) else "exclude" if any(x == "false" for x in vals) else "unclear"
+
+
+def read_exports(folder):
+    """{(coder, record_id): row} from the newest export per coder."""
+    by_coder = {}
+    for f in sorted(Path(folder).glob("*.json"), key=lambda p: p.stat().st_mtime):
+        try:
+            d = json.loads(f.read_text())
+        except json.JSONDecodeError:
+            continue
+        if "papers" not in d:
+            continue
+        m = re.search(r"coder\s*([123])", f"{d.get('title') or ''} {f.name}", re.I)
+        if not m:
+            print(f"   {f.name}: no coder in the dataset title or file name; skipped", file=sys.stderr)
+            continue
+        by_coder[f"coder{m.group(1)}"] = (f, d)            # newest wins
+    rows = {}
+    for coder, (f, d) in by_coder.items():
+        for p in d["papers"]:
+            rid = Path(p.get("filename") or "").stem
+            if not re.fullmatch(r"[0-9a-f]{12}", rid):
+                continue
+            for rec in p.get("records") or []:
+                rows[(coder, rid)] = {"values": rec.get("values") or {}, "status": rec.get("verification_status"),
+                                      "export": f.name}
+    return rows
+
+
+def kappa(a, b):
+    n = len(a)
+    if not n:
+        return float("nan")
+    po = sum(x == y for x, y in zip(a, b)) / n
+    cats = set(a) | set(b)
+    pe = sum((a.count(c) / n) * (b.count(c) / n) for c in cats)
+    return (po - pe) / (1 - pe) if pe < 1 else 1.0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--exports", default=str(EXPORTS))
+    a = ap.parse_args()
+    Path(a.exports).mkdir(parents=True, exist_ok=True)
+    sample = {r["record_id"]: r for r in csv.DictReader((FULL / "calibration_T1.csv").open()) if r["role"] == "sample"}
+    model = model_calls()
+    got = read_exports(a.exports)
+    rows = []
+    for (coder, rid), g in sorted(got.items()):
+        if rid not in sample:
+            continue
+        s, v, m = sample[rid], g["values"], model.get(rid, {})
+        role = "primary" if s["primary"] == coder else "second" if s["second"] == coder else "unassigned"
+        row = {"record_id": rid, "coder": coder, "role": role, "status": g["status"] or "",
+               "reviewed": int(g["status"] in ("verified", "flagged")), "label": paper_label(v),
+               "model_label": paper_label(m) if m else "", "model_score": m.get("score", ""),
+               "model_flagged": m.get("flagged", ""), "t1_n": v.get("t1_n") if v.get("t1_n") is not None else -1,
+               "notes": (v.get("review_notes") or "").replace("\n", " "), "export": g["export"]}
+        for c in CRITS:
+            row[c] = v.get(c) or ""
+            row[f"{c}_model"] = m.get(c, "")
+            row[f"{c}_overturn"] = v.get(f"{c}_overturn") or "none"
+        rows.append(row)
+    cols = (["record_id", "coder", "role", "status", "reviewed", "label", "model_label", "model_score", "model_flagged"]
+            + [x for c in CRITS for x in (c, f"{c}_model", f"{c}_overturn")] + ["t1_n", "notes", "export"])
+    with OUT.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        w.writerows(rows)
+
+    done = [r for r in rows if r["reviewed"]]
+    print(f"{len(rows)} labels read, {len(done)} reviewed -> {OUT.relative_to(ROOT)}")
+    for c in ("coder1", "coder2", "coder3"):
+        mine = [r for r in sample.values() if c in (r["primary"], r["second"])]
+        print(f"   {c}: reviewed {sum(1 for r in done if r['coder'] == c)} of {len(mine)}")
+    changed = Counter((r[f"{c}_overturn"]) for r in done for c in CRITS if r[c] and r[f"{c}_model"] and r[c] != r[f"{c}_model"])
+    n_cells = sum(1 for r in done for c in CRITS if r[c] and r[f"{c}_model"])
+    n_changed = sum(1 for r in done for c in CRITS if r[c] and r[f"{c}_model"] and r[c] != r[f"{c}_model"])
+    if n_cells:
+        print(f"model calls changed by the coders: {n_changed} of {n_cells} cells; recorded reasons {dict(changed)}")
+    by_paper = {}
+    for r in done:
+        by_paper.setdefault(r["record_id"], {})[r["role"]] = r
+    pairs = [(d["primary"], d["second"]) for d in by_paper.values() if "primary" in d and "second" in d]
+    if pairs:
+        print(f"double-coded papers reviewed by both: {len(pairs)}")
+        for c in CRITS:
+            a_, b_ = [p[c] for p, _ in pairs], [s[c] for _, s in pairs]
+            print(f"   {c:<20} agreement {sum(x == y for x, y in zip(a_, b_)) / len(pairs):.2f}  kappa {kappa(a_, b_):.2f}")
+        a_, b_ = [p["label"] for p, _ in pairs], [s["label"] for _, s in pairs]
+        print(f"   paper label          agreement {sum(x == y for x, y in zip(a_, b_)) / len(pairs):.2f}  kappa {kappa(a_, b_):.2f}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

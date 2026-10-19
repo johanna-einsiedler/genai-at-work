@@ -125,6 +125,7 @@ def write_missing_bib(rows):
 
 
 WORKLIST = ROOT / "search" / "screening" / "zotero" / "calibration_pdf_worklist.html"
+GENERAL_WORKLIST = ROOT / "search" / "screening" / "zotero" / "kept_pdf_worklist.html"
 
 
 def page_link(r):
@@ -136,12 +137,27 @@ def page_link(r):
     return r.get("link") or ""
 
 
-def write_worklist(rows):
+def write_general_worklist(ids):
+    """The same click-through page for every other kept T1 record still without a PDF,
+    grouped by publisher (DOI prefix) so one site's papers come one after another."""
+    pool = {json.loads(l)["record_id"]: json.loads(l) for l in (SCREEN / "T1_pool.jsonl").open()}
+    rows = []
+    for rid in ids:
+        e = pool.get(rid) or {}
+        rows.append({"record_id": rid, "order": "", "primary": "", "second": "", "role": "sample", "pdf": 0,
+                     "doi": e.get("doi") or "", "title": e.get("title") or "",
+                     "link": f"https://doi.org/{e['doi']}" if e.get("doi") else (e.get("url") or "")})
+    rows.sort(key=lambda r: ((r["doi"] or "~").split("/")[0], r["title"]))
+    return write_worklist(rows, out=GENERAL_WORKLIST, title="Kept papers still without a PDF",
+                          key="kept_pdfs", coders=False)
+
+
+def write_worklist(rows, out=None, title=None, key="calibration_pdfs", coders=True):
     """Click-through page for the calibration papers still without a PDF: sample first, then
     the reserve (only needed when a sample paper cannot be obtained)."""
     import html
     def tr(r):
-        who = r["primary"] + (f" + {r['second']}" if r.get("second") else "")
+        who = (r["primary"] + (f" + {r['second']}" if r.get("second") else "")) if coders else ""
         pre = (r.get("doi") or "").split("/")[0] or "no DOI"
         return (f'<tr data-rid="{r["record_id"]}"><td><input type="checkbox" class="done" title="saved"></td>'
                 f'<td><input type="checkbox" class="gone" title="cannot be obtained anywhere"></td>'
@@ -152,13 +168,13 @@ def write_worklist(rows):
     reserve = [r for r in rows if r["role"] == "reserve" and not int(r["pdf"])]
     head = ("<tr><th>saved</th><th>unobtainable</th><th>order</th><th>coders</th><th>DOI prefix</th>"
             "<th>paper</th><th>record</th></tr>")
-    page = f"""<!doctype html><html><head><meta charset="utf-8"><title>Calibration PDFs</title>
+    page = f"""<!doctype html><html><head><meta charset="utf-8"><title>{html.escape(title or "Calibration PDFs")}</title>
 <style>body{{font:14px/1.4 system-ui,sans-serif;margin:24px;max-width:1150px}} table{{border-collapse:collapse;width:100%;margin-bottom:18px}}
 td,th{{padding:4px 8px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}} tr.ok{{opacity:.4}} tr.no{{background:#fde8e8}}
 .rid button{{font:12px ui-monospace,Menlo,monospace;color:#555;background:#f3f3f3;border:1px solid #ddd;border-radius:4px;cursor:pointer}}
 .bar{{position:sticky;top:0;background:#fff;padding:8px 0;border-bottom:2px solid #333;margin-bottom:12px;z-index:2}} button{{margin-right:8px}}
 h2{{font-size:16px;margin:18px 0 6px}} .note{{color:#444;margin:6px 0 0}}</style></head><body>
-<div class="bar"><b>Calibration sample: {len(sample)} papers without a PDF</b> &middot; <span id="count"></span>
+<div class="bar"><b>{html.escape(title or "Calibration sample")}: {len(sample)} papers without a PDF</b> &middot; <span id="count"></span>
 <button id="next">Open next 5 unticked</button> <label><input type="checkbox" id="hide"> hide ticked</label>
 <button id="exp">Export unobtainable list</button>
 <p class="note">For each paper: open it, save it with the Zotero Connector (<kbd>Cmd/Ctrl+Shift+S</kbd>) and check that
@@ -166,12 +182,12 @@ Zotero stored the PDF, not only a snapshot (otherwise download the PDF and drag 
 Tick <i>unobtainable</i> only if no copy exists anywhere you can reach: the next reserve paper then takes its place.
 Ticks stay in this browser. When done, run <code>python3 -m scripts.screening.zotero_library</code> and
 <code>python3 -m scripts.screening.calibration_sample --status</code>: papers with a PDF drop off this page.</p></div>
-<h2>Sample ({len(sample)}), in labelling order</h2>
+<h2>{"Sample (" + str(len(sample)) + "), in labelling order" if coders else "By publisher (DOI prefix)"}</h2>
 <table><thead>{head}</thead><tbody>{"".join(tr(r) for r in sample)}</tbody></table>
-<h2>Reserve ({len(reserve)}): only when a sample paper is unobtainable, in this order</h2>
-<table><thead>{head}</thead><tbody>{"".join(tr(r) for r in reserve)}</tbody></table>
+{(f"<h2>Reserve ({len(reserve)}): only when a sample paper is unobtainable, in this order</h2>"
+   f"<table><thead>{head}</thead><tbody>{''.join(tr(r) for r in reserve)}</tbody></table>") if coders else ""}
 <script>
-const K='calibration_pdfs_done', G='calibration_pdfs_gone';
+const K='{key}_done', G='{key}_gone';
 let done=new Set(JSON.parse(localStorage.getItem(K)||'[]')), gone=new Set(JSON.parse(localStorage.getItem(G)||'[]'));
 const trs=[...document.querySelectorAll('tbody tr')];
 function save(){{ localStorage.setItem(K,JSON.stringify([...done])); localStorage.setItem(G,JSON.stringify([...gone])); }}
@@ -189,10 +205,10 @@ document.getElementById('hide').addEventListener('change',paint);
 document.getElementById('next').addEventListener('click',()=>{{ let n=0; for(const tr of trs){{ if(n>=5) break;
   const id=tr.dataset.rid; if(!done.has(id)&&!gone.has(id)&&tr.style.display!=='none'){{ window.open(tr.querySelector('a').href,'_blank'); n++; }} }} }});
 document.getElementById('exp').addEventListener('click',()=>{{ const b=new Blob([[...gone].join('\\n')+'\\n'],{{type:'text/plain'}});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='calibration_unobtainable.txt'; a.click(); }});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='{key}_unobtainable.txt'; a.click(); }});
 paint();
 </script></body></html>"""
-    WORKLIST.write_text(page, encoding="utf-8")
+    (out or WORKLIST).write_text(page, encoding="utf-8")
     return len(sample), len(reserve)
 
 
@@ -287,6 +303,9 @@ def main() -> int:
             print(f"to download, {what}: {n} -> {path}")
         ns, nr = write_worklist(rows)
         print(f"click-through page ({ns} sample, {nr} reserve): {WORKLIST.relative_to(ROOT)}")
+        rest = [x for x in (ROOT / "search" / "screening" / "zotero" / "t1_kept_missing_pdf.txt").read_text().split() if x]
+        ng, _ = write_general_worklist(rest)
+        print(f"click-through page for all other kept papers ({ng}): {GENERAL_WORKLIST.relative_to(ROOT)}")
         return 0
     rows = draw()
     with OUT.open("w", newline="") as f:

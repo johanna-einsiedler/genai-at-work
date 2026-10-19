@@ -241,6 +241,9 @@ def main() -> int:
     spec = build_spec()
     text, default = build_prompt(a.guidance)
     spec["prompt"]["params"]["guidance"]["default"] = default
+    # inline the prompt: Metalens reads prompt.file only from its built-in presets folder
+    spec["prompt"].pop("file", None)
+    spec["prompt"]["text"] = text
     (out / f"{PRESET_ID}.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n",
                                            encoding="utf-8")
     (out / f"{PRESET_ID}.prompt.md").write_text(text, encoding="utf-8")

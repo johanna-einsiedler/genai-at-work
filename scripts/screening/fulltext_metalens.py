@@ -83,24 +83,26 @@ def build_spec():
     return {
         "format": 2, "id": PRESET_ID, "version": 1,
         "meta": {
-            "title": "GenAI at work — T1 full-text review",
-            "tagline": "Check the model's reading of each paper against the four T1 criteria; every call "
+            "title": "GenAI at work — Work experiments full-text review",
+            "tagline": "Check the model's reading of each paper against the four Work experiments criteria; every call "
                        "comes with the quoted passages for and against.",
-            "description": "Human review of the T1 full-text screening of the systematic review of generative "
+            "description": "Human review of the full-text screening (Work experiments) of the systematic review of generative "
                            "AI at work. The model's calls are prefilled; the reviewer sets each criterion to "
                            "their own judgement and records, when they change a call, whether the model "
                            "missed the deciding passage or quoted one that does not support its call. "
                            "Inclusion is derived in code: all four criteria true.",
             "mode": "extraction", "hidden": False, "brands": ["metalens"]},
-        "prompt": {"file": f"{PRESET_ID}.prompt.md", "params": {}},
+        # inline: Metalens reads prompt.file only from its built-in presets folder, so a preset
+        # installed in a data folder must carry its prompt text (the .prompt.md is kept for reading)
+        "prompt": {"text": PROMPT_FILE.read_text(encoding="utf-8"), "params": {}},
         "paper": {"fields": []},
         "entries": {"key": "screening", "label": "Screening",
-                    "help": "exactly one per paper: the four T1 criteria judged from the full text",
-                    "cardinality": "one", "title": "T1 full-text screening", "evidence": "none",
+                    "help": "exactly one per paper: the four Work experiments criteria judged from the full text",
+                    "cardinality": "one", "title": "Work experiments full-text screening", "evidence": "none",
                     "fields": fields, "children": []},
         "confidence": {"levels": ["high", "medium", "low"], "notes": True, "groups": groups},
         "display": {"tabs": [
-            {"id": "criteria", "label": "T1 criteria", "fields": CRITS + ["t1_n"]},
+            {"id": "criteria", "label": "Criteria", "fields": CRITS + ["t1_n"]},
             {"id": "changes", "label": "Why changed", "fields": [f"{c}_overturn" for c in CRITS]},
             {"id": "model", "label": "Model and notes", "fields": ["ft_score", "flagged_because", "review_notes"]}],
             "entries": "cards", "grid_rows": "entries", "triage": "low_confidence_first", "paper_panel": "open"},
@@ -171,8 +173,8 @@ def main() -> int:
     ap.add_argument("--ids", help="only these record ids (a file)")
     a = ap.parse_args()
     PRESET_DIR.mkdir(parents=True, exist_ok=True)
-    (PRESET_DIR / f"{PRESET_ID}.json").write_text(json.dumps(build_spec(), indent=2, ensure_ascii=False) + "\n")
     write_prompt_file()
+    (PRESET_DIR / f"{PRESET_ID}.json").write_text(json.dumps(build_spec(), indent=2, ensure_ascii=False) + "\n")
     shutil.copyfile(PROMPT_FILE, PRESET_DIR / f"{PRESET_ID}.prompt.md")
     print(f"preset: {(PRESET_DIR / (PRESET_ID + '.json')).relative_to(ROOT)} and .prompt.md")
     want = {x.strip() for x in Path(a.ids).read_text().split()} if a.ids else None
