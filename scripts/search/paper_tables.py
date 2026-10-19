@@ -31,15 +31,18 @@ ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "search" / "results"
 POOL = ROOT / "search" / "screening"
 
-ROWS = [("Technology, generic (A1)", "all", "A1_generic"),
-        ("Technology, named systems (A2)", "all", "A2_systems"),
-        ("Technology, broad AI (A3)", "T2, T3", "A3_broad_ai"),
-        ("Population", "T1", "T1_B_population"), ("Population", "T2", "T2_B_population"),
-        ("Population", "T3", "T3_B_population"),
-        ("Outcome", "T1", "T1_C_outcome"), ("Outcome", "T2", "T2_C_outcome"),
-        ("Outcome", "T3", "T3_C_outcome"),
-        ("Design", "T1", "T1_D_design")]
-TIERS = [("T1.primary", "T1"), ("T2.primary", "T2"), ("T3.primary", "T3")]
+# The paper reports two tiers under these names (exposure measures, T2, are curated by hand
+# and are not part of the search reported).
+NAME = {"T1": "Work experiments", "T3": "Labour market effects"}
+ROWS = [("Technology, generic (A1)", "both", "A1_generic"),
+        ("Technology, named systems (A2)", "both", "A2_systems"),
+        ("Technology, broad AI (A3)", NAME["T3"], "A3_broad_ai"),
+        ("Population", NAME["T1"], "T1_B_population"),
+        ("Population", NAME["T3"], "T3_B_population"),
+        ("Outcome", NAME["T1"], "T1_C_outcome"),
+        ("Outcome", NAME["T3"], "T3_C_outcome"),
+        ("Design", NAME["T1"], "T1_D_design")]
+TIERS = [("T1.primary", "T1"), ("T3.primary", "T3")]
 
 
 def esc(s):
@@ -55,8 +58,8 @@ def terms_table(blocks):
             body.append("\\midrule")
         body.append(f"{role} & {tier} & \\terms{{{esc('; '.join(blocks['blocks'][key]['terms']))}}} \\\\[3pt]")
         prev = role
-    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{3.5cm}"
-            ">{\\raggedright\\arraybackslash}p{1.3cm}>{\\raggedright\\arraybackslash}p{10.6cm}@{}}\n"
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{3.2cm}"
+            ">{\\raggedright\\arraybackslash}p{2.5cm}>{\\raggedright\\arraybackslash}p{9.7cm}@{}}\n"
             "\\caption{Search terms by role and tier. Within a row the terms are joined by OR; "
             "a record must match every row of its tier's search. Matching is exact and "
             "whole-word on title and abstract. The full search strings are given in "
@@ -213,6 +216,72 @@ def sources_table(blocks, variant="T1.primary", label="tab:sources"):
             + "\n\\bottomrule\n\\end{longtable}")
 
 
+def _tier_stats(tier):
+    rd = lambda name: [json.loads(l) for l in (POOL / name).open()] if (POOL / name).exists() else []
+    pool, dropped = rd(f"{tier}_pool.jsonl"), rd(f"{tier}_pool_dropped.jsonl")
+    excluded, na = rd(f"{tier}_pool_excluded.jsonl"), rd(f"{tier}_pool_no_abstract.jsonl")
+    filled = sum(1 for p in pool + excluded if p["abstract_source"] not in ("search", None)) + len(dropped)
+    return {"unique": len(pool) + len(dropped) + len(excluded) + len(na), "filled": filled,
+            "dropped": len(dropped), "na": len(na), "screen": len(pool) + len(excluded),
+            "flagged": sum(1 for p in pool if p.get("predatory_list")) + len(excluded)}
+
+
+def sources_table_both(blocks, label="tab:sources"):
+    """One table for both tiers: records per source and tier, and the records each source
+    returned without an abstract (summed over the tiers)."""
+    tiers = [t for _, t in TIERS]
+    body, total, no_ab, dates = [], {t: 0 for t in tiers}, 0, {t: [] for t in tiers}
+    for group, rows in SOURCES:
+        body.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{group}}}}} \\\\")
+        for name, access, keys in rows:
+            cells, na = [], 0
+            for t in tiers:
+                files = [max(fs, key=os.path.getmtime) for fs in
+                         (glob.glob(str(RESULTS / f"{k}_{t}.primary_*.json")) for k in keys) if fs]
+                if not files:
+                    cells.append("--")
+                    continue
+                found = 0
+                for f in files:
+                    d = json.load(open(f))
+                    found += len(d["records"]) + len(d.get("unverified", []))
+                    na += len(d.get("unverified", []))
+                    dates[t].append(d["run_at"][:10])
+                total[t] += found
+                cells.append(_num(found))
+            no_ab += na
+            body.append(f"\\quad {name} & {access} & {cells[0]} & {cells[1]} & {_num(na)} \\\\")
+    st = {t: _tier_stats(t) for t in tiers}
+    tail = [("All sources, before de-duplication", [total[t] for t in tiers], _num(no_ab)),
+            ("Unique records", [st[t]["unique"] for t in tiers], ""),
+            ("\\quad missing abstracts filled in", [st[t]["filled"] for t in tiers], ""),
+            ("\\quad removed: failed the search terms once the abstract was filled in",
+             [st[t]["dropped"] for t in tiers], ""),
+            ("\\quad set aside: no abstract retrievable", [st[t]["na"] for t in tiers], ""),
+            ("Records for screening", [st[t]["screen"] for t in tiers], ""),
+            ("\\quad of which in a journal on the predatory-journal list (flagged)",
+             [st[t]["flagged"] for t in tiers], "")]
+    fz = frozen_entry("T1.primary", blocks)
+    window = f"{_long_date(fz['window'][0])} to {_long_date(fz['window'][1])}" if fz else "not yet frozen"
+    searched = "; ".join(f"{NAME[t]} searched {_date_range(min(dates[t]), max(dates[t]))}" for t in tiers)
+    head = ("Source & Access & \\multicolumn{1}{c}{\\begin{tabular}[b]{@{}c@{}}Work\\\\ experiments\\end{tabular}} & "
+            "\\multicolumn{1}{c}{\\begin{tabular}[b]{@{}c@{}}Labour market\\\\ effects\\end{tabular}} & "
+            "\\multicolumn{1}{c}{\\begin{tabular}[b]{@{}c@{}}No\\\\ abstract\\end{tabular}} \\\\")
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{3.2cm}"
+            ">{\\raggedright\\arraybackslash}p{4.1cm}rrr@{}}\n"
+            f"\\caption{{Sources searched and the records each returned, by tier (window {window}; {searched}). "
+            "The tier columns count records that match that tier's search terms of Table~\\ref{tab:terms}. "
+            "\\emph{No abstract} counts, over both tiers, the records the source returned without an "
+            "abstract, so the match is the source's own and is verified once the abstract is filled in. "
+            f"\\emph{{Full series}}: every paper issued since 2022.}}\\label{{{label}}}\\\\\n"
+            f"\\toprule\n{head}\n\\midrule\n\\endfirsthead\n"
+            f"\\toprule\n{head}\n\\midrule\n\\endhead\n"
+            + "\n".join(body) + "\n\\midrule\n"
+            + "\n".join(f"\\multicolumn{{2}}{{@{{}}>{{\\raggedright\\arraybackslash}}p{{7.3cm}}}}{{{lab}}} & {_num(v[0])} & {_num(v[1])} & {x} \\\\"
+                         for lab, v, x in tail)
+            + "\n\\bottomrule\n\\end{longtable}")
+
+
 # ---------------------------------------------------------------- taxonomy
 
 TAXONOMY = ROOT / "variable_taxonomy.xlsx"
@@ -302,14 +371,18 @@ def taxonomy_table():
 def agreement_table():
     """Coder agreement before discussion, by tier and by coder pair, from the labelling files."""
     sys.path.insert(0, str(ROOT))
-    from scripts.screening.common import (CRITERIA, TIERS, decide, kappa, read_csv, reference_agg,  # noqa
-                                          row_tiers, tri)
+    from scripts.screening.common import (CRITERIA, decide, kappa, read_csv, reference_agg,  # noqa
+                                          tri)
+    from scripts.screening.common import row_tiers as _row_tiers
+    TIERS = [t for _, t in globals()["TIERS"]]
+    row_tiers = lambda r: [t for t in _row_tiers(r) if t in TIERS]
     screen = ROOT / "search" / "screening"
     long = {(r["labeler"], r["record_id"]): r for r in read_csv(screen / "labels_long.csv")}
     asg = {r["record_id"]: r for r in read_csv(screen / "labels_assignment.csv")}
     sample = {r["record_id"]: r for r in read_csv(screen / "labels_sample.csv")}
     both = [rid for rid, a in asg.items() if all((c, rid) in long and int(long[(c, rid)]["complete"])
-                                                 for c in (a["coder_a"], a["coder_b"]))]
+                                                 for c in (a["coder_a"], a["coder_b"]))
+            and rid in sample and sample[rid].get("stratum") in TIERS and row_tiers(sample[rid])]
     V = ("include", "exclude", "full_text")
 
     def verdicts(rid, t):
@@ -342,7 +415,7 @@ def agreement_table():
                       kappa([v[0] for v in vs], [v[1] for v in vs], classes=V)))
     body = ["\\multicolumn{8}{@{}l}{\\emph{By tier}} \\\\"]
     for t, n, po, k3, k2, nc, pc, kc in rows:
-        body.append(f"\\quad {t} & {n} & {po:.2f} & {k3:.2f} & {k2:.2f} & {nc} & {pc:.2f} & {kc:.2f} \\\\")
+        body.append(f"\\quad {NAME[t]} & {n} & {po:.2f} & {k3:.2f} & {k2:.2f} & {nc} & {pc:.2f} & {kc:.2f} \\\\")
     po = sum(x == y for x, y in zip(ea, eb)) / len(both)
     body.append(f"\\quad Record excluded from the review & {len(both)} & {po:.2f} & "
                 f"{kappa(ea, eb, classes=(True, False)):.2f} & & & & \\\\")
@@ -426,11 +499,11 @@ def t1_test_table(version="t1v0", model="gemini-3.1-pro-preview", effort="defaul
              "\\multicolumn{5}{@{}l}{\\emph{Stability across the 5 runs}} \\\\",
              f"\\quad criterion cells answered identically in all runs & & {m['run_to_run']['unanimous_share']:.2f} & & \\\\"]
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{7.2cm}rrrr@{}}\n"
-            f"\\caption{{The approved T1 prompt ({esc(version)}, Gemini 3.1 Pro, 5 runs per abstract, unanimity "
-            "aggregation) scored once on the T1 test split of the labelled sample. Per criterion: agreement and "
+            f"\\caption{{The {NAME['T1']} prompt ({esc(version)}, Gemini 3.1 Pro, 5 runs per abstract, unanimity "
+            f"aggregation) scored once on the {NAME['T1']} test split of the labelled sample. Per criterion: agreement and "
             "Cohen's $\\kappa$ with the adjudicated reference labels over the cells the coders assessed, and the "
             "number of reference \\emph{true} cells answered \\emph{false} (a lost paper if it decides the "
-            "tier). Decision level: each record's T1 verdict from the decision rule; \\emph{not excluded} "
+            "tier). Decision level: each record's verdict from the decision rule; \\emph{not excluded} "
             "treats include and full text as positive.}\\label{tab:t1_test}\\\\\n"
             "\\toprule\n & n & agreement & $\\kappa$ & true $\\to$ false \\\\\n\\midrule\n\\endfirsthead\n"
             "\\toprule\n & n & agreement & $\\kappa$ & true $\\to$ false \\\\\n\\midrule\n\\endhead\n"
@@ -446,7 +519,7 @@ def appendix(blocks):
            "diverge.\n"]
     for variant, label in TIERS:
         q = esc(render_openalex(variant_groups(variant, blocks))[0])
-        out.append(f"\\subsection*{{{label}}}\n\n{{\\footnotesize\\ttfamily\\sloppy\\noindent {q}\\par}}\n")
+        out.append(f"\\subsection*{{{NAME[label]}}}\n\n{{\\footnotesize\\ttfamily\\sloppy\\noindent {q}\\par}}\n")
     return "\n".join(out)
 
 
@@ -463,6 +536,12 @@ def main() -> int:
     s = t.rindex("\\begin{longtable}", 0, lab)
     e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
     t = t[:s] + terms_table(blocks) + t[e:]
+
+    if "\\label{tab:sources}" in t:
+        lab = t.index("\\label{tab:sources}")
+        s = t.rindex("\\begin{longtable}", 0, lab)
+        e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
+        t = t[:s] + sources_table_both(blocks) + t[e:]
 
     for variant, tier in TIERS:
         label = f"\\label{{tab:sources_{tier}}}"

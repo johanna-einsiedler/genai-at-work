@@ -31,8 +31,8 @@ if __package__ in (None, ""):
 from .common import ALL_CRITERIA, CRITERIA, SCREEN, TIERS, load_pool, read_csv  # noqa: E402
 from .metalens_preset import HELP  # noqa: E402  (short label + help per criterion)
 
-TIER_LABEL = {"T1": "T1 — experiments on work performance", "T2": "T2 — exposure measures",
-              "T3": "T3 — labour-market measurement"}
+TIER_LABEL = {"T1": "Work experiments", "T2": "Exposure measures (curated by hand; not labelled)",
+              "T3": "Labour market effects"}
 
 TEMPLATE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
