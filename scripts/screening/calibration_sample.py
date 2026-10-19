@@ -18,8 +18,10 @@ coders see the same mix; DOUBLE papers, an equal number per coder pair and sprea
 the strata, get a second coder who labels independently. With N = 150 and DOUBLE = 30,
 each coder labels 50 papers as primary and 10 as second coder.
 
-Writes search/fulltext/calibration_T1.csv and, for the sample and reserve papers without
-a PDF, search/screening/zotero/T1_calibration_T1_missing_pdf.bib (via export_bibtex).
+Writes search/fulltext/calibration_T1.csv and three download lists (via export_bibtex), in
+search/screening/zotero/: T1_calibration_sample_missing_pdf.bib (download first),
+T1_calibration_reserve_missing_pdf.bib, and T1_t1_kept_missing_pdf.bib (every other kept T1
+record without a PDF). --status refreshes all three after new PDFs arrive.
 """
 
 import argparse
@@ -96,14 +98,29 @@ def draw():
     return rows
 
 
-def write_missing_bib(rows):
-    miss = [r["record_id"] for r in rows if not r["pdf"]]
-    ids = ROOT / "search" / "screening" / "zotero" / "calibration_T1_missing_pdf.txt"
-    ids.parent.mkdir(parents=True, exist_ok=True)
-    ids.write_text("\n".join(miss) + "\n")
-    subprocess.run([sys.executable, "-m", "scripts.screening.export_bibtex", "--ids", str(ids)], cwd=ROOT,
+def _bib(ids, stem):
+    path = ROOT / "search" / "screening" / "zotero" / f"{stem}.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(ids) + "\n")
+    subprocess.run([sys.executable, "-m", "scripts.screening.export_bibtex", "--ids", str(path)], cwd=ROOT,
                    check=True, stdout=subprocess.DEVNULL)
-    return len(miss)
+    return f"search/screening/zotero/T1_{stem}.bib"
+
+
+def write_missing_bib(rows):
+    """Three download lists: the calibration sample first, its reserve, then every other kept
+    T1 record still without a PDF (the general list, without the calibration papers)."""
+    sample = [r["record_id"] for r in rows if r["role"] == "sample" and not r["pdf"]]
+    reserve = [r["record_id"] for r in rows if r["role"] == "reserve" and not r["pdf"]]
+    cal = {r["record_id"] for r in rows if r["role"] == "sample"}
+    miss_csv = ROOT / "search" / "fulltext" / "missing_pdf.csv"
+    rest = [r["rid"] for r in csv.DictReader(miss_csv.open()) if r["rid"] not in cal] if miss_csv.exists() else []
+    old = ROOT / "search" / "screening" / "zotero" / "T1_calibration_T1_missing_pdf.bib"
+    old.unlink(missing_ok=True)
+    (ROOT / "search" / "screening" / "zotero" / "calibration_T1_missing_pdf.txt").unlink(missing_ok=True)
+    return {"calibration sample": (len(sample), _bib(sample, "calibration_sample_missing_pdf")),
+            "calibration reserve": (len(reserve), _bib(reserve, "calibration_reserve_missing_pdf")),
+            "all other kept T1 records": (len(rest), _bib(rest, "t1_kept_missing_pdf"))}
 
 
 def status(rows):
@@ -130,12 +147,12 @@ def main() -> int:
         if not a.status:
             print(f"{OUT.relative_to(ROOT)} exists: the sample is drawn once and never redrawn")
         status(rows)
-        n = write_missing_bib(rows)
         with OUT.open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=COLS)
             w.writeheader()
             w.writerows(rows)
-        print(f"still without PDF: {n} -> search/screening/zotero/T1_calibration_T1_missing_pdf.bib")
+        for what, (n, path) in write_missing_bib(rows).items():
+            print(f"to download, {what}: {n} -> {path}")
         return 0
     rows = draw()
     with OUT.open("w", newline="") as f:
@@ -145,8 +162,8 @@ def main() -> int:
     print(f"drew {N} + {RESERVE} reserve from {len(population())} kept T1 records (seed {SEED}) -> "
           f"{OUT.relative_to(ROOT)}")
     status(rows)
-    n = write_missing_bib(rows)
-    print(f"without PDF: {n} -> search/screening/zotero/T1_calibration_T1_missing_pdf.bib")
+    for what, (n, path) in write_missing_bib(rows).items():
+        print(f"to download, {what}: {n} -> {path}")
     return 0
 
 

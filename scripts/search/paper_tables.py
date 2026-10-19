@@ -104,6 +104,49 @@ def _date_range(a, b):
     return f"{_long_date(a)} to {_long_date(b)}"
 
 
+def _found(variant):
+    """Records each source returned for one tier (latest result file per source), summed."""
+    total = 0
+    for _, rows in SOURCES:
+        for _, _, keys in rows:
+            for k in keys:
+                fs = glob.glob(str(RESULTS / f"{k}_{variant}_*.json"))
+                if fs:
+                    d = json.load(open(max(fs, key=os.path.getmtime)))
+                    total += len(d["records"]) + len(d.get("unverified", []))
+    return total
+
+
+def pool_table(label="tab:pool_all"):
+    """Totals once the three tier searches are merged into one de-duplicated pool."""
+    rd = lambda name: [json.loads(l) for l in (POOL / name).open()] if (POOL / name).exists() else []
+    pool, dropped = rd("pool.jsonl"), rd("pool_dropped.jsonl")
+    excluded, na = rd("pool_excluded.jsonl"), rd("pool_no_abstract.jsonl")
+    tiers = ("T1", "T2", "T3")
+    found = {tier: _found(f"{tier}.primary") for tier in tiers}
+    filled = sum(1 for p in pool + excluded if p.get("abstract_source") not in ("search", None)) + len(dropped)
+    rows = [("All tier searches, before de-duplication", sum(found.values())),
+            ("Unique records", len(pool) + len(dropped) + len(excluded) + len(na)),
+            ("\\quad missing abstracts filled in", filled),
+            ("\\quad removed: failed the search terms once the abstract was filled in", len(dropped)),
+            ("\\quad set aside: no abstract retrievable", len(na)),
+            ("Records for screening", len(pool) + len(excluded)),
+            ("\\quad of which in a journal on the predatory-journal list (flagged)",
+             sum(1 for p in pool if p.get("predatory_list")) + len(excluded))]
+    rows += [(f"\\quad retrieved by the {tier} search", sum(1 for p in pool if tier in p["retrieved_by"]))
+             for tier in tiers]
+    rows.append(("\\quad retrieved by more than one tier search", sum(1 for p in pool if len(p["retrieved_by"]) > 1)))
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{10.4cm}r@{}}\n"
+            "\\caption{The pool for screening: the three tier searches of "
+            "Tables~\\ref{tab:sources_T1}--\\ref{tab:sources_T3} merged and de-duplicated on DOI, arXiv "
+            "identifier and normalised title. A record retrieved by several tier searches is counted "
+            f"once.}}\\label{{{label}}}\\\\\n"
+            "\\toprule\n & Records \\\\\n\\midrule\n\\endfirsthead\n"
+            "\\toprule\n & Records \\\\\n\\midrule\n\\endhead\n"
+            + "\n".join(f"{name} & {_num(v)} \\\\" for name, v in rows)
+            + "\n\\bottomrule\n\\end{longtable}")
+
+
 def sources_table(blocks, variant="T1.primary", label="tab:sources"):
     """Per-source counts for one tier, from the latest result files and the pool."""
     tier = variant.split(".")[0]
@@ -433,6 +476,11 @@ def main() -> int:
         e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
         t = t[:s] + sources_table(blocks, variant, f"tab:sources_{tier}") + t[e:]
 
+    if "\\label{tab:pool_all}" in t:
+        lab = t.index("\\label{tab:pool_all}")
+        s = t.rindex("\\begin{longtable}", 0, lab)
+        e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
+        t = t[:s] + pool_table() + t[e:]
     if "\\label{tab:taxonomy}" in t and TAXONOMY.exists():
         lab = t.index("\\label{tab:taxonomy}")
         s = t.rindex("\\begin{longtable}", 0, lab)
