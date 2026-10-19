@@ -478,7 +478,9 @@ def t1_test_table(version="t1v0", model="gemini-3.1-pro-preview", effort="defaul
     ref, sample = load_reference(), load_sample()
     prompt = load_prompt(version)
     dec = load_decisions(run_dir(prompt, model, effort))
-    test = {rid: r for rid, r in ref.items() if sample.get(rid, {}).get("split") == "test" and "T1" in row_tiers(r)}
+    # all labelled records: the prompt is the criteria text as written, so no labelled record
+    # was used to change it (the tuning split only tested rewrites that were not adopted)
+    test = {rid: r for rid, r in ref.items() if sample.get(rid, {}).get("stratum") == "T1" and "T1" in row_tiers(r)}
     m = metrics(dec, test, sample, ["T1"])
     body = ["\\multicolumn{5}{@{}l}{\\emph{Per criterion (cells the coders assessed)}} \\\\"]
     for c in CRITERIA["T1"]:
@@ -502,7 +504,8 @@ def t1_test_table(version="t1v0", model="gemini-3.1-pro-preview", effort="defaul
              f"\\quad criterion cells answered identically in all runs & & {m['run_to_run']['unanimous_share']:.2f} & & \\\\"]
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{7.2cm}rrrr@{}}\n"
             f"\\caption{{The {NAME['T1']} prompt ({esc(version)}, Gemini 3.1 Pro, 5 runs per abstract, unanimity "
-            f"aggregation) scored once on the {NAME['T1']} test split of the labelled sample. Per criterion: agreement and "
+            f"aggregation) scored on all labelled {NAME['T1']} records; the prompt is the criteria text as written, "
+            "so no labelled record was used to change it. Per criterion: agreement and "
             "Cohen's $\\kappa$ with the adjudicated reference labels over the cells the coders assessed, and the "
             "number of reference \\emph{true} cells answered \\emph{false} (a lost paper if it decides the "
             "tier). Decision level: each record is kept for full text screening (all criteria true, or some unclear) "
