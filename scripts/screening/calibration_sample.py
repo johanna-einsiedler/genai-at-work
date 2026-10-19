@@ -123,6 +123,79 @@ def write_missing_bib(rows):
             "all other kept T1 records": (len(rest), _bib(rest, "t1_kept_missing_pdf"))}
 
 
+
+WORKLIST = ROOT / "search" / "screening" / "zotero" / "calibration_pdf_worklist.html"
+
+
+def page_link(r):
+    d = (r.get("doi") or "").lower()
+    if d.startswith("10.2139/ssrn."):
+        return f"https://papers.ssrn.com/sol3/papers.cfm?abstract_id={d.split('ssrn.')[1]}"
+    if d.startswith("10.48550/arxiv."):
+        return f"https://arxiv.org/abs/{d.split('arxiv.')[1]}"
+    return r.get("link") or ""
+
+
+def write_worklist(rows):
+    """Click-through page for the calibration papers still without a PDF: sample first, then
+    the reserve (only needed when a sample paper cannot be obtained)."""
+    import html
+    def tr(r):
+        who = r["primary"] + (f" + {r['second']}" if r.get("second") else "")
+        pre = (r.get("doi") or "").split("/")[0] or "no DOI"
+        return (f'<tr data-rid="{r["record_id"]}"><td><input type="checkbox" class="done" title="saved"></td>'
+                f'<td><input type="checkbox" class="gone" title="cannot be obtained anywhere"></td>'
+                f'<td>{r["order"]}</td><td>{html.escape(who)}</td><td>{html.escape(pre)}</td>'
+                f'<td><a href="{html.escape(page_link(r))}" target="_blank" rel="noopener">{html.escape(r["title"][:120])}</a></td>'
+                f'<td class="rid"><button class="cp" title="copy record id">{r["record_id"]}</button></td></tr>')
+    sample = [r for r in rows if r["role"] == "sample" and not int(r["pdf"])]
+    reserve = [r for r in rows if r["role"] == "reserve" and not int(r["pdf"])]
+    head = ("<tr><th>saved</th><th>unobtainable</th><th>order</th><th>coders</th><th>DOI prefix</th>"
+            "<th>paper</th><th>record</th></tr>")
+    page = f"""<!doctype html><html><head><meta charset="utf-8"><title>Calibration PDFs</title>
+<style>body{{font:14px/1.4 system-ui,sans-serif;margin:24px;max-width:1150px}} table{{border-collapse:collapse;width:100%;margin-bottom:18px}}
+td,th{{padding:4px 8px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}} tr.ok{{opacity:.4}} tr.no{{background:#fde8e8}}
+.rid button{{font:12px ui-monospace,Menlo,monospace;color:#555;background:#f3f3f3;border:1px solid #ddd;border-radius:4px;cursor:pointer}}
+.bar{{position:sticky;top:0;background:#fff;padding:8px 0;border-bottom:2px solid #333;margin-bottom:12px;z-index:2}} button{{margin-right:8px}}
+h2{{font-size:16px;margin:18px 0 6px}} .note{{color:#444;margin:6px 0 0}}</style></head><body>
+<div class="bar"><b>Calibration sample: {len(sample)} papers without a PDF</b> &middot; <span id="count"></span>
+<button id="next">Open next 5 unticked</button> <label><input type="checkbox" id="hide"> hide ticked</label>
+<button id="exp">Export unobtainable list</button>
+<p class="note">For each paper: open it, save it with the Zotero Connector (<kbd>Cmd/Ctrl+Shift+S</kbd>) and check that
+Zotero stored the PDF, not only a snapshot (otherwise download the PDF and drag it onto the item); then tick <i>saved</i>.
+Tick <i>unobtainable</i> only if no copy exists anywhere you can reach: the next reserve paper then takes its place.
+Ticks stay in this browser. When done, run <code>python3 -m scripts.screening.zotero_library</code> and
+<code>python3 -m scripts.screening.calibration_sample --status</code>: papers with a PDF drop off this page.</p></div>
+<h2>Sample ({len(sample)}), in labelling order</h2>
+<table><thead>{head}</thead><tbody>{"".join(tr(r) for r in sample)}</tbody></table>
+<h2>Reserve ({len(reserve)}): only when a sample paper is unobtainable, in this order</h2>
+<table><thead>{head}</thead><tbody>{"".join(tr(r) for r in reserve)}</tbody></table>
+<script>
+const K='calibration_pdfs_done', G='calibration_pdfs_gone';
+let done=new Set(JSON.parse(localStorage.getItem(K)||'[]')), gone=new Set(JSON.parse(localStorage.getItem(G)||'[]'));
+const trs=[...document.querySelectorAll('tbody tr')];
+function save(){{ localStorage.setItem(K,JSON.stringify([...done])); localStorage.setItem(G,JSON.stringify([...gone])); }}
+function paint(){{ for(const tr of trs){{ const id=tr.dataset.rid, ok=done.has(id), no=gone.has(id);
+  tr.classList.toggle('ok',ok); tr.classList.toggle('no',no); tr.querySelector('.done').checked=ok; tr.querySelector('.gone').checked=no;
+  tr.style.display=((ok||no)&&document.getElementById('hide').checked)?'none':''; }}
+  const s=trs.slice(0,{len(sample)}); document.getElementById('count').textContent=
+  s.filter(t=>done.has(t.dataset.rid)).length+' saved, '+s.filter(t=>gone.has(t.dataset.rid)).length+' unobtainable, '+
+  s.filter(t=>!done.has(t.dataset.rid)&&!gone.has(t.dataset.rid)).length+' to go'; }}
+for(const tr of trs){{ const id=tr.dataset.rid;
+  tr.querySelector('.done').addEventListener('change',e=>{{ e.target.checked?done.add(id):done.delete(id); save(); paint(); }});
+  tr.querySelector('.gone').addEventListener('change',e=>{{ e.target.checked?gone.add(id):gone.delete(id); save(); paint(); }});
+  tr.querySelector('.cp').addEventListener('click',()=>navigator.clipboard&&navigator.clipboard.writeText(id)); }}
+document.getElementById('hide').addEventListener('change',paint);
+document.getElementById('next').addEventListener('click',()=>{{ let n=0; for(const tr of trs){{ if(n>=5) break;
+  const id=tr.dataset.rid; if(!done.has(id)&&!gone.has(id)&&tr.style.display!=='none'){{ window.open(tr.querySelector('a').href,'_blank'); n++; }} }} }});
+document.getElementById('exp').addEventListener('click',()=>{{ const b=new Blob([[...gone].join('\\n')+'\\n'],{{type:'text/plain'}});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='calibration_unobtainable.txt'; a.click(); }});
+paint();
+</script></body></html>"""
+    WORKLIST.write_text(page, encoding="utf-8")
+    return len(sample), len(reserve)
+
+
 def status(rows):
     for r in rows:
         r["pdf"] = int((PDF / f"{r['record_id']}.pdf").exists())
@@ -153,6 +226,8 @@ def main() -> int:
             w.writerows(rows)
         for what, (n, path) in write_missing_bib(rows).items():
             print(f"to download, {what}: {n} -> {path}")
+        ns, nr = write_worklist(rows)
+        print(f"click-through page ({ns} sample, {nr} reserve): {WORKLIST.relative_to(ROOT)}")
         return 0
     rows = draw()
     with OUT.open("w", newline="") as f:
