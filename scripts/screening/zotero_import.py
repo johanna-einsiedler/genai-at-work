@@ -84,6 +84,8 @@ def read_export(path):
     rows = []
     for rec, raw in zip(parse_ris(text), chunks):
         kws = re.findall(r"^KW  - (.*)$", raw, re.M)
+        # the rid may also sit in a note ("N1  - <p>rid:...</p>") when the tag was not kept
+        kws += [f"rid:{m}" for m in re.findall(r"rid:([0-9a-f]{12})", "\n".join(re.findall(r"^N1  - (.*)$", raw, re.M)))]
         urls = re.findall(r"^(?:UR|L1|L2)  - (.*)$", raw, re.M)
         rows.append({"Key": "", "Title": rec.get("title") or "", "DOI": rec.get("doi") or "",
                      "Url": rec.get("url") or (urls[0] if urls else ""),
@@ -205,7 +207,15 @@ def main() -> int:
     if not a.csv and not a.scan:
         ap.error("give --csv <zotero export> or --scan")
     if a.abstracts:
-        return import_abstracts(a.csv, load_pool(a.pool))
+        # records set aside for want of an abstract are exactly the ones this fills
+        pool = load_pool(a.pool)
+        na = SCREEN / "pool_no_abstract.jsonl"
+        if na.exists() and not a.pool:
+            import json
+            for line in na.open():
+                e = json.loads(line)
+                pool.setdefault(e["record_id"], e)
+        return import_abstracts(a.csv, pool)
     PDF.mkdir(parents=True, exist_ok=True)
     TXT.mkdir(parents=True, exist_ok=True)
     pool = load_pool(a.pool)
