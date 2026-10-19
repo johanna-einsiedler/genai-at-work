@@ -360,7 +360,7 @@ def call(client, system, user, schema, max_tokens=32768, tries=6):
         except Exception as e:
             msg = str(e)
             if attempt == tries - 1 or not any(x in msg for x in (
-                    "429", "499", "500", "503", "CANCELLED", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "timed out", "Deadline")):
+                    "429", "499", "500", "503", "CANCELLED", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "timed out", "Deadline", "nodename", "Connection", "Errno")):
                 raise RuntimeError(f"api:{msg[:200]}")
             time.sleep(min(60, 5 * 2 ** attempt))
     raise RuntimeError("api:gave_up")
