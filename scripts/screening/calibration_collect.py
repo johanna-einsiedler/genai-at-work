@@ -11,8 +11,8 @@ the coder pressed "verify" (or "flag") on it; the newest export of a coder wins.
 
 Writes search/fulltext/calibration_labels.csv, one row per (paper, coder): the coder's value
 for each criterion next to the model's call, the overturn reasons, the sample size, notes,
-and the paper-level label (include when all four criteria are true, exclude when any is
-false, unclear otherwise). Prints progress per coder, how often the coders changed the
+and the paper-level label (include when all four criteria are true, exclude otherwise;
+the coders answer true or false only). Prints progress per coder, how often the coders changed the
 model's call and why, and agreement on the double-coded papers.
 """
 
@@ -41,7 +41,7 @@ def model_calls():
         for line in (FULL / "fulltext_scores.jsonl").open():
             r = json.loads(line)
             if r.get("status") == "done":
-                out[r["record_id"]] = {c: ("true" if r["judge"][c] >= 0.6 else "false" if r["judge"][c] <= 0.4 else "unclear")
+                out[r["record_id"]] = {c: ("true" if r["judge"][c] >= 0.5 else "false")
                                        for c in CRITS} | {"score": r["score"], "flagged": int(r["human_review"])}
     return out
 

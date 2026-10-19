@@ -6,7 +6,7 @@
 Writes two things:
 
 1. The preset `genai-work-fulltext-t1` (search/screening/metalens_preset/, format 2):
-   one card per paper with the four T1 criteria (true / false / unclear), per
+   one card per paper with the four T1 criteria (true / false), per
    criterion a field recording why the reviewer changed the model's call
    (evidence_missing / quote_unsupported), the sample size, the model's score and
    the reason the paper was flagged, and a notes field. Install it as the other
@@ -16,7 +16,7 @@ Writes two things:
    search/fulltext/metalens/import/ (<record_id>.json + <record_id>.pdf). Drop the
    files on Metalens's Import page and choose the preset under "Review as". Each
    criterion is prefilled with the model's call (true when the judge's mean
-   probability is at least 0.6, false at most 0.4, unclear between); its confidence
+   probability is at least 0.5, false otherwise; there is no "unclear"); its confidence
    is the judge's certainty (high when the probability is at least 0.9 or at most 0.1,
    medium at 0.7 / 0.3, low otherwise), with the probabilities, the extractor's reason
    and any quote that failed the check in the notes; every verified quote is an
@@ -47,7 +47,7 @@ PRESET_ID = "genai-work-fulltext-t1"
 PRESET_DIR = ROOT / "search" / "screening" / "metalens_preset"
 IMPORT = FULLTEXT / "metalens" / "import"
 PDF = FULLTEXT / "pdf"
-TRI = ["true", "false", "unclear"]
+TRI = ["true", "false"]          # no "unclear": a paper that does not report it does not meet it
 OVERTURN = ["none", "evidence_missing", "quote_unsupported"]
 
 
@@ -56,7 +56,9 @@ def build_spec():
     for c in CRITS:
         label, help_ = HELP[c]
         fields.append({"name": c, "type": "enum", "required": True, "label": label,
-                       "help": help_ + ". Prefilled with the model's call; set your own judgement from the paper.",
+                       "help": help_ + ". Prefilled with the model's call; set your own judgement from the paper. "
+                               "When the paper does not report what the criterion needs, choose false and say so in "
+                               "the notes.",
                        "options": TRI, "evidence": "value", "confidence": c})
     for c in CRITS:
         fields.append({"name": f"{c}_overturn", "type": "enum", "label": f"{HELP[c][0]}: why changed",
@@ -110,7 +112,7 @@ def build_spec():
 
 
 def call(p):
-    return "true" if p >= 0.6 else "false" if p <= 0.4 else "unclear"
+    return "true" if p >= 0.5 else "false"
 
 
 def level(p):

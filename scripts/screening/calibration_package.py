@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
 """Package the full-text calibration round for Metalens: one folder and one zip per coder.
 
+With --test N, a separate trial package instead: N scored papers that are NOT in the
+calibration sample (nor its reserve), chosen to show every situation a coder meets (clear
+includes, clear excludes, a middling score, a paper that did not converge, one with a quote
+that could not be found), so the set-up and the labelling can be tried without touching the
+calibration papers.
+
     python3 -m scripts.screening.calibration_package
+    python3 -m scripts.screening.calibration_package --test 10    # a trial set outside the sample
 
 Each coder gets, under search/fulltext/metalens/calibration/<coder>/: papers/ (the import
 file and the PDF of every calibration paper the coder labels, primary or second), the preset
@@ -51,8 +58,9 @@ model's reading prefilled:
 
 Then:
 
-1. **Set every criterion to your own judgement from the paper**: true, false, or unclear
-   only if the paper really does not settle it. A paper is included when all four are true.
+1. **Set every criterion to your own judgement from the paper**: true or false. There is no
+   "unclear": when the paper does not report what a criterion needs, choose false and say so
+   under *Reviewer notes*. A paper is included when all four are true.
 2. **Look for missing evidence.** When the model says a criterion is not met, check the
    methods and design sections yourself: the passage it quotes for "not met" shows what the
    paper does instead, but the model may have missed the deciding passage.
@@ -70,7 +78,63 @@ labels are attributed to you; a later export replaces an earlier one.
 """
 
 
+TEST_NOTE = """> **Trial run.** These {n} papers are not part of the calibration sample. Use a separate
+> dataset (for example *calibration test*), try the whole workflow, and delete the dataset
+> afterwards; the labels are not used.
+
+"""
+
+
+def test_package(n, seed=20261020):
+    import json
+    import random
+    drawn = {r["record_id"] for r in csv.DictReader((ROOT / "search" / "fulltext" / "calibration_T1.csv").open())}
+    res = [json.loads(l) for l in (ROOT / "search" / "fulltext" / "fulltext_scores.jsonl").open()]
+    res = [r for r in res if r.get("status") == "done" and r["record_id"] not in drawn
+           and (IMPORT / f"{r['record_id']}.json").exists() and "title not found" not in r["human_review_why"]]
+    rng = random.Random(seed)
+    groups = [("clear include", lambda r: r["score"] >= 0.9 and not r["human_review"], 4),
+              ("clear exclude", lambda r: r["score"] < 0.1 and not r["human_review"], 3),
+              ("middling score", lambda r: 0.1 <= r["score"] < 0.9 and not r["human_review"], 1),
+              ("did not converge", lambda r: not r["converged"], 1),
+              ("quote not found", lambda r: r["quotes_failed"] > 0 and r["converged"], 1)]
+    pick = []
+    for name, f, k in groups:
+        cand = sorted([r for r in res if f(r) and r["record_id"] not in {p["record_id"] for p, _ in pick}],
+                      key=lambda r: r["record_id"])
+        pick += [(r, name) for r in rng.sample(cand, min(k, len(cand)))]
+    pick = pick[:n]
+    d = BASE / "test"
+    if d.exists():
+        shutil.rmtree(d)
+    (d / "papers").mkdir(parents=True)
+    pool = {json.loads(l)["record_id"]: json.loads(l) for l in (ROOT / "search" / "screening" / "T1_pool.jsonl").open()}
+    with (d / "checklist.csv").open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["order", "record_id", "why_chosen", "model_score", "title"])
+        for i, (r, name) in enumerate(pick, 1):
+            for ext in ("json", "pdf"):
+                shutil.copyfile(IMPORT / f"{r['record_id']}.{ext}", d / "papers" / f"{r['record_id']}.{ext}")
+            w.writerow([i, r["record_id"], name, f"{r['score']:.2f}", pool[r["record_id"]]["title"]])
+    shutil.copyfile(PRESET, d / PRESET.name)
+    guide = GUIDE.format(coder="test", n=len(pick), n_primary=len(pick), n_second=0)
+    guide = guide.replace("# Full-text calibration: test\n", "# Full-text calibration: trial run\n\n" + TEST_NOTE.format(n=len(pick)))
+    guide = guide.replace("**calibration test**", "**calibration test**")
+    (d / "README.md").write_text(guide)
+    z = BASE / "calibration_test.zip"
+    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(d.rglob("*")):
+            if f.is_file():
+                zf.write(f, f.relative_to(BASE))
+    for r, name in pick:
+        print(f"   {name:<17} score {r['score']:.2f}  {pool[r['record_id']]['title'][:70]}")
+    print(f"trial package: {len(pick)} papers -> {z.relative_to(ROOT)} ({z.stat().st_size // 1_000_000} MB)")
+    return 0
+
+
 def main() -> int:
+    if len(sys.argv) > 2 and sys.argv[1] == "--test":
+        return test_package(int(sys.argv[2]))
     rows = [r for r in csv.DictReader((ROOT / "search" / "fulltext" / "calibration_T1.csv").open())
             if r["role"] == "sample"]
     missing = [r["record_id"] for r in rows if not (IMPORT / f"{r['record_id']}.json").exists()]
