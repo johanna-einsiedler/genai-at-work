@@ -450,6 +450,18 @@ def screen(records, prompt, runs=5, model=MODEL, effort="low", max_tokens=4000, 
            yes=True, estimate_only=False, log=print):
     """Run what is missing for `records` under `prompt`; returns the Store."""
     store = Store(prompt, "mock" if mock else model, effort)
+    rescreen = SCREEN / "rescreen.csv"              # written by build_pool: abstracts that changed since the last build
+    if rescreen.exists():
+        again = {l.strip() for l in rescreen.read_text().splitlines()[1:] if l.strip()}
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M")
+        moved = 0
+        for r in records:
+            p = store.path(r["record_id"])
+            if r["record_id"] in again and p.exists():
+                p.rename(p.with_name(f"{p.stem}.{stamp}.old"))
+                moved += 1
+        if moved:
+            log(f"{moved:,} records whose abstract changed are screened again (earlier runs kept as .{stamp}.old)")
     todo = [(r, k) for r in records for k in range(1, runs + 1)
             if k not in store.done(r["record_id"], retry_errors)]
     log(f"{len(records):,} records, {len(todo):,} runs still to do "

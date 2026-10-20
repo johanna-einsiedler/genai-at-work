@@ -60,6 +60,8 @@ def main() -> int:
     # abstracts: the pool, plus labelled records no longer in it
     rows = []
     ids = list(pool) + [r["record_id"] for r in batch1 if r["record_id"] not in pool]
+    for sheet in ("audit_excludes.csv", "audit_decoys.csv"):      # the follow-up records, whatever the pool does later
+        ids += [r["record_id"] for r in read_csv(ARCHIVE / "queues" / sheet) if r["record_id"] not in ids]
     for rid in ids:
         e = pool.get(rid) or dropped.get(rid) or {}
         s = sample.get(rid, {})

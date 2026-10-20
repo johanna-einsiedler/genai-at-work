@@ -423,6 +423,11 @@ def main() -> int:
     merged = bool(a.variants)
     tiers = [v.split(".")[0] for v in variants]
     OUT.mkdir(parents=True, exist_ok=True)
+    prior_abstract = {}                      # abstracts of the last build, to spot records to screen again
+    if (OUT / "pool.jsonl").exists():
+        for line in (OUT / "pool.jsonl").open(encoding="utf-8"):
+            e = json.loads(line)
+            prior_abstract[e["record_id"]] = e.get("abstract") or ""
 
     # 1. load, 2. de-duplicate (across tiers too)
     rows = load_rows(variants)
@@ -537,6 +542,20 @@ def main() -> int:
         e["predatory_list"] = next((listed[n] for n in map(norm_journal, e["venues"])
                                     if n in listed and not other_venue(e, n)), None) if listed else None
 
+    # 5b. paper identity (identity.py): versions of one paper under different titles or DOIs are
+    # merged, records that share only a generic title stay apart, borderline pairs go to a human
+    from .identity import RESCREEN_BELOW, jaccard, link, prefer_ids, tokens, write_review
+    kept, duplicates, review, _counts = link(kept, prefer_ids())
+    for d in duplicates:
+        d["exclude_reason"] = d["drop_reason"]
+    dropped.extend(duplicates)
+    write_review(review)
+    # a record carried over from the last build whose abstract changed is screened again
+    changed = [e["record_id"] for e in kept
+               if prior_abstract.get(e["record_id"]) and e.get("abstract")
+               and jaccard(tokens(prior_abstract[e["record_id"]]), tokens(e["abstract"])) < RESCREEN_BELOW]
+    (OUT / "rescreen.csv").write_text("record_id\n" + "".join(r + "\n" for r in sorted(changed)))
+
     # 6. not retrievable: no abstract after every route; set aside, not screened from the title
     unretrievable = []
     if a.drop_no_abstract:
@@ -578,6 +597,8 @@ def main() -> int:
     print(f"   dropped after abstract backfill (failed the exact filter): {len(dropped):,} papers"
           + (f"; dropped from one tier only: "
              f"{sum(1 for e in kept if e['dropped_tiers']):,}" if merged else ""))
+    print(f"   merged as versions of one paper (identity.py): {len(duplicates):,}; pairs for a human: {len(review)} "
+          f"-> identity_review.csv; abstracts changed since the last build, to screen again: {len(changed)} -> rescreen.csv")
     print(f"   flagged and kept, journal on the predatory-journal list: "
           f"{sum(1 for e in kept if e.get('predatory_list')):,}"
           + ("" if listed else f"   (no list at {PREDATORY.relative_to(ROOT)}; step skipped)"))
