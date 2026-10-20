@@ -5,11 +5,12 @@
 
 Writes two things:
 
-1. The preset `genai-work-fulltext-t1` (search/screening/metalens_preset/, format 2):
-   one card per paper with the four T1 criteria (true / false), per
-   criterion a field recording why the reviewer changed the model's call
-   (evidence_missing / quote_unsupported), the sample size, the model's score and
-   the reason the paper was flagged, and a notes field. Install it as the other
+1. The preset `genai-work-fulltext-t1` (search/screening/metalens_preset/, format 2, version 2):
+   one card per paper; for each of the four T1 criteria, in this order, the call (true /
+   false), the model's reasoning, the supporting passages, the contradictory passages, and
+   a field recording why the reviewer changed the call (evidence_missing /
+   quote_unsupported); then the sample size, a notes field, and on a second tab the model's
+   score and the reason the paper was flagged. Install it as the other
    presets: copy the two files into Metalens's preset directory.
 
 2. One import file per scored paper, paired with its PDF by file name, under
@@ -49,6 +50,7 @@ IMPORT = FULLTEXT / "metalens" / "import"
 PDF = FULLTEXT / "pdf"
 TRI = ["true", "false"]          # no "unclear": a paper that does not report it does not meet it
 OVERTURN = ["none", "evidence_missing", "quote_unsupported"]
+SIDE = {"supporting": "supporting", "questioning": "contradictory", "sample size": "sample size"}
 
 
 def build_spec():
@@ -60,7 +62,15 @@ def build_spec():
                                "When the paper does not report what the criterion needs, choose false and say so in "
                                "the notes.",
                        "options": TRI, "evidence": "value", "confidence": c})
-    for c in CRITS:
+        fields.append({"name": f"{c}_reason", "type": "text", "label": f"{HELP[c][0]}: model's reasoning",
+                       "help": "the judge's and the reader's probability that the criterion is met, and the reader's "
+                               "reason; for information", "evidence": "none"})
+        fields.append({"name": f"{c}_support", "type": "text", "label": f"{HELP[c][0]}: supporting evidence",
+                       "help": "passages the model quoted for the criterion being met, verified against the PDF text, "
+                               "with their page; click a quote in the evidence list to see it in the paper", "evidence": "none"})
+        fields.append({"name": f"{c}_contra", "type": "text", "label": f"{HELP[c][0]}: contradictory evidence",
+                       "help": "passages the model quoted against the criterion being met, verified against the PDF "
+                               "text, with their page", "evidence": "none"})
         fields.append({"name": f"{c}_overturn", "type": "enum", "label": f"{HELP[c][0]}: why changed",
                        "help": "only when you change the model's call: evidence_missing when the paper has the "
                                "deciding passage but the model did not quote it; quote_unsupported when a quoted "
@@ -83,7 +93,7 @@ def build_spec():
     groups.append({"id": "n", "label": "Sample size", "scope": "entry",
                    "help": "the analytic number of human participants"})
     return {
-        "format": 2, "id": PRESET_ID, "version": 1,
+        "format": 2, "id": PRESET_ID, "version": 2,
         "meta": {
             "title": "GenAI at work — Work experiments full-text review",
             "tagline": "Check the model's reading of each paper against the four Work experiments criteria; every call "
@@ -103,10 +113,13 @@ def build_spec():
                     "cardinality": "one", "title": "Work experiments full-text screening", "evidence": "none",
                     "fields": fields, "children": []},
         "confidence": {"levels": ["high", "medium", "low"], "notes": True, "groups": groups},
+        # per criterion, in this order: the call, the model's reasoning, the supporting passages, the
+        # contradictory passages, then "why changed"
         "display": {"tabs": [
-            {"id": "criteria", "label": "Criteria", "fields": CRITS + ["t1_n"]},
-            {"id": "changes", "label": "Why changed", "fields": [f"{c}_overturn" for c in CRITS]},
-            {"id": "model", "label": "Model and notes", "fields": ["ft_score", "flagged_because", "review_notes"]}],
+            {"id": "criteria", "label": "Criteria",
+             "fields": [x for c in CRITS for x in (c, f"{c}_reason", f"{c}_support", f"{c}_contra", f"{c}_overturn")]
+                       + ["t1_n", "review_notes"]},
+            {"id": "model", "label": "Model", "fields": ["ft_score", "flagged_because"]}],
             "entries": "cards", "grid_rows": "entries", "triage": "low_confidence_first", "paper_panel": "open"},
     }
 
@@ -141,7 +154,15 @@ def import_file(r, e):
             continue
         seen.add(k)
         evidence.append({"snippet": q["quote"].strip(), "page": actual_page(q["quote"], int(q["page"] or 0), pages),
-                         "source": q["side"], "field": f"screening[0].{q['criterion']}"})
+                         "source": SIDE.get(q["side"], q["side"]), "field": f"screening[0].{q['criterion']}"})
+    def passages(c, side):
+        seen_q, lines = set(), []
+        for q in r["quotes"]:
+            if q["criterion"] != c or q["side"] != side or q["check"] not in FOUND or norm(q["quote"]) in seen_q:
+                continue
+            seen_q.add(norm(q["quote"]))
+            lines.append(f"p. {actual_page(q['quote'], int(q['page'] or 0), pages)}: \u201c{q['quote'].strip()}\u201d")
+        return "\n".join(lines) if lines else "(no passage quoted)"
     conf = {}
     for c in CRITS:
         p, x = r["judge"][c], r["extractor"][c]
@@ -160,6 +181,10 @@ def import_file(r, e):
                          "page": actual_page(r["t1_n_quote"], int(r.get("t1_n_page") or 0), pages),
                          "source": "sample size", "field": "screening[0].t1_n"})
     entry = {**{c: call(r["judge"][c]) for c in CRITS}, **{f"{c}_overturn": "none" for c in CRITS},
+             **{f"{c}_reason": f"judge p = {r['judge'][c]:.2f} (mean of 5 runs), reader p = {r['extractor'][c]:.2f}. "
+                               f"{r['reasons_extractor'].get(c, '')}" for c in CRITS},
+             **{f"{c}_support": passages(c, "supporting") for c in CRITS},
+             **{f"{c}_contra": passages(c, "questioning") for c in CRITS},
              "t1_n": r["t1_n"] if r["t1_n"] >= 0 else None,       # not stated: empty for the reviewer
              "ft_score": f"{r['score']:.3f}", "flagged_because": r["human_review_why"],
              "review_notes": None, "confidence": conf}

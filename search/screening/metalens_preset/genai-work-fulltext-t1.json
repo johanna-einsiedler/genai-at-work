@@ -1,7 +1,7 @@
 {
   "format": 2,
   "id": "genai-work-fulltext-t1",
-  "version": 1,
+  "version": 2,
   "meta": {
     "title": "GenAI at work — Work experiments full-text review",
     "tagline": "Check the model's reading of each paper against the four Work experiments criteria; every call comes with the quoted passages for and against.",
@@ -41,6 +41,39 @@
         "confidence": "t1_ai_treatment"
       },
       {
+        "name": "t1_ai_treatment_reason",
+        "type": "text",
+        "label": "AI as the treatment: model's reasoning",
+        "help": "the judge's and the reader's probability that the criterion is met, and the reader's reason; for information",
+        "evidence": "none"
+      },
+      {
+        "name": "t1_ai_treatment_support",
+        "type": "text",
+        "label": "AI as the treatment: supporting evidence",
+        "help": "passages the model quoted for the criterion being met, verified against the PDF text, with their page; click a quote in the evidence list to see it in the paper",
+        "evidence": "none"
+      },
+      {
+        "name": "t1_ai_treatment_contra",
+        "type": "text",
+        "label": "AI as the treatment: contradictory evidence",
+        "help": "passages the model quoted against the criterion being met, verified against the PDF text, with their page",
+        "evidence": "none"
+      },
+      {
+        "name": "t1_ai_treatment_overturn",
+        "type": "enum",
+        "label": "AI as the treatment: why changed",
+        "help": "only when you change the model's call: evidence_missing when the paper has the deciding passage but the model did not quote it; quote_unsupported when a quoted passage does not support the model's call",
+        "options": [
+          "none",
+          "evidence_missing",
+          "quote_unsupported"
+        ],
+        "evidence": "none"
+      },
+      {
         "name": "t1_work_outcome",
         "type": "enum",
         "required": true,
@@ -54,41 +87,24 @@
         "confidence": "t1_work_outcome"
       },
       {
-        "name": "t1_per_person_team",
-        "type": "enum",
-        "required": true,
-        "label": "Measured per person, team or firm",
-        "help": "the outcome is observed for the individual people, teams or firms doing the task or work; false when it exists only as an aggregate for occupations, industries, markets or countries. Prefilled with the model's call; set your own judgement from the paper. When the paper does not report what the criterion needs, choose false and say so in the notes.",
-        "options": [
-          "true",
-          "false"
-        ],
-        "evidence": "value",
-        "confidence": "t1_per_person_team"
+        "name": "t1_work_outcome_reason",
+        "type": "text",
+        "label": "A work outcome: model's reasoning",
+        "help": "the judge's and the reader's probability that the criterion is met, and the reader's reason; for information",
+        "evidence": "none"
       },
       {
-        "name": "t1_design",
-        "type": "enum",
-        "required": true,
-        "label": "Experimental or quasi-experimental design",
-        "help": "RCT, lab or field experiment, randomized assignment, or a natural or quasi-experiment with a comparison; a single group measured before and after using the AI counts; false for surveys, qualitative, descriptive, reviews, theory. Prefilled with the model's call; set your own judgement from the paper. When the paper does not report what the criterion needs, choose false and say so in the notes.",
-        "options": [
-          "true",
-          "false"
-        ],
-        "evidence": "value",
-        "confidence": "t1_design"
+        "name": "t1_work_outcome_support",
+        "type": "text",
+        "label": "A work outcome: supporting evidence",
+        "help": "passages the model quoted for the criterion being met, verified against the PDF text, with their page; click a quote in the evidence list to see it in the paper",
+        "evidence": "none"
       },
       {
-        "name": "t1_ai_treatment_overturn",
-        "type": "enum",
-        "label": "AI as the treatment: why changed",
-        "help": "only when you change the model's call: evidence_missing when the paper has the deciding passage but the model did not quote it; quote_unsupported when a quoted passage does not support the model's call",
-        "options": [
-          "none",
-          "evidence_missing",
-          "quote_unsupported"
-        ],
+        "name": "t1_work_outcome_contra",
+        "type": "text",
+        "label": "A work outcome: contradictory evidence",
+        "help": "passages the model quoted against the criterion being met, verified against the PDF text, with their page",
         "evidence": "none"
       },
       {
@@ -104,6 +120,40 @@
         "evidence": "none"
       },
       {
+        "name": "t1_per_person_team",
+        "type": "enum",
+        "required": true,
+        "label": "Measured per person, team or firm",
+        "help": "the outcome is observed for the individual people, teams or firms doing the task or work; false when it exists only as an aggregate for occupations, industries, markets or countries. Prefilled with the model's call; set your own judgement from the paper. When the paper does not report what the criterion needs, choose false and say so in the notes.",
+        "options": [
+          "true",
+          "false"
+        ],
+        "evidence": "value",
+        "confidence": "t1_per_person_team"
+      },
+      {
+        "name": "t1_per_person_team_reason",
+        "type": "text",
+        "label": "Measured per person, team or firm: model's reasoning",
+        "help": "the judge's and the reader's probability that the criterion is met, and the reader's reason; for information",
+        "evidence": "none"
+      },
+      {
+        "name": "t1_per_person_team_support",
+        "type": "text",
+        "label": "Measured per person, team or firm: supporting evidence",
+        "help": "passages the model quoted for the criterion being met, verified against the PDF text, with their page; click a quote in the evidence list to see it in the paper",
+        "evidence": "none"
+      },
+      {
+        "name": "t1_per_person_team_contra",
+        "type": "text",
+        "label": "Measured per person, team or firm: contradictory evidence",
+        "help": "passages the model quoted against the criterion being met, verified against the PDF text, with their page",
+        "evidence": "none"
+      },
+      {
         "name": "t1_per_person_team_overturn",
         "type": "enum",
         "label": "Measured per person, team or firm: why changed",
@@ -113,6 +163,40 @@
           "evidence_missing",
           "quote_unsupported"
         ],
+        "evidence": "none"
+      },
+      {
+        "name": "t1_design",
+        "type": "enum",
+        "required": true,
+        "label": "Experimental or quasi-experimental design",
+        "help": "RCT, lab or field experiment, randomized assignment, or a natural or quasi-experiment with a comparison; a single group measured before and after using the AI counts; false for surveys, qualitative, descriptive, reviews, theory. Prefilled with the model's call; set your own judgement from the paper. When the paper does not report what the criterion needs, choose false and say so in the notes.",
+        "options": [
+          "true",
+          "false"
+        ],
+        "evidence": "value",
+        "confidence": "t1_design"
+      },
+      {
+        "name": "t1_design_reason",
+        "type": "text",
+        "label": "Experimental or quasi-experimental design: model's reasoning",
+        "help": "the judge's and the reader's probability that the criterion is met, and the reader's reason; for information",
+        "evidence": "none"
+      },
+      {
+        "name": "t1_design_support",
+        "type": "text",
+        "label": "Experimental or quasi-experimental design: supporting evidence",
+        "help": "passages the model quoted for the criterion being met, verified against the PDF text, with their page; click a quote in the evidence list to see it in the paper",
+        "evidence": "none"
+      },
+      {
+        "name": "t1_design_contra",
+        "type": "text",
+        "label": "Experimental or quasi-experimental design: contradictory evidence",
+        "help": "passages the model quoted against the criterion being met, verified against the PDF text, with their page",
         "evidence": "none"
       },
       {
@@ -206,29 +290,35 @@
         "label": "Criteria",
         "fields": [
           "t1_ai_treatment",
-          "t1_work_outcome",
-          "t1_per_person_team",
-          "t1_design",
-          "t1_n"
-        ]
-      },
-      {
-        "id": "changes",
-        "label": "Why changed",
-        "fields": [
+          "t1_ai_treatment_reason",
+          "t1_ai_treatment_support",
+          "t1_ai_treatment_contra",
           "t1_ai_treatment_overturn",
+          "t1_work_outcome",
+          "t1_work_outcome_reason",
+          "t1_work_outcome_support",
+          "t1_work_outcome_contra",
           "t1_work_outcome_overturn",
+          "t1_per_person_team",
+          "t1_per_person_team_reason",
+          "t1_per_person_team_support",
+          "t1_per_person_team_contra",
           "t1_per_person_team_overturn",
-          "t1_design_overturn"
+          "t1_design",
+          "t1_design_reason",
+          "t1_design_support",
+          "t1_design_contra",
+          "t1_design_overturn",
+          "t1_n",
+          "review_notes"
         ]
       },
       {
         "id": "model",
-        "label": "Model and notes",
+        "label": "Model",
         "fields": [
           "ft_score",
-          "flagged_because",
-          "review_notes"
+          "flagged_because"
         ]
       }
     ],
