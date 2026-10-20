@@ -39,7 +39,8 @@ if __package__ in (None, ""):
     __package__ = "scripts.screening"
 
 from .common import (ALL_CRITERIA, CRITERIA, LABEL_COLS, SCREEN, TIERS, TRI,  # noqa: E402
-                     aggregate, decide, kappa, load_pool, load_reference, load_sample, tier_labelled,
+                     aggregate, decide, kappa, load_pool, load_reference, load_sample, record_labelled,
+                     tier_labelled,
                      mean, read_csv, reference_agg, wilson, write_csv, write_jsonl)
 from .llm_screen import MODEL, request_hash, schema_for  # noqa: E402
 from .prompts import approvals, load_prompt  # noqa: E402
@@ -266,9 +267,13 @@ def pool_decisions(decisions, pool):
     return rows
 
 
-def elusion(found=None):
+def elusion(found=None, tiers=("T1",)):
     """Misses estimated from the audit sheets: elusion rate x number excluded, separately
-    for exclusions judged from an abstract and from a title alone."""
+    for exclusions judged from an abstract and from a title alone. The audit judges the
+    tiers given (the Work experiments criteria by default): a row counts once those tiers are
+    labelled (every criterion set, or one false), and it is relevant when the reference rule
+    would not exclude it on those tiers."""
+    tiers = list(tiers)
     pool = load_pool()
     dec = [json.loads(l) for l in (SCREEN / "decisions.jsonl").open()]
     n_kept = sum(1 for r in dec if r["status"] == "kept")
@@ -277,13 +282,13 @@ def elusion(found=None):
                                  ("audit_title_only", "screened from the title alone", False)):
         sheet = QUEUES / f"{name}.csv"
         rows = [r for r in read_csv(sheet)
-                if all((r.get(c) or "").strip() for c in ALL_CRITERIA)] if sheet.exists() else []
+                if record_labelled(reference_agg(r), tiers)] if sheet.exists() else []
         n_excl = sum(1 for r in dec if r["status"] == "excluded"
                      and bool(pool.get(r["record_id"], {}).get("abstract")) == has_abs)
         if not rows:
             lines.append(f"- exclusions {label}: {n_excl:,}; audit sheet not filled yet")
             continue
-        relevant = sum(1 for r in rows if not decide(reference_agg(r))["excluded"])
+        relevant = sum(1 for r in rows if not decide(reference_agg(r), tiers)["excluded"])
         p, lo, hi = wilson(relevant, len(rows))
         parts.append((p * n_excl, lo * n_excl, hi * n_excl))
         lines += [f"- exclusions {label}: {n_excl:,}; audit {len(rows)} read, {relevant} relevant "

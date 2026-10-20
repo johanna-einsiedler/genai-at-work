@@ -140,7 +140,8 @@ render();
 """
 
 
-def build(coder, assignment, pool, protocol, seed):
+def build(coder, assignment, pool, protocol, seed, only=None):
+    """only: tiers to show (default every tier); a record shows the shown tiers that retrieved it."""
     ids = [r["record_id"] for r in assignment if coder in (r["coder_a"], r["coder_b"])]
     rng = random.Random(f"{seed}|{coder}")
     rng.shuffle(ids)
@@ -151,11 +152,12 @@ def build(coder, assignment, pool, protocol, seed):
             continue
         recs.append({"id": rid, "title": e.get("title") or "", "abstract": e.get("abstract") or "",
                      "link": f"https://doi.org/{e['doi']}" if e.get("doi") else (e.get("url") or ""),
-                     "tiers": "|".join(e.get("retrieved_by") or [])})
+                     "tiers": "|".join(t for t in (e.get("retrieved_by") or []) if not only or t in only)})
+    tiers = [t for t in TIERS if not only or t in only]
     keys = list("1234567890-=")
     data = {"criteria": [{"name": c, "tier": t, "label": HELP[c][0], "help": HELP[c][1]}
-                         for t in TIERS for c in CRITERIA[t]],
-            "tiers": TIERS, "tier_label": TIER_LABEL, "keys": keys[:len(ALL_CRITERIA)],
+                         for t in tiers for c in CRITERIA[t]],
+            "tiers": tiers, "tier_label": TIER_LABEL, "keys": keys[:len(ALL_CRITERIA)],
             "records": recs, "protocol": protocol}
     html = TEMPLATE.replace("__CODER__", coder).replace(
         "__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
