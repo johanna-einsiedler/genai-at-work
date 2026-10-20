@@ -1,0 +1,77 @@
+\section{Abstract screening statistics}\label{app:t1_screening}
+The tables below compare the Work experiments abstract screener with the human labels: the first labelling round (Table~\ref{tab:t1_test}), the follow-up reading of screener exclusions and decoys (Table~\ref{tab:t1_followup}), and the recall estimates these give (Table~\ref{tab:t1_recall}). They are produced by \texttt{compare.py} from the files in \texttt{results/abstract\_screening\_T1}.
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{7.2cm}rrrr@{}}
+\caption{The Work experiments screener (prompt t1v0, Gemini 3.1 Pro, 5 runs per abstract, unanimity aggregation) against the adjudicated labels of the first labelling round (198 records labelled by two coders each). Per criterion: agreement and Cohen's $\kappa$ over the cells the coders assessed (coders stop at the first false), and the number of reference \emph{true} cells the screener answered \emph{false} (a lost paper if it decides the record). Decision level: a record is kept for full text screening (all criteria true, or some unclear) or excluded (a criterion false); ranges in brackets are 95\% Wilson intervals, and $n$ is the number of records each share is taken over.}\label{tab:t1_test}\\
+\toprule
+ & n & agreement & $\kappa$ & true $\to$ false \\
+\midrule
+\endfirsthead
+\toprule
+ & n & agreement & $\kappa$ & true $\to$ false \\
+\midrule
+\endhead
+\multicolumn{5}{@{}l}{\emph{Per criterion (cells the coders assessed)}} \\
+\quad AI as the treatment & 103 & 0.69 & 0.48 & 1/32 \\
+\quad A work outcome & 148 & 0.87 & 0.68 & 1/26 \\
+\quad Measured per person, team or firm & 73 & 0.79 & 0.64 & 0/33 \\
+\quad Experimental or quasi-experimental design & 84 & 0.83 & 0.69 & 0/31 \\
+\multicolumn{5}{@{}l}{\emph{Decision level: keep for full text or exclude}} \\
+\quad same keep-or-exclude decision as the coders & 198 & 0.93 & & \\
+\quad records the coders kept that the screener excludes & 34 & & & 4 \\
+\quad recall: share of the records the coders kept that the screener keeps & 34 & 0.88 [0.73, 0.95] & & \\
+\quad specificity: share of the records the coders excluded that the screener excludes & 164 & 0.94 [0.89, 0.97] & & \\
+\multicolumn{5}{@{}l}{\emph{Stability across the 5 runs}} \\
+\quad criterion cells answered identically in all runs & & 0.90 & & \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{7.2cm}rrrr@{}}
+\caption{The follow-up reading by one author, after the first round: a random sample of the screener's exclusions and, mixed in unmarked, screener keeps whose full text the model later scored highest, so that the reader could not tell exclusions from includes. Labels are those after a consistency review that was blind to the screener's decisions (18 of 180 records changed; the labels before it are in the data). Per criterion: agreement and Cohen's $\kappa$ with the screener over the cells the reader assessed. The one exclusion the reader kept from the abstract was read in full and does not meet the criteria.}\label{tab:t1_followup}\\
+\toprule
+ & n & agreement & $\kappa$ & kept \\
+\midrule
+\endfirsthead
+\toprule
+ & n & agreement & $\kappa$ & kept \\
+\midrule
+\endhead
+\multicolumn{5}{@{}l}{\emph{Random screener exclusions (150 records)}} \\
+\quad AI as the treatment & 57 & 0.91 & 0.72 & \\
+\quad A work outcome & 62 & 0.97 & -0.02 & \\
+\quad Measured per person, team or firm & 1 & 1.00 & 1.00 & \\
+\quad Experimental or quasi-experimental design & 41 & 0.98 & 0.66 & \\
+\quad excluded on the same criterion as the screener & 149 & 0.74 & & \\
+\quad kept by the reader from the abstract & 150 & & & 1 \\
+\quad kept by the reader after reading the full text & 150 & & & 0 \\
+\multicolumn{5}{@{}l}{\emph{Decoys: screener keeps scored $\geq 0.9$ at full text (30 records)}} \\
+\quad AI as the treatment & 26 & 0.88 & 0.37 & \\
+\quad A work outcome & 28 & 0.75 & 0.15 & \\
+\quad Measured per person, team or firm & 25 & 1.00 & 1.00 & \\
+\quad Experimental or quasi-experimental design & 26 & 0.96 & 0.00 & \\
+\quad kept by the reader & 30 & 0.83 [0.66, 0.93] & & \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.9cm}rlr@{}}
+\caption{Recall of the abstract stage for Work experiments. The labelled sample gives recall directly; the elusion rows estimate the relevant records left among the exclusions from the exclusions read (the audit alone, and pooled with the screener's exclusions in the labelled sample, which are a random sample of exclusions too). Ranges in brackets are 95\% Wilson intervals; the last column is the one-sided 95\% Clopper-Pearson bound (an upper bound on the elusion and on the misses, a lower bound on recall). The number of relevant records among the kept is the share of labelled keeps the coders also kept (30 of 40), applied to the pool.}\label{tab:t1_recall}\\
+\toprule
+ & count & estimate [95\% interval] & one-sided bound \\
+\midrule
+\endfirsthead
+\toprule
+ & count & estimate [95\% interval] & one-sided bound \\
+\midrule
+\endhead
+\multicolumn{4}{@{}l}{\emph{Labelled sample (first round)}} \\
+\quad records the coders kept that the screener keeps & 30/34 & 0.88 [0.73, 0.95] & \\
+\quad of the kept records that meet the criteria when read in full & 23/25 & 0.92 [0.75, 0.98] & \\
+\multicolumn{4}{@{}l}{\emph{Elusion: relevant records among the exclusions read}} \\
+\quad audit of the exclusions & 0/150 & 0.000 [0.000, 0.025] & 0.020 \\
+\quad audit and the labelled sample's exclusions, pooled & 4/308 & 0.013 [0.005, 0.033] & 0.029 \\
+\multicolumn{4}{@{}l}{\emph{Implied for the pool (2,816 excluded, 692 kept, 519 relevant among the kept)}} \\
+\quad missed records, audit of the exclusions & 0 & [0, 70] & 56 \\
+\quad recall, audit of the exclusions & 1.00 & [0.88, 1.00] & 0.90 \\
+\quad missed records, audit and the labelled sample's exclusions, pooled & 37 & [14, 93] & 83 \\
+\quad recall, audit and the labelled sample's exclusions, pooled & 0.93 & [0.85, 0.97] & 0.86 \\
+\bottomrule
+\end{longtable}
