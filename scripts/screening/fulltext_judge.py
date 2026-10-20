@@ -560,6 +560,14 @@ def main() -> int:
     if a.ids:
         want = {x.strip() for x in Path(a.ids).read_text().split() if x.strip()}
         recs = [r for r in recs if r["record_id"] in want]
+        # ids asked for explicitly are read whatever the abstract decision was (audit reads,
+        # judgements of excluded records), as long as their text is on disk
+        have = {r["record_id"] for r in recs}
+        by_id = {}
+        for line in (SCREEN / "decisions.jsonl").open():
+            d = json.loads(line)
+            by_id[d["record_id"]] = d
+        recs += [by_id[rid] for rid in sorted(want - have) if rid in by_id and (TXT / f"{rid}.txt").exists()]
     if a.limit:
         recs = recs[:a.limit]
     print(f"kept T1 records with usable text: {len(recs):,}; scanned (no text layer, to a human): "
