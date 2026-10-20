@@ -42,7 +42,7 @@ from .common import (ALL_CRITERIA, CRITERIA, SCREEN, TIERS, TRI, load_pool,  # n
 from .prompts import approvals, load_prompt, prompt_hash  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-MODEL = "claude-opus-5-5"
+MODEL = "gemini-3.1-pro-preview"      # the model every run used; pass --model to change it
 # $ per 1M input / output tokens, for the estimate only. Check against the
 # current price list before a large run; the estimate is printed before any spend.
 PRICE = {"claude-opus-5-5": (5.0, 25.0), "claude-opus-5": (5.0, 25.0),

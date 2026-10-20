@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # Mock runs point this at a scratch directory, like SCREENING_DIR for the abstract stage.
 FULL = Path(os.environ.get("FULLTEXT_DIR") or ROOT / "search" / "fulltext")
 TXT = FULL / "txt"
-MODEL = "claude-opus-5-5"
+MODEL = "gemini-3.1-pro-preview"      # the model every run used; pass --model to change it
 
 OUTPUT_BLOCK = """## Output
 
