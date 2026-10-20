@@ -592,6 +592,15 @@ def main() -> int:
             if done % 10 == 0:
                 print(f"   {done}/{len(recs)} papers", flush=True)
     results += [{"record_id": r, "status": "scanned"} for r in scanned]
+    if a.ids or a.limit:
+        # a partial run: merge into the existing summary instead of replacing it
+        old = {}
+        if (FULLTEXT / "fulltext_scores.jsonl").exists():
+            for line in (FULLTEXT / "fulltext_scores.jsonl").open():
+                r = json.loads(line)
+                old[r["record_id"]] = r
+        old.update({r["record_id"]: r for r in results})
+        results = list(old.values())
     write_summary(results, store_dir)
     ok = [r for r in results if r.get("status") == "done"]
     print(f"done: {len(ok)} papers scored; human review flagged {sum(1 for r in ok if r['human_review'])}; "
