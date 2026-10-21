@@ -297,7 +297,7 @@ def summary_table(s):
         return k, n, p, lo, hi, up, m, mlo, mhi, mup, r, rlo, rhi, rup
     ak, an, ap_, alo, ahi, aup, am, amlo, amhi, amup, ar, arlo, arhi, arup = rr(r_audit)
     pk, pn, pp, plo, phi, pup, pm, pmlo, pmhi, pmup, pr, prlo, prhi, prup = rr(r_pool)
-    sec = lambda t: f"\\multicolumn{{4}}{{@{{}}l}}{{\\emph{{{t}}}}} \\\\"
+    sec = lambda t: f"\\multicolumn{{3}}{{@{{}}l}}{{\\emph{{{t}}}}} \\\\"
     def rate(k, n, digits=2):
         p_, lo, hi = wilson(k, n)
         return f"{p_:.{digits}f}", f"[{lo:.{digits}f}, {hi:.{digits}f}]"
@@ -306,29 +306,29 @@ def summary_table(s):
     same_v, same_i = rate(*s["same_reason"]); dec_v, dec_i = rate(s["decoy_kept"], s["decoy_n"])
     corr_v, corr_i = rate(s["corrected"], s["audit_n"] + s["decoy_n"])
     body = [sec("Pool and screener decisions"),
-            f"\\quad records in the Work experiments pool & {s['n_pool']:,} & & \\\\",
-            f"\\quad excluded by the screener & {n_excl_pool:,} & {n_excl_pool / s['n_pool']:.2f} & \\\\",
-            f"\\quad kept for full text screening & {s['n_kept_pool']} & {s['n_kept_pool'] / s['n_pool']:.2f} & \\\\",
+            f"\\quad records in the Work experiments pool & {s['n_pool']:,} & \\\\",
+            f"\\quad excluded by the screener & {n_excl_pool:,} & {n_excl_pool / s['n_pool']:.2f} \\\\",
+            f"\\quad kept for full text screening & {s['n_kept_pool']} & {s['n_kept_pool'] / s['n_pool']:.2f} \\\\",
             "\\midrule",
-            " & n & estimate & 95\\% interval \\\\",
+            " & estimate & 95\\% interval \\\\",
             "\\midrule",
             sec(f"First labelling round: {s['n_labelled']} records, two coders each, adjudicated"),
-            f"\\quad same keep-or-exclude decision as the coders & {s['n_labelled']} & {s['same']:.2f} & \\\\",
-            f"\\quad agreement with the coders per criterion, range over the four criteria & & {min(ag):.2f}--{max(ag):.2f} & \\\\",
-            f"\\quad recall: coder-kept records the screener keeps & {s['n_coder_kept']} & {s['recall_ci'][0]:.2f} & [{s['recall_ci'][1]:.2f}, {s['recall_ci'][2]:.2f}] \\\\",
-            f"\\quad recall for the kept records that meet the criteria when read in full & {s['meets'][1]} & {meets_v} & {meets_i} \\\\",
-            f"\\quad specificity: coder-excluded records the screener excludes & {s['n_coder_excluded']} & {s['spec_ci'][0]:.2f} & [{s['spec_ci'][1]:.2f}, {s['spec_ci'][2]:.2f}] \\\\",
-            f"\\quad precision: screener keeps the coders also kept & {ppv_n} & {ppv_v} & {ppv_i} \\\\",
-            f"\\quad criterion cells answered identically in all five runs & {n_cells} & {s['unanimous']:.2f} & \\\\",
+            f"\\quad same keep-or-exclude decision as the coders & {s['same']:.2f} & \\\\",
+            f"\\quad agreement with the coders per criterion, range over the four criteria & {min(ag):.2f}--{max(ag):.2f} & \\\\",
+            f"\\quad recall: coder-kept records the screener keeps (n = {s['n_coder_kept']}) & {s['recall_ci'][0]:.2f} & [{s['recall_ci'][1]:.2f}, {s['recall_ci'][2]:.2f}] \\\\",
+            f"\\quad recall for the kept records that meet the criteria when read in full (n = {s['meets'][1]}) & {meets_v} & {meets_i} \\\\",
+            f"\\quad specificity: coder-excluded records the screener excludes (n = {s['n_coder_excluded']}) & {s['spec_ci'][0]:.2f} & [{s['spec_ci'][1]:.2f}, {s['spec_ci'][2]:.2f}] \\\\",
+            f"\\quad precision: screener keeps the coders also kept (n = {ppv_n}) & {ppv_v} & {ppv_i} \\\\",
+            f"\\quad criterion cells answered identically in all five runs (n = {n_cells}) & {s['unanimous']:.2f} & \\\\",
             sec(f"Follow-up reading by one author: {s['audit_n']} random exclusions and {s['decoy_n']} decoys"),
-            f"\\quad exclusions excluded on the same criterion as the screener & {s['same_reason'][1]} & {same_v} & {same_i} \\\\",
-            f"\\quad decoys (screener keeps scored $\\geq 0.9$ at full text) kept by the reader & {s['decoy_n']} & {dec_v} & {dec_i} \\\\",
-            f"\\quad labels changed in the consistency review & {s['audit_n'] + s['decoy_n']} & {corr_v} & {corr_i} \\\\",
+            f"\\quad exclusions excluded on the same criterion as the screener & {same_v} & {same_i} \\\\",
+            f"\\quad decoys (screener keeps scored $\\geq 0.9$ at full text) kept by the reader & {dec_v} & {dec_i} \\\\",
+            f"\\quad labels changed in the consistency review & {corr_v} & {corr_i} \\\\",
             sec(f"Recall of the stage ({s['found']:.0f} relevant expected among the kept, {n_excl_pool:,} exclusions)"),
-            f"\\quad elusion: relevant among the exclusions read, audit alone & {an} & {ap_:.3f} & [{alo:.3f}, {ahi:.3f}] \\\\",
-            f"\\quad elusion, pooled with the labelled sample's exclusions & {pn} & {pp:.3f} & [{plo:.3f}, {phi:.3f}] \\\\",
-            f"\\quad recall, audit alone & & {ar:.2f} & [{arlo:.2f}, {arhi:.2f}] \\\\",
-            f"\\quad recall, pooled with the labelled sample's exclusions & & {pr:.2f} & [{prlo:.2f}, {prhi:.2f}] \\\\"]
+            f"\\quad elusion: relevant among the exclusions read, audit alone (n = {an}) & {ap_:.3f} & [{alo:.3f}, {ahi:.3f}] \\\\",
+            f"\\quad elusion, pooled with the labelled sample's exclusions (n = {pn}) & {pp:.3f} & [{plo:.3f}, {phi:.3f}] \\\\",
+            f"\\quad recall, audit alone & {ar:.2f} & [{arlo:.2f}, {arhi:.2f}] \\\\",
+            f"\\quad recall, pooled with the labelled sample's exclusions & {pr:.2f} & [{prlo:.2f}, {prhi:.2f}] \\\\"]
     cap = ("The Work experiments abstract screener (prompt t1v0, Gemini 3.1 Pro, 5 runs per abstract, unanimity "
            "aggregation) in numbers. A record is kept for full text screening when every criterion is true or some "
            "are unclear, and excluded when a criterion is false. The first round's labels are the adjudicated "
@@ -339,8 +339,8 @@ def summary_table(s):
            f"the relevant records expected among the kept ({ppv_k} of {ppv_n} labelled keeps, applied to the pool). "
            "Intervals are 95\\% Wilson; the last column is the one-sided 95\\% Clopper-Pearson bound (an upper "
            "bound on elusion and misses, a lower bound on recall).")
-    return longtable("@{}>{\\raggedright\\arraybackslash}p{9.0cm}rll@{}", cap, "tab:t1_summary",
-                     " & records & share & ", body)
+    return longtable("@{}>{\\raggedright\\arraybackslash}p{10.5cm}rl@{}", cap, "tab:t1_summary",
+                     " & records & share", body)
 
 
 def appendix(tables):

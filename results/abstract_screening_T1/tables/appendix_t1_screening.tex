@@ -1,38 +1,38 @@
 \section{Abstract screening statistics}\label{app:t1_screening}
 Table~\ref{tab:t1_summary} gathers the statistics of the Work experiments abstract screener against the human labels: the first labelling round, the follow-up reading of screener exclusions and decoys, and the recall estimates these give. It is produced by \texttt{compare.py} from the files in \texttt{results/abstract\_screening\_T1}, where the per-criterion tables behind it are kept as well.
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{9.0cm}rll@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{10.5cm}rl@{}}
 \caption{The Work experiments abstract screener (prompt t1v0, Gemini 3.1 Pro, 5 runs per abstract, unanimity aggregation) in numbers. A record is kept for full text screening when every criterion is true or some are unclear, and excluded when a criterion is false. The first round's labels are the adjudicated labels of two coders per record; per criterion, agreement and Cohen's $\kappa$ are over the cells the coders assessed. The follow-up records are a random sample of the screener's exclusions and, mixed in unmarked, screener keeps whose full text the model later scored highest. Elusion is the share of the exclusions read that were found relevant; missed records and recall apply it to all exclusions against the relevant records expected among the kept (30 of 40 labelled keeps, applied to the pool). Intervals are 95\% Wilson; the last column is the one-sided 95\% Clopper-Pearson bound (an upper bound on elusion and misses, a lower bound on recall).}\label{tab:t1_summary}\\
 \toprule
- & records & share &  \\
+ & records & share \\
 \midrule
 \endfirsthead
 \toprule
- & records & share &  \\
+ & records & share \\
 \midrule
 \endhead
-\multicolumn{4}{@{}l}{\emph{Pool and screener decisions}} \\
-\quad records in the Work experiments pool & 3,405 & & \\
-\quad excluded by the screener & 2,730 & 0.80 & \\
-\quad kept for full text screening & 675 & 0.20 & \\
+\multicolumn{3}{@{}l}{\emph{Pool and screener decisions}} \\
+\quad records in the Work experiments pool & 3,405 & \\
+\quad excluded by the screener & 2,730 & 0.80 \\
+\quad kept for full text screening & 675 & 0.20 \\
 \midrule
- & n & estimate & 95\% interval \\
+ & estimate & 95\% interval \\
 \midrule
-\multicolumn{4}{@{}l}{\emph{First labelling round: 198 records, two coders each, adjudicated}} \\
-\quad same keep-or-exclude decision as the coders & 198 & 0.93 & \\
-\quad agreement with the coders per criterion, range over the four criteria & & 0.69--0.87 & \\
-\quad recall: coder-kept records the screener keeps & 34 & 0.88 & [0.73, 0.95] \\
-\quad recall for the kept records that meet the criteria when read in full & 25 & 0.92 & [0.75, 0.98] \\
-\quad specificity: coder-excluded records the screener excludes & 164 & 0.94 & [0.89, 0.97] \\
-\quad precision: screener keeps the coders also kept & 40 & 0.75 & [0.60, 0.86] \\
-\quad criterion cells answered identically in all five runs & 792 & 0.90 & \\
-\multicolumn{4}{@{}l}{\emph{Follow-up reading by one author: 150 random exclusions and 30 decoys}} \\
-\quad exclusions excluded on the same criterion as the screener & 149 & 0.74 & [0.66, 0.80] \\
-\quad decoys (screener keeps scored $\geq 0.9$ at full text) kept by the reader & 30 & 0.83 & [0.66, 0.93] \\
-\quad labels changed in the consistency review & 180 & 0.10 & [0.06, 0.15] \\
-\multicolumn{4}{@{}l}{\emph{Recall of the stage (506 relevant expected among the kept, 2,730 exclusions)}} \\
-\quad elusion: relevant among the exclusions read, audit alone & 150 & 0.000 & [0.000, 0.025] \\
-\quad elusion, pooled with the labelled sample's exclusions & 308 & 0.013 & [0.005, 0.033] \\
-\quad recall, audit alone & & 1.00 & [0.88, 1.00] \\
-\quad recall, pooled with the labelled sample's exclusions & & 0.93 & [0.85, 0.97] \\
+\multicolumn{3}{@{}l}{\emph{First labelling round: 198 records, two coders each, adjudicated}} \\
+\quad same keep-or-exclude decision as the coders & 0.93 & \\
+\quad agreement with the coders per criterion, range over the four criteria & 0.69--0.87 & \\
+\quad recall: coder-kept records the screener keeps (n = 34) & 0.88 & [0.73, 0.95] \\
+\quad recall for the kept records that meet the criteria when read in full (n = 25) & 0.92 & [0.75, 0.98] \\
+\quad specificity: coder-excluded records the screener excludes (n = 164) & 0.94 & [0.89, 0.97] \\
+\quad precision: screener keeps the coders also kept (n = 40) & 0.75 & [0.60, 0.86] \\
+\quad criterion cells answered identically in all five runs (n = 792) & 0.90 & \\
+\multicolumn{3}{@{}l}{\emph{Follow-up reading by one author: 150 random exclusions and 30 decoys}} \\
+\quad exclusions excluded on the same criterion as the screener & 0.74 & [0.66, 0.80] \\
+\quad decoys (screener keeps scored $\geq 0.9$ at full text) kept by the reader & 0.83 & [0.66, 0.93] \\
+\quad labels changed in the consistency review & 0.10 & [0.06, 0.15] \\
+\multicolumn{3}{@{}l}{\emph{Recall of the stage (506 relevant expected among the kept, 2,730 exclusions)}} \\
+\quad elusion: relevant among the exclusions read, audit alone (n = 150) & 0.000 & [0.000, 0.025] \\
+\quad elusion, pooled with the labelled sample's exclusions (n = 308) & 0.013 & [0.005, 0.033] \\
+\quad recall, audit alone & 1.00 & [0.88, 1.00] \\
+\quad recall, pooled with the labelled sample's exclusions & 0.93 & [0.85, 0.97] \\
 \bottomrule
 \end{longtable}
