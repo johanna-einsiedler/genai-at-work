@@ -16,7 +16,8 @@ Tables written to tables/:
                     author against the screener
   t1_recall.tex     recall of the abstract stage: labelled sample, audit of the exclusions,
                     both pooled; Wilson intervals and one-sided 95% bounds
-  appendix_t1_screening.tex   the three tables with a short introduction, for the appendix
+  t1_summary.tex    the one table the manuscript carries: pool, first round, follow-up, recall
+  appendix_t1_screening.tex   the summary table with a short introduction, for the appendix
 
 Wilson intervals follow Wilson (1927) with z = 1.96; one-sided bounds are Clopper-Pearson.
 Cohen's kappa is computed over the classes true / false / unclear for criterion cells and
@@ -160,7 +161,8 @@ def initial_table(batch1, dec, summary):
     ref = {r["record_id"]: {c: r[f"ref_{c}"] for c in C} for r in batch1}
     ids = [rid for rid in ref if labelled(ref[rid]) and rid in dec]
     body = ["\\multicolumn{5}{@{}l}{\\emph{Per criterion (cells the coders assessed)}} \\\\"]
-    for name, n, agree, k, lost, ref_true in per_criterion_rows(ids, ref, dec):
+    crit_rows = per_criterion_rows(ids, ref, dec)
+    for name, n, agree, k, lost, ref_true in crit_rows:
         body.append(f"\\quad {esc(name)} & {n} & {agree:.2f} & {k:.2f} & {lost}/{ref_true} \\\\")
     kept_h = {rid: verdict(ref[rid]) != "exclude" for rid in ids}
     kept_m = {rid: dec[rid]["verdict"] != "exclude" for rid in ids}
@@ -177,7 +179,7 @@ def initial_table(batch1, dec, summary):
              f"\\quad specificity: share of the records the coders excluded that the screener excludes & {n_excl} & {ci(tn, n_excl)} & & \\\\",
              "\\multicolumn{5}{@{}l}{\\emph{Stability across the 5 runs}} \\\\",
              f"\\quad criterion cells answered identically in all runs & & {una:.2f} & & \\\\"]
-    summary.update({"n_labelled": len(ids), "n_coder_kept": n_kept, "lost": lost, "n_coder_excluded": n_excl,
+    summary.update({"n_labelled": len(ids), "n_coder_kept": n_kept, "lost": lost, "n_coder_excluded": n_excl, "criteria": crit_rows,
                     "screener_kept_labelled": sum(kept_m.values()),
                     "ppv": (sum(kept_h[r] and kept_m[r] for r in ids), sum(kept_m.values())),
                     "labelled_excluded_by_screener": sum(1 for r in ids if not kept_m[r]),
@@ -284,12 +286,64 @@ def recall_table(batch1, audit, dec, resolutions, summary):
                      " & count & estimate [95\\% interval] & one-sided bound", body)
 
 
+def summary_table(s):
+    ppv_k, ppv_n = s["ppv"]
+    n_excl_pool = s["n_pool"] - s["n_kept_pool"]
+    cr = s["criteria"]
+    ag = [r[2] for r in cr]; ka = [r[3] for r in cr]; ncell = [r[1] for r in cr]
+    r_audit, r_pool = s["recall_rows"]
+    def rr(row):
+        label, k, n, p, lo, hi, up, m, mlo, mhi, mup, r, rlo, rhi, rup = row
+        return k, n, p, lo, hi, up, m, mlo, mhi, mup, r, rlo, rhi, rup
+    ak, an, ap_, alo, ahi, aup, am, amlo, amhi, amup, ar, arlo, arhi, arup = rr(r_audit)
+    pk, pn, pp, plo, phi, pup, pm, pmlo, pmhi, pmup, pr, prlo, prhi, prup = rr(r_pool)
+    sec = lambda t: f"\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{t}}}}} \\\\"
+    body = [sec("Pool and screener decisions"),
+            f"\\quad records in the Work experiments pool & {s['n_pool']:,} & & & \\\\",
+            f"\\quad excluded by the screener & {n_excl_pool:,} & {n_excl_pool / s['n_pool']:.2f} & & \\\\",
+            f"\\quad kept for full text screening (every criterion true / some unclear) & {s['n_kept_pool']} & {s['n_include_pool']} / {s['n_fulltext_pool']} & & \\\\",
+            sec(f"First labelling round: {s['n_labelled']} records, two coders each, adjudicated"),
+            f"\\quad records the coders kept & {s['n_coder_kept']} & & & \\\\",
+            f"\\quad same keep-or-exclude decision as the coders & {s['n_labelled']} & {s['same']:.2f} & & \\\\",
+            f"\\quad agreement with the coders per criterion, range over the four criteria (cells; $\\kappa$ in the interval column) & {min(ncell)}--{max(ncell)} & {min(ag):.2f}--{max(ag):.2f} & $\\kappa$ {min(ka):.2f}--{max(ka):.2f} & \\\\",
+            f"\\quad recall: coder-kept records the screener keeps & {s['n_coder_kept']} & {s['recall_ci'][0]:.2f} & [{s['recall_ci'][1]:.2f}, {s['recall_ci'][2]:.2f}] & \\\\",
+            f"\\quad recall for the kept records that meet the criteria when read in full & {s['meets'][1]} & {s['meets'][0] / s['meets'][1]:.2f} & [{wilson(*s['meets'])[1]:.2f}, {wilson(*s['meets'])[2]:.2f}] & \\\\",
+            f"\\quad specificity: coder-excluded records the screener excludes & {s['n_coder_excluded']} & {s['spec_ci'][0]:.2f} & [{s['spec_ci'][1]:.2f}, {s['spec_ci'][2]:.2f}] & \\\\",
+            f"\\quad precision: screener keeps the coders also kept & {ppv_n} & {ppv_k / ppv_n:.2f} & [{wilson(ppv_k, ppv_n)[1]:.2f}, {wilson(ppv_k, ppv_n)[2]:.2f}] & \\\\",
+            f"\\quad criterion cells answered identically in all five runs & & {s['unanimous']:.2f} & & \\\\",
+            sec("Follow-up reading by one author"),
+            f"\\quad random screener exclusions read & {s['audit_n']} & & & \\\\",
+            f"\\quad of these, kept from the abstract / kept after reading the full text & {s['audit_n']} & {len(s['audit_kept'])} / {len(s['audit_kept_after'])} & & \\\\",
+            f"\\quad excluded on the same criterion as the screener & {s['same_reason'][1]} & {s['same_reason'][0] / s['same_reason'][1]:.2f} & & \\\\",
+            f"\\quad decoys (screener keeps scored $\\geq 0.9$ at full text) kept by the reader & {s['decoy_n']} & {s['decoy_kept'] / s['decoy_n']:.2f} & [{wilson(s['decoy_kept'], s['decoy_n'])[1]:.2f}, {wilson(s['decoy_kept'], s['decoy_n'])[2]:.2f}] & \\\\",
+            f"\\quad labels changed in the consistency review & {s['audit_n'] + s['decoy_n']} & {s['corrected']} & & \\\\",
+            sec(f"Recall of the stage ({s['found']:.0f} relevant expected among the kept, {n_excl_pool:,} exclusions)"),
+            f"\\quad elusion, audit alone & {ak}/{an} & {ap_:.3f} & [{alo:.3f}, {ahi:.3f}] & {aup:.3f} \\\\",
+            f"\\quad elusion, pooled with the labelled sample's exclusions & {pk}/{pn} & {pp:.3f} & [{plo:.3f}, {phi:.3f}] & {pup:.3f} \\\\",
+            f"\\quad missed records, audit alone & & {am:.0f} & [{amlo:.0f}, {amhi:.0f}] & {amup:.0f} \\\\",
+            f"\\quad missed records, pooled & & {pm:.0f} & [{pmlo:.0f}, {pmhi:.0f}] & {pmup:.0f} \\\\",
+            f"\\quad recall, audit alone & & {ar:.2f} & [{arlo:.2f}, {arhi:.2f}] & {arup:.2f} \\\\",
+            f"\\quad recall, pooled with the labelled sample's exclusions & & {pr:.2f} & [{prlo:.2f}, {prhi:.2f}] & {prup:.2f} \\\\"]
+    cap = ("The Work experiments abstract screener (prompt t1v0, Gemini 3.1 Pro, 5 runs per abstract, unanimity "
+           "aggregation) in numbers. A record is kept for full text screening when every criterion is true or some "
+           "are unclear, and excluded when a criterion is false. The first round's labels are the adjudicated "
+           "labels of two coders per record; per criterion, agreement and Cohen's $\\kappa$ are over the cells the "
+           "coders assessed. The follow-up records are a random sample of the screener's exclusions and, mixed in "
+           "unmarked, screener keeps whose full text the model later scored highest. Elusion is the share of the "
+           "exclusions read that were found relevant; missed records and recall apply it to all exclusions against "
+           f"the relevant records expected among the kept ({ppv_k} of {ppv_n} labelled keeps, applied to the pool). "
+           "Intervals are 95\\% Wilson; the last column is the one-sided 95\\% Clopper-Pearson bound (an upper "
+           "bound on elusion and misses, a lower bound on recall).")
+    return longtable("@{}>{\\raggedright\\arraybackslash}p{5.7cm}rllr@{}", cap, "tab:t1_summary",
+                     " & n & value & 95\\% interval & one-sided", body)
+
+
 def appendix(tables):
     intro = ("\\section{Abstract screening statistics}\\label{app:t1_screening}\n"
-             "The tables below compare the Work experiments abstract screener with the human labels: the first "
-             "labelling round (Table~\\ref{tab:t1_test}), the follow-up reading of screener exclusions and decoys "
-             "(Table~\\ref{tab:t1_followup}), and the recall estimates these give (Table~\\ref{tab:t1_recall}). "
-             "They are produced by \\texttt{compare.py} from the files in \\texttt{results/abstract\\_screening\\_T1}.\n")
+             "Table~\\ref{tab:t1_summary} gathers the statistics of the Work experiments abstract screener against "
+             "the human labels: the first labelling round, the follow-up reading of screener exclusions and decoys, "
+             "and the recall estimates these give. It is produced by \\texttt{compare.py} from the files in "
+             "\\texttt{results/abstract\\_screening\\_T1}, where the per-criterion tables behind it are kept as well.\n")
     return intro + "\n\n".join(tables) + "\n"
 
 
@@ -333,7 +387,9 @@ def main() -> int:
                            + ["verdict", "exclusion_criterion", "unanimous_cells"])
         w.writeheader()
         w.writerows(rows)
-    summary = {"n_pool": len(in_pool), "n_kept_pool": sum(1 for r in rows if r["in_pool"] and r["verdict"] != "exclude")}
+    summary = {"n_pool": len(in_pool), "n_kept_pool": sum(1 for r in rows if r["in_pool"] and r["verdict"] != "exclude"),
+               "n_include_pool": sum(1 for r in rows if r["in_pool"] and r["verdict"] == "include"),
+               "n_fulltext_pool": sum(1 for r in rows if r["in_pool"] and r["verdict"] == "full_text")}
     t_initial = initial_table(batch1, dec, summary)
     t_follow = followup_table(audit, dec, summary)
     t_recall = recall_table(batch1, audit, dec, resolutions, summary)
@@ -341,7 +397,9 @@ def main() -> int:
     (TABLES / "t1_initial.tex").write_text(t_initial + "\n")
     (TABLES / "t1_followup.tex").write_text(t_follow + "\n")
     (TABLES / "t1_recall.tex").write_text(t_recall + "\n")
-    (TABLES / "appendix_t1_screening.tex").write_text(appendix([t_initial, t_follow, t_recall]))
+    t_summary = summary_table(summary)
+    (TABLES / "t1_summary.tex").write_text(t_summary + "\n")
+    (TABLES / "appendix_t1_screening.tex").write_text(appendix([t_summary]))
     md = summary_md(summary)
     (TABLES / "summary.md").write_text(md)
     if not a.quiet:
