@@ -543,7 +543,7 @@ def main() -> int:
                                     if n in listed and not other_venue(e, n)), None) if listed else None
 
     # 5b. paper identity (identity.py): versions of one paper under different titles or DOIs are
-    # merged, records that share only a generic title stay apart, borderline pairs go to a human
+    # merged, records that share only a generic title stay apart, borderline pairs are kept apart
     from .identity import RESCREEN_BELOW, jaccard, link, prefer_ids, tokens, write_review
     kept, duplicates, review, _counts = link(kept, prefer_ids())
     for d in duplicates:
@@ -597,8 +597,8 @@ def main() -> int:
     print(f"   dropped after abstract backfill (failed the exact filter): {len(dropped):,} papers"
           + (f"; dropped from one tier only: "
              f"{sum(1 for e in kept if e['dropped_tiers']):,}" if merged else ""))
-    print(f"   merged as versions of one paper (identity.py): {len(duplicates):,}; pairs for a human: {len(review)} "
-          f"-> identity_review.csv; abstracts changed since the last build, to screen again: {len(changed)} -> rescreen.csv")
+    print(f"   merged as versions of one paper (identity.py): {len(duplicates):,}; borderline pairs {len(review)} "
+          f"kept apart -> identity_borderline.csv; abstracts changed since the last build, to screen again: {len(changed)} -> rescreen.csv")
     print(f"   flagged and kept, journal on the predatory-journal list: "
           f"{sum(1 for e in kept if e.get('predatory_list')):,}"
           + ("" if listed else f"   (no list at {PREDATORY.relative_to(ROOT)}; step skipped)"))

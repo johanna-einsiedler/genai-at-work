@@ -16,13 +16,13 @@ below:
   abstract Jaccard >= 0.5                                      -> the same paper (a version,
                                                                   retitled or translated)
   title similarity >= 0.9 and abstract Jaccard >= 0.3          -> the same paper
-  title similarity >= 0.9 and 0.2 <= abstract Jaccard < 0.3    -> a human decides
-  0.6 <= title similarity < 0.9 and 0.3 <= abstract Jaccard < 0.5 -> a human decides
   no abstract on one side: identical normalised titles         -> the same paper
   anything else                                                -> different papers
 
-The pairs for a human go to search/screening/identity_review.csv (a decision written there is
-honoured on the next run). In the pool, unrelated abstracts never exceed a Jaccard of about 0.2, versions of one paper rarely
+Borderline pairs (a near-identical title with abstracts sharing 0.2 to 0.3, or a title similarity
+of 0.6 to 0.9 with abstracts sharing 0.3 to 0.5) are kept apart and listed in
+search/screening/identity_borderline.csv for information: a duplicate that survives is read
+twice at full text and caught there, which costs a reading and loses nothing. In the pool, unrelated abstracts never exceed a Jaccard of about 0.2, versions of one paper rarely
 fall below 0.3, and similar titles with little abstract overlap are different papers on the same
 topic (the bulk of the near pairs), so the thresholds sit in the gaps. Candidate pairs come from an inverted
 index on rare title and abstract tokens, so the step runs in seconds on ten thousand records.
@@ -53,7 +53,7 @@ from .common import SCREEN, read_csv  # noqa: E402
 TITLE_SAME, TITLE_NEAR = 0.9, 0.6
 ABS_SAME, ABS_DIFF, ABS_RETITLED = 0.3, 0.2, 0.5
 RESCREEN_BELOW = 0.8          # a carried-forward record whose abstract moved below this is screened again
-REVIEW = SCREEN / "identity_review.csv"
+BORDERLINE = SCREEN / "identity_borderline.csv"
 SCREENERS = [("t1v0", "gemini-3.1-pro-preview", "default"), ("t3v0", "gemini-3.1-pro-preview", "default")]
 STOP = {"the", "and", "for", "with", "that", "this", "from", "are", "was", "were", "our", "their",
         "study", "studies", "results", "using", "based", "between", "into", "than", "also", "these",
@@ -141,14 +141,14 @@ def decide(e1, e2, atok1=None, atok2=None):
         if ts >= TITLE_SAME and aj >= ABS_SAME:
             return "same", ts, aj, "same title and abstract"
         if ts >= TITLE_SAME and aj >= ABS_DIFF:
-            return "review", ts, aj, "same title, abstracts overlap a little"
+            return "borderline", ts, aj, "same title, abstracts overlap a little"
         if TITLE_NEAR <= ts < TITLE_SAME and aj >= ABS_SAME:
-            return "review", ts, aj, "similar title, abstracts overlap"
+            return "borderline", ts, aj, "similar title, abstracts overlap"
         return ("different" if ts >= TITLE_NEAR or aj >= ABS_SAME else None), ts, aj, "different papers"
     if norm_title_key(e1.get("title")) == norm_title_key(e2.get("title")) and len(norm_title_key(e1.get("title"))) > 20:
         return "same", ts, None, "identical title, an abstract missing"
     if ts >= TITLE_SAME:
-        return "review", ts, None, "near-identical title, an abstract missing"
+        return "borderline", ts, None, "near-identical title, an abstract missing"
     return None, ts, None, ""
 
 
@@ -230,7 +230,7 @@ def link(entries, prefer=None):
             if a != b:
                 parent[b] = a
             why_edge[(i, j)] = why
-        elif verdict == "review":
+        elif verdict == "borderline":
             review.append((i, j, ts, aj, why))
     groups = defaultdict(list)
     for i in range(len(entries)):
@@ -256,8 +256,7 @@ def link(entries, prefer=None):
             continue                                       # already linked through another pair
         rows.append({"record_id_a": a["record_id"], "record_id_b": b["record_id"],
                      "title_similarity": f"{ts:.2f}", "abstract_jaccard": "" if aj is None else f"{aj:.2f}",
-                     "why": why, "title_a": a.get("title") or "", "title_b": b.get("title") or "",
-                     "decision": ""})
+                     "why": why, "title_a": a.get("title") or "", "title_b": b.get("title") or ""})
     return kept, dropped, rows, counts
 
 
@@ -298,15 +297,10 @@ def prefer_ids():
 
 
 def write_review(rows):
-    prior = {}
-    if REVIEW.exists():
-        for r in read_csv(REVIEW):
-            prior[(r["record_id_a"], r["record_id_b"])] = r.get("decision", "")
-    for r in rows:
-        r["decision"] = prior.get((r["record_id_a"], r["record_id_b"]), "")
-    with REVIEW.open("w", newline="", encoding="utf-8") as f:
+    """The borderline pairs, kept apart, for information."""
+    with BORDERLINE.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["record_id_a", "record_id_b", "title_similarity", "abstract_jaccard",
-                                          "why", "title_a", "title_b", "decision"])
+                                          "why", "title_a", "title_b"])
         w.writeheader()
         w.writerows(rows)
 
@@ -338,13 +332,13 @@ def main() -> int:
     kept, dropped, review, counts = link(entries, prefer)
     print(f"{pool_path.name}: {len(entries):,} records -> {len(kept):,} papers; {len(dropped)} duplicates folded "
           f"({sum(1 for d in dropped if prefer.get(d['record_id'], 0) >= 4)} of them coder-labelled records, which only happens when both copies are labelled); "
-          f"{len(review)} pairs for a human; candidate pairs {dict(counts)}")
+          f"{len(review)} borderline pairs kept apart; candidate pairs {dict(counts)}")
     for d in dropped[:40]:
         print(f"   {d['record_id']} -> {d['duplicate_of']}  {d['drop_reason'].split(': ', 1)[1]:<36} {(d.get('title') or '')[:60]}")
     if len(dropped) > 40:
         print(f"   ... {len(dropped) - 40} more")
     write_review(review)
-    print(f"review pairs -> {REVIEW.relative_to(SCREEN.parent.parent)}")
+    print(f"borderline pairs -> {BORDERLINE.relative_to(SCREEN.parent.parent)}")
     if not a.apply:
         return 0
     from .build_pool import projection
