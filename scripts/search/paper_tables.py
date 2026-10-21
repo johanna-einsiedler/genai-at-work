@@ -492,6 +492,40 @@ def prompt_appendix(version="t1v0"):
             + _verbatim(json.dumps(schema, indent=1)) + "\n\\end{verbatim}\n}\n")
 
 
+def _caption_of(text, label):
+    """The \\caption{...} that precedes \\label{label}, or None."""
+    tag = "\\label{" + label + "}"
+    i = text.find(tag)
+    if i < 0:
+        return None
+    j = text.rfind("\\caption{", 0, i)
+    if j < 0:
+        return None
+    depth, k = 0, j + len("\\caption")
+    while k < len(text):
+        if text[k] == "{":
+            depth += 1
+        elif text[k] == "}":
+            depth -= 1
+            if depth == 0:
+                break
+        k += 1
+    if text[k + 1:i].strip():
+        return None                          # something else sits between the caption and the label
+    return text[j:k + 1]
+
+
+def keep_captions(before, after):
+    """Captions edited in the manuscript win over generated ones: for every table label that exists
+    in both texts, the caption from `before` replaces the generated caption in `after`."""
+    import re
+    for label in sorted(set(re.findall(r"\\label\{(tab:[^}]+)\}", after))):
+        old, new = _caption_of(before, label), _caption_of(after, label)
+        if old and new and old != new:
+            after = after.replace(new, old, 1)
+    return after
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -500,6 +534,7 @@ def main() -> int:
     blocks = load_blocks()
     p = Path(a.tex)
     t = p.read_text()
+    t0 = t                                   # the manuscript as the authors left it
 
     lab = t.index("\\label{tab:terms}")
     s = t.rindex("\\begin{longtable}", 0, lab)
@@ -545,6 +580,7 @@ def main() -> int:
     e = t.index("\\end{document}")
     t = t[:s] + appendix(blocks) + "\n" + t[e:]
 
+    t = keep_captions(t0, t)
     p.write_text(t)
     print(f"rewrote the terms table, the sources table, the agreement table and the appendix in {p}")
     return 0
