@@ -314,7 +314,9 @@ def summary_table(s):
             "\\midrule",
             sec(f"First labelling round: {s['n_labelled']} records, two coders each, adjudicated"),
             f"\\quad same keep-or-exclude decision as the coders & {s['same']:.2f} & \\\\",
-            f"\\quad agreement with the coders per criterion, range over the four criteria & {min(ag):.2f}--{max(ag):.2f} & \\\\",
+            *[f"\\quad agreement with the coders on \\emph{{{esc(name).lower()}}} (n = {n} cells) & {agree:.2f} & "
+              f"[{wilson(round(agree * n), n)[1]:.2f}, {wilson(round(agree * n), n)[2]:.2f}] \\\\"
+              for name, n, agree, k, lost, ref_true in cr],
             f"\\quad recall: coder-kept records the screener keeps (n = {s['n_coder_kept']}) & {s['recall_ci'][0]:.2f} & [{s['recall_ci'][1]:.2f}, {s['recall_ci'][2]:.2f}] \\\\",
             f"\\quad recall for the kept records that meet the criteria when read in full (n = {s['meets'][1]}) & {meets_v} & {meets_i} \\\\",
             f"\\quad specificity: coder-excluded records the screener excludes (n = {s['n_coder_excluded']}) & {s['spec_ci'][0]:.2f} & [{s['spec_ci'][1]:.2f}, {s['spec_ci'][2]:.2f}] \\\\",
