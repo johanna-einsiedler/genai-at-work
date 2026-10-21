@@ -334,7 +334,7 @@ def summary_table(s):
            f"the relevant records expected among the kept ({ppv_k} of {ppv_n} labelled keeps, applied to the pool). "
            "Intervals are 95\\% Wilson; the last column is the one-sided 95\\% Clopper-Pearson bound (an upper "
            "bound on elusion and misses, a lower bound on recall).")
-    return longtable("@{}>{\\raggedright\\arraybackslash}p{5.7cm}rllr@{}", cap, "tab:t1_summary",
+    return longtable("@{}>{\\raggedright\\arraybackslash}p{8.0cm}rllr@{}", cap, "tab:t1_summary",
                      " & n & value & 95\\% interval & one-sided", body)
 
 
