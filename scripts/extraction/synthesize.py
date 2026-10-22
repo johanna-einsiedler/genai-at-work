@@ -75,6 +75,7 @@ def attach(statements, results, tasks, study):
         cats = {"sample_expertise": (st.get(s["record_id"]) or {}).get("sample_expertise"),
                 "task_label": (t or {}).get("task_label"), "finding_type": (row or {}).get("finding_type"),
                 "ai_role": (row or {}).get("ai_role"), "design_type": (t or {}).get("design_type"),
+                "outcome_class": (row or {}).get("outcome_class"),
                 "complexity": {"1": "complex", "0": "simple", "True": "complex", "False": "simple"}.get(str((t or {}).get("complex_model")), None) if t else None}
         out.append({**s, "cats": cats, "g": (row or {}).get("g"), "year": (st.get(s["record_id"]) or {}).get("year", ""),
                     "title": (st.get(s["record_id"]) or {}).get("title", "")})
@@ -118,7 +119,7 @@ def draft(client, items, model, note=""):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--groups", default="task_label,finding_type,ai_role,complexity,sample_expertise,design_type")
+    ap.add_argument("--groups", default="outcome_class,task_label,finding_type,ai_role,complexity,sample_expertise,design_type")
     ap.add_argument("--min", type=int, default=3)
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--selftest", action="store_true")
@@ -149,6 +150,7 @@ def main() -> int:
     index = ["# Synthesis drafts\n", "One paragraph per group, every sentence citing statement ids ([record:k], see "
              "search/extraction/dataset/statements.csv). Drafts, not prose for the manuscript.\n"]
     n_new = n_fail = 0
+    written = set()
     for (dim, val), items in sorted(groups.items()):
         if len(items) < a.min:
             continue
@@ -171,7 +173,11 @@ def main() -> int:
                 para = f"(draft rejected: {'; '.join(problems[:3])})"
         body = [f"# {dim} = {val}\n", f"{len(items)} statements from {len({s['record_id'] for s in items})} papers.\n", para, "\n## Statements\n", group_text(items), ""]
         (OUT / f"{name}.md").write_text("\n".join(body), encoding="utf-8")
+        written.add(f"{name}.md")
         index.append(f"- [{dim} = {val}]({name}.md): {len(items)} statements, {len({s['record_id'] for s in items})} papers")
+    for p in OUT.glob("*.md"):                      # drafts of groups that no longer exist
+        if p.name != "index.md" and p.name not in written:
+            p.unlink()
     (OUT / "index.md").write_text("\n".join(index) + "\n", encoding="utf-8")
     print(f"{len([1 for k, v in groups.items() if len(v) >= a.min])} groups, {n_new} drafted now, {n_fail} rejected -> {OUT.relative_to(T.ROOT)}/")
     return 0

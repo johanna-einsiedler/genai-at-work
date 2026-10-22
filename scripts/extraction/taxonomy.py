@@ -316,7 +316,28 @@ VARIABLES = [
     V("measure", "result", "string", "Measure", "the outcome as the paper names it, with its unit when not "
       "obvious: 'time to complete (minutes)', 'quality grade (1-7)', 'tickets resolved per hour'",
       ev="row", conf="results", required=True),
-    V("finding_type", "result", "enum", "Finding type", "what kind of outcome this row measures",
+    V("outcome_class", "result", "enum", "Outcome class", "what kind of outcome the measure is, by what was "
+      "measured and not by its name; every measured outcome with a with-versus-without-AI contrast is a row",
+      options=[
+          {"code": "performance", "label": "work performance",
+           "definition": "the work produced or the task performed, measured by graders, instruments, timers, counts or "
+                         "an answer key: time, output volume, quality, accuracy, errors, completion, creativity or "
+                         "novelty rated by others"},
+          {"code": "behaviour", "label": "behaviour",
+           "definition": "what people did, observed: use or adoption of the AI, reliance on or acceptance of its "
+                         "suggestions, take-up of the assigned condition, time allocation across tasks, effort, "
+                         "help-seeking, collaboration"},
+          {"code": "subjective", "label": "subjective report",
+           "definition": "what people reported about themselves or the work: satisfaction, enjoyment, well-being, "
+                         "stress, perceived agency or autonomy, trust, confidence, self-assessed performance, "
+                         "beliefs, attitudes, intentions"},
+          {"code": "learning", "label": "learning",
+           "definition": "skill or knowledge measured afterwards without the AI: post-tests, retention tests, "
+                         "unaided performance after working with the tool"},
+          {"code": "labour_market", "label": "labour market",
+           "definition": "employment status, retention or attrition, earnings, hours, promotion, hiring"}],
+      ev="row", conf="results", required=True),
+    V("finding_type", "result", "enum", "Finding type", "the finer kind of outcome this row measures",
       sheet="finding type labels",
       extra=[("performance_dispersion", "performance dispersion",
               "dispersion or inequality of performance across people"),

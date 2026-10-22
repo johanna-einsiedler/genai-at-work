@@ -93,14 +93,19 @@ study fields that can be read, leave the tasks empty, and give the reason.
   the arm's `n`, `mean`, `sd` when printed and the effect against `vs_arm` with its
   uncertainty. A sentence reporting two measures gives two rows; a table column per measure
   gives one row per arm; a figure gives a row only for a number the text or the figure states.
-- **A measure is what was measured, not what it was named.** A scale participants filled in
-  about their own performance is a perception (`secondary_outcome`), whatever its name;
-  a grader's score, a timer, a count of correct answers or of units produced is performance.
-  The row's `measure` keeps the paper's name and adds the unit; `finding_type` follows
-  the measurement.
-- **Not a row:** take-up or adherence to the assigned condition, balance checks, attrition,
-  manipulation checks, covariate coefficients, the AI's own score with no human using it,
-  and descriptive statistics of the sample.
+- **Every outcome the paper measures with a with-versus-without-AI contrast is a row**,
+  whatever its kind: the work's performance, what people did (use of the tool, reliance on
+  its suggestions, take-up of the assigned condition, time allocation), what they reported
+  (satisfaction, perceived agency, trust, self-assessed performance), what they learned
+  (measured afterwards without the tool) and labour-market outcomes (attrition, earnings,
+  hours). `outcome_class` says which, by what was measured and not by its name: a scale
+  participants filled in about their own performance is `subjective`, whatever the paper
+  calls it; a grader's score, a timer, a count of correct answers or of units produced is
+  `performance`; a post-test taken without the AI is `learning`. The row's `measure` keeps
+  the paper's name and adds the unit; `finding_type` gives the finer kind.
+- **Not a row:** balance checks, manipulation checks, covariate coefficients, the AI's own
+  score with no human using it, descriptive statistics of the sample, and intermediate
+  statistics of an estimator (first stages, fixed effects).
 - **`subgroup`** is `full sample` unless the row is for a subset; the split variable and the
   level go in the text ("bottom half of baseline ability"). An interaction coefficient
   comparing two subgroups' effects is a row of its own with `contrast_type = interaction`.

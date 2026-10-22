@@ -80,16 +80,19 @@ def build():
                     "tasks": [{"task_id": t["task_id"], "name": t.get("task_name", ""), "label": t.get("task_label", ""), "design": t.get("design_type", ""),
                                "complex": t.get("complex_model", "")} for t in tasks if t["record_id"] == p["record_id"]],
                     "main": [{"task": r["task_id"], "arm": r["arm"], "measure": r["measure"], "subgroup": r.get("subgroup", ""), "effect": r.get("effect_reported", ""),
-                              "g": num(r.get("g")), "finding": r.get("finding_type", ""), "contrast": r.get("contrast_type", "")} for r in main_rows if r["record_id"] == p["record_id"]],
+                              "g": num(r.get("g")), "finding": r.get("finding_type", ""), "contrast": r.get("contrast_type", ""),
+                              "cls": r.get("outcome_class", "")} for r in main_rows if r["record_id"] == p["record_id"]],
                     "fails": sum(1 for c in checks if c["record_id"] == p["record_id"] and c["severity"] == "fail")} for p in papers],
         "by_category": {},
         "synthesis": synth,
     }
-    for field in ("task_label", "ai_role", "sample_expertise", "design_type", "finding_type"):
+    for field in ("outcome_class", "task_label", "ai_role", "sample_expertise", "design_type", "finding_type"):
         groups = {}
         for r in main_rows:
             g = num(r.get("g"))
             if g is None or r.get("contrast_type") != "ai_vs_no_ai":
+                continue
+            if field != "outcome_class" and r.get("outcome_class") != "performance":
                 continue
             groups.setdefault(r.get(field) or "?", []).append((r["record_id"], g))
         data["by_category"][field] = [{"value": k, "papers": len({x[0] for x in v}), "rows": len(v), "mean_g": sum(x[1] for x in v) / len(v)}
@@ -122,7 +125,7 @@ pre{white-space:pre-wrap;font:inherit}
 <h2>Headline statistics</h2>
 <p class="mut small">Prediction-powered estimates: the model's value on every paper, corrected by the coders' labels on the random validation sample; λ is the weight the model gets (0 = labelled papers only). A cell with fewer than five labelled random papers shows the model value only (<span class="badge ai_only">ai_only</span>).</p>
 <div class="wrap"><table id="est"><thead><tr><th>statistic</th><th class="num">model only</th><th class="num">classical [CI]</th><th class="num">PPI [CI]</th><th class="num">λ</th><th class="num">n / N</th><th></th></tr></thead><tbody></tbody></table></div>
-<h2>Mean g by category (main AI-vs-no-AI rows, model values)</h2><div id="cats"></div>
+<h2>Mean g by category (main AI-vs-no-AI rows; work-performance outcomes except in the first block)</h2><div id="cats"></div>
 <h2>Papers</h2><input type="search" id="q" placeholder="search title, task, measure…"><div class="wrap"><table id="papers"><thead><tr><th>paper</th><th>stage</th><th>design</th><th class="num">n</th><th>tasks</th><th>main rows</th><th></th></tr></thead><tbody></tbody></table></div>
 <h2>Synthesis drafts</h2><div id="synth" class="small"></div>
 </main>
@@ -138,7 +141,7 @@ tb.innerHTML=D.estimates.filter(e=>!e.id.startsWith('share_')||e.id==='share_pos
 const cats=document.getElementById('cats');
 for(const [field,items] of Object.entries(D.by_category)){const max=Math.max(0.1,...items.map(i=>Math.abs(i.mean_g)));cats.innerHTML+=`<h3 class="small" style="margin:12px 0 4px">${field}</h3><table class="small">`+items.map(i=>`<tr><td style="width:40%">${i.value}</td><td class="num" style="width:12%">${f(i.mean_g)}</td><td><span class="bar" style="width:${Math.round(Math.abs(i.mean_g)/max*200)}px;opacity:${i.mean_g<0?.5:1}"></span></td><td class="num mut">${i.papers} papers, ${i.rows} rows</td></tr>`).join('')+'</table>';}
 const pt=document.querySelector('#papers tbody');
-function render(q){q=(q||'').toLowerCase();pt.innerHTML=D.papers.filter(p=>!q||JSON.stringify(p).toLowerCase().includes(q)).map(p=>`<tr><td><b>${p.title}</b><div class="mut small">${p.record_id} · ${p.year} · ${p.population}${p.summary?`<details><summary>summary</summary><pre>${p.summary}</pre></details>`:''}</div></td><td>${p.stage}${p.stratum?` <span class="badge">${p.stratum}</span>`:''}${p.routed?` <span class="badge bad" title="${p.why}">routed</span>`:''}</td><td>${p.design}</td><td class="num">${p.n}</td><td class="small">${p.tasks.map(t=>`${t.task_id} ${t.name} <span class="mut">(${t.label}; ${t.design}${t.complex==='1'||t.complex==='True'?'; complex':''})</span>`).join('<br>')}</td><td class="small">${p.main.map(m=>`${m.task}/${m.arm} ${m.measure}${m.subgroup&&m.subgroup!=='full sample'?` [${m.subgroup}]`:''}: ${m.effect||''}${m.g!=null?` <span class="mut">g=${f(m.g)}</span>`:''}`).join('<br>')}</td><td>${p.fails?`<span class="badge bad">${p.fails} checks</span>`:''}</td></tr>`).join('');}
+function render(q){q=(q||'').toLowerCase();pt.innerHTML=D.papers.filter(p=>!q||JSON.stringify(p).toLowerCase().includes(q)).map(p=>`<tr><td><b>${p.title}</b><div class="mut small">${p.record_id} · ${p.year} · ${p.population}${p.summary?`<details><summary>summary</summary><pre>${p.summary}</pre></details>`:''}</div></td><td>${p.stage}${p.stratum?` <span class="badge">${p.stratum}</span>`:''}${p.routed?` <span class="badge bad" title="${p.why}">routed</span>`:''}</td><td>${p.design}</td><td class="num">${p.n}</td><td class="small">${p.tasks.map(t=>`${t.task_id} ${t.name} <span class="mut">(${t.label}; ${t.design}${t.complex==='1'||t.complex==='True'?'; complex':''})</span>`).join('<br>')}</td><td class="small">${p.main.map(m=>`${m.task}/${m.arm} ${m.measure}${m.subgroup&&m.subgroup!=='full sample'?` [${m.subgroup}]`:''}: ${m.effect||''}${m.g!=null?` <span class="mut">g=${f(m.g)}</span>`:''}${m.cls&&m.cls!=='performance'?` <span class="badge">${m.cls}</span>`:''}`).join('<br>')}</td><td>${p.fails?`<span class="badge bad">${p.fails} checks</span>`:''}</td></tr>`).join('');}
 render('');document.getElementById('q').addEventListener('input',e=>render(e.target.value));
 document.getElementById('synth').innerHTML=D.synthesis.map(s=>`<details><summary>${s.title}</summary><pre>${s.text}</pre></details>`).join('')||'<span class="mut">no drafts yet</span>';
 </script></body></html>
