@@ -1,0 +1,410 @@
+#!/usr/bin/env python3
+"""Checks on one extracted record: quotes found in the PDF text, numbers present in their
+quotes, the structure the rules require, categories in the taxonomy, one main row per
+estimand. Each issue is {"path", "code", "severity", "message"}; a `fail` routes the paper to
+a human, a `warn` is recorded.
+
+    python3 -m scripts.extraction.checks --selftest
+"""
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.extraction"
+
+from ..screening.fulltext_judge import FOUND, check_quote, snap_quote  # noqa: E402
+from ..textnorm import norm  # noqa: E402
+from . import taxonomy as T  # noqa: E402
+from .schema import QUOTE_GROUPS, model_fields, wrapped  # noqa: E402
+
+NUMERIC = ("integer", "number")
+FOUND_ALL = FOUND | {"table_cells"}     # a quote of table cells: every number on the cited page (or next to it)
+NUM_TOKEN = re.compile(r"-?\d[\d.,]*\d|\d")
+
+
+def table_cells(quote, page, pages):
+    """A table cell and its standard error sit on different lines of the text layer, with other
+    columns between them, so a quote like "0.138*** (0.0199)" is never contiguous. It passes
+    when every number of the quote is on one page and there are at most twelve of them (a row
+    of a table, not a paragraph).
+    Returns the page the cells were found on (the cited page or its neighbours first, then any
+    page: printed page numbers and PDF indices differ), or None."""
+    nums = [norm(x) for x in NUM_TOKEN.findall(quote or "")]
+    nums = [x for x in nums if x]
+    if not nums or len(nums) > 12:
+        return None
+    words = [w for w in re.findall(r"[A-Za-z]{4,}", quote or "")]
+    order = [page, page - 1, page + 1] + [p for p in sorted(pages) if abs(p - page) > 1]
+    for p in order:
+        body = pages.get(p, "")
+        if body and all(x in body for x in nums) and all(norm(w) in body for w in words[:3]):
+            return p
+    return None
+
+
+def value_of(cell):
+    """The plain value of a cell, wrapped or not."""
+    if isinstance(cell, dict) and "value" in cell:
+        return cell["value"]
+    return cell
+
+
+def cells(rec):
+    """Every cell of a record as (path, variable, cell, parent) — study fields, then per task,
+    its fields, arms and results."""
+    out = []
+    study = rec.get("study") or {}
+    for v in model_fields("study"):
+        out.append((f"study.{v['field']}", v, study.get(v["field"]), study))
+    for i, t in enumerate(rec.get("tasks") or []):
+        for v in model_fields("task"):
+            out.append((f"tasks[{i}].{v['field']}", v, t.get(v["field"]), t))
+        for j, a in enumerate(t.get("arms") or []):
+            for v in model_fields("arm"):
+                out.append((f"tasks[{i}].arms[{j}].{v['field']}", v, a.get(v["field"]), a))
+        for j, r in enumerate(t.get("results") or []):
+            for v in model_fields("result"):
+                out.append((f"tasks[{i}].results[{j}].{v['field']}", v, r.get(v["field"]), r))
+    return out
+
+
+# ------------------------------------------------------------------ quotes
+
+def quote_sites(rec):
+    """Every quote of a record: (path, holder dict, quote key, page key, the values it backs)."""
+    out = []
+    for path, v, cell, parent in cells(rec):
+        if wrapped(v) and v["ev"] == "value" and not v["qg"] and isinstance(cell, dict) and cell.get("quote"):
+            out.append((path, cell, "quote", "page", [(v, cell.get("value"))]))
+    for i, t in enumerate(rec.get("tasks") or []):
+        for j, r in enumerate(t.get("results") or []):
+            for grp, (qk, pk) in QUOTE_GROUPS.items():
+                if r.get(qk):
+                    backed = [(v, r.get(v["field"])) for v in model_fields("result") if v["qg"] == grp]
+                    out.append((f"tasks[{i}].results[{j}].{grp}", r, qk, pk, backed))
+    return out
+
+
+def verify_quotes(rec, pages, rpages):
+    """Check every quote against the page text; snap an edited quote to the paper's passage.
+    Edits the record in place (snapped quotes replace the model's, the model's kept under
+    `model_quote`). Returns the list of quote records."""
+    out = []
+    for path, holder, qk, pk, backed in quote_sites(rec):
+        q, pg = holder.get(qk) or "", int(holder.get(pk) or 0)
+        st = check_quote(q, pg, pages)
+        rec_q = {"path": path, "quote": q, "page": pg, "check": st}
+        if st in ("not_found", "empty"):
+            hit = snap_quote(q, pg, rpages) if st == "not_found" else None
+            # a snapped passage that lost a number the cell needs is no match: keep the model's quote
+            if hit and any(v["type"] in NUMERIC and val is not None and number_in_quote(val, q) and not number_in_quote(val, hit[0])
+                           for v, val in backed):
+                hit = None
+            if hit:
+                holder["model_" + qk] = q
+                holder[qk], holder[pk] = hit[0], hit[1]
+                rec_q.update(model_quote=q, quote=hit[0], page=hit[1], check="snapped")
+            else:
+                tp = table_cells(q, pg, pages)
+                if tp is not None:
+                    rec_q["check"], rec_q["page"] = "table_cells", tp
+                    holder[pk] = tp
+        out.append(rec_q)
+    return out
+
+
+# ------------------------------------------------------------------ numbers in quotes
+
+def _renderings(v):
+    """Ways a number may be printed: as is, with more decimals (0.090), with thousands
+    separators (1,571), as a percentage or a share, absolute value."""
+    out = set()
+    for x in {v, abs(v)}:
+        out |= {f"{x}", f"{x:g}", f"{x:.1f}", f"{x:.2f}", f"{x:.3f}", f"{x:.4f}", f"{x:,}", f"{x:,.1f}", f"{x:,.2f}",
+                f"{x:,.3f}", f"{x * 100:g}", f"{x / 100:g}", f"{x * 100:.1f}", f"{x * 100:.2f}"}
+        if float(x).is_integer():
+            out |= {str(int(x)), f"{int(x):,}", f"{int(x) / 100:g}"}
+    out = {s.lstrip("0") if s.startswith("0.") and False else s for s in out}
+    return {s for s in out if s and s != "."}
+
+
+def number_in_quote(v, quote):
+    """Whether the number is printed in the quote: a rendering of it bounded by non-digits
+    (so 0.4 is not found in 10.45, and 130 not in 0.61130); signs are ignored."""
+    if v is None or quote is None:
+        return True
+    q = quote.replace("−", "-").replace("–", "-").replace("\u202f", " ").replace("\xa0", " ")
+    for s in _renderings(float(v)):
+        pat = r"(?<![\d.,])" + re.escape(s) + r"(?![\d])"
+        if re.search(pat, q):
+            return True
+        # a leading zero dropped (".45" for 0.45) or a decimal comma
+        if s.startswith("0."):
+            if re.search(r"(?<![\d.,])" + re.escape(s[1:]) + r"(?![\d])", q):
+                return True
+        if "." in s and re.search(r"(?<![\d.,])" + re.escape(s.replace(".", ",")) + r"(?![\d])", q):
+            return True
+    return False
+
+
+SOFT = {"se", "ci_low", "ci_high", "p_value", "n"}     # printed apart from the quoted cell more often than not
+
+
+def number_on_page(v, page, pages):
+    for p in (page, page - 1, page + 1):
+        body = pages.get(p, "")
+        if body and any(norm(s) and norm(s) in body for s in _renderings(float(v))):
+            return True
+    return False
+
+
+def numbers_in_quotes(rec, pages=None):
+    issues = []
+    for path, holder, qk, pk, backed in quote_sites(rec):
+        for v, val in backed:
+            if v["type"] in NUMERIC and val is not None and not number_in_quote(val, holder.get(qk)):
+                at = path if path.endswith(v["field"]) else f"{path}:{v['field']}"
+                if v["field"] in SOFT and pages is not None and number_on_page(val, int(holder.get(pk) or 0), pages):
+                    issues.append({"path": at, "code": "number_on_page_not_in_quote", "severity": "warn",
+                                   "message": f"{v['field']} = {val} is on the cited page but not in the quote"})
+                elif v["field"] == "n" and pages is not None:
+                    issues.append({"path": at, "code": "n_not_in_quote", "severity": "warn",
+                                   "message": f"n = {val} is not in the quote (counts are often stated elsewhere)"})
+                else:
+                    issues.append({"path": at, "code": "number_not_in_quote", "severity": "fail",
+                                   "message": f"{v['field']} = {val} does not appear in its quote"})
+    return issues
+
+
+# ------------------------------------------------------------------ structure
+
+def _num(x):
+    return x if isinstance(x, (int, float)) and not isinstance(x, bool) else None
+
+
+def estimand_key(task_id, r):
+    return (task_id, value_of(r.get("arm")), value_of(r.get("vs_arm")), (value_of(r.get("measure")) or "").strip().lower(),
+            (value_of(r.get("subgroup")) or "full sample").strip().lower(), (value_of(r.get("horizon")) or "").strip().lower())
+
+
+def structure(rec, iwa_ids=None):
+    issues = []
+    iwa_ids = T.iwa_ids() if iwa_ids is None else iwa_ids
+
+    def fail(path, code, msg):
+        issues.append({"path": path, "code": code, "severity": "fail", "message": msg})
+
+    def warn(path, code, msg):
+        issues.append({"path": path, "code": code, "severity": "warn", "message": msg})
+
+    study = rec.get("study") or {}
+    tasks = rec.get("tasks") or []
+    meets = value_of(study.get("meets_criteria"))
+    if meets is True and not any(t.get("results") for t in tasks):
+        fail("tasks", "no_results", "meets_criteria is true but no result row was extracted")
+    if meets is False and not value_of(study.get("exclusion_reason")):
+        warn("study.exclusion_reason", "no_reason", "meets_criteria is false without a reason")
+    sample_size = _num(value_of(study.get("sample_size")))
+    task_ids = [value_of(t.get("task_id")) for t in tasks]
+    if len(set(task_ids)) != len(task_ids):
+        fail("tasks", "duplicate_task_id", f"task ids repeat: {task_ids}")
+    for i, t in enumerate(tasks):
+        at = f"tasks[{i}]"
+        tid = value_of(t.get("task_id"))
+        arms = t.get("arms") or []
+        results = t.get("results") or []
+        arm_ids = [value_of(a.get("arm_id")) for a in arms]
+        if len(set(arm_ids)) != len(arm_ids):
+            fail(f"{at}.arms", "duplicate_arm_id", f"arm ids repeat: {arm_ids}")
+        baselines = [a for a in arms if value_of(a.get("is_baseline")) is True]
+        if len(baselines) > 1:
+            fail(f"{at}.arms", "several_baselines", "more than one baseline arm")
+        contrasts = {value_of(r.get("contrast_type")) for r in results}
+        if not baselines and contrasts & {"ai_vs_no_ai", "pre_vs_post"}:
+            fail(f"{at}.arms", "no_baseline", "a no-AI contrast is reported but no arm is the baseline")
+        for a in baselines:
+            if value_of(a.get("ai_role")) not in (None, "none"):
+                warn(f"{at}.arms", "baseline_ai_role", "the baseline arm has an AI role")
+        n_arms = [_num(value_of(a.get("n_arm"))) for a in arms]
+        if sample_size and sample_size > 0 and value_of(t.get("experimental_design")) == "across_person" \
+                and arms and all(n is not None for n in n_arms) and sum(n_arms) > sample_size * 1.02:
+            fail(f"{at}.arms", "n_arm_exceeds_sample", f"sum of n_arm {sum(n_arms)} exceeds sample_size {sample_size}")
+        iwa = value_of(t.get("iwa")) or []
+        bad = [x for x in iwa if x not in iwa_ids]
+        if bad:
+            fail(f"{at}.iwa", "iwa_unknown", f"not O*NET IWA ids: {bad}")
+        if len(iwa) > 3:
+            warn(f"{at}.iwa", "iwa_too_many", f"{len(iwa)} IWAs, at most 3")
+        by_arm = {value_of(a.get("arm_id")): a for a in arms}
+        base_rows = {}
+        mains = {}
+        for j, r in enumerate(results):
+            rat = f"{at}.results[{j}]"
+            aid, vs = value_of(r.get("arm")), value_of(r.get("vs_arm"))
+            if aid not in by_arm:
+                fail(rat, "arm_unknown", f"arm {aid!r} is not an arm of the task")
+            if vs is not None and vs not in by_arm:
+                fail(rat, "vs_arm_unknown", f"vs_arm {vs!r} is not an arm of the task")
+            if vs is not None and vs == aid:
+                fail(rat, "vs_self", "vs_arm equals arm")
+            eff = {k: _num(value_of(r.get(k))) for k in ("effect_value", "se", "ci_low", "ci_high", "p_value")}
+            if vs is None:
+                if any(x is not None for x in eff.values()) or value_of(r.get("effect_reported")):
+                    fail(rat, "baseline_with_effect", "a baseline row (no vs_arm) carries effect fields")
+                if value_of(r.get("contrast_type")) is not None:
+                    warn(rat, "baseline_contrast", "a baseline row has a contrast_type")
+                k = (value_of(r.get("measure")) or "").strip().lower(), (value_of(r.get("subgroup")) or "full sample").strip().lower(), (value_of(r.get("horizon")) or "").strip().lower()
+                base_rows.setdefault((aid, k), r)
+            else:
+                if value_of(r.get("contrast_type")) is None:
+                    warn(rat, "no_contrast_type", "a treatment row without contrast_type")
+            n, n_arm = _num(value_of(r.get("n"))), _num(value_of((by_arm.get(aid) or {}).get("n_arm")))
+            if n is not None and n_arm is not None and n > n_arm * 1.02:
+                warn(rat, "n_exceeds_arm", f"n {n} exceeds the arm's n_arm {n_arm}")
+            if eff["ci_low"] is not None and eff["ci_high"] is not None and eff["ci_low"] > eff["ci_high"]:
+                fail(rat, "ci_reversed", "ci_low is above ci_high")
+            if eff["effect_value"] is not None and eff["ci_low"] is not None and eff["ci_high"] is not None \
+                    and not (eff["ci_low"] - 1e-9 <= eff["effect_value"] <= eff["ci_high"] + 1e-9):
+                fail(rat, "effect_outside_ci", "effect_value lies outside its interval")
+            if eff["p_value"] is not None and not (0 <= eff["p_value"] <= 1):
+                fail(rat, "p_out_of_range", f"p_value {eff['p_value']}")
+            if value_of(r.get("is_main")) is True:
+                k = estimand_key(tid, r)
+                if k in mains:
+                    fail(rat, "duplicate_main", "a second main row for the same estimand")
+                mains[k] = j
+            if value_of(r.get("abstract_number")) and value_of(r.get("is_main")) is not True:
+                warn(rat, "abstract_number_not_main", "abstract_number on a row that is not main")
+        # sign of a mean difference against the arm means; baseline rows to compute g
+        for j, r in enumerate(results):
+            rat = f"{at}.results[{j}]"
+            vs = value_of(r.get("vs_arm"))
+            if vs is None:
+                continue
+            k = (value_of(r.get("measure")) or "").strip().lower(), (value_of(r.get("subgroup")) or "full sample").strip().lower(), (value_of(r.get("horizon")) or "").strip().lower()
+            b = base_rows.get((vs, k))
+            m_t, m_c = _num(value_of(r.get("mean"))), _num(value_of((b or {}).get("mean")))
+            if m_t is not None and b is None:
+                warn(rat, "no_baseline_row", "the arm mean has no baseline row with the same measure, subgroup and horizon")
+            ev = _num(value_of(r.get("effect_value")))
+            if m_t is not None and m_c is not None and ev is not None and value_of(r.get("effect_type")) == "mean_difference" \
+                    and (m_t - m_c) * ev < 0 and abs(m_t - m_c) > 1e-9:
+                fail(rat, "sign_disagrees", f"effect_value {ev} has the opposite sign of mean difference {m_t - m_c:g}")
+    return issues
+
+
+def categories(rec):
+    """Values of coded fields in the taxonomy, or `other` with a proposed term."""
+    issues = []
+    for path, v, cell, parent in cells(rec):
+        if v["type"] not in ("enum", "multi") or cell is None:
+            continue
+        val = value_of(cell)
+        if val is None:
+            continue
+        codes = {o["code"] for o in v["options"]}
+        vals = val if isinstance(val, list) else [val]
+        for x in vals:
+            if x not in codes:
+                issues.append({"path": path, "code": "not_in_options", "severity": "fail",
+                               "message": f"{x!r} is not a category of {v['field']}"})
+            elif x == "other" and v["open"] and not (isinstance(cell, dict) and (cell.get("proposed") or "").strip()):
+                issues.append({"path": path, "code": "other_without_term", "severity": "warn",
+                               "message": f"{v['field']} is other without a proposed term"})
+    return issues
+
+
+def confidence(rec):
+    """Low ratings, as issues (they route the paper)."""
+    issues = []
+
+    def scan(node, at):
+        for g, c in ((node or {}).get("confidence") or {}).items():
+            if (c or {}).get("level") == "low":
+                issues.append({"path": f"{at}.confidence.{g}", "code": "low_confidence", "severity": "fail",
+                               "message": (c or {}).get("notes") or "low confidence"})
+    scan(rec.get("study"), "study")
+    for i, t in enumerate(rec.get("tasks") or []):
+        scan(t, f"tasks[{i}]")
+        for j, a in enumerate(t.get("arms") or []):
+            scan(a, f"tasks[{i}].arms[{j}]")
+        for j, r in enumerate(t.get("results") or []):
+            scan(r, f"tasks[{i}].results[{j}]")
+    return issues
+
+
+def quote_issues(quotes):
+    return [{"path": q["path"], "code": "quote_not_found", "severity": "fail",
+             "message": f"quote not found in the PDF text (p. {q['page']}): \"{q['quote'][:120]}\""}
+            for q in quotes if q["check"] not in FOUND_ALL]
+
+
+def run_all(rec, quotes, pages=None):
+    return quote_issues(quotes) + numbers_in_quotes(rec, pages) + structure(rec) + categories(rec) + confidence(rec)
+
+
+def review_reasons(issues):
+    fails = [i for i in issues if i["severity"] == "fail"]
+    codes = {}
+    for i in fails:
+        codes[i["code"]] = codes.get(i["code"], 0) + 1
+    return "; ".join(f"{c} x{n}" if n > 1 else c for c, n in sorted(codes.items()))
+
+
+# ------------------------------------------------------------------ selftest
+
+def _selftest():
+    rec = {"study": {"meets_criteria": {"value": True, "quote": "q", "page": 1},
+                     "sample_size": {"value": 100, "quote": "100 participants", "page": 2},
+                     "confidence": {"design": {"level": "high", "notes": ""}, "sample": {"level": "low", "notes": "guess"}}},
+           "tasks": [{"task_id": "T1", "iwa": ["4.A.1.a.1.I01", "bogus"], "experimental_design": {"value": "across_person", "quote": "q", "page": 1},
+                      "arms": [{"arm_id": "C", "is_baseline": True, "n_arm": {"value": 60, "quote": "60", "page": 1}},
+                               {"arm_id": "T1", "is_baseline": False, "n_arm": {"value": 60, "quote": "60", "page": 1}}],
+                      "results": [
+                          {"arm": "C", "vs_arm": None, "measure": "time (min)", "subgroup": "full sample", "horizon": None,
+                           "n": 60, "mean": 30.0, "sd": 5.0, "stats_quote": "30.0 (5.0) n=60", "stats_page": 3,
+                           "effect_value": None, "se": None, "ci_low": None, "ci_high": None, "p_value": None, "effect_reported": None,
+                           "is_main": False, "abstract_number": None, "contrast_type": None, "effect_type": None},
+                          {"arm": "T1", "vs_arm": "C", "measure": "time (min)", "subgroup": "full sample", "horizon": None,
+                           "n": 70, "mean": 20.0, "sd": 5.0, "stats_quote": "20.0 (5.0) n=70", "stats_page": 3,
+                           "effect_reported": "-10 min", "effect_value": 10.0, "effect_type": {"value": "mean_difference", "proposed": None},
+                           "se": 1.0, "ci_low": 8.0, "ci_high": 12.0, "p_value": 1.5, "effect_quote": "difference of 10 minutes (SE 1.0), CI [8, 12]", "effect_page": 3,
+                           "is_main": True, "abstract_number": "40%", "abstract_quote": "reduced time by 40%", "abstract_page": 1, "contrast_type": {"value": "ai_vs_no_ai", "proposed": None}},
+                          {"arm": "T1", "vs_arm": "C", "measure": "time (min)", "subgroup": "full sample", "horizon": None,
+                           "n": None, "mean": None, "sd": None, "effect_reported": "-9", "effect_value": -9.0, "effect_type": {"value": "mean_difference", "proposed": None},
+                           "effect_quote": "-9 with controls", "effect_page": 4, "is_main": True, "abstract_number": None, "contrast_type": {"value": "other", "proposed": ""},
+                           "se": None, "ci_low": None, "ci_high": None, "p_value": None},
+                          {"arm": "T9", "vs_arm": "C", "measure": "quality", "subgroup": "full sample", "horizon": None,
+                           "n": 70, "mean": 4.0, "sd": None, "stats_quote": "mean 4.1", "stats_page": 5, "effect_value": None,
+                           "se": None, "ci_low": None, "ci_high": None, "p_value": None, "effect_reported": None, "is_main": False, "abstract_number": None,
+                           "contrast_type": {"value": "ai_vs_no_ai", "proposed": None}, "effect_type": None}]}]}
+    issues = numbers_in_quotes(rec) + structure(rec) + categories(rec) + confidence(rec)
+    codes = sorted(i["code"] for i in issues)
+    want = ["arm_unknown", "duplicate_main", "iwa_unknown", "low_confidence", "n_arm_exceeds_sample", "n_exceeds_arm",
+            "no_baseline_row", "number_not_in_quote", "other_without_term", "p_out_of_range", "sign_disagrees"]
+    missing = [w for w in want if w not in codes]
+    assert not missing, f"missing {missing}; got {codes}"
+    assert number_in_quote(0.41, "an effect of 0.41 SDs") and number_in_quote(40, "by 40%") \
+        and number_in_quote(0.4, "by 40%") and number_in_quote(1475, "n = 1,475 agents") \
+        and not number_in_quote(0.4, "by 10.45") and number_in_quote(-0.18, "−0.18 (0.05)") \
+        and number_in_quote(130, "0.52 129 5.68 0.61 130 4.38 0.45") and number_in_quote(0.09, "GPT only 0.090*** (0.021)") \
+        and number_in_quote(2260, "Timing 125 1,571 920 119 1,853 995 129 2,260 917") and not number_in_quote(130, "0.61130 4.38") \
+        and number_in_quote(-407.329, "GPT only - 407.329*** (121.833)")
+    print(f"selftest ok: {len(issues)} issues on the synthetic record: {codes}")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        _selftest()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

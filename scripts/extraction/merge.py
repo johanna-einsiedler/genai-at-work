@@ -1,0 +1,403 @@
+#!/usr/bin/env python3
+"""Build the canonical dataset: the frozen model records with the coders' corrections applied,
+categories mapped to the current taxonomy, checks re-run, Hedges' g computed, peer_reviewed
+filled from the pool.
+
+    python3 -m scripts.extraction.merge [--strict]
+
+Inputs: search/extraction/model/<rid>.json (extract.py), summaries/<rid>.json,
+complexity/<rid>.json, corrections/<rid>.<coder>.json (pull.py), taxonomy/mapping.csv
+(taxonomy_update.py --accept), sampling_frame.csv (sampling_frame.py), the screening pool.
+Model values are never edited in place: the corrections are a layer applied here, every time.
+
+A paper's final record is the coder's when a coder reviewed it (every task verified or
+flagged); the adjudicated file <rid>.adjudicated.json wins over coders, and the sampling
+frame's primary coder over a second coder. Otherwise the final record is the model's.
+
+Outputs in search/extraction/dataset/: study.csv, tasks.csv, arms.csv, results.csv (with g,
+g_lo, g_hi, g_source), cells.csv (one row per cell: model value, human value, corrected),
+checks.csv (issues on the final records), statements.csv, papers.csv (stage per paper) and
+dataset.json (the nested final records). --strict exits 1 when a final record fails a check.
+"""
+
+import argparse
+import csv
+import json
+import math
+import sys
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.extraction"
+
+from ..screening.common import load_pool  # noqa: E402
+from . import checks as C  # noqa: E402
+from . import taxonomy as T  # noqa: E402
+from .complexity import load_complexity  # noqa: E402
+from .extract import MODEL_DIR, load_model  # noqa: E402
+from .pull import CORRECTIONS, ekey, norm_s, plain  # noqa: E402
+from .relabel import load_relabel  # noqa: E402
+from .summarize import load_summary  # noqa: E402
+
+DATASET = T.EXTRACTION / "dataset"
+MAPPING = T.TAX / "mapping.csv"
+FRAME = T.EXTRACTION / "sampling_frame.csv"
+PREPRINT_VENUES = ("ssrn", "social science research network", "zenodo", "research square", "medrxiv", "biorxiv",
+                   "arxiv", "open science framework", "osf", "nber", "cesifo", "iza", "econstor", "psyarxiv",
+                   "preprints.org", "authorea", "working paper")
+PEER_TYPES = {"article", "conference-paper", "book-chapter", "review"}
+
+
+# ------------------------------------------------------------------ inputs
+
+def load_mapping():
+    """{(field, normalised term): code}"""
+    out = {}
+    if MAPPING.exists():
+        with MAPPING.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                out[(r["field"], norm_s(r["term"]))] = r["code"]
+    return out
+
+
+def load_frame():
+    if not FRAME.exists():
+        return {}
+    with FRAME.open(encoding="utf-8") as f:
+        return {r["record_id"]: r for r in csv.DictReader(f)}
+
+
+def corrections_for(rid, frame_row):
+    """The correction file that decides the paper: adjudicated > the frame's primary coder >
+    any single reviewed file; also every file, for cells.csv."""
+    files = sorted(CORRECTIONS.glob(f"{rid}.*.json"))
+    all_ = []
+    for p in files:
+        try:
+            all_.append(json.loads(p.read_text(encoding="utf-8")))
+        except json.JSONDecodeError:
+            continue
+    adj = next((c for c in all_ if c.get("coder") == "adjudicated"), None)
+    if adj:
+        return adj, all_
+    primary = (frame_row or {}).get("primary")
+    reviewed = [c for c in all_ if c.get("reviewed")]
+    pri = next((c for c in reviewed if c.get("coder") == primary), None)
+    return pri or (reviewed[0] if reviewed else None), all_
+
+
+def peer_reviewed(e):
+    if not e:
+        return None
+    if e.get("predatory_list"):
+        return "predatory_journal"
+    venue = (e.get("venue") or "").lower()
+    types = set(e.get("doc_types") or [])
+    if any(v in venue for v in PREPRINT_VENUES) or not venue:
+        return "no"
+    return "yes" if types & PEER_TYPES else "no"
+
+
+# ------------------------------------------------------------------ the final record
+
+def apply_relabel(rec, rid, source, issues):
+    """Relabelled open fields (relabel.py) under the current taxonomy: applied when the final
+    record is the model's; listed, never applied, when a coder set the cell."""
+    rl = load_relabel(rid)
+    n = 0
+    if not rl:
+        return 0
+    for field, d in (rl.get("fields") or {}).items():
+        if d.get("schema_hash") != T.schema_hash():
+            continue
+        for c in d.get("cells") or []:
+            node = rec
+            try:
+                for seg in c["path"].replace("]", "").replace("[", ".").split("."):
+                    node = node[int(seg)] if seg.isdigit() else node[seg]
+            except (KeyError, IndexError, TypeError):
+                continue
+            if node.get(field) == c["value"]:
+                continue
+            if source == "model":
+                node[field] = c["value"]
+                if c.get("proposed"):
+                    node.setdefault("_proposed", {})[field] = c["proposed"]
+                n += 1
+            else:
+                issues.append({"path": f"{c['path']}.{field}", "code": "relabel_differs_from_coder", "severity": "warn",
+                               "message": f"relabel under the current taxonomy says {c['value']!r}, the coder {node.get(field)!r}"})
+    return n
+
+
+def apply_mapping(rec, mapping):
+    """`other` + proposed term -> the accepted code, for every open field; the term stays in
+    `_proposed`. Returns the number of cells mapped."""
+    n = 0
+
+    def node(d, level):
+        nonlocal n
+        for v in T.by_level(level):
+            if not v["open"]:
+                continue
+            val = d.get(v["field"])
+            term = (d.get("_proposed") or {}).get(v["field"])
+            if v["type"] == "enum" and val == "other" and term:
+                code = mapping.get((v["field"], norm_s(term)))
+                if code:
+                    d[v["field"]] = code
+                    n += 1
+            elif v["type"] == "multi" and isinstance(val, list) and "other" in val and term:
+                code = mapping.get((v["field"], norm_s(term)))
+                if code:
+                    d[v["field"]] = [code if x == "other" else x for x in val]
+                    n += 1
+    node(rec["study"], "study")
+    for t in rec["tasks"]:
+        node(t, "task")
+        for a in t.get("arms") or []:
+            node(a, "arm")
+        for r in t.get("results") or []:
+            node(r, "result")
+    return n
+
+
+def final_record(mrec, corr):
+    """The model record (plain) with the coder's record on top when the paper was reviewed."""
+    mp = plain(mrec["record"])
+    if not corr or not corr.get("reviewed"):
+        return mp, "model"
+    h = corr["human"]
+    study = dict(mp["study"])
+    if h.get("study"):
+        study.update({k: v for k, v in h["study"].items() if k != "_proposed"})
+        if h["study"].get("_proposed"):
+            study["_proposed"] = {**(study.get("_proposed") or {}), **h["study"]["_proposed"]}
+    tasks = []
+    m_tasks = {t.get("task_id"): t for t in mp["tasks"]}
+    for ht in h.get("tasks") or []:
+        base = dict(m_tasks.get(ht.get("task_id")) or {})
+        t = {**base, **{k: v for k, v in ht.items() if k not in ("arms", "results", "_proposed")}}
+        if ht.get("_proposed"):
+            t["_proposed"] = {**(base.get("_proposed") or {}), **ht["_proposed"]}
+        m_arms = {a.get("arm_id"): a for a in base.get("arms") or []}
+        t["arms"] = [{**(m_arms.get(a.get("arm_id")) or {}), **{k: v for k, v in a.items() if k != "_proposed"},
+                      **({"_proposed": a["_proposed"]} if a.get("_proposed") else {})} for a in ht.get("arms") or []]
+        m_rows = {}
+        for r in base.get("results") or []:
+            m_rows.setdefault(ekey(r), []).append(r)
+        rows = []
+        for hr in ht.get("results") or []:
+            src = (m_rows.get(ekey(hr)) or [{}])
+            mr = src.pop(0) if src and src[0] else {}
+            rows.append({**mr, **{k: v for k, v in hr.items() if k != "_proposed"},
+                         **({"_proposed": hr["_proposed"]} if hr.get("_proposed") else {})})
+        t["results"] = rows
+        tasks.append(t)
+    return {"study": study, "tasks": tasks}, corr.get("coder") or "coder"
+
+
+# ------------------------------------------------------------------ effect sizes
+
+def hedges_g(m1, m2, s1, s2, n1, n2):
+    if None in (m1, m2, s1, s2, n1, n2) or n1 < 2 or n2 < 2:
+        return None
+    df = n1 + n2 - 2
+    sp = math.sqrt(((n1 - 1) * s1 ** 2 + (n2 - 1) * s2 ** 2) / df)
+    if sp <= 0:
+        return None
+    j = 1 - 3 / (4 * df - 1)
+    g = j * (m1 - m2) / sp
+    se = math.sqrt((n1 + n2) / (n1 * n2) + g ** 2 / (2 * (n1 + n2)))
+    return g, g - 1.959964 * se, g + 1.959964 * se, se
+
+
+def _num(x):
+    return float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) else None
+
+
+def add_effect_sizes(rec):
+    """g on treatment rows: from the arm statistics joined to the baseline row of the same
+    measure, subgroup and horizon; else from a reported standardized difference. The sign is
+    flipped where lower is better, so g > 0 always means AI did better."""
+    for t in rec["tasks"]:
+        rows = t.get("results") or []
+        base = {}
+        for r in rows:
+            if r.get("vs_arm") is None:
+                base.setdefault((r.get("arm"), norm_s(r.get("measure") or ""), norm_s(r.get("subgroup") or "full sample"),
+                                 norm_s(r.get("horizon") or "")), r)
+        for r in rows:
+            r["g"], r["g_lo"], r["g_hi"], r["g_se"], r["g_source"] = None, None, None, None, None
+            if r.get("vs_arm") is None:
+                continue
+            flip = -1 if r.get("direction") == "down" else 1
+            b = base.get((r.get("vs_arm"), norm_s(r.get("measure") or ""), norm_s(r.get("subgroup") or "full sample"),
+                          norm_s(r.get("horizon") or "")))
+            out = None
+            if b:
+                out = hedges_g(_num(r.get("mean")), _num(b.get("mean")), _num(r.get("sd")), _num(b.get("sd")),
+                               _num(r.get("n")), _num(b.get("n")))
+                src = "arm_stats"
+            if out is None and r.get("effect_type") == "standardized_difference" and _num(r.get("effect_value")) is not None:
+                g = _num(r["effect_value"])
+                se = _num(r.get("se"))
+                if se is None and _num(r.get("ci_low")) is not None and _num(r.get("ci_high")) is not None:
+                    se = (_num(r["ci_high"]) - _num(r["ci_low"])) / (2 * 1.959964)
+                out = (g, g - 1.959964 * se if se else None, g + 1.959964 * se if se else None, se)
+                src = "reported"
+            if out:
+                g, lo, hi, se = out
+                r["g"], r["g_se"], r["g_source"] = flip * g, se, src
+                if lo is not None and hi is not None:
+                    r["g_lo"], r["g_hi"] = (lo, hi) if flip == 1 else (-hi, -lo)
+    return rec
+
+
+# ------------------------------------------------------------------ writing
+
+def _cell(x):
+    if x is None:
+        return ""
+    if isinstance(x, bool):
+        return int(x)
+    if isinstance(x, list):
+        return "|".join(str(y) for y in x)
+    if isinstance(x, dict):
+        return json.dumps(x, ensure_ascii=False)
+    return x
+
+
+def write_csv(path, rows, cols):
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: _cell(r.get(k)) for k in cols})
+
+
+def cells_of(rec, rid, prefix=""):
+    """(path, field, level, value) for every taxonomy cell of a plain record."""
+    out = []
+    for v in T.by_level("study"):
+        out.append((f"study.{v['field']}", v["field"], "study", rec["study"].get(v["field"])))
+    for i, t in enumerate(rec["tasks"]):
+        for v in T.by_level("task"):
+            out.append((f"tasks[{i}].{v['field']}", v["field"], "task", t.get(v["field"])))
+        for j, a in enumerate(t.get("arms") or []):
+            for v in T.by_level("arm"):
+                out.append((f"tasks[{i}].arms[{j}].{v['field']}", v["field"], "arm", a.get(v["field"])))
+        for j, r in enumerate(t.get("results") or []):
+            for v in T.by_level("result"):
+                out.append((f"tasks[{i}].results[{j}].{v['field']}", v["field"], "result", r.get(v["field"])))
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--strict", action="store_true")
+    args = ap.parse_args()
+    DATASET.mkdir(parents=True, exist_ok=True)
+    mapping, frame, pool = load_mapping(), load_frame(), load_pool()
+    study_rows, task_rows, arm_rows, result_rows, cell_rows, check_rows, stmt_rows, paper_rows, nested = ([] for _ in range(9))
+    n_mapped, n_fail = 0, 0
+    for p in sorted(MODEL_DIR.glob("*.json")):
+        rid = p.stem
+        mrec = load_model(rid)
+        if not mrec or mrec.get("status") != "done":
+            continue
+        fr = frame.get(rid) or {}
+        corr, all_corr = corrections_for(rid, fr)
+        rec, source = final_record(mrec, corr)
+        relabel_issues = []
+        n_mapped += apply_relabel(rec, rid, source, relabel_issues)
+        n_mapped += apply_mapping(rec, mapping)
+        e = pool.get(rid) or {}
+        rec["study"]["peer_reviewed"] = peer_reviewed(e)
+        add_effect_sizes(rec)
+        issues = C.structure(rec) + C.categories(rec) + relabel_issues
+        s = load_summary(rid) or {}
+        issues += s.get("issues") or []
+        fails = sum(i["severity"] == "fail" for i in issues)
+        n_fail += bool(fails)
+        for i in issues:
+            check_rows.append({"record_id": rid, "source": source, **i})
+        cx = load_complexity(rid) or {}
+        cx_tasks = {t["task_id"]: t for t in cx.get("tasks") or []}
+        st = rec["study"]
+        study_rows.append({"record_id": rid, "title": mrec.get("title"), "source": source, **{k: v for k, v in st.items() if k not in ("confidence", "_proposed")},
+                           "proposed": st.get("_proposed"), "summary": s.get("summary", ""),
+                           "year": (e.get("date") or "")[:4], "venue": e.get("venue"), "doi": e.get("doi")})
+        for i, t in enumerate(rec["tasks"]):
+            tid = t.get("task_id")
+            c = cx_tasks.get(tid) or {}
+            human_scores = {f: t.get(f) for f, _ in T.SCORE}
+            task_rows.append({"record_id": rid, **{k: v for k, v in t.items() if k not in ("arms", "results", "confidence", "_proposed")},
+                              "proposed": t.get("_proposed"),
+                              **{f"{f}_model": (c.get("scores") or {}).get(f) for f, _ in T.SCORE},
+                              "complex_model": c.get("complex"),
+                              "complex_human": (sum(v == "yes" for v in human_scores.values()) >= 3) if all(human_scores.values()) else None})
+            for a in t.get("arms") or []:
+                arm_rows.append({"record_id": rid, "task_id": tid, **{k: v for k, v in a.items() if k not in ("confidence", "_proposed")},
+                                 "proposed": a.get("_proposed")})
+            for r in t.get("results") or []:
+                result_rows.append({"record_id": rid, "task_id": tid, "estimand": "|".join(str(x) for x in ekey(r)),
+                                    **{k: v for k, v in r.items() if k not in ("confidence", "_proposed")}, "proposed": r.get("_proposed"),
+                                    "task_label": t.get("task_label"), "soc_major_group": t.get("soc_major_group"),
+                                    "design_type": t.get("design_type"), "complex_model": c.get("complex"),
+                                    "ai_role": next((x.get("ai_role") for x in t.get("arms") or [] if x.get("arm_id") == r.get("arm")), None),
+                                    "sample_expertise": st.get("sample_expertise"), "sample_population_type": st.get("sample_population_type")})
+        # cells: model value, the deciding coder's value, every other coder's value
+        mp = plain(mrec["record"])
+        model_cells = {path: val for path, f, lvl, val in cells_of(mp, rid)}
+        final_cells = {path: (f, lvl, val) for path, f, lvl, val in cells_of(rec, rid)}
+        others = {c["coder"]: c for c in all_corr if c is not corr}
+        for path, (f, lvl, val) in final_cells.items():
+            mv = model_cells.get(path)
+            row = {"record_id": rid, "path": path, "field": f, "level": lvl, "model_value": mv, "final_value": val,
+                   "corrected": int(source != "model" and not C.value_of(mv) == val and str(mv) != str(val)),
+                   "source": source, "coder": (corr or {}).get("coder", ""), "mode": (corr or {}).get("mode", ""),
+                   "stratum": fr.get("stratum", ""), "pi": fr.get("pi", "")}
+            for coder, c in others.items():
+                hv = next((x["human"] for x in c.get("diffs") or [] if x["path"] == path), "__same__")
+                row[f"value_{coder}"] = "" if hv == "__same__" else hv
+            cell_rows.append(row)
+        for x in s.get("statements") or []:
+            stmt_rows.append({"record_id": rid, **x})
+        paper_rows.append({"record_id": rid, "title": mrec.get("title"), "stage": "reviewed" if source != "model" else ("imported" if any(all_corr) else "extracted"),
+                           "source": source, "coder": (corr or {}).get("coder", ""), "mode": (corr or {}).get("mode", ""),
+                           "stratum": fr.get("stratum", ""), "pi": fr.get("pi", ""), "meets_criteria": st.get("meets_criteria"),
+                           "human_review": int(bool(mrec.get("human_review"))), "human_review_why": mrec.get("human_review_why", ""),
+                           "fails_final": fails, "n_tasks": len(rec["tasks"]), "n_results": sum(len(t.get("results") or []) for t in rec["tasks"]),
+                           "prompt_hash": mrec.get("prompt_hash"), "schema_hash": mrec.get("schema_hash")})
+        nested.append({"record_id": rid, "title": mrec.get("title"), "source": source, "record": rec})
+
+    def cols(rows, first):
+        seen = list(first)
+        for r in rows:
+            for k in r:
+                if k not in seen:
+                    seen.append(k)
+        return seen
+    write_csv(DATASET / "study.csv", study_rows, cols(study_rows, ["record_id", "title", "year", "venue", "doi", "source"]))
+    write_csv(DATASET / "tasks.csv", task_rows, cols(task_rows, ["record_id", "task_id"]))
+    write_csv(DATASET / "arms.csv", arm_rows, cols(arm_rows, ["record_id", "task_id", "arm_id"]))
+    write_csv(DATASET / "results.csv", result_rows, cols(result_rows, ["record_id", "task_id", "arm", "vs_arm", "measure", "subgroup", "horizon", "estimand"]))
+    write_csv(DATASET / "cells.csv", cell_rows, cols(cell_rows, ["record_id", "path", "field", "level", "model_value", "final_value", "corrected", "source", "coder", "mode", "stratum", "pi"]))
+    write_csv(DATASET / "checks.csv", check_rows, ["record_id", "source", "path", "code", "severity", "message"])
+    write_csv(DATASET / "statements.csv", stmt_rows, ["record_id", "id", "statement", "quote", "page", "check", "result_ref"])
+    write_csv(DATASET / "papers.csv", paper_rows, cols(paper_rows, ["record_id", "title", "stage"]))
+    (DATASET / "dataset.json").write_text(json.dumps(nested, indent=1, ensure_ascii=False), encoding="utf-8")
+    n_rev = sum(1 for r in paper_rows if r["stage"] == "reviewed")
+    print(f"{len(paper_rows)} papers ({n_rev} reviewed), {len(task_rows)} tasks, {len(arm_rows)} arms, {len(result_rows)} result rows "
+          f"({sum(1 for r in result_rows if r.get('g') is not None)} with g), {len(cell_rows)} cells "
+          f"({sum(r['corrected'] for r in cell_rows)} corrected), {n_mapped} terms mapped, {n_fail} papers with failing checks "
+          f"-> {DATASET.relative_to(T.ROOT)}/")
+    if args.strict and n_fail:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

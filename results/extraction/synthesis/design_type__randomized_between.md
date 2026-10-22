@@ -1,0 +1,17 @@
+# design_type = randomized_between
+
+9 statements from 2 papers.
+
+The use of generative AI consistently reduced the time spent on tasks, with time savings ranging from over 6 minutes to 11 minutes, or 1,388 seconds [43d60f4bf29e:3, 43d60f4bf29e:5, 7c28763e769d:2]. When AI was used for tasks within its capabilities, such as creative product innovation or writing tasks, it improved both the completion rate and the quality of the work [43d60f4bf29e:1, 43d60f4bf29e:2, 7c28763e769d:3]. Specifically, average quality scores increased by 1.31 points (g = 2.42) for product innovation tasks and evaluator grades increased by 0.45 standard deviations (g = 0.45) for writing tasks [43d60f4bf29e:1, 7c28763e769d:3]. Completion rates for tasks within AI capabilities also rose from 82% to 91% (g = 0.54) among consultants using GPT-4 [43d60f4bf29e:2]. However, for complex business problem-solving tasks that fell outside the capabilities of AI, the correctness of the work decreased from 84.5% to 70.6% (g = -0.32) [43d60f4bf29e:4]. Despite this drop in correctness, the AI still increased the subjective coherence quality score of these complex tasks by 1.05 points (g = 0.46) [43d60f4bf29e:6]. Finally, beyond performance and speed improvements, workers experienced an increase in task enjoyment by 0.47 standard deviations (g = 0.47) when using ChatGPT [7c28763e769d:4].
+
+## Statements
+
+- [43d60f4bf29e:1] For tasks within the capabilities of AI, such as creative product innovation, the use of GPT-4 only produced a 1.31 increase in average quality scores. — Navigating the Jagged Technological Frontier: Fiel… (2026); g = 2.42
+- [43d60f4bf29e:2] For these same tasks, consultants using GPT-4 only completed about 91% of their tasks, compared to 82% in the control group. — Navigating the Jagged Technological Frontier: Fiel… (2026); g = 0.54
+- [43d60f4bf29e:3] Additionally, consultants using the GPT-only treatment reduced their time spent by 1,388 seconds compared to the control group. — Navigating the Jagged Technological Frontier: Fiel… (2026); g = 1.15
+- [43d60f4bf29e:4] Conversely, for a complex business problem-solving task outside the AI's capabilities, consultants using GPT-4 only were correct 70.6% of the time, compared to 84.5% for the control group. — Navigating the Jagged Technological Frontier: Fiel… (2026); g = -0.32
+- [43d60f4bf29e:5] Despite this decrease in correctness, those using GPT-4 only still completed the task with more than 6 minutes less time spent. — Navigating the Jagged Technological Frontier: Fiel… (2026); g = 0.42
+- [43d60f4bf29e:6] Furthermore, on the task outside the AI's capabilities, the GPT-only treatment increased the subjective coherence quality score by 1.05 points. — Navigating the Jagged Technological Frontier: Fiel… (2026); g = 0.46
+- [7c28763e769d:2] Participants with access to ChatGPT completed their posttreatment writing tasks 11 minutes faster than the control group, who took an average of 27 minutes. — Experimental evidence on the productivity effects … (2023)
+- [7c28763e769d:3] The treatment group also produced higher-quality work, with their average evaluator grades increasing by 0.45 standard deviations. — Experimental evidence on the productivity effects … (2023); g = 0.45
+- [7c28763e769d:4] In addition to performance gains, workers using ChatGPT enjoyed the tasks more by 0.47 standard deviations. — Experimental evidence on the productivity effects … (2023); g = 0.47

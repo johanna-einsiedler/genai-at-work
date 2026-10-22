@@ -1,0 +1,562 @@
+#!/usr/bin/env python3
+"""The variable taxonomy of the extraction stage: one module read by the prompt, the Metalens
+preset, the codebook, the checks, the merge and the manuscript table, so they cannot diverge.
+
+    python3 -m scripts.extraction.taxonomy              # the variables and their options
+    python3 -m scripts.extraction.taxonomy --refresh    # copy the sheet's CSV export to base.csv
+    python3 -m scripts.extraction.taxonomy --json       # the effective taxonomy as JSON
+
+The sheet (variable_taxonomy.xlsx, tab "taxonomy", exported by Google Sheets as
+"variable_taxonomy - taxonomy.csv") is version 1 of the taxonomy and is copied to
+search/extraction/taxonomy/base.csv; category definitions and classification notes come from
+it. Variables the sheet does not have yet (the task identity, the arms, the result rows, the
+design and contrast types, the summary) are defined here, in VARIABLES, with the same shape.
+
+The taxonomy is living. Open-vocabulary fields (OPEN) take the paper's own term when no
+category fits; taxonomy_update.py collects those terms per batch and, once the user accepts a
+proposal file, appends to search/extraction/taxonomy/amendments.jsonl. The effective taxonomy is
+base + amendments; every category records the batch that added it (`since`, "v1" for the
+sheet); schema_hash() covers both files, so a prompt or preset built from an older taxonomy is
+recognisable.
+
+Four levels: study (once per paper), task (one per distinct task the participants performed),
+arm (one per condition of a task, the no-AI baseline included), result (one row per arm x
+outcome measure x subgroup x horizon).
+"""
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.extraction"
+
+ROOT = Path(__file__).resolve().parents[2]
+EXTRACTION = ROOT / "search" / "extraction"
+TAX = EXTRACTION / "taxonomy"
+BASE = TAX / "base.csv"
+AMENDMENTS = TAX / "amendments.jsonl"
+SHEET_CSV = ROOT / "variable_taxonomy - taxonomy.csv"
+IWA_FILE = EXTRACTION / "onet_iwa.csv"
+
+LEVELS = ("study", "task", "arm", "result")
+LEVEL_TITLE = {"study": "Study (once per paper)", "task": "Task (one per distinct task)",
+               "arm": "Arm (one per condition of a task, the baseline included)",
+               "result": "Result (one row per arm, outcome measure, subgroup and horizon)"}
+BASE_VERSION = "v1"
+
+# ------------------------------------------------------------------ the sheet
+
+def _slug(s):
+    s = s.strip().lower().replace("&", " ").replace("/", " ").replace(",", " ").replace("-", " ")
+    s = re.sub(r"[^a-z0-9]+", "_", s).strip("_")
+    return s
+
+
+# sheet variable -> (field, code overrides, options to leave out)
+SHEET = {
+    "Scale": ("scale", {}, ()),
+    "Research design": ("research_design", {}, ()),
+    "experimental design": ("experimental_design", {}, ()),
+    "is_agentic": ("is_agentic", {}, ()),
+    "sample population type": ("sample_population_type", {}, ()),
+    "sample population expertise": ("sample_expertise", {}, ()),
+    "focus topic": ("focus_topic", {}, ()),
+    "focus dimension": ("focus_dimension", {}, ()),
+    "finding type labels": ("finding_type", {"productivity_effect time": "productivity_time",
+                                             "productivity_effect volume": "productivity_volume",
+                                             "productivity_effect quality": "productivity_quality"},
+                            ("labor_market_effect",)),          # the umbrella; its three parts are kept
+    "Data Source": ("data_source", {}, ()),
+    "AI measure": ("ai_measure", {}, ()),
+    "Sample representativeness": ("sample_representativeness", {}, ()),
+    "Unit of analysis": ("unit_of_analysis", {}, ()),
+    "peer-reviewed": ("peer_reviewed", {}, ()),
+    "Task structure": ("task_structure", {}, ()),
+    "SOC major group (2 digit)": ("soc_major_group", {}, ("Economy - wide (all)",)),   # "maybe not useful"
+    "Task label": ("task_label", {}, ()),
+    "Task embodiment": ("task_embodiment", {"remote - disembodied": "remote", "Co-present.": "co_present"}, ()),
+    "AI role": ("ai_role", {"AI-only": "ai_only"}, ()),
+}
+COMPLEXITY = [("knowledge_education", "Knowledge and Education", "Knowledge & education"),
+              ("goal_path_specification", "Goal Definition and Path Specification", "Goal & path"),
+              ("interdependence", "Task Interdependence", "Interdependence"),
+              ("resources_context", "Resources and Context", "Resources & context")]
+SCORE = [("k_score", "knowledge_education"), ("g_score", "goal_path_specification"),
+         ("i_score", "interdependence"), ("r_score", "resources_context")]
+
+
+def read_base(path=BASE):
+    """{sheet variable: [(dimension, definition, notes)]} in the sheet's order; a row with an
+    empty Variable continues the previous one."""
+    out, var = {}, None
+    with path.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if (r.get("Variable") or "").strip():
+                var = r["Variable"].strip()
+            dim = (r.get("Dimensions") or "").strip()
+            if not var or not dim:
+                continue
+            out.setdefault(var, []).append((dim, (r.get("Definitions") or "").strip(),
+                                            (r.get("Notes for classification") or "").strip()))
+    return out
+
+
+def _code(var, dim, overrides):
+    if var == "SOC major group (2 digit)":
+        m = re.search(r"\((\d\d)\)", dim)
+        return m.group(1) if m else _slug(dim)
+    return overrides.get(dim.strip(), _slug(dim))
+
+
+def sheet_options(var, base=None):
+    """The sheet's categories of one variable as option dicts."""
+    base = base or read_base()
+    field, overrides, skip = SHEET[var]
+    out = []
+    for dim, definition, notes in base.get(var, []):
+        if dim in skip:
+            continue
+        label = re.sub(r"\s+", " ", dim).strip().rstrip(".")
+        if var == "SOC major group (2 digit)":
+            label = label.replace(" Occupations", "")
+        out.append({"code": _code(var, dim, overrides), "label": label, "definition": definition,
+                    "notes": notes, "since": BASE_VERSION})
+    return out
+
+
+def complexity_rubric(base=None):
+    """[(field, dimension, definition text (Yes/No), notes)] from the sheet's four rows."""
+    base = base or read_base()
+    rows = {dim: (d, n) for dim, d, n in base.get("Task complexity", [])}
+    return [(f, dim, *rows.get(dim, ("", ""))) for f, dim, _ in COMPLEXITY]
+
+
+# ------------------------------------------------------------------ the variables
+
+def V(field, level, type_, label, help_, *, sheet=None, options=None, extra=(), ev="value", conf=None,
+      open_=False, required=False, filled="model", qg=None, columns=None, derive_from=None):
+    """One variable. `sheet` names the sheet variable the options and definitions come from;
+    `extra` adds options the sheet lacks (code, label, definition); `ev` is the evidence rule
+    (value: its own quote; row: covered by the row's quote; none); `conf` the confidence group;
+    `open_` allows the paper's own term; `filled` says who fills it (model, code, human,
+    summary); `qg` is the quote group of a result cell (stats, effect, abstract);
+    `derive_from` lists the descriptive fields an open category is re-derived from."""
+    return {"field": field, "level": level, "type": type_, "label": label, "help": help_, "sheet": sheet,
+            "options": options, "extra": list(extra), "ev": ev, "conf": conf, "open": open_,
+            "required": required, "filled": filled, "qg": qg, "columns": columns, "derive_from": derive_from}
+
+
+YES_NO = [{"code": "yes", "label": "Yes"}, {"code": "no", "label": "No"}]
+
+VARIABLES = [
+    # ---- study
+    V("meets_criteria", "study", "boolean", "Meets the criteria",
+      "true when the paper is a Work experiments study as the review defines it: people use a generative AI "
+      "tool, a work outcome is measured per person, team or firm, and there is an experimental or "
+      "quasi-experimental comparison; false excludes the paper here, with the reason in exclusion_reason",
+      conf="design", required=True),
+    V("exclusion_reason", "study", "string", "Exclusion reason",
+      "when meets_criteria is false: which criterion fails and why, one sentence; null otherwise", ev="none"),
+    V("scale", "study", "enum", "Scale", "the scale of the study, by the size of the human population studied",
+      sheet="Scale", conf="design", required=True),
+    V("research_design", "study", "enum", "Research design", "the paper's identification strategy, at the level "
+      "of the study; the task-level design_type gives the detail", sheet="Research design", conf="design",
+      required=True),
+    V("ai_measure", "study", "enum", "How AI enters", "how the paper measures AI: given to participants, an "
+      "exposure index, adoption by firms or workers, or observed usage",
+      sheet="AI measure", extra=[("experimental_access", "experimental access",
+                                  "the study assigns or provides the AI tool (experiments)")],
+      conf="design", required=True),
+    V("data_source", "study", "multi", "Data source", "all that apply", sheet="Data Source", conf="design",
+      open_=True),
+    V("unit_of_analysis", "study", "enum", "Unit of analysis", "the unit the main estimates are computed on",
+      sheet="Unit of analysis", conf="design", required=True, open_=True),
+    V("sample_population", "study", "string", "Sample population", "who the subjects are, in the paper's own "
+      "words: 'BCG consultants', 'third-year law students', 'customer support agents of a Fortune 500 firm'",
+      conf="sample", required=True),
+    V("sample_population_type", "study", "enum", "Population type", "the kind of people studied",
+      sheet="sample population type", conf="sample", open_=True, derive_from=["sample_population"]),
+    V("sample_expertise", "study", "enum", "Expertise", "the subjects' training and experience in the task "
+      "domain", sheet="sample population expertise", conf="sample"),
+    V("sample_size", "study", "integer", "Sample size", "number of human subjects in the analytic sample "
+      "(people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
+      conf="sample", required=True),
+    V("sample_representativeness", "study", "enum", "Representativeness", "how the sample relates to a "
+      "population", sheet="Sample representativeness", conf="sample"),
+    V("countries", "study", "list", "Countries", "where the DATA or the subjects come from, not the authors; "
+      "'online, unspecified' when the paper does not say", conf="sample"),
+    V("period_start", "study", "integer", "Data period start", "first year of the data; null if not stated"),
+    V("period_end", "study", "integer", "Data period end", "last year of the data; null if not stated"),
+    V("focus_topic", "study", "multi", "Focus topic", "what the findings speak to", sheet="focus topic", ev="none",
+      open_=True),
+    V("focus_dimension", "study", "multi", "Focus dimension", "whose perspective the findings take",
+      sheet="focus dimension", ev="none"),
+    V("peer_reviewed", "study", "enum", "Peer reviewed", "filled in code from the record's venue and the "
+      "predatory-journal list, not by the model", sheet="peer-reviewed", ev="none", filled="code"),
+    V("study_notes", "study", "text", "Study notes", "anything a coder must know about the paper as a whole: "
+      "several studies, exclusions, discrepancies between text and tables", ev="none"),
+    V("summary", "study", "text", "Summary", "four to eight sentences stating the paper's main findings with "
+      "their numbers, in plain language; written by the summary call, nothing that is not in the paper",
+      ev="none", filled="summary"),
+    V("evidence_statements", "study", "table", "Evidence statements", "one row per finding of the summary: the "
+      "finding in one sentence with the number as printed, backed by the quoted passage; result_ref names "
+      "the result row it rests on as task_id/arm_id/measure, or is null for a finding with no row",
+      ev="row", filled="summary",
+      columns=[{"name": "statement", "type": "string", "label": "Statement", "required": True},
+               {"name": "result_ref", "type": "string", "label": "Result row"}]),
+    # ---- task
+    V("task_id", "task", "string", "Task id", "T1, T2, ... in the order the paper presents the tasks; "
+      "S2.T1 when the paper's studies are numbered and repeat tasks", ev="row", required=True),
+    V("unit_kind", "task", "enum", "Unit kind", "task for a Work experiments paper; analysis_population for a "
+      "labour-market paper, where the entry is the population an estimate is for", ev="none",
+      options=[{"code": "task", "label": "task"}, {"code": "analysis_population", "label": "analysis population"}]),
+    V("task_name", "task", "string", "Task name", "a short unique name for the task made from the paper's "
+      "description: 'classification of chest X-rays', 'mid-level professional writing', 'customer support "
+      "chats'", sheet="Open task label", ev="row", conf="task", required=True),
+    V("task_label", "task", "enum", "Task label", "the category the core activity of the task falls in",
+      sheet="Task label", conf="task", open_=True, derive_from=["task_name", "task_description"]),
+    V("soc_major_group", "task", "enum", "SOC major group", "the occupation the task belongs to (the work, "
+      "not the participants): a legal memo is Legal (23) whoever writes it; not_applicable when none fits",
+      sheet="SOC major group (2 digit)", conf="task", derive_from=["task_name", "task_description"]),
+    V("iwa", "task", "list", "O*NET work activities", "up to three Intermediate Work Activity ids from the "
+      "list given (4.A.2.b.2.I04 and the like), the activities the task consists of, most central first",
+      sheet="Intermediate Work Activities (IWA from O*NET)", ev="none", conf="task"),
+    V("task_structure", "task", "enum", "Task structure", "closed when there is a verifiable right answer, "
+      "open_ended when the output is quality-rated", sheet="Task structure", conf="task"),
+    V("task_embodiment", "task", "enum", "Embodiment", "whether the task needs physical presence",
+      sheet="Task embodiment", conf="task"),
+    V("experimental_design", "task", "enum", "Experimental design", "whether the same people do the task with "
+      "and without AI or different people do", sheet="experimental design",
+      extra=[("not_applicable", "not applicable", "no with-versus-without-AI comparison within this task")],
+      conf="task"),
+    V("design_type", "task", "enum", "Design type", "the identification design of this task's comparison",
+      options=[
+          {"code": "randomized_between", "label": "randomized, between subjects",
+           "definition": "people (or teams, firms) randomly assigned to arms, each doing the task once"},
+          {"code": "randomized_within", "label": "randomized, within subjects",
+           "definition": "the same people do the task in several arms, in a randomized order or on randomized items"},
+          {"code": "pre_post_single_group", "label": "pre/post, one group",
+           "definition": "one group measured before and after getting the AI, no untreated comparison group"},
+          {"code": "staggered_rollout_did", "label": "staggered rollout / difference-in-differences",
+           "definition": "units get the AI at different times and the comparison is treated versus not-yet-treated"},
+          {"code": "natural_experiment", "label": "natural experiment",
+           "definition": "access set by an event outside the study (a ban, an outage, a release date) and compared across it"},
+          {"code": "regression_discontinuity", "label": "regression discontinuity",
+           "definition": "access depends on a threshold and the comparison is made at it"},
+          {"code": "instrumental_variable", "label": "instrumental variable",
+           "definition": "use is instrumented by something that shifts it without affecting the outcome otherwise"},
+          {"code": "observational_comparison", "label": "observational comparison",
+           "definition": "users compared with non-users without an assignment mechanism, with or without controls"},
+          {"code": "none", "label": "none", "definition": "no comparison for this task"}],
+      conf="task", open_=True, derive_from=["task_description", "arm_description"]),
+    V("task_description", "task", "text", "What participants did", "plain prose, start to finish: the material "
+      "they got, what they had to produce, how long they had, how it was graded; the quote is the passage that "
+      "describes the task", conf="task", required=True),
+    V("instructions_given", "task", "text", "Instructions", "the literal task wording given to participants "
+      "(usually in an appendix); the quote IS the instruction; null if not printed", conf="task"),
+    V("who", "task", "string", "Who performed it", "occupation, seniority, recruitment channel, as stated",
+      conf="task"),
+    V("time_allotted", "task", "string", "Time allotted", "as stated; null if not stated"),
+    V("graded_how", "task", "string", "Graded how", "who or what evaluated the output and against what standard",
+      conf="task"),
+    V("knowledge_education", "task", "text", "Knowledge & education (evidence)", "what a person had to already "
+      "know to do this at all: domain and level, scaffolding provided, what they still had to bring. Describe; "
+      "do not score", conf="complexity", required=True),
+    V("goal_path_specification", "task", "text", "Goal & path (evidence)", "how a solver would work out how to "
+      "proceed: route obvious or discovered, one right answer or many, could one commit to a wrong route and "
+      "fail; the objective and the done-state. Describe; do not score", conf="complexity", required=True),
+    V("interdependence", "task", "text", "Interdependence (evidence)", "the internal structure of the work: parts "
+      "of different kinds or one repeated unit; feedback while working; would an early mistake surface during "
+      "the work or only at the end. Describe; do not score", conf="complexity", required=True),
+    V("resources_context", "task", "text", "Resources & context (evidence)", "what a participant had to have or "
+      "find beyond the instructions: documents, a codebase, data, tools, the internet, firm- or study-specific "
+      "knowledge; handed over or to be supplied. Do not count the AI tool. Describe; do not score",
+      conf="complexity", required=True),
+    V("task_notes", "task", "text", "Task notes", "anything a coder must know: exclusions, how arms map to the "
+      "paper's conditions, discrepancies", ev="none"),
+    V("k_score", "task", "enum", "Knowledge & education: complex?", "scored by the coder from the four "
+      "descriptive fields with the rubric; left empty by the model", options=YES_NO, ev="none", filled="human"),
+    V("g_score", "task", "enum", "Goal & path: complex?", "see k_score", options=YES_NO, ev="none",
+      filled="human"),
+    V("i_score", "task", "enum", "Interdependence: complex?", "see k_score", options=YES_NO, ev="none",
+      filled="human"),
+    V("r_score", "task", "enum", "Resources & context: complex?", "see k_score", options=YES_NO, ev="none",
+      filled="human"),
+    # ---- arm
+    V("arm_id", "arm", "string", "Arm id", "C for the no-AI baseline, T1, T2, ... for the treatment arms of "
+      "this task, in the paper's order", ev="row", required=True),
+    V("arm_label", "arm", "string", "Arm label", "the paper's own name for the condition ('Control', "
+      "'ChatGPT access', 'GPT-4 + overview')", ev="row", required=True),
+    V("is_baseline", "arm", "boolean", "Baseline", "true for the one arm of the task in which participants did "
+      "the work without the AI (or before getting it)", ev="row", required=True),
+    V("ai_model", "arm", "string", "AI model", "the exact system this arm used, with version and access route "
+      "('GPT-4 via ChatGPT Plus', 'GitHub Copilot', 'Claude Sonnet 4'); null for the baseline or if not stated",
+      sheet="AI Model", conf="arm"),
+    V("ai_role", "arm", "enum", "AI role", "how the AI took part in the work in this arm; none for the baseline",
+      sheet="AI role", extra=[("none", "none", "the arm did not use AI (the baseline)")], conf="arm", open_=True,
+      derive_from=["arm_description"]),
+    V("is_agentic", "arm", "boolean", "Agentic tool", "whether the tool worked on its own across files and "
+      "software; null for the baseline", sheet="is_agentic", conf="arm"),
+    V("n_arm", "arm", "integer", "People in the arm", "human subjects who did this task in this arm; null if "
+      "not stated", conf="arm"),
+    V("arm_description", "arm", "text", "What this arm got", "tool, access, training, prompts, restrictions: "
+      "what made this condition what it was", conf="arm", required=True),
+    V("arm_notes", "arm", "text", "Arm notes", "anything a coder must know about the arm", ev="none"),
+    # ---- result
+    V("arm", "result", "string", "Arm", "the arm_id this row is for", ev="row", required=True),
+    V("vs_arm", "result", "string", "Compared with", "the arm_id the effect is measured against, usually C; "
+      "null on a baseline row, which carries only n, mean and sd", ev="none"),
+    V("measure", "result", "string", "Measure", "the outcome as the paper names it, with its unit when not "
+      "obvious: 'time to complete (minutes)', 'quality grade (1-7)', 'tickets resolved per hour'",
+      ev="row", conf="results", required=True),
+    V("finding_type", "result", "enum", "Finding type", "what kind of outcome this row measures",
+      sheet="finding type labels",
+      extra=[("performance_dispersion", "performance dispersion",
+              "dispersion or inequality of performance across people"),
+             ("adoption_usage", "adoption or usage", "adoption or usage of AI as the outcome"),
+             ("secondary_outcome", "secondary outcome", "well-being, attitudes, beliefs, trust")],
+      ev="none", conf="results", open_=True, derive_from=["measure"]),
+    V("direction", "result", "enum", "Better side", "up if higher values are better (quality, output); down if "
+      "lower is better (time, errors); neutral for a quantity without a better side",
+      options=[{"code": "up", "label": "up"}, {"code": "down", "label": "down"}, {"code": "neutral", "label": "neutral"}],
+      ev="none"),
+    V("contrast_type", "result", "enum", "Contrast type", "what the effect compares; null on a baseline row",
+      options=[
+          {"code": "ai_vs_no_ai", "label": "AI vs no AI", "definition": "an AI arm against the no-AI baseline"},
+          {"code": "pre_vs_post", "label": "post vs pre", "definition": "the same units after getting the AI against before"},
+          {"code": "ai_vs_ai", "label": "AI vs AI", "definition": "two AI arms against each other (two tools, two models)"},
+          {"code": "ai_variant", "label": "AI variant", "definition": "an AI arm against the same AI with a feature, prompt or interface changed"},
+          {"code": "dose", "label": "dose", "definition": "more versus less use or access to the same AI"},
+          {"code": "interaction", "label": "interaction", "definition": "the difference between two subgroups' AI effects"},
+          {"code": "association", "label": "association", "definition": "users against non-users without assignment"}],
+      ev="none", open_=True, derive_from=["measure", "subgroup"]),
+    V("subgroup", "result", "string", "Subgroup", "'full sample', or the subset this row is for: of people "
+      "('bottom half of baseline ability'), of tasks ('routine topics'), of sites, of time since treatment",
+      ev="row", conf="results", required=True),
+    V("horizon", "result", "string", "Horizon", "when the outcome is measured relative to AI access: 'same "
+      "session', '8 weeks after rollout'; null if a single cross-section", ev="row"),
+    V("n", "result", "integer", "n", "people (or units) behind this row's value", qg="stats"),
+    V("mean", "result", "number", "Mean", "the arm's mean of the measure, as printed", qg="stats"),
+    V("sd", "result", "number", "SD", "the arm's standard deviation as printed; from an SE or CI only with "
+      "estimated = true and the arithmetic in result_notes", qg="stats"),
+    V("effect_reported", "result", "string", "Effect as reported", "the number exactly as printed, with its "
+      "sign and unit: '-40%', '+0.41 SD', '0.18 (0.05)'; null on a baseline row", qg="effect", conf="results"),
+    V("effect_value", "result", "number", "Effect value", "the same number as a plain number in the units of "
+      "effect_type; null if the paper gives only a direction", qg="effect", conf="results"),
+    V("effect_type", "result", "enum", "Effect type", "the form of the number in effect_value",
+      options=[{"code": c, "label": c.replace("_", " ")} for c in (
+          "mean_difference", "percent_change", "ratio", "standardized_difference", "regression_coefficient",
+          "difference_in_differences", "elasticity", "interaction", "simulated", "other")],
+      ev="none", open_=True, derive_from=["effect_reported", "effect_units"]),
+    V("effect_units", "result", "string", "Effect units", "'minutes', 'percent of the control mean', 'SD of the "
+      "pre-treatment grade', 'log points'", ev="none"),
+    V("se", "result", "number", "SE", "standard error as printed", qg="effect"),
+    V("ci_low", "result", "number", "CI low", "lower 95% bound as printed", qg="effect"),
+    V("ci_high", "result", "number", "CI high", "upper 95% bound as printed", qg="effect"),
+    V("p_value", "result", "number", "p", "as printed; null if only stars", qg="effect"),
+    V("estimated", "result", "boolean", "Estimated", "true if any value in the row was read from a figure or "
+      "computed rather than printed; say how in result_notes", ev="none"),
+    V("is_main", "result", "boolean", "Main estimate", "true for the row whose number the abstract states or "
+      "derives from, or, when the abstract gives no number, the paper's headline specification of this "
+      "measure; at most one per estimand", ev="none"),
+    V("abstract_number", "result", "string", "Number in the abstract", "the number the abstract gives for this "
+      "row, exactly as printed; the quote is the abstract sentence; null otherwise", qg="abstract"),
+    V("source", "result", "string", "Source", "'Table 2, column 3', 'Figure 1', 'p. 5 text'", ev="none"),
+    V("result_notes", "result", "text", "Result notes", "derivations, which specification, caveats", ev="none"),
+]
+
+OPEN = tuple(v["field"] for v in VARIABLES if v["open"])
+
+# ------------------------------------------------------------------ effective taxonomy
+
+def load_amendments(path=AMENDMENTS):
+    if not path.exists():
+        return []
+    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def _effective_options(v, base, amendments):
+    if v["type"] not in ("enum", "multi"):
+        return None
+    opts = list(sheet_options(v["sheet"], base)) if v["sheet"] else list(v["options"] or [])
+    opts = [dict(o, since=o.get("since", BASE_VERSION)) for o in opts]
+    for code, label, definition in v["extra"]:
+        opts.append({"code": code, "label": label, "definition": definition, "notes": "", "since": BASE_VERSION})
+    if v["open"] and not any(o["code"] == "other" for o in opts):
+        opts.append({"code": "other", "label": "other", "definition": "none of the categories fits: give the "
+                     "paper's own term in `proposed`", "notes": "", "since": BASE_VERSION})
+    adds = [a for a in amendments if a.get("action") == "add" and a.get("field") == v["field"]]
+    for a in adds:
+        if any(o["code"] == a["code"] for o in opts):
+            continue
+        o = {"code": a["code"], "label": a.get("label") or a["code"].replace("_", " "),
+             "definition": a.get("definition") or "", "notes": a.get("notes") or "", "since": a.get("batch") or "?"}
+        i = next((k for k, x in enumerate(opts) if x["code"] == "other"), len(opts))
+        opts.insert(i, o)                     # new categories sit before `other`
+    # `other` last
+    opts.sort(key=lambda o: o["code"] == "other")
+    return opts
+
+
+def effective(base=None, amendments=None):
+    """The variables with their effective options (sheet + module + accepted amendments)."""
+    base = base or read_base()
+    amendments = load_amendments() if amendments is None else amendments
+    out = []
+    for v in VARIABLES:
+        w = {k: v[k] for k in v if k not in ("extra",)}
+        w["options"] = _effective_options(v, base, amendments)
+        if v["field"] == "iwa":
+            w["help"] = v["help"]
+        out.append(w)
+    return out
+
+
+_CACHE = {}
+
+
+def variables():
+    if "vars" not in _CACHE:
+        _CACHE["vars"] = effective()
+    return _CACHE["vars"]
+
+
+def by_level(level):
+    return [v for v in variables() if v["level"] == level]
+
+
+def field(name, level=None):
+    for v in variables():
+        if v["field"] == name and (level is None or v["level"] == level):
+            return v
+    raise KeyError(name)
+
+
+def options(name, level=None):
+    """The option codes of an enum or multi field."""
+    return [o["code"] for o in (field(name, level)["options"] or [])]
+
+
+def option_rows(name, level=None):
+    return field(name, level)["options"] or []
+
+
+def help_text(name, level=None, with_options=True):
+    """The field's help line, with its categories and their definitions, for the prompt, the
+    preset and the coder README."""
+    v = field(name, level)
+    s = v["help"]
+    if with_options and v["options"]:
+        parts = []
+        for o in v["options"]:
+            d = o.get("definition") or ""
+            parts.append(f"{o['code']} = {d}" if d and d.lower() != o["label"].lower() else o["code"])
+        s += ". " + ("Any of: " if v["type"] == "multi" else "One of: ") + "; ".join(parts)
+        if v["open"]:
+            s += ". When none fits, choose other and give the paper's own term"
+    return s
+
+
+def iwa_list(path=IWA_FILE):
+    """[{iwa_id, iwa_title, gwa_id, gwa_title}] from the O*NET reference (onet_iwa.csv)."""
+    with path.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def iwa_ids(path=IWA_FILE):
+    return {r["iwa_id"] for r in iwa_list(path)}
+
+
+def schema_hash():
+    """A hash of fields, types and option codes, base and amendments included."""
+    blob = json.dumps([(v["level"], v["field"], v["type"], v["ev"], v["open"], v["required"],
+                        [o["code"] for o in (v["options"] or [])],
+                        [c["name"] for c in (v["columns"] or [])]) for v in variables()], sort_keys=True)
+    return hashlib.sha256(blob.encode()).hexdigest()[:10]
+
+
+def changelog():
+    """The accepted amendments by batch, for versions.md and the manuscript appendix."""
+    out = []
+    for a in load_amendments():
+        out.append({"batch": a.get("batch"), "date": a.get("date"), "by": a.get("by"), "field": a.get("field"),
+                    "action": a.get("action"), "code": a.get("code"), "label": a.get("label"),
+                    "definition": a.get("definition"), "merged_from": a.get("merged_from") or [],
+                    "term": a.get("term")})
+    return out
+
+
+def manuscript_rows():
+    """[(level, label, content)] for the manuscript's variables table: categories for coded fields,
+    a description otherwise. Model-filled and code-filled variables only; the human scores and the
+    summary fields are described in the text."""
+    out = []
+    for v in variables():
+        if v["filled"] in ("human", "summary") or v["field"] in ("exclusion_reason", "study_notes", "task_notes",
+                                                                 "arm_notes", "result_notes", "source"):
+            continue
+        if v["options"]:
+            content = "; ".join(o["label"] for o in v["options"] if o["code"] != "other")
+            if v["open"]:
+                content += "; or the paper's own term"
+        elif v["field"] == "iwa":
+            content = "up to three of the 332 O*NET intermediate work activities"
+        elif v["type"] in ("integer", "number"):
+            content = "number"
+        elif v["type"] == "list":
+            content = "list"
+        elif v["type"] == "boolean":
+            content = "yes; no"
+        else:
+            content = "free text"
+        out.append((v["level"], v["label"], content))
+    return out
+
+
+# ------------------------------------------------------------------ CLI
+
+def refresh():
+    """Copy the sheet's CSV export over base.csv and report what changed."""
+    before = read_base() if BASE.exists() else {}
+    shutil.copyfile(SHEET_CSV, BASE)
+    after = read_base()
+    for var in sorted(set(before) | set(after)):
+        a = {d for d, _, _ in before.get(var, [])}
+        b = {d for d, _, _ in after.get(var, [])}
+        if a != b:
+            print(f"{var}: +{sorted(b - a)} -{sorted(a - b)}")
+        elif before.get(var) != after.get(var):
+            print(f"{var}: definitions or notes changed")
+    print(f"base.csv refreshed from {SHEET_CSV.name}; schema hash {schema_hash()}")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--refresh", action="store_true", help="copy the sheet's CSV export over base.csv")
+    ap.add_argument("--json", action="store_true", help="print the effective taxonomy as JSON")
+    a = ap.parse_args()
+    if a.refresh:
+        refresh()
+        return 0
+    if a.json:
+        print(json.dumps(variables(), indent=1, ensure_ascii=False))
+        return 0
+    for lvl in LEVELS:
+        print(f"== {LEVEL_TITLE[lvl]}")
+        for v in by_level(lvl):
+            opts = v["options"]
+            tail = (f" [{len(opts)} options" + (", open" if v["open"] else "") + "]") if opts else ""
+            print(f"  {v['field']:<26} {v['type']:<8} ev={v['ev']:<5} {v['filled']:<7}{tail}")
+    print(f"schema hash {schema_hash()}; amendments {len(load_amendments())}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

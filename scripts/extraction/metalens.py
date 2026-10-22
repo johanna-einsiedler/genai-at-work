@@ -1,0 +1,348 @@
+#!/usr/bin/env python3
+"""Metalens files for the human review of the extraction.
+
+    python3 -m scripts.extraction.metalens --preset                 # write the preset (format 2, mode import)
+    python3 -m scripts.extraction.metalens --import [--ids FILE] [--blind] [--force]
+    python3 -m scripts.extraction.metalens --validate [--ids FILE]  # check the import files with Metalens's validator
+
+The preset `genai-work-extraction` (search/screening/metalens_preset/) declares the taxonomy
+as Metalens fields: the study variables as paper fields, one entry per task with two children
+(arms as cards, results as a table), confidence groups per level, tabs Results / Arms / Task
+/ Complexity, the grid drawn one row per result. Its options come from the effective
+taxonomy, so the preset version is bumped whenever the schema hash changes; open fields carry
+allow_other, so a coder can type the paper's own term. In mode "import" the data is produced
+outside Metalens (by extract.py), so the preset carries no prompt; the .prompt.md next to it
+is the prompt for reading.
+
+Import files: search/extraction/metalens/import/<rid>.json + <rid>.pdf, one per extracted
+paper, in Metalens's result shape (paper_metadata, tasks[...], evidence[...], confidence). The
+model's values are prefilled with their quotes as evidence items (correction mode). With
+--blind nothing is prefilled: one empty task with empty arms and results, no evidence — the
+coder extracts from the PDF alone (the validation sample). search/extraction/metalens/
+imported.csv records what was written and when; a paper already listed is skipped unless
+--force, because re-importing a paper into a reviewer's dataset deletes its history there.
+"""
+
+import argparse
+import csv
+import json
+import shutil
+import sys
+import time
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.extraction"
+
+from ..screening.common import load_pool  # noqa: E402
+from ..screening.fulltext_judge import FULLTEXT, load_text  # noqa: E402
+from ..screening.fulltext_metalens import actual_page  # noqa: E402
+from . import schema as S  # noqa: E402
+from . import taxonomy as T  # noqa: E402
+from .checks import FOUND_ALL as FOUND, value_of  # noqa: E402
+from .extract import MODEL_DIR, load_model  # noqa: E402
+from .summarize import load_summary  # noqa: E402
+
+ROOT = T.ROOT
+PRESET_ID = "genai-work-extraction"
+PRESET_DIR = ROOT / "search" / "screening" / "metalens_preset"
+PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
+IMPORT = T.EXTRACTION / "metalens" / "import"
+IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
+PDF = FULLTEXT / "pdf"
+PRESET_VERSION = 2
+
+
+def _field(v):
+    f = {"name": v["field"], "type": v["type"], "label": v["label"], "help": T.help_text(v["field"], v["level"], with_options=False)}
+    if v["required"] and v["filled"] == "model":
+        f["required"] = True
+    if v["options"]:
+        f["options"] = [{"value": o["code"], "label": o["label"]} for o in v["options"]]
+        if v["open"] and v["type"] == "enum":
+            f["allow_other"] = True
+    if v["columns"]:
+        f["columns"] = [{"name": c["name"], "type": c.get("type", "string"), "label": c.get("label") or c["name"],
+                         **({"required": True} if c.get("required") else {})} for c in v["columns"]]
+    ev = v["ev"]
+    if v["type"] == "table":
+        f["evidence"] = "row" if ev == "row" else "none"
+    else:
+        f["evidence"] = ev if ev in ("value", "row", "none") else "none"
+    if v["filled"] == "human":
+        f["help"] += ". Left empty by the model: score blind from the four descriptions with the rubric"
+    if v["conf"]:
+        f["confidence"] = v["conf"]
+    return f
+
+
+GROUP_HELP = {"design": "scale, research design, how AI enters, data source, unit of analysis",
+              "sample": "who the subjects are, their expertise, the sample size and representativeness, countries, period",
+              "task": "what the task was, its category, occupation and work activities, its design",
+              "complexity": "the four descriptive fields the complexity scores are given from",
+              "arm": "the conditions of the task: tool, role, size, what the arm got",
+              "results": "the result rows: measure, subgroup, horizon, the numbers and their quotes"}
+GROUP_SCOPE = {"design": "paper", "sample": "paper", "task": "entry", "complexity": "entry", "arm": "child",
+               "results": "child"}
+
+
+def build_spec():
+    paper = [_field(v) for v in T.by_level("study")]
+    task = [_field(v) for v in T.by_level("task")]
+    arms = [_field(v) for v in T.by_level("arm")]
+    results = [_field(v) for v in T.by_level("result")]
+    groups = [{"id": g, "label": g.capitalize(), "scope": GROUP_SCOPE[g], "help": GROUP_HELP[g]} for g in GROUP_HELP]
+    task_fields = [v["field"] for v in T.by_level("task")]
+    complexity_fields = [f for f, _, _ in T.COMPLEXITY] + [f for f, _ in T.SCORE]
+    return {
+        "format": 2, "id": PRESET_ID, "version": PRESET_VERSION,
+        "meta": {
+            "title": "GenAI at work — data extraction (Work experiments)",
+            "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, "
+                       "every number with its quote and page.",
+            "description": "Human review of the data extraction for the systematic review of generative AI at "
+                           "work. The model's record is prefilled with a quote behind every value (or empty, for "
+                           "the blind validation sample); the coder checks each task, its arms and its result rows "
+                           "against the highlighted passages, corrects cells, adds or deletes rows, scores the four "
+                           "complexity dimensions blind, and verifies or flags each task. Category fields marked "
+                           "open accept the paper's own term when no category fits. "
+                           f"Taxonomy schema {T.schema_hash()}; codebook in search/extraction/codebook.md.",
+            "mode": "import", "hidden": False, "brands": ["metalens"]},
+        "prompt": {"text": "", "params": {}},
+        "paper": {"fields": paper},
+        "entries": {"key": "tasks", "label": "Tasks", "help": "one per distinct task the participants performed, "
+                    "with its arms (the no-AI baseline included) and its result rows",
+                    "cardinality": "many", "id_field": "task_id", "title": "{task_id} · {task_name}",
+                    "evidence": "row", "fields": task,
+                    "children": [
+                        {"key": "arms", "label": "Arms", "help": "one per condition of the task, the baseline first",
+                         "title": "{arm_id} · {arm_label}", "evidence": "row", "fields": arms},
+                        {"key": "results", "label": "Results", "help": "one row per arm × measure × subgroup × horizon; "
+                         "baseline rows carry n, mean, sd only", "evidence": "row", "fields": results}]},
+        "confidence": {"levels": ["high", "medium", "low"], "notes": True, "groups": groups},
+        "display": {
+            "tabs": [
+                {"id": "results", "label": "Results", "fields": ["results"]},
+                {"id": "arms", "label": "Arms", "fields": ["arms"]},
+                {"id": "task", "label": "Task", "fields": [f for f in task_fields if f not in complexity_fields]},
+                {"id": "complexity", "label": "Complexity", "fields": complexity_fields}],
+            "entries": "cards", "grid_rows": "results", "triage": "low_confidence_first", "paper_panel": "open",
+            "locate": {"results": {"anchor_fields": ["measure", "subgroup"]}}},
+    }
+
+
+def write_preset():
+    PRESET_DIR.mkdir(parents=True, exist_ok=True)
+    spec = build_spec()
+    PRESET_FILE.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    prompt_md = S.PROMPT_FILE.read_text(encoding="utf-8") if S.PROMPT_FILE.exists() else S.system_prompt()
+    (PRESET_DIR / f"{PRESET_ID}.prompt.md").write_text(
+        "<!-- the extraction runs outside Metalens (scripts/extraction/extract.py); this is its prompt, for reading -->\n\n"
+        + prompt_md, encoding="utf-8")
+    return spec
+
+
+# ------------------------------------------------------------------ import files
+
+def _plain(cell):
+    return value_of(cell)
+
+
+def _conf(node):
+    out = {}
+    for g, c in ((node or {}).get("confidence") or {}).items():
+        out[g] = {"level": (c or {}).get("level") or "medium", "notes": (c or {}).get("notes") or ""}
+    return out
+
+
+def _other(cell, v):
+    """A coder sees the proposed term in place of `other` (allow_other lets the value stand)."""
+    val = value_of(cell)
+    if v["open"] and v["type"] == "enum" and val == "other" and isinstance(cell, dict) and (cell.get("proposed") or "").strip():
+        return "other: " + cell["proposed"].strip()
+    return val
+
+
+def import_file(m, e, pages, summary=None, blind=False):
+    rec = m["record"]
+    study = rec.get("study") or {}
+    evidence = []
+
+    def ev(snippet, page, path, source="quote"):
+        if snippet and str(snippet).strip():
+            evidence.append({"snippet": " ".join(str(snippet).split()), "page": actual_page(snippet, int(page or 0), pages),
+                             "source": source, "field": path})
+
+    year = (e.get("date") or "")[:4]
+    meta = {"title": e.get("title") or m.get("title"), "doi": e.get("doi"), "year": int(year) if year.isdigit() else None,
+            "authors": e.get("authors") or [], "journal": e.get("venue")}
+    if blind:
+        for v in T.by_level("study"):
+            meta[v["field"]] = [] if v["type"] in ("multi", "list", "table") else None
+        meta["confidence"] = {}
+        empty_task = {v["field"]: ([] if v["type"] in ("multi", "list") else None) for v in T.by_level("task")}
+        empty_task.update({"task_id": "T1", "unit_kind": "task", "arms": [
+            {v["field"]: None for v in T.by_level("arm")} | {"arm_id": "C", "is_baseline": True, "ai_role": "none"},
+            {v["field"]: None for v in T.by_level("arm")} | {"arm_id": "T1", "is_baseline": False}],
+            "results": [], "confidence": {}})
+        return {"paper_metadata": meta, "tasks": [empty_task], "evidence": [], "source_pdf": f"{m['record_id']}.pdf"}
+    for v in T.by_level("study"):
+        if v["filled"] == "model":
+            cell = study.get(v["field"])
+            meta[v["field"]] = _other(cell, v)
+            if isinstance(cell, dict) and cell.get("quote") and v["ev"] == "value":
+                ev(cell["quote"], cell.get("page"), f"paper_metadata.{v['field']}")
+        elif v["filled"] == "code":
+            meta[v["field"]] = m.get("peer_reviewed")
+        elif v["filled"] == "summary":
+            if v["field"] == "summary":
+                meta["summary"] = (summary or {}).get("summary")
+            else:
+                rows = []
+                for k, s in enumerate((summary or {}).get("statements") or []):
+                    rows.append({"statement": s["statement"], "result_ref": s.get("result_ref")})
+                    if s["check"] in FOUND:
+                        ev(s["quote"], s["page"], f"paper_metadata.evidence_statements[{k}]", "statement")
+                meta["evidence_statements"] = rows
+        elif v["filled"] == "human":
+            meta[v["field"]] = None
+    meta["confidence"] = _conf(study)
+    tasks = []
+    for i, t in enumerate(rec.get("tasks") or []):
+        at = f"tasks[{i}]"
+        out = {}
+        for v in T.by_level("task"):
+            if v["filled"] == "human":
+                out[v["field"]] = None
+                continue
+            cell = t.get(v["field"])
+            out[v["field"]] = _other(cell, v)
+            if isinstance(cell, dict) and cell.get("quote") and v["ev"] == "value":
+                ev(cell["quote"], cell.get("page"), f"{at}.{v['field']}")
+        d = t.get("task_description")
+        if isinstance(d, dict) and d.get("quote"):
+            ev(d["quote"], d.get("page"), at, "task")                           # the entry's own evidence
+        out["confidence"] = _conf(t)
+        arms = []
+        for j, a in enumerate(t.get("arms") or []):
+            aat = f"{at}.arms[{j}]"
+            row = {}
+            for v in T.by_level("arm"):
+                cell = a.get(v["field"])
+                row[v["field"]] = _other(cell, v)
+                if isinstance(cell, dict) and cell.get("quote") and v["ev"] == "value":
+                    ev(cell["quote"], cell.get("page"), f"{aat}.{v['field']}")
+            d = a.get("arm_description")
+            if isinstance(d, dict) and d.get("quote"):
+                ev(d["quote"], d.get("page"), aat, "arm")
+            row["confidence"] = _conf(a)
+            arms.append(row)
+        results = []
+        for j, r in enumerate(t.get("results") or []):
+            rat = f"{at}.results[{j}]"
+            row = {}
+            for v in T.by_level("result"):
+                row[v["field"]] = _other(r.get(v["field"]), v)
+            row_cited = False
+            for grp, (qk, pk) in S.QUOTE_GROUPS.items():
+                if r.get(qk):
+                    backed = [v["field"] for v in T.by_level("result") if v["qg"] == grp and r.get(v["field"]) is not None]
+                    for fld in backed:
+                        ev(r[qk], r.get(pk), f"{rat}.{fld}", grp)
+                    if not row_cited:
+                        ev(r[qk], r.get(pk), rat, grp)            # the row's own evidence: its first quote
+                        row_cited = True
+            row["confidence"] = _conf(r)
+            results.append(row)
+        out["arms"], out["results"] = arms, results
+        tasks.append(out)
+    return {"paper_metadata": meta, "tasks": tasks, "evidence": evidence, "source_pdf": f"{m['record_id']}.pdf"}
+
+
+def read_imported():
+    if not IMPORTED.exists():
+        return {}
+    with IMPORTED.open(encoding="utf-8") as f:
+        return {r["record_id"]: r for r in csv.DictReader(f)}
+
+
+def write_imports(ids=None, blind=False, force=False):
+    IMPORT.mkdir(parents=True, exist_ok=True)
+    done = read_imported()
+    pool = load_pool()
+    ids = ids or [p.stem for p in sorted(MODEL_DIR.glob("*.json"))]
+    written, skipped, issues_total = [], [], 0
+    try:
+        sys.path.insert(0, str(Path("/Users/einsie0004/Documents/research/42_labelling_software/prod_pipeline copy")))
+        from paperlens import preset_spec as PS  # type: ignore
+        spec = PS.normalize(json.loads(PRESET_FILE.read_text()))
+    except Exception:
+        PS, spec = None, None
+    for rid in ids:
+        if rid in done and not force:
+            skipped.append(rid)
+            continue
+        m = load_model(rid)
+        if not m or m.get("status") != "done":
+            continue
+        _, pages = load_text(rid)
+        obj = import_file(m, pool.get(rid) or {}, pages, load_summary(rid), blind=blind)
+        if PS and spec:
+            problems = [x for x in PS.validate_result(obj, spec) if x.get("code") not in ("missing_confidence",)] if not blind else []
+            issues_total += len(problems)
+            if problems:
+                print(f"   {rid}: {len(problems)} validator issues, e.g. {problems[0]}")
+        (IMPORT / f"{rid}.json").write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
+        src = PDF / f"{rid}.pdf"
+        if src.exists():
+            shutil.copyfile(src, IMPORT / f"{rid}.pdf")
+        done[rid] = {"record_id": rid, "mode": "blind" if blind else "assisted", "prompt_hash": m.get("prompt_hash"),
+                     "schema_hash": T.schema_hash(), "preset_version": PRESET_VERSION,
+                     "written_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        written.append(rid)
+    IMPORTED.parent.mkdir(parents=True, exist_ok=True)
+    with IMPORTED.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["record_id", "mode", "prompt_hash", "schema_hash", "preset_version", "written_at"])
+        w.writeheader()
+        w.writerows(sorted(done.values(), key=lambda r: r["record_id"]))
+    return written, skipped, issues_total
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--preset", action="store_true")
+    ap.add_argument("--import", dest="do_import", action="store_true")
+    ap.add_argument("--validate", action="store_true")
+    ap.add_argument("--ids")
+    ap.add_argument("--blind", action="store_true")
+    ap.add_argument("--force", action="store_true")
+    a = ap.parse_args()
+    if a.preset:
+        spec = write_preset()
+        n = len(spec["paper"]["fields"]) + len(spec["entries"]["fields"]) + sum(len(c["fields"]) for c in spec["entries"]["children"])
+        print(f"preset {PRESET_ID} v{PRESET_VERSION} ({n} fields, schema {T.schema_hash()}) -> {PRESET_FILE.relative_to(ROOT)} and .prompt.md")
+        try:
+            sys.path.insert(0, "/Users/einsie0004/Documents/research/42_labelling_software/prod_pipeline copy")
+            from paperlens import preset_spec as PS  # type: ignore
+            errs, warns = PS.validate(PS.normalize(json.loads(PRESET_FILE.read_text())))
+            print(f"   Metalens validator: {len(errs)} errors, {len(warns)} warnings")
+            for x in errs[:20]:
+                print("   E", x)
+            for x in warns[:10]:
+                print("   W", x)
+        except ImportError:
+            print("   (Metalens's preset_spec not importable here; validate on the Metalens side)")
+    if a.do_import or a.validate:
+        ids = [x for x in Path(a.ids).read_text().split() if x] if a.ids else None
+        if a.validate:
+            print("validation runs as part of --import; use --import --force on a scratch copy to re-check")
+        if a.do_import:
+            written, skipped, issues = write_imports(ids, a.blind, a.force)
+            print(f"import files: {len(written)} written ({'blind' if a.blind else 'assisted'}), {len(skipped)} already "
+                  f"imported (skipped; --force to rewrite), {issues} validator issues -> {IMPORT.relative_to(ROOT)}/")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

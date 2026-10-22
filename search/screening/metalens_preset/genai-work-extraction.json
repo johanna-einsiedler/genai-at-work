@@ -1,41 +1,59 @@
 {
   "format": 2,
   "id": "genai-work-extraction",
-  "version": 1,
+  "version": 2,
   "meta": {
-    "title": "GenAI at work — labelling and extraction",
-    "tagline": "Study, task and effect variables for experiments on generative AI and work (T1) and labour-market measurement (T3), every value with its quote and page.",
-    "description": "Labelling and extraction for the systematic review of generative AI at work (extending del Rio-Chanona et al. 2025), following the review's variable taxonomy. Paper-level study variables; one unit per distinct task the participants performed (T1) or per analysis (T3) with the task labels and the four descriptive fields the complexity rubric is later scored from; and one effect row per reported estimate, defined by its estimand (outcome, contrast, population, horizon) and its role (main, supporting, heterogeneity), with the value as printed, its numeric form, uncertainty and the arm means, SDs and Ns from which Hedges' g is derived. Nothing is rescaled at extraction and nothing is scored: the complexity dimensions are applied blind in a later step.",
-    "mode": "extraction",
+    "title": "GenAI at work — data extraction (Work experiments)",
+    "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema a8e37f5d50; codebook in search/extraction/codebook.md.",
+    "mode": "import",
     "hidden": false,
     "brands": [
       "metalens"
     ]
   },
   "prompt": {
-    "file": "genai-work-extraction.prompt.md",
-    "params": {
-      "guidance": {
-        "type": "text",
-        "label": "Guidance",
-        "help": "clarifications and examples from the prompt-improvement loop",
-        "default": ""
-      }
-    }
+    "text": "",
+    "params": {}
   },
   "paper": {
     "fields": [
       {
+        "name": "meets_criteria",
+        "type": "boolean",
+        "label": "Meets the criteria",
+        "help": "true when the paper is a Work experiments study as the review defines it: people use a generative AI tool, a work outcome is measured per person, team or firm, and there is an experimental or quasi-experimental comparison; false excludes the paper here, with the reason in exclusion_reason",
+        "required": true,
+        "evidence": "value",
+        "confidence": "design"
+      },
+      {
+        "name": "exclusion_reason",
+        "type": "string",
+        "label": "Exclusion reason",
+        "help": "when meets_criteria is false: which criterion fails and why, one sentence; null otherwise",
+        "evidence": "none"
+      },
+      {
         "name": "scale",
         "type": "enum",
         "label": "Scale",
-        "help": "Micro = individuals (a lab or field experiment); Meso = organisations (firms, teams); Macro = countries or regions",
-        "options": [
-          "micro",
-          "meso",
-          "macro"
-        ],
+        "help": "the scale of the study, by the size of the human population studied",
         "required": true,
+        "options": [
+          {
+            "value": "micro",
+            "label": "Micro"
+          },
+          {
+            "value": "meso",
+            "label": "Meso"
+          },
+          {
+            "value": "macro",
+            "label": "Macro"
+          }
+        ],
         "evidence": "value",
         "confidence": "design"
       },
@@ -43,15 +61,26 @@
         "name": "research_design",
         "type": "enum",
         "label": "Research design",
-        "help": "lab_rct = randomized trial in an artificial lab setting; field_rct = randomized trial in a real work setting; quasi_exp = IV, difference-in-differences, regression discontinuity, event study; observational = correlational, no causal design",
-        "options": [
-          "lab_rct",
-          "field_rct",
-          "quasi_exp",
-          "observational"
-        ],
-        "allow_other": true,
+        "help": "the paper's identification strategy, at the level of the study; the task-level design_type gives the detail",
         "required": true,
+        "options": [
+          {
+            "value": "lab_rct",
+            "label": "lab_rct"
+          },
+          {
+            "value": "field_rct",
+            "label": "field_rct"
+          },
+          {
+            "value": "quasi_exp",
+            "label": "quasi_exp"
+          },
+          {
+            "value": "observational",
+            "label": "observational"
+          }
+        ],
         "evidence": "value",
         "confidence": "design"
       },
@@ -59,31 +88,26 @@
         "name": "ai_measure",
         "type": "enum",
         "label": "How AI enters",
-        "help": "experimental_access = the study assigns or provides the AI tool; exposure = an exposure index (Eloundou et al. and the like); adoption = adoption by firms or workers; observed_usage = usage logs or telemetry",
-        "options": [
-          "experimental_access",
-          "exposure",
-          "adoption",
-          "observed_usage"
-        ],
-        "allow_other": true,
+        "help": "how the paper measures AI: given to participants, an exposure index, adoption by firms or workers, or observed usage",
         "required": true,
-        "evidence": "value",
-        "confidence": "design"
-      },
-      {
-        "name": "ai_model",
-        "type": "string",
-        "label": "AI model",
-        "help": "the exact system studied, with version and access route ('GPT-4 via ChatGPT Plus', 'GitHub Copilot', 'Claude Sonnet 4'); null if not stated",
-        "evidence": "value",
-        "confidence": "design"
-      },
-      {
-        "name": "is_agentic",
-        "type": "boolean",
-        "label": "Agentic tool",
-        "help": "true for an agentic tool with access to local files and software (coding agents, computer-use agents); false for a chat interface",
+        "options": [
+          {
+            "value": "exposure",
+            "label": "exposure"
+          },
+          {
+            "value": "adoption",
+            "label": "adoption"
+          },
+          {
+            "value": "observed_usage",
+            "label": "observed usage"
+          },
+          {
+            "value": "experimental_access",
+            "label": "experimental access"
+          }
+        ],
         "evidence": "value",
         "confidence": "design"
       },
@@ -93,17 +117,50 @@
         "label": "Data source",
         "help": "all that apply",
         "options": [
-          "experimental data",
-          "job postings",
-          "worker or household survey",
-          "firm survey",
-          "public admin data",
-          "private admin data",
-          "AI usage data",
-          "online CVs",
-          "online platform data",
-          "online freelancing data",
-          "other"
+          {
+            "value": "experimental_data",
+            "label": "experimental data"
+          },
+          {
+            "value": "job_postings",
+            "label": "job postings"
+          },
+          {
+            "value": "worker_household_survey",
+            "label": "worker - household survey"
+          },
+          {
+            "value": "firm_survey",
+            "label": "firm survey"
+          },
+          {
+            "value": "public_admin_data",
+            "label": "public admin data"
+          },
+          {
+            "value": "private_admin_data",
+            "label": "private admin data"
+          },
+          {
+            "value": "ai_usage_data",
+            "label": "AI usage data"
+          },
+          {
+            "value": "online_cvs",
+            "label": "online CVs"
+          },
+          {
+            "value": "online_platform_data",
+            "label": "online platform data"
+          },
+          {
+            "value": "online_freelancing_data",
+            "label": "online freelancing data"
+          },
+          {
+            "value": "other",
+            "label": "other"
+          }
         ],
         "evidence": "value",
         "confidence": "design"
@@ -113,14 +170,34 @@
         "type": "enum",
         "label": "Unit of analysis",
         "help": "the unit the main estimates are computed on",
-        "options": [
-          "individual",
-          "team",
-          "firm",
-          "occupation",
-          "region_or_country"
-        ],
         "required": true,
+        "options": [
+          {
+            "value": "individual",
+            "label": "individual"
+          },
+          {
+            "value": "team",
+            "label": "team"
+          },
+          {
+            "value": "firm",
+            "label": "firm"
+          },
+          {
+            "value": "occupation",
+            "label": "occupation"
+          },
+          {
+            "value": "region_or_country",
+            "label": "region or country"
+          },
+          {
+            "value": "other",
+            "label": "other"
+          }
+        ],
+        "allow_other": true,
         "evidence": "value",
         "confidence": "design"
       },
@@ -128,7 +205,8 @@
         "name": "sample_population",
         "type": "string",
         "label": "Sample population",
-        "help": "who the subjects are, in the paper's own words: 'BCG consultants', 'third-year law students', 'all Danish workers aged 18-64'",
+        "help": "who the subjects are, in the paper's own words: 'BCG consultants', 'third-year law students', 'customer support agents of a Fortune 500 firm'",
+        "required": true,
         "evidence": "value",
         "confidence": "sample"
       },
@@ -136,15 +214,34 @@
         "name": "sample_population_type",
         "type": "enum",
         "label": "Population type",
-        "help": "professionals_in_domain = people working in the occupation the task comes from; professionals_out_of_domain = professionals doing a task outside their field",
+        "help": "the kind of people studied",
         "options": [
-          "students",
-          "crowdworkers_online_panel",
-          "general_population",
-          "professionals_in_domain",
-          "professionals_out_of_domain",
-          "other"
+          {
+            "value": "students",
+            "label": "students"
+          },
+          {
+            "value": "crowdworkers_online_panel",
+            "label": "crowdworkers/online panel"
+          },
+          {
+            "value": "general_population",
+            "label": "general population"
+          },
+          {
+            "value": "professionals_in_domain",
+            "label": "Professionals, in-domain"
+          },
+          {
+            "value": "professionals_out_of_domain",
+            "label": "Professionals, out-of-domain"
+          },
+          {
+            "value": "other",
+            "label": "Other"
+          }
         ],
+        "allow_other": true,
         "evidence": "value",
         "confidence": "sample"
       },
@@ -152,13 +249,28 @@
         "name": "sample_expertise",
         "type": "enum",
         "label": "Expertise",
-        "help": "novice = no training or experience in the task domain; intermediate = some (students in the field, junior staff); expert = trained, experienced professionals; mixed = several levels",
+        "help": "the subjects' training and experience in the task domain",
         "options": [
-          "novice",
-          "intermediate",
-          "expert",
-          "mixed",
-          "not_applicable"
+          {
+            "value": "novice",
+            "label": "Novice"
+          },
+          {
+            "value": "intermediate",
+            "label": "Intermediate"
+          },
+          {
+            "value": "expert",
+            "label": "Expert"
+          },
+          {
+            "value": "mixed",
+            "label": "Mixed"
+          },
+          {
+            "value": "not_applicable",
+            "label": "Not applicable"
+          }
         ],
         "evidence": "value",
         "confidence": "sample"
@@ -167,7 +279,8 @@
         "name": "sample_size",
         "type": "integer",
         "label": "Sample size",
-        "help": "number of human subjects in the analytic sample (people, never observations, tasks or firms — give those in the unit's notes); -1 if not stated",
+        "help": "number of human subjects in the analytic sample (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
+        "required": true,
         "evidence": "value",
         "confidence": "sample"
       },
@@ -175,11 +288,20 @@
         "name": "sample_representativeness",
         "type": "enum",
         "label": "Representativeness",
-        "help": "population_wide = full registers; representative_sample = a household or firm survey designed to be representative; non_representative = a convenience or experimental sample",
+        "help": "how the sample relates to a population",
         "options": [
-          "population_wide",
-          "representative_sample",
-          "non_representative_sample"
+          {
+            "value": "population_wide",
+            "label": "Population-wide"
+          },
+          {
+            "value": "representative_sample",
+            "label": "representative sample"
+          },
+          {
+            "value": "non_representative_sample",
+            "label": "non-representative sample"
+          }
         ],
         "evidence": "value",
         "confidence": "sample"
@@ -188,7 +310,7 @@
         "name": "countries",
         "type": "list",
         "label": "Countries",
-        "help": "where the DATA or the subjects come from, not the authors",
+        "help": "where the DATA or the subjects come from, not the authors; 'online, unspecified' when the paper does not say",
         "evidence": "value",
         "confidence": "sample"
       },
@@ -212,10 +334,26 @@
         "label": "Focus topic",
         "help": "what the findings speak to",
         "options": [
-          "inequality",
-          "productivity",
-          "substitute_complement",
-          "entry_level"
+          {
+            "value": "inequality",
+            "label": "inequality"
+          },
+          {
+            "value": "productivity",
+            "label": "productivity"
+          },
+          {
+            "value": "substitute_complement",
+            "label": "substitute_complement"
+          },
+          {
+            "value": "entry_level",
+            "label": "entry_level"
+          },
+          {
+            "value": "other",
+            "label": "other"
+          }
         ],
         "evidence": "none"
       },
@@ -223,66 +361,203 @@
         "name": "focus_dimension",
         "type": "multi",
         "label": "Focus dimension",
-        "help": "demand = the employer perspective; supply = the worker perspective",
+        "help": "whose perspective the findings take",
         "options": [
-          "demand",
-          "supply"
+          {
+            "value": "demand",
+            "label": "demand"
+          },
+          {
+            "value": "supply",
+            "label": "supply"
+          }
         ],
         "evidence": "none"
+      },
+      {
+        "name": "peer_reviewed",
+        "type": "enum",
+        "label": "Peer reviewed",
+        "help": "filled in code from the record's venue and the predatory-journal list, not by the model",
+        "options": [
+          {
+            "value": "yes",
+            "label": "yes"
+          },
+          {
+            "value": "no",
+            "label": "no"
+          },
+          {
+            "value": "predatory_journal",
+            "label": "predatory journal"
+          }
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "study_notes",
+        "type": "text",
+        "label": "Study notes",
+        "help": "anything a coder must know about the paper as a whole: several studies, exclusions, discrepancies between text and tables",
+        "evidence": "none"
+      },
+      {
+        "name": "summary",
+        "type": "text",
+        "label": "Summary",
+        "help": "four to eight sentences stating the paper's main findings with their numbers, in plain language; written by the summary call, nothing that is not in the paper",
+        "evidence": "none"
+      },
+      {
+        "name": "evidence_statements",
+        "type": "table",
+        "label": "Evidence statements",
+        "help": "one row per finding of the summary: the finding in one sentence with the number as printed, backed by the quoted passage; result_ref names the result row it rests on as task_id/arm_id/measure, or is null for a finding with no row",
+        "columns": [
+          {
+            "name": "statement",
+            "type": "string",
+            "label": "Statement",
+            "required": true
+          },
+          {
+            "name": "result_ref",
+            "type": "string",
+            "label": "Result row"
+          }
+        ],
+        "evidence": "row"
       }
     ]
   },
   "entries": {
-    "key": "units",
-    "label": "Study unit",
-    "help": "T1: one per distinct task participants performed (not per arm, occupation or outcome — those are effect rows); T3: one per analysis population. A paper may have several.",
+    "key": "tasks",
+    "label": "Tasks",
+    "help": "one per distinct task the participants performed, with its arms (the no-AI baseline included) and its result rows",
     "cardinality": "many",
-    "id_field": "unit_id",
-    "title": "{unit_id} · {unit_name}",
+    "id_field": "task_id",
+    "title": "{task_id} · {task_name}",
     "evidence": "row",
     "fields": [
       {
-        "name": "unit_id",
+        "name": "task_id",
         "type": "string",
-        "label": "Unit id",
-        "help": "the paper's own label ('Task 1', 'Experiment 2', 'Main sample') or '1' when there is one",
+        "label": "Task id",
+        "help": "T1, T2, ... in the order the paper presents the tasks; S2.T1 when the paper's studies are numbered and repeat tasks",
         "required": true,
         "evidence": "row"
       },
       {
-        "name": "unit_name",
+        "name": "unit_kind",
+        "type": "enum",
+        "label": "Unit kind",
+        "help": "task for a Work experiments paper; analysis_population for a labour-market paper, where the entry is the population an estimate is for",
+        "options": [
+          {
+            "value": "task",
+            "label": "task"
+          },
+          {
+            "value": "analysis_population",
+            "label": "analysis population"
+          }
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "task_name",
         "type": "string",
-        "label": "Unit",
-        "help": "T1: a short unique name for the task made from the paper's description ('classification in radiology', 'mid-level professional writing'); T3: the analysis population and outcome ('Danish workers, employment')",
+        "label": "Task name",
+        "help": "a short unique name for the task made from the paper's description: 'classification of chest X-rays', 'mid-level professional writing', 'customer support chats'",
         "required": true,
-        "evidence": "row"
+        "evidence": "row",
+        "confidence": "task"
       },
       {
         "name": "task_label",
         "type": "enum",
         "label": "Task label",
-        "help": "the category the core activity falls in; null for a T3 analysis with no task",
+        "help": "the category the core activity of the task falls in",
         "options": [
-          "Writing",
-          "Editing & Feedback",
-          "Summarizing & synthesis",
-          "Translation",
-          "Programming",
-          "Data analysis",
-          "Information search",
-          "Problem solving & reasoning",
-          "Classification & detection",
-          "Evaluation & selection",
-          "Forecasting",
-          "Ideation",
-          "Visual design",
-          "Advising & recommending",
-          "Customer interaction",
-          "Planning & scheduling",
-          "Persuasion & negotiation",
-          "Physical & manual tasks",
-          "Other"
+          {
+            "value": "writing",
+            "label": "Writing"
+          },
+          {
+            "value": "editing_feedback",
+            "label": "Editing & Feedback"
+          },
+          {
+            "value": "summarizing_synthesis",
+            "label": "Summarizing & synthesis"
+          },
+          {
+            "value": "translation",
+            "label": "Translation"
+          },
+          {
+            "value": "programming",
+            "label": "Programming"
+          },
+          {
+            "value": "data_analysis",
+            "label": "Data analysis"
+          },
+          {
+            "value": "information_search",
+            "label": "Information search"
+          },
+          {
+            "value": "problem_solving_reasoning",
+            "label": "Problem solving & reasoning"
+          },
+          {
+            "value": "classification_detection",
+            "label": "Classification & detection"
+          },
+          {
+            "value": "evaluation_selection",
+            "label": "Evaluation & selection"
+          },
+          {
+            "value": "forecasting",
+            "label": "Forecasting"
+          },
+          {
+            "value": "ideation",
+            "label": "Ideation"
+          },
+          {
+            "value": "visual_design",
+            "label": "Visual design"
+          },
+          {
+            "value": "advising_recommending",
+            "label": "Advising & recommending"
+          },
+          {
+            "value": "customer_interaction",
+            "label": "Customer interaction"
+          },
+          {
+            "value": "planning_scheduling",
+            "label": "Planning & scheduling"
+          },
+          {
+            "value": "persuasion_negotiation",
+            "label": "Persuasion & negotiation"
+          },
+          {
+            "value": "physical_manual_tasks",
+            "label": "Physical & manual tasks"
+          },
+          {
+            "value": "other",
+            "label": "Other"
+          }
         ],
+        "allow_other": true,
         "evidence": "value",
         "confidence": "task"
       },
@@ -290,45 +565,130 @@
         "name": "soc_major_group",
         "type": "enum",
         "label": "SOC major group",
-        "help": "the occupation the task belongs to, 2-digit SOC; 'Not applicable' when none fits",
+        "help": "the occupation the task belongs to (the work, not the participants): a legal memo is Legal (23) whoever writes it; not_applicable when none fits",
         "options": [
-          "Management (11)",
-          "Business and Financial Operations (13)",
-          "Computer and Mathematical (15)",
-          "Architecture and Engineering (17)",
-          "Life, Physical, and Social Science (19)",
-          "Community and Social Services (21)",
-          "Legal (23)",
-          "Education, Training, and Library (25)",
-          "Arts, Design, Entertainment, Sports, and Media (27)",
-          "Healthcare Practitioners and Technical (29)",
-          "Healthcare Support (31)",
-          "Protective Service (33)",
-          "Food Preparation and Serving (35)",
-          "Building and Grounds Cleaning and Maintenance (37)",
-          "Personal Care and Service (39)",
-          "Sales and Related (41)",
-          "Office and Administrative Support (43)",
-          "Farming, Fishing, and Forestry (45)",
-          "Construction and Extraction (47)",
-          "Installation, Maintenance, and Repair (49)",
-          "Production (51)",
-          "Transportation and Material Moving (53)",
-          "Military Specific (55)",
-          "Economy-wide (all)",
-          "Not applicable"
+          {
+            "value": "11",
+            "label": "Management (11)"
+          },
+          {
+            "value": "13",
+            "label": "Business and Financial Operations (13)"
+          },
+          {
+            "value": "15",
+            "label": "Computer and Mathematical (15)"
+          },
+          {
+            "value": "17",
+            "label": "Architecture and Engineering (17)"
+          },
+          {
+            "value": "19",
+            "label": "Life, Physical, and Social Science (19)"
+          },
+          {
+            "value": "21",
+            "label": "Community and Social Services (21)"
+          },
+          {
+            "value": "23",
+            "label": "Legal (23)"
+          },
+          {
+            "value": "25",
+            "label": "Education, Training, and Library (25)"
+          },
+          {
+            "value": "27",
+            "label": "Arts, Design, Entertainment, Sports, and Media (27)"
+          },
+          {
+            "value": "29",
+            "label": "Healthcare Practitioners and Technical (29)"
+          },
+          {
+            "value": "31",
+            "label": "Healthcare Support (31)"
+          },
+          {
+            "value": "33",
+            "label": "Protective Service (33)"
+          },
+          {
+            "value": "35",
+            "label": "Food Preparation and Serving Related (35)"
+          },
+          {
+            "value": "37",
+            "label": "Building and Grounds Cleaning and Maintenance (37)"
+          },
+          {
+            "value": "39",
+            "label": "Personal Care and Service (39)"
+          },
+          {
+            "value": "41",
+            "label": "Sales and Related (41)"
+          },
+          {
+            "value": "43",
+            "label": "Office and Administrative Support (43)"
+          },
+          {
+            "value": "45",
+            "label": "Farming, Fishing, and Forestry (45)"
+          },
+          {
+            "value": "47",
+            "label": "Construction and Extraction (47)"
+          },
+          {
+            "value": "49",
+            "label": "Installation, Maintenance, and Repair (49)"
+          },
+          {
+            "value": "51",
+            "label": "Production (51)"
+          },
+          {
+            "value": "53",
+            "label": "Transportation and Material Moving (53)"
+          },
+          {
+            "value": "55",
+            "label": "Military Specific (55)"
+          },
+          {
+            "value": "not_applicable",
+            "label": "Not applicable"
+          }
         ],
         "evidence": "value",
+        "confidence": "task"
+      },
+      {
+        "name": "iwa",
+        "type": "list",
+        "label": "O*NET work activities",
+        "help": "up to three Intermediate Work Activity ids from the list given (4.A.2.b.2.I04 and the like), the activities the task consists of, most central first",
+        "evidence": "none",
         "confidence": "task"
       },
       {
         "name": "task_structure",
         "type": "enum",
         "label": "Task structure",
-        "help": "closed = scored by accuracy against an unambiguous solution; open_ended = quality-rated",
+        "help": "closed when there is a verifiable right answer, open_ended when the output is quality-rated",
         "options": [
-          "closed",
-          "open_ended"
+          {
+            "value": "closed",
+            "label": "Closed"
+          },
+          {
+            "value": "open_ended",
+            "label": "open-ended"
+          }
         ],
         "evidence": "value",
         "confidence": "task"
@@ -337,28 +697,20 @@
         "name": "task_embodiment",
         "type": "enum",
         "label": "Embodiment",
-        "help": "remote = no physical presence needed; co_present = face-to-face presence required; physical = bodily work or handling physical objects",
+        "help": "whether the task needs physical presence",
         "options": [
-          "remote",
-          "co_present",
-          "physical"
-        ],
-        "evidence": "value",
-        "confidence": "task"
-      },
-      {
-        "name": "ai_role",
-        "type": "enum",
-        "label": "AI role",
-        "help": "how AI was used to do the task: open_ended_assistance = the human has open access and uses it as they like; ai_review = the human produces the work and AI gives feedback; ai_advice = AI gives a recommendation, prediction or label and the human decides; human_review = AI produces the work and the human reviews it; ai_only = full delegation, the human only prompts and guides; not_applicable for T3",
-        "options": [
-          "open_ended_assistance",
-          "ai_review",
-          "ai_advice",
-          "human_review",
-          "ai_only",
-          "other",
-          "not_applicable"
+          {
+            "value": "remote",
+            "label": "remote - disembodied"
+          },
+          {
+            "value": "co_present",
+            "label": "Co-present"
+          },
+          {
+            "value": "physical",
+            "label": "Physical"
+          }
         ],
         "evidence": "value",
         "confidence": "task"
@@ -367,12 +719,72 @@
         "name": "experimental_design",
         "type": "enum",
         "label": "Experimental design",
-        "help": "within_person = the same people do the task with and without AI; across_person = different samples with and without AI",
+        "help": "whether the same people do the task with and without AI or different people do",
         "options": [
-          "within_person",
-          "across_person",
-          "not_applicable"
+          {
+            "value": "within_person",
+            "label": "within person"
+          },
+          {
+            "value": "across_person",
+            "label": "across person"
+          },
+          {
+            "value": "not_applicable",
+            "label": "not applicable"
+          }
         ],
+        "evidence": "value",
+        "confidence": "task"
+      },
+      {
+        "name": "design_type",
+        "type": "enum",
+        "label": "Design type",
+        "help": "the identification design of this task's comparison",
+        "options": [
+          {
+            "value": "randomized_between",
+            "label": "randomized, between subjects"
+          },
+          {
+            "value": "randomized_within",
+            "label": "randomized, within subjects"
+          },
+          {
+            "value": "pre_post_single_group",
+            "label": "pre/post, one group"
+          },
+          {
+            "value": "staggered_rollout_did",
+            "label": "staggered rollout / difference-in-differences"
+          },
+          {
+            "value": "natural_experiment",
+            "label": "natural experiment"
+          },
+          {
+            "value": "regression_discontinuity",
+            "label": "regression discontinuity"
+          },
+          {
+            "value": "instrumental_variable",
+            "label": "instrumental variable"
+          },
+          {
+            "value": "observational_comparison",
+            "label": "observational comparison"
+          },
+          {
+            "value": "none",
+            "label": "none"
+          },
+          {
+            "value": "other",
+            "label": "other"
+          }
+        ],
+        "allow_other": true,
         "evidence": "value",
         "confidence": "task"
       },
@@ -380,7 +792,8 @@
         "name": "task_description",
         "type": "text",
         "label": "What participants did",
-        "help": "plain prose, start to finish: the material they got, what they had to produce, how long they had, how it was graded",
+        "help": "plain prose, start to finish: the material they got, what they had to produce, how long they had, how it was graded; the quote is the passage that describes the task",
+        "required": true,
         "evidence": "value",
         "confidence": "task"
       },
@@ -419,7 +832,8 @@
         "name": "knowledge_education",
         "type": "text",
         "label": "Knowledge & education (evidence)",
-        "help": "what a person had to already know to do this at all — domain and level, scaffolding provided, what they still had to bring. Describe; do not score",
+        "help": "what a person had to already know to do this at all: domain and level, scaffolding provided, what they still had to bring. Describe; do not score",
+        "required": true,
         "evidence": "value",
         "confidence": "complexity"
       },
@@ -427,7 +841,8 @@
         "name": "goal_path_specification",
         "type": "text",
         "label": "Goal & path (evidence)",
-        "help": "how a solver would work out how to proceed: route obvious or discovered, one right answer or many, could one commit to a wrong route and fail; the objective and the done-state",
+        "help": "how a solver would work out how to proceed: route obvious or discovered, one right answer or many, could one commit to a wrong route and fail; the objective and the done-state. Describe; do not score",
+        "required": true,
         "evidence": "value",
         "confidence": "complexity"
       },
@@ -435,7 +850,8 @@
         "name": "interdependence",
         "type": "text",
         "label": "Interdependence (evidence)",
-        "help": "the internal structure of the work: parts of different kinds or one repeated unit; feedback while working; would an early mistake surface during the work or only at the end",
+        "help": "the internal structure of the work: parts of different kinds or one repeated unit; feedback while working; would an early mistake surface during the work or only at the end. Describe; do not score",
+        "required": true,
         "evidence": "value",
         "confidence": "complexity"
       },
@@ -443,210 +859,361 @@
         "name": "resources_context",
         "type": "text",
         "label": "Resources & context (evidence)",
-        "help": "what a participant had to have or find beyond the instructions: documents, a codebase, data, tools, the internet, firm- or study-specific knowledge; handed over vs supplied. Do not count the AI tool",
+        "help": "what a participant had to have or find beyond the instructions: documents, a codebase, data, tools, the internet, firm- or study-specific knowledge; handed over or to be supplied. Do not count the AI tool. Describe; do not score",
+        "required": true,
         "evidence": "value",
         "confidence": "complexity"
       },
       {
-        "name": "unit_notes",
+        "name": "task_notes",
         "type": "text",
-        "label": "Notes",
-        "help": "anything a coder must know: exclusions, arms, discrepancies",
+        "label": "Task notes",
+        "help": "anything a coder must know: exclusions, how arms map to the paper's conditions, discrepancies",
+        "evidence": "none"
+      },
+      {
+        "name": "k_score",
+        "type": "enum",
+        "label": "Knowledge & education: complex?",
+        "help": "scored by the coder from the four descriptive fields with the rubric; left empty by the model. Left empty by the model: score blind from the four descriptions with the rubric",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "g_score",
+        "type": "enum",
+        "label": "Goal & path: complex?",
+        "help": "see k_score. Left empty by the model: score blind from the four descriptions with the rubric",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "i_score",
+        "type": "enum",
+        "label": "Interdependence: complex?",
+        "help": "see k_score. Left empty by the model: score blind from the four descriptions with the rubric",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "r_score",
+        "type": "enum",
+        "label": "Resources & context: complex?",
+        "help": "see k_score. Left empty by the model: score blind from the four descriptions with the rubric",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ],
         "evidence": "none"
       }
     ],
     "children": [
       {
-        "key": "claims",
-        "label": "Claim",
-        "help": "what the paper says it found: one row per finding the abstract states about this unit, anchored to the verbatim abstract sentence",
-        "title": "{claim_id}: {statement}",
+        "key": "arms",
+        "label": "Arms",
+        "help": "one per condition of the task, the baseline first",
+        "title": "{arm_id} · {arm_label}",
         "evidence": "row",
-        "layout": "cards",
         "fields": [
           {
-            "name": "claim_id",
+            "name": "arm_id",
             "type": "string",
-            "label": "Claim id",
-            "help": "C1, C2, ... in the order of the abstract",
+            "label": "Arm id",
+            "help": "C for the no-AI baseline, T1, T2, ... for the treatment arms of this task, in the paper's order",
             "required": true,
             "evidence": "row"
           },
           {
-            "name": "statement",
+            "name": "arm_label",
             "type": "string",
-            "label": "Statement",
-            "help": "'<cause> increases | decreases | has no effect on | has mixed effects on <effect>' — no numbers, no 'significantly', no method or setting",
+            "label": "Arm label",
+            "help": "the paper's own name for the condition ('Control', 'ChatGPT access', 'GPT-4 + overview')",
             "required": true,
-            "evidence": "row",
-            "confidence": "claims"
-          },
-          {
-            "name": "claim_sign",
-            "type": "enum",
-            "label": "Sign",
-            "help": "in the paper's own orientation: + increases, - decreases, 0 the authors report finding no effect, mixed the sign differs across groups and the text says so",
-            "options": [
-              "+",
-              "-",
-              "0",
-              "mixed"
-            ],
-            "required": true,
-            "evidence": "none"
-          },
-          {
-            "name": "anchor_quote",
-            "type": "text",
-            "label": "Abstract sentence",
-            "help": "the abstract sentence that states or announces this finding, VERBATIM (at most 60 words); the quote behind this field is that sentence",
-            "required": true,
-            "evidence": "value",
-            "confidence": "claims"
-          },
-          {
-            "name": "magnitude_stated",
-            "type": "string",
-            "label": "Number stated",
-            "help": "the number the abstract gives for this finding, exactly as printed ('40%', '0.41 SDs', '15 percent'); null when the abstract gives none",
             "evidence": "row"
           },
           {
-            "name": "refined_by_introduction",
+            "name": "is_baseline",
             "type": "boolean",
-            "label": "Refined by introduction",
-            "help": "true when the abstract only announces the finding and the introduction supplied the variables, the direction or the number",
-            "evidence": "none"
-          },
-          {
-            "name": "intro_sentence",
-            "type": "text",
-            "label": "Introduction sentence",
-            "help": "the introduction sentence that completes the claim or says how it was obtained, VERBATIM; null when the abstract alone carries it",
-            "evidence": "value"
-          },
-          {
-            "name": "claim_subgroup",
-            "type": "string",
-            "label": "Subgroup",
-            "help": "when the abstract states the finding for a subgroup ('for less experienced workers'); 'full sample' otherwise",
+            "label": "Baseline",
+            "help": "true for the one arm of the task in which participants did the work without the AI (or before getting it)",
+            "required": true,
             "evidence": "row"
           },
           {
-            "name": "unit_claimed",
+            "name": "ai_model",
             "type": "string",
-            "label": "Unit",
-            "help": "the unit_id this claim is about",
-            "evidence": "none"
-          }
-        ]
-      },
-      {
-        "key": "effects",
-        "label": "Effect",
-        "help": "one row per reported estimate: every main estimate, every robustness specification worth a row, and every heterogeneity split (by baseline skill, ability, tenure, age) — the splits are the substantive point of many papers",
-        "title": "{outcome} — {subgroup}",
-        "evidence": "row",
-        "layout": "table",
-        "fields": [
+            "label": "AI model",
+            "help": "the exact system this arm used, with version and access route ('GPT-4 via ChatGPT Plus', 'GitHub Copilot', 'Claude Sonnet 4'); null for the baseline or if not stated",
+            "evidence": "value",
+            "confidence": "arm"
+          },
           {
-            "name": "finding_type",
+            "name": "ai_role",
             "type": "enum",
-            "label": "Finding type",
-            "help": "what kind of effect this row reports",
+            "label": "AI role",
+            "help": "how the AI took part in the work in this arm; none for the baseline",
             "options": [
               {
-                "value": "productivity_time",
-                "label": "Productivity: time (vs a no-AI control)"
+                "value": "open_ended_assistance",
+                "label": "Open-ended assistance"
               },
               {
-                "value": "productivity_volume",
-                "label": "Productivity: output volume"
+                "value": "ai_review",
+                "label": "AI review"
               },
               {
-                "value": "productivity_quality",
-                "label": "Productivity: quality"
+                "value": "ai_advice",
+                "label": "AI advice"
               },
               {
-                "value": "employment_hiring",
-                "label": "Employment / hiring"
+                "value": "human_review",
+                "label": "Human review"
               },
               {
-                "value": "wages_earnings",
-                "label": "Wages / earnings"
+                "value": "ai_only",
+                "label": "AI-only"
               },
               {
-                "value": "labor_demand",
-                "label": "Labour demand (vacancies, postings)"
-              },
-              {
-                "value": "skill_split",
-                "label": "Lower- vs higher-skill effect"
-              },
-              {
-                "value": "task_shift",
-                "label": "Change in the share or volume of a kind of work"
-              },
-              {
-                "value": "output_diversity",
-                "label": "Collective output diversity"
-              },
-              {
-                "value": "performance_dispersion",
-                "label": "Dispersion or inequality of performance across people"
-              },
-              {
-                "value": "adoption_usage",
-                "label": "Adoption or usage of AI as the outcome"
-              },
-              {
-                "value": "secondary_outcome",
-                "label": "Secondary outcome (well-being, attitudes, beliefs)"
+                "value": "none",
+                "label": "none"
               },
               {
                 "value": "other",
                 "label": "Other"
               }
             ],
+            "allow_other": true,
+            "evidence": "value",
+            "confidence": "arm"
+          },
+          {
+            "name": "is_agentic",
+            "type": "boolean",
+            "label": "Agentic tool",
+            "help": "whether the tool worked on its own across files and software; null for the baseline",
+            "evidence": "value",
+            "confidence": "arm"
+          },
+          {
+            "name": "n_arm",
+            "type": "integer",
+            "label": "People in the arm",
+            "help": "human subjects who did this task in this arm; null if not stated",
+            "evidence": "value",
+            "confidence": "arm"
+          },
+          {
+            "name": "arm_description",
+            "type": "text",
+            "label": "What this arm got",
+            "help": "tool, access, training, prompts, restrictions: what made this condition what it was",
+            "required": true,
+            "evidence": "value",
+            "confidence": "arm"
+          },
+          {
+            "name": "arm_notes",
+            "type": "text",
+            "label": "Arm notes",
+            "help": "anything a coder must know about the arm",
+            "evidence": "none"
+          }
+        ]
+      },
+      {
+        "key": "results",
+        "label": "Results",
+        "help": "one row per arm × measure × subgroup × horizon; baseline rows carry n, mean, sd only",
+        "evidence": "row",
+        "fields": [
+          {
+            "name": "arm",
+            "type": "string",
+            "label": "Arm",
+            "help": "the arm_id this row is for",
+            "required": true,
+            "evidence": "row"
+          },
+          {
+            "name": "vs_arm",
+            "type": "string",
+            "label": "Compared with",
+            "help": "the arm_id the effect is measured against, usually C; null on a baseline row, which carries only n, mean and sd",
+            "evidence": "none"
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "label": "Measure",
+            "help": "the outcome as the paper names it, with its unit when not obvious: 'time to complete (minutes)', 'quality grade (1-7)', 'tickets resolved per hour'",
             "required": true,
             "evidence": "row",
             "confidence": "results"
           },
           {
-            "name": "outcome",
-            "type": "string",
-            "label": "Outcome",
-            "help": "as named in the paper, with the unit when not obvious: 'time to complete (minutes)', 'quality grade (1-7)', 'monthly earnings (USD)'",
-            "required": true,
-            "evidence": "row",
+            "name": "finding_type",
+            "type": "enum",
+            "label": "Finding type",
+            "help": "what kind of outcome this row measures",
+            "options": [
+              {
+                "value": "productivity_time",
+                "label": "productivity_effect time"
+              },
+              {
+                "value": "productivity_volume",
+                "label": "productivity_effect volume"
+              },
+              {
+                "value": "productivity_quality",
+                "label": "productivity_effect quality"
+              },
+              {
+                "value": "employment_hiring",
+                "label": "employment - hiring"
+              },
+              {
+                "value": "wages_earnings",
+                "label": "wages - earnings"
+              },
+              {
+                "value": "labor_demand",
+                "label": "labor demand"
+              },
+              {
+                "value": "skill_split",
+                "label": "skill_split"
+              },
+              {
+                "value": "task_shift",
+                "label": "task_shift"
+              },
+              {
+                "value": "output_diversity",
+                "label": "output_diversity"
+              },
+              {
+                "value": "performance_dispersion",
+                "label": "performance dispersion"
+              },
+              {
+                "value": "adoption_usage",
+                "label": "adoption or usage"
+              },
+              {
+                "value": "secondary_outcome",
+                "label": "secondary outcome"
+              },
+              {
+                "value": "other",
+                "label": "other"
+              }
+            ],
+            "allow_other": true,
+            "evidence": "none",
             "confidence": "results"
           },
           {
             "name": "direction",
             "type": "enum",
-            "label": "Direction",
-            "help": "up if higher values are better (quality, output); down if lower is better (time, errors); neutral for a quantity without a better side (employment share, task share)",
+            "label": "Better side",
+            "help": "up if higher values are better (quality, output); down if lower is better (time, errors); neutral for a quantity without a better side",
             "options": [
-              "up",
-              "down",
-              "neutral"
+              {
+                "value": "up",
+                "label": "up"
+              },
+              {
+                "value": "down",
+                "label": "down"
+              },
+              {
+                "value": "neutral",
+                "label": "neutral"
+              }
             ],
             "evidence": "none"
           },
           {
-            "name": "contrast",
-            "type": "string",
-            "label": "Contrast",
-            "help": "what is compared with what: 'ChatGPT access vs no access, second task'; 'high- vs low-exposure occupations, 2022-2024 vs 2018-2021'",
-            "required": true,
-            "evidence": "row",
-            "confidence": "results"
+            "name": "contrast_type",
+            "type": "enum",
+            "label": "Contrast type",
+            "help": "what the effect compares; null on a baseline row",
+            "options": [
+              {
+                "value": "ai_vs_no_ai",
+                "label": "AI vs no AI"
+              },
+              {
+                "value": "pre_vs_post",
+                "label": "post vs pre"
+              },
+              {
+                "value": "ai_vs_ai",
+                "label": "AI vs AI"
+              },
+              {
+                "value": "ai_variant",
+                "label": "AI variant"
+              },
+              {
+                "value": "dose",
+                "label": "dose"
+              },
+              {
+                "value": "interaction",
+                "label": "interaction"
+              },
+              {
+                "value": "association",
+                "label": "association"
+              },
+              {
+                "value": "other",
+                "label": "other"
+              }
+            ],
+            "allow_other": true,
+            "evidence": "none"
           },
           {
             "name": "subgroup",
             "type": "string",
             "label": "Subgroup",
-            "help": "'full sample', or the subset this row is for — of people ('bottom half of baseline ability', 'junior developers'), of tasks ('routine topics'), of sites ('Microsoft experiment') or of time since treatment ('first 3 months')",
+            "help": "'full sample', or the subset this row is for: of people ('bottom half of baseline ability'), of tasks ('routine topics'), of sites, of time since treatment",
             "required": true,
             "evidence": "row",
             "confidence": "results"
@@ -655,49 +1222,36 @@
             "name": "horizon",
             "type": "string",
             "label": "Horizon",
-            "help": "when the outcome is measured relative to AI access: 'same session', '8 weeks after rollout', '2 years'; null if a single cross-section",
+            "help": "when the outcome is measured relative to AI access: 'same session', '8 weeks after rollout'; null if a single cross-section",
             "evidence": "row"
           },
           {
-            "name": "estimand",
-            "type": "string",
-            "label": "Estimand",
-            "help": "a short key naming the quantity: '<outcome> | <contrast> | <subgroup> | <horizon>'. Rows that estimate the SAME quantity in different specifications share the key; a different outcome, contrast, subgroup or horizon is a different estimand",
-            "evidence": "none"
+            "name": "n",
+            "type": "integer",
+            "label": "n",
+            "help": "people (or units) behind this row's value",
+            "evidence": "value"
           },
           {
-            "name": "claim",
-            "type": "string",
-            "label": "Claim",
-            "help": "the claim id (C1, C2, ...) this estimate operationalises: the row's regressor measures the claim's cause, its outcome the claim's effect, and its subgroup and horizon fall inside the claim's scope; null when no abstract claim rests on it",
-            "evidence": "none"
+            "name": "mean",
+            "type": "number",
+            "label": "Mean",
+            "help": "the arm's mean of the measure, as printed",
+            "evidence": "value"
           },
           {
-            "name": "role",
-            "type": "enum",
-            "label": "Role",
-            "help": "main = the estimate the authors point to for the claim: the row whose number the abstract states or derives from (carries_stated_number), else the exhibit the abstract or introduction names, else the paper's main-table full-sample specification — exactly one per estimand; supporting = another specification of the same estimand; unclaimed = no abstract claim rests on this estimate",
-            "options": [
-              "main",
-              "supporting",
-              "unclaimed"
-            ],
-            "evidence": "none"
-          },
-          {
-            "name": "carries_stated_number",
-            "type": "boolean",
-            "label": "Carries the stated number",
-            "help": "true on the one row whose estimate reproduces the claim's magnitude_stated as printed, or derives it (the arithmetic in notes); null elsewhere",
-            "evidence": "none"
+            "name": "sd",
+            "type": "number",
+            "label": "SD",
+            "help": "the arm's standard deviation as printed; from an SE or CI only with estimated = true and the arithmetic in result_notes",
+            "evidence": "value"
           },
           {
             "name": "effect_reported",
             "type": "string",
             "label": "Effect as reported",
-            "help": "the number exactly as printed, with its sign and unit: '-40%', '+0.41 SDs', '0.18 (0.05)'",
-            "required": true,
-            "evidence": "row",
+            "help": "the number exactly as printed, with its sign and unit: '-40%', '+0.41 SD', '0.18 (0.05)'; null on a baseline row",
+            "evidence": "value",
             "confidence": "results"
           },
           {
@@ -705,7 +1259,7 @@
             "type": "number",
             "label": "Effect value",
             "help": "the same number as a plain number in the units of effect_type; null if the paper gives only a direction",
-            "evidence": "row",
+            "evidence": "value",
             "confidence": "results"
           },
           {
@@ -714,37 +1268,55 @@
             "label": "Effect type",
             "help": "the form of the number in effect_value",
             "options": [
-              "mean_difference",
-              "percent_change",
-              "ratio",
-              "standardized_difference",
-              "regression_coefficient",
-              "difference_in_differences",
-              "elasticity",
-              "interaction",
-              "simulated",
-              "other"
+              {
+                "value": "mean_difference",
+                "label": "mean difference"
+              },
+              {
+                "value": "percent_change",
+                "label": "percent change"
+              },
+              {
+                "value": "ratio",
+                "label": "ratio"
+              },
+              {
+                "value": "standardized_difference",
+                "label": "standardized difference"
+              },
+              {
+                "value": "regression_coefficient",
+                "label": "regression coefficient"
+              },
+              {
+                "value": "difference_in_differences",
+                "label": "difference in differences"
+              },
+              {
+                "value": "elasticity",
+                "label": "elasticity"
+              },
+              {
+                "value": "interaction",
+                "label": "interaction"
+              },
+              {
+                "value": "simulated",
+                "label": "simulated"
+              },
+              {
+                "value": "other",
+                "label": "other"
+              }
             ],
+            "allow_other": true,
             "evidence": "none"
           },
           {
             "name": "effect_units",
             "type": "string",
             "label": "Effect units",
-            "help": "'minutes', 'percent of control mean', 'SD of the pre-treatment grade', 'log points'",
-            "evidence": "none"
-          },
-          {
-            "name": "sign",
-            "type": "enum",
-            "label": "Sign",
-            "help": "the direction of the effect of AI on the outcome as the authors read it: + increases, - decreases, 0 no effect, mixed",
-            "options": [
-              "+",
-              "-",
-              "0",
-              "mixed"
-            ],
+            "help": "'minutes', 'percent of the control mean', 'SD of the pre-treatment grade', 'log points'",
             "evidence": "none"
           },
           {
@@ -752,77 +1324,49 @@
             "type": "number",
             "label": "SE",
             "help": "standard error as printed",
-            "evidence": "row"
+            "evidence": "value"
           },
           {
             "name": "ci_low",
             "type": "number",
             "label": "CI low",
             "help": "lower 95% bound as printed",
-            "evidence": "row"
+            "evidence": "value"
           },
           {
             "name": "ci_high",
             "type": "number",
             "label": "CI high",
             "help": "upper 95% bound as printed",
-            "evidence": "row"
+            "evidence": "value"
           },
           {
             "name": "p_value",
             "type": "number",
             "label": "p",
             "help": "as printed; null if only stars",
-            "evidence": "row"
-          },
-          {
-            "name": "n_treated",
-            "type": "integer",
-            "label": "N treated",
-            "help": "human subjects (or units) behind the treated or exposed value",
-            "evidence": "row"
-          },
-          {
-            "name": "n_control",
-            "type": "integer",
-            "label": "N control",
-            "help": "human subjects (or units) behind the comparison value",
-            "evidence": "row"
-          },
-          {
-            "name": "mean_treated",
-            "type": "number",
-            "label": "Mean treated",
-            "help": "arm mean as printed",
-            "evidence": "row"
-          },
-          {
-            "name": "mean_control",
-            "type": "number",
-            "label": "Mean control",
-            "help": "arm mean as printed",
-            "evidence": "row"
-          },
-          {
-            "name": "sd_treated",
-            "type": "number",
-            "label": "SD treated",
-            "help": "arm SD as printed; computed from an SE only with estimated = true",
-            "evidence": "row"
-          },
-          {
-            "name": "sd_control",
-            "type": "number",
-            "label": "SD control",
-            "help": "",
-            "evidence": "row"
+            "evidence": "value"
           },
           {
             "name": "estimated",
             "type": "boolean",
             "label": "Estimated",
-            "help": "true if any value in the row was read from a figure or computed rather than printed; say how in notes",
+            "help": "true if any value in the row was read from a figure or computed rather than printed; say how in result_notes",
             "evidence": "none"
+          },
+          {
+            "name": "is_main",
+            "type": "boolean",
+            "label": "Main estimate",
+            "help": "true for the row whose number the abstract states or derives from, or, when the abstract gives no number, the paper's headline specification of this measure; at most one per estimand",
+            "evidence": "none"
+          },
+          {
+            "name": "abstract_number",
+            "type": "string",
+            "label": "Number in the abstract",
+            "help": "the number the abstract gives for this row, exactly as printed; the quote is the abstract sentence; null otherwise",
+            "evidence": "value"
           },
           {
             "name": "source",
@@ -832,9 +1376,9 @@
             "evidence": "none"
           },
           {
-            "name": "notes",
-            "type": "string",
-            "label": "Notes",
+            "name": "result_notes",
+            "type": "text",
+            "label": "Result notes",
             "help": "derivations, which specification, caveats",
             "evidence": "none"
           }
@@ -852,134 +1396,105 @@
     "groups": [
       {
         "id": "design",
-        "label": "Study design",
+        "label": "Design",
         "scope": "paper",
-        "help": "scale, design, how AI enters, the model, data source, unit of analysis"
+        "help": "scale, research design, how AI enters, data source, unit of analysis"
       },
       {
         "id": "sample",
         "label": "Sample",
         "scope": "paper",
-        "help": "who the subjects are, their expertise, size, representativeness, countries"
+        "help": "who the subjects are, their expertise, the sample size and representativeness, countries, period"
       },
       {
         "id": "task",
         "label": "Task",
         "scope": "entry",
-        "help": "the task labels, AI role, design, what participants did and how it was graded"
+        "help": "what the task was, its category, occupation and work activities, its design"
       },
       {
         "id": "complexity",
-        "label": "Complexity evidence",
+        "label": "Complexity",
         "scope": "entry",
-        "help": "the four descriptive fields the rubric is scored from"
+        "help": "the four descriptive fields the complexity scores are given from"
       },
       {
-        "id": "claims",
-        "label": "Claims",
+        "id": "arm",
+        "label": "Arm",
         "scope": "child",
-        "help": "the abstract's findings as atomic directional statements with their sentence"
+        "help": "the conditions of the task: tool, role, size, what the arm got"
       },
       {
         "id": "results",
-        "label": "Effects",
+        "label": "Results",
         "scope": "child",
-        "help": "right outcome, contrast and subgroup; value, uncertainty and arm statistics as printed; one main row per claimed estimand"
+        "help": "the result rows: measure, subgroup, horizon, the numbers and their quotes"
       }
     ]
   },
   "display": {
     "tabs": [
       {
-        "id": "effects",
-        "label": "Effects",
+        "id": "results",
+        "label": "Results",
         "fields": [
-          "effects"
+          "results"
         ]
       },
       {
-        "id": "claims",
-        "label": "Claims",
+        "id": "arms",
+        "label": "Arms",
         "fields": [
-          "claims"
+          "arms"
         ]
       },
       {
         "id": "task",
         "label": "Task",
         "fields": [
-          "unit_id",
-          "unit_name",
+          "task_id",
+          "unit_kind",
+          "task_name",
           "task_label",
           "soc_major_group",
+          "iwa",
           "task_structure",
           "task_embodiment",
-          "ai_role",
           "experimental_design",
+          "design_type",
           "task_description",
           "instructions_given",
           "who",
           "time_allotted",
           "graded_how",
-          "unit_notes"
+          "task_notes"
         ]
       },
       {
         "id": "complexity",
-        "label": "Complexity evidence",
+        "label": "Complexity",
         "fields": [
           "knowledge_education",
           "goal_path_specification",
           "interdependence",
-          "resources_context"
+          "resources_context",
+          "k_score",
+          "g_score",
+          "i_score",
+          "r_score"
         ]
       }
     ],
     "entries": "cards",
-    "grid_rows": "effects",
+    "grid_rows": "results",
     "triage": "low_confidence_first",
     "paper_panel": "open",
-    "analysis": {
-      "default_unit": "effects",
-      "derived": [
-        {
-          "name": "g_ai_vs_no_ai",
-          "label": "AI vs no AI (Hedges' g)",
-          "formula": "hedges_g",
-          "unit": "effects",
-          "inputs": {
-            "m1": "mean_treated",
-            "m2": "mean_control",
-            "sd1": "sd_treated",
-            "sd2": "sd_control",
-            "n1": "n_treated",
-            "n2": "n_control"
-          },
-          "flip": {
-            "column": "direction",
-            "in": [
-              "down"
-            ]
-          }
-        }
-      ],
-      "units": {
-        "by": "finding_type",
-        "detail": "outcome",
-        "columns": [
-          "effect_value",
-          "mean_treated",
-          "mean_control",
-          "sd_treated",
-          "sd_control"
+    "locate": {
+      "results": {
+        "anchor_fields": [
+          "measure",
+          "subgroup"
         ]
-      },
-      "complete": {
-        "unit": "effects",
-        "columns": [
-          "effect_value"
-        ],
-        "label": "a numeric effect value"
       }
     }
   }

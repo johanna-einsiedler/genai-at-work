@@ -8,7 +8,7 @@ scripts/search/blocks.json, and its table of sources from the result files and
 the screening pool, so what the paper reports is what the code ran. Run this
 after any change to the terms or any new search run; it rewrites only those
 blocks (found by \\label{tab:terms}, \\label{tab:sources_<tier>} for each tier
-whose pool exists, \\label{tab:taxonomy} from variable_taxonomy.xlsx, and
+whose pool exists, \\label{tab:taxonomy} from the taxonomy module, and
 \\label{app:strings}) and leaves the prose alone.
 """
 
@@ -284,37 +284,7 @@ def sources_table_both(blocks, label="tab:sources"):
 
 # ---------------------------------------------------------------- taxonomy
 
-TAXONOMY = ROOT / "variable_taxonomy.xlsx"
-# which level of the extraction each variable of the workbook belongs to
-LEVEL = {
-    "study": ["Scale", "Research design", "is_agentic", "AI Model", "AI measure",
-              "Data Source", "Unit of analysis", "sample population type", "sample population expertise",
-              "sample size", "Sample representativeness", "countries", "Time period of data",
-              "focus topic", "focus dimension", "peer-reviewed"],
-    "task": ["Task label", "Open task label", "SOC major group (2 digit)", "Task structure",
-             "Task embodiment", "Intermediate Work Activities (IWA from O*NET)", "AI role",
-             "experimental design", "Task complexity"],
-}
-SKIP = {"sample population type - free text", "finding type labels"}   # effect level: see EFFECT_ROWS
-EFFECT_ROWS = [
-    ("Claim", "one per finding the abstract states: a directional statement, its sign, the verbatim "
-              "abstract sentence, the number the abstract gives, the introduction sentence that completes it"),
-    ("Finding type", "productivity: time, volume or quality; employment or hiring; wages or earnings; "
-                     "labour demand; skill split; task shift; output diversity; performance dispersion; "
-                     "adoption or usage; secondary outcome; other"),
-    ("Outcome, contrast, subgroup, horizon", "free text, as the paper names them; together they define "
-                                             "the estimand"),
-    ("Claim and role", "the claim the estimate operationalises; main (the estimate the authors point "
-                       "to for that claim, exactly one per estimand), supporting (another specification "
-                       "of the same estimand) or unclaimed (reported, not claimed)"),
-    ("Effect", "as printed; as a number; type (mean difference, percent change, ratio, standardised "
-               "difference, regression coefficient, difference-in-differences, elasticity, "
-               "interaction, simulated, other); units; sign"),
-    ("Uncertainty", "standard error, 95\\% interval, $p$, as printed"),
-    ("Arm statistics", "$n$, mean and SD of the treated and the comparison arm, as printed; Hedges' $g$ "
-                       "is derived from them in code"),
-    ("Provenance", "estimated (read from a figure or computed); table, figure or page"),
-]
+TAXONOMY = ROOT / "search" / "extraction" / "taxonomy" / "base.csv"     # the taxonomy module reads it
 
 
 def _tex_cell(s):
@@ -322,46 +292,26 @@ def _tex_cell(s):
 
 
 def taxonomy_rows():
-    """[(level, variable, categories)] from the workbook, in its order."""
-    import openpyxl
-    ws = openpyxl.load_workbook(TAXONOMY, read_only=True, data_only=True)["taxonomy"]
-    rows = list(ws.iter_rows(values_only=True))[1:]
-    by, order, var = {}, [], None
-    for r in rows:
-        if r[0] and str(r[0]).strip():
-            var = str(r[0]).strip()
-        if not var or var in SKIP or not (r[1] and str(r[1]).strip()):
-            continue
-        if var not in by:
-            by[var], order = [], order + [var]
-        by[var].append(str(r[1]).strip())
-    level = {v: lvl for lvl, vs in LEVEL.items() for v in vs}
-    out = []
-    for v in order:
-        cats = by[v]
-        if v == "Task complexity":
-            cats = cats[:-1] + [cats[-1] + " (each yes/no, scored blind from the descriptive fields)"]
-        if v == "SOC major group (2 digit)":
-            cats = [c.replace(" Occupations", "") for c in cats]
-        out.append((level.get(v, "study"), v, "; ".join(cats)))
-    return out
+    """[(level, variable, categories)] from scripts.extraction.taxonomy, the module the
+    extraction prompt, the Metalens preset and the codebook are built from."""
+    from ..extraction import taxonomy as T
+    return T.manuscript_rows()
 
 
 def taxonomy_table():
     rows = taxonomy_rows()
     body = []
-    for lvl, head in (("study", "Study (once per paper)"),
-                      ("task", "Unit (one per task or analysis population)")):
+    for lvl, head in (("study", "Study (once per paper)"), ("task", "Task (one per distinct task)"),
+                      ("arm", "Arm (one per condition of a task, the no-AI baseline included)"),
+                      ("result", "Result (one row per arm, outcome measure, subgroup and horizon)")):
         body.append(f"\\multicolumn{{2}}{{@{{}}l}}{{\\emph{{{head}}}}} \\\\")
         body += [f"\\quad {_tex_cell(v)} & {_tex_cell(c)} \\\\" for l, v, c in rows if l == lvl]
-    body.append("\\multicolumn{2}{@{}l}{\\emph{Effect (one per reported estimate)}} \\\\")
-    body += [f"\\quad {v} & {c} \\\\" for v, c in EFFECT_ROWS]
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{4.3cm}"
             ">{\\raggedright\\arraybackslash}p{11.1cm}@{}}\n"
-            "\\caption{Variables labelled or extracted per included paper, by level. Study and unit "
-            "variables follow the review's variable taxonomy; effect variables follow the effect "
-            "record of Section~\\ref{sec:effects}. Categorical variables list their categories; the "
-            "others are free text or numbers, always with a verbatim quote and page.}"
+            "\\caption{Variables extracted per included paper, by level, from the review's variable taxonomy "
+            "(scripts/extraction/taxonomy.py). Categorical variables list their categories; open fields also "
+            "accept the paper's own term; the others are free text or numbers, always with a verbatim quote "
+            "and page.}"
             "\\label{tab:taxonomy}\\\\\n"
             "\\toprule\nVariable & Categories or content \\\\\n\\midrule\n\\endfirsthead\n"
             "\\toprule\nVariable & Categories or content \\\\\n\\midrule\n\\endhead\n"
@@ -452,6 +402,10 @@ def appendix(blocks):
     if stats.exists():                       # written by results/abstract_screening_T1/compare.py
         out.append("%==========================================================================\n"
                    + stats.read_text())
+    ext = ROOT / "results" / "extraction" / "tables" / "appendix_extraction.tex"
+    if ext.exists():                         # written by results/extraction/compare.py
+        out.append("%==========================================================================\n"
+                   + ext.read_text())
     return "\n".join(out)
 
 
