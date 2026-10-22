@@ -2,7 +2,7 @@
 """Metalens files for the human review of the extraction.
 
     python3 -m scripts.extraction.metalens --preset                 # write the preset (format 2, mode import)
-    python3 -m scripts.extraction.metalens --import [--ids FILE] [--blind] [--force]
+    python3 -m scripts.extraction.metalens --import [--ids FILE] [--blind] [--force] [--out DIR]
     python3 -m scripts.extraction.metalens --validate [--ids FILE]  # check the import files with Metalens's validator
 
 The preset `genai-work-extraction` (search/screening/metalens_preset/) declares the taxonomy
@@ -267,9 +267,12 @@ def read_imported():
         return {r["record_id"]: r for r in csv.DictReader(f)}
 
 
-def write_imports(ids=None, blind=False, force=False):
-    IMPORT.mkdir(parents=True, exist_ok=True)
-    done = read_imported()
+def write_imports(ids=None, blind=False, force=False, out_dir=None):
+    """out_dir: write somewhere else (a trial set for the interface) without touching imported.csv."""
+    scratch = out_dir is not None
+    out_dir = Path(out_dir) if out_dir else IMPORT
+    out_dir.mkdir(parents=True, exist_ok=True)
+    done = {} if scratch else read_imported()
     pool = load_pool()
     ids = ids or [p.stem for p in sorted(MODEL_DIR.glob("*.json"))]
     written, skipped, issues_total = [], [], 0
@@ -293,14 +296,16 @@ def write_imports(ids=None, blind=False, force=False):
             issues_total += len(problems)
             if problems:
                 print(f"   {rid}: {len(problems)} validator issues, e.g. {problems[0]}")
-        (IMPORT / f"{rid}.json").write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
+        (out_dir / f"{rid}.json").write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
         src = PDF / f"{rid}.pdf"
         if src.exists():
-            shutil.copyfile(src, IMPORT / f"{rid}.pdf")
+            shutil.copyfile(src, out_dir / f"{rid}.pdf")
         done[rid] = {"record_id": rid, "mode": "blind" if blind else "assisted", "prompt_hash": m.get("prompt_hash"),
                      "schema_hash": T.schema_hash(), "preset_version": PRESET_VERSION,
                      "written_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
         written.append(rid)
+    if scratch:
+        return written, skipped, issues_total
     IMPORTED.parent.mkdir(parents=True, exist_ok=True)
     with IMPORTED.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["record_id", "mode", "prompt_hash", "schema_hash", "preset_version", "written_at"])
@@ -317,6 +322,7 @@ def main() -> int:
     ap.add_argument("--ids")
     ap.add_argument("--blind", action="store_true")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--out", help="write the import files to this folder instead, without recording them (a trial)")
     a = ap.parse_args()
     if a.preset:
         spec = write_preset()
@@ -338,9 +344,10 @@ def main() -> int:
         if a.validate:
             print("validation runs as part of --import; use --import --force on a scratch copy to re-check")
         if a.do_import:
-            written, skipped, issues = write_imports(ids, a.blind, a.force)
+            written, skipped, issues = write_imports(ids, a.blind, a.force, a.out)
+            where = Path(a.out) if a.out else IMPORT
             print(f"import files: {len(written)} written ({'blind' if a.blind else 'assisted'}), {len(skipped)} already "
-                  f"imported (skipped; --force to rewrite), {issues} validator issues -> {IMPORT.relative_to(ROOT)}/")
+                  f"imported (skipped; --force to rewrite), {issues} validator issues -> {where}/")
     return 0
 
 
