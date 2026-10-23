@@ -51,6 +51,21 @@ def paper_label(v):
     return "include" if all(x == "true" for x in vals) else "exclude" if any(x == "false" for x in vals) else "unclear"
 
 
+def coder_by_overlap(d):
+    """The coder whose assigned papers (calibration_T1.csv) the dataset's papers are: at least
+    90% of them must be in that coder's list, else None."""
+    if not (FULL / "calibration_T1.csv").exists():
+        return None
+    asg = {r["record_id"]: r for r in csv.DictReader((FULL / "calibration_T1.csv").open()) if r["role"] == "sample"}
+    ids = [Path(p.get("filename") or "").stem for p in d.get("papers") or []]
+    ids = [i for i in ids if re.fullmatch(r"[0-9a-f]{12}", i)]
+    if not ids:
+        return None
+    best = max(("coder1", "coder2", "coder3"), key=lambda c: sum(1 for i in ids if i in asg and c in (asg[i]["primary"], asg[i]["second"])))
+    share = sum(1 for i in ids if i in asg and best in (asg[i]["primary"], asg[i]["second"])) / len(ids)
+    return best if share >= 0.9 else None
+
+
 def read_exports(folder):
     """{(coder, record_id): row} from the newest export per coder."""
     by_coder = {}
@@ -62,10 +77,15 @@ def read_exports(folder):
         if "papers" not in d:
             continue
         m = re.search(r"coder\s*([123])", f"{d.get('title') or ''} {f.name}", re.I)
-        if not m:
-            print(f"   {f.name}: no coder in the dataset title or file name; skipped", file=sys.stderr)
-            continue
-        by_coder[f"coder{m.group(1)}"] = (f, d)            # newest wins
+        if m:
+            coder = f"coder{m.group(1)}"
+        else:                                               # a dataset named otherwise: whose papers are these?
+            coder = coder_by_overlap(d)
+            if not coder:
+                print(f"   {f.name}: no coder in the dataset title or file name, and the papers match no coder's list; skipped", file=sys.stderr)
+                continue
+            print(f"   {f.name}: dataset {d.get('title')!r} taken as {coder}'s (its papers are {coder}'s list)", file=sys.stderr)
+        by_coder[coder] = (f, d)                            # newest wins
     rows = {}
     for coder, (f, d) in by_coder.items():
         for p in d["papers"]:
