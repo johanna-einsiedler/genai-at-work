@@ -170,15 +170,25 @@ def main() -> int:
     ap.add_argument("--coders", default="coder1,coder2,coder3")
     ap.add_argument("--out", default=str(SCREEN / "labelling"))
     ap.add_argument("--design", default=str(SCREEN / "sample_design.json"))
+    ap.add_argument("--batch", type=int, help="only the records of this batch of labels_sample.csv (pages go to <out>/batch<N>/)")
+    ap.add_argument("--tier", help="with --batch: only this stratum, showing only its criteria (T3 for the labour-market batch)")
     a = ap.parse_args()
     out = Path(a.out)
     (out / "exports").mkdir(parents=True, exist_ok=True)
     pool = load_pool()
     assignment = read_csv(SCREEN / "labels_assignment.csv")
+    only = None
+    if a.batch:
+        sample = {r["record_id"] for r in read_csv(SCREEN / "labels_sample.csv")
+                  if (r.get("batch") or "1") == str(a.batch) and (not a.tier or r["stratum"] == a.tier)}
+        assignment = [r for r in assignment if r["record_id"] in sample]
+        only = (a.tier,) if a.tier else None
+        out = out / f"batch{a.batch}"
+        out.mkdir(parents=True, exist_ok=True)
     protocol = (SCREEN / "criteria.md").read_text(encoding="utf-8")
     seed = json.loads(Path(a.design).read_text()).get("seed", 0)
     for coder in [c.strip() for c in a.coders.split(",")]:
-        html, n = build(coder, assignment, pool, protocol, seed)
+        html, n = build(coder, assignment, pool, protocol, seed, only)
         p = out / f"{coder}.html"
         p.write_text(html, encoding="utf-8")
         print(f"{p}  ({n} records, {p.stat().st_size // 1024} KB)")
