@@ -1,4 +1,4 @@
-<!-- extraction prompt; hash 2d932eb001; taxonomy schema 18a8a506cd; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 5c2af1507b; taxonomy schema 0e6a060204; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -69,12 +69,13 @@ The extraction records, for every included paper, the study variables of the rev
 - **`sample_population`** — Sample population (text, one line; required; with its own quote; confidence group `sample`)  
   who the subjects are, in the paper's own words: 'BCG consultants', 'third-year law students', 'customer support agents of a Fortune 500 firm'.
 - **`sample_population_type`** — Population type (one category; with its own quote; open: `other` + the paper's term allowed; confidence group `sample`)  
-  the kind of people studied.
+  the kind of people the outcomes are measured on.
     - `students`: university or school students
     - `crowdworkers_online_panel` (crowdworkers/online panel): Prolific, MTurk, similar platforms
     - `general_population`: Representative or convenience samples of the public or sub-population
     - `professionals_in_domain` (Professionals, in-domain): People working in the occupation the task comes from such as consultants on consulting tasks, radiologists on X-ray
     - `professionals_out_of_domain` (Professionals, out-of-domain): Professionals doing a task outside their field
+    - `recipients` (recipients of the work): the people the work is for, when the outcomes are measured on them: patients counselled, customers served, students taught (a reversed design, see the rules)
     - `other`
 - **`sample_expertise`** — Expertise (one category; with its own quote; confidence group `sample`)  
   the subjects' training and experience in the task domain.
@@ -212,7 +213,7 @@ The extraction records, for every included paper, the study variables of the rev
 - **`instructions_given`** — Instructions (text; with its own quote; confidence group `task`)  
   the literal task wording given to participants (usually in an appendix); the quote IS the instruction; null if not printed.
 - **`who`** — Who performed it (text, one line; with its own quote; confidence group `task`)  
-  occupation, seniority, recruitment channel, as stated.
+  the workers: occupation, seniority, recruitment channel, as stated; in a reversed design the worker the AI replaces ('the radiologist's pre-CT counselling, done by the chatbot').
 - **`time_allotted`** — Time allotted (text, one line; with its own quote)  
   as stated; null if not stated.
 - **`graded_how`** — Graded how (text, one line; with its own quote; confidence group `task`)  
@@ -322,12 +323,25 @@ The extraction records, for every included paper, the study variables of the rev
   'full sample', or the subset this row is for: of people ('bottom half of baseline ability'), of tasks ('routine topics'), of sites, of time since treatment.
 - **`horizon`** — Horizon (text, one line; covered by the row's quote)  
   when the outcome is measured relative to AI access: 'same session', '8 weeks after rollout'; null if a single cross-section.
+- **`measured_on`** — Measured on (one category; required; covered by the row's quote; confidence group `results`)  
+  whom or what the measure is taken on.
+    - `worker` (the worker): the person doing the task: their time, throughput, errors, use of the tool, self-reports
+    - `output` (the output): the work product, graded by others or against a key
+    - `recipient` (the recipient): the person the work is for: a patient's comprehension of a consultation, a customer's satisfaction with the service
+- **`statistic`** — Statistic (one category; covered by the row's quote)  
+  what the central value in `mean` is.
+    - `mean`
+    - `median`
+    - `proportion`
+    - `count`
+    - `rate`
+    - `other`
 - **`n`** — n (integer; with its own quote)  
   people (or units) behind this row's value.
 - **`mean`** — Mean (number; with its own quote)  
-  the arm's mean of the measure, as printed.
+  the arm's central value of the measure as printed, whichever statistic the paper gives (`statistic` says which); a proportion as printed (0.82 or 82, not converted).
 - **`sd`** — SD (number; with its own quote)  
-  the arm's standard deviation as printed; from an SE or CI only with estimated = true and the arithmetic in result_notes.
+  the arm's standard deviation as printed; from an SE or CI only with estimated = true and the arithmetic in result_notes; for a median, null with the IQR in result_notes.
 - **`effect_reported`** — Effect as reported (text, one line; with its own quote; confidence group `results`)  
   the number exactly as printed, with its sign and unit: '-40%', '+0.41 SD', '0.18 (0.05)'; null on a baseline row.
 - **`effect_value`** — Effect value (number; with its own quote; confidence group `results`)  
@@ -448,6 +462,16 @@ study fields that can be read, leave the tasks empty, and give the reason.
 - A task with no no-AI condition anywhere (every arm uses AI) has no baseline arm; its
   rows are `ai_vs_ai` or `ai_variant` contrasts, and `meets_criteria` depends on whether
   another task of the paper has one.
+- **Reversed designs.** When the AI does the task in place of the worker and nobody prompts
+  or supervises it while the work is delivered (a chatbot counselling patients before a
+  scan, an AI answering support tickets on its own), the treatment arm is `ai_role =
+  ai_only`, the baseline arm is the worker doing the same task without the tool, and `who`
+  names the worker the AI replaces. The outcomes are then usually measured on the people
+  the work is for: the sample fields describe them (`sample_population_type =
+  recipients`, `sample_size` their number), the task's `soc_major_group` is still the
+  occupation the work belongs to, and every result row says on whom it is measured
+  (`measured_on`, below). The worker's own time or throughput in such a design is measured
+  on the worker.
 
 ## Result rows
 
@@ -470,6 +494,16 @@ study fields that can be read, leave the tasks empty, and give the reason.
   calls it; a grader's score, a timer, a count of correct answers or of units produced is
   `performance`; a post-test taken without the AI is `learning`. The row's `measure` keeps
   the paper's name and adds the unit; `finding_type` gives the finer kind.
+- **On whom the measure is taken** (`measured_on`): the worker (time, throughput, errors,
+  tool use, self-reports), the output (graded by others or against a key) or the recipient
+  of the work (a patient's rating of a consultation, a customer's sentiment). A recipient's
+  judgement of the work — clarity, comprehension of what was explained, satisfaction with
+  the service, whether concerns were addressed — is `performance` measured on the
+  recipient; the recipient's own state (anxiety, trust, mood) is `subjective`; the
+  recipient's health is not a row (the review excludes it).
+- **`statistic`** says what `mean` holds: a mean, a median, a proportion, a count or a
+  rate, as the paper prints it. A median's interquartile range goes in `result_notes` and
+  `sd` stays null; a proportion is copied as printed, never converted.
 - **Not a row:** balance checks, manipulation checks, covariate coefficients, the AI's own
   score with no human using it, descriptive statistics of the sample, and intermediate
   statistics of an estimator (first stages, fixed effects).

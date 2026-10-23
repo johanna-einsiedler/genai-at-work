@@ -1,11 +1,11 @@
 {
   "format": 2,
   "id": "genai-work-extraction",
-  "version": 3,
+  "version": 4,
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 18a8a506cd; codebook in search/extraction/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 0e6a060204; codebook in search/extraction/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -214,7 +214,7 @@
         "name": "sample_population_type",
         "type": "enum",
         "label": "Population type",
-        "help": "the kind of people studied",
+        "help": "the kind of people the outcomes are measured on",
         "options": [
           {
             "value": "students",
@@ -235,6 +235,10 @@
           {
             "value": "professionals_out_of_domain",
             "label": "Professionals, out-of-domain"
+          },
+          {
+            "value": "recipients",
+            "label": "recipients of the work"
           },
           {
             "value": "other",
@@ -809,7 +813,7 @@
         "name": "who",
         "type": "string",
         "label": "Who performed it",
-        "help": "occupation, seniority, recruitment channel, as stated",
+        "help": "the workers: occupation, seniority, recruitment channel, as stated; in a reversed design the worker the AI replaces ('the radiologist's pre-CT counselling, done by the chatbot')",
         "evidence": "value",
         "confidence": "task"
       },
@@ -1257,6 +1261,62 @@
             "evidence": "row"
           },
           {
+            "name": "measured_on",
+            "type": "enum",
+            "label": "Measured on",
+            "help": "whom or what the measure is taken on",
+            "required": true,
+            "options": [
+              {
+                "value": "worker",
+                "label": "the worker"
+              },
+              {
+                "value": "output",
+                "label": "the output"
+              },
+              {
+                "value": "recipient",
+                "label": "the recipient"
+              }
+            ],
+            "evidence": "row",
+            "confidence": "results"
+          },
+          {
+            "name": "statistic",
+            "type": "enum",
+            "label": "Statistic",
+            "help": "what the central value in `mean` is",
+            "options": [
+              {
+                "value": "mean",
+                "label": "mean"
+              },
+              {
+                "value": "median",
+                "label": "median"
+              },
+              {
+                "value": "proportion",
+                "label": "proportion"
+              },
+              {
+                "value": "count",
+                "label": "count"
+              },
+              {
+                "value": "rate",
+                "label": "rate"
+              },
+              {
+                "value": "other",
+                "label": "other"
+              }
+            ],
+            "evidence": "row"
+          },
+          {
             "name": "n",
             "type": "integer",
             "label": "n",
@@ -1267,14 +1327,14 @@
             "name": "mean",
             "type": "number",
             "label": "Mean",
-            "help": "the arm's mean of the measure, as printed",
+            "help": "the arm's central value of the measure as printed, whichever statistic the paper gives (`statistic` says which); a proportion as printed (0.82 or 82, not converted)",
             "evidence": "value"
           },
           {
             "name": "sd",
             "type": "number",
             "label": "SD",
-            "help": "the arm's standard deviation as printed; from an SE or CI only with estimated = true and the arithmetic in result_notes",
+            "help": "the arm's standard deviation as printed; from an SE or CI only with estimated = true and the arithmetic in result_notes; for a median, null with the IQR in result_notes",
             "evidence": "value"
           },
           {

@@ -411,12 +411,12 @@ def default_specs(cats):
         {"id": "share_secondary", "label": "Share of papers reporting a non-performance outcome", "kind": "share", "unit": "row",
          "cond": lambda r: r.get("outcome_class") in ("behaviour", "subjective", "learning", "labour_market"), "value": lambda r: 1.0},
     ]
-    for field in ("outcome_class", "task_label", "sample_expertise", "ai_role", "design_type"):
+    for field in ("outcome_class", "measured_on", "task_label", "sample_expertise", "ai_role", "design_type"):
         for c in cats.get(field, []):
             specs.append({"id": f"mean_g_{field}_{c}", "label": f"Mean g by {field} = {c}", "kind": "mean", "unit": "row", "group": field,
                           "cond": (lambda r, field=field, c=c: r.get(field) == c and r.get("is_main") in ("1", "True", "true")
                                    and r.get("contrast_type") == "ai_vs_no_ai" and _f(r.get("g")) is not None
-                                   and (field == "outcome_class" or r.get("outcome_class") == "performance")),
+                                   and (field in ("outcome_class", "measured_on") or r.get("outcome_class") == "performance")),
                           "value": lambda r: _f(r.get("g"))})
             specs.append({"id": f"share_{field}_{c}", "label": f"Share of papers with {field} = {c}", "kind": "share", "unit": "row", "group": field,
                           "cond": lambda r, field=field, c=c: r.get(field) == c, "value": lambda r: 1.0})
@@ -445,7 +445,7 @@ def main() -> int:
     # model rows: the model's values for every paper come from dataset.json (model values are kept there per cell)
     model_rows = [r for r in results]                   # for unreviewed papers the final rows are the model's
     human_rows = human_result_rows(DATASET / "cells.csv", results)
-    cats = {f: sorted({r.get(f) for r in results if r.get(f)}) for f in ("outcome_class", "task_label", "sample_expertise", "ai_role", "design_type")}
+    cats = {f: sorted({r.get(f) for r in results if r.get(f)}) for f in ("outcome_class", "measured_on", "task_label", "sample_expertise", "ai_role", "design_type")}
     out = [estimate(s, model_rows, human_rows, frame) for s in default_specs(cats)]
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps({"generated_from": str(DATASET.relative_to(T.ROOT)), "min_labelled": MIN_LABELLED,

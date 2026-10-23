@@ -181,8 +181,12 @@ VARIABLES = [
     V("sample_population", "study", "string", "Sample population", "who the subjects are, in the paper's own "
       "words: 'BCG consultants', 'third-year law students', 'customer support agents of a Fortune 500 firm'",
       conf="sample", required=True),
-    V("sample_population_type", "study", "enum", "Population type", "the kind of people studied",
-      sheet="sample population type", conf="sample", open_=True, derive_from=["sample_population"]),
+    V("sample_population_type", "study", "enum", "Population type", "the kind of people the outcomes are measured on",
+      sheet="sample population type",
+      extra=[("recipients", "recipients of the work",
+              "the people the work is for, when the outcomes are measured on them: patients counselled, customers "
+              "served, students taught (a reversed design, see the rules)")],
+      conf="sample", open_=True, derive_from=["sample_population"]),
     V("sample_expertise", "study", "enum", "Expertise", "the subjects' training and experience in the task "
       "domain", sheet="sample population expertise", conf="sample"),
     V("sample_size", "study", "integer", "Sample size", "number of human subjects in the analytic sample "
@@ -261,7 +265,8 @@ VARIABLES = [
       "describes the task", conf="task", required=True),
     V("instructions_given", "task", "text", "Instructions", "the literal task wording given to participants "
       "(usually in an appendix); the quote IS the instruction; null if not printed", conf="task"),
-    V("who", "task", "string", "Who performed it", "occupation, seniority, recruitment channel, as stated",
+    V("who", "task", "string", "Who performed it", "the workers: occupation, seniority, recruitment channel, as stated; "
+      "in a reversed design the worker the AI replaces ('the radiologist's pre-CT counselling, done by the chatbot')",
       conf="task"),
     V("time_allotted", "task", "string", "Time allotted", "as stated; null if not stated"),
     V("graded_how", "task", "string", "Graded how", "who or what evaluated the output and against what standard",
@@ -363,10 +368,22 @@ VARIABLES = [
       ev="row", conf="results", required=True),
     V("horizon", "result", "string", "Horizon", "when the outcome is measured relative to AI access: 'same "
       "session', '8 weeks after rollout'; null if a single cross-section", ev="row"),
+    V("measured_on", "result", "enum", "Measured on", "whom or what the measure is taken on",
+      options=[
+          {"code": "worker", "label": "the worker", "definition": "the person doing the task: their time, throughput, "
+                                                                    "errors, use of the tool, self-reports"},
+          {"code": "output", "label": "the output", "definition": "the work product, graded by others or against a key"},
+          {"code": "recipient", "label": "the recipient", "definition": "the person the work is for: a patient's comprehension "
+                                                                         "of a consultation, a customer's satisfaction with the service"}],
+      ev="row", conf="results", required=True),
+    V("statistic", "result", "enum", "Statistic", "what the central value in `mean` is",
+      options=[{"code": c, "label": c} for c in ("mean", "median", "proportion", "count", "rate", "other")],
+      ev="row"),
     V("n", "result", "integer", "n", "people (or units) behind this row's value", qg="stats"),
-    V("mean", "result", "number", "Mean", "the arm's mean of the measure, as printed", qg="stats"),
+    V("mean", "result", "number", "Mean", "the arm's central value of the measure as printed, whichever statistic the "
+      "paper gives (`statistic` says which); a proportion as printed (0.82 or 82, not converted)", qg="stats"),
     V("sd", "result", "number", "SD", "the arm's standard deviation as printed; from an SE or CI only with "
-      "estimated = true and the arithmetic in result_notes", qg="stats"),
+      "estimated = true and the arithmetic in result_notes; for a median, null with the IQR in result_notes", qg="stats"),
     V("effect_reported", "result", "string", "Effect as reported", "the number exactly as printed, with its "
       "sign and unit: '-40%', '+0.41 SD', '0.18 (0.05)'; null on a baseline row", qg="effect", conf="results"),
     V("effect_value", "result", "number", "Effect value", "the same number as a plain number in the units of "

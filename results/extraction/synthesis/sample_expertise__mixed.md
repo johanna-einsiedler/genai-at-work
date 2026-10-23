@@ -1,15 +1,16 @@
 # sample_expertise = mixed
 
-7 statements from 1 papers.
+8 statements from 1 papers.
 
-The deployment of a generative AI conversational assistant for customer support agents led to a 13.8 percent increase in productivity, measured by resolutions per hour, and reduced the average duration of chats by 3.8 minutes [cdac0b88059a:1, cdac0b88059a:2]. In terms of outcomes, chat resolution rates experienced a small increase of 1.3 percentage points [cdac0b88059a:3]. While customer satisfaction showed no economically significant change with a coefficient of -0.13 percentage points, the use of AI did significantly improve how customers treated the agents, raising mean customer sentiment by 0.18 points [cdac0b88059a:4, cdac0b88059a:5]. The productivity gains were highly uneven and lined up with worker expertise and experience [cdac0b88059a:6, cdac0b88059a:7]. Specifically, agents in the lowest skill quintile saw their resolutions per hour increase by .29 log points, and those with less than 1 month of tenure experienced an improvement of .38 log points [cdac0b88059a:6, cdac0b88059a:7].
+The deployment of a generative AI conversational assistant among 5,179 customer support agents providing chat-based technical support increased worker productivity by 14 percent, or a 0.138 log point increase in resolutions per hour [cdac0b88059a:1, cdac0b88059a:2]. This overall gain was driven by a 9 percent decline in average handle time, which equates to a 3.8 minute decrease per chat, alongside a 14 percent increase in the number of chats handled per hour [cdac0b88059a:3, cdac0b88059a:4]. However, the AI impacts were highly uneven across the sample of workers [cdac0b88059a:5]. Agents in the lowest skill quintile increased their resolutions per hour by 0.29 log points, and agents with less than one month of tenure improved their resolutions per hour by 0.38 log points [cdac0b88059a:5, cdac0b88059a:6]. In addition to productivity, the AI tool improved mean customer sentiment by 0.177 points and mean agent sentiment by 0.0198 points [cdac0b88059a:7]. Finally, AI access reduced the attrition likelihood among agents with less than six months of experience by 10 percentage points [cdac0b88059a:8].
 
 ## Statements
 
-- [cdac0b88059a:1] In a study of 5,179 customer support agents, researchers found that the deployment of a generative AI-based conversational assistant increased productivity by 13.8 percent for resolutions per hour. — Generative AI at Work… (2023)
-- [cdac0b88059a:2] The AI assistant also led to a 3.8 minute decrease in the average duration of customer chats. — Generative AI at Work… (2023)
-- [cdac0b88059a:3] Chat resolution rates saw a small 1.3 percentage point increase. — Generative AI at Work… (2023)
-- [cdac0b88059a:4] Customer satisfaction saw no economically significant change, with a coefficient of -0.13 percentage points. — Generative AI at Work… (2023)
-- [cdac0b88059a:5] Furthermore, access to the AI significantly improved how customers treated agents, increasing mean customer sentiments by 0.18 points. — Generative AI at Work… (2023)
-- [cdac0b88059a:6] The productivity gains were highly uneven, with resolutions per hour increasing by .29 log points for agents in the lowest skill quintile. — Generative AI at Work… (2023)
-- [cdac0b88059a:7] Similarly, agents with less than 1 month of tenure saw an improvement of .38 log points in their resolutions per hour. — Generative AI at Work… (2023)
+- [cdac0b88059a:1] This study investigated the deployment of a generative AI conversational assistant among 5,179 customer support agents providing chat-based technical support. — Generative AI at Work… (2023)
+- [cdac0b88059a:2] Access to the AI tool increased worker productivity by 14% (a 0.138 log point increase in resolutions per hour). — Generative AI at Work… (2023)
+- [cdac0b88059a:3] This overall gain was driven by a 9% decline in average handle time (-0.0851 log points) equating to a 3.8 minute decrease per chat. — Generative AI at Work… (2023)
+- [cdac0b88059a:4] Agents also experienced a 14% (0.37 unit or 0.149 log point) increase in the number of chats handled per hour. — Generative AI at Work… (2023)
+- [cdac0b88059a:5] The AI impacts were highly uneven, increasing resolutions per hour by 0.29 log points for agents in the lowest skill quintile. — Generative AI at Work… (2023)
+- [cdac0b88059a:6] Furthermore, agents with less than one month of tenure improved their resolutions per hour by 0.38 log points. — Generative AI at Work… (2023)
+- [cdac0b88059a:7] The AI tool also improved mean customer sentiment by 0.177 points and mean agent sentiment by 0.0198 points. — Generative AI at Work… (2023)
+- [cdac0b88059a:8] Finally, AI access reduced the attrition likelihood among agents with less than six months of experience by 10 percentage points (a -0.10 effect). — Generative AI at Work… (2023)

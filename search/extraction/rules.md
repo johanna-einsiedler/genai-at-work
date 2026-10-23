@@ -81,6 +81,16 @@ study fields that can be read, leave the tasks empty, and give the reason.
 - A task with no no-AI condition anywhere (every arm uses AI) has no baseline arm; its
   rows are `ai_vs_ai` or `ai_variant` contrasts, and `meets_criteria` depends on whether
   another task of the paper has one.
+- **Reversed designs.** When the AI does the task in place of the worker and nobody prompts
+  or supervises it while the work is delivered (a chatbot counselling patients before a
+  scan, an AI answering support tickets on its own), the treatment arm is `ai_role =
+  ai_only`, the baseline arm is the worker doing the same task without the tool, and `who`
+  names the worker the AI replaces. The outcomes are then usually measured on the people
+  the work is for: the sample fields describe them (`sample_population_type =
+  recipients`, `sample_size` their number), the task's `soc_major_group` is still the
+  occupation the work belongs to, and every result row says on whom it is measured
+  (`measured_on`, below). The worker's own time or throughput in such a design is measured
+  on the worker.
 
 ## Result rows
 
@@ -103,6 +113,16 @@ study fields that can be read, leave the tasks empty, and give the reason.
   calls it; a grader's score, a timer, a count of correct answers or of units produced is
   `performance`; a post-test taken without the AI is `learning`. The row's `measure` keeps
   the paper's name and adds the unit; `finding_type` gives the finer kind.
+- **On whom the measure is taken** (`measured_on`): the worker (time, throughput, errors,
+  tool use, self-reports), the output (graded by others or against a key) or the recipient
+  of the work (a patient's rating of a consultation, a customer's sentiment). A recipient's
+  judgement of the work — clarity, comprehension of what was explained, satisfaction with
+  the service, whether concerns were addressed — is `performance` measured on the
+  recipient; the recipient's own state (anxiety, trust, mood) is `subjective`; the
+  recipient's health is not a row (the review excludes it).
+- **`statistic`** says what `mean` holds: a mean, a median, a proportion, a count or a
+  rate, as the paper prints it. A median's interquartile range goes in `result_notes` and
+  `sd` stays null; a proportion is copied as printed, never converted.
 - **Not a row:** balance checks, manipulation checks, covariate coefficients, the AI's own
   score with no human using it, descriptive statistics of the sample, and intermediate
   statistics of an estimator (first stages, fixed effects).

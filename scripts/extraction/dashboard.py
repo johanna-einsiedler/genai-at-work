@@ -86,13 +86,13 @@ def build():
         "by_category": {},
         "synthesis": synth,
     }
-    for field in ("outcome_class", "task_label", "ai_role", "sample_expertise", "design_type", "finding_type"):
+    for field in ("outcome_class", "measured_on", "task_label", "ai_role", "sample_expertise", "design_type", "finding_type"):
         groups = {}
         for r in main_rows:
             g = num(r.get("g"))
             if g is None or r.get("contrast_type") != "ai_vs_no_ai":
                 continue
-            if field != "outcome_class" and r.get("outcome_class") != "performance":
+            if field not in ("outcome_class", "measured_on") and r.get("outcome_class") != "performance":
                 continue
             groups.setdefault(r.get(field) or "?", []).append((r["record_id"], g))
         data["by_category"][field] = [{"value": k, "papers": len({x[0] for x in v}), "rows": len(v), "mean_g": sum(x[1] for x in v) / len(v)}

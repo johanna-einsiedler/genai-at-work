@@ -51,7 +51,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 PDF = FULLTEXT / "pdf"
-PRESET_VERSION = 3          # bumped with every change of the taxonomy schema
+PRESET_VERSION = 4          # bumped with every change of the taxonomy schema
 
 
 def _field(v):
