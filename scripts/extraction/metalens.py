@@ -51,13 +51,13 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 PDF = FULLTEXT / "pdf"
-PRESET_VERSION = 4          # bumped with every change of the taxonomy schema
+PRESET_VERSION = 5          # bumped with every change of the taxonomy schema or the preset
 
 
 def _field(v):
     f = {"name": v["field"], "type": v["type"], "label": v["label"], "help": T.help_text(v["field"], v["level"], with_options=False)}
-    if v["required"] and v["filled"] == "model":
-        f["required"] = True
+    # no `required` flags: Metalens would report a blind record's empty cells as "structural issues
+    # in the model output"; which fields must be filled is checked by checks.py on the model side
     if v["options"]:
         f["options"] = [{"value": o["code"], "label": o["label"]} for o in v["options"]]
         if v["open"] and v["type"] == "enum":
@@ -178,14 +178,14 @@ def import_file(m, e, pages, summary=None, blind=False):
     meta = {"title": e.get("title") or m.get("title"), "doi": e.get("doi"), "year": int(year) if year.isdigit() else None,
             "authors": e.get("authors") or [], "journal": e.get("venue")}
     if blind:
+        # nothing of the model's record: one empty task (the coder adds arms and rows), every
+        # confidence group rated once so the validator has nothing to say
+        blind_conf = {"level": "medium", "notes": "blind extraction: nothing was prefilled"}
         for v in T.by_level("study"):
-            meta[v["field"]] = [] if v["type"] in ("multi", "list", "table") else None
-        meta["confidence"] = {}
-        empty_task = {v["field"]: ([] if v["type"] in ("multi", "list") else None) for v in T.by_level("task")}
-        empty_task.update({"task_id": "T1", "unit_kind": "task", "arms": [
-            {v["field"]: None for v in T.by_level("arm")} | {"arm_id": "C", "is_baseline": True, "ai_role": "none"},
-            {v["field"]: None for v in T.by_level("arm")} | {"arm_id": "T1", "is_baseline": False}],
-            "results": [], "confidence": {}})
+            meta[v["field"]] = [] if v["type"] == "table" else None       # an empty list counts as a value
+        meta["confidence"] = {g: dict(blind_conf) for g in ("design", "sample")}
+        empty_task = {v["field"]: None for v in T.by_level("task")}
+        empty_task.update({"arms": [], "results": [], "confidence": {g: dict(blind_conf) for g in ("task", "complexity")}})
         return {"paper_metadata": meta, "tasks": [empty_task], "evidence": [], "source_pdf": f"{m['record_id']}.pdf"}
     for v in T.by_level("study"):
         if v["filled"] == "model":
@@ -292,7 +292,7 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None):
         _, pages = load_text(rid)
         obj = import_file(m, pool.get(rid) or {}, pages, load_summary(rid), blind=blind)
         if PS and spec:
-            problems = [x for x in PS.validate_result(obj, spec) if x.get("code") not in ("missing_confidence",)] if not blind else []
+            problems = [x for x in PS.validate_result(obj, spec) if x.get("code") not in ("missing_confidence",)]
             issues_total += len(problems)
             if problems:
                 print(f"   {rid}: {len(problems)} validator issues, e.g. {problems[0]}")

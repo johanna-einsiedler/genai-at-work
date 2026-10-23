@@ -1,7 +1,7 @@
 {
   "format": 2,
   "id": "genai-work-extraction",
-  "version": 4,
+  "version": 5,
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
@@ -23,7 +23,6 @@
         "type": "boolean",
         "label": "Meets the criteria",
         "help": "true when the paper is a Work experiments study as the review defines it: people use a generative AI tool, a work outcome is measured per person, team or firm, and there is an experimental or quasi-experimental comparison; false excludes the paper here, with the reason in exclusion_reason",
-        "required": true,
         "evidence": "value",
         "confidence": "design"
       },
@@ -39,7 +38,6 @@
         "type": "enum",
         "label": "Scale",
         "help": "the scale of the study, by the size of the human population studied",
-        "required": true,
         "options": [
           {
             "value": "micro",
@@ -62,7 +60,6 @@
         "type": "enum",
         "label": "Research design",
         "help": "the paper's identification strategy, at the level of the study; the task-level design_type gives the detail",
-        "required": true,
         "options": [
           {
             "value": "lab_rct",
@@ -89,7 +86,6 @@
         "type": "enum",
         "label": "How AI enters",
         "help": "how the paper measures AI: given to participants, an exposure index, adoption by firms or workers, or observed usage",
-        "required": true,
         "options": [
           {
             "value": "exposure",
@@ -170,7 +166,6 @@
         "type": "enum",
         "label": "Unit of analysis",
         "help": "the unit the main estimates are computed on",
-        "required": true,
         "options": [
           {
             "value": "individual",
@@ -206,7 +201,6 @@
         "type": "string",
         "label": "Sample population",
         "help": "who the subjects are, in the paper's own words: 'BCG consultants', 'third-year law students', 'customer support agents of a Fortune 500 firm'",
-        "required": true,
         "evidence": "value",
         "confidence": "sample"
       },
@@ -284,7 +278,6 @@
         "type": "integer",
         "label": "Sample size",
         "help": "number of human subjects in the analytic sample (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
-        "required": true,
         "evidence": "value",
         "confidence": "sample"
       },
@@ -449,7 +442,6 @@
         "type": "string",
         "label": "Task id",
         "help": "T1, T2, ... in the order the paper presents the tasks; S2.T1 when the paper's studies are numbered and repeat tasks",
-        "required": true,
         "evidence": "row"
       },
       {
@@ -474,7 +466,6 @@
         "type": "string",
         "label": "Task name",
         "help": "a short unique name for the task made from the paper's description: 'classification of chest X-rays', 'mid-level professional writing', 'customer support chats'",
-        "required": true,
         "evidence": "row",
         "confidence": "task"
       },
@@ -797,7 +788,6 @@
         "type": "text",
         "label": "What participants did",
         "help": "plain prose, start to finish: the material they got, what they had to produce, how long they had, how it was graded; the quote is the passage that describes the task",
-        "required": true,
         "evidence": "value",
         "confidence": "task"
       },
@@ -837,7 +827,6 @@
         "type": "text",
         "label": "Knowledge & education (evidence)",
         "help": "what a person had to already know to do this at all: domain and level, scaffolding provided, what they still had to bring. Describe; do not score",
-        "required": true,
         "evidence": "value",
         "confidence": "complexity"
       },
@@ -846,7 +835,6 @@
         "type": "text",
         "label": "Goal & path (evidence)",
         "help": "how a solver would work out how to proceed: route obvious or discovered, one right answer or many, could one commit to a wrong route and fail; the objective and the done-state. Describe; do not score",
-        "required": true,
         "evidence": "value",
         "confidence": "complexity"
       },
@@ -855,7 +843,6 @@
         "type": "text",
         "label": "Interdependence (evidence)",
         "help": "the internal structure of the work: parts of different kinds or one repeated unit; feedback while working; would an early mistake surface during the work or only at the end. Describe; do not score",
-        "required": true,
         "evidence": "value",
         "confidence": "complexity"
       },
@@ -864,7 +851,6 @@
         "type": "text",
         "label": "Resources & context (evidence)",
         "help": "what a participant had to have or find beyond the instructions: documents, a codebase, data, tools, the internet, firm- or study-specific knowledge; handed over or to be supplied. Do not count the AI tool. Describe; do not score",
-        "required": true,
         "evidence": "value",
         "confidence": "complexity"
       },
@@ -957,7 +943,6 @@
             "type": "string",
             "label": "Arm id",
             "help": "C for the no-AI baseline, T1, T2, ... for the treatment arms of this task, in the paper's order",
-            "required": true,
             "evidence": "row"
           },
           {
@@ -965,7 +950,6 @@
             "type": "string",
             "label": "Arm label",
             "help": "the paper's own name for the condition ('Control', 'ChatGPT access', 'GPT-4 + overview')",
-            "required": true,
             "evidence": "row"
           },
           {
@@ -973,7 +957,6 @@
             "type": "boolean",
             "label": "Baseline",
             "help": "true for the one arm of the task in which participants did the work without the AI (or before getting it)",
-            "required": true,
             "evidence": "row"
           },
           {
@@ -1044,7 +1027,6 @@
             "type": "text",
             "label": "What this arm got",
             "help": "tool, access, training, prompts, restrictions: what made this condition what it was",
-            "required": true,
             "evidence": "value",
             "confidence": "arm"
           },
@@ -1068,7 +1050,6 @@
             "type": "string",
             "label": "Arm",
             "help": "the arm_id this row is for",
-            "required": true,
             "evidence": "row"
           },
           {
@@ -1083,7 +1064,6 @@
             "type": "string",
             "label": "Measure",
             "help": "the outcome as the paper names it, with its unit when not obvious: 'time to complete (minutes)', 'quality grade (1-7)', 'tickets resolved per hour'",
-            "required": true,
             "evidence": "row",
             "confidence": "results"
           },
@@ -1092,7 +1072,6 @@
             "type": "enum",
             "label": "Outcome class",
             "help": "what kind of outcome the measure is, by what was measured and not by its name; every measured outcome with a with-versus-without-AI contrast is a row",
-            "required": true,
             "options": [
               {
                 "value": "performance",
@@ -1249,7 +1228,6 @@
             "type": "string",
             "label": "Subgroup",
             "help": "'full sample', or the subset this row is for: of people ('bottom half of baseline ability'), of tasks ('routine topics'), of sites, of time since treatment",
-            "required": true,
             "evidence": "row",
             "confidence": "results"
           },
@@ -1265,7 +1243,6 @@
             "type": "enum",
             "label": "Measured on",
             "help": "whom or what the measure is taken on",
-            "required": true,
             "options": [
               {
                 "value": "worker",
