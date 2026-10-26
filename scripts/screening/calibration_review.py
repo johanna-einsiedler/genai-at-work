@@ -53,6 +53,7 @@ DECISIONS = FULL / "calibration_decisions.csv"       # the authors' decisions on
 CACHE = FULL / "metalens" / "review_cache.jsonl"
 _LOCK = threading.Lock()
 PROMPT_VERSION = "r3"                     # part of the cache key: a changed prompt re-runs the pass
+PARKED = ("R7",)                          # rules under discussion: their flags are listed apart and not counted
 HEDGE = re.compile(r"\b(borderline|lean|unsure|not sure|uncertain|unclear|maybe|hard to say|difficult|\?)", re.I)
 SHORT = {"t1_ai_treatment": "AI treatment", "t1_work_outcome": "work outcome", "t1_per_person_team": "per person",
          "t1_design": "design"}
@@ -431,6 +432,12 @@ def build_page(by_coder, sample, models, pool, rules, todo_rows, flags, counts):
                 out.append(paper_card(rid, [coder], by_coder, rules, pool, models))
             out.append("</details>")
 
+    parked = [f for f in flags if f[2] == "parked"]
+    if parked:
+        out.append(f"<h3>Parked ({', '.join(PARKED)} under discussion): {len(parked)} flags, not counted</h3>")
+        for coder in CODERS:
+            for rid in dict.fromkeys(f[1] for f in parked if f[0] == coder):
+                out.append(paper_card(rid, [coder], by_coder, rules, pool, models))
     # (b) within a coder: the same situation labelled both ways
     out.append("<h2 id='within'>(b) Within one coder: the same situation labelled both ways</h2>")
     out.append("<p class='small mut'>For each situation the model tagged, the coder's answers on the criterion it bears on. A split is not necessarily wrong (the papers differ in other respects) but is where a coder's own rule may have drifted.</p>")
@@ -677,6 +684,7 @@ def main() -> int:
             flags += threshold_flags(coder, rid, v, r)
     decisions = load_decisions()
     flags = apply_decisions(flags, by_coder, decisions)
+    flags = [(c, rid, ("parked" if k == "rule" and any(re.search(rf"\b{r}\b", d) for r in PARKED) else k), f, cr, d) for c, rid, k, f, cr, d in flags]
     if a.no_model:
         pass
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
