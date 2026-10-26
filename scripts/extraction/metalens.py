@@ -16,11 +16,15 @@ is the prompt for reading.
 
 Import files: labeling/metalens/import/<rid>.json + <rid>.pdf, one per extracted
 paper, in Metalens's result shape (paper_metadata, tasks[...], evidence[...], confidence). The
-model's values are prefilled with their quotes as evidence items (correction mode). With
---blind nothing is prefilled: one empty task with empty arms and results, no evidence — the
-coder extracts from the PDF alone (the validation sample). labeling/metalens/
-imported.csv records what was written and when; a paper already listed is skipped unless
---force, because re-importing a paper into a reviewer's dataset deletes its history there.
+model's values are prefilled, every cell's evidence tagged with the reader's item it cites
+(correction mode). With --evidence the items are shown and highlighted but no label is
+prefilled and there is no task: the coder builds the record stage by stage. With --blind
+nothing is shown at all. labeling/metalens/imported.csv records what was written and when;
+a paper already listed is skipped unless --force, because re-importing a paper into a
+reviewer's dataset deletes its history there.
+
+The second preset, genai-work-extraction-evidence.json, is the same declaration with the
+staged review layout (display.review layout "stages", Metalens branch stages-layout).
 """
 
 import argparse
@@ -51,7 +55,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 7          # bumped with every change of the taxonomy schema or the preset
+PRESET_VERSION = 8          # bumped with every change of the taxonomy schema or the preset
 
 
 def _field(v):
@@ -59,12 +63,15 @@ def _field(v):
     # no `required` flags: Metalens would report a blind record's empty cells as "structural issues
     # in the model output"; which fields must be filled is checked by checks.py on the model side
     if v["options"]:
-        f["options"] = [{"value": o["code"], "label": o["label"]} for o in v["options"]]
-        if v["open"] and v["type"] == "enum":
+        opts = v["options"]
+        if v["open"] and v["type"] == "multi":
+            opts = [o for o in opts if o["code"] != "other"]       # the free term typed by the coder IS the other
+        f["options"] = [{"value": o["code"], "label": o["label"]} for o in opts]
+        if v["open"]:
             f["allow_other"] = True
     if v["columns"]:
         f["columns"] = [{"name": c["name"], "type": c.get("type", "string"), "label": c.get("label") or c["name"],
-                         **({"required": True} if c.get("required") else {})} for c in v["columns"]]
+                         **{k: c[k] for k in ("help", "options", "verbatim", "required") if c.get(k)}} for c in v["columns"]]
     ev = v["ev"]
     if v["type"] == "table":
         f["evidence"] = "row" if ev == "row" else "none"
@@ -77,14 +84,31 @@ def _field(v):
     return f
 
 
-GROUP_HELP = {"design": "scale, research design, how AI enters, data source, unit of analysis",
-              "sample": "who the subjects are, their expertise, the sample size and representativeness, countries, period",
-              "task": "what the task was, its category, occupation and work activities, its design",
+GROUP_HELP = {"design": "scale, research and identification design, data source, unit of analysis, sample size, period",
+              "task": "what the task was, its category, occupation and work activities",
               "complexity": "the four descriptive fields the complexity scores are given from",
-              "arm": "the conditions of the task: tool, role, size, what the arm got",
+              "arm": "the conditions of the task: what the reference arm is, who the arm's people are, the tool and its role, what the arm got",
               "results": "the result rows: measure, subgroup, horizon, the numbers and their quotes"}
-GROUP_SCOPE = {"design": "paper", "sample": "paper", "task": "entry", "complexity": "entry", "arm": "child",
-               "results": "child"}
+GROUP_SCOPE = {"design": "paper", "task": "entry", "complexity": "entry", "arm": "child", "results": "child"}
+CHILD_OF = {"arm": "arms", "result": "results"}
+
+
+def review_stages():
+    """display.review.stages for the Metalens stages layout, from taxonomy.STAGES: a stage names
+    paper fields, entry fields, or one child and its fields; stage d carries the copy rule."""
+    out = []
+    for st in T.STAGES:
+        d = {"id": st["id"], "label": st["label"], "help": st["help"]}
+        if st["level"] == "study":
+            d["paper_fields"] = list(st["fields"])
+        elif st["level"] == "task":
+            d["fields"] = list(st["fields"])
+        else:
+            d["child"], d["child_fields"] = CHILD_OF[st["level"]], list(st["fields"])
+        if st.get("copy_from_sibling"):
+            d["copy_from_sibling"] = dict(st["copy_from_sibling"])
+        out.append(d)
+    return out
 
 
 def build_spec():
@@ -112,25 +136,37 @@ def build_spec():
         "prompt": {"text": "", "params": {}},
         "paper": {"fields": paper},
         "entries": {"key": "tasks", "label": "Tasks", "help": "one per distinct task the participants performed, "
-                    "with its arms (the no-AI baseline included) and its result rows",
+                    "with its arms (the reference arm included) and its result rows",
                     "cardinality": "many", "id_field": "task_id", "title": "{task_id} · {task_name}",
                     "evidence": "row", "fields": task,
                     "children": [
-                        {"key": "arms", "label": "Arms", "help": "one per condition of the task, the baseline first",
+                        {"key": "arms", "label": "Arms", "help": "one per condition of the task, the reference arm first",
                          "title": "{arm_id} · {arm_label}", "evidence": "row", "fields": arms},
                         {"key": "results", "label": "Results", "help": "one row per arm × measure × subgroup × horizon; "
-                         "baseline rows carry n, mean, sd only", "evidence": "row", "fields": results}]},
+                         "reference-arm rows carry n, mean, sd only", "evidence": "row", "fields": results}]},
         "confidence": {"levels": ["high", "medium", "low"], "notes": True, "groups": groups},
         "display": {
             "tabs": [
                 {"id": "results", "label": "Results", "fields": ["results"]},
                 {"id": "arms", "label": "Arms", "fields": ["arms"]},
-                {"id": "task", "label": "Task", "fields": [f for f in task_fields if f not in complexity_fields + ["evidence_items", "extra_evidence_used", "extra_evidence"]]},
+                {"id": "task", "label": "Task", "fields": [f for f in task_fields if f not in complexity_fields + ["extra_evidence_used", "extra_evidence"]]},
                 {"id": "complexity", "label": "Complexity", "fields": complexity_fields},
-                {"id": "evidence", "label": "Evidence", "fields": ["evidence_items", "extra_evidence_used", "extra_evidence"]}],
+                {"id": "evidence", "label": "Evidence", "fields": ["extra_evidence_used", "extra_evidence"]}],
             "entries": "cards", "grid_rows": "results", "triage": "low_confidence_first", "paper_panel": "open",
             "locate": {"results": {"anchor_fields": ["measure", "subgroup"]}}},
     }
+
+
+def items_rows(p):
+    """The reader's items as rows of the evidence_items table: the found ones, sections first."""
+    rows = []
+    for it in sorted((p or {}).get("items") or [], key=lambda it: (it.get("origin") in ("abstract", "front"), it["id"])):
+        if it.get("check") not in FOUND:
+            continue
+        rows.append({"n": it["id"], "page": it.get("page"), "kind": it.get("kind") or "passage",
+                     "text": (it.get("markdown") or it.get("text") or "") if it.get("kind") == "table" else (it.get("text") or ""),
+                     "note": it.get("note") or None, "bears_on": list(it.get("bears_on") or [])})
+    return rows
 
 
 def write_preset():
@@ -140,11 +176,13 @@ def write_preset():
     prompt_md = S.PROMPT_FILE.read_text(encoding="utf-8") if S.PROMPT_FILE.exists() else S.system_prompt()
     note = "<!-- the extraction runs outside Metalens (scripts/extraction/extract.py); this is its prompt, for reading -->\n\n"
     (PRESET_DIR / f"{PRESET_ID}.prompt.md").write_text(note + prompt_md, encoding="utf-8")
-    # the same preset with the evidence-first review layout (Metalens branch evidence-layout):
-    # the reader's items first, under each the fields it bears on
+    # the same preset with the staged, evidence-first review layout (Metalens branch stages-layout):
+    # the record is built stage by stage (taxonomy.STAGES), each stage opening with its instruction
+    # and the reader's items that bear on its fields. The items are a TABLE on the paper — one row
+    # per item, its text flagged verbatim so public copies cut it.
     ev = json.loads(json.dumps(spec))
     ev["id"] = f"{PRESET_ID}-evidence"
-    ev["display"]["review"] = {"layout": "evidence", "items": "evidence_items"}
+    ev["display"]["review"] = {"layout": "stages", "items": "evidence_items", "stages": review_stages()}
     (PRESET_DIR / f"{PRESET_ID}-evidence.json").write_text(json.dumps(ev, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (PRESET_DIR / f"{PRESET_ID}-evidence.prompt.md").write_text(note + prompt_md, encoding="utf-8")
     return spec
@@ -184,88 +222,97 @@ def _with_runs(row, node, field):
 
 
 def _other(cell, v):
-    """A coder sees the proposed term in place of `other` (allow_other lets the value stand)."""
+    """A coder sees the proposed term in place of `other` (allow_other lets the value stand): an
+    enum shows 'other: term'; a multi list carries the term itself as one of its values."""
     val = value_of(cell)
-    if v["open"] and v["type"] == "enum" and val == "other" and isinstance(cell, dict) and (cell.get("proposed") or "").strip():
-        return "other: " + cell["proposed"].strip()
+    term = (cell.get("proposed") or "").strip() if isinstance(cell, dict) else ""
+    if v["open"] and term and v["type"] == "enum" and val == "other":
+        return "other: " + term
+    if v["open"] and term and v["type"] == "multi" and isinstance(val, list) and "other" in val:
+        return [term if x == "other" else x for x in val]
     return val
 
 
 def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
-    """blind: nothing of the model; evidence_only: the reader's items (passages and tables)
-    shown and highlighted, no label prefilled; else the model's record with its quotes."""
+    """blind: nothing of the model and no evidence; evidence_only: the reader's items (passages
+    and tables) shown and highlighted, no label prefilled and no task; else the model's record
+    with every cell's evidence tagged with the item it cites. In every mode the items sit in the
+    paper-level table `evidence_items` (empty when blind) and each found item has one evidence
+    row of its own, so the stages layout can list it with a jump into the PDF."""
+    from .merge import peer_reviewed
+    from .passages import load_passages
     rec = m["record"]
     study = rec.get("study") or {}
     evidence = []
+    p = None if blind else load_passages(m["record_id"])
+    items = {it["id"]: it for it in (p or {}).get("items") or [] if it.get("check") in FOUND}
 
     def ev(snippet, page, path, source="quote"):
         if snippet and str(snippet).strip():
             evidence.append({"snippet": " ".join(str(snippet).split()), "page": actual_page(snippet, int(page or 0), pages),
                              "source": source, "field": path})
 
+    def tag(it):
+        return f"item {it['id']} ({it.get('kind') or 'passage'})"
+
+    def ev_items(ids, path, fallback=None):
+        """One evidence row per cited item at `path`; the cell's own quote when no item is cited."""
+        hit = False
+        for k in ids or []:
+            it = items.get(k)
+            if it:
+                ev(it.get("text"), it.get("page"), path, tag(it))
+                hit = True
+        if not hit and fallback and fallback.get("quote"):
+            ev(fallback["quote"], fallback.get("page"), path)
+
+    def ev_cell(cell, path):
+        if isinstance(cell, dict):
+            ev_items(cell.get("items"), path, fallback=cell)
+
     year = (e.get("date") or "")[:4]
     meta = {"title": e.get("title") or m.get("title"), "doi": e.get("doi"), "year": int(year) if year.isdigit() else None,
             "authors": e.get("authors") or [], "journal": e.get("venue")}
-    if evidence_only:
-        from .passages import items_text, load_passages
-        p = load_passages(m["record_id"])
-        items_md = items_text(p) if p else (m.get("evidence_items_md") or "")
-        note = {"level": "medium", "notes": "evidence shown, no label prefilled: judge from the items and the PDF"}
-        for v in T.by_level("study"):
-            meta[v["field"]] = [] if v["type"] == "table" else None
-        meta["confidence"] = {g: dict(note) for g in ("design", "sample")}
-        task = {v["field"]: None for v in T.by_level("task")}
-        task.update({"evidence_items": items_md or None, "arms": [], "results": [],
-                     "confidence": {g: dict(note) for g in ("task", "complexity")}})
-        level_of = {v["field"]: v["level"] for v in T.VARIABLES}
-        for it in (p or {}).get("items") or []:                        # every item under the fields it bears on
-            if it.get("check") not in FOUND:
-                continue
-            tag = f"item {it['id']} ({it['kind']})"
-            paths, lower = [], []
-            for fld in it.get("bears_on") or []:
-                lvl = level_of.get(fld)
-                if lvl == "study":
-                    paths.append(f"paper_metadata.{fld}")
-                elif lvl == "task":
-                    paths.append(f"tasks[0].{fld}")
-                elif lvl in ("arm", "result"):
-                    lower.append(f"{lvl}: {fld}")
-            for path in paths:
-                ev(it.get("text"), it.get("page"), path, tag)
-            if lower or not paths:                                      # arm and row fields have no cells yet: on the task card
-                ev(it.get("text"), it.get("page"), "tasks[0]", tag + (" \u2192 " + ", ".join(lower) if lower else ""))
-        return {"paper_metadata": meta, "tasks": [task], "evidence": evidence, "source_pdf": f"{m['record_id']}.pdf"}
-    if blind:
-        # nothing of the model's record: one empty task (the coder adds arms and rows), every
-        # confidence group rated once so the validator has nothing to say
-        blind_conf = {"level": "medium", "notes": "blind extraction: nothing was prefilled"}
+    study_groups = S.groups("study")
+    task_groups = S.groups("task")
+    if blind or evidence_only:
+        note = {"level": "medium", "notes": "evidence shown, no label prefilled: judge from the items and the PDF" if evidence_only
+                else "blind extraction: nothing was prefilled"}
         for v in T.by_level("study"):
             meta[v["field"]] = [] if v["type"] == "table" else None       # an empty list counts as a value
-        meta["confidence"] = {g: dict(blind_conf) for g in ("design", "sample")}
-        empty_task = {v["field"]: None for v in T.by_level("task")}
-        empty_task.update({"arms": [], "results": [], "confidence": {g: dict(blind_conf) for g in ("task", "complexity")}})
-        return {"paper_metadata": meta, "tasks": [empty_task], "evidence": [], "source_pdf": f"{m['record_id']}.pdf"}
+        meta["evidence_items"] = items_rows(p) if evidence_only else []
+        meta["confidence"] = {g: dict(note) for g in study_groups}
+        if evidence_only:
+            level_of = {v["field"]: v["level"] for v in T.VARIABLES}
+            for it in items.values():
+                ev(it.get("text"), it.get("page"), "paper_metadata.evidence_items", tag(it))   # the item itself
+                for fld in it.get("bears_on") or []:                                        # and the study cells it bears on
+                    if level_of.get(fld) == "study":
+                        ev(it.get("text"), it.get("page"), f"paper_metadata.{fld}", tag(it))
+        # no task: the coder creates the first one in the tasks stage
+        return {"paper_metadata": meta, "tasks": [], "evidence": evidence, "source_pdf": f"{m['record_id']}.pdf"}
     for v in T.by_level("study"):
         if v["filled"] == "model":
             cell = study.get(v["field"])
             meta[v["field"]] = _other(cell, v)
-            if isinstance(cell, dict) and cell.get("quote") and v["ev"] == "value":
-                ev(cell["quote"], cell.get("page"), f"paper_metadata.{v['field']}")
+            if v["ev"] == "value":
+                ev_cell(cell, f"paper_metadata.{v['field']}")
         elif v["filled"] == "code":
-            meta[v["field"]] = m.get("peer_reviewed")
+            meta[v["field"]] = items_rows(p) if v["field"] == "evidence_items" else peer_reviewed(e) if v["field"] == "peer_reviewed" else None
         elif v["filled"] == "summary":
             if v["field"] == "summary":
                 meta["summary"] = (summary or {}).get("summary")
             else:
                 rows = []
-                for k, s in enumerate((summary or {}).get("statements") or []):
-                    rows.append({"statement": s["statement"], "result_ref": s.get("result_ref")})
-                    if s["check"] in FOUND:
-                        ev(s["quote"], s["page"], f"paper_metadata.evidence_statements[{k}]", "statement")
+                for k, st in enumerate((summary or {}).get("statements") or []):
+                    rows.append({"statement": st["statement"], "result_ref": st.get("result_ref")})
+                    if st["check"] in FOUND:
+                        ev(st["quote"], st["page"], f"paper_metadata.evidence_statements[{k}]", "statement")
                 meta["evidence_statements"] = rows
         elif v["filled"] == "human":
             meta[v["field"]] = None
+    for it in items.values():
+        ev(it.get("text"), it.get("page"), "paper_metadata.evidence_items", tag(it))
     meta["confidence"] = _conf(study)
     _with_runs(meta, study, "study_notes")
     tasks = []
@@ -273,19 +320,16 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
         at = f"tasks[{i}]"
         out = {}
         for v in T.by_level("task"):
-            if v["filled"] == "human":
+            if v["filled"] in ("human", "code"):
                 out[v["field"]] = None
-                continue
-            if v["filled"] == "code":
-                out[v["field"]] = m.get("evidence_items_md") if v["field"] == "evidence_items" else None
                 continue
             cell = t.get(v["field"])
             out[v["field"]] = _other(cell, v)
-            if isinstance(cell, dict) and cell.get("quote") and v["ev"] == "value":
-                ev(cell["quote"], cell.get("page"), f"{at}.{v['field']}")
+            if v["ev"] == "value":
+                ev_cell(cell, f"{at}.{v['field']}")
         d = t.get("task_description")
-        if isinstance(d, dict) and d.get("quote"):
-            ev(d["quote"], d.get("page"), at, "task")                           # the entry's own evidence
+        if isinstance(d, dict):
+            ev_items(d.get("items"), at, fallback=d)                             # the entry's own evidence
         out["confidence"] = _conf(t)
         _with_runs(out, t, "task_notes")
         arms = []
@@ -295,11 +339,11 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
             for v in T.by_level("arm"):
                 cell = a.get(v["field"])
                 row[v["field"]] = _other(cell, v)
-                if isinstance(cell, dict) and cell.get("quote") and v["ev"] == "value":
-                    ev(cell["quote"], cell.get("page"), f"{aat}.{v['field']}")
+                if v["ev"] == "value":
+                    ev_cell(cell, f"{aat}.{v['field']}")
             d = a.get("arm_description")
-            if isinstance(d, dict) and d.get("quote"):
-                ev(d["quote"], d.get("page"), aat, "arm")
+            if isinstance(d, dict):
+                ev_items(d.get("items"), aat, fallback=d)
             row["confidence"] = _conf(a)
             _with_runs(row, a, "arm_notes")
             arms.append(row)
@@ -311,13 +355,16 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
                 row[v["field"]] = _other(r.get(v["field"]), v)
             row_cited = False
             for grp, (qk, pk) in S.QUOTE_GROUPS.items():
-                if r.get(qk):
-                    backed = [v["field"] for v in T.by_level("result") if v["qg"] == grp and r.get(v["field"]) is not None]
-                    for fld in backed:
-                        ev(r[qk], r.get(pk), f"{rat}.{fld}", grp)
-                    if not row_cited:
-                        ev(r[qk], r.get(pk), rat, grp)            # the row's own evidence: its first quote
-                        row_cited = True
+                ids = r.get(f"{grp}_items") or []
+                if not ids and not r.get(qk):
+                    continue
+                backed = [v["field"] for v in T.by_level("result") if v["qg"] == grp and r.get(v["field"]) is not None]
+                fb = {"quote": r.get(qk), "page": r.get(pk)}
+                for fld in backed:
+                    ev_items(ids, f"{rat}.{fld}", fallback=fb)
+                if not row_cited:
+                    ev_items(ids, rat, fallback=fb)                 # the row's own evidence: its first group
+                    row_cited = True
             row["confidence"] = _conf(r)
             _with_runs(row, r, "result_notes")
             results.append(row)
@@ -398,12 +445,16 @@ def main() -> int:
         try:
             sys.path.insert(0, "/Users/einsie0004/Documents/research/42_labelling_software/prod_pipeline copy")
             from paperlens import preset_spec as PS  # type: ignore
-            errs, warns = PS.validate(PS.normalize(json.loads(PRESET_FILE.read_text())))
-            print(f"   Metalens validator: {len(errs)} errors, {len(warns)} warnings")
-            for x in errs[:20]:
-                print("   E", x)
-            for x in warns[:10]:
-                print("   W", x)
+            for name in (PRESET_FILE, PRESET_DIR / f"{PRESET_ID}-evidence.json"):
+                try:
+                    errs, warns = PS.validate(PS.normalize(json.loads(name.read_text())))
+                except PS.SpecError as ex:                       # an older Metalens checkout: say so, do not stop
+                    errs, warns = [str(ex)], []
+                print(f"   Metalens validator, {name.name}: {len(errs)} errors, {len(warns)} warnings")
+                for x in errs[:20]:
+                    print("   E", x)
+                for x in warns[:10]:
+                    print("   W", x)
         except ImportError:
             print("   (Metalens's preset_spec not importable here; validate on the Metalens side)")
     if a.do_import or a.validate:

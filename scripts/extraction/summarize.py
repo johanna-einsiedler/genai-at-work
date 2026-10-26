@@ -60,14 +60,15 @@ def record_text(rec):
     """The extracted record as the summary call sees it: tasks, arms and rows, no quotes."""
     lines = []
     study = rec.get("study") or {}
-    lines.append(f"Sample: {value_of(study.get('sample_population'))}; n = {value_of(study.get('sample_size'))}; "
-                 f"design {value_of(study.get('research_design'))}")
+    lines.append(f"Study: n = {value_of(study.get('sample_size'))}; design {value_of(study.get('research_design'))} "
+                 f"({value_of(study.get('design_type'))}, {value_of(study.get('experimental_design'))})")
     for t in rec.get("tasks") or []:
         lines.append(f"\nTask {value_of(t.get('task_id'))}: {value_of(t.get('task_name'))} "
-                     f"[{value_of(t.get('task_label'))}; {value_of(t.get('design_type'))}]")
+                     f"[{value_of(t.get('task_label'))}]")
         for a in t.get("arms") or []:
             lines.append(f"  arm {value_of(a.get('arm_id'))}: {value_of(a.get('arm_label'))}"
-                         + (" (baseline)" if value_of(a.get("is_baseline")) else "")
+                         + (f" (reference arm: {value_of(a.get('control_type'))})" if value_of(a.get("is_baseline")) else "")
+                         + (f", {value_of(a.get('sample_population'))}" if value_of(a.get("sample_population")) else "")
                          + (f", n = {value_of(a.get('n_arm'))}" if value_of(a.get("n_arm")) is not None else ""))
         for r in t.get("results") or []:
             tid, aid = value_of(t.get("task_id")), value_of(r.get("arm"))

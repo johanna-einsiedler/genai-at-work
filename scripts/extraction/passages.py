@@ -39,10 +39,10 @@ from .sections import cut_paper  # noqa: E402
 PASSAGES = T.EXTRACTION / "passages"
 STORE = T.EXTRACTION / "llm"
 GROUPS = [("design", "study design: scale, research design, how AI enters, data source, unit of analysis, the design of each task's comparison"),
-          ("sample", "the sample: who the participants are, their type and expertise, how many, representativeness, countries, period"),
+          ("sample", "the samples: who the people of each arm are, their type and expertise, how many, representativeness, countries; the data period"),
           ("tasks", "the tasks: what participants did, instructions, who performed it, time allotted, how the output was graded, the knowledge, "
                     "route, structure and resources the task demanded"),
-          ("arms", "the arms: every condition, what each got (tool, model, access, training), its AI role, people per arm"),
+          ("arms", "the arms: every condition, what the reference arm is, what each arm got (tool, model, access, training), its AI role, people per arm"),
           ("results", "the results: every outcome measured with a with-versus-without-AI contrast, per arm, subgroup and horizon: "
                       "n, means, standard deviations, effects, standard errors, intervals, p-values; the numbers the abstract states"),
           ("other_outcomes", "outcomes that are not work performance: behaviour, use of the tool, self-reports, learning, "
@@ -107,14 +107,19 @@ it (`answerable`: high, medium, low) and what is missing from the paper when it 
 
 
 def questions_text():
+    """The fields stage by stage, each stage with the instruction the second reader works under,
+    so the items are tagged to the fields of the stage they serve."""
     lines = []
-    for lvl in T.LEVELS:
-        lines.append(f"\n### {T.LEVEL_TITLE[lvl]}")
-        for v in T.by_level(lvl):
-            if v["filled"] != "model":
-                continue
+    for letter, st in zip(T.STAGE_LETTERS, T.STAGES):
+        fields = [T.field(f, st["level"]) for f in st["fields"]]
+        fields = [v for v in fields if v["filled"] == "model"]
+        if not fields:
+            continue
+        lines.append(f"\n### {letter}. {st['label']} — {T.LEVEL_TITLE[st['level']]}")
+        lines.append(" ".join(st["help"].split()))
+        for v in fields:
             lines.append(f"- `{v['field']}`: {v['help'][:160]}")
-    return "## The record to fill (machine names for `bears_on`)\n" + "\n".join(lines) + "\n\n## Variable groups\n" + \
+    return "## The record to fill (machine names for `bears_on`, by stage)\n" + "\n".join(lines) + "\n\n## Variable groups\n" + \
         "\n".join(f"- `{g}`: {d}" for g, d in GROUPS) + "\n"
 
 

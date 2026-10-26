@@ -170,13 +170,17 @@ You are given numbered evidence items — passages and tables a first reader too
 paper's methods, results and appendix — and nothing else of the paper. Fill the record from
 the items alone. Return one JSON object with `study` and `tasks`, following the schema.
 
+- Build the record in the order of the codebook's Stages section, each stage under its own
+  instruction: the study's design and concepts; the tasks; for each task its arms, the
+  reference arm first, each with its sample and then its AI; the result rows per task and
+  arm; the study notes last.
 - A field with its own evidence is an object `{"value": ..., "items": [ids]}`: the ids of
   the items that establish the value (one or more). A field marked open adds `"proposed"`.
   Every other field is a plain value (or null). A value no item supports is null.
 - In a result row, `n`, `mean` and `sd` cite `stats_items`; `effect_reported`,
-  `effect_value`, `se`, `ci_low`, `ci_high` and `p_value` cite `effect_items`. Copy numbers
-  exactly as the item prints them.
-- `confidence` rates each group (`design`, `sample` on the study; `task`, `complexity` on a
+  `effect_value`, `se`, `ci_low`, `ci_high`, `p_value`, `p_reported` and `n_obs` cite
+  `effect_items`. Copy numbers exactly as the item prints them.
+- `confidence` rates each group (`design` on the study; `task`, `complexity` on a
   task; `arm` on an arm; `results` on a row) as high, medium or low with a short note: high
   when an item states the value plainly, medium when it is inferred from several items,
   low when the items do not let you decide.
@@ -227,7 +231,7 @@ HEAD = """# Data extraction — Work experiments
 
 You read the full text of one paper included in a systematic review of the effects of
 generative AI on work, and you fill its record: the study variables, the tasks the
-participants performed, the arms of each task (the no-AI baseline included) and one result
+participants performed, the arms of each task (the reference arm included) and one result
 row per arm, outcome measure, subgroup and horizon. The text was extracted from the PDF;
 each page starts with a line `=== PAGE n ===`, and n is the page number you cite. Read the
 whole paper, tables and appendices included, before answering; the main results usually
@@ -247,13 +251,13 @@ Return one JSON object with `study` and `tasks`, following the schema you are gi
 - A field with its own quote is an object `{"value": ..., "quote": "...", "page": n}`; a
   field marked open adds `"proposed"`: the paper's own term and a few words on what it means
   when `value` is `other`, null otherwise. Every other field is a plain value (or null).
-- `tasks` holds one object per task, each with its `arms` (one per condition, the baseline
-  first) and its `results` (one row per arm × measure × subgroup × horizon, baseline rows
-  included). In a result row, `n`, `mean` and `sd` share one quote (`stats_quote`,
+- Build the record in the order of the codebook's Stages section. `tasks` holds one object
+  per task, each with its `arms` (one per condition, the reference arm first) and its
+  `results` (one row per arm × measure × subgroup × horizon, reference-arm rows included). In a result row, `n`, `mean` and `sd` share one quote (`stats_quote`,
   `stats_page`: the table row or sentence they are printed in); `effect_reported`,
   `effect_value`, `se`, `ci_low`, `ci_high` and `p_value` share another (`effect_quote`,
   `effect_page`). A quote group with no value is null.
-- `confidence` rates each group (`design`, `sample` on the study; `task`, `complexity` on a
+- `confidence` rates each group (`design` on the study; `task`, `complexity` on a
   task; `arm` on an arm; `results` on a row) as high, medium or low with a short note, as
   the codebook's Confidence section says.
 - A category field takes one of the codes listed for it in the codebook, exactly as written

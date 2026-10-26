@@ -64,6 +64,7 @@ def score_paper(rid, client, runs=2, model=MODEL, descs=None):
     m = load_model(rid)
     if not m or m.get("status") != "done":
         return {"record_id": rid, "status": "no_record"}
+    store_dir(model).mkdir(parents=True, exist_ok=True)      # the store of this prompt version may not exist yet
     cache = Cache(store_dir(model) / f"{rid}.jsonl")
     tasks = []
     for t in m["record"].get("tasks") or []:

@@ -65,28 +65,61 @@ corrections across a schema change and marks papers for re-review.
 `metalens.py --import` writes one of three kinds of file per paper (`--out DIR` for a trial
 set that is not recorded in `metalens/imported.csv`):
 
-- **assisted** (default): the model's record prefilled, every value with its quote highlighted;
-- **`--evidence`**: every passage and table the reader took (numbered, tables rendered) on the
-  Evidence tab and highlighted in the PDF, **no label prefilled** — the coder labels from the
-  items and the PDF and says whether extra evidence was needed;
+- **assisted** (default): the model's record prefilled, every value's evidence tagged with the
+  reader's item it cites and highlighted in the PDF;
+- **`--evidence`**: every passage and table the reader took (numbered, tables rendered) in the
+  paper-level items table and highlighted in the PDF, **no label prefilled and no task** — the
+  coder builds the record stage by stage from the items and the PDF and says whether extra
+  evidence was needed;
 - **`--blind`**: nothing at all; the coder extracts from the PDF with the codebook.
+
+Two presets are written by `metalens.py --preset`: `genai-work-extraction` (generic cards,
+tabs Results / Arms / Task / Complexity) and `genai-work-extraction-evidence`, the same
+declaration with the staged review layout (`display.review` layout `stages`; needs the
+Metalens branch `stages-layout`). Both carry `allow_other` on every open field, multi-selects
+included: a coder types the paper's own term where no category fits.
 
 ## For the coders
 
-One Metalens dataset per coder and mode, named `assisted coderN` or `blind coderN`. Import the
-`.json + .pdf` pairs of your list from `metalens/import/` with "Review as" the preset *GenAI at
-work — data extraction*. Per paper: check the study fields, each task card, its arms and its
-result rows against the highlighted passages; correct cells in place; add or delete rows;
-where no category fits, type the paper's own term (the field accepts it); fill the four
-complexity scores from the four descriptions with `complexity_rubric.md`; then verify or
-flag the task. In **blind** mode nothing is prefilled: extract from the PDF with the codebook,
-then verify; the model's record is compared afterwards. At the end of a session use the
-dataset page's Export JSON and put the file in `metalens/exports/`. Never re-import a paper
-already in your dataset (it deletes your edits).
+One Metalens dataset per coder and mode, named `assisted coderN` or `evidence coderN`. Import
+the `.json + .pdf` pairs of your list from `metalens/import/` (or `metalens/import_evidence/`)
+with "Review as" the preset *GenAI at work — data extraction* (the `-evidence` preset for the
+staged view). The staged view walks through a paper in seven stages (`]` / `[` move between
+them; `▤ Fields` shows the generic cards instead):
 
-The dataset export carries the task entries but not the study-level fields; study
-corrections reach the repo through the release export or the dataset's activity feed
-(`pull.py --activity`). Ask before relying on study-field corrections.
+- **a. Study design** — meets the criteria, scale, research and identification design,
+  within/across person, unit of analysis, data sources, period, sample size, preregistration,
+  performance incentives, vendor affiliation;
+- **b. Study concepts** — focus topic and dimension; `same_study_as` for a second paper on
+  the same experiment;
+- **c. Tasks** — read the task evidence, press `＋ add task` once per distinct work × sample,
+  fill the labels and the four complexity descriptions; the four scores afterwards from the
+  descriptions alone (`complexity_rubric.md`);
+- **d. Samples and arms** — per task the reference arm (`is_baseline`, with `control_type`)
+  and one treatment arm per AI condition; each arm's sample; "same as reference" copies the
+  sample fields from the reference arm, "copy arms from task …" carries the arms to the
+  other tasks;
+- **e. AI as treatment** — per treatment arm the model, its role, whether agentic, how AI
+  enters;
+- **f. Results** — per task and arm the result rows (`＋ row`): measure and unit, class,
+  direction, contrast, estimand, subgroup, horizon, n, observations, clustering, mean, SD,
+  the effect with SE, interval and p as printed, the source;
+- **g. Summary and check** — the model's summary against the rows (empty in evidence mode),
+  study notes, then verify or flag each task.
+
+Every stage opens with its instruction and the reader's items that bear on its fields
+(click an item to jump to its page; the cells it supports sit under it); the remaining items
+are folded under "other evidence". Correct cells in place; where no category fits, type the
+paper's own term (every open field accepts it, multi-selects through the "other…" box). In
+**assisted** mode the model's values are prefilled and the run notes (`[runs: …]`) show
+where the model's runs disagreed. At the end of a session use the dataset page's Export
+JSON and put the file in `metalens/exports/`. Never re-import a paper already in your
+dataset (it deletes your edits).
+
+The dataset export carries the task entries and, on the Metalens branches from
+`export-paper-fields` on, the study-level fields; study corrections otherwise reach the repo
+through the release export or the dataset's activity feed (`pull.py --activity`). Ask before
+relying on study-field corrections.
 
 
 ## Evaluation and dashboard

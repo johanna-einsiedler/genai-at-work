@@ -151,7 +151,7 @@ def number_in_quote(v, quote):
     return False
 
 
-SOFT = {"se", "ci_low", "ci_high", "p_value", "n"}     # printed apart from the quoted cell more often than not
+SOFT = {"se", "ci_low", "ci_high", "p_value", "n", "n_obs"}     # printed apart from the quoted cell more often than not
 
 
 def number_on_page(v, page, pages):
@@ -174,9 +174,9 @@ def numbers_in_quotes(rec, pages=None):
                 if v["field"] in SOFT and pages is not None and number_on_page(val, int(holder.get(pk) or 0), pages):
                     issues.append({"path": at, "code": "number_on_page_not_in_quote", "severity": "warn",
                                    "message": f"{v['field']} = {val} is on the cited page but not in the quote"})
-                elif v["field"] == "n" and pages is not None:
+                elif v["field"] in ("n", "n_obs") and pages is not None:
                     issues.append({"path": at, "code": "n_not_in_quote", "severity": "warn",
-                                   "message": f"n = {val} is not in the quote (counts are often stated elsewhere)"})
+                                   "message": f"{v['field']} = {val} is not in the quote (counts are often stated elsewhere)"})
                 else:
                     issues.append({"path": at, "code": "number_not_in_quote", "severity": "fail",
                                    "message": f"{v['field']} = {val} does not appear in its quote"})
@@ -192,6 +192,27 @@ def _num(x):
 def estimand_key(task_id, r):
     return (task_id, value_of(r.get("arm")), value_of(r.get("vs_arm")), (value_of(r.get("measure")) or "").strip().lower(),
             (value_of(r.get("subgroup")) or "full sample").strip().lower(), (value_of(r.get("horizon")) or "").strip().lower())
+
+
+NO_AI_CONTROLS = {None, "no_ai_concurrent", "no_ai_prior", "placebo_tool", "external_norm", "none"}
+# the contrast a row against the reference arm may carry, by what the reference arm is
+CONTRAST_FOR = {"no_ai_concurrent": {"ai_vs_no_ai"}, "no_ai_prior": {"pre_vs_post", "ai_vs_no_ai"},
+                "placebo_tool": {"ai_vs_no_ai"}, "other_ai": {"ai_vs_ai", "ai_variant", "dose"},
+                "expert_benchmark": {"vs_benchmark"}, "external_norm": {"vs_benchmark"}, "ai_alone": {"human_ai_vs_ai"}}
+ROW_OWN_CONTRASTS = {"interaction", "association", "other", None}
+_POOL_IDS = None
+
+
+def pool_ids():
+    """The record ids of the screening pool (for same_study_as); empty when the pool is not at hand."""
+    global _POOL_IDS
+    if _POOL_IDS is None:
+        try:
+            from ..screening.common import load_pool
+            _POOL_IDS = set(load_pool())
+        except Exception:
+            _POOL_IDS = set()
+    return _POOL_IDS
 
 
 def structure(rec, iwa_ids=None):
@@ -212,6 +233,9 @@ def structure(rec, iwa_ids=None):
     if meets is False and not value_of(study.get("exclusion_reason")):
         warn("study.exclusion_reason", "no_reason", "meets_criteria is false without a reason")
     sample_size = _num(value_of(study.get("sample_size")))
+    same = value_of(study.get("same_study_as"))
+    if same and pool_ids() and same not in pool_ids():
+        fail("study.same_study_as", "same_study_unknown", f"same_study_as {same!r} is not a record of the pool")
     task_ids = [value_of(t.get("task_id")) for t in tasks]
     if len(set(task_ids)) != len(task_ids):
         fail("tasks", "duplicate_task_id", f"task ids repeat: {task_ids}")
@@ -229,11 +253,20 @@ def structure(rec, iwa_ids=None):
         contrasts = {value_of(r.get("contrast_type")) for r in results}
         if not baselines and contrasts & {"ai_vs_no_ai", "pre_vs_post"}:
             fail(f"{at}.arms", "no_baseline", "a no-AI contrast is reported but no arm is the baseline")
+        ref_type = None
         for a in baselines:
-            if value_of(a.get("ai_role")) not in (None, "none"):
-                warn(f"{at}.arms", "baseline_ai_role", "the baseline arm has an AI role")
+            ref_type = value_of(a.get("control_type"))
+            if ref_type is None:
+                warn(f"{at}.arms", "no_control_type", "the reference arm has no control_type")
+            if ref_type in NO_AI_CONTROLS and value_of(a.get("ai_role")) not in (None, "none"):
+                warn(f"{at}.arms", "baseline_ai_role", "a no-AI reference arm has an AI role")
+        for k, a in enumerate(arms):
+            if value_of(a.get("is_baseline")) is not True and value_of(a.get("control_type")) is not None:
+                fail(f"{at}.arms[{k}]", "control_type_on_treatment", "control_type is set on an arm that is not the reference arm")
+            if _num(value_of(a.get("n_arm"))) is not None and value_of(a.get("sample_population_type")) is None:
+                warn(f"{at}.arms[{k}]", "arm_sample_missing", "the arm has people but no population type")
         n_arms = [_num(value_of(a.get("n_arm"))) for a in arms]
-        if sample_size and sample_size > 0 and value_of(t.get("experimental_design")) == "across_person" \
+        if sample_size and sample_size > 0 and value_of(study.get("experimental_design")) == "across_person" \
                 and arms and all(n is not None for n in n_arms) and sum(n_arms) > sample_size * 1.02:
             fail(f"{at}.arms", "n_arm_exceeds_sample", f"sum of n_arm {sum(n_arms)} exceeds sample_size {sample_size}")
         iwa = value_of(t.get("iwa")) or []
@@ -263,9 +296,18 @@ def structure(rec, iwa_ids=None):
                 k = (value_of(r.get("measure")) or "").strip().lower(), (value_of(r.get("subgroup")) or "full sample").strip().lower(), (value_of(r.get("horizon")) or "").strip().lower()
                 base_rows.setdefault((aid, k), r)
             else:
-                if value_of(r.get("contrast_type")) is None:
+                ct = value_of(r.get("contrast_type"))
+                if ct is None:
                     warn(rat, "no_contrast_type", "a treatment row without contrast_type")
+                elif baselines and vs == value_of(baselines[0].get("arm_id")) and ref_type in CONTRAST_FOR \
+                        and ct not in CONTRAST_FOR[ref_type] | ROW_OWN_CONTRASTS:
+                    warn(rat, "contrast_mismatch", f"contrast_type {ct!r} against a reference arm of type {ref_type!r}")
+                if eff["effect_value"] is not None and value_of(r.get("estimand_type")) is None:
+                    warn(rat, "no_estimand_type", "a treatment row with an effect but no estimand_type")
             n, n_arm = _num(value_of(r.get("n"))), _num(value_of((by_arm.get(aid) or {}).get("n_arm")))
+            n_obs = _num(value_of(r.get("n_obs")))
+            if n is not None and n_obs is not None and n_obs < n:
+                fail(rat, "n_obs_below_n", f"n_obs {n_obs} is below n {n}")
             if n is not None and n_arm is not None and n > n_arm * 1.02:
                 warn(rat, "n_exceeds_arm", f"n {n} exceeds the arm's n_arm {n_arm}")
             if eff["ci_low"] is not None and eff["ci_high"] is not None and eff["ci_low"] > eff["ci_high"]:
@@ -361,10 +403,14 @@ def review_reasons(issues):
 def _selftest():
     rec = {"study": {"meets_criteria": {"value": True, "quote": "q", "page": 1},
                      "sample_size": {"value": 100, "quote": "100 participants", "page": 2},
-                     "confidence": {"design": {"level": "high", "notes": ""}, "sample": {"level": "low", "notes": "guess"}}},
-           "tasks": [{"task_id": "T1", "iwa": ["4.A.1.a.1.I01", "bogus"], "experimental_design": {"value": "across_person", "quote": "q", "page": 1},
-                      "arms": [{"arm_id": "C", "is_baseline": True, "n_arm": {"value": 60, "quote": "60", "page": 1}},
-                               {"arm_id": "T1", "is_baseline": False, "n_arm": {"value": 60, "quote": "60", "page": 1}}],
+                     "experimental_design": {"value": "across_person", "quote": "q", "page": 1},
+                     "same_study_as": "nope",
+                     "confidence": {"design": {"level": "low", "notes": "guess"}}},
+           "tasks": [{"task_id": "T1", "iwa": ["4.A.1.a.1.I01", "bogus"],
+                      "arms": [{"arm_id": "C", "is_baseline": True, "n_arm": {"value": 60, "quote": "60", "page": 1},
+                                "control_type": {"value": "no_ai_concurrent", "items": [], "proposed": None}},
+                               {"arm_id": "T1", "is_baseline": False, "n_arm": {"value": 60, "quote": "60", "page": 1},
+                                "control_type": {"value": "other_ai", "items": [], "proposed": None}}],
                       "results": [
                           {"arm": "C", "vs_arm": None, "measure": "time (min)", "subgroup": "full sample", "horizon": None,
                            "n": 60, "mean": 30.0, "sd": 5.0, "stats_quote": "30.0 (5.0) n=60", "stats_page": 3,
@@ -374,7 +420,7 @@ def _selftest():
                            "n": 70, "mean": 20.0, "sd": 5.0, "stats_quote": "20.0 (5.0) n=70", "stats_page": 3,
                            "effect_reported": "-10 min", "effect_value": 10.0, "effect_type": {"value": "mean_difference", "proposed": None},
                            "se": 1.0, "ci_low": 8.0, "ci_high": 12.0, "p_value": 1.5, "effect_quote": "difference of 10 minutes (SE 1.0), CI [8, 12]", "effect_page": 3,
-                           "is_main": True, "contrast_type": {"value": "ai_vs_no_ai", "proposed": None}},
+                           "n_obs": 50, "is_main": True, "contrast_type": {"value": "ai_vs_ai", "proposed": None}},
                           {"arm": "T1", "vs_arm": "C", "measure": "time (min)", "subgroup": "full sample", "horizon": None,
                            "n": None, "mean": None, "sd": None, "effect_reported": "-9", "effect_value": -9.0, "effect_type": {"value": "mean_difference", "proposed": None},
                            "effect_quote": "-9 with controls", "effect_page": 4, "is_main": True, "contrast_type": {"value": "other", "proposed": ""},
@@ -385,8 +431,10 @@ def _selftest():
                            "contrast_type": {"value": "ai_vs_no_ai", "proposed": None}, "effect_type": None}]}]}
     issues = numbers_in_quotes(rec) + structure(rec) + categories(rec) + confidence(rec)
     codes = sorted(i["code"] for i in issues)
-    want = ["arm_unknown", "duplicate_main", "iwa_unknown", "low_confidence", "n_arm_exceeds_sample", "n_exceeds_arm",
-            "no_baseline_row", "number_not_in_quote", "other_without_term", "p_out_of_range", "sign_disagrees"]
+    want = ["arm_unknown", "arm_sample_missing", "contrast_mismatch", "control_type_on_treatment", "duplicate_main",
+            "iwa_unknown", "low_confidence", "n_arm_exceeds_sample", "n_exceeds_arm", "n_obs_below_n", "no_baseline_row",
+            "no_estimand_type", "number_not_in_quote", "other_without_term", "p_out_of_range", "same_study_unknown",
+            "sign_disagrees"]
     missing = [w for w in want if w not in codes]
     assert not missing, f"missing {missing}; got {codes}"
     assert number_in_quote(0.41, "an effect of 0.41 SDs") and number_in_quote(40, "by 40%") \

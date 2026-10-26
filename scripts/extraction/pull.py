@@ -70,11 +70,20 @@ def plain(rec):
 
 
 def split_other(val, v):
-    """'other: term' typed by a coder -> ('other', term)."""
+    """'other: term' typed by a coder -> ('other', term); a free term of an open field (typed
+    through allow_other) -> ('other', term); in a multi field each free term becomes one
+    `other` and the terms are joined with '; '."""
     if v["open"] and isinstance(val, str) and val.lower().startswith("other:"):
         return "other", val.split(":", 1)[1].strip()
-    if v["open"] and v["type"] == "enum" and isinstance(val, str) and val and val not in {o["code"] for o in v["options"]}:
+    codes = {o["code"] for o in v["options"]} if v.get("options") else set()
+    if v["open"] and v["type"] == "enum" and isinstance(val, str) and val and val not in codes:
         return "other", val.strip()                          # a free term via allow_other
+    if v["open"] and v["type"] == "multi" and isinstance(val, list):
+        terms = [str(x).split(":", 1)[1].strip() if str(x).lower().startswith("other:") else str(x).strip()
+                 for x in val if x not in codes]
+        if terms:
+            kept = [x for x in val if x in codes and x != "other"]
+            return kept + ["other"], "; ".join(t for t in terms if t)
     return val, None
 
 

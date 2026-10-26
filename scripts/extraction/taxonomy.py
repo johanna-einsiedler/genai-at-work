@@ -20,8 +20,8 @@ sheet); schema_hash() covers both files, so a prompt or preset built from an old
 recognisable.
 
 Four levels: study (once per paper), task (one per distinct task the participants performed),
-arm (one per condition of a task, the no-AI baseline included), result (one row per arm x
-outcome measure x subgroup x horizon).
+arm (one per condition of a task, the reference arm included), result (one row per arm x
+outcome measure x subgroup x horizon). STAGES orders the fields as the record is built.
 """
 
 import argparse
@@ -46,7 +46,7 @@ IWA_FILE = EXTRACTION / "onet_iwa.csv"
 
 LEVELS = ("study", "task", "arm", "result")
 LEVEL_TITLE = {"study": "Study (once per paper)", "task": "Task (one per distinct task)",
-               "arm": "Arm (one per condition of a task, the baseline included)",
+               "arm": "Arm (one per condition of a task, the reference arm included)",
                "result": "Result (one row per arm, outcome measure, subgroup and horizon)"}
 BASE_VERSION = "v1"
 
@@ -153,9 +153,21 @@ def V(field, level, type_, label, help_, *, sheet=None, options=None, extra=(), 
 
 
 YES_NO = [{"code": "yes", "label": "Yes"}, {"code": "no", "label": "No"}]
+YES_NO_NS = [{"code": "yes", "label": "yes"}, {"code": "no", "label": "no"},
+             {"code": "not_stated", "label": "not stated", "definition": "the paper does not say"}]
 
+ITEM_COLUMNS = [{"name": "n", "type": "integer", "label": "No.", "required": True},
+                {"name": "page", "type": "integer", "label": "Page"},
+                {"name": "kind", "type": "enum", "label": "Kind", "options": ["passage", "table"], "required": True},
+                {"name": "text", "type": "text", "label": "Text", "verbatim": True,
+                 "help": "the passage verbatim; for a table its caption and rows as markdown"},
+                {"name": "note", "type": "string", "label": "Note"},
+                {"name": "bears_on", "type": "list", "label": "Bears on"}]
+
+# The variables are listed in the order the record is built, stage by stage (STAGES below):
+# the model's output schema, the codebook and the coder's stage panels follow this order.
 VARIABLES = [
-    # ---- study
+    # ---- study: stage a, design
     V("meets_criteria", "study", "boolean", "Meets the criteria",
       "true when the paper is a Work experiments study as the review defines it: people use a generative AI "
       "tool, a work outcome is measured per person, team or firm, and there is an experimental or "
@@ -165,46 +177,63 @@ VARIABLES = [
       "when meets_criteria is false: which criterion fails and why, one sentence; null otherwise", ev="none"),
     V("scale", "study", "enum", "Scale", "the scale of the study, by the size of the human population studied",
       sheet="Scale", conf="design", required=True),
-    V("research_design", "study", "enum", "Research design", "the paper's identification strategy, at the level "
-      "of the study; the task-level design_type gives the detail", sheet="Research design", conf="design",
+    V("research_design", "study", "enum", "Research design", "the paper's identification strategy, in the "
+      "sheet's four classes; design_type gives the detail", sheet="Research design", conf="design",
       required=True),
-    V("ai_measure", "study", "enum", "How AI enters", "how the paper measures AI: given to participants, an "
-      "exposure index, adoption by firms or workers, or observed usage",
-      sheet="AI measure", extra=[("experimental_access", "experimental access",
-                                  "the study assigns or provides the AI tool (experiments)")],
-      conf="design", required=True),
-    V("data_source", "study", "multi", "Data source", "all that apply", sheet="Data Source", conf="design",
-      open_=True),
+    V("design_type", "study", "enum", "Design type", "the identification design of the paper's main "
+      "with-versus-without-AI comparison; when the paper's tasks differ in design, the main comparison's, "
+      "the others noted in task_notes",
+      options=[
+          {"code": "randomized_between", "label": "randomized, between subjects",
+           "definition": "people (or teams, firms) randomly assigned to arms, each doing the task once"},
+          {"code": "randomized_within", "label": "randomized, within subjects",
+           "definition": "the same people do the task in several arms, in a randomized order or on randomized items"},
+          {"code": "pre_post_single_group", "label": "pre/post, one group",
+           "definition": "one group measured before and after getting the AI, no untreated comparison group"},
+          {"code": "staggered_rollout_did", "label": "staggered rollout / difference-in-differences",
+           "definition": "units get the AI at different times and the comparison is treated versus not-yet-treated"},
+          {"code": "natural_experiment", "label": "natural experiment",
+           "definition": "access set by an event outside the study (a ban, an outage, a release date) and compared across it"},
+          {"code": "regression_discontinuity", "label": "regression discontinuity",
+           "definition": "access depends on a threshold and the comparison is made at it"},
+          {"code": "instrumental_variable", "label": "instrumental variable",
+           "definition": "use is instrumented by something that shifts it without affecting the outcome otherwise"},
+          {"code": "observational_comparison", "label": "observational comparison",
+           "definition": "users compared with non-users without an assignment mechanism, with or without controls"},
+          {"code": "none", "label": "none", "definition": "no with-versus-without-AI comparison in the paper"}],
+      conf="design", open_=True),
+    V("experimental_design", "study", "enum", "Experimental design", "whether the same people did the work with "
+      "and without AI or different people did", sheet="experimental design",
+      extra=[("not_applicable", "not applicable", "no with-versus-without-AI comparison")],
+      conf="design"),
     V("unit_of_analysis", "study", "enum", "Unit of analysis", "the unit the main estimates are computed on",
       sheet="Unit of analysis", conf="design", required=True, open_=True),
-    V("sample_population", "study", "string", "Sample population", "who the subjects are, in the paper's own "
-      "words: 'BCG consultants', 'third-year law students', 'customer support agents of a Fortune 500 firm'",
-      conf="sample", required=True),
-    V("sample_population_type", "study", "enum", "Population type", "the kind of people the outcomes are measured on",
-      sheet="sample population type",
-      extra=[("recipients", "recipients of the work",
-              "the people the work is for, when the outcomes are measured on them: patients counselled, customers "
-              "served, students taught (a reversed design, see the rules)")],
-      conf="sample", open_=True, derive_from=["sample_population"]),
-    V("sample_expertise", "study", "enum", "Expertise", "the subjects' training and experience in the task "
-      "domain", sheet="sample population expertise", conf="sample"),
-    V("sample_size", "study", "integer", "Sample size", "number of human subjects in the analytic sample "
-      "(people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
-      conf="sample", required=True),
-    V("sample_representativeness", "study", "enum", "Representativeness", "how the sample relates to a "
-      "population", sheet="Sample representativeness", conf="sample"),
-    V("countries", "study", "list", "Countries", "where the DATA or the subjects come from, not the authors; "
-      "'online, unspecified' when the paper does not say", conf="sample"),
+    V("data_source", "study", "multi", "Data source", "all that apply", sheet="Data Source", conf="design",
+      open_=True),
     V("period_start", "study", "integer", "Data period start", "first year of the data; null if not stated"),
     V("period_end", "study", "integer", "Data period end", "last year of the data; null if not stated"),
+    V("sample_size", "study", "integer", "Sample size", "number of human subjects in the analytic sample across "
+      "the paper's tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
+      conf="design", required=True),
+    V("preregistered", "study", "enum", "Preregistered", "whether the study was preregistered (a registry, an "
+      "analysis plan) as the paper states it", options=YES_NO_NS, conf="design"),
+    V("incentivized", "study", "enum", "Performance incentives", "whether participants' pay, grade or "
+      "advancement depended on their performance in the task (performance pay, a bonus, a graded assignment), "
+      "not merely on taking part", options=YES_NO_NS, conf="design"),
+    V("vendor_affiliated", "study", "enum", "Vendor affiliated", "whether an author is affiliated with, or the "
+      "study was funded or run by, the provider of the AI tool studied (the firm that makes or sells it)",
+      options=YES_NO_NS, conf="design"),
+    # ---- study: stage b, concepts
     V("focus_topic", "study", "multi", "Focus topic", "what the findings speak to", sheet="focus topic", ev="none",
       open_=True),
     V("focus_dimension", "study", "multi", "Focus dimension", "whose perspective the findings take",
       sheet="focus dimension", ev="none"),
+    V("same_study_as", "study", "string", "Same study as", "the record id of another included paper that "
+      "reports the same experiment or data (a working paper and its published version, two papers on one "
+      "rollout), so the analysis counts the study once; null otherwise", ev="none"),
+    # ---- study: stage g, summary and check
     V("peer_reviewed", "study", "enum", "Peer reviewed", "filled in code from the record's venue and the "
       "predatory-journal list, not by the model", sheet="peer-reviewed", ev="none", filled="code"),
-    V("study_notes", "study", "text", "Study notes", "anything a coder must know about the paper as a whole: "
-      "several studies, exclusions, discrepancies between text and tables", ev="none"),
     V("summary", "study", "text", "Summary", "four to eight sentences stating the paper's main findings with "
       "their numbers, in plain language; written by the summary call, nothing that is not in the paper",
       ev="none", filled="summary"),
@@ -214,7 +243,13 @@ VARIABLES = [
       ev="row", filled="summary",
       columns=[{"name": "statement", "type": "string", "label": "Statement", "required": True},
                {"name": "result_ref", "type": "string", "label": "Result row"}]),
-    # ---- task
+    V("study_notes", "study", "text", "Study notes", "anything a coder must know about the paper as a whole: "
+      "several studies, exclusions, discrepancies between text and tables", ev="none"),
+    # ---- study: the reader's items (code-filled, shown as the evidence of every stage, never a cell)
+    V("evidence_items", "study", "table", "Evidence items", "the numbered passages and tables the reader took "
+      "from the methods and results, one row each in the order they appear; bears_on names the fields the "
+      "reader thought the item supports", ev="none", filled="code", columns=ITEM_COLUMNS),
+    # ---- task: stage c
     V("task_id", "task", "string", "Task id", "T1, T2, ... in the order the paper presents the tasks; "
       "S2.T1 when the paper's studies are numbered and repeat tasks", ev="row", required=True),
     V("unit_kind", "task", "enum", "Unit kind", "task for a Work experiments paper; analysis_population for a "
@@ -235,30 +270,6 @@ VARIABLES = [
       "open_ended when the output is quality-rated", sheet="Task structure", conf="task"),
     V("task_embodiment", "task", "enum", "Embodiment", "whether the task needs physical presence",
       sheet="Task embodiment", conf="task"),
-    V("experimental_design", "task", "enum", "Experimental design", "whether the same people do the task with "
-      "and without AI or different people do", sheet="experimental design",
-      extra=[("not_applicable", "not applicable", "no with-versus-without-AI comparison within this task")],
-      conf="task"),
-    V("design_type", "task", "enum", "Design type", "the identification design of this task's comparison",
-      options=[
-          {"code": "randomized_between", "label": "randomized, between subjects",
-           "definition": "people (or teams, firms) randomly assigned to arms, each doing the task once"},
-          {"code": "randomized_within", "label": "randomized, within subjects",
-           "definition": "the same people do the task in several arms, in a randomized order or on randomized items"},
-          {"code": "pre_post_single_group", "label": "pre/post, one group",
-           "definition": "one group measured before and after getting the AI, no untreated comparison group"},
-          {"code": "staggered_rollout_did", "label": "staggered rollout / difference-in-differences",
-           "definition": "units get the AI at different times and the comparison is treated versus not-yet-treated"},
-          {"code": "natural_experiment", "label": "natural experiment",
-           "definition": "access set by an event outside the study (a ban, an outage, a release date) and compared across it"},
-          {"code": "regression_discontinuity", "label": "regression discontinuity",
-           "definition": "access depends on a threshold and the comparison is made at it"},
-          {"code": "instrumental_variable", "label": "instrumental variable",
-           "definition": "use is instrumented by something that shifts it without affecting the outcome otherwise"},
-          {"code": "observational_comparison", "label": "observational comparison",
-           "definition": "users compared with non-users without an assignment mechanism, with or without controls"},
-          {"code": "none", "label": "none", "definition": "no comparison for this task"}],
-      conf="task", open_=True, derive_from=["task_description", "arm_description"]),
     V("task_description", "task", "text", "What participants did", "plain prose, start to finish: the material "
       "they got, what they had to produce, how long they had, how it was graded; the quote is the passage that "
       "describes the task", conf="task", required=True),
@@ -284,9 +295,7 @@ VARIABLES = [
       "knowledge; handed over or to be supplied. Do not count the AI tool. Describe; do not score",
       conf="complexity", required=True),
     V("task_notes", "task", "text", "Task notes", "anything a coder must know: exclusions, how arms map to the "
-      "paper's conditions, discrepancies", ev="none"),
-    V("evidence_items", "task", "text", "Evidence items", "the numbered passages and tables the reader took from the "
-      "methods and results, which every value of this record cites; tables as rendered tables", ev="none", filled="code"),
+      "paper's conditions, a design that differs from the study's design_type, discrepancies", ev="none"),
     V("extra_evidence_used", "task", "enum", "Extra evidence used", "yes when you needed something from the PDF "
       "that the evidence items do not contain to judge a label", options=YES_NO, ev="none", filled="human"),
     V("extra_evidence", "task", "text", "Extra evidence", "the passages you used that the items lack: page and "
@@ -299,33 +308,81 @@ VARIABLES = [
       filled="human"),
     V("r_score", "task", "enum", "Resources & context: complex?", "see k_score", options=YES_NO, ev="none",
       filled="human"),
-    # ---- arm
-    V("arm_id", "arm", "string", "Arm id", "C for the no-AI baseline, T1, T2, ... for the treatment arms of "
+    # ---- arm: stage d, samples and arms
+    V("arm_id", "arm", "string", "Arm id", "C for the reference arm, T1, T2, ... for the treatment arms of "
       "this task, in the paper's order", ev="row", required=True),
     V("arm_label", "arm", "string", "Arm label", "the paper's own name for the condition ('Control', "
       "'ChatGPT access', 'GPT-4 + overview')", ev="row", required=True),
-    V("is_baseline", "arm", "boolean", "Baseline", "true for the one arm of the task in which participants did "
-      "the work without the AI (or before getting it)", ev="row", required=True),
-    V("ai_model", "arm", "string", "AI model", "the exact system this arm used, with version and access route "
-      "('GPT-4 via ChatGPT Plus', 'GitHub Copilot', 'Claude Sonnet 4'); null for the baseline or if not stated",
-      sheet="AI Model", conf="arm"),
-    V("ai_role", "arm", "enum", "AI role", "how the AI took part in the work in this arm; none for the baseline",
-      sheet="AI role", extra=[("none", "none", "the arm did not use AI (the baseline)")], conf="arm", open_=True,
-      derive_from=["arm_description"]),
-    V("is_agentic", "arm", "boolean", "Agentic tool", "whether the tool worked on its own across files and "
-      "software; null for the baseline", sheet="is_agentic", conf="arm"),
+    V("is_baseline", "arm", "boolean", "Reference arm", "true for the one arm of the task the others are "
+      "compared with: usually the people doing the work without the AI, or before getting it; control_type "
+      "says what the comparison is", ev="row", required=True),
+    V("control_type", "arm", "enum", "Control type", "what the reference arm is, on the reference arm only "
+      "(null on the treatment arms)",
+      options=[
+          {"code": "no_ai_concurrent", "label": "no AI, concurrent group",
+           "definition": "a concurrent group or condition doing the task without the AI, drawn from the same pool "
+                         "(randomized or assigned; design_type says which)"},
+          {"code": "no_ai_prior", "label": "no AI, the same units before",
+           "definition": "the same people or units before access: a pre-period, an own baseline, the not-yet-treated "
+                         "state of a rollout"},
+          {"code": "placebo_tool", "label": "another, non-AI tool",
+           "definition": "the comparison condition got a non-AI aid instead: a search engine, documentation, templates, "
+                         "a checklist, non-generative software"},
+          {"code": "other_ai", "label": "another AI",
+           "definition": "a different AI system or configuration is the comparison (an older model, no retrieval, "
+                         "a different prompt or interface, non-agentic); every arm uses AI"},
+          {"code": "expert_benchmark", "label": "expert benchmark",
+           "definition": "unassisted experts or incumbents whose performance is the reference for AI-assisted others: "
+                         "a different population, not an assigned condition"},
+          {"code": "ai_alone", "label": "the AI alone",
+           "definition": "the AI's own output with no human; recorded only when the paper's contrast is against it, "
+                         "with n_arm null"},
+          {"code": "external_norm", "label": "external norm",
+           "definition": "a published norm, a historical rate or a market benchmark; no participants"},
+          {"code": "none", "label": "none", "definition": "no comparison: a single arm, descriptive"}],
+      conf="arm", open_=True, derive_from=["arm_description"]),
+    V("sample_population", "arm", "string", "Sample population", "who the people in this arm are, in the "
+      "paper's own words: 'BCG consultants', 'third-year law students', 'customer support agents of a Fortune "
+      "500 firm'", conf="arm", required=True),
+    V("sample_population_type", "arm", "enum", "Population type", "the kind of people the outcomes are measured on",
+      sheet="sample population type",
+      extra=[("recipients", "recipients of the work",
+              "the people the work is for, when the outcomes are measured on them: patients counselled, customers "
+              "served, students taught (a reversed design, see the rules)")],
+      conf="arm", open_=True, derive_from=["sample_population"]),
+    V("sample_expertise", "arm", "enum", "Expertise", "the arm's training and experience in the task domain",
+      sheet="sample population expertise", conf="arm"),
+    V("sample_representativeness", "arm", "enum", "Representativeness", "how the arm's sample relates to a "
+      "population", sheet="Sample representativeness", conf="arm"),
+    V("countries", "arm", "list", "Countries", "where the arm's people or data come from, not the authors; "
+      "'online, unspecified' when the paper does not say", conf="arm"),
     V("n_arm", "arm", "integer", "People in the arm", "human subjects who did this task in this arm; null if "
       "not stated", conf="arm"),
     V("arm_description", "arm", "text", "What this arm got", "tool, access, training, prompts, restrictions: "
       "what made this condition what it was", conf="arm", required=True),
     V("arm_notes", "arm", "text", "Arm notes", "anything a coder must know about the arm", ev="none"),
-    # ---- result
+    # ---- arm: stage e, AI as treatment
+    V("ai_model", "arm", "string", "AI model", "the exact system this arm used, with version and access route "
+      "('GPT-4 via ChatGPT Plus', 'GitHub Copilot', 'Claude Sonnet 4'); null for a no-AI reference arm or if not stated",
+      sheet="AI Model", conf="arm"),
+    V("ai_role", "arm", "enum", "AI role", "how the AI took part in the work in this arm; none for a no-AI reference arm",
+      sheet="AI role", extra=[("none", "none", "the arm did not use AI (a no-AI reference arm)")], conf="arm", open_=True,
+      derive_from=["arm_description"]),
+    V("is_agentic", "arm", "boolean", "Agentic tool", "whether the tool worked on its own across files and "
+      "software; null for a no-AI reference arm", sheet="is_agentic", conf="arm"),
+    V("ai_measure", "arm", "enum", "How AI enters", "how AI enters the study for this arm: given or withheld by the "
+      "experimenters, an exposure index, adoption by firms or workers, or observed usage; null for a no-AI reference arm",
+      sheet="AI measure", extra=[("experimental_access", "experimental access",
+                                  "the study assigns or provides the AI tool (experiments)")],
+      conf="arm"),
+    # ---- result: stage f
     V("arm", "result", "string", "Arm", "the arm_id this row is for", ev="row", required=True),
     V("vs_arm", "result", "string", "Compared with", "the arm_id the effect is measured against, usually C; "
-      "null on a baseline row, which carries only n, mean and sd", ev="none"),
-    V("measure", "result", "string", "Measure", "the outcome as the paper names it, with its unit when not "
-      "obvious: 'time to complete (minutes)', 'quality grade (1-7)', 'tickets resolved per hour'",
-      ev="row", conf="results", required=True),
+      "null on a reference-arm row, which carries only n, mean and sd", ev="none"),
+    V("measure", "result", "string", "Measure", "the outcome as the paper names it: 'time to complete', "
+      "'quality grade', 'tickets resolved per hour'", ev="row", conf="results", required=True),
+    V("measure_unit", "result", "string", "Unit", "the unit or scale of the measure as printed: 'minutes', "
+      "'1-7 scale', 'percent correct', 'USD', 'count'; null when the paper gives none", ev="row"),
     V("outcome_class", "result", "enum", "Outcome class", "what kind of outcome the measure is, by what was "
       "measured and not by its name; every measured outcome with a with-versus-without-AI contrast is a row",
       options=[
@@ -358,16 +415,29 @@ VARIABLES = [
       "lower is better (time, errors); neutral for a quantity without a better side",
       options=[{"code": "up", "label": "up"}, {"code": "down", "label": "down"}, {"code": "neutral", "label": "neutral"}],
       ev="none"),
-    V("contrast_type", "result", "enum", "Contrast type", "what the effect compares; null on a baseline row",
+    V("contrast_type", "result", "enum", "Contrast type", "what the effect compares; null on a reference-arm row",
       options=[
-          {"code": "ai_vs_no_ai", "label": "AI vs no AI", "definition": "an AI arm against the no-AI baseline"},
+          {"code": "ai_vs_no_ai", "label": "AI vs no AI", "definition": "an AI arm against a no-AI reference arm (concurrent or placebo tool)"},
           {"code": "pre_vs_post", "label": "post vs pre", "definition": "the same units after getting the AI against before"},
           {"code": "ai_vs_ai", "label": "AI vs AI", "definition": "two AI arms against each other (two tools, two models)"},
           {"code": "ai_variant", "label": "AI variant", "definition": "an AI arm against the same AI with a feature, prompt or interface changed"},
           {"code": "dose", "label": "dose", "definition": "more versus less use or access to the same AI"},
+          {"code": "vs_benchmark", "label": "vs benchmark", "definition": "an arm against a benchmark that is not a condition of the study: unassisted experts, a published norm"},
+          {"code": "human_ai_vs_ai", "label": "human+AI vs AI alone", "definition": "people using the AI against the AI's own output with no human"},
           {"code": "interaction", "label": "interaction", "definition": "the difference between two subgroups' AI effects"},
           {"code": "association", "label": "association", "definition": "users against non-users without assignment"}],
       ev="none", open_=True, derive_from=["measure", "subgroup"]),
+    V("estimand_type", "result", "enum", "Estimand", "which effect the row estimates, by how people entered the "
+      "comparison; null on a reference-arm row",
+      options=[
+          {"code": "itt", "label": "intent to treat", "definition": "by assigned condition, whether or not the tool was used"},
+          {"code": "tot", "label": "treatment on the treated", "definition": "the effect for those who used the tool, with "
+                                                                              "assignment as the instrument (LATE, TOT)"},
+          {"code": "per_protocol", "label": "per protocol", "definition": "users or compliers only, by actual use, without "
+                                                                        "instrumenting"},
+          {"code": "not_applicable", "label": "not applicable", "definition": "no assignment: an observational association "
+                                                                              "or a descriptive comparison"}],
+      ev="none"),
     V("subgroup", "result", "string", "Subgroup", "'full sample', or the subset this row is for: of people "
       "('bottom half of baseline ability'), of tasks ('routine topics'), of sites, of time since treatment",
       ev="row", conf="results", required=True),
@@ -385,12 +455,17 @@ VARIABLES = [
       options=[{"code": c, "label": c} for c in ("mean", "median", "proportion", "count", "rate", "other")],
       ev="row"),
     V("n", "result", "integer", "n", "people (or units) behind this row's value", qg="stats"),
+    V("n_obs", "result", "integer", "Observations", "the observations behind the estimate when they differ from "
+      "the people (tasks x participants, person-weeks, tickets), as printed; null when equal to n or not stated",
+      qg="effect"),
+    V("cluster_level", "result", "string", "Clustered on", "what the standard errors are clustered on "
+      "('participant', 'team', 'branch'), as stated; null if not clustered or not stated", ev="none"),
     V("mean", "result", "number", "Mean", "the arm's central value of the measure as printed, whichever statistic the "
       "paper gives (`statistic` says which); a proportion as printed (0.82 or 82, not converted)", qg="stats"),
     V("sd", "result", "number", "SD", "the arm's standard deviation as printed; from an SE or CI only with "
       "estimated = true and the arithmetic in result_notes; for a median, null with the IQR in result_notes", qg="stats"),
     V("effect_reported", "result", "string", "Effect as reported", "the number exactly as printed, with its "
-      "sign and unit: '-40%', '+0.41 SD', '0.18 (0.05)'; null on a baseline row", qg="effect", conf="results"),
+      "sign and unit: '-40%', '+0.41 SD', '0.18 (0.05)'; null on a reference-arm row", qg="effect", conf="results"),
     V("effect_value", "result", "number", "Effect value", "the same number as a plain number in the units of "
       "effect_type; null if the paper gives only a direction", qg="effect", conf="results"),
     V("effect_type", "result", "enum", "Effect type", "the form of the number in effect_value",
@@ -403,7 +478,9 @@ VARIABLES = [
     V("se", "result", "number", "SE", "standard error as printed", qg="effect"),
     V("ci_low", "result", "number", "CI low", "lower 95% bound as printed", qg="effect"),
     V("ci_high", "result", "number", "CI high", "upper 95% bound as printed", qg="effect"),
-    V("p_value", "result", "number", "p", "as printed; null if only stars", qg="effect"),
+    V("p_value", "result", "number", "p", "as a number, as printed; null if only stars or an inequality", qg="effect"),
+    V("p_reported", "result", "string", "p as printed", "the significance exactly as printed when p_value "
+      "cannot hold it: '<0.01', 'p = .03', '***' (with the note's star convention); null otherwise", qg="effect"),
     V("estimated", "result", "boolean", "Estimated", "true if any value in the row was read from a figure or "
       "computed rather than printed; say how in result_notes", ev="none"),
     V("is_main", "result", "boolean", "Main estimate", "true for the paper's main specification of this "
@@ -413,6 +490,125 @@ VARIABLES = [
     V("source", "result", "string", "Source", "'Table 2, column 3', 'Figure 1', 'p. 5 text'", ev="none"),
     V("result_notes", "result", "text", "Result notes", "derivations, which specification, caveats", ev="none"),
 ]
+
+# ------------------------------------------------------------------ the stages
+#
+# The record is built in stages, in the order a paper is read: the coder's panels, the model's
+# instructions and the codebook follow this list. A stage names the fields of ONE level; `help`
+# is the instruction, one paragraph, shown to the coder at the top of the stage and given to the
+# model as the instruction for that part of the record.
+
+STAGES = [
+    {"id": "design", "label": "Study design", "level": "study",
+     "fields": ["meets_criteria", "exclusion_reason", "scale", "research_design", "design_type", "experimental_design",
+                "unit_of_analysis", "data_source", "period_start", "period_end", "sample_size", "preregistered",
+                "incentivized", "vendor_affiliated"],
+     "help": "Code the paper as a whole from the items on how the study was set up: whether it meets the criteria; "
+             "its scale; the research design and the identification design of the main with-versus-without-AI "
+             "comparison; whether the same people worked with and without the AI or different people did; the unit "
+             "the estimates are computed on; the data sources; the years the data cover; the number of human "
+             "subjects in the analytic sample; whether the study was preregistered, whether pay or grades depended "
+             "on performance, and whether an author is affiliated with, or the study funded by, the provider of the "
+             "AI. A paper whose tasks differ in design takes the design of its main comparison here, the others "
+             "noted in task_notes."},
+    {"id": "concepts", "label": "Study concepts", "level": "study",
+     "fields": ["focus_topic", "focus_dimension", "same_study_as"],
+     "help": "Code what the findings speak to: the focus topics and the perspective they take (demand, supply). "
+             "When another included paper reports the same experiment or data (a working paper and its published "
+             "version, two papers on one rollout), name its record id in same_study_as so the analysis counts the "
+             "study once."},
+    {"id": "tasks", "label": "Tasks", "level": "task",
+     "fields": ["task_id", "unit_kind", "task_name", "task_label", "soc_major_group", "iwa", "task_structure",
+                "task_embodiment", "task_description", "instructions_given", "who", "time_allotted", "graded_how",
+                "knowledge_education", "goal_path_specification", "interdependence", "resources_context", "task_notes",
+                "extra_evidence_used", "extra_evidence", "k_score", "g_score", "i_score", "r_score"],
+     "help": "Establish the tasks: one per distinct piece of work done by a distinct sample (the same work given "
+             "to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work "
+             "scored on several measures is one task). Create a task for each and code its name, category, "
+             "occupation and work activities, its structure and embodiment, what participants did, the "
+             "instructions, who performed it, the time allotted and how the output was graded, and the four "
+             "complexity descriptions (describe, never score). The four scores are given afterwards by the coder "
+             "from the descriptions alone."},
+    {"id": "arms", "label": "Samples and arms", "level": "arm",
+     "fields": ["arm_id", "arm_label", "is_baseline", "control_type", "sample_population", "sample_population_type",
+                "sample_expertise", "sample_representativeness", "countries", "n_arm", "arm_description", "arm_notes"],
+     "copy_from_sibling": {"when": "is_baseline",
+                           "fields": ["sample_population", "sample_population_type", "sample_expertise",
+                                      "sample_representativeness", "countries"]},
+     "help": "For each task, split the sample into its arms: one reference arm (is_baseline), the arm the others "
+             "are compared with, and one treatment arm per AI condition, in the paper's order. Say what the "
+             "reference arm is with control_type. Code each arm's sample: who the people are, their population "
+             "type, expertise and representativeness, their countries and how many did the task in this arm. In a "
+             "randomized split these are the same for every arm (copy them from the reference arm); in a comparison "
+             "across populations (unassisted experts against assisted novices, adopters against non-adopters, two "
+             "firms) each arm describes its own. Describe what the arm got. When the paper's tasks share their arms, "
+             "copy the arms from the first task to the others."},
+    {"id": "ai", "label": "AI as treatment", "level": "arm",
+     "fields": ["ai_model", "ai_role", "is_agentic", "ai_measure"],
+     "help": "For each treatment arm, code the AI: the exact system with its version and access route, the role it "
+             "took in the work (open-ended assistance, review of the human's work, advice, human review of its "
+             "output, AI-only), whether it was agentic, and how AI enters the study for this arm (given by the "
+             "experimenters, an exposure index, adoption, observed usage). A no-AI reference arm takes none for the "
+             "role and null for the rest; a reference arm that is another AI system or the AI alone is coded like a "
+             "treatment arm."},
+    {"id": "results", "label": "Results", "level": "result",
+     "fields": ["arm", "vs_arm", "measure", "measure_unit", "outcome_class", "finding_type", "direction", "contrast_type",
+                "estimand_type", "subgroup", "horizon", "measured_on", "statistic", "n", "n_obs", "cluster_level", "mean",
+                "sd", "effect_reported", "effect_value", "effect_type", "effect_units", "se", "ci_low", "ci_high",
+                "p_value", "p_reported", "estimated", "is_main", "source", "result_notes"],
+     "help": "For each task and each of its arms, enter the result rows: one row per arm, outcome measure, subgroup "
+             "and horizon, the reference arm's rows included. A reference-arm row carries n, mean and sd; a "
+             "treatment row carries them when printed and the effect against vs_arm with its standard error, "
+             "interval and p as printed. Name the measure and its unit, class the outcome by what was measured, say "
+             "which side is better, what the row compares (contrast_type), which estimand it is (intent-to-treat, "
+             "treatment-on-the-treated, per protocol), on whom it is measured, the observations behind the estimate "
+             "when they differ from the people, what the standard errors are clustered on, and the table or figure "
+             "it comes from. Every outcome measured with a with-versus-without-AI contrast is a row, whatever its "
+             "kind; different specifications of one estimand are separate rows, and is_main marks the one the "
+             "results section leads with."},
+    {"id": "check", "label": "Summary and check", "level": "study",
+     "fields": ["peer_reviewed", "summary", "evidence_statements", "study_notes"],
+     "help": "Read the summary and its evidence statements against the rows (in a blind import they are empty): "
+             "every statement with a number should rest on a row. Write in study_notes what a later reader must "
+             "know about the paper as a whole; then verify or flag each task."},
+]
+STAGE_LETTERS = "abcdefg"
+
+
+def stage_of(field):
+    """The stage a field belongs to, or None (the items table belongs to none)."""
+    for st in STAGES:
+        if field in st["fields"]:
+            return st
+    return None
+
+
+def by_stage(stage_id):
+    st = next(s for s in STAGES if s["id"] == stage_id)
+    return [field(f, st["level"]) for f in st["fields"]]
+
+
+def check_stages():
+    """Every variable except the items table in exactly one stage, at the stage's level; the
+    stage fields in the variable order. Returns the problems found."""
+    bad = []
+    names = {(v["level"], v["field"]) for v in VARIABLES}
+    seen = {}
+    for st in STAGES:
+        for f in st["fields"]:
+            if (st["level"], f) not in names:
+                bad.append(f"stage {st['id']}: {f!r} is not a {st['level']} variable")
+            if f in seen:
+                bad.append(f"{f!r} is in stages {seen[f]} and {st['id']}")
+            seen[f] = st["id"]
+        cfs = st.get("copy_from_sibling")
+        if cfs and (cfs["when"] not in st["fields"] or any(f not in st["fields"] for f in cfs["fields"])):
+            bad.append(f"stage {st['id']}: copy_from_sibling names fields outside the stage")
+    for v in VARIABLES:
+        if v["field"] not in seen and v["field"] != "evidence_items":
+            bad.append(f"{v['field']!r} ({v['level']}) is in no stage")
+    return bad
+
 
 OPEN = tuple(v["field"] for v in VARIABLES if v["open"])
 

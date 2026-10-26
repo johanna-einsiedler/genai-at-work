@@ -163,7 +163,36 @@ def apply_mapping(rec, mapping):
     return n
 
 
-HIDDEN = ("confidence", "_proposed", "_runs")
+HIDDEN = ("confidence", "_proposed", "_runs", "evidence_items")
+
+SAMPLE_FIELDS = ("sample_population_type", "sample_expertise", "sample_representativeness", "countries")
+REPR_RANK = {"non_representative_sample": 0, "representative_sample": 1, "population_wide": 2}
+
+
+def derive_study(rec):
+    """Study-level labels derived from the arms and rows, for the dashboard and the manuscript
+    table: the arms' expertise (one value, else `mixed`), population types (distinct, joined),
+    countries (union), the least representative arm's representativeness, the finding types
+    over the rows, how AI enters (over the treatment arms)."""
+    arms = [a for t in rec["tasks"] for a in t.get("arms") or []]
+    rows = [r for t in rec["tasks"] for r in t.get("results") or []]
+
+    def distinct(field):
+        seen = []
+        for a in arms:
+            v = a.get(field)
+            for x in (v if isinstance(v, list) else [v]):
+                if x is not None and x not in seen:
+                    seen.append(x)
+        return seen
+    exp = distinct("sample_expertise")
+    rep = distinct("sample_representativeness")
+    return {"sample_expertise": exp[0] if len(exp) == 1 else ("mixed" if exp else None),
+            "sample_population_type": distinct("sample_population_type") or None,
+            "countries": distinct("countries") or None,
+            "sample_representativeness": min(rep, key=lambda x: REPR_RANK.get(x, 0)) if rep else None,
+            "finding_types": sorted({r.get("finding_type") for r in rows if r.get("finding_type")}) or None,
+            "ai_measure": sorted({a.get("ai_measure") for a in arms if a.get("ai_measure") and not a.get("is_baseline")}) or None}
 
 
 def runs_cols(obj):
@@ -291,9 +320,13 @@ def cells_of(rec, rid, prefix=""):
     """(path, field, level, value) for every taxonomy cell of a plain record."""
     out = []
     for v in T.by_level("study"):
+        if v["field"] in HIDDEN:
+            continue
         out.append((f"study.{v['field']}", v["field"], "study", rec["study"].get(v["field"])))
     for i, t in enumerate(rec["tasks"]):
         for v in T.by_level("task"):
+            if v["field"] in HIDDEN:
+                continue
             out.append((f"tasks[{i}].{v['field']}", v["field"], "task", t.get(v["field"])))
         for j, a in enumerate(t.get("arms") or []):
             for v in T.by_level("arm"):
@@ -336,7 +369,8 @@ def main() -> int:
         cx = load_complexity(rid) or {}
         cx_tasks = {t["task_id"]: t for t in cx.get("tasks") or []}
         st = rec["study"]
-        study_rows.append({"record_id": rid, "title": mrec.get("title"), "source": source, **{k: v for k, v in st.items() if k not in HIDDEN}, **runs_cols(st),
+        study_rows.append({"record_id": rid, "title": mrec.get("title"), "source": source, **{k: v for k, v in st.items() if k not in HIDDEN},
+                           **derive_study(rec), **runs_cols(st),
                            "proposed": st.get("_proposed"), "summary": s.get("summary", ""),
                            "year": (e.get("date") or "")[:4], "venue": e.get("venue"), "doi": e.get("doi")})
         for i, t in enumerate(rec["tasks"]):
@@ -351,13 +385,16 @@ def main() -> int:
             for a in t.get("arms") or []:
                 arm_rows.append({"record_id": rid, "task_id": tid, **{k: v for k, v in a.items() if k not in HIDDEN}, **runs_cols(a),
                                  "proposed": a.get("_proposed")})
+            arms_by_id = {x.get("arm_id"): x for x in t.get("arms") or []}
             for r in t.get("results") or []:
+                arm, vs = arms_by_id.get(r.get("arm")) or {}, arms_by_id.get(r.get("vs_arm")) or {}
                 result_rows.append({"record_id": rid, "task_id": tid, "estimand": "|".join(str(x) for x in ekey(r)),
                                     **{k: v for k, v in r.items() if k not in HIDDEN}, **runs_cols(r), "proposed": r.get("_proposed"),
                                     "task_label": t.get("task_label"), "soc_major_group": t.get("soc_major_group"),
-                                    "design_type": t.get("design_type"), "complex_model": c.get("complex"),
-                                    "ai_role": next((x.get("ai_role") for x in t.get("arms") or [] if x.get("arm_id") == r.get("arm")), None),
-                                    "sample_expertise": st.get("sample_expertise"), "sample_population_type": st.get("sample_population_type")})
+                                    "design_type": st.get("design_type"), "experimental_design": st.get("experimental_design"),
+                                    "complex_model": c.get("complex"),
+                                    "ai_role": arm.get("ai_role"), "ai_model": arm.get("ai_model"), "control_type": vs.get("control_type"),
+                                    "sample_expertise": arm.get("sample_expertise"), "sample_population_type": arm.get("sample_population_type")})
         # cells: model value, the deciding coder's value, every other coder's value
         mp = plain(mrec["record"])
         model_cells = {path: val for path, f, lvl, val in cells_of(mp, rid)}

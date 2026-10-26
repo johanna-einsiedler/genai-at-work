@@ -303,7 +303,7 @@ def taxonomy_table():
     rows = taxonomy_rows()
     body = []
     for lvl, head in (("study", "Study (once per paper)"), ("task", "Task (one per distinct task)"),
-                      ("arm", "Arm (one per condition of a task, the no-AI baseline included)"),
+                      ("arm", "Arm (one per condition of a task, the reference arm included)"),
                       ("result", "Result (one row per arm, outcome measure, subgroup and horizon)")):
         body.append(f"\\multicolumn{{2}}{{@{{}}l}}{{\\emph{{{head}}}}} \\\\")
         body += [f"\\quad {_tex_cell(v)} & {_tex_cell(c)} \\\\" for l, v, c in rows if l == lvl]

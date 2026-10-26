@@ -2,13 +2,13 @@
  "record_id": "cdac0b88059a",
  "status": "done",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "e6df707a82",
- "summarized_at": "2026-10-26T20:36:56",
- "summary": "This study evaluated the staggered introduction of a generative AI conversational assistant among 5,179 chat-based technical support agents. Overall, access to the AI tool significantly increased worker productivity, representing a 0.138 log point or 0.301 unit increase in resolutions per hour. The gains were distributed unevenly, with novice and low-skilled workers experiencing a 34% improvement in issues resolved per hour. Conversely, the tool had a minimal impact on the productivity of experienced and highly skilled workers. The AI assistance also decreased average handle time by 3.750 minutes, increased the resolution rate by 0.0128, and resulted in a -0.128 point change in surveyed customer satisfaction. Furthermore, customer sentiment significantly improved by 0.177. Finally, agent sentiment saw a minor but significant increase of 0.0198.",
+ "prompt_hash": "53b84a281e",
+ "summarized_at": "2026-10-27T00:46:54",
+ "summary": "The study examined the deployment of a generative AI conversational assistant among 5,179 customer support agents. Access to the AI tool significantly increased agent productivity, raising resolutions per hour by 0.301 compared to the control group. This productivity gain was accompanied by a reduction in average handle time of -3.750 minutes. Treated agents also handled more simultaneous conversations, resulting in an increase of 0.366 calls per hour. The AI assistant slightly improved the successful resolution rate of issues by 0.0128. Meanwhile, the intervention had a negligible effect on surveyed customer satisfaction, as the net promoter score changed by -0.128. AI assistance improved the affective nature of the interactions, increasing mean customer sentiment by 0.177. Mean agent sentiment also saw a small but significant increase of 0.0198 points.",
  "statements": [
   {
    "id": "cdac0b88059a:1",
-   "statement": "This study evaluated the staggered introduction of a generative AI conversational assistant among 5,179 chat-based technical support agents.",
+   "statement": "The study examined the deployment of a generative AI conversational assistant among 5,179 customer support agents.",
    "quote": "In this paper, we study the staggered introduction of a generative AI-based conversational assistant using data from 5,179 customer support agents.",
    "page": 2,
    "check": "page",
@@ -16,49 +16,52 @@
   },
   {
    "id": "cdac0b88059a:2",
-   "statement": "Overall, access to the AI tool significantly increased worker productivity, representing a 0.138 log point or 0.301 unit increase in resolutions per hour.",
-   "quote": "VARIABLES Res./Hr Res./Hr Res./Hr Log(Res./Hr) Log(Res./Hr) Log(Res./Hr) P ost AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221*** 0.180*** 0.138***",
+   "statement": "Access to the AI tool significantly increased agent productivity, raising resolutions per hour by 0.301 compared to the control group.",
+   "quote": "VARIABLES Res./Hr Res./Hr Res./Hr Log(Res./Hr) Log(Res./Hr) Log(Res./Hr) P ost AI X Ever Treated 0.468*** 0.371*** 0.301***",
    "page": 52,
    "check": "elsewhere",
-   "result_ref": "T1/T1/Log(Resolutions per Hour) vs C",
+   "result_ref": "T1/T1/Res./Hr vs C",
    "result_ref_resolved": null
   },
   {
    "id": "cdac0b88059a:3",
-   "statement": "The gains were distributed unevenly, with novice and low-skilled workers experiencing a 34% improvement in issues resolved per hour.",
-   "quote": "including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
-   "page": 2,
-   "check": "page",
-   "result_ref": "T1/T1/issues resolved per hour [novice and low-skilled workers] vs C",
-   "result_ref_resolved": {
-    "task": 0,
-    "row": 2
-   }
+   "statement": "This productivity gain was accompanied by a reduction in average handle time of -3.750 minutes.",
+   "quote": "VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS) P ost AI X Ever Treated -3.750***",
+   "page": 53,
+   "check": "elsewhere",
+   "result_ref": "T1/T1/AHT vs C",
+   "result_ref_resolved": null
   },
   {
    "id": "cdac0b88059a:4",
-   "statement": "Conversely, the tool had a minimal impact on the productivity of experienced and highly skilled workers.",
-   "quote": "In contrast, we find minimal impacts on the productivity of more-experienced or more-skilled workers.",
-   "page": 4,
-   "check": "page",
-   "result_ref": "T1/T1/issues resolved per hour [experienced and highly skilled workers] vs C",
-   "result_ref_resolved": {
-    "task": 0,
-    "row": 2
-   }
+   "statement": "Treated agents also handled more simultaneous conversations, resulting in an increase of 0.366 calls per hour.",
+   "quote": "VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS) P ost AI X Ever Treated -3.750*** 0.366***",
+   "page": 53,
+   "check": "elsewhere",
+   "result_ref": "T1/T1/Calls/Hr vs C",
+   "result_ref_resolved": null
   },
   {
    "id": "cdac0b88059a:5",
-   "statement": "The AI assistance also decreased average handle time by 3.750 minutes, increased the resolution rate by 0.0128, and resulted in a -0.128 point change in surveyed customer satisfaction.",
-   "quote": "VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS) P ost AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128",
+   "statement": "The AI assistant slightly improved the successful resolution rate of issues by 0.0128.",
+   "quote": "VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS) P ost AI X Ever Treated -3.750*** 0.366*** 0.0128*",
    "page": 53,
    "check": "elsewhere",
-   "result_ref": "T1/T1/AHT (Min) vs C",
+   "result_ref": "T1/T1/Res. Rate vs C",
    "result_ref_resolved": null
   },
   {
    "id": "cdac0b88059a:6",
-   "statement": "Furthermore, customer sentiment significantly improved by 0.177.",
+   "statement": "Meanwhile, the intervention had a negligible effect on surveyed customer satisfaction, as the net promoter score changed by -0.128.",
+   "quote": "VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS) P ost AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128",
+   "page": 53,
+   "check": "elsewhere",
+   "result_ref": "T1/T1/NPS vs C",
+   "result_ref_resolved": null
+  },
+  {
+   "id": "cdac0b88059a:7",
+   "statement": "AI assistance improved the affective nature of the interactions, increasing mean customer sentiment by 0.177.",
    "quote": "VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***",
    "page": 54,
    "check": "elsewhere",
@@ -66,8 +69,8 @@
    "result_ref_resolved": null
   },
   {
-   "id": "cdac0b88059a:7",
-   "statement": "Finally, agent sentiment saw a minor but significant increase of 0.0198.",
+   "id": "cdac0b88059a:8",
+   "statement": "Mean agent sentiment also saw a small but significant increase of 0.0198 points.",
    "quote": "VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***",
    "page": 54,
    "check": "elsewhere",
@@ -86,33 +89,51 @@
    "path": "evidence_statements[1]",
    "code": "result_ref_unknown",
    "severity": "warn",
-   "message": "result_ref 'T1/T1/Log(Resolutions per Hour) vs C' names no row of the record"
+   "message": "result_ref 'T1/T1/Res./Hr vs C' names no row of the record"
+  },
+  {
+   "path": "evidence_statements[2]",
+   "code": "result_ref_unknown",
+   "severity": "warn",
+   "message": "result_ref 'T1/T1/AHT vs C' names no row of the record"
+  },
+  {
+   "path": "evidence_statements[3]",
+   "code": "result_ref_unknown",
+   "severity": "warn",
+   "message": "result_ref 'T1/T1/Calls/Hr vs C' names no row of the record"
   },
   {
    "path": "evidence_statements[4]",
    "code": "result_ref_unknown",
    "severity": "warn",
-   "message": "result_ref 'T1/T1/AHT (Min) vs C' names no row of the record"
+   "message": "result_ref 'T1/T1/Res. Rate vs C' names no row of the record"
   },
   {
    "path": "evidence_statements[5]",
    "code": "result_ref_unknown",
    "severity": "warn",
-   "message": "result_ref 'T1/T1/Mean(Customer Sentiment) vs C' names no row of the record"
+   "message": "result_ref 'T1/T1/NPS vs C' names no row of the record"
   },
   {
    "path": "evidence_statements[6]",
+   "code": "result_ref_unknown",
+   "severity": "warn",
+   "message": "result_ref 'T1/T1/Mean(Customer Sentiment) vs C' names no row of the record"
+  },
+  {
+   "path": "evidence_statements[7]",
    "code": "result_ref_unknown",
    "severity": "warn",
    "message": "result_ref 'T1/T1/Mean(Agent Sentiment) vs C' names no row of the record"
   }
  ],
  "usage": {
-  "input_tokens": 32584,
-  "output_tokens": 1017,
-  "thinking_tokens": 8077,
+  "input_tokens": 32659,
+  "output_tokens": 1121,
+  "thinking_tokens": 9429,
   "model_version": "gemini-3.1-pro-preview"
  },
- "statements_total": 7,
+ "statements_total": 8,
  "statements_failed": 0
 }

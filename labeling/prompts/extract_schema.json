@@ -67,11 +67,43 @@
       "page"
      ]
     },
-    "ai_measure": {
+    "design_type": {
      "type": "object",
      "properties": {
       "value": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "quote": {
        "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      },
+      "proposed": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "value",
+      "quote",
+      "page",
+      "proposed"
+     ]
+    },
+    "experimental_design": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": [
+        "string",
+        "null"
+       ]
       },
       "quote": {
        "type": "string"
@@ -84,6 +116,32 @@
       "value",
       "quote",
       "page"
+     ]
+    },
+    "unit_of_analysis": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": "string"
+      },
+      "quote": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      },
+      "proposed": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "value",
+      "quote",
+      "page",
+      "proposed"
      ]
     },
     "data_source": {
@@ -113,165 +171,6 @@
       "quote",
       "page",
       "proposed"
-     ]
-    },
-    "unit_of_analysis": {
-     "type": "object",
-     "properties": {
-      "value": {
-       "type": "string"
-      },
-      "quote": {
-       "type": "string"
-      },
-      "page": {
-       "type": "integer"
-      },
-      "proposed": {
-       "type": [
-        "string",
-        "null"
-       ]
-      }
-     },
-     "required": [
-      "value",
-      "quote",
-      "page",
-      "proposed"
-     ]
-    },
-    "sample_population": {
-     "type": "object",
-     "properties": {
-      "value": {
-       "type": "string"
-      },
-      "quote": {
-       "type": "string"
-      },
-      "page": {
-       "type": "integer"
-      }
-     },
-     "required": [
-      "value",
-      "quote",
-      "page"
-     ]
-    },
-    "sample_population_type": {
-     "type": "object",
-     "properties": {
-      "value": {
-       "type": [
-        "string",
-        "null"
-       ]
-      },
-      "quote": {
-       "type": "string"
-      },
-      "page": {
-       "type": "integer"
-      },
-      "proposed": {
-       "type": [
-        "string",
-        "null"
-       ]
-      }
-     },
-     "required": [
-      "value",
-      "quote",
-      "page",
-      "proposed"
-     ]
-    },
-    "sample_expertise": {
-     "type": "object",
-     "properties": {
-      "value": {
-       "type": [
-        "string",
-        "null"
-       ]
-      },
-      "quote": {
-       "type": "string"
-      },
-      "page": {
-       "type": "integer"
-      }
-     },
-     "required": [
-      "value",
-      "quote",
-      "page"
-     ]
-    },
-    "sample_size": {
-     "type": "object",
-     "properties": {
-      "value": {
-       "type": "integer"
-      },
-      "quote": {
-       "type": "string"
-      },
-      "page": {
-       "type": "integer"
-      }
-     },
-     "required": [
-      "value",
-      "quote",
-      "page"
-     ]
-    },
-    "sample_representativeness": {
-     "type": "object",
-     "properties": {
-      "value": {
-       "type": [
-        "string",
-        "null"
-       ]
-      },
-      "quote": {
-       "type": "string"
-      },
-      "page": {
-       "type": "integer"
-      }
-     },
-     "required": [
-      "value",
-      "quote",
-      "page"
-     ]
-    },
-    "countries": {
-     "type": "object",
-     "properties": {
-      "value": {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      },
-      "quote": {
-       "type": "string"
-      },
-      "page": {
-       "type": "integer"
-      }
-     },
-     "required": [
-      "value",
-      "quote",
-      "page"
      ]
     },
     "period_start": {
@@ -318,6 +217,91 @@
       "page"
      ]
     },
+    "sample_size": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": "integer"
+      },
+      "quote": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "value",
+      "quote",
+      "page"
+     ]
+    },
+    "preregistered": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "value",
+      "quote",
+      "page"
+     ]
+    },
+    "incentivized": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "value",
+      "quote",
+      "page"
+     ]
+    },
+    "vendor_affiliated": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "value",
+      "quote",
+      "page"
+     ]
+    },
     "focus_topic": {
      "type": "object",
      "properties": {
@@ -344,6 +328,12 @@
      "items": {
       "type": "string"
      }
+    },
+    "same_study_as": {
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "study_notes": {
      "type": [
@@ -373,31 +363,10 @@
         "level",
         "notes"
        ]
-      },
-      "sample": {
-       "type": "object",
-       "properties": {
-        "level": {
-         "type": "string",
-         "enum": [
-          "high",
-          "medium",
-          "low"
-         ]
-        },
-        "notes": {
-         "type": "string"
-        }
-       },
-       "required": [
-        "level",
-        "notes"
-       ]
       }
      },
      "required": [
-      "design",
-      "sample"
+      "design"
      ]
     }
    },
@@ -406,19 +375,19 @@
     "exclusion_reason",
     "scale",
     "research_design",
-    "ai_measure",
-    "data_source",
+    "design_type",
+    "experimental_design",
     "unit_of_analysis",
-    "sample_population",
-    "sample_population_type",
-    "sample_expertise",
-    "sample_size",
-    "sample_representativeness",
-    "countries",
+    "data_source",
     "period_start",
     "period_end",
+    "sample_size",
+    "preregistered",
+    "incentivized",
+    "vendor_affiliated",
     "focus_topic",
     "focus_dimension",
+    "same_study_as",
     "study_notes",
     "confidence"
    ]
@@ -539,57 +508,6 @@
        "value",
        "quote",
        "page"
-      ]
-     },
-     "experimental_design": {
-      "type": "object",
-      "properties": {
-       "value": {
-        "type": [
-         "string",
-         "null"
-        ]
-       },
-       "quote": {
-        "type": "string"
-       },
-       "page": {
-        "type": "integer"
-       }
-      },
-      "required": [
-       "value",
-       "quote",
-       "page"
-      ]
-     },
-     "design_type": {
-      "type": "object",
-      "properties": {
-       "value": {
-        "type": [
-         "string",
-         "null"
-        ]
-       },
-       "quote": {
-        "type": "string"
-       },
-       "page": {
-        "type": "integer"
-       },
-       "proposed": {
-        "type": [
-         "string",
-         "null"
-        ]
-       }
-      },
-      "required": [
-       "value",
-       "quote",
-       "page",
-       "proposed"
       ]
      },
      "task_description": {
@@ -795,6 +713,196 @@
         "is_baseline": {
          "type": "boolean"
         },
+        "control_type": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "quote": {
+           "type": "string"
+          },
+          "page": {
+           "type": "integer"
+          },
+          "proposed": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "quote",
+          "page",
+          "proposed"
+         ]
+        },
+        "sample_population": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": "string"
+          },
+          "quote": {
+           "type": "string"
+          },
+          "page": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "value",
+          "quote",
+          "page"
+         ]
+        },
+        "sample_population_type": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "quote": {
+           "type": "string"
+          },
+          "page": {
+           "type": "integer"
+          },
+          "proposed": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "value",
+          "quote",
+          "page",
+          "proposed"
+         ]
+        },
+        "sample_expertise": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "quote": {
+           "type": "string"
+          },
+          "page": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "value",
+          "quote",
+          "page"
+         ]
+        },
+        "sample_representativeness": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "quote": {
+           "type": "string"
+          },
+          "page": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "value",
+          "quote",
+          "page"
+         ]
+        },
+        "countries": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "quote": {
+           "type": "string"
+          },
+          "page": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "value",
+          "quote",
+          "page"
+         ]
+        },
+        "n_arm": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "quote": {
+           "type": "string"
+          },
+          "page": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "value",
+          "quote",
+          "page"
+         ]
+        },
+        "arm_description": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": "string"
+          },
+          "quote": {
+           "type": "string"
+          },
+          "page": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "value",
+          "quote",
+          "page"
+         ]
+        },
+        "arm_notes": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
         "ai_model": {
          "type": "object",
          "properties": {
@@ -868,12 +976,12 @@
           "page"
          ]
         },
-        "n_arm": {
+        "ai_measure": {
          "type": "object",
          "properties": {
           "value": {
            "type": [
-            "integer",
+            "string",
             "null"
            ]
           },
@@ -888,31 +996,6 @@
           "value",
           "quote",
           "page"
-         ]
-        },
-        "arm_description": {
-         "type": "object",
-         "properties": {
-          "value": {
-           "type": "string"
-          },
-          "quote": {
-           "type": "string"
-          },
-          "page": {
-           "type": "integer"
-          }
-         },
-         "required": [
-          "value",
-          "quote",
-          "page"
-         ]
-        },
-        "arm_notes": {
-         "type": [
-          "string",
-          "null"
          ]
         },
         "confidence": {
@@ -948,12 +1031,19 @@
         "arm_id",
         "arm_label",
         "is_baseline",
-        "ai_model",
-        "ai_role",
-        "is_agentic",
+        "control_type",
+        "sample_population",
+        "sample_population_type",
+        "sample_expertise",
+        "sample_representativeness",
+        "countries",
         "n_arm",
         "arm_description",
         "arm_notes",
+        "ai_model",
+        "ai_role",
+        "is_agentic",
+        "ai_measure",
         "confidence"
        ]
       }
@@ -974,6 +1064,12 @@
         },
         "measure": {
          "type": "string"
+        },
+        "measure_unit": {
+         "type": [
+          "string",
+          "null"
+         ]
         },
         "outcome_class": {
          "type": "string"
@@ -1026,6 +1122,12 @@
           "proposed"
          ]
         },
+        "estimand_type": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
         "subgroup": {
          "type": "string"
         },
@@ -1047,6 +1149,18 @@
         "n": {
          "type": [
           "integer",
+          "null"
+         ]
+        },
+        "n_obs": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "cluster_level": {
+         "type": [
+          "string",
           "null"
          ]
         },
@@ -1122,6 +1236,12 @@
         "p_value": {
          "type": [
           "number",
+          "null"
+         ]
+        },
+        "p_reported": {
+         "type": [
+          "string",
           "null"
          ]
         },
@@ -1206,15 +1326,19 @@
         "arm",
         "vs_arm",
         "measure",
+        "measure_unit",
         "outcome_class",
         "finding_type",
         "direction",
         "contrast_type",
+        "estimand_type",
         "subgroup",
         "horizon",
         "measured_on",
         "statistic",
         "n",
+        "n_obs",
+        "cluster_level",
         "mean",
         "sd",
         "effect_reported",
@@ -1225,6 +1349,7 @@
         "ci_low",
         "ci_high",
         "p_value",
+        "p_reported",
         "estimated",
         "is_main",
         "source",
@@ -1296,8 +1421,6 @@
      "iwa",
      "task_structure",
      "task_embodiment",
-     "experimental_design",
-     "design_type",
      "task_description",
      "instructions_given",
      "who",

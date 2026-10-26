@@ -2,7 +2,9 @@
 
 These rules settle what the variable definitions leave open. They are read verbatim by the
 model, shown to the coders, and are the only place a rule lives: a disagreement is resolved
-by editing this file, never by a private convention.
+by editing this file, never by a private convention. The order in which the record is built,
+and the instruction for each stage, is the Stages section of the codebook (generated from
+`taxonomy.STAGES`); these rules are the detail behind it.
 
 ## Units
 
@@ -11,8 +13,9 @@ distinct piece of work the participants performed, done by a distinct sample: th
 given to two samples in two studies of one paper is two tasks (`S1.T1`, `S2.T1`); two pieces of
 work given to one sample are two tasks (`T1`, `T2`); one piece of work scored on three
 measures is one task with three result rows per arm. An **arm** is a condition of a task:
-what a participant was given to do the work with. A **result row** is one number the paper
-reports for one arm, one outcome measure, one subgroup and one horizon.
+what a group of participants was given to do the work with, and who those participants are
+(its sample). A **result row** is one number the paper reports for one arm, one outcome
+measure, one subgroup and one horizon.
 
 A paper with several studies that differ only in the sample (a replication) gets one task per
 study. A labour-market paper (no participants doing a task) is extracted with `unit_kind =
@@ -32,6 +35,39 @@ consumer experience, attitudes or adoption, or when the paper is a protocol, a s
 review or theory. A false value excludes the paper from the dataset; still extract the
 study fields that can be read, leave the tasks empty, and give the reason.
 
+## Study design
+
+- **`research_design`** is the sheet's coarse class (lab RCT, field RCT, quasi-experiment,
+  observational); **`design_type`** is the identification design of the paper's main
+  with-versus-without-AI comparison, and **`experimental_design`** says whether the same
+  people (`within_person`) or different people (`across_person`) did the work with and
+  without AI. All three are coded once per paper. A paper whose tasks differ in design
+  takes the design of its main comparison; the other designs are noted in the tasks'
+  `task_notes`, and their result rows carry their own `contrast_type` and `estimand_type`.
+- **`unit_of_analysis`** is the unit the main estimates are computed on, usually the
+  individual in an experiment.
+- **`sample_size`** is the number of human subjects in the analytic sample across the
+  paper's tasks; `n_arm` and `n` give the arm- and row-level counts.
+- **`period_start`** and **`period_end`** are the years the data cover (the year of the
+  experiment for a lab study).
+- **`data_source`**: experimental_data = outcomes measured in the study's own experiment;
+  job_postings = vacancy or posting data; worker_household_survey = a survey of workers or
+  households; firm_survey = a survey of firms; public_admin_data = registers and statistics
+  of a public body; private_admin_data = a firm's internal records (payroll, tickets, logs);
+  ai_usage_data = logs of AI use from a provider; online_cvs = résumé or profile data;
+  online_platform_data = activity on a platform (GitHub, Stack Overflow); online_freelancing_data
+  = freelancing marketplaces; any other source is typed as the paper's own term.
+- **`preregistered`**, **`incentivized`**, **`vendor_affiliated`** are read from what the
+  paper states (a registration, the payment scheme, the author affiliations and funding);
+  `not_stated` when it does not say. Performance incentives means pay, a grade or an
+  advancement that depended on how well the task was done, not a flat fee for taking part.
+- **`focus_topic`** and **`focus_dimension`** are what the paper's findings speak to, not
+  what it mentions.
+- **`same_study_as`** names the record id of another included paper that reports the same
+  experiment or data (a working paper and its published version; two papers on one
+  rollout), so that the analysis counts the study once. The earlier paper points to the
+  later one, or the one the authors call the main one.
+
 ## Tasks
 
 - **One task per distinct work × distinct sample.** Variants of the material (different
@@ -50,11 +86,6 @@ study fields that can be read, leave the tasks empty, and give the reason.
 - **`iwa`** lists up to three O*NET intermediate work activities, most central first, chosen
   from the list given; an id outside the list is rejected in code. Choose from the activity
   the output demands, as for the task label.
-- **`design_type`** is the identification design of this task's with-versus-without-AI
-  comparison; `experimental_design` says whether the same people (`within_person`) or
-  different people (`across_person`) did the work with and without AI. A paper with several
-  designs gets one task per design when the samples differ, otherwise one task whose
-  result rows carry different `contrast_type`s.
 - **The four complexity fields** describe; they never score. Write what a person had to
   know, how a solver would find the route, how the parts of the work hang together and what
   feedback came during the work, and what had to be found or brought beyond the
@@ -62,47 +93,85 @@ study fields that can be read, leave the tasks empty, and give the reason.
 
 ## Arms
 
-- **Every task with a no-AI condition has exactly one baseline arm**, `arm_id = C`,
-  `is_baseline = true`, `ai_role = none`, `ai_model = null`. In a within-person design the
-  baseline is the no-AI condition of the same people; in a pre/post design it is the period
-  before access; in a staggered rollout it is the not-yet-treated state.
+- **Every task has exactly one reference arm** (`is_baseline = true`, `arm_id = C`), the arm
+  the others are compared with, unless `control_type = none` (a single arm, nothing to
+  compare with). **`control_type`** says what the reference arm is, and is set on the
+  reference arm only:
+  - `no_ai_concurrent`: a concurrent group or condition doing the task without the AI,
+    drawn from the same pool, randomized or assigned (`design_type` says which). In a
+    within-person design it is the no-AI condition of the same people.
+  - `no_ai_prior`: the same people or units before access: a pre-period, an own baseline,
+    the not-yet-treated state of a staggered rollout.
+  - `placebo_tool`: the comparison condition got a non-AI aid instead: a search engine,
+    documentation, templates, a checklist, non-generative software.
+  - `other_ai`: a different AI system or configuration is the comparison (an older model,
+    no retrieval, a different prompt or interface, a non-agentic version); every arm uses AI.
+  - `expert_benchmark`: unassisted experts or incumbents whose performance is the reference
+    for AI-assisted others; a different population, not an assigned condition.
+  - `ai_alone`: the AI's own output with no human, recorded as an arm only when the paper's
+    contrast is against it; its `n_arm` is null.
+  - `external_norm`: a published norm, a historical rate or a market benchmark; no
+    participants.
+  - Anything else is typed as the paper's own term.
+- A no-AI reference arm (`no_ai_concurrent`, `no_ai_prior`, `placebo_tool`) has `ai_role =
+  none`, `ai_model = null`, `is_agentic = null`, `ai_measure = null`. A reference arm that is
+  another AI or the AI alone is coded like a treatment arm in the AI stage.
 - **One treatment arm per AI condition**, `T1`, `T2`, … in the paper's order: a second tool,
   a second model, a variant with a feature or prompt changed, a higher dose, each is its own
   arm. The paper's own name goes in `arm_label`.
+- **Each arm has its sample**: `sample_population` in the paper's words, its
+  `sample_population_type`, `sample_expertise`, `sample_representativeness`, `countries`
+  and `n_arm`. In a randomized split the sample fields are the same for every arm: code
+  them on the reference arm and copy them to the others. In a comparison across populations
+  (unassisted experts against assisted novices, adopters against non-adopters, two firms)
+  each arm describes its own people. When the paper's tasks share their arms, the arms are
+  coded once and copied to the other tasks.
+- **Novices and experts.** Heterogeneity of the AI effect by experience within one condition
+  is a `subgroup` of the result rows, not an arm. Novices with the AI compared with experts
+  without it is a reference arm of type `expert_benchmark`.
 - **Subgroups are not arms.** Juniors and seniors in the same condition are one arm; their
   separate estimates are result rows with a `subgroup`. Measurement occasions are not arms;
   they are `horizon`s.
-- **AI-vs-AI contrasts** keep both arms and set `vs_arm` on the result row to the arm
-  compared against; `contrast_type` says which kind of contrast it is.
 - **`n_arm`** counts the people who did this task in this arm, as stated for the analysis
-  sample; null when the paper gives only a total. In a staggered rollout the baseline arm's
+  sample; null when the paper gives only a total. In a staggered rollout the reference arm's
   `n_arm` is the never-treated people when stated, else null, and the treatment arm's the
   people ever treated; the total goes in `sample_size`.
-- A task with no no-AI condition anywhere (every arm uses AI) has no baseline arm; its
-  rows are `ai_vs_ai` or `ai_variant` contrasts, and `meets_criteria` depends on whether
-  another task of the paper has one.
+- **AI-vs-AI designs.** When every arm uses AI, the comparison arm the paper measures
+  against is the reference arm with `control_type = other_ai`; the rows are `ai_vs_ai` or
+  `ai_variant` contrasts, and `meets_criteria` depends on whether another task of the paper
+  has a no-AI comparison.
 - **Reversed designs.** When the AI does the task in place of the worker and nobody prompts
   or supervises it while the work is delivered (a chatbot counselling patients before a
   scan, an AI answering support tickets on its own), the treatment arm is `ai_role =
-  ai_only`, the baseline arm is the worker doing the same task without the tool, and `who`
+  ai_only`, the reference arm is the worker doing the same task without the tool, and `who`
   names the worker the AI replaces. The outcomes are then usually measured on the people
-  the work is for: the sample fields describe them (`sample_population_type =
-  recipients`, `sample_size` their number), the task's `soc_major_group` is still the
+  the work is for: the arms' sample fields describe them (`sample_population_type =
+  recipients`, `n_arm` their number), the task's `soc_major_group` is still the
   occupation the work belongs to, and every result row says on whom it is measured
   (`measured_on`, below). The worker's own time or throughput in such a design is measured
   on the worker.
 
+## AI as treatment
+
+- **`ai_model`** is the exact system with its version and access route, as the paper
+  states it; **`ai_role`** how it took part in the work; **`is_agentic`** whether it acted
+  on its own across files and software; **`ai_measure`** how AI enters the study for this
+  arm: `experimental_access` when the study gives or withholds the tool, `exposure`,
+  `adoption` and `observed_usage` for designs that measure AI in the field. All four are
+  coded per treatment arm; a no-AI reference arm takes `none` for the role and null for the
+  rest.
+
 ## Result rows
 
-- **One row per arm × measure × subgroup × horizon**, for every arm including the baseline.
-  A baseline row carries `n`, `mean`, `sd` and null effect fields. In a pre/post, rollout or
-  difference-in-differences design the level the paper reports (a "DV mean", the
-  pre-treatment or control-period mean) is the baseline row's `mean`; the treatment row
-  carries the estimated effect and its own `mean` only when the paper prints a treated-arm
-  level. A treatment row carries
-  the arm's `n`, `mean`, `sd` when printed and the effect against `vs_arm` with its
-  uncertainty. A sentence reporting two measures gives two rows; a table column per measure
-  gives one row per arm; a figure gives a row only for a number the text or the figure states.
+- **One row per arm × measure × subgroup × horizon**, for every arm including the reference
+  arm. A reference-arm row carries `n`, `mean`, `sd` and null effect fields. In a pre/post,
+  rollout or difference-in-differences design the level the paper reports (a "DV mean", the
+  pre-treatment or control-period mean) is the reference-arm row's `mean`; the treatment
+  row carries the estimated effect and its own `mean` only when the paper prints a
+  treated-arm level. A treatment row carries the arm's `n`, `mean`, `sd` when printed and
+  the effect against `vs_arm` with its uncertainty. A sentence reporting two measures gives
+  two rows; a table column per measure gives one row per arm; a figure gives a row only for
+  a number the text or the figure states.
 - **Every outcome the paper measures with a with-versus-without-AI contrast is a row**,
   whatever its kind: the work's performance, what people did (use of the tool, reliance on
   its suggestions, take-up of the assigned condition, time allocation), what they reported
@@ -112,7 +181,8 @@ study fields that can be read, leave the tasks empty, and give the reason.
   participants filled in about their own performance is `subjective`, whatever the paper
   calls it; a grader's score, a timer, a count of correct answers or of units produced is
   `performance`; a post-test taken without the AI is `learning`. The row's `measure` keeps
-  the paper's name and adds the unit; `finding_type` gives the finer kind.
+  the paper's name, `measure_unit` its unit or scale as printed ("minutes", "1-7 scale",
+  "percent correct"); `finding_type` gives the finer kind.
 - **On whom the measure is taken** (`measured_on`): the worker (time, throughput, errors,
   tool use, self-reports), the output (graded by others or against a key) or the recipient
   of the work (a patient's rating of a consultation, a customer's sentiment). A recipient's
@@ -124,13 +194,25 @@ study fields that can be read, leave the tasks empty, and give the reason.
   rate, as the paper prints it. A median's interquartile range goes in `result_notes` and
   `sd` stays null; a proportion is copied as printed, never converted.
 - **Not a row:** balance checks, manipulation checks, covariate coefficients, the AI's own
-  score with no human using it, descriptive statistics of the sample, and intermediate
-  statistics of an estimator (first stages, fixed effects).
+  score with no human using it (unless the paper's contrast is against it, see `ai_alone`),
+  descriptive statistics of the sample, and intermediate statistics of an estimator (first
+  stages, fixed effects).
 - **`subgroup`** is `full sample` unless the row is for a subset; the split variable and the
   level go in the text ("bottom half of baseline ability"). An interaction coefficient
   comparing two subgroups' effects is a row of its own with `contrast_type = interaction`.
 - **`horizon`** is the time of measurement relative to access ("same session", "8 weeks
   after rollout"); null for a single cross-section.
+- **`contrast_type`** follows what the row is compared with: against a no-AI reference arm
+  `ai_vs_no_ai` (or `pre_vs_post` for the same units before and after); against another AI
+  arm `ai_vs_ai`, `ai_variant` or `dose`; against an expert benchmark or an external norm
+  `vs_benchmark`; against the AI alone `human_ai_vs_ai`; `interaction` and `association`
+  are the row's own kind whatever the reference arm.
+- **`estimand_type`** says which effect a treatment row estimates: `itt` by assigned
+  condition whether or not the tool was used (the default in a randomized design when the
+  paper does not say otherwise); `tot` for the effect on those who used it, instrumented by
+  assignment (LATE, TOT); `per_protocol` for users or compliers only by actual use;
+  `not_applicable` when nothing was assigned (an observational association, a descriptive
+  comparison).
 - **Different contrasts are different rows:** intent-to-treat and treatment-on-the-treated,
   a second specification with controls, a different estimator. They share `measure`,
   `subgroup` and `horizon`, and `is_main` picks one of them.
@@ -145,31 +227,17 @@ study fields that can be read, leave the tasks empty, and give the reason.
   `estimated = true` and the arithmetic in `result_notes`. A value read from a figure has
   `estimated = true`.
 - **`n` counts people** (or firms, teams: the unit of analysis), never observations, tasks
-  or rounds; the observation count goes in `result_notes` when it differs.
+  or rounds. **`n_obs`** is the number of observations behind the estimate when it differs
+  from `n` (tasks × participants, person-weeks, tickets), as the table prints it; null when
+  equal to `n` or not stated. **`cluster_level`** is what the standard errors are
+  clustered on, as stated; null if not clustered or not said.
+- **`p_value`** is the number as printed; when the paper prints only an inequality or stars,
+  `p_value` is null and **`p_reported`** holds what is printed ("<0.01", "***") with the
+  star convention in `result_notes` when the table states it.
 - **`direction`** says which side of the measure is better: `up` for quality, output,
   accuracy; `down` for time, errors, cost; `neutral` for a quantity without a better side.
 - **`source`** names the table and column, the figure, or the page of the text the row
   comes from.
-
-## Study variables
-
-- **`data_source`**: experimental_data = outcomes measured in the study's own experiment;
-  job_postings = vacancy or posting data; worker_household_survey = a survey of workers or
-  households; firm_survey = a survey of firms; public_admin_data = registers and statistics
-  of a public body; private_admin_data = a firm's internal records (payroll, tickets, logs);
-  ai_usage_data = logs of AI use from a provider; online_cvs = résumé or profile data;
-  online_platform_data = activity on a platform (GitHub, Stack Overflow); online_freelancing_data
-  = freelancing marketplaces; other with the term.
-- **`ai_measure`**: experimental_access when the study gives or withholds the tool;
-  exposure, adoption and observed_usage for labour-market designs.
-- **`unit_of_analysis`** is the unit the main estimates are computed on, usually the
-  individual in an experiment.
-- **`sample_size`** is the number of human subjects in the analytic sample across the
-  paper's tasks; `n_arm` and `n` give the task- and row-level counts.
-- **`countries`** are where the subjects or the data are from; `period_start` and
-  `period_end` the years the data cover (the year of the experiment for a lab study).
-- **`focus_topic`** and **`focus_dimension`** are what the paper's findings speak to, not
-  what it mentions.
 
 ## Open categories
 
@@ -186,8 +254,8 @@ appears, one contiguous span of 10 to 60 words from a single page, with that pag
 translate or join passages with ellipses. A table cell is quoted as the row of the table it
 sits in, as the text layer prints it. The number in a numeric field must appear in its quote.
 A result row has two quotes: one for its arm statistics (`n`, `mean`, `sd`) and one for its
-effect (`effect_reported`, `effect_value`, `se`, `ci_low`, `ci_high`, `p_value`); when a
-value has no printed source, the field is null, never guessed.
+effect (`effect_reported`, `effect_value`, `se`, `ci_low`, `ci_high`, `p_value`, `p_reported`,
+`n_obs`); when a value has no printed source, the field is null, never guessed.
 
 ## Confidence
 

@@ -1,11 +1,11 @@
 {
   "format": 2,
   "id": "genai-work-extraction",
-  "version": 7,
+  "version": 8,
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 12f950d57e; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema f2a6694980; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -59,7 +59,7 @@
         "name": "research_design",
         "type": "enum",
         "label": "Research design",
-        "help": "the paper's identification strategy, at the level of the study; the task-level design_type gives the detail",
+        "help": "the paper's identification strategy, in the sheet's four classes; design_type gives the detail",
         "options": [
           {
             "value": "lab_rct",
@@ -82,28 +82,110 @@
         "confidence": "design"
       },
       {
-        "name": "ai_measure",
+        "name": "design_type",
         "type": "enum",
-        "label": "How AI enters",
-        "help": "how the paper measures AI: given to participants, an exposure index, adoption by firms or workers, or observed usage",
+        "label": "Design type",
+        "help": "the identification design of the paper's main with-versus-without-AI comparison; when the paper's tasks differ in design, the main comparison's, the others noted in task_notes",
         "options": [
           {
-            "value": "exposure",
-            "label": "exposure"
+            "value": "randomized_between",
+            "label": "randomized, between subjects"
           },
           {
-            "value": "adoption",
-            "label": "adoption"
+            "value": "randomized_within",
+            "label": "randomized, within subjects"
           },
           {
-            "value": "observed_usage",
-            "label": "observed usage"
+            "value": "pre_post_single_group",
+            "label": "pre/post, one group"
           },
           {
-            "value": "experimental_access",
-            "label": "experimental access"
+            "value": "staggered_rollout_did",
+            "label": "staggered rollout / difference-in-differences"
+          },
+          {
+            "value": "natural_experiment",
+            "label": "natural experiment"
+          },
+          {
+            "value": "regression_discontinuity",
+            "label": "regression discontinuity"
+          },
+          {
+            "value": "instrumental_variable",
+            "label": "instrumental variable"
+          },
+          {
+            "value": "observational_comparison",
+            "label": "observational comparison"
+          },
+          {
+            "value": "none",
+            "label": "none"
+          },
+          {
+            "value": "other",
+            "label": "other"
           }
         ],
+        "allow_other": true,
+        "evidence": "value",
+        "confidence": "design"
+      },
+      {
+        "name": "experimental_design",
+        "type": "enum",
+        "label": "Experimental design",
+        "help": "whether the same people did the work with and without AI or different people did",
+        "options": [
+          {
+            "value": "within_person",
+            "label": "within person"
+          },
+          {
+            "value": "across_person",
+            "label": "across person"
+          },
+          {
+            "value": "not_applicable",
+            "label": "not applicable"
+          }
+        ],
+        "evidence": "value",
+        "confidence": "design"
+      },
+      {
+        "name": "unit_of_analysis",
+        "type": "enum",
+        "label": "Unit of analysis",
+        "help": "the unit the main estimates are computed on",
+        "options": [
+          {
+            "value": "individual",
+            "label": "individual"
+          },
+          {
+            "value": "team",
+            "label": "team"
+          },
+          {
+            "value": "firm",
+            "label": "firm"
+          },
+          {
+            "value": "occupation",
+            "label": "occupation"
+          },
+          {
+            "value": "region_or_country",
+            "label": "region or country"
+          },
+          {
+            "value": "other",
+            "label": "other"
+          }
+        ],
+        "allow_other": true,
         "evidence": "value",
         "confidence": "design"
       },
@@ -152,164 +234,11 @@
           {
             "value": "online_freelancing_data",
             "label": "online freelancing data"
-          },
-          {
-            "value": "other",
-            "label": "other"
-          }
-        ],
-        "evidence": "value",
-        "confidence": "design"
-      },
-      {
-        "name": "unit_of_analysis",
-        "type": "enum",
-        "label": "Unit of analysis",
-        "help": "the unit the main estimates are computed on",
-        "options": [
-          {
-            "value": "individual",
-            "label": "individual"
-          },
-          {
-            "value": "team",
-            "label": "team"
-          },
-          {
-            "value": "firm",
-            "label": "firm"
-          },
-          {
-            "value": "occupation",
-            "label": "occupation"
-          },
-          {
-            "value": "region_or_country",
-            "label": "region or country"
-          },
-          {
-            "value": "other",
-            "label": "other"
           }
         ],
         "allow_other": true,
         "evidence": "value",
         "confidence": "design"
-      },
-      {
-        "name": "sample_population",
-        "type": "string",
-        "label": "Sample population",
-        "help": "who the subjects are, in the paper's own words: 'BCG consultants', 'third-year law students', 'customer support agents of a Fortune 500 firm'",
-        "evidence": "value",
-        "confidence": "sample"
-      },
-      {
-        "name": "sample_population_type",
-        "type": "enum",
-        "label": "Population type",
-        "help": "the kind of people the outcomes are measured on",
-        "options": [
-          {
-            "value": "students",
-            "label": "students"
-          },
-          {
-            "value": "crowdworkers_online_panel",
-            "label": "crowdworkers/online panel"
-          },
-          {
-            "value": "general_population",
-            "label": "general population"
-          },
-          {
-            "value": "professionals_in_domain",
-            "label": "Professionals, in-domain"
-          },
-          {
-            "value": "professionals_out_of_domain",
-            "label": "Professionals, out-of-domain"
-          },
-          {
-            "value": "recipients",
-            "label": "recipients of the work"
-          },
-          {
-            "value": "other",
-            "label": "Other"
-          }
-        ],
-        "allow_other": true,
-        "evidence": "value",
-        "confidence": "sample"
-      },
-      {
-        "name": "sample_expertise",
-        "type": "enum",
-        "label": "Expertise",
-        "help": "the subjects' training and experience in the task domain",
-        "options": [
-          {
-            "value": "novice",
-            "label": "Novice"
-          },
-          {
-            "value": "intermediate",
-            "label": "Intermediate"
-          },
-          {
-            "value": "expert",
-            "label": "Expert"
-          },
-          {
-            "value": "mixed",
-            "label": "Mixed"
-          },
-          {
-            "value": "not_applicable",
-            "label": "Not applicable"
-          }
-        ],
-        "evidence": "value",
-        "confidence": "sample"
-      },
-      {
-        "name": "sample_size",
-        "type": "integer",
-        "label": "Sample size",
-        "help": "number of human subjects in the analytic sample (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
-        "evidence": "value",
-        "confidence": "sample"
-      },
-      {
-        "name": "sample_representativeness",
-        "type": "enum",
-        "label": "Representativeness",
-        "help": "how the sample relates to a population",
-        "options": [
-          {
-            "value": "population_wide",
-            "label": "Population-wide"
-          },
-          {
-            "value": "representative_sample",
-            "label": "representative sample"
-          },
-          {
-            "value": "non_representative_sample",
-            "label": "non-representative sample"
-          }
-        ],
-        "evidence": "value",
-        "confidence": "sample"
-      },
-      {
-        "name": "countries",
-        "type": "list",
-        "label": "Countries",
-        "help": "where the DATA or the subjects come from, not the authors; 'online, unspecified' when the paper does not say",
-        "evidence": "value",
-        "confidence": "sample"
       },
       {
         "name": "period_start",
@@ -324,6 +253,80 @@
         "label": "Data period end",
         "help": "last year of the data; null if not stated",
         "evidence": "value"
+      },
+      {
+        "name": "sample_size",
+        "type": "integer",
+        "label": "Sample size",
+        "help": "number of human subjects in the analytic sample across the paper's tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
+        "evidence": "value",
+        "confidence": "design"
+      },
+      {
+        "name": "preregistered",
+        "type": "enum",
+        "label": "Preregistered",
+        "help": "whether the study was preregistered (a registry, an analysis plan) as the paper states it",
+        "options": [
+          {
+            "value": "yes",
+            "label": "yes"
+          },
+          {
+            "value": "no",
+            "label": "no"
+          },
+          {
+            "value": "not_stated",
+            "label": "not stated"
+          }
+        ],
+        "evidence": "value",
+        "confidence": "design"
+      },
+      {
+        "name": "incentivized",
+        "type": "enum",
+        "label": "Performance incentives",
+        "help": "whether participants' pay, grade or advancement depended on their performance in the task (performance pay, a bonus, a graded assignment), not merely on taking part",
+        "options": [
+          {
+            "value": "yes",
+            "label": "yes"
+          },
+          {
+            "value": "no",
+            "label": "no"
+          },
+          {
+            "value": "not_stated",
+            "label": "not stated"
+          }
+        ],
+        "evidence": "value",
+        "confidence": "design"
+      },
+      {
+        "name": "vendor_affiliated",
+        "type": "enum",
+        "label": "Vendor affiliated",
+        "help": "whether an author is affiliated with, or the study was funded or run by, the provider of the AI tool studied (the firm that makes or sells it)",
+        "options": [
+          {
+            "value": "yes",
+            "label": "yes"
+          },
+          {
+            "value": "no",
+            "label": "no"
+          },
+          {
+            "value": "not_stated",
+            "label": "not stated"
+          }
+        ],
+        "evidence": "value",
+        "confidence": "design"
       },
       {
         "name": "focus_topic",
@@ -346,12 +349,9 @@
           {
             "value": "entry_level",
             "label": "entry_level"
-          },
-          {
-            "value": "other",
-            "label": "other"
           }
         ],
+        "allow_other": true,
         "evidence": "none"
       },
       {
@@ -369,6 +369,13 @@
             "label": "supply"
           }
         ],
+        "evidence": "none"
+      },
+      {
+        "name": "same_study_as",
+        "type": "string",
+        "label": "Same study as",
+        "help": "the record id of another included paper that reports the same experiment or data (a working paper and its published version, two papers on one rollout), so the analysis counts the study once; null otherwise",
         "evidence": "none"
       },
       {
@@ -390,13 +397,6 @@
             "label": "predatory journal"
           }
         ],
-        "evidence": "none"
-      },
-      {
-        "name": "study_notes",
-        "type": "text",
-        "label": "Study notes",
-        "help": "anything a coder must know about the paper as a whole: several studies, exclusions, discrepancies between text and tables",
         "evidence": "none"
       },
       {
@@ -425,13 +425,67 @@
           }
         ],
         "evidence": "row"
+      },
+      {
+        "name": "study_notes",
+        "type": "text",
+        "label": "Study notes",
+        "help": "anything a coder must know about the paper as a whole: several studies, exclusions, discrepancies between text and tables",
+        "evidence": "none"
+      },
+      {
+        "name": "evidence_items",
+        "type": "table",
+        "label": "Evidence items",
+        "help": "the numbered passages and tables the reader took from the methods and results, one row each in the order they appear; bears_on names the fields the reader thought the item supports",
+        "columns": [
+          {
+            "name": "n",
+            "type": "integer",
+            "label": "No.",
+            "required": true
+          },
+          {
+            "name": "page",
+            "type": "integer",
+            "label": "Page"
+          },
+          {
+            "name": "kind",
+            "type": "enum",
+            "label": "Kind",
+            "options": [
+              "passage",
+              "table"
+            ],
+            "required": true
+          },
+          {
+            "name": "text",
+            "type": "text",
+            "label": "Text",
+            "help": "the passage verbatim; for a table its caption and rows as markdown",
+            "verbatim": true
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "label": "Note"
+          },
+          {
+            "name": "bears_on",
+            "type": "list",
+            "label": "Bears on"
+          }
+        ],
+        "evidence": "none"
       }
     ]
   },
   "entries": {
     "key": "tasks",
     "label": "Tasks",
-    "help": "one per distinct task the participants performed, with its arms (the no-AI baseline included) and its result rows",
+    "help": "one per distinct task the participants performed, with its arms (the reference arm included) and its result rows",
     "cardinality": "many",
     "id_field": "task_id",
     "title": "{task_id} · {task_name}",
@@ -711,79 +765,6 @@
         "confidence": "task"
       },
       {
-        "name": "experimental_design",
-        "type": "enum",
-        "label": "Experimental design",
-        "help": "whether the same people do the task with and without AI or different people do",
-        "options": [
-          {
-            "value": "within_person",
-            "label": "within person"
-          },
-          {
-            "value": "across_person",
-            "label": "across person"
-          },
-          {
-            "value": "not_applicable",
-            "label": "not applicable"
-          }
-        ],
-        "evidence": "value",
-        "confidence": "task"
-      },
-      {
-        "name": "design_type",
-        "type": "enum",
-        "label": "Design type",
-        "help": "the identification design of this task's comparison",
-        "options": [
-          {
-            "value": "randomized_between",
-            "label": "randomized, between subjects"
-          },
-          {
-            "value": "randomized_within",
-            "label": "randomized, within subjects"
-          },
-          {
-            "value": "pre_post_single_group",
-            "label": "pre/post, one group"
-          },
-          {
-            "value": "staggered_rollout_did",
-            "label": "staggered rollout / difference-in-differences"
-          },
-          {
-            "value": "natural_experiment",
-            "label": "natural experiment"
-          },
-          {
-            "value": "regression_discontinuity",
-            "label": "regression discontinuity"
-          },
-          {
-            "value": "instrumental_variable",
-            "label": "instrumental variable"
-          },
-          {
-            "value": "observational_comparison",
-            "label": "observational comparison"
-          },
-          {
-            "value": "none",
-            "label": "none"
-          },
-          {
-            "value": "other",
-            "label": "other"
-          }
-        ],
-        "allow_other": true,
-        "evidence": "value",
-        "confidence": "task"
-      },
-      {
         "name": "task_description",
         "type": "text",
         "label": "What participants did",
@@ -858,14 +839,7 @@
         "name": "task_notes",
         "type": "text",
         "label": "Task notes",
-        "help": "anything a coder must know: exclusions, how arms map to the paper's conditions, discrepancies",
-        "evidence": "none"
-      },
-      {
-        "name": "evidence_items",
-        "type": "text",
-        "label": "Evidence items",
-        "help": "the numbered passages and tables the reader took from the methods and results, which every value of this record cites; tables as rendered tables",
+        "help": "anything a coder must know: exclusions, how arms map to the paper's conditions, a design that differs from the study's design_type, discrepancies",
         "evidence": "none"
       },
       {
@@ -965,7 +939,7 @@
       {
         "key": "arms",
         "label": "Arms",
-        "help": "one per condition of the task, the baseline first",
+        "help": "one per condition of the task, the reference arm first",
         "title": "{arm_id} · {arm_label}",
         "evidence": "row",
         "fields": [
@@ -973,7 +947,7 @@
             "name": "arm_id",
             "type": "string",
             "label": "Arm id",
-            "help": "C for the no-AI baseline, T1, T2, ... for the treatment arms of this task, in the paper's order",
+            "help": "C for the reference arm, T1, T2, ... for the treatment arms of this task, in the paper's order",
             "evidence": "row"
           },
           {
@@ -986,15 +960,192 @@
           {
             "name": "is_baseline",
             "type": "boolean",
-            "label": "Baseline",
-            "help": "true for the one arm of the task in which participants did the work without the AI (or before getting it)",
+            "label": "Reference arm",
+            "help": "true for the one arm of the task the others are compared with: usually the people doing the work without the AI, or before getting it; control_type says what the comparison is",
             "evidence": "row"
+          },
+          {
+            "name": "control_type",
+            "type": "enum",
+            "label": "Control type",
+            "help": "what the reference arm is, on the reference arm only (null on the treatment arms)",
+            "options": [
+              {
+                "value": "no_ai_concurrent",
+                "label": "no AI, concurrent group"
+              },
+              {
+                "value": "no_ai_prior",
+                "label": "no AI, the same units before"
+              },
+              {
+                "value": "placebo_tool",
+                "label": "another, non-AI tool"
+              },
+              {
+                "value": "other_ai",
+                "label": "another AI"
+              },
+              {
+                "value": "expert_benchmark",
+                "label": "expert benchmark"
+              },
+              {
+                "value": "ai_alone",
+                "label": "the AI alone"
+              },
+              {
+                "value": "external_norm",
+                "label": "external norm"
+              },
+              {
+                "value": "none",
+                "label": "none"
+              },
+              {
+                "value": "other",
+                "label": "other"
+              }
+            ],
+            "allow_other": true,
+            "evidence": "value",
+            "confidence": "arm"
+          },
+          {
+            "name": "sample_population",
+            "type": "string",
+            "label": "Sample population",
+            "help": "who the people in this arm are, in the paper's own words: 'BCG consultants', 'third-year law students', 'customer support agents of a Fortune 500 firm'",
+            "evidence": "value",
+            "confidence": "arm"
+          },
+          {
+            "name": "sample_population_type",
+            "type": "enum",
+            "label": "Population type",
+            "help": "the kind of people the outcomes are measured on",
+            "options": [
+              {
+                "value": "students",
+                "label": "students"
+              },
+              {
+                "value": "crowdworkers_online_panel",
+                "label": "crowdworkers/online panel"
+              },
+              {
+                "value": "general_population",
+                "label": "general population"
+              },
+              {
+                "value": "professionals_in_domain",
+                "label": "Professionals, in-domain"
+              },
+              {
+                "value": "professionals_out_of_domain",
+                "label": "Professionals, out-of-domain"
+              },
+              {
+                "value": "recipients",
+                "label": "recipients of the work"
+              },
+              {
+                "value": "other",
+                "label": "Other"
+              }
+            ],
+            "allow_other": true,
+            "evidence": "value",
+            "confidence": "arm"
+          },
+          {
+            "name": "sample_expertise",
+            "type": "enum",
+            "label": "Expertise",
+            "help": "the arm's training and experience in the task domain",
+            "options": [
+              {
+                "value": "novice",
+                "label": "Novice"
+              },
+              {
+                "value": "intermediate",
+                "label": "Intermediate"
+              },
+              {
+                "value": "expert",
+                "label": "Expert"
+              },
+              {
+                "value": "mixed",
+                "label": "Mixed"
+              },
+              {
+                "value": "not_applicable",
+                "label": "Not applicable"
+              }
+            ],
+            "evidence": "value",
+            "confidence": "arm"
+          },
+          {
+            "name": "sample_representativeness",
+            "type": "enum",
+            "label": "Representativeness",
+            "help": "how the arm's sample relates to a population",
+            "options": [
+              {
+                "value": "population_wide",
+                "label": "Population-wide"
+              },
+              {
+                "value": "representative_sample",
+                "label": "representative sample"
+              },
+              {
+                "value": "non_representative_sample",
+                "label": "non-representative sample"
+              }
+            ],
+            "evidence": "value",
+            "confidence": "arm"
+          },
+          {
+            "name": "countries",
+            "type": "list",
+            "label": "Countries",
+            "help": "where the arm's people or data come from, not the authors; 'online, unspecified' when the paper does not say",
+            "evidence": "value",
+            "confidence": "arm"
+          },
+          {
+            "name": "n_arm",
+            "type": "integer",
+            "label": "People in the arm",
+            "help": "human subjects who did this task in this arm; null if not stated",
+            "evidence": "value",
+            "confidence": "arm"
+          },
+          {
+            "name": "arm_description",
+            "type": "text",
+            "label": "What this arm got",
+            "help": "tool, access, training, prompts, restrictions: what made this condition what it was",
+            "evidence": "value",
+            "confidence": "arm"
+          },
+          {
+            "name": "arm_notes",
+            "type": "text",
+            "label": "Arm notes",
+            "help": "anything a coder must know about the arm",
+            "evidence": "none"
           },
           {
             "name": "ai_model",
             "type": "string",
             "label": "AI model",
-            "help": "the exact system this arm used, with version and access route ('GPT-4 via ChatGPT Plus', 'GitHub Copilot', 'Claude Sonnet 4'); null for the baseline or if not stated",
+            "help": "the exact system this arm used, with version and access route ('GPT-4 via ChatGPT Plus', 'GitHub Copilot', 'Claude Sonnet 4'); null for a no-AI reference arm or if not stated",
             "evidence": "value",
             "confidence": "arm"
           },
@@ -1002,7 +1153,7 @@
             "name": "ai_role",
             "type": "enum",
             "label": "AI role",
-            "help": "how the AI took part in the work in this arm; none for the baseline",
+            "help": "how the AI took part in the work in this arm; none for a no-AI reference arm",
             "options": [
               {
                 "value": "open_ended_assistance",
@@ -1041,39 +1192,42 @@
             "name": "is_agentic",
             "type": "boolean",
             "label": "Agentic tool",
-            "help": "whether the tool worked on its own across files and software; null for the baseline",
+            "help": "whether the tool worked on its own across files and software; null for a no-AI reference arm",
             "evidence": "value",
             "confidence": "arm"
           },
           {
-            "name": "n_arm",
-            "type": "integer",
-            "label": "People in the arm",
-            "help": "human subjects who did this task in this arm; null if not stated",
+            "name": "ai_measure",
+            "type": "enum",
+            "label": "How AI enters",
+            "help": "how AI enters the study for this arm: given or withheld by the experimenters, an exposure index, adoption by firms or workers, or observed usage; null for a no-AI reference arm",
+            "options": [
+              {
+                "value": "exposure",
+                "label": "exposure"
+              },
+              {
+                "value": "adoption",
+                "label": "adoption"
+              },
+              {
+                "value": "observed_usage",
+                "label": "observed usage"
+              },
+              {
+                "value": "experimental_access",
+                "label": "experimental access"
+              }
+            ],
             "evidence": "value",
             "confidence": "arm"
-          },
-          {
-            "name": "arm_description",
-            "type": "text",
-            "label": "What this arm got",
-            "help": "tool, access, training, prompts, restrictions: what made this condition what it was",
-            "evidence": "value",
-            "confidence": "arm"
-          },
-          {
-            "name": "arm_notes",
-            "type": "text",
-            "label": "Arm notes",
-            "help": "anything a coder must know about the arm",
-            "evidence": "none"
           }
         ]
       },
       {
         "key": "results",
         "label": "Results",
-        "help": "one row per arm × measure × subgroup × horizon; baseline rows carry n, mean, sd only",
+        "help": "one row per arm × measure × subgroup × horizon; reference-arm rows carry n, mean, sd only",
         "evidence": "row",
         "fields": [
           {
@@ -1087,16 +1241,23 @@
             "name": "vs_arm",
             "type": "string",
             "label": "Compared with",
-            "help": "the arm_id the effect is measured against, usually C; null on a baseline row, which carries only n, mean and sd",
+            "help": "the arm_id the effect is measured against, usually C; null on a reference-arm row, which carries only n, mean and sd",
             "evidence": "none"
           },
           {
             "name": "measure",
             "type": "string",
             "label": "Measure",
-            "help": "the outcome as the paper names it, with its unit when not obvious: 'time to complete (minutes)', 'quality grade (1-7)', 'tickets resolved per hour'",
+            "help": "the outcome as the paper names it: 'time to complete', 'quality grade', 'tickets resolved per hour'",
             "evidence": "row",
             "confidence": "results"
+          },
+          {
+            "name": "measure_unit",
+            "type": "string",
+            "label": "Unit",
+            "help": "the unit or scale of the measure as printed: 'minutes', '1-7 scale', 'percent correct', 'USD', 'count'; null when the paper gives none",
+            "evidence": "row"
           },
           {
             "name": "outcome_class",
@@ -1216,7 +1377,7 @@
             "name": "contrast_type",
             "type": "enum",
             "label": "Contrast type",
-            "help": "what the effect compares; null on a baseline row",
+            "help": "what the effect compares; null on a reference-arm row",
             "options": [
               {
                 "value": "ai_vs_no_ai",
@@ -1239,6 +1400,14 @@
                 "label": "dose"
               },
               {
+                "value": "vs_benchmark",
+                "label": "vs benchmark"
+              },
+              {
+                "value": "human_ai_vs_ai",
+                "label": "human+AI vs AI alone"
+              },
+              {
                 "value": "interaction",
                 "label": "interaction"
               },
@@ -1252,6 +1421,31 @@
               }
             ],
             "allow_other": true,
+            "evidence": "none"
+          },
+          {
+            "name": "estimand_type",
+            "type": "enum",
+            "label": "Estimand",
+            "help": "which effect the row estimates, by how people entered the comparison; null on a reference-arm row",
+            "options": [
+              {
+                "value": "itt",
+                "label": "intent to treat"
+              },
+              {
+                "value": "tot",
+                "label": "treatment on the treated"
+              },
+              {
+                "value": "per_protocol",
+                "label": "per protocol"
+              },
+              {
+                "value": "not_applicable",
+                "label": "not applicable"
+              }
+            ],
             "evidence": "none"
           },
           {
@@ -1332,6 +1526,20 @@
             "evidence": "value"
           },
           {
+            "name": "n_obs",
+            "type": "integer",
+            "label": "Observations",
+            "help": "the observations behind the estimate when they differ from the people (tasks x participants, person-weeks, tickets), as printed; null when equal to n or not stated",
+            "evidence": "value"
+          },
+          {
+            "name": "cluster_level",
+            "type": "string",
+            "label": "Clustered on",
+            "help": "what the standard errors are clustered on ('participant', 'team', 'branch'), as stated; null if not clustered or not stated",
+            "evidence": "none"
+          },
+          {
             "name": "mean",
             "type": "number",
             "label": "Mean",
@@ -1349,7 +1557,7 @@
             "name": "effect_reported",
             "type": "string",
             "label": "Effect as reported",
-            "help": "the number exactly as printed, with its sign and unit: '-40%', '+0.41 SD', '0.18 (0.05)'; null on a baseline row",
+            "help": "the number exactly as printed, with its sign and unit: '-40%', '+0.41 SD', '0.18 (0.05)'; null on a reference-arm row",
             "evidence": "value",
             "confidence": "results"
           },
@@ -1443,7 +1651,14 @@
             "name": "p_value",
             "type": "number",
             "label": "p",
-            "help": "as printed; null if only stars",
+            "help": "as a number, as printed; null if only stars or an inequality",
+            "evidence": "value"
+          },
+          {
+            "name": "p_reported",
+            "type": "string",
+            "label": "p as printed",
+            "help": "the significance exactly as printed when p_value cannot hold it: '<0.01', 'p = .03', '***' (with the note's star convention); null otherwise",
             "evidence": "value"
           },
           {
@@ -1490,19 +1705,13 @@
         "id": "design",
         "label": "Design",
         "scope": "paper",
-        "help": "scale, research design, how AI enters, data source, unit of analysis"
-      },
-      {
-        "id": "sample",
-        "label": "Sample",
-        "scope": "paper",
-        "help": "who the subjects are, their expertise, the sample size and representativeness, countries, period"
+        "help": "scale, research and identification design, data source, unit of analysis, sample size, period"
       },
       {
         "id": "task",
         "label": "Task",
         "scope": "entry",
-        "help": "what the task was, its category, occupation and work activities, its design"
+        "help": "what the task was, its category, occupation and work activities"
       },
       {
         "id": "complexity",
@@ -1514,7 +1723,7 @@
         "id": "arm",
         "label": "Arm",
         "scope": "child",
-        "help": "the conditions of the task: tool, role, size, what the arm got"
+        "help": "the conditions of the task: what the reference arm is, who the arm's people are, the tool and its role, what the arm got"
       },
       {
         "id": "results",
@@ -1552,8 +1761,6 @@
           "iwa",
           "task_structure",
           "task_embodiment",
-          "experimental_design",
-          "design_type",
           "task_description",
           "instructions_given",
           "who",
@@ -1580,7 +1787,6 @@
         "id": "evidence",
         "label": "Evidence",
         "fields": [
-          "evidence_items",
           "extra_evidence_used",
           "extra_evidence"
         ]

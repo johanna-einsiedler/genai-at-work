@@ -4,177 +4,163 @@
  "status": "done",
  "mode": "passages",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "4c6abc2de9",
- "passage_hash": "a398f1618d",
- "schema_hash": "12f950d57e",
+ "prompt_hash": "5648e3f631",
+ "passage_hash": "fb46510e20",
+ "schema_hash": "f2a6694980",
  "text_id": null,
- "extracted_at": "2026-10-26T22:19:40",
+ "extracted_at": "2026-10-27T00:44:37",
  "meets_criteria": true,
  "n_tasks": 1,
  "n_arms": 2,
- "n_results": 14,
- "quotes_total": 47,
+ "n_results": 18,
+ "quotes_total": 65,
  "quotes_failed": 0,
  "quotes_snapped": 0,
  "issues_fail": 0,
- "issues_warn": 10,
+ "issues_warn": 63,
  "low_confidence": 0,
  "human_review": false,
  "human_review_why": "",
  "title_match": 1.0,
  "usage": {
-  "input_tokens": 50094,
-  "output_tokens": 13504,
-  "thinking_tokens": 11239
+  "input_tokens": 87228,
+  "output_tokens": 26271,
+  "thinking_tokens": 22933
  },
- "runs": 2,
+ "runs": 3,
  "run_scores": [
-  0.903,
-  0.903
+  0.794,
+  0.843,
+  0.841
  ],
- "chosen_run": 1,
- "cells_disagree": 8,
- "cells_total": 269,
- "units_not_in_all_runs": 2,
- "evidence_items_md": "[1] (p. 11, passage, bears on sample_population, sample_population_type, countries) “Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.”\n  note: Describes the data firm, worker occupations, and their locations.\n\n[2] (p. 11, passage, bears on task_description, time_allotted, knowledge_education) “Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.”\n  note: Describes the task duration and knowledge required.\n\n[3] (p. 12, passage, bears on measure, graded_how) “Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction), which is calculated by randomly surveying customers after a chat and calculating the percentage of customers who would recommend an agent minus the percentage who would not.”\n  note: Defines the outcome measures.\n\n[4] (p. 12, passage, bears on ai_model, arm_description) “The AI system we study combines a recent version of GPT with additional ML algorithms specifically fine-tuned to focus on customer service interactions.”\n  note: Mentions the specific AI system used.\n\n[5] (p. 12, passage, bears on ai_role, arm_description) “Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.”\n  note: Explains how the AI tool is integrated into the task.\n\n[6] (p. 13, passage, bears on is_agentic, arm_description) “Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.”\n  note: Shows that humans have discretion, making the AI non-agentic.\n\n[7] (p. 13, passage, bears on research_design, design_type) “The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents”\n  note: Describes the roll-out process and experimental setup.\n\n[8] (p. 13, passage, bears on sample_size, n_arm) “In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.”\n  note: Provides sample size details.\n\n[9] (p. 14, passage, bears on measure) “Our primary measure of productivity is resolutions per hour (RPH), the number of chats a worker is able to successfully resolve per hour. We consider this measure to be the most effective summary of a worker’s productivity at the firm.”\n  note: Names the primary measure of productivity.\n\n[10] (p. 14, passage, bears on measure) “We measure these individually as, respectively, average handle time (AHT), chats per hour (CPH), and resolution rate (RR). In addition, we also observe a measure of customer satisfaction through an agent’s net promoter score (NPS), which is collected by the firm from post-call customer surveys.”\n  note: Lists secondary measures of productivity and satisfaction.\n\n[11] (p. 15, passage, bears on design_type, research_design) “We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression: yit “ δt ` αi ` βAIit ` γXit ` ϵit (1) Our outcome variables yit capture various measures of productivity for agenti in year-month t, as outlined earlier.”\n  note: Describes the DiD empirical strategy.\n\n[12] (p. 15, passage, bears on design_type, research_design, ai_measure) “Our main variable of interest is AIit, an indicator equal to one if agenti has access to AI recommendations at time t.”\n  note: Mentions the treatment indicator.\n\n[13] (p. 53, table, bears on n_arm, sample_size, mean, sd, arm_id)\n**Table 1: Applicant Summary Statistics**\n| Variable | All | Never Treated | Treated, Pre | Treated, Post |\n|---|---|---|---|---|\n| Chats | 3,007,501 | 945,954 | 882,105 | 1,180,446 |\n| Agents | 5,179 | 3,523 | 1,341 | 1,636 |\n| Number of Teams | 133 | 111 | 80 | 81 |\n| Share US Agents | .11 | .15 | .081 | .072 |\n| Distinct Locations | 25 | 25 | 18 | 17 |\n| Average Chats per Month | 127 | 83 | 147 | 188 |\n| Average Handle Time (Min) | 41 | 43 | 43 | 35 |\n| St. Average Handle Time (Min) | 23 | 24 | 24 | 22 |\n| Resolution Rate | .82 | .78 | .82 | .84 |\n| Resolutions Per Hour | 2.1 | 1.7 | 2 | 2.5 |\n| Customer Satisfaction (NPS) | 79 | 78 | 80 | 80 |\n  note: Summary statistics by arm\n\n[14] (p. 54, table, bears on effect_reported, se, p_value, n, mean)\n**Table 2: Main Effects: Productivity (Resolutions per Hour)**\n| VARIABLES | (1) Res./Hr | (2) Res./Hr | (3) Res./Hr | (4) Log(Res./Hr) | (5) Log(Res./Hr) | (6) Log(Res./Hr) |\n|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | 0.468*** | 0.371*** | 0.301*** | 0.221*** | 0.180*** | 0.138*** |\n|  | (0.0542) | (0.0520) | (0.0498) | (0.0211) | (0.0188) | (0.0199) |\n| Ever Treated | 0.109* | 0.0572* |  |  |  |  |\n|  | (0.0582) | (0.0316) |  |  |  |  |\n| Observations | 13,225 | 12,328 | 12,328 | 12,776 | 11,904 | 11,904 |\n| R-squared | 0.250 | 0.563 | 0.575 | 0.260 | 0.571 | 0.592 |\n| Year Month FE | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES |\n| Agent FE | - | YES | YES | - | YES | YES |\n| Agent Tenure FE | - | - | YES | - | - | YES |\n| DV Mean | 2.121 | 2.174 | 2.174 |  |  |  |\n  note: Main productivity results for Resolutions per Hour.\n\n[15] (p. 55, table, bears on effect_reported, se, p_value, n, mean)\n**Table 3: Main Effects: Additional Outcomes**\n| VARIABLES | (1) AHT | (2) Calls/Hr | (3) Res. Rate | (4) NPS | (5) Log(AHT) | (6) Log(Calls/Hr) | (7) Log(Res. Rate) | (8) Log(NPS) |\n|---|---|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | -3.750*** | 0.366*** | 0.0128* | -0.128 | -0.0851*** | 0.149*** | 0.00973* | -0.000406 |\n|  | (0.476) | (0.0363) | (0.00717) | (0.660) | (0.0110) | (0.0142) | (0.00529) | (0.00915) |\n| Observations | 21,885 | 21,885 | 12,328 | 12,578 | 21,885 | 21,885 | 11,904 | 12,188 |\n| R-squared | 0.590 | 0.564 | 0.369 | 0.525 | 0.622 | 0.610 | 0.394 | 0.565 |\n| Year Month FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Agent FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Agent Tenure FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| DV Mean | 40.65 | 2.557 | 0.821 | 79.58 |  |  |  |  |\n  note: Effects on handle time, calls per hour, resolution rate, and NPS.\n\n[16] (p. 56, table, bears on effect_reported, se, p_value, n, mean)\n**Table 4: Agent and Customer Sentiment**\n| VARIABLES | (1) Mean(Customer Sentiment) | (2) Mean(Agent Sentiment) |\n|---|---|---|\n| Post AI X Ever Treated | 0.177*** | 0.0198*** |\n|  | (0.0133) | (0.00315) |\n| Observations | 21,218 | 21,218 |\n| R-squared | 0.485 | 0.596 |\n| Year Month FE | YES | YES |\n| Location FE | YES | YES |\n| Agent FE | YES | YES |\n| Agent Tenure FE | YES | YES |\n| DV Mean | 0.141 | 0.896 |\n  note: Effects on customer and agent sentiment.\n\n[17] (p. 67, table, bears on effect_reported, se, ci_low, ci_high)\n**Table A.1: Main Effects: Productivity (Log(Resolutions per Hour)), Alternative Difference-in-Difference Estimators**\n|  | Point Estimate | Standard Error | Lower Bound 95% Confidence Interval | Upper Bound 95% Confidence Interval |\n|---|---|---|---|---|\n| TWFE-OLS | 0.137 | 0.014 | 0.108 | 0.165 |\n| Borusyak-Jaravel-Spiess | 0.257 | 0.028 | 0.203 | 0.311 |\n| Callaway-Sant’Anna | 0.239 | 0.025 | 0.189 | 0.289 |\n| DeChaisemartin-D’Haultfoeuille | 0.116 | 0.021 | 0.075 | 0.156 |\n| Sun-Abraham | 0.237 | 0.037 | 0.165 | 0.308 |\n  note: Robustness check with alternative estimators.",
+ "chosen_run": 2,
+ "cells_disagree": 51,
+ "cells_total": 383,
+ "units_not_in_all_runs": 6,
+ "evidence_items_md": "[1] (p. 11, passage, bears on sample_population, countries, sample_representativeness) “Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.”\n  note: Information on firm and agent location\n\n[2] (p. 11, passage, bears on task_description, task_name, knowledge_education, goal_path_specification) “Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.”\n  note: Description of the job task\n\n[3] (p. 12, passage, bears on interdependence, incentivized) “Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.”\n  note: Describes interdependence and performance pay\n\n[4] (p. 12, passage, bears on ai_model, arm_description) “The AI system we study combines a recent version of GPT with additional ML algorithms specifically fine-tuned to focus on customer service interactions.”\n  note: Details on the AI model used\n\n[5] (p. 12, passage, bears on ai_role, arm_description) “Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues.”\n  note: Details on how AI assists workers\n\n[6] (p. 13, passage, bears on is_agentic, ai_role) “Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.”\n  note: Agent discretion over AI suggestions\n\n[7] (p. 13, passage, bears on research_design, design_type, ai_measure) “The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents”\n  note: Staggered rollout description\n\n[8] (p. 13, passage, bears on sample_size, n_arm, unit_of_analysis) “In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.”\n  note: Sample size information\n\n[9] (p. 14, passage, bears on unit_of_analysis, n_obs, measured_on) “To examine the impacts of this deployment, we construct several key variables, all aggregated to the agent-month level, which is our primary level of analysis.”\n  note: Data aggregation level\n\n[10] (p. 15, passage, bears on research_design, design_type, contrast_type) “Our main variable of interest is AIit, an indicator equal to one if agent i has access to AI recommendations at time t. All regressions include year-month fixed effects”\n  note: Main comparison design\n\n[11] (p. 15, passage, bears on cluster_level) “Standard errors are clustered at the agent level.”\n  note: Clustering of SEs\n\n[12] (p. 13, passage, bears on period_start, period_end) “The bulk of the adoption occurs between November 2020 and February 2021.”\n  note: Dates of adoption\n\n[13] (p. 53, table, bears on n_arm, mean, sd, statistic, measured_on)\n**Table 1: Applicant Summary Statistics**\n| Variable | All | Never Treated | Treated, Pre | Treated, Post |\n|---|---|---|---|---|\n| Chats | 3,007,501 | 945,954 | 882,105 | 1,180,446 |\n| Agents | 5,179 | 3,523 | 1,341 | 1,636 |\n| Number of Teams | 133 | 111 | 80 | 81 |\n| Share US Agents | .11 | .15 | .081 | .072 |\n| Distinct Locations | 25 | 25 | 18 | 17 |\n| Average Chats per Month | 127 | 83 | 147 | 188 |\n| Average Handle Time (Min) | 41 | 43 | 43 | 35 |\n| St. Average Handle Time (Min) | 23 | 24 | 24 | 22 |\n| Resolution Rate | .82 | .78 | .82 | .84 |\n| Resolutions Per Hour | 2.1 | 1.7 | 2 | 2.5 |\n| Customer Satisfaction (NPS) | 79 | 78 | 80 | 80 |\n  note: Summary stats by arm and period\n\n[14] (p. 54, table, bears on effect_reported, se, p_reported, n_obs, mean, is_main)\n**Table 2: Main Effects: Productivity (Resolutions per Hour)**\n| VARIABLES | (1) Res./Hr | (2) Res./Hr | (3) Res./Hr | (4) Log(Res./Hr) | (5) Log(Res./Hr) | (6) Log(Res./Hr) |\n|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | 0.468*** | 0.371*** | 0.301*** | 0.221*** | 0.180*** | 0.138*** |\n|  | (0.0542) | (0.0520) | (0.0498) | (0.0211) | (0.0188) | (0.0199) |\n| Ever Treated | 0.109* | 0.0572* |  |  |  |  |\n|  | (0.0582) | (0.0316) |  |  |  |  |\n| Observations | 13,225 | 12,328 | 12,328 | 12,776 | 11,904 | 11,904 |\n| R-squared | 0.250 | 0.563 | 0.575 | 0.260 | 0.571 | 0.592 |\n| Year Month FE | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES |\n| Agent FE | - | YES | YES | - | YES | YES |\n| Agent Tenure FE | - | - | YES | - | - | YES |\n| DV Mean | 2.121 | 2.174 | 2.174 |  |  |  |\n  note: Main productivity results\n\n[15] (p. 55, table, bears on effect_reported, se, p_reported, n_obs, mean, is_main)\n**Table 3: Main Effects: Additional Outcomes**\n| VARIABLES | (1) AHT | (2) Calls/Hr | (3) Res. Rate | (4) NPS | (5) Log(AHT) | (6) Log(Calls/Hr) | (7) Log(Res. Rate) | (8) Log(NPS) |\n|---|---|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | -3.750*** | 0.366*** | 0.0128* | -0.128 | -0.0851*** | 0.149*** | 0.00973* | -0.000406 |\n|  | (0.476) | (0.0363) | (0.00717) | (0.660) | (0.0110) | (0.0142) | (0.00529) | (0.00915) |\n| Observations | 21,885 | 21,885 | 12,328 | 12,578 | 21,885 | 21,885 | 11,904 | 12,188 |\n| R-squared | 0.590 | 0.564 | 0.369 | 0.525 | 0.622 | 0.610 | 0.394 | 0.565 |\n| Year Month FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Agent FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Agent Tenure FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| DV Mean | 40.65 | 2.557 | 0.821 | 79.58 |  |  |  |  |\n  note: Additional work outcomes\n\n[16] (p. 56, table, bears on effect_reported, se, p_reported, n_obs, mean, is_main)\n**Table 4: Agent and Customer Sentiment**\n| VARIABLES | (1) Mean(Customer Sentiment) | (2) Mean(Agent Sentiment) |\n|---|---|---|\n| Post AI X Ever Treated | 0.177*** | 0.0198*** |\n|  | (0.0133) | (0.00315) |\n| Observations | 21,218 | 21,218 |\n| R-squared | 0.485 | 0.596 |\n| Year Month FE | YES | YES |\n| Location FE | YES | YES |\n| Agent FE | YES | YES |\n| Agent Tenure FE | YES | YES |\n| DV Mean | 0.141 | 0.896 |\n  note: Sentiment outcomes\n\n[17] (p. 55, table, bears on effect_reported, se, ci_low, ci_high)\n**Table A.1: Main Effects: Productivity (Log(Resolutions per Hour)), Alternative Difference-in-Difference Estimators**\n|  | Point Estimate | Standard Error | Lower Bound 95% Confidence Interval | Upper Bound 95% Confidence Interval |\n|---|---|---|---|---|\n| TWFE-OLS | 0.137 | 0.014 | 0.108 | 0.165 |\n| Borusyak-Jaravel-Spiess | 0.257 | 0.028 | 0.203 | 0.311 |\n| Callaway-Sant’Anna | 0.239 | 0.025 | 0.189 | 0.289 |\n| DeChaisemartin-D’Haultfoeuille | 0.116 | 0.021 | 0.075 | 0.156 |\n| Sun-Abraham | 0.237 | 0.037 | 0.165 | 0.308 |\n  note: Robustness checks with alternative estimators",
  "n_items": 17,
  "record": {
   "study": {
    "meets_criteria": {
     "value": true,
     "items": [
-     3,
      7,
-     11
+     10
     ],
-    "quote": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction), which is calculated by randomly surveying customers after a chat and calculating the percentage of customers who would recommend an agent minus the percentage who would not.",
-    "page": 12,
-    "quote_cells": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction), which is calculated by randomly surveying customers after a chat and calculating the percentage of customers who would recommend an agent minus the percentage who would not. \n The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression: yit “ δt ` αi ` βAIit ` γXit ` ϵit (1) Our outcome variables yit capture various measures of productivity for agenti in year-month t, as outlined earlier."
+    "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+    "page": 13,
+    "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n Our main variable of interest is AIit, an indicator equal to one if agent i has access to AI recommendations at time t. All regressions include year-month fixed effects"
    },
    "exclusion_reason": null,
    "scale": {
     "value": "meso",
     "items": [
-     1,
      8
     ],
-    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-    "page": 11,
-    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period."
+    "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+    "page": 13,
+    "quote_cells": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period."
    },
    "research_design": {
     "value": "quasi_exp",
     "items": [
      7,
-     11
+     10
     ],
     "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
     "page": 13,
-    "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression: yit “ δt ` αi ` βAIit ` γXit ` ϵit (1) Our outcome variables yit capture various measures of productivity for agenti in year-month t, as outlined earlier."
+    "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n Our main variable of interest is AIit, an indicator equal to one if agent i has access to AI recommendations at time t. All regressions include year-month fixed effects"
    },
-   "ai_measure": {
-    "value": "experimental_access",
+   "design_type": {
+    "value": "staggered_rollout_did",
     "items": [
      7,
-     12
+     10,
+     17
     ],
+    "proposed": null,
     "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
     "page": 13,
-    "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n Our main variable of interest is AIit, an indicator equal to one if agenti has access to AI recommendations at time t."
+    "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n Our main variable of interest is AIit, an indicator equal to one if agent i has access to AI recommendations at time t. All regressions include year-month fixed effects \n Table A.1: Main Effects: Productivity (Log(Resolutions per Hour)), Alternative Difference-in-Difference Estimators  Point Estimate Standard Error Lower Bound 95% Confidence Interval Upper Bound 95% Confidence Interval TWFE-OLS 0.137 0.014 0.108 0.165 Borusyak-Jaravel-Spiess 0.257 0.028 0.203 0.311 Callaway-Sant’Anna 0.239 0.025 0.189 0.289 DeChaisemartin-D’Haultfoeuille 0.116 0.021 0.075 0.156 Sun-Abraham 0.237 0.037 0.165 0.308"
+   },
+   "experimental_design": {
+    "value": "within_person",
+    "items": [
+     14,
+     15
+    ],
+    "quote": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
+    "page": 54,
+    "quote_cells": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221*** 0.180*** 0.138***  (0.0542) (0.0520) (0.0498) (0.0211) (0.0188) (0.0199) Ever Treated 0.109* 0.0572*      (0.0582) (0.0316)     Observations 13,225 12,328 12,328 12,776 11,904 11,904 R-squared 0.250 0.563 0.575 0.260 0.571 0.592 Year Month FE YES YES YES YES YES YES Location FE YES YES YES YES YES YES Agent FE - YES YES - YES YES Agent Tenure FE - - YES - - YES DV Mean 2.121 2.174 2.174    \n Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    "
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "items": [
+     9
+    ],
+    "proposed": null,
+    "quote": "To examine the impacts of this deployment, we construct several key variables, all aggregated to the agent-month level, which is our primary level of analysis.",
+    "page": 14,
+    "quote_cells": "To examine the impacts of this deployment, we construct several key variables, all aggregated to the agent-month level, which is our primary level of analysis."
    },
    "data_source": {
     "value": [
      "private_admin_data"
     ],
     "items": [
-     1
+     1,
+     9
     ],
     "proposed": null,
     "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
     "page": 11,
-    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
+    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n To examine the impacts of this deployment, we construct several key variables, all aggregated to the agent-month level, which is our primary level of analysis."
    },
-   "unit_of_analysis": {
-    "value": "individual",
+   "period_start": {
+    "value": 2020,
     "items": [
-     7,
-     11
+     12
     ],
-    "proposed": null,
-    "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+    "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
     "page": 13,
-    "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression: yit “ δt ` αi ` βAIit ` γXit ` ϵit (1) Our outcome variables yit capture various measures of productivity for agenti in year-month t, as outlined earlier."
+    "quote_cells": "The bulk of the adoption occurs between November 2020 and February 2021."
    },
-   "sample_population": {
-    "value": "chat-based technical support agents",
+   "period_end": {
+    "value": 2021,
     "items": [
-     1
+     12
     ],
-    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-    "page": 11,
-    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
-   },
-   "sample_population_type": {
-    "value": "professionals_in_domain",
-    "items": [
-     1,
-     2
-    ],
-    "proposed": null,
-    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-    "page": 11,
-    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
-   },
-   "sample_expertise": {
-    "value": "expert",
-    "items": [
-     1,
-     2
-    ],
-    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-    "page": 11,
-    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+    "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
+    "page": 13,
+    "quote_cells": "The bulk of the adoption occurs between November 2020 and February 2021."
    },
    "sample_size": {
     "value": 5179,
     "items": [
-     8,
-     13
+     8
     ],
     "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
     "page": 13,
-    "quote_cells": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period. \n Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80"
+    "quote_cells": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period."
    },
-   "sample_representativeness": {
-    "value": "non_representative_sample",
-    "items": [
-     1
-    ],
-    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-    "page": 11,
-    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
-   },
-   "countries": {
-    "value": [
-     "United States",
-     "Philippines"
-    ],
-    "items": [
-     1
-    ],
-    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-    "page": 11,
-    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
-   },
-   "period_start": {
-    "value": null,
+   "preregistered": {
+    "value": "not_stated",
     "items": [],
     "quote": "",
     "page": 0,
     "quote_cells": ""
    },
-   "period_end": {
-    "value": null,
+   "incentivized": {
+    "value": "yes",
+    "items": [
+     3
+    ],
+    "quote": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
+    "page": 12,
+    "quote_cells": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents."
+   },
+   "vendor_affiliated": {
+    "value": "not_stated",
     "items": [],
     "quote": "",
     "page": 0,
@@ -189,31 +175,29 @@
    "focus_dimension": [
     "demand"
    ],
-   "study_notes": "Staggered rollout difference-in-differences design evaluated using internal firm data.",
+   "same_study_as": null,
+   "study_notes": "A staggered rollout difference-in-differences evaluating an AI assistant on customer support agents.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear description of experimental pilot followed by staggered rollout DiD."
-    },
-    "sample": {
-     "level": "high",
-     "notes": "Clear reporting of worker population and locations."
+     "notes": "Clear descriptions of the firm, agents, sample size, and staggered diff-in-diff design."
     }
    },
    "_runs": {
-    "found": 2,
-    "of": 2,
+    "found": 3,
+    "of": 3,
     "alt": {
      "focus_dimension": [
       [
        [
         "demand"
        ],
-       1
+       2
       ],
       [
        [
-        "supply"
+        "supply",
+        "demand"
        ],
        1
       ]
@@ -225,7 +209,7 @@
    {
     "task_id": "T1",
     "unit_kind": "task",
-    "task_name": "customer support chats",
+    "task_name": "Customer support chats",
     "task_label": {
      "value": "customer_interaction",
      "items": [
@@ -240,12 +224,11 @@
     "soc_major_group": {
      "value": "43",
      "items": [
-      1,
-      2
+      1
      ],
      "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
      "page": 11,
-     "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+     "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
     },
     "iwa": [
      "4.A.4.a.8.I03"
@@ -254,52 +237,29 @@
      "value": "open_ended",
      "items": [
       2,
-      3
+      13
      ],
      "quote": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
      "page": 11,
-     "quote_cells": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers. \n Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction), which is calculated by randomly surveying customers after a chat and calculating the percentage of customers who would recommend an agent minus the percentage who would not."
+     "quote_cells": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers. \n Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80"
     },
     "task_embodiment": {
      "value": "remote",
      "items": [
-      1,
-      2
+      1
      ],
      "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
      "page": 11,
-     "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
-    },
-    "experimental_design": {
-     "value": "within_person",
-     "items": [
-      7,
-      11
-     ],
-     "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
-     "page": 13,
-     "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression: yit “ δt ` αi ` βAIit ` γXit ` ϵit (1) Our outcome variables yit capture various measures of productivity for agenti in year-month t, as outlined earlier."
-    },
-    "design_type": {
-     "value": "staggered_rollout_did",
-     "items": [
-      7,
-      11
-     ],
-     "proposed": null,
-     "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
-     "page": 13,
-     "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression: yit “ δt ` αi ` βAIit ` γXit ` ϵit (1) Our outcome variables yit capture various measures of productivity for agenti in year-month t, as outlined earlier."
+     "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
     },
     "task_description": {
-     "value": "Agents conduct relatively lengthy chat sessions to diagnose the underlying technical problem for customers, drawing upon product knowledge and problem-solving skills.",
+     "value": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
      "items": [
-      1,
       2
      ],
-     "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+     "quote": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
      "page": 11,
-     "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+     "quote_cells": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
     },
     "instructions_given": {
      "value": null,
@@ -325,16 +285,16 @@
      "quote_cells": ""
     },
     "graded_how": {
-     "value": "average handle time, resolution rate, and net promoter score calculated by surveying customers",
+     "value": "bonuses based on their performance relative to other agents",
      "items": [
       3
      ],
-     "quote": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction), which is calculated by randomly surveying customers after a chat and calculating the percentage of customers who would recommend an agent minus the percentage who would not.",
+     "quote": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
      "page": 12,
-     "quote_cells": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction), which is calculated by randomly surveying customers after a chat and calculating the percentage of customers who would recommend an agent minus the percentage who would not."
+     "quote_cells": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents."
     },
     "knowledge_education": {
-     "value": "The job requires detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
+     "value": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
      "items": [
       2
      ],
@@ -343,7 +303,7 @@
      "quote_cells": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
     },
     "goal_path_specification": {
-     "value": "Diagnosing underlying technical problems during chat sessions.",
+     "value": "diagnose the underlying technical problem.",
      "items": [
       2
      ],
@@ -352,22 +312,22 @@
      "quote_cells": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
     },
     "interdependence": {
-     "value": "Real-time customer interaction and ongoing diagnosis during lengthy chat sessions.",
+     "value": "Agents work individually, and the quality of their output does not directly affect others.",
      "items": [
-      2
+      3
      ],
-     "quote": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
-     "page": 11,
-     "quote_cells": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+     "quote": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
+     "page": 12,
+     "quote_cells": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents."
     },
     "resources_context": {
-     "value": "Internal documentation for relevant technical issues and the history of the conversation.",
+     "value": "data firm’s internal documentation for relevant technical issues.",
      "items": [
       5
      ],
-     "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
+     "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues.",
      "page": 12,
-     "quote_cells": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation."
+     "quote_cells": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues."
     },
     "task_notes": null,
     "arms": [
@@ -375,6 +335,87 @@
       "arm_id": "C",
       "arm_label": "Never Treated / Treated, Pre",
       "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "items": [
+        7,
+        13
+       ],
+       "proposed": null,
+       "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+       "page": 13,
+       "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80"
+      },
+      "sample_population": {
+       "value": "chat-based technical support agents",
+       "items": [
+        1
+       ],
+       "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+       "page": 11,
+       "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "items": [
+        1
+       ],
+       "proposed": null,
+       "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+       "page": 11,
+       "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "items": [
+        1,
+        2
+       ],
+       "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+       "page": 11,
+       "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "items": [
+        1
+       ],
+       "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+       "page": 11,
+       "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
+      },
+      "countries": {
+       "value": [
+        "Philippines",
+        "United States"
+       ],
+       "items": [
+        1
+       ],
+       "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+       "page": 11,
+       "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
+      },
+      "n_arm": {
+       "value": 3523,
+       "items": [
+        13
+       ],
+       "quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+       "page": 53,
+       "quote_cells": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80"
+      },
+      "arm_description": {
+       "value": "Agents working without access to AI recommendations, representing either the pre-treatment period or never-treated agents.",
+       "items": [
+        7,
+        10
+       ],
+       "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+       "page": 13,
+       "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n Our main variable of interest is AIit, an indicator equal to one if agent i has access to AI recommendations at time t. All regressions include year-month fixed effects"
+      },
+      "arm_notes": "Reference arm derived from the staggered rollout control and pre-treatment periods.",
       "ai_model": {
        "value": null,
        "items": [],
@@ -384,14 +425,11 @@
       },
       "ai_role": {
        "value": "none",
-       "items": [
-        7,
-        12
-       ],
+       "items": [],
        "proposed": null,
-       "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
-       "page": 13,
-       "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n Our main variable of interest is AIit, an indicator equal to one if agenti has access to AI recommendations at time t."
+       "quote": "",
+       "page": 0,
+       "quote_cells": ""
       },
       "is_agentic": {
        "value": null,
@@ -400,44 +438,135 @@
        "page": 0,
        "quote_cells": ""
       },
-      "n_arm": {
-       "value": 3523,
-       "items": [
-        13
-       ],
-       "quote": "Table 1: Applicant Summary Statistics",
-       "page": 53,
-       "quote_cells": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80"
+      "ai_measure": {
+       "value": null,
+       "items": [],
+       "quote": "",
+       "page": 0,
+       "quote_cells": ""
       },
-      "arm_description": {
-       "value": "Agents working without AI assistance (never treated or in their pre-treatment period).",
-       "items": [
-        11,
-        13
-       ],
-       "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression: yit “ δt ` αi ` βAIit ` γXit ` ϵit (1) Our outcome variables yit capture various measures of productivity for agenti in year-month t, as outlined earlier.",
-       "page": 15,
-       "quote_cells": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression: yit “ δt ` αi ` βAIit ` γXit ` ϵit (1) Our outcome variables yit capture various measures of productivity for agenti in year-month t, as outlined earlier. \n Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80"
-      },
-      "arm_notes": "n_arm represents 'Never Treated' agents as listed in Table 1.",
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Baseline clearly defined as periods without AI access."
+        "notes": "Clearly described control condition comprising periods and agents without access."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {}
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "sample_expertise": [
+         [
+          "expert",
+          2
+         ],
+         [
+          "mixed",
+          1
+         ]
+        ],
+        "countries": [
+         [
+          [
+           "Philippines",
+           "United States"
+          ],
+          2
+         ],
+         [
+          [
+           "United States",
+           "Philippines",
+           "online, unspecified"
+          ],
+          1
+         ]
+        ]
+       }
       }
      },
      {
       "arm_id": "T1",
       "arm_label": "Treated, Post",
       "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "items": [],
+       "proposed": null,
+       "quote": "",
+       "page": 0,
+       "quote_cells": ""
+      },
+      "sample_population": {
+       "value": "chat-based technical support agents",
+       "items": [
+        1
+       ],
+       "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+       "page": 11,
+       "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "items": [
+        1
+       ],
+       "proposed": null,
+       "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+       "page": 11,
+       "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "items": [
+        1
+       ],
+       "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+       "page": 11,
+       "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "items": [
+        1
+       ],
+       "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+       "page": 11,
+       "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
+      },
+      "countries": {
+       "value": [
+        "Philippines",
+        "United States"
+       ],
+       "items": [
+        1
+       ],
+       "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+       "page": 11,
+       "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
+      },
+      "n_arm": {
+       "value": 1636,
+       "items": [
+        13
+       ],
+       "quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+       "page": 53,
+       "quote_cells": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80"
+      },
+      "arm_description": {
+       "value": "The AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues.",
+       "items": [
+        5
+       ],
+       "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues.",
+       "page": 12,
+       "quote_cells": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues."
+      },
+      "arm_notes": null,
       "ai_model": {
-       "value": "recent version of GPT with additional ML algorithms specifically fine-tuned",
+       "value": "recent version of GPT",
        "items": [
         4
        ],
@@ -446,15 +575,15 @@
        "quote_cells": "The AI system we study combines a recent version of GPT with additional ML algorithms specifically fine-tuned to focus on customer service interactions."
       },
       "ai_role": {
-       "value": "ai_advice",
+       "value": "open_ended_assistance",
        "items": [
         5,
         6
        ],
        "proposed": null,
-       "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
+       "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues.",
        "page": 12,
-       "quote_cells": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation. \n Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions."
+       "quote_cells": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. \n Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions."
       },
       "is_agentic": {
        "value": false,
@@ -465,36 +594,63 @@
        "page": 13,
        "quote_cells": "Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions."
       },
-      "n_arm": {
-       "value": 1636,
+      "ai_measure": {
+       "value": "experimental_access",
        "items": [
-        13
+        7
        ],
-       "quote": "Table 1: Applicant Summary Statistics",
-       "page": 53,
-       "quote_cells": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80"
+       "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+       "page": 13,
+       "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents"
       },
-      "arm_description": {
-       "value": "Agents receive real-time suggestions for responses and links to documentation. The output is shown only to the agent, who has full discretion.",
-       "items": [
-        5,
-        6
-       ],
-       "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
-       "page": 12,
-       "quote_cells": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation. \n Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions."
-      },
-      "arm_notes": "n_arm represents 'Treated, Post' agents.",
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment features are explicitly detailed."
+        "notes": "Treatment characteristics fully described."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {}
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "sample_expertise": [
+         [
+          "expert",
+          2
+         ],
+         [
+          "mixed",
+          1
+         ]
+        ],
+        "countries": [
+         [
+          [
+           "Philippines",
+           "United States"
+          ],
+          2
+         ],
+         [
+          [
+           "United States",
+           "Philippines",
+           "online, unspecified"
+          ],
+          1
+         ]
+        ],
+        "ai_role": [
+         [
+          "open_ended_assistance",
+          2
+         ],
+         [
+          "other",
+          1
+         ]
+        ]
+       }
       }
      }
     ],
@@ -502,7 +658,8 @@
      {
       "arm": "C",
       "vs_arm": null,
-      "measure": "Resolutions per Hour (Res./Hr)",
+      "measure": "Res./Hr",
+      "measure_unit": "count",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_volume",
@@ -513,11 +670,14 @@
        "value": null,
        "proposed": null
       },
+      "estimand_type": null,
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": "mean",
-      "n": null,
+      "n": 5179,
+      "n_obs": 12328,
+      "cluster_level": "agent",
       "mean": 2.174,
       "sd": null,
       "effect_reported": null,
@@ -531,10 +691,11 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": null,
       "estimated": false,
       "is_main": true,
-      "source": "Table 2, column 3",
-      "result_notes": "Observations: 12,328.",
+      "source": "Table 2",
+      "result_notes": null,
       "stats_items": [
        14
       ],
@@ -542,15 +703,36 @@
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Values taken directly from Table 2."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "n": [
+         [
+          5179,
+          1
+         ],
+         [
+          3523,
+          1
+         ]
+        ],
+        "is_main": [
+         [
+          true,
+          1
+         ],
+         [
+          false,
+          1
+         ]
+        ]
+       }
       },
-      "stats_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)",
+      "stats_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "stats_page": 54,
       "stats_quote_cells": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221*** 0.180*** 0.138***  (0.0542) (0.0520) (0.0498) (0.0211) (0.0188) (0.0199) Ever Treated 0.109* 0.0572*      (0.0582) (0.0316)     Observations 13,225 12,328 12,328 12,776 11,904 11,904 R-squared 0.250 0.563 0.575 0.260 0.571 0.592 Year Month FE YES YES YES YES YES YES Location FE YES YES YES YES YES YES Agent FE - YES YES - YES YES Agent Tenure FE - - YES - - YES DV Mean 2.121 2.174 2.174   ",
       "effect_quote": null,
@@ -560,7 +742,8 @@
      {
       "arm": "T1",
       "vs_arm": "C",
-      "measure": "Resolutions per Hour (Res./Hr)",
+      "measure": "Res./Hr",
+      "measure_unit": "count",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_volume",
@@ -568,14 +751,17 @@
       },
       "direction": "up",
       "contrast_type": {
-       "value": "ai_vs_no_ai",
+       "value": "pre_vs_post",
        "proposed": null
       },
+      "estimand_type": "itt",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
-      "statistic": null,
-      "n": null,
+      "statistic": "mean",
+      "n": 5179,
+      "n_obs": 12328,
+      "cluster_level": "agent",
       "mean": null,
       "sd": null,
       "effect_reported": "0.301***",
@@ -584,15 +770,16 @@
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "resolutions per hour",
+      "effect_units": "count",
       "se": 0.0498,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": "***",
       "estimated": false,
       "is_main": true,
-      "source": "Table 2, column 3",
-      "result_notes": "Observations: 12,328.",
+      "source": "Table 2",
+      "result_notes": "Effect from column 3",
       "stats_items": [],
       "effect_items": [
        14
@@ -600,20 +787,30 @@
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Values extracted exactly from regression table."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
+       "of": 3,
        "alt": {
-        "statistic": [
+        "n": [
          [
-          null,
+          5179,
           1
          ],
          [
-          "mean",
+          1636,
+          1
+         ]
+        ],
+        "effect_type": [
+         [
+          "difference_in_differences",
+          1
+         ],
+         [
+          "regression_coefficient",
           1
          ]
         ]
@@ -622,14 +819,171 @@
       "stats_quote": null,
       "stats_page": null,
       "stats_quote_cells": null,
-      "effect_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)",
+      "effect_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "effect_page": 54,
       "effect_quote_cells": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221*** 0.180*** 0.138***  (0.0542) (0.0520) (0.0498) (0.0211) (0.0188) (0.0199) Ever Treated 0.109* 0.0572*      (0.0582) (0.0316)     Observations 13,225 12,328 12,328 12,776 11,904 11,904 R-squared 0.250 0.563 0.575 0.260 0.571 0.592 Year Month FE YES YES YES YES YES YES Location FE YES YES YES YES YES YES Agent FE - YES YES - YES YES Agent Tenure FE - - YES - - YES DV Mean 2.121 2.174 2.174   "
      },
      {
       "arm": "C",
       "vs_arm": null,
-      "measure": "Average Handle Time (AHT)",
+      "measure": "Log(Res./Hr)",
+      "measure_unit": "log points",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_volume",
+       "proposed": null
+      },
+      "direction": "up",
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": "mean",
+      "n": 5179,
+      "n_obs": 11904,
+      "cluster_level": "agent",
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "estimated": false,
+      "is_main": false,
+      "source": "Table 2",
+      "result_notes": null,
+      "stats_items": [],
+      "effect_items": [],
+      "confidence": {
+       "results": {
+        "level": "high",
+        "notes": "Secondary log specification from table."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "n": [
+         [
+          5179,
+          1
+         ],
+         [
+          3523,
+          1
+         ]
+        ]
+       }
+      },
+      "stats_quote": null,
+      "stats_page": null,
+      "stats_quote_cells": null,
+      "effect_quote": null,
+      "effect_page": null,
+      "effect_quote_cells": null
+     },
+     {
+      "arm": "T1",
+      "vs_arm": "C",
+      "measure": "Log(Res./Hr)",
+      "measure_unit": "log points",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_volume",
+       "proposed": null
+      },
+      "direction": "up",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": "mean",
+      "n": 5179,
+      "n_obs": 11904,
+      "cluster_level": "agent",
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.138***",
+      "effect_value": 0.138,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.0199,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "estimated": false,
+      "is_main": false,
+      "source": "Table 2",
+      "result_notes": "Effect from column 6",
+      "stats_items": [],
+      "effect_items": [
+       14
+      ],
+      "confidence": {
+       "results": {
+        "level": "high",
+        "notes": "Secondary log specification."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "n": [
+         [
+          5179,
+          1
+         ],
+         [
+          1636,
+          1
+         ]
+        ],
+        "effect_type": [
+         [
+          "difference_in_differences",
+          1
+         ],
+         [
+          "regression_coefficient",
+          1
+         ]
+        ]
+       }
+      },
+      "stats_quote": null,
+      "stats_page": null,
+      "stats_quote_cells": null,
+      "effect_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
+      "effect_page": 54,
+      "effect_quote_cells": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221*** 0.180*** 0.138***  (0.0542) (0.0520) (0.0498) (0.0211) (0.0188) (0.0199) Ever Treated 0.109* 0.0572*      (0.0582) (0.0316)     Observations 13,225 12,328 12,328 12,776 11,904 11,904 R-squared 0.250 0.563 0.575 0.260 0.571 0.592 Year Month FE YES YES YES YES YES YES Location FE YES YES YES YES YES YES Agent FE - YES YES - YES YES Agent Tenure FE - - YES - - YES DV Mean 2.121 2.174 2.174   "
+     },
+     {
+      "arm": "C",
+      "vs_arm": null,
+      "measure": "AHT",
+      "measure_unit": "Min",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -640,11 +994,14 @@
        "value": null,
        "proposed": null
       },
+      "estimand_type": null,
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": "mean",
-      "n": null,
+      "n": 3523,
+      "n_obs": 21885,
+      "cluster_level": "agent",
       "mean": 40.65,
       "sd": null,
       "effect_reported": null,
@@ -658,28 +1015,52 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": null,
       "estimated": false,
       "is_main": true,
-      "source": "Table 3, column 1",
-      "result_notes": "Observations: 21,885.",
+      "source": "Table 3",
+      "result_notes": null,
       "stats_items": [
-       15
+       15,
+       11,
+       13
       ],
       "effect_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Values clear from Table 3."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {}
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "n": [
+         [
+          3523,
+          2
+         ],
+         [
+          5179,
+          1
+         ]
+        ],
+        "is_main": [
+         [
+          true,
+          2
+         ],
+         [
+          false,
+          1
+         ]
+        ]
+       }
       },
-      "stats_quote": "Table 3: Main Effects: Additional Outcomes",
+      "stats_quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "stats_page": 55,
-      "stats_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    ",
+      "stats_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58     \n Standard errors are clustered at the agent level. \n Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80",
       "effect_quote": null,
       "effect_page": null,
       "effect_quote_cells": null
@@ -687,7 +1068,8 @@
      {
       "arm": "T1",
       "vs_arm": "C",
-      "measure": "Average Handle Time (AHT)",
+      "measure": "AHT",
+      "measure_unit": "Min",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -695,14 +1077,17 @@
       },
       "direction": "down",
       "contrast_type": {
-       "value": "ai_vs_no_ai",
+       "value": "pre_vs_post",
        "proposed": null
       },
+      "estimand_type": "itt",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
-      "statistic": null,
-      "n": null,
+      "statistic": "mean",
+      "n": 1636,
+      "n_obs": 21885,
+      "cluster_level": "agent",
       "mean": null,
       "sd": null,
       "effect_reported": "-3.750***",
@@ -716,40 +1101,63 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": "***",
       "estimated": false,
       "is_main": true,
-      "source": "Table 3, column 1",
-      "result_notes": "Observations: 21,885.",
-      "stats_items": [],
+      "source": "Table 3",
+      "result_notes": "Effect from column 1",
+      "stats_items": [
+       13
+      ],
       "effect_items": [
        15
       ],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Extracted cleanly from regression table."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
         "statistic": [
          [
-          null,
-          1
+          "mean",
+          2
          ],
          [
-          "mean",
+          null,
+          1
+         ]
+        ],
+        "n": [
+         [
+          1636,
+          2
+         ],
+         [
+          5179,
+          1
+         ]
+        ],
+        "effect_type": [
+         [
+          "difference_in_differences",
+          2
+         ],
+         [
+          "regression_coefficient",
           1
          ]
         ]
        }
       },
-      "stats_quote": null,
-      "stats_page": null,
-      "stats_quote_cells": null,
-      "effect_quote": "Table 3: Main Effects: Additional Outcomes",
+      "stats_quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+      "stats_page": 53,
+      "stats_quote_cells": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80",
+      "effect_quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "effect_page": 55,
       "effect_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    "
      },
@@ -757,6 +1165,7 @@
       "arm": "C",
       "vs_arm": null,
       "measure": "Calls/Hr",
+      "measure_unit": "count",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_volume",
@@ -767,11 +1176,14 @@
        "value": null,
        "proposed": null
       },
+      "estimand_type": null,
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": "mean",
-      "n": null,
+      "n": 3523,
+      "n_obs": 21885,
+      "cluster_level": "agent",
       "mean": 2.557,
       "sd": null,
       "effect_reported": null,
@@ -785,28 +1197,51 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": null,
       "estimated": false,
       "is_main": true,
-      "source": "Table 3, column 2",
-      "result_notes": "Observations: 21,885.",
+      "source": "Table 3",
+      "result_notes": null,
       "stats_items": [
-       15
+       15,
+       11
       ],
       "effect_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Values clear from Table 3."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
-       "found": 1,
-       "of": 2,
-       "alt": {}
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "n": [
+         [
+          3523,
+          2
+         ],
+         [
+          5179,
+          1
+         ]
+        ],
+        "is_main": [
+         [
+          true,
+          2
+         ],
+         [
+          false,
+          1
+         ]
+        ]
+       }
       },
-      "stats_quote": "Table 3: Main Effects: Additional Outcomes",
+      "stats_quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "stats_page": 55,
-      "stats_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    ",
+      "stats_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58     \n Standard errors are clustered at the agent level.",
       "effect_quote": null,
       "effect_page": null,
       "effect_quote_cells": null
@@ -815,6 +1250,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "measure": "Calls/Hr",
+      "measure_unit": "count",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_volume",
@@ -822,14 +1258,17 @@
       },
       "direction": "up",
       "contrast_type": {
-       "value": "ai_vs_no_ai",
+       "value": "pre_vs_post",
        "proposed": null
       },
+      "estimand_type": "itt",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
-      "statistic": null,
-      "n": null,
+      "statistic": "mean",
+      "n": 1636,
+      "n_obs": 21885,
+      "cluster_level": "agent",
       "mean": null,
       "sd": null,
       "effect_reported": "0.366***",
@@ -838,41 +1277,76 @@
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "calls per hour",
+      "effect_units": "count",
       "se": 0.0363,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": "***",
       "estimated": false,
       "is_main": true,
-      "source": "Table 3, column 2",
-      "result_notes": "Observations: 21,885.",
-      "stats_items": [],
+      "source": "Table 3",
+      "result_notes": "Effect from column 2",
+      "stats_items": [
+       13
+      ],
       "effect_items": [
        15
       ],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Extracted cleanly from regression table."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
-       "found": 1,
-       "of": 2,
-       "alt": {}
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "statistic": [
+         [
+          "mean",
+          2
+         ],
+         [
+          null,
+          1
+         ]
+        ],
+        "n": [
+         [
+          1636,
+          2
+         ],
+         [
+          5179,
+          1
+         ]
+        ],
+        "effect_type": [
+         [
+          "difference_in_differences",
+          2
+         ],
+         [
+          "regression_coefficient",
+          1
+         ]
+        ]
+       }
       },
-      "stats_quote": null,
-      "stats_page": null,
-      "stats_quote_cells": null,
-      "effect_quote": "Table 3: Main Effects: Additional Outcomes",
+      "stats_quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+      "stats_page": 53,
+      "stats_quote_cells": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80",
+      "effect_quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "effect_page": 55,
       "effect_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    "
      },
      {
       "arm": "C",
       "vs_arm": null,
-      "measure": "Resolution Rate (Res. Rate)",
+      "measure": "Res. Rate",
+      "measure_unit": "proportion",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -883,11 +1357,14 @@
        "value": null,
        "proposed": null
       },
+      "estimand_type": null,
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": "mean",
-      "n": null,
+      "n": 3523,
+      "n_obs": 12328,
+      "cluster_level": "agent",
       "mean": 0.821,
       "sd": null,
       "effect_reported": null,
@@ -901,28 +1378,52 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": null,
       "estimated": false,
       "is_main": true,
-      "source": "Table 3, column 3",
-      "result_notes": "Observations: 12,328.",
+      "source": "Table 3",
+      "result_notes": null,
       "stats_items": [
-       15
+       15,
+       11,
+       13
       ],
       "effect_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Values clear from Table 3."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {}
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "n": [
+         [
+          3523,
+          2
+         ],
+         [
+          5179,
+          1
+         ]
+        ],
+        "is_main": [
+         [
+          true,
+          2
+         ],
+         [
+          false,
+          1
+         ]
+        ]
+       }
       },
-      "stats_quote": "Table 3: Main Effects: Additional Outcomes",
+      "stats_quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "stats_page": 55,
-      "stats_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    ",
+      "stats_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58     \n Standard errors are clustered at the agent level. \n Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80",
       "effect_quote": null,
       "effect_page": null,
       "effect_quote_cells": null
@@ -930,7 +1431,8 @@
      {
       "arm": "T1",
       "vs_arm": "C",
-      "measure": "Resolution Rate (Res. Rate)",
+      "measure": "Res. Rate",
+      "measure_unit": "proportion",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -938,14 +1440,17 @@
       },
       "direction": "up",
       "contrast_type": {
-       "value": "ai_vs_no_ai",
+       "value": "pre_vs_post",
        "proposed": null
       },
+      "estimand_type": "itt",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
-      "statistic": null,
-      "n": null,
+      "statistic": "mean",
+      "n": 1636,
+      "n_obs": 12328,
+      "cluster_level": "agent",
       "mean": null,
       "sd": null,
       "effect_reported": "0.0128*",
@@ -959,47 +1464,71 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": "*",
       "estimated": false,
       "is_main": true,
-      "source": "Table 3, column 3",
-      "result_notes": "Observations: 12,328.",
-      "stats_items": [],
+      "source": "Table 3",
+      "result_notes": "Effect from column 3",
+      "stats_items": [
+       13
+      ],
       "effect_items": [
        15
       ],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Extracted cleanly from regression table."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
         "statistic": [
          [
-          null,
-          1
+          "mean",
+          2
          ],
          [
-          "mean",
+          null,
+          1
+         ]
+        ],
+        "n": [
+         [
+          1636,
+          2
+         ],
+         [
+          5179,
+          1
+         ]
+        ],
+        "effect_type": [
+         [
+          "difference_in_differences",
+          2
+         ],
+         [
+          "regression_coefficient",
           1
          ]
         ]
        }
       },
-      "stats_quote": null,
-      "stats_page": null,
-      "stats_quote_cells": null,
-      "effect_quote": "Table 3: Main Effects: Additional Outcomes",
+      "stats_quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+      "stats_page": 53,
+      "stats_quote_cells": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80",
+      "effect_quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "effect_page": 55,
       "effect_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    "
      },
      {
       "arm": "C",
       "vs_arm": null,
-      "measure": "Net Promoter Score (NPS)",
+      "measure": "NPS",
+      "measure_unit": "score",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1010,11 +1539,14 @@
        "value": null,
        "proposed": null
       },
+      "estimand_type": null,
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "recipient",
       "statistic": "mean",
-      "n": null,
+      "n": 3523,
+      "n_obs": 12578,
+      "cluster_level": "agent",
       "mean": 79.58,
       "sd": null,
       "effect_reported": null,
@@ -1028,28 +1560,72 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": null,
       "estimated": false,
       "is_main": true,
-      "source": "Table 3, column 4",
-      "result_notes": "Observations: 12,578.",
+      "source": "Table 3",
+      "result_notes": null,
       "stats_items": [
-       15
+       15,
+       11,
+       13
       ],
       "effect_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Values clear from Table 3."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {}
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "outcome_class": [
+         [
+          "performance",
+          2
+         ],
+         [
+          "subjective",
+          1
+         ]
+        ],
+        "finding_type": [
+         [
+          "productivity_quality",
+          2
+         ],
+         [
+          "secondary_outcome",
+          1
+         ]
+        ],
+        "n": [
+         [
+          3523,
+          2
+         ],
+         [
+          5179,
+          1
+         ]
+        ],
+        "is_main": [
+         [
+          true,
+          2
+         ],
+         [
+          false,
+          1
+         ]
+        ]
+       }
       },
-      "stats_quote": "Table 3: Main Effects: Additional Outcomes",
+      "stats_quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "stats_page": 55,
-      "stats_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    ",
+      "stats_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58     \n Standard errors are clustered at the agent level. \n Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80",
       "effect_quote": null,
       "effect_page": null,
       "effect_quote_cells": null
@@ -1057,7 +1633,8 @@
      {
       "arm": "T1",
       "vs_arm": "C",
-      "measure": "Net Promoter Score (NPS)",
+      "measure": "NPS",
+      "measure_unit": "score",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1065,14 +1642,17 @@
       },
       "direction": "up",
       "contrast_type": {
-       "value": "ai_vs_no_ai",
+       "value": "pre_vs_post",
        "proposed": null
       },
+      "estimand_type": "itt",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "recipient",
-      "statistic": null,
-      "n": null,
+      "statistic": "mean",
+      "n": 1636,
+      "n_obs": 12578,
+      "cluster_level": "agent",
       "mean": null,
       "sd": null,
       "effect_reported": "-0.128",
@@ -1081,45 +1661,88 @@
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "NPS points",
+      "effect_units": "score",
       "se": 0.66,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": null,
       "estimated": false,
       "is_main": true,
-      "source": "Table 3, column 4",
-      "result_notes": "Observations: 12,578.",
-      "stats_items": [],
+      "source": "Table 3",
+      "result_notes": "Effect from column 4",
+      "stats_items": [
+       13
+      ],
       "effect_items": [
        15
       ],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Extracted cleanly from regression table."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
+        "outcome_class": [
+         [
+          "performance",
+          2
+         ],
+         [
+          "subjective",
+          1
+         ]
+        ],
+        "finding_type": [
+         [
+          "productivity_quality",
+          2
+         ],
+         [
+          "secondary_outcome",
+          1
+         ]
+        ],
         "statistic": [
+         [
+          "mean",
+          2
+         ],
          [
           null,
           1
+         ]
+        ],
+        "n": [
+         [
+          1636,
+          2
          ],
          [
-          "mean",
+          5179,
+          1
+         ]
+        ],
+        "effect_type": [
+         [
+          "difference_in_differences",
+          2
+         ],
+         [
+          "regression_coefficient",
           1
          ]
         ]
        }
       },
-      "stats_quote": null,
-      "stats_page": null,
-      "stats_quote_cells": null,
-      "effect_quote": "Table 3: Main Effects: Additional Outcomes",
+      "stats_quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+      "stats_page": 53,
+      "stats_quote_cells": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80",
+      "effect_quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "effect_page": 55,
       "effect_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    "
      },
@@ -1127,7 +1750,8 @@
       "arm": "C",
       "vs_arm": null,
       "measure": "Mean(Customer Sentiment)",
-      "outcome_class": "subjective",
+      "measure_unit": "score",
+      "outcome_class": "performance",
       "finding_type": {
        "value": "secondary_outcome",
        "proposed": null
@@ -1137,11 +1761,14 @@
        "value": null,
        "proposed": null
       },
+      "estimand_type": null,
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "recipient",
       "statistic": "mean",
-      "n": null,
+      "n": 3523,
+      "n_obs": 21218,
+      "cluster_level": "agent",
       "mean": 0.141,
       "sd": null,
       "effect_reported": null,
@@ -1155,28 +1782,72 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": null,
       "estimated": false,
       "is_main": true,
-      "source": "Table 4, column 1",
-      "result_notes": "Observations: 21,218.",
+      "source": "Table 4",
+      "result_notes": null,
       "stats_items": [
-       16
+       16,
+       11,
+       13
       ],
       "effect_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Values clear from Table 4."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {}
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "outcome_class": [
+         [
+          "performance",
+          2
+         ],
+         [
+          "subjective",
+          1
+         ]
+        ],
+        "finding_type": [
+         [
+          "secondary_outcome",
+          2
+         ],
+         [
+          "productivity_quality",
+          1
+         ]
+        ],
+        "n": [
+         [
+          3523,
+          2
+         ],
+         [
+          5179,
+          1
+         ]
+        ],
+        "is_main": [
+         [
+          true,
+          2
+         ],
+         [
+          false,
+          1
+         ]
+        ]
+       }
       },
-      "stats_quote": "Table 4: Agent and Customer Sentiment",
+      "stats_quote": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "stats_page": 56,
-      "stats_quote_cells": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***  (0.0133) (0.00315) Observations 21,218 21,218 R-squared 0.485 0.596 Year Month FE YES YES Location FE YES YES Agent FE YES YES Agent Tenure FE YES YES DV Mean 0.141 0.896",
+      "stats_quote_cells": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***  (0.0133) (0.00315) Observations 21,218 21,218 R-squared 0.485 0.596 Year Month FE YES YES Location FE YES YES Agent FE YES YES Agent Tenure FE YES YES DV Mean 0.141 0.896 \n Standard errors are clustered at the agent level. \n Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80",
       "effect_quote": null,
       "effect_page": null,
       "effect_quote_cells": null
@@ -1185,21 +1856,25 @@
       "arm": "T1",
       "vs_arm": "C",
       "measure": "Mean(Customer Sentiment)",
-      "outcome_class": "subjective",
+      "measure_unit": "score",
+      "outcome_class": "performance",
       "finding_type": {
        "value": "secondary_outcome",
        "proposed": null
       },
       "direction": "up",
       "contrast_type": {
-       "value": "ai_vs_no_ai",
+       "value": "pre_vs_post",
        "proposed": null
       },
+      "estimand_type": "itt",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "recipient",
-      "statistic": null,
-      "n": null,
+      "statistic": "mean",
+      "n": 1636,
+      "n_obs": 21218,
+      "cluster_level": "agent",
       "mean": null,
       "sd": null,
       "effect_reported": "0.177***",
@@ -1208,45 +1883,88 @@
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "sentiment score",
+      "effect_units": "score",
       "se": 0.0133,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": "***",
       "estimated": false,
       "is_main": true,
-      "source": "Table 4, column 1",
-      "result_notes": "Observations: 21,218.",
-      "stats_items": [],
+      "source": "Table 4",
+      "result_notes": "Effect from column 1",
+      "stats_items": [
+       13
+      ],
       "effect_items": [
        16
       ],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Extracted cleanly from regression table."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
+        "outcome_class": [
+         [
+          "performance",
+          2
+         ],
+         [
+          "subjective",
+          1
+         ]
+        ],
+        "finding_type": [
+         [
+          "secondary_outcome",
+          2
+         ],
+         [
+          "productivity_quality",
+          1
+         ]
+        ],
         "statistic": [
+         [
+          "mean",
+          2
+         ],
          [
           null,
           1
+         ]
+        ],
+        "n": [
+         [
+          1636,
+          2
          ],
          [
-          "mean",
+          5179,
+          1
+         ]
+        ],
+        "effect_type": [
+         [
+          "difference_in_differences",
+          2
+         ],
+         [
+          "regression_coefficient",
           1
          ]
         ]
        }
       },
-      "stats_quote": null,
-      "stats_page": null,
-      "stats_quote_cells": null,
-      "effect_quote": "Table 4: Agent and Customer Sentiment",
+      "stats_quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+      "stats_page": 53,
+      "stats_quote_cells": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80",
+      "effect_quote": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "effect_page": 56,
       "effect_quote_cells": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***  (0.0133) (0.00315) Observations 21,218 21,218 R-squared 0.485 0.596 Year Month FE YES YES Location FE YES YES Agent FE YES YES Agent Tenure FE YES YES DV Mean 0.141 0.896"
      },
@@ -1254,6 +1972,7 @@
       "arm": "C",
       "vs_arm": null,
       "measure": "Mean(Agent Sentiment)",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1264,11 +1983,14 @@
        "value": null,
        "proposed": null
       },
+      "estimand_type": null,
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": "mean",
-      "n": null,
+      "n": 3523,
+      "n_obs": 21218,
+      "cluster_level": "agent",
       "mean": 0.896,
       "sd": null,
       "effect_reported": null,
@@ -1282,28 +2004,52 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": null,
       "estimated": false,
       "is_main": true,
-      "source": "Table 4, column 2",
-      "result_notes": "Observations: 21,218.",
+      "source": "Table 4",
+      "result_notes": null,
       "stats_items": [
-       16
+       16,
+       11,
+       13
       ],
       "effect_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Values clear from Table 4."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {}
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "n": [
+         [
+          3523,
+          2
+         ],
+         [
+          5179,
+          1
+         ]
+        ],
+        "is_main": [
+         [
+          true,
+          2
+         ],
+         [
+          false,
+          1
+         ]
+        ]
+       }
       },
-      "stats_quote": "Table 4: Agent and Customer Sentiment",
+      "stats_quote": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "stats_page": 56,
-      "stats_quote_cells": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***  (0.0133) (0.00315) Observations 21,218 21,218 R-squared 0.485 0.596 Year Month FE YES YES Location FE YES YES Agent FE YES YES Agent Tenure FE YES YES DV Mean 0.141 0.896",
+      "stats_quote_cells": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***  (0.0133) (0.00315) Observations 21,218 21,218 R-squared 0.485 0.596 Year Month FE YES YES Location FE YES YES Agent FE YES YES Agent Tenure FE YES YES DV Mean 0.141 0.896 \n Standard errors are clustered at the agent level. \n Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80",
       "effect_quote": null,
       "effect_page": null,
       "effect_quote_cells": null
@@ -1312,6 +2058,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "measure": "Mean(Agent Sentiment)",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1319,14 +2066,17 @@
       },
       "direction": "up",
       "contrast_type": {
-       "value": "ai_vs_no_ai",
+       "value": "pre_vs_post",
        "proposed": null
       },
+      "estimand_type": "itt",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
-      "statistic": null,
-      "n": null,
+      "statistic": "mean",
+      "n": 1636,
+      "n_obs": 21218,
+      "cluster_level": "agent",
       "mean": null,
       "sd": null,
       "effect_reported": "0.0198***",
@@ -1335,79 +2085,217 @@
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "sentiment score",
+      "effect_units": "score",
       "se": 0.00315,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
+      "p_reported": "***",
       "estimated": false,
       "is_main": true,
-      "source": "Table 4, column 2",
-      "result_notes": "Observations: 21,218.",
-      "stats_items": [],
+      "source": "Table 4",
+      "result_notes": "Effect from column 2",
+      "stats_items": [
+       13
+      ],
       "effect_items": [
        16
       ],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Extracted cleanly from regression table."
+        "notes": "Values explicitly printed in table."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
         "statistic": [
          [
-          null,
-          1
+          "mean",
+          2
          ],
          [
-          "mean",
+          null,
+          1
+         ]
+        ],
+        "n": [
+         [
+          1636,
+          2
+         ],
+         [
+          5179,
+          1
+         ]
+        ],
+        "effect_type": [
+         [
+          "difference_in_differences",
+          2
+         ],
+         [
+          "regression_coefficient",
           1
          ]
         ]
        }
       },
-      "stats_quote": null,
-      "stats_page": null,
-      "stats_quote_cells": null,
-      "effect_quote": "Table 4: Agent and Customer Sentiment",
+      "stats_quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+      "stats_page": 53,
+      "stats_quote_cells": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80",
+      "effect_quote": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
       "effect_page": 56,
       "effect_quote_cells": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***  (0.0133) (0.00315) Observations 21,218 21,218 R-squared 0.485 0.596 Year Month FE YES YES Location FE YES YES Agent FE YES YES Agent Tenure FE YES YES DV Mean 0.141 0.896"
+     },
+     {
+      "arm": "C",
+      "vs_arm": null,
+      "measure": "Resolutions per Hour",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_volume",
+       "proposed": null
+      },
+      "direction": "up",
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": "mean",
+      "n": 3523,
+      "n_obs": 12328,
+      "cluster_level": "agent",
+      "mean": 2.174,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "estimated": false,
+      "is_main": true,
+      "source": "Table 2, column 3",
+      "result_notes": "DV Mean from col 3",
+      "stats_items": [
+       11,
+       13,
+       14
+      ],
+      "effect_items": [],
+      "confidence": {
+       "results": {
+        "level": "high",
+        "notes": "Statistics clearly documented in tables."
+       }
+      },
+      "_runs": {
+       "found": 1,
+       "of": 3,
+       "alt": {}
+      },
+      "stats_quote": "Standard errors are clustered at the agent level.",
+      "stats_page": 15,
+      "stats_quote_cells": "Standard errors are clustered at the agent level. \n Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80 \n Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221*** 0.180*** 0.138***  (0.0542) (0.0520) (0.0498) (0.0211) (0.0188) (0.0199) Ever Treated 0.109* 0.0572*      (0.0582) (0.0316)     Observations 13,225 12,328 12,328 12,776 11,904 11,904 R-squared 0.250 0.563 0.575 0.260 0.571 0.592 Year Month FE YES YES YES YES YES YES Location FE YES YES YES YES YES YES Agent FE - YES YES - YES YES Agent Tenure FE - - YES - - YES DV Mean 2.121 2.174 2.174   ",
+      "effect_quote": null,
+      "effect_page": null,
+      "effect_quote_cells": null
+     },
+     {
+      "arm": "T1",
+      "vs_arm": "C",
+      "measure": "Resolutions per Hour",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_volume",
+       "proposed": null
+      },
+      "direction": "up",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "n": 1636,
+      "n_obs": 12328,
+      "cluster_level": "agent",
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.301***",
+      "effect_value": 0.301,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "count",
+      "se": 0.0498,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "estimated": false,
+      "is_main": true,
+      "source": "Table 2, column 3",
+      "result_notes": null,
+      "stats_items": [
+       13
+      ],
+      "effect_items": [
+       11,
+       14
+      ],
+      "confidence": {
+       "results": {
+        "level": "high",
+        "notes": "Standard effects table."
+       }
+      },
+      "_runs": {
+       "found": 1,
+       "of": 3,
+       "alt": {}
+      },
+      "stats_quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+      "stats_page": 53,
+      "stats_quote_cells": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80",
+      "effect_quote": "Standard errors are clustered at the agent level.",
+      "effect_page": 15,
+      "effect_quote_cells": "Standard errors are clustered at the agent level. \n Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221*** 0.180*** 0.138***  (0.0542) (0.0520) (0.0498) (0.0211) (0.0188) (0.0199) Ever Treated 0.109* 0.0572*      (0.0582) (0.0316)     Observations 13,225 12,328 12,328 12,776 11,904 11,904 R-squared 0.250 0.563 0.575 0.260 0.571 0.592 Year Month FE YES YES YES YES YES YES Location FE YES YES YES YES YES YES Agent FE - YES YES - YES YES Agent Tenure FE - - YES - - YES DV Mean 2.121 2.174 2.174   "
      }
     ],
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task and experimental procedure are well described."
+      "notes": "Task correctly maps to the description of chat support agents."
      },
      "complexity": {
       "level": "high",
-      "notes": "Task complexity dimensions are clear."
+      "notes": "Task elements like knowledge, interdependence and context are well detailed."
      }
     },
     "_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "iwa": [
-       [
-        [
-         "4.A.4.a.8.I03"
-        ],
-        1
-       ],
-       [
-        [
-         "4.A.4.a.8.I03",
-         "4.A.3.b.1.I04"
-        ],
-        1
-       ]
-      ]
-     }
+     "found": 3,
+     "of": 3,
+     "alt": {}
     }
    }
   ]
@@ -1415,14 +2303,14 @@
  "quotes": [
   {
    "path": "study.meets_criteria",
-   "quote": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction), which is calculated by randomly surveying customers after a chat and calculating the percentage of customers who would recommend an agent minus the percentage who would not.",
-   "page": 12,
+   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+   "page": 13,
    "check": "page"
   },
   {
    "path": "study.scale",
-   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-   "page": 11,
+   "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+   "page": 13,
    "check": "page"
   },
   {
@@ -1432,9 +2320,21 @@
    "check": "page"
   },
   {
-   "path": "study.ai_measure",
+   "path": "study.design_type",
    "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
    "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
+   "page": 54,
+   "check": "table_cells"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "To examine the impacts of this deployment, we construct several key variables, all aggregated to the agent-month level, which is our primary level of analysis.",
+   "page": 14,
    "check": "page"
   },
   {
@@ -1444,27 +2344,15 @@
    "check": "page"
   },
   {
-   "path": "study.unit_of_analysis",
-   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+   "path": "study.period_start",
+   "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
    "page": 13,
    "check": "page"
   },
   {
-   "path": "study.sample_population",
-   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-   "page": 11,
-   "check": "page"
-  },
-  {
-   "path": "study.sample_population_type",
-   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-   "page": 11,
-   "check": "page"
-  },
-  {
-   "path": "study.sample_expertise",
-   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-   "page": 11,
+   "path": "study.period_end",
+   "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
+   "page": 13,
    "check": "page"
   },
   {
@@ -1474,15 +2362,9 @@
    "check": "page"
   },
   {
-   "path": "study.sample_representativeness",
-   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-   "page": 11,
-   "check": "page"
-  },
-  {
-   "path": "study.countries",
-   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-   "page": 11,
+   "path": "study.incentivized",
+   "quote": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
+   "page": 12,
    "check": "page"
   },
   {
@@ -1510,22 +2392,10 @@
    "check": "page"
   },
   {
-   "path": "tasks[0].experimental_design",
-   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
-   "page": 13,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].design_type",
-   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
-   "page": 13,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].task_description",
-   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "quote": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
    "page": 11,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].who",
@@ -1535,7 +2405,7 @@
   },
   {
    "path": "tasks[0].graded_how",
-   "quote": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction), which is calculated by randomly surveying customers after a chat and calculating the percentage of customers who would recommend an agent minus the percentage who would not.",
+   "quote": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
    "page": 12,
    "check": "page"
   },
@@ -1553,32 +2423,104 @@
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
-   "page": 11,
-   "check": "table_cells"
-  },
-  {
-   "path": "tasks[0].resources_context",
-   "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
+   "quote": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
    "page": 12,
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[0].ai_role",
+   "path": "tasks[0].resources_context",
+   "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues.",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
    "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
    "page": 13,
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[0].n_arm",
-   "quote": "Table 1: Applicant Summary Statistics",
-   "page": 53,
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
    "check": "page"
   },
   {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+   "page": 53,
+   "check": "table_cells"
+  },
+  {
    "path": "tasks[0].arms[0].arm_description",
-   "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression: yit “ δt ` αi ` βAIit ` γXit ` ϵit (1) Our outcome variables yit capture various measures of productivity for agenti in year-month t, as outlined earlier.",
-   "page": 15,
+   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+   "page": 53,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues.",
+   "page": 12,
    "check": "page"
   },
   {
@@ -1589,7 +2531,7 @@
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
+   "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues.",
    "page": 12,
    "check": "page"
   },
@@ -1600,162 +2542,534 @@
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[1].n_arm",
-   "quote": "Table 1: Applicant Summary Statistics",
-   "page": 53,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].arm_description",
-   "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
-   "page": 12,
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+   "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].results[0].stats",
-   "quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)",
+   "quote": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
    "page": 54,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[1].effect",
-   "quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)",
+   "quote": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
    "page": 54,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[2].stats",
-   "quote": "Table 3: Main Effects: Additional Outcomes",
-   "page": 55,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[3].effect",
-   "quote": "Table 3: Main Effects: Additional Outcomes",
-   "page": 55,
-   "check": "page"
+   "quote": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
+   "page": 54,
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[4].stats",
-   "quote": "Table 3: Main Effects: Additional Outcomes",
+   "quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
    "page": 55,
-   "check": "page"
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+   "page": 53,
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[5].effect",
-   "quote": "Table 3: Main Effects: Additional Outcomes",
+   "quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
    "page": 55,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[6].stats",
-   "quote": "Table 3: Main Effects: Additional Outcomes",
+   "quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
    "page": 55,
-   "check": "page"
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+   "page": 53,
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[7].effect",
-   "quote": "Table 3: Main Effects: Additional Outcomes",
+   "quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
    "page": 55,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[8].stats",
-   "quote": "Table 3: Main Effects: Additional Outcomes",
+   "quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
    "page": 55,
-   "check": "page"
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+   "page": 53,
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[9].effect",
-   "quote": "Table 3: Main Effects: Additional Outcomes",
+   "quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
    "page": 55,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[10].stats",
-   "quote": "Table 4: Agent and Customer Sentiment",
-   "page": 56,
-   "check": "page"
+   "quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
+   "page": 55,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+   "page": 53,
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[11].effect",
-   "quote": "Table 4: Agent and Customer Sentiment",
-   "page": 56,
-   "check": "page"
+   "quote": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
+   "page": 55,
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[12].stats",
-   "quote": "Table 4: Agent and Customer Sentiment",
+   "quote": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
    "page": 56,
-   "check": "page"
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+   "page": 53,
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[13].effect",
-   "quote": "Table 4: Agent and Customer Sentiment",
+   "quote": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
    "page": 56,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
+   "page": 56,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+   "page": 53,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[15].effect",
+   "quote": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated Observations R-squared Year Month FE Location FE Agent FE Agent Tenure FE DV Mean",
+   "page": 56,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "Standard errors are clustered at the agent level.",
+   "page": 15,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats Agents Number of Teams Share US Agents Distinct Locations Average Chats per Month Average Handle Time (Min) St. Average Handle Time (Min) Resolution Rate Resolutions Per Hour Customer Satisfaction (NPS)",
+   "page": 53,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[17].effect",
+   "quote": "Standard errors are clustered at the agent level.",
+   "page": 15,
    "check": "page"
   }
  ],
  "issues": [
   {
+   "path": "tasks[0].results[0].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 5179 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[6].stats:n",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n = 3523 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[0]",
+   "code": "n_exceeds_arm",
+   "severity": "warn",
+   "message": "n 5179 exceeds the arm's n_arm 3523"
+  },
+  {
+   "path": "tasks[0].results[1]",
+   "code": "n_exceeds_arm",
+   "severity": "warn",
+   "message": "n 5179 exceeds the arm's n_arm 1636"
+  },
+  {
+   "path": "tasks[0].results[2]",
+   "code": "n_exceeds_arm",
+   "severity": "warn",
+   "message": "n 5179 exceeds the arm's n_arm 3523"
+  },
+  {
+   "path": "tasks[0].results[3]",
+   "code": "n_exceeds_arm",
+   "severity": "warn",
+   "message": "n 5179 exceeds the arm's n_arm 1636"
+  },
+  {
    "path": "study.focus_dimension",
    "code": "runs_disagree",
    "severity": "warn",
-   "message": "the runs differ on this cell; the majority is kept: [\"demand\"] (1 run) | [\"supply\"] (1 run)"
+   "message": "the runs differ on this cell; the majority is kept: [\"demand\"] (2 runs) | [\"supply\", \"demand\"] (1 run)"
   },
   {
-   "path": "task[T1].iwa",
+   "path": "task[T1].arm[C].countries",
    "code": "runs_disagree",
    "severity": "warn",
-   "message": "the runs differ on this cell; the majority is kept: [\"4.A.4.a.8.I03\"] (1 run) | [\"4.A.4.a.8.I03\", \"4.A.3.b.1.I04\"] (1 run)"
+   "message": "the runs differ on this cell; the majority is kept: [\"Philippines\", \"United States\"] (2 runs) | [\"United States\", \"Philippines\", \"online, unspecified\"] (1 run)"
   },
   {
-   "path": "task[T1].row[T1|T1|C|average handle time (aht)|full sample|].statistic",
+   "path": "task[T1].arm[C].sample_expertise",
    "code": "runs_disagree",
    "severity": "warn",
-   "message": "the runs differ on this cell; the majority is kept: null (1 run) | \"mean\" (1 run)"
+   "message": "the runs differ on this cell; the majority is kept: \"expert\" (2 runs) | \"mixed\" (1 run)"
+  },
+  {
+   "path": "task[T1].arm[T1].ai_role",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"open_ended_assistance\" (2 runs) | \"other\" (1 run)"
+  },
+  {
+   "path": "task[T1].arm[T1].countries",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: [\"Philippines\", \"United States\"] (2 runs) | [\"United States\", \"Philippines\", \"online, unspecified\"] (1 run)"
+  },
+  {
+   "path": "task[T1].arm[T1].sample_expertise",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"expert\" (2 runs) | \"mixed\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|aht|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: true (2 runs) | false (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|aht|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 3523 (2 runs) | 5179 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|calls/hr|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: true (2 runs) | false (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|calls/hr|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 3523 (2 runs) | 5179 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(res./hr)|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 5179 (1 run) | 3523 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|mean(agent sentiment)|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: true (2 runs) | false (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|mean(agent sentiment)|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 3523 (2 runs) | 5179 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|mean(customer sentiment)|full sample|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"secondary_outcome\" (2 runs) | \"productivity_quality\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|mean(customer sentiment)|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: true (2 runs) | false (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|mean(customer sentiment)|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 3523 (2 runs) | 5179 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|mean(customer sentiment)|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"performance\" (2 runs) | \"subjective\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|nps|full sample|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"productivity_quality\" (2 runs) | \"secondary_outcome\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|nps|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: true (2 runs) | false (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|nps|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 3523 (2 runs) | 5179 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|nps|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"performance\" (2 runs) | \"subjective\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|res. rate|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: true (2 runs) | false (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|res. rate|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 3523 (2 runs) | 5179 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|res./hr|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: true (1 run) | false (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|res./hr|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 5179 (1 run) | 3523 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"difference_in_differences\" (2 runs) | \"regression_coefficient\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 1636 (2 runs) | 5179 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"mean\" (2 runs) | null (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"difference_in_differences\" (2 runs) | \"regression_coefficient\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 1636 (2 runs) | 5179 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"mean\" (2 runs) | null (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(res./hr)|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"difference_in_differences\" (1 run) | \"regression_coefficient\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(res./hr)|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 5179 (1 run) | 1636 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(agent sentiment)|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"difference_in_differences\" (2 runs) | \"regression_coefficient\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(agent sentiment)|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 1636 (2 runs) | 5179 (1 run)"
   },
   {
    "path": "task[T1].row[T1|T1|C|mean(agent sentiment)|full sample|].statistic",
    "code": "runs_disagree",
    "severity": "warn",
-   "message": "the runs differ on this cell; the majority is kept: null (1 run) | \"mean\" (1 run)"
+   "message": "the runs differ on this cell; the majority is kept: \"mean\" (2 runs) | null (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(customer sentiment)|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"difference_in_differences\" (2 runs) | \"regression_coefficient\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(customer sentiment)|full sample|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"secondary_outcome\" (2 runs) | \"productivity_quality\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(customer sentiment)|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 1636 (2 runs) | 5179 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(customer sentiment)|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"performance\" (2 runs) | \"subjective\" (1 run)"
   },
   {
    "path": "task[T1].row[T1|T1|C|mean(customer sentiment)|full sample|].statistic",
    "code": "runs_disagree",
    "severity": "warn",
-   "message": "the runs differ on this cell; the majority is kept: null (1 run) | \"mean\" (1 run)"
+   "message": "the runs differ on this cell; the majority is kept: \"mean\" (2 runs) | null (1 run)"
   },
   {
-   "path": "task[T1].row[T1|T1|C|net promoter score (nps)|full sample|].statistic",
+   "path": "task[T1].row[T1|T1|C|nps|full sample|].effect_type",
    "code": "runs_disagree",
    "severity": "warn",
-   "message": "the runs differ on this cell; the majority is kept: null (1 run) | \"mean\" (1 run)"
+   "message": "the runs differ on this cell; the majority is kept: \"difference_in_differences\" (2 runs) | \"regression_coefficient\" (1 run)"
   },
   {
-   "path": "task[T1].row[T1|T1|C|resolution rate (res. rate)|full sample|].statistic",
+   "path": "task[T1].row[T1|T1|C|nps|full sample|].finding_type",
    "code": "runs_disagree",
    "severity": "warn",
-   "message": "the runs differ on this cell; the majority is kept: null (1 run) | \"mean\" (1 run)"
+   "message": "the runs differ on this cell; the majority is kept: \"productivity_quality\" (2 runs) | \"secondary_outcome\" (1 run)"
   },
   {
-   "path": "task[T1].row[T1|T1|C|resolutions per hour (res./hr)|full sample|].statistic",
+   "path": "task[T1].row[T1|T1|C|nps|full sample|].n",
    "code": "runs_disagree",
    "severity": "warn",
-   "message": "the runs differ on this cell; the majority is kept: null (1 run) | \"mean\" (1 run)"
+   "message": "the runs differ on this cell; the majority is kept: 1636 (2 runs) | 5179 (1 run)"
   },
   {
-   "path": "task[T1].row[T1|C|None|calls/hr|full sample|]",
+   "path": "task[T1].row[T1|T1|C|nps|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"performance\" (2 runs) | \"subjective\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|nps|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"mean\" (2 runs) | null (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|res. rate|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"difference_in_differences\" (2 runs) | \"regression_coefficient\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|res. rate|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 1636 (2 runs) | 5179 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|res. rate|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"mean\" (2 runs) | null (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|res./hr|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: \"difference_in_differences\" (1 run) | \"regression_coefficient\" (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|res./hr|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the runs differ on this cell; the majority is kept: 5179 (1 run) | 1636 (1 run)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(res./hr)|full sample|]",
    "code": "not_in_all_runs",
    "severity": "warn",
-   "message": "returned by 1 of 2 runs; pooled for the coder to keep or drop"
+   "message": "returned by 2 of 3 runs; pooled for the coder to keep or drop"
   },
   {
-   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|]",
+   "path": "task[T1].row[T1|C|None|res./hr|full sample|]",
    "code": "not_in_all_runs",
    "severity": "warn",
-   "message": "returned by 1 of 2 runs; pooled for the coder to keep or drop"
+   "message": "returned by 2 of 3 runs; pooled for the coder to keep or drop"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|resolutions per hour|full sample|]",
+   "code": "not_in_all_runs",
+   "severity": "warn",
+   "message": "returned by 1 of 3 runs; pooled for the coder to keep or drop"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(res./hr)|full sample|]",
+   "code": "not_in_all_runs",
+   "severity": "warn",
+   "message": "returned by 2 of 3 runs; pooled for the coder to keep or drop"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|res./hr|full sample|]",
+   "code": "not_in_all_runs",
+   "severity": "warn",
+   "message": "returned by 2 of 3 runs; pooled for the coder to keep or drop"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|resolutions per hour|full sample|]",
+   "code": "not_in_all_runs",
+   "severity": "warn",
+   "message": "returned by 1 of 3 runs; pooled for the coder to keep or drop"
   }
  ]
 }

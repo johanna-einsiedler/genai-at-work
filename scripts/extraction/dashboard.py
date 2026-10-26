@@ -77,7 +77,7 @@ def build():
                     "year": study.get(p["record_id"], {}).get("year", ""), "design": study.get(p["record_id"], {}).get("research_design", ""),
                     "population": study.get(p["record_id"], {}).get("sample_population_type", ""), "n": study.get(p["record_id"], {}).get("sample_size", ""),
                     "summary": study.get(p["record_id"], {}).get("summary", ""),
-                    "tasks": [{"task_id": t["task_id"], "name": t.get("task_name", ""), "label": t.get("task_label", ""), "design": t.get("design_type", ""),
+                    "tasks": [{"task_id": t["task_id"], "name": t.get("task_name", ""), "label": t.get("task_label", ""), "design": study.get(p["record_id"], {}).get("design_type", ""),
                                "complex": t.get("complex_model", "")} for t in tasks if t["record_id"] == p["record_id"]],
                     "main": [{"task": r["task_id"], "arm": r["arm"], "measure": r["measure"], "subgroup": r.get("subgroup", ""), "effect": r.get("effect_reported", ""),
                               "g": num(r.get("g")), "finding": r.get("finding_type", ""), "contrast": r.get("contrast_type", ""),
