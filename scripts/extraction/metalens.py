@@ -2,7 +2,7 @@
 """Metalens files for the human review of the extraction.
 
     python3 -m scripts.extraction.metalens --preset                 # write the preset (format 2, mode import)
-    python3 -m scripts.extraction.metalens --import [--ids FILE] [--blind] [--force] [--out DIR]
+    python3 -m scripts.extraction.metalens --import [--ids FILE] [--blind | --evidence] [--force] [--out DIR]
     python3 -m scripts.extraction.metalens --validate [--ids FILE]  # check the import files with Metalens's validator
 
 The preset `genai-work-extraction` (screening/abstract/metalens_preset/) declares the taxonomy
@@ -165,7 +165,9 @@ def _other(cell, v):
     return val
 
 
-def import_file(m, e, pages, summary=None, blind=False):
+def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
+    """blind: nothing of the model; evidence_only: the reader's items (passages and tables)
+    shown and highlighted, no label prefilled; else the model's record with its quotes."""
     rec = m["record"]
     study = rec.get("study") or {}
     evidence = []
@@ -178,6 +180,21 @@ def import_file(m, e, pages, summary=None, blind=False):
     year = (e.get("date") or "")[:4]
     meta = {"title": e.get("title") or m.get("title"), "doi": e.get("doi"), "year": int(year) if year.isdigit() else None,
             "authors": e.get("authors") or [], "journal": e.get("venue")}
+    if evidence_only:
+        from .passages import items_text, load_passages
+        p = load_passages(m["record_id"])
+        items_md = items_text(p) if p else (m.get("evidence_items_md") or "")
+        note = {"level": "medium", "notes": "evidence shown, no label prefilled: judge from the items and the PDF"}
+        for v in T.by_level("study"):
+            meta[v["field"]] = [] if v["type"] == "table" else None
+        meta["confidence"] = {g: dict(note) for g in ("design", "sample")}
+        task = {v["field"]: None for v in T.by_level("task")}
+        task.update({"evidence_items": items_md or None, "arms": [], "results": [],
+                     "confidence": {g: dict(note) for g in ("task", "complexity")}})
+        for it in (p or {}).get("items") or []:                        # every item highlights in the PDF, on the task card
+            if it.get("check") in FOUND:
+                ev(it.get("text"), it.get("page"), "tasks[0]", f"item {it['id']} ({it['kind']})")
+        return {"paper_metadata": meta, "tasks": [task], "evidence": evidence, "source_pdf": f"{m['record_id']}.pdf"}
     if blind:
         # nothing of the model's record: one empty task (the coder adds arms and rows), every
         # confidence group rated once so the validator has nothing to say
@@ -271,7 +288,7 @@ def read_imported():
         return {r["record_id"]: r for r in csv.DictReader(f)}
 
 
-def write_imports(ids=None, blind=False, force=False, out_dir=None):
+def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_only=False):
     """out_dir: write somewhere else (a trial set for the interface) without touching imported.csv."""
     scratch = out_dir is not None
     out_dir = Path(out_dir) if out_dir else IMPORT
@@ -294,7 +311,7 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None):
         if not m or m.get("status") != "done":
             continue
         _, pages = load_text(rid)
-        obj = import_file(m, pool.get(rid) or {}, pages, load_summary(rid), blind=blind)
+        obj = import_file(m, pool.get(rid) or {}, pages, load_summary(rid), blind=blind, evidence_only=evidence_only)
         if PS and spec:
             problems = [x for x in PS.validate_result(obj, spec) if x.get("code") not in ("missing_confidence",)]
             issues_total += len(problems)
@@ -304,7 +321,7 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None):
         src = PDF / f"{rid}.pdf"
         if src.exists():
             shutil.copyfile(src, out_dir / f"{rid}.pdf")
-        done[rid] = {"record_id": rid, "mode": "blind" if blind else "assisted", "prompt_hash": m.get("prompt_hash"),
+        done[rid] = {"record_id": rid, "mode": "blind" if blind else "evidence" if evidence_only else "assisted", "prompt_hash": m.get("prompt_hash"),
                      "schema_hash": T.schema_hash(), "preset_version": PRESET_VERSION,
                      "written_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
         written.append(rid)
@@ -324,7 +341,8 @@ def main() -> int:
     ap.add_argument("--import", dest="do_import", action="store_true")
     ap.add_argument("--validate", action="store_true")
     ap.add_argument("--ids")
-    ap.add_argument("--blind", action="store_true")
+    ap.add_argument("--blind", action="store_true", help="nothing prefilled, no evidence")
+    ap.add_argument("--evidence", action="store_true", help="the reader's passages and tables shown and highlighted, no label prefilled")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--out", help="write the import files to this folder instead, without recording them (a trial)")
     a = ap.parse_args()
@@ -348,9 +366,9 @@ def main() -> int:
         if a.validate:
             print("validation runs as part of --import; use --import --force on a scratch copy to re-check")
         if a.do_import:
-            written, skipped, issues = write_imports(ids, a.blind, a.force, a.out)
+            written, skipped, issues = write_imports(ids, a.blind, a.force, a.out, a.evidence)
             where = Path(a.out) if a.out else IMPORT
-            print(f"import files: {len(written)} written ({'blind' if a.blind else 'assisted'}), {len(skipped)} already "
+            print(f"import files: {len(written)} written ({'blind' if a.blind else 'evidence only' if a.evidence else 'assisted'}), {len(skipped)} already "
                   f"imported (skipped; --force to rewrite), {issues} validator issues -> {where}/")
     return 0
 

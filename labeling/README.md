@@ -60,6 +60,17 @@ sheet or the model changes the prompt hash: `--write-prompt` logs it, the store 
 changes and every paper is re-extracted; `migrations.py --apply` carries the coders'
 corrections across a schema change and marks papers for re-review.
 
+## Import modes
+
+`metalens.py --import` writes one of three kinds of file per paper (`--out DIR` for a trial
+set that is not recorded in `metalens/imported.csv`):
+
+- **assisted** (default): the model's record prefilled, every value with its quote highlighted;
+- **`--evidence`**: every passage and table the reader took (numbered, tables rendered) on the
+  Evidence tab and highlighted in the PDF, **no label prefilled** — the coder labels from the
+  items and the PDF and says whether extra evidence was needed;
+- **`--blind`**: nothing at all; the coder extracts from the PDF with the codebook.
+
 ## For the coders
 
 One Metalens dataset per coder and mode, named `assisted coderN` or `blind coderN`. Import the
