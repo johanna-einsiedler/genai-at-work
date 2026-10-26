@@ -270,6 +270,12 @@ def snap_quote(quote, page, rpages):
         if SequenceMatcher(None, nq, nb[s:e], autojunk=False).ratio() < SNAP:
             continue
         a, b = idx[s], idx[e - 1] + 1
+        while 0 < a < b and body[a - 1].isalnum() and body[a].isalnum():     # never start mid-word
+            a += 1
+        while a < b and (body[a].isspace() or body[a] in ".,;:!?)]"):       # nor on a sentence's tail
+            a += 1
+        while b < len(body) and body[b - 1].isalnum() and body[b].isalnum():  # nor end mid-word
+            b += 1
         passage = re.sub(r"-\s*\n\s*", "", body[a:b])
         return " ".join(passage.split()), p
     return None

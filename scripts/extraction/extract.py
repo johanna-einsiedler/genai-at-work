@@ -287,9 +287,20 @@ def match_abstract(rec, rid, cache, client, model, pages):
             r = rec["tasks"][i]["results"][j]
             r["is_main"] = True
             r["abstract_number"] = m.get("number")
-            r["abstract_quote"] = m.get("sentence")
-            pg = next((p_ for p_, body in pages.items() if C.norm(m.get("sentence") or "")[:60] in body), 1) if pages else 1
+            sent = abstract_sentence(abstract, m.get("number") or "", m.get("sentence") or "")
+            r["abstract_quote"] = sent
+            pg = next((p_ for p_, body in pages.items() if C.norm(sent)[:60] in body), 1) if pages else 1
             r["abstract_page"] = pg
+
+
+def abstract_sentence(abstract, number, sentence):
+    """The abstract's own sentence (verbatim) for a match: the one that prints the number
+    and overlaps the model's sentence most, so the quote is the paper's text, not a
+    paraphrase cut mid-word."""
+    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", abstract) if x.strip()]
+    cands = [x for x in sents if number and number in x] or sents
+    key = set(C.norm(sentence).split())
+    return max(cands, key=lambda x: len(key & set(C.norm(x).split()))) if cands else sentence
 
 
 def extract_from_passages(rid, title, client, sdir, model=MODEL, min_agreement=0.9):
