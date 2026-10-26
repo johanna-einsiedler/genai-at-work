@@ -2,101 +2,77 @@
  "record_id": "cdac0b88059a",
  "status": "done",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "5c2af1507b",
- "summarized_at": "2026-10-23T15:17:56",
- "summary": "This study investigated the deployment of a generative AI conversational assistant among 5,179 customer support agents providing chat-based technical support. Access to the AI tool increased worker productivity by 14% (a 0.138 log point increase in resolutions per hour). This overall gain was driven by a 9% decline in average handle time (-0.0851 log points) equating to a 3.8 minute decrease per chat. Agents also experienced a 14% (0.37 unit or 0.149 log point) increase in the number of chats handled per hour. The AI impacts were highly uneven, increasing resolutions per hour by 0.29 log points for agents in the lowest skill quintile. Furthermore, agents with less than one month of tenure improved their resolutions per hour by 0.38 log points. The AI tool also improved mean customer sentiment by 0.177 points and mean agent sentiment by 0.0198 points. Finally, AI access reduced the attrition likelihood among agents with less than six months of experience by 10 percentage points (a -0.10 effect).",
+ "prompt_hash": "e6df707a82",
+ "summarized_at": "2026-10-26T20:36:56",
+ "summary": "This study evaluated the staggered introduction of a generative AI conversational assistant among 5,179 chat-based technical support agents. Overall, access to the AI tool significantly increased worker productivity, representing a 0.138 log point or 0.301 unit increase in resolutions per hour. The gains were distributed unevenly, with novice and low-skilled workers experiencing a 34% improvement in issues resolved per hour. Conversely, the tool had a minimal impact on the productivity of experienced and highly skilled workers. The AI assistance also decreased average handle time by 3.750 minutes, increased the resolution rate by 0.0128, and resulted in a -0.128 point change in surveyed customer satisfaction. Furthermore, customer sentiment significantly improved by 0.177. Finally, agent sentiment saw a minor but significant increase of 0.0198.",
  "statements": [
   {
    "id": "cdac0b88059a:1",
-   "statement": "This study investigated the deployment of a generative AI conversational assistant among 5,179 customer support agents providing chat-based technical support.",
-   "quote": "we study the staggered introduction of a generative AI-based conversational assistant using data from 5,179 customer support agents.",
+   "statement": "This study evaluated the staggered introduction of a generative AI conversational assistant among 5,179 chat-based technical support agents.",
+   "quote": "In this paper, we study the staggered introduction of a generative AI-based conversational assistant using data from 5,179 customer support agents.",
    "page": 2,
    "check": "page",
    "result_ref": null
   },
   {
    "id": "cdac0b88059a:2",
-   "statement": "Access to the AI tool increased worker productivity by 14% (a 0.138 log point increase in resolutions per hour).",
-   "quote": "access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
-   "page": 4,
-   "check": "other_page",
-   "result_ref": "T1/T1/Log(Resolutions Per Hour)",
-   "result_ref_resolved": {
-    "task": 0,
-    "row": 1
-   }
+   "statement": "Overall, access to the AI tool significantly increased worker productivity, representing a 0.138 log point or 0.301 unit increase in resolutions per hour.",
+   "quote": "VARIABLES Res./Hr Res./Hr Res./Hr Log(Res./Hr) Log(Res./Hr) Log(Res./Hr) P ost AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221*** 0.180*** 0.138***",
+   "page": 52,
+   "check": "elsewhere",
+   "result_ref": "T1/T1/Log(Resolutions per Hour) vs C",
+   "result_ref_resolved": null
   },
   {
    "id": "cdac0b88059a:3",
-   "statement": "This overall gain was driven by a 9% decline in average handle time (-0.0851 log points) equating to a 3.8 minute decrease per chat.",
-   "quote": "Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean",
-   "page": 14,
-   "check": "elsewhere",
-   "result_ref": "T1/T1/Log(Average Handle Time)",
+   "statement": "The gains were distributed unevenly, with novice and low-skilled workers experiencing a 34% improvement in issues resolved per hour.",
+   "quote": "including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+   "page": 2,
+   "check": "page",
+   "result_ref": "T1/T1/issues resolved per hour [novice and low-skilled workers] vs C",
    "result_ref_resolved": {
     "task": 0,
-    "row": 3
+    "row": 2
    }
   },
   {
    "id": "cdac0b88059a:4",
-   "statement": "Agents also experienced a 14% (0.37 unit or 0.149 log point) increase in the number of chats handled per hour.",
-   "quote": "Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
-   "page": 14,
-   "check": "elsewhere",
-   "result_ref": "T1/T1/Log(Chats Per Hour)",
+   "statement": "Conversely, the tool had a minimal impact on the productivity of experienced and highly skilled workers.",
+   "quote": "In contrast, we find minimal impacts on the productivity of more-experienced or more-skilled workers.",
+   "page": 4,
+   "check": "page",
+   "result_ref": "T1/T1/issues resolved per hour [experienced and highly skilled workers] vs C",
    "result_ref_resolved": {
     "task": 0,
-    "row": 5
+    "row": 2
    }
   },
   {
    "id": "cdac0b88059a:5",
-   "statement": "The AI impacts were highly uneven, increasing resolutions per hour by 0.29 log points for agents in the lowest skill quintile.",
-   "quote": "impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.",
-   "page": 17,
-   "check": "page",
-   "result_ref": "T1/T1/Log(Resolutions Per Hour) [lowest skill quintile]",
-   "result_ref_resolved": {
-    "task": 0,
-    "row": 10
-   }
+   "statement": "The AI assistance also decreased average handle time by 3.750 minutes, increased the resolution rate by 0.0128, and resulted in a -0.128 point change in surveyed customer satisfaction.",
+   "quote": "VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS) P ost AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128",
+   "page": 53,
+   "check": "elsewhere",
+   "result_ref": "T1/T1/AHT (Min) vs C",
+   "result_ref_resolved": null
   },
   {
    "id": "cdac0b88059a:6",
-   "statement": "Furthermore, agents with less than one month of tenure improved their resolutions per hour by 0.38 log points.",
-   "quote": "Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement",
-   "page": 18,
-   "check": "page",
-   "result_ref": "T1/T1/Log(Resolutions Per Hour) [agents with less than 1 month of tenure]",
-   "result_ref_resolved": {
-    "task": 0,
-    "row": 11
-   }
-  },
-  {
-   "id": "cdac0b88059a:7",
-   "statement": "The AI tool also improved mean customer sentiment by 0.177 points and mean agent sentiment by 0.0198 points.",
+   "statement": "Furthermore, customer sentiment significantly improved by 0.177.",
    "quote": "VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***",
    "page": 54,
    "check": "elsewhere",
-   "result_ref": "T1/T1/Mean(Customer Sentiment)",
-   "result_ref_resolved": {
-    "task": 0,
-    "row": 12
-   }
+   "result_ref": "T1/T1/Mean(Customer Sentiment) vs C",
+   "result_ref_resolved": null
   },
   {
-   "id": "cdac0b88059a:8",
-   "statement": "Finally, AI access reduced the attrition likelihood among agents with less than six months of experience by 10 percentage points (a -0.10 effect).",
-   "quote": "strongest reductions in attrition among newer agents, those with less than 6 months of experience. The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease",
-   "page": 28,
-   "check": "page",
-   "result_ref": "T1/T1/Attrition Likelihood [agents with less than 6 months of experience]",
-   "result_ref_resolved": {
-    "task": 0,
-    "row": 14
-   }
+   "id": "cdac0b88059a:7",
+   "statement": "Finally, agent sentiment saw a minor but significant increase of 0.0198.",
+   "quote": "VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***",
+   "page": 54,
+   "check": "elsewhere",
+   "result_ref": "T1/T1/Mean(Agent Sentiment) vs C",
+   "result_ref_resolved": null
   }
  ],
  "issues": [
@@ -105,14 +81,38 @@
    "code": "statement_without_row",
    "severity": "warn",
    "message": "a finding with a number rests on no result row (a missed row?)"
+  },
+  {
+   "path": "evidence_statements[1]",
+   "code": "result_ref_unknown",
+   "severity": "warn",
+   "message": "result_ref 'T1/T1/Log(Resolutions per Hour) vs C' names no row of the record"
+  },
+  {
+   "path": "evidence_statements[4]",
+   "code": "result_ref_unknown",
+   "severity": "warn",
+   "message": "result_ref 'T1/T1/AHT (Min) vs C' names no row of the record"
+  },
+  {
+   "path": "evidence_statements[5]",
+   "code": "result_ref_unknown",
+   "severity": "warn",
+   "message": "result_ref 'T1/T1/Mean(Customer Sentiment) vs C' names no row of the record"
+  },
+  {
+   "path": "evidence_statements[6]",
+   "code": "result_ref_unknown",
+   "severity": "warn",
+   "message": "result_ref 'T1/T1/Mean(Agent Sentiment) vs C' names no row of the record"
   }
  ],
  "usage": {
-  "input_tokens": 32614,
-  "output_tokens": 1146,
-  "thinking_tokens": 13964,
+  "input_tokens": 32584,
+  "output_tokens": 1017,
+  "thinking_tokens": 8077,
   "model_version": "gemini-3.1-pro-preview"
  },
- "statements_total": 8,
+ "statements_total": 7,
  "statements_failed": 0
 }

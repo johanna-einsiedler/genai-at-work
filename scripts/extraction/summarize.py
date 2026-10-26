@@ -86,6 +86,12 @@ def record_text(rec):
     return "\n".join(lines)
 
 
+def summary_store(model=MODEL):
+    import hashlib
+    h = hashlib.sha256(json.dumps([S.SUMMARY_PROMPT, S.SUMMARY_SCHEMA, model], sort_keys=True).encode()).hexdigest()[:10]
+    return store_dir(model).parent / f"summary_{h}_{model}"
+
+
 def summarize_paper(rid, client, model=MODEL):
     m = load_model(rid)
     if not m or m.get("status") != "done":
@@ -94,11 +100,14 @@ def summarize_paper(rid, client, model=MODEL):
     _, rpages = raw_pages(rid)
     if raw is None:
         return {"record_id": rid, "status": "no_text"}
-    sdir = store_dir(model)
+    sdir = summary_store(model)                      # its own store: the extraction prompt may change, the summary call need not
+    sdir.mkdir(parents=True, exist_ok=True)
     cache = Cache(sdir / f"{rid}.jsonl")
     user = (f"Title: {m.get('title', '')}\n\nExtracted record:\n\n{record_text(m['record'])}\n\n"
             f"Full text:\n\n{raw}")
-    ans = cached_call(cache, client, "summary:1", S.SUMMARY_PROMPT, user, S.SUMMARY_SCHEMA, model=model,
+    import hashlib
+    rec_hash = hashlib.sha256(record_text(m["record"]).encode()).hexdigest()[:10]
+    ans = cached_call(cache, client, f"summary:1:{rec_hash}", S.SUMMARY_PROMPT, user, S.SUMMARY_SCHEMA, model=model,
                       max_tokens=16000)
     refs = row_refs(m["record"])
     statements, issues = [], []
@@ -132,7 +141,7 @@ def summarize_paper(rid, client, model=MODEL):
                 issues.append({"path": f"evidence_statements[{k}]", "code": "statement_without_row", "severity": "warn",
                                "message": "a finding with a number rests on no result row (a missed row?)"})
         statements.append(rec)
-    usage = (cache.get("summary:1") or {}).get("usage") or {}
+    usage = (cache.get(f"summary:1:{rec_hash}") or {}).get("usage") or {}
     out = {"record_id": rid, "status": "done", "model": model, "prompt_hash": S.prompt_hash(),
            "summarized_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "summary": ans.get("summary") or "",
            "statements": statements, "issues": issues, "usage": usage,
@@ -155,9 +164,9 @@ def main() -> int:
     ap.add_argument("--yes", action="store_true")
     a = ap.parse_args()
     ids = [x for x in Path(a.ids).read_text().split() if x] if a.ids else [p.stem for p in sorted(MODEL_DIR.glob("*.json"))]
-    sdir = store_dir(a.model)
+    sdir = summary_store(a.model)
     todo = [rid for rid in ids if (MODEL_DIR / f"{rid}.json").exists()]
-    fresh = [rid for rid in todo if not Cache(sdir / f"{rid}.jsonl").get("summary:1")] if sdir.exists() else todo
+    fresh = [rid for rid in todo if not (sdir / f"{rid}.jsonl").exists()] if sdir.exists() else todo
     print(f"{len(todo)} records, {len(fresh)} to call (about 25k input and 2k output tokens each)")
     if fresh and not a.yes and sys.stdin.isatty() and input("proceed? [y/N] ").strip().lower() != "y":
         return 1
