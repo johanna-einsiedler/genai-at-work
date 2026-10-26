@@ -29,6 +29,7 @@ if __package__ in (None, ""):
 
 from ..screening.common import load_pool  # noqa: E402
 from ..screening.fulltext_judge import check_quote, load_text, raw_pages, snap_quote  # noqa: E402
+from ..textnorm import norm  # noqa: E402
 from . import taxonomy as T  # noqa: E402
 from .checks import FOUND_ALL as FOUND, table_cells  # noqa: E402
 from .extract import titles  # noqa: E402
@@ -142,6 +143,38 @@ def table_text(tb):
     return "\n".join(x for x in out if x)
 
 
+def kept_pages_of(text):
+    """The pages that have kept text after the cut (page markers precede the text they mark)."""
+    out, cur, buf = set(), None, 0
+    for line in text.splitlines():
+        if line.startswith("=== PAGE "):
+            if cur is not None and buf > 40:
+                out.add(cur)
+            cur, buf = int(line.split()[2]), 0
+        else:
+            buf += len(line.strip())
+    if cur is not None and buf > 40:
+        out.add(cur)
+    return out
+
+
+def in_sections(it, kept_norm, kept_pages, abstract_norm, front_norm):
+    """'sections' | 'abstract' | 'front' | 'outside': where the item's text comes from. A table
+    is placed by its page (its caption and rows are never contiguous in the text layer)."""
+    t = norm(it.get("text") or "")[:160]
+    if it.get("kind") == "table":
+        return "sections" if int(it.get("page") or 0) in kept_pages else "outside"
+    if t and t in kept_norm:
+        return "sections"
+    if t and t in abstract_norm:
+        return "abstract"
+    if t and t in front_norm:
+        return "front"
+    if int(it.get("page") or 0) in kept_pages and len(t) >= 30:
+        return "sections"                          # a passage across a line break the normalisation did not fold
+    return "outside"
+
+
 def verify_items(items, pages, rpages):
     for it in items:
         q, pg = it.get("text") or "", int(it.get("page") or 0)
@@ -191,14 +224,23 @@ def read_paper(rid, title, client, model=MODEL, abstract=""):
             it["markdown"] = table_text(it["table"])
     verify_items(items, pages, rpages)
     fields = {v["field"] for v in T.VARIABLES}
+    kept_norm, kept_pages = norm(text), kept_pages_of(text)
+    abs_norm, front_norm = norm(abstract), norm(report.get("front_matter", ""))
     for it in items:
         it["bears_on"] = [f for f in it.get("bears_on") or [] if f in fields]
+        it["origin"] = in_sections(it, kept_norm, kept_pages, abs_norm, front_norm)
+        if it["origin"] in ("abstract", "front") and not re.search(r"\d", it.get("text") or ""):
+            it["origin"] = "outside"                   # the abstract may only supply a sentence with a number
+        if it["origin"] == "outside" and it.get("check") in FOUND:
+            it["check"] = "outside_sections"           # found in the paper, but not in what the reader was given
     usage = (cache.get("read:1") or {}).get("usage") or {}
     out = {"record_id": rid, "title": title, "status": "done", "model": model, "prompt_hash": prompt_hash(),
            "read_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "sections": report, "abstract": abstract,
            "items": items, "groups": ans.get("groups") or [],
            "n_items": len(items), "n_tables": sum(1 for it in items if it.get("kind") == "table"),
-           "n_failed": sum(1 for it in items if it.get("check") not in FOUND), "usage": usage}
+           "n_failed": sum(1 for it in items if it.get("check") not in FOUND),
+           "n_outside": sum(1 for it in items if it.get("origin") == "outside"),
+           "n_abstract": sum(1 for it in items if it.get("origin") in ("abstract", "front")), "usage": usage}
     PASSAGES.mkdir(parents=True, exist_ok=True)
     (PASSAGES / f"{rid}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     return out
@@ -210,12 +252,15 @@ def load_passages(rid):
 
 
 def items_text(p, only_found=True):
-    """The items as the second reader (and the coder) see them."""
+    """The items as the second reader (and the coder) see them: the sections' items first,
+    the abstract's main-number sentences last and marked as such."""
     out = []
-    for it in p["items"]:
+    order = sorted(p["items"], key=lambda it: (it.get("origin") in ("abstract", "front"), it["id"]))
+    for it in order:
         if only_found and it.get("check") not in FOUND:
             continue
-        head = f"[{it['id']}] (p. {it['page']}, {it['kind']}" + (f", bears on {', '.join(it['bears_on'])}" if it.get("bears_on") else "") + ")"
+        src = ", from the abstract" if it.get("origin") in ("abstract", "front") else ""
+        head = f"[{it['id']}] (p. {it['page']}, {it['kind']}{src}" + (f", bears on {', '.join(it['bears_on'])}" if it.get("bears_on") else "") + ")"
         body = it.get("markdown") or it.get("text") or ""
         out.append(head + ("\n" + body if it.get("kind") == "table" else f" “{body}”") + (f"\n  note: {it['note']}" if it.get("note") else ""))
     return "\n\n".join(out)
@@ -244,7 +289,8 @@ def main() -> int:
         for k, f in enumerate(as_completed([ex.submit(work, rid) for rid in ids]), 1):
             r = f.result()
             if r.get("status") == "done":
-                print(f"[{k}/{len(ids)}] {r['record_id']} items {r['n_items']} (tables {r['n_tables']}, failed {r['n_failed']}); "
+                print(f"[{k}/{len(ids)}] {r['record_id']} items {r['n_items']} (tables {r['n_tables']}, failed {r['n_failed']}, "
+                      f"abstract {r['n_abstract']}, outside the sections {r['n_outside']}); "
                       f"sections {r['sections']['mode']} {r['sections']['chars_kept'] * 100 // max(r['sections']['chars_total'], 1)}%; "
                       + " ".join(f"{g['group']}={g['answerable']}" for g in r["groups"]) + f"; usage {r['usage'].get('input_tokens')}/{r['usage'].get('output_tokens')}")
             else:

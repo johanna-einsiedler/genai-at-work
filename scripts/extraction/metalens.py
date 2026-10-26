@@ -191,9 +191,24 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
         task = {v["field"]: None for v in T.by_level("task")}
         task.update({"evidence_items": items_md or None, "arms": [], "results": [],
                      "confidence": {g: dict(note) for g in ("task", "complexity")}})
-        for it in (p or {}).get("items") or []:                        # every item highlights in the PDF, on the task card
-            if it.get("check") in FOUND:
-                ev(it.get("text"), it.get("page"), "tasks[0]", f"item {it['id']} ({it['kind']})")
+        level_of = {v["field"]: v["level"] for v in T.VARIABLES}
+        for it in (p or {}).get("items") or []:                        # every item under the fields it bears on
+            if it.get("check") not in FOUND:
+                continue
+            tag = f"item {it['id']} ({it['kind']}" + (", abstract" if it.get("origin") in ("abstract", "front") else "") + ")"
+            paths, lower = [], []
+            for fld in it.get("bears_on") or []:
+                lvl = level_of.get(fld)
+                if lvl == "study":
+                    paths.append(f"paper_metadata.{fld}")
+                elif lvl == "task":
+                    paths.append(f"tasks[0].{fld}")
+                elif lvl in ("arm", "result"):
+                    lower.append(f"{lvl}: {fld}")
+            for path in paths:
+                ev(it.get("text"), it.get("page"), path, tag)
+            if lower or not paths:                                      # arm and row fields have no cells yet: on the task card
+                ev(it.get("text"), it.get("page"), "tasks[0]", tag + (" \u2192 " + ", ".join(lower) if lower else ""))
         return {"paper_metadata": meta, "tasks": [task], "evidence": evidence, "source_pdf": f"{m['record_id']}.pdf"}
     if blind:
         # nothing of the model's record: one empty task (the coder adds arms and rows), every
