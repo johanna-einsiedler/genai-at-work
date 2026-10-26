@@ -52,7 +52,7 @@ OUT_TODO = FULL / "calibration_todo.csv"
 DECISIONS = FULL / "calibration_decisions.csv"       # the authors' decisions on contested cells
 CACHE = FULL / "metalens" / "review_cache.jsonl"
 _LOCK = threading.Lock()
-PROMPT_VERSION = "r2"                     # part of the cache key: a changed prompt re-runs the pass
+PROMPT_VERSION = "r3"                     # part of the cache key: a changed prompt re-runs the pass
 HEDGE = re.compile(r"\b(borderline|lean|unsure|not sure|uncertain|unclear|maybe|hard to say|difficult|\?)", re.I)
 SHORT = {"t1_ai_treatment": "AI treatment", "t1_work_outcome": "work outcome", "t1_per_person_team": "per person",
          "t1_design": "design"}
@@ -79,6 +79,18 @@ These take precedence over the criteria text where the two differ.
   is aligned with the evaluation of the task, that is, when the test is meant to measure
   the quality of the work done with the AI; a test of what participants know or learned
   afterwards is not.
+- **R5 — the sample size is always people.** `t1_n` is the number of human participants,
+  never of teams, companies, roles or observations; for a team or company unit it is the
+  number of people those units contain (the lower bound the text supports), with the
+  number of units in the note. The size rules (100 people; R3's 200 for teams and 20
+  companies) are applied afterwards to that number.
+- **R6 — several studies in one paper.** Each study is assessed on its own; the paper
+  passes when at least one study meets all four criteria, and `t1_n` is the number of
+  people in the smallest study that meets the criteria and the size threshold.
+- **R7 — outcomes measured on recipients.** When an outcome is observed per patient,
+  customer or encounter and the paper does not identify the workers it is attributed to
+  (a chatbot's or a doctor's consultation time per patient, with no physician identified),
+  the per-person criterion is not met.
 """
 
 TAGS = {
@@ -95,6 +107,7 @@ TAGS = {
     "subjective_only": ("t1_work_outcome", "only perceptions, attitudes, well-being or adoption are measured"),
     "recipient_outcome": ("t1_work_outcome", "the outcome is measured on the recipients of the work (patients, customers)"),
     "team_unit": ("t1_per_person_team", "the outcome is observed per team (R3a)"),
+    "several_studies": ("t1_design", "the paper reports several studies (R6: assessed one by one)"),
     "firm_unit": ("t1_per_person_team", "the outcome is observed per company (R3b)"),
     "aggregate_unit": ("t1_per_person_team", "the outcome exists only for occupations, markets, forums or countries"),
     "survey_or_descriptive": ("t1_design", "survey, qualitative, descriptive or case study, no comparison"),
@@ -191,8 +204,15 @@ def apply_decisions(flags, by_coder, decisions):
     (the coder was right), kept as `decided_otherwise` when it is not. Returns the flags
     and the extra flags for decided cells the coder got wrong but no model flag touched."""
     out, seen = [], set()
+    for coder, rows in by_coder.items():                  # decided sample sizes
+        for rid, g in rows.items():
+            d = decisions.get((rid, "t1_n"))
+            if d and str(g["values"].get("t1_n")) != str(d["value"]):
+                out.append((coder, rid, "rule", "n_decided_otherwise", "t1_n", f"n: decided {d['value']} ({d['by']}: {d['note']}); the coder has {g['values'].get('t1_n')}"))
     for f in flags:
         coder, rid, kind, flag, crit, detail = f
+        if crit == "t1_n" and (rid, "t1_n") in decisions:
+            continue                                      # superseded by the decided n
         d = decisions.get((rid, crit))
         if kind == "rule" and d and d["value"] in ("true", "false"):
             lab = labels_of(by_coder[coder][rid]["values"])[crit] if rid in by_coder.get(coder, {}) else ""
@@ -402,7 +422,7 @@ def build_page(by_coder, sample, models, pool, rules, todo_rows, flags, counts):
         out.append(f"<h3>{coder}: {len(items)} flags on {len({f[1] for f in items})} papers</h3>")
         groups = defaultdict(list)
         for f in items:
-            key = ("decided by the authors" if f[3] == "decided_otherwise" else "open question" if f[3] == "open_question" else
+            key = ("decided by the authors" if f[3] in ("decided_otherwise", "n_decided_otherwise") else "open question" if f[3] == "open_question" else
                    f[3] if f[3].startswith("threshold") else (re.search(r"\bR[1-4]\b", f[5]) or [None])[0] or f"criterion: {SHORT.get(f[4], f[4])}")
             groups[key].append(f)
         for key, fs in sorted(groups.items(), key=lambda kv: -len(kv[1])):
@@ -519,7 +539,7 @@ def coder_page(coder, by_coder, rules, pool, models, flags, decisions):
            "<div class='bar'><span id='status' class='mut'></span> &nbsp; <button id='expjson'>export JSON</button> <button id='expcsv'>export CSV</button> "
            "<span class='small mut'>answers are saved in this browser; export when done and send the file</span></div>",
            "<p class='small mut'>Two lists. (1) Labels that a reader of the criteria and of the rules agreed since (R1 before/after counts; R2 AI versus other forms of AI counts, AI versus the same AI plus training does not; "
-           "R3 team units need 200 people, company units 20 companies; R4 a scored test counts when it measures the quality of the work) would have answered otherwise, or that the authors have since decided; "
+           "R3 team units need 200 people, company units 20 companies; R4 a scored test counts when it measures the quality of the work; R5 n is always people; R6 several studies are assessed one by one; R7 outcomes per patient or encounter with no worker identified are not per person) would have answered otherwise, or that the authors have since decided; "
            "(2) situations you labelled both ways. For each, say whether you agree (your label changes), disagree (it stays) or want to discuss it. "
            "The reasons were written by a model from the abstract and the passages it quoted; where you read something else in the full paper, say so.</p>"]
     # (1) violations
