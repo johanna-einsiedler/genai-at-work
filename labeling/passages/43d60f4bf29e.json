@@ -3,8 +3,8 @@
  "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality",
  "status": "done",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "fb1d63599c",
- "read_at": "2026-10-26T21:42:49",
+ "prompt_hash": "a398f1618d",
+ "read_at": "2026-10-26T22:08:47",
  "sections": {
   "headings": [
    [
@@ -118,15 +118,14 @@
    "id": 1,
    "kind": "passage",
    "page": 5,
-   "text": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work. This is an elite group of knowledge workers with degrees from top universities around the world, such as Harvard, Yale, and Oxford.",
+   "text": "We collected data from a randomized experiment to assess the causal impact of AI, specifically GPT-4 (then the most capable of the AI models available (June 2023)) on highly qualified professionals otherwise working traditionally without AI.",
    "table": null,
    "bears_on": [
-    "sample_population",
-    "sample_expertise",
-    "sample_size",
-    "sample_population_type"
+    "meets_criteria",
+    "research_design",
+    "ai_measure"
    ],
-   "note": "Sample size and expertise",
+   "note": "Study criteria and experimental design",
    "check": "page",
    "origin": "sections"
   },
@@ -134,14 +133,14 @@
    "id": 2,
    "kind": "passage",
    "page": 5,
-   "text": "Approximately half of the participants (385 subjects) tackled a series of tasks that prompted them to conceptualize and develop new products, focusing on aspects such as creativity, analytical skills, persuasiveness, and writing.",
+   "text": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work. This is an elite group of knowledge workers with degrees from top universities around the world, such as Harvard, Yale, and Oxford.",
    "table": null,
    "bears_on": [
-    "n_arm",
-    "task_description",
-    "task_name"
+    "sample_size",
+    "sample_population",
+    "sample_expertise"
    ],
-   "note": "Task 1 (Inside the frontier) overview and sample size",
+   "note": "Sample characteristics and total N",
    "check": "page",
    "origin": "sections"
   },
@@ -149,19 +148,63 @@
    "id": 3,
    "kind": "passage",
    "page": 5,
-   "text": "The other half (373 subjects) engaged in business problem-solving tasks using quantitative data, customer and company interviews, and a persuasive writing component.",
+   "text": "Each participant completed the initial survey and was randomly assigned to one of two distinct arms of the experiment, each involving a unique type of task, with no overlap between the groups.",
    "table": null,
    "bears_on": [
-    "n_arm",
-    "task_description",
-    "task_name"
+    "research_design",
+    "experimental_design",
+    "unit_of_analysis"
    ],
-   "note": "Task 2 (Outside the frontier) overview and sample size",
+   "note": "Random assignment to one of two experiment arms",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 4,
+   "kind": "passage",
+   "page": 5,
+   "text": "Approximately half of the participants (385 subjects) tackled a series of tasks that prompted them to conceptualize and develop new products, focusing on aspects such as creativity, analytical skills, persuasiveness, and writing.",
+   "table": null,
+   "bears_on": [
+    "task_description",
+    "task_name",
+    "n_arm"
+   ],
+   "note": "Task 1 (Inside frontier) description and N",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 5,
+   "kind": "passage",
+   "page": 5,
+   "text": "The other half (373 subjects) engaged in business problem-solving tasks using quantitative data, customer and company interviews, and a persuasive writing component.",
+   "table": null,
+   "bears_on": [
+    "task_description",
+    "task_name",
+    "n_arm"
+   ],
+   "note": "Task 2 (Outside frontier) description and N",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 6,
+   "kind": "passage",
+   "page": 5,
+   "text": "The two arms of the experiment followed a consistent structure. Initially, participants undertook a task without the aid of AI, establishing a baseline for performance and enabling within-subject analyses.",
+   "table": null,
+   "bears_on": [
+    "experimental_design",
+    "is_baseline"
+   ],
+   "note": "Baseline task without AI for within-subject comparisons",
+   "check": "not_found",
+   "origin": "sections"
+  },
+  {
+   "id": 7,
    "kind": "passage",
    "page": 6,
    "text": "The first group (a control condition) proceeded without AI support. The second group (“GPT only”) had the assistance of an AI tool based on GPT-4. The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview",
@@ -170,28 +213,28 @@
     "arm_id",
     "arm_label",
     "arm_description",
-    "ai_model",
-    "is_baseline"
+    "ai_model"
    ],
    "note": "Description of the three experimental arms",
    "check": "page",
    "origin": "sections"
   },
   {
-   "id": 5,
+   "id": 8,
    "kind": "passage",
    "page": 6,
-   "text": "All subjects used the same version of the tool, accessing GPT-4 as available at the end of April 2023 and using default system prompts and temperature. The same model was used for both sets of tasks.",
+   "text": "All subjects used the same version of the tool, accessing GPT-4 as available at the end of April 2023 and using default system prompts and temperature.",
    "table": null,
    "bears_on": [
-    "ai_model"
+    "ai_model",
+    "arm_description"
    ],
-   "note": "Model used across treatments",
+   "note": "AI model specifications used in treated arms",
    "check": "page",
    "origin": "sections"
   },
   {
-   "id": 6,
+   "id": 9,
    "kind": "passage",
    "page": 7,
    "text": "In this experimental task, participants were tasked with conceptualizing a footwear idea for niche markets and delineating every step involved from prototype description to market segmentation to entering the market.",
@@ -199,68 +242,259 @@
    "bears_on": [
     "task_description"
    ],
-   "note": "Inside the frontier task detail",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 7,
-   "kind": "passage",
-   "page": 7,
-   "text": "The primary outcome variable in the experiment is the quality of the subjects’ responses. To quantify this quality, we employed a set of human graders to evaluate each question that participants did not leave unanswered.",
-   "table": null,
-   "bears_on": [
-    "measure",
-    "graded_how"
-   ],
-   "note": "Quality measure for Task 1",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 8,
-   "kind": "passage",
-   "page": 11,
-   "text": "We settled on a task based on an existing business case that used data from a spreadsheet and a file presenting interviews with company insiders, which were adjusted, anonymized, and adapted to the goals of this experiment.",
-   "table": null,
-   "bears_on": [
-    "task_description",
-    "resources_context"
-   ],
-   "note": "Outside the frontier task description",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 9,
-   "kind": "passage",
-   "page": 12,
-   "text": "For this task outside the frontier, our primary evaluation metric is “correctness,” which is represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation and zero signifies otherwise.",
-   "table": null,
-   "bears_on": [
-    "measure",
-    "graded_how"
-   ],
-   "note": "Correctness measure for Task 2",
+   "note": "Task 1 detailed description",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 10,
    "kind": "passage",
-   "page": 10,
-   "text": "By segmenting subjects exposed to one of the two AI conditions into two distinct categories—top-half-skill performers (those ranking in the top 50% on the assessment task) and bottom-half-skill performers (those in the bottom 50%)—we observed performance enhancements in the experimental task for both groups when leveraging GPT-4.",
+   "page": 7,
+   "text": "The primary outcome variable in the experiment is the quality of the subjects’ responses. To quantify this quality, we employed a set of human graders to evaluate each question that participants did not leave unanswered.",
    "table": null,
    "bears_on": [
-    "subgroup",
-    "result_notes"
+    "graded_how",
+    "measure",
+    "outcome_class"
    ],
-   "note": "Performance by skill subgroup",
-   "check": "other_page",
+   "note": "Grading process for Task 1",
+   "check": "page",
    "origin": "sections"
   },
   {
    "id": 11,
+   "kind": "passage",
+   "page": 11,
+   "text": "We settled on a task based on an existing business case that used data from a spreadsheet and a file presenting interviews with company insiders... When considered in totality, this information led to an incorrect conclusion regarding what would have been provided by AI",
+   "table": null,
+   "bears_on": [
+    "task_description",
+    "goal_path_specification",
+    "resources_context"
+   ],
+   "note": "Task 2 setup designed to mislead naive AI usage",
+   "check": "fragments",
+   "origin": "sections"
+  },
+  {
+   "id": 12,
+   "kind": "passage",
+   "page": 12,
+   "text": "The focus transitioned from the examination of the company’s distribution channels to brand analysis, with subjects having to analyze the company’s brand performance. Similarly to the assessment task, participants used insights from interviews and financial data to provide recommendations to the CEO.",
+   "table": null,
+   "bears_on": [
+    "task_description"
+   ],
+   "note": "Task 2 detailed description",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 13,
+   "kind": "passage",
+   "page": 12,
+   "text": "For this task outside the frontier, our primary evaluation metric is “correctness,” which is represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation and zero signifies otherwise.",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "graded_how",
+    "outcome_class"
+   ],
+   "note": "Outcome metric for Task 2",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 14,
+   "kind": "table",
+   "page": 6,
+   "text": "Table 1. Summary Statistics by Demographics and Experimental Conditions",
+   "table": {
+    "caption": "Table 1. Summary Statistics by Demographics and Experimental Conditions",
+    "header": [
+     "Variable",
+     "GPT + overview (A) N",
+     "Mean",
+     "SD",
+     "GPT only (B) N",
+     "Mean",
+     "SD",
+     "Control (C) N",
+     "Mean",
+     "SD",
+     "p-values (A - B, A - C, B - C)"
+    ],
+    "rows": [
+     [
+      "Panel A: Inside the frontier",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "Female",
+      "126",
+      "0.27",
+      "0.45",
+      "129",
+      "0.34",
+      "0.48",
+      "130",
+      "0.34",
+      "0.48",
+      "0.22, 0.23, 0.96"
+     ],
+     [
+      "English",
+      "126",
+      "0.57",
+      "0.50",
+      "129",
+      "0.57",
+      "0.50",
+      "130",
+      "0.58",
+      "0.49",
+      "0.93, 0.83, 0.76"
+     ],
+     [
+      "Tenure",
+      "126",
+      "0.56",
+      "0.50",
+      "129",
+      "0.53",
+      "0.50",
+      "130",
+      "0.52",
+      "0.50",
+      "0.56, 0.44, 0.85"
+     ],
+     [
+      "Location",
+      "126",
+      "0.33",
+      "0.47",
+      "129",
+      "0.32",
+      "0.47",
+      "130",
+      "0.32",
+      "0.47",
+      "0.90, 0.86, 0.97"
+     ],
+     [
+      "Tech Openness",
+      "126",
+      "0.59",
+      "0.49",
+      "129",
+      "0.65",
+      "0.48",
+      "130",
+      "0.61",
+      "0.49",
+      "0.30, 0.74, 0.47"
+     ],
+     [
+      "Panel B: Outside the frontier",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "Female",
+      "125",
+      "0.35",
+      "0.48",
+      "118",
+      "0.33",
+      "0.47",
+      "129",
+      "0.32",
+      "0.47",
+      "0.73, 0.57, 0.83"
+     ],
+     [
+      "English",
+      "125",
+      "0.57",
+      "0.50",
+      "118",
+      "0.59",
+      "0.49",
+      "129",
+      "0.54",
+      "0.50",
+      "0.69, 0.69, 0.42"
+     ],
+     [
+      "Tenure",
+      "125",
+      "0.56",
+      "0.50",
+      "118",
+      "0.50",
+      "0.50",
+      "129",
+      "0.55",
+      "0.50",
+      "0.35, 0.88, 0.43"
+     ],
+     [
+      "Location",
+      "125",
+      "0.29",
+      "0.45",
+      "118",
+      "0.31",
+      "0.46",
+      "129",
+      "0.33",
+      "0.47",
+      "0.77, 0.52, 0.73"
+     ],
+     [
+      "Tech Openness",
+      "125",
+      "0.57",
+      "0.50",
+      "118",
+      "0.64",
+      "0.48",
+      "129",
+      "0.63",
+      "0.49",
+      "0.28, 0.33, 0.90"
+     ]
+    ]
+   },
+   "bears_on": [
+    "sample_size",
+    "n_arm"
+   ],
+   "note": "Sample characteristics and cell sizes",
+   "markdown": "**Table 1. Summary Statistics by Demographics and Experimental Conditions**\n| Variable | GPT + overview (A) N | Mean | SD | GPT only (B) N | Mean | SD | Control (C) N | Mean | SD | p-values (A - B, A - C, B - C) |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Panel A: Inside the frontier |  |  |  |  |  |  |  |  |  |  |\n| Female | 126 | 0.27 | 0.45 | 129 | 0.34 | 0.48 | 130 | 0.34 | 0.48 | 0.22, 0.23, 0.96 |\n| English | 126 | 0.57 | 0.50 | 129 | 0.57 | 0.50 | 130 | 0.58 | 0.49 | 0.93, 0.83, 0.76 |\n| Tenure | 126 | 0.56 | 0.50 | 129 | 0.53 | 0.50 | 130 | 0.52 | 0.50 | 0.56, 0.44, 0.85 |\n| Location | 126 | 0.33 | 0.47 | 129 | 0.32 | 0.47 | 130 | 0.32 | 0.47 | 0.90, 0.86, 0.97 |\n| Tech Openness | 126 | 0.59 | 0.49 | 129 | 0.65 | 0.48 | 130 | 0.61 | 0.49 | 0.30, 0.74, 0.47 |\n| Panel B: Outside the frontier |  |  |  |  |  |  |  |  |  |  |\n| Female | 125 | 0.35 | 0.48 | 118 | 0.33 | 0.47 | 129 | 0.32 | 0.47 | 0.73, 0.57, 0.83 |\n| English | 125 | 0.57 | 0.50 | 118 | 0.59 | 0.49 | 129 | 0.54 | 0.50 | 0.69, 0.69, 0.42 |\n| Tenure | 125 | 0.56 | 0.50 | 118 | 0.50 | 0.50 | 129 | 0.55 | 0.50 | 0.35, 0.88, 0.43 |\n| Location | 125 | 0.29 | 0.45 | 118 | 0.31 | 0.46 | 129 | 0.33 | 0.47 | 0.77, 0.52, 0.73 |\n| Tech Openness | 125 | 0.57 | 0.50 | 118 | 0.64 | 0.48 | 129 | 0.63 | 0.49 | 0.28, 0.33, 0.90 |",
+   "check": "table_cells",
+   "cells_found": "40/40",
+   "origin": "sections"
+  },
+  {
+   "id": 15,
    "kind": "table",
    "page": 6,
    "text": "Table 2. Summary Statistics—Performance",
@@ -269,14 +503,14 @@
     "header": [
      "Variable",
      "GPT + overview N",
-     "GPT + overview Mean",
-     "GPT + overview SD",
+     "Mean",
+     "SD",
      "GPT only N",
-     "GPT only Mean",
-     "GPT only SD",
+     "Mean",
+     "SD",
      "Control N",
-     "Control Mean",
-     "Control SD"
+     "Mean",
+     "SD"
     ],
     "rows": [
      [
@@ -378,20 +612,18 @@
     ]
    },
    "bears_on": [
-    "n",
     "mean",
     "sd",
-    "measure",
-    "arm"
+    "n"
    ],
-   "note": "Summary statistics for all outcomes across all arms",
-   "markdown": "**Table 2. Summary Statistics—Performance**\n| Variable | GPT + overview N | GPT + overview Mean | GPT + overview SD | GPT only N | GPT only Mean | GPT only SD | Control N | Control Mean | Control SD |\n|---|---|---|---|---|---|---|---|---|---|\n| Inside the frontier: Performance |  |  |  |  |  |  |  |  |  |\n| Quality | 126 | 5.86 | 0.52 | 129 | 5.68 | 0.61 | 130 | 4.38 | 0.45 |\n| Completion | 126 | 0.93 | 0.15 | 129 | 0.91 | 0.16 | 130 | 0.82 | 0.17 |\n| Timing | 126 | 3,894 | 1,281 | 129 | 3,635 | 1,494 | 130 | 5,023 | 827 |\n| Outside the frontier: Performance |  |  |  |  |  |  |  |  |  |\n| Correctness | 125 | 0.60 | 0.49 | 119 | 0.71 | 0.46 | 129 | 0.84 | 0.36 |\n| Timing | 125 | 1,571 | 920 | 119 | 1,853 | 995 | 129 | 2,260 | 917 |\n| Subjective coherence quality | 125 | 7.33 | 1.62 | 118 | 6.90 | 2.34 | 129 | 5.86 | 2.20 |",
+   "note": "Descriptive statistics on main outcomes",
+   "markdown": "**Table 2. Summary Statistics—Performance**\n| Variable | GPT + overview N | Mean | SD | GPT only N | Mean | SD | Control N | Mean | SD |\n|---|---|---|---|---|---|---|---|---|---|\n| Inside the frontier: Performance |  |  |  |  |  |  |  |  |  |\n| Quality | 126 | 5.86 | 0.52 | 129 | 5.68 | 0.61 | 130 | 4.38 | 0.45 |\n| Completion | 126 | 0.93 | 0.15 | 129 | 0.91 | 0.16 | 130 | 0.82 | 0.17 |\n| Timing | 126 | 3,894 | 1,281 | 129 | 3,635 | 1,494 | 130 | 5,023 | 827 |\n| Outside the frontier: Performance |  |  |  |  |  |  |  |  |  |\n| Correctness | 125 | 0.60 | 0.49 | 119 | 0.71 | 0.46 | 129 | 0.84 | 0.36 |\n| Timing | 125 | 1,571 | 920 | 119 | 1,853 | 995 | 129 | 2,260 | 917 |\n| Subjective coherence quality | 125 | 7.33 | 1.62 | 118 | 6.90 | 2.34 | 129 | 5.86 | 2.20 |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 12,
+   "id": 16,
    "kind": "table",
    "page": 9,
    "text": "Table 4. Inside the Frontier—Quality",
@@ -573,16 +805,16 @@
     "se",
     "n",
     "mean",
-    "p_value"
+    "measure"
    ],
-   "note": "Main quality regression, inside the frontier",
+   "note": "Regression estimates for Task 1 Quality",
    "markdown": "**Table 4. Inside the Frontier—Quality**\n| Variable | (1) Quality | (2) Quality | (3) Quality | (4) Quality (GPT) |\n|---|---|---|---|---|\n| GPT + overview | 1.482*** | 1.490*** | 1.506*** | 1.349*** |\n|  | (0.061) | (0.057) | (0.061) | (0.058) |\n| GPT only | 1.307*** | 1.329*** | 1.337*** | 1.216*** |\n|  | (0.067) | (0.065) | (0.065) | (0.059) |\n| Assessment |  | 0.174*** | 0.171*** |  |\n|  |  | (0.058) | (0.060) |  |\n| Assessment (GPT) |  |  |  | 0.167** |\n|  |  |  |  | (0.070) |\n| Female |  | -0.153*** | -0.156*** | -0.042 |\n|  |  | (0.057) | (0.057) | (0.049) |\n| English Native |  | 0.066 | 0.070 | 0.097* |\n|  |  | (0.061) | (0.063) | (0.055) |\n| Low Tenure |  | 0.045 | 0.045 | 0.018 |\n|  |  | (0.052) | (0.054) | (0.048) |\n| Location |  | -0.029 | -0.029 | 0.050 |\n|  |  | (0.067) | (0.069) | (0.061) |\n| Tech Openness |  | 0.068 | 0.067 | 0.065 |\n|  |  | (0.056) | (0.063) | (0.058) |\n| AI-exposure controls |  |  | Yes | Yes |\n| R2 | 0.610 | 0.642 | 0.646 | 0.639 |\n| GPT - GPT + overview | 0.014 | 0.025 | 0.021 | 0.049 |\n| Control mean | 4.375 | 4.375 | 4.375 | 7.098 |\n| Observations | 385 | 385 | 385 | 385 |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 13,
+   "id": 17,
    "kind": "table",
    "page": 10,
    "text": "Table 5. Inside the Frontier—Completion",
@@ -740,16 +972,16 @@
     "se",
     "n",
     "mean",
-    "p_value"
+    "measure"
    ],
-   "note": "Completion regression, inside the frontier",
+   "note": "Regression estimates for Task 1 Completion",
    "markdown": "**Table 5. Inside the Frontier—Completion**\n| Variable | (1) Percentage Completion | (2) Percentage Completion | (3) Percentage Completion |\n|---|---|---|---|\n| GPT + overview | 0.111*** | 0.109*** | 0.105*** |\n|  | (0.020) | (0.020) | (0.020) |\n| GPT only | 0.090*** | 0.088*** | 0.082*** |\n|  | (0.021) | (0.021) | (0.018) |\n| Assessment |  | -0.007 | 0.006 |\n|  |  | (0.013) | (0.011) |\n| Female |  | -0.001 | 0.014 |\n|  |  | (0.018) | (0.016) |\n| English Native |  | 0.014 | -0.003 |\n|  |  | (0.020) | (0.019) |\n| Low Tenure |  | 0.025 | 0.025* |\n|  |  | (0.017) | (0.015) |\n| Location |  | -0.021 | -0.004 |\n|  |  | (0.020) | (0.018) |\n| Tech Openness |  | 0.017 | 0.009 |\n|  |  | (0.017) | (0.017) |\n| Percentage Completion (Assess) |  |  | 0.367*** |\n|  |  |  | (0.052) |\n| AI-exposure controls |  |  | Yes |\n| R2 | 0.083 | 0.100 | 0.303 |\n| GPT - GPT + overview | 0.282 | 0.265 | 0.216 |\n| Control mean | 0.824 | 0.824 | 0.824 |\n| Observations | 385 | 385 | 385 |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 14,
+   "id": 18,
    "kind": "table",
    "page": 11,
    "text": "Table 6. Inside the Frontier—Timing",
@@ -907,16 +1139,16 @@
     "se",
     "n",
     "mean",
-    "p_value"
+    "measure"
    ],
-   "note": "Timing regression, inside the frontier",
+   "note": "Regression estimates for Task 1 Timing",
    "markdown": "**Table 6. Inside the Frontier—Timing**\n| Variable | (1) Timing | (2) Timing | (3) Timing |\n|---|---|---|---|\n| GPT + overview | -1,129.143*** | -1,105.622*** | -1,094.640*** |\n|  | (135.181) | (136.614) | (129.681) |\n| GPT only | -1,388.415*** | -1,356.364*** | -1,351.998*** |\n|  | (150.204) | (152.252) | (138.056) |\n| Assessment |  | 159.955* | -0.376 |\n|  |  | (88.270) | (81.973) |\n| Female |  | 53.466 | -4.081 |\n|  |  | (141.422) | (134.884) |\n| English Native |  | -70.594 | 144.690 |\n|  |  | (147.939) | (143.001) |\n| Low Tenure |  | -89.041 | -18.741 |\n|  |  | (128.835) | (117.147) |\n| Location |  | 45.125 | 12.766 |\n|  |  | (151.060) | (144.315) |\n| Tech Openness |  | -45.955 | -96.996 |\n|  |  | (132.155) | (132.153) |\n| Timing (Assessment) |  |  | 1.474*** |\n|  |  |  | (0.183) |\n| AI-exposure controls |  |  | Yes |\n| R2 | 0.196 | 0.206 | 0.345 |\n| GPT - GPT + overview | 0.137 | 0.155 | 0.124 |\n| Control mean | 5,023 | 5,023 | 5,023 |\n| Observations | 385 | 385 | 385 |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 15,
+   "id": 19,
    "kind": "table",
    "page": 12,
    "text": "Table 7. Outside the Frontier—Correctness",
@@ -1062,16 +1294,16 @@
     "se",
     "n",
     "mean",
-    "p_value"
+    "measure"
    ],
-   "note": "Correctness regression, outside the frontier",
+   "note": "Regression estimates for Task 2 Correctness",
    "markdown": "**Table 7. Outside the Frontier—Correctness**\n| Variable | (1) Correctness | (2) Correctness | (3) Correctness |\n|---|---|---|---|\n| GPT + overview | -0.245*** | -0.245*** | -0.248*** |\n|  | (0.054) | (0.054) | (0.054) |\n| GPT only | -0.139*** | -0.145*** | -0.145*** |\n|  | (0.053) | (0.052) | (0.053) |\n| Assessment |  | 0.109** | 0.117** |\n|  |  | (0.046) | (0.047) |\n| Female |  | -0.063 | -0.073 |\n|  |  | (0.050) | (0.053) |\n| English Native |  | -0.096** | -0.097** |\n|  |  | (0.046) | (0.048) |\n| Low Tenure |  | -0.118*** | -0.118** |\n|  |  | (0.045) | (0.046) |\n| Location |  | -0.098* | -0.104* |\n|  |  | (0.052) | (0.053) |\n| Tech Openness |  | 0.012 | 0.016 |\n|  |  | (0.050) | (0.052) |\n| AI-exposure controls |  |  | Yes |\n| R2 | 0.051 | 0.099 | 0.109 |\n| GPT - GPT + overview | 0.082 | 0.095 | 0.088 |\n| Control mean | 0.844 | 0.844 | 0.844 |\n| Observations | 373 | 373 | 373 |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 16,
+   "id": 20,
    "kind": "table",
    "page": 13,
    "text": "Table 8. Outside the Frontier—Timing",
@@ -1217,16 +1449,16 @@
     "se",
     "n",
     "mean",
-    "p_value"
+    "measure"
    ],
-   "note": "Timing regression, outside the frontier",
+   "note": "Regression estimates for Task 2 Timing",
    "markdown": "**Table 8. Outside the Frontier—Timing**\n| Variable | (1) Timing | (2) Timing | (3) Timing |\n|---|---|---|---|\n| GPT + overview | -689.191*** | -671.526*** | -677.139*** |\n|  | (115.266) | (94.987) | (96.131) |\n| GPT only | -407.329*** | -279.837*** | -287.775*** |\n|  | (121.833) | (95.751) | (97.945) |\n| Assessment Timing |  | 0.681*** | 0.681*** |\n|  |  | (0.046) | (0.046) |\n| Female |  | 18.777 | 5.163 |\n|  |  | (87.671) | (90.485) |\n| English Native |  | -114.277 | -118.673 |\n|  |  | (85.932) | (90.779) |\n| Low Tenure |  | 82.151 | 86.135 |\n|  |  | (81.736) | (83.910) |\n| Location |  | 57.024 | 48.935 |\n|  |  | (95.524) | (97.050) |\n| Tech Openness |  | 34.603 | 65.572 |\n|  |  | (85.090) | (89.744) |\n| AI-exposure controls |  |  | Yes |\n| R2 | 0.085 | 0.407 | 0.414 |\n| GPT - GPT + overview | 0.022 | 0.000 | 0.000 |\n| Control mean | 2,260 | 2,260 | 2,260 |\n| Observations | 373 | 373 | 373 |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 17,
+   "id": 21,
    "kind": "table",
    "page": 14,
    "text": "Table 9. Outside the Frontier—Subjective Coherence Quality",
@@ -1269,7 +1501,7 @@
       "(0.285)"
      ],
      [
-      "Assessment-Subjective Coherence Quality",
+      "Assessment—Subjective Coherence Quality",
       "",
       "0.370***",
       "0.337***",
@@ -1394,16 +1626,17 @@
     "se",
     "n",
     "mean",
-    "p_value"
+    "measure",
+    "subgroup"
    ],
-   "note": "Subjective coherence quality regression, outside the frontier",
-   "markdown": "**Table 9. Outside the Frontier—Subjective Coherence Quality**\n| Variable | (1) Subjective Coherence Quality | (2) Subjective Coherence Quality | (3) Subjective Coherence Quality | (4) Subjective Coherence Quality |\n|---|---|---|---|---|\n| GPT + overview | 1.475*** | 1.330*** | 1.448** | 1.493*** |\n|  | (0.242) | (0.229) | (0.718) | (0.248) |\n| GPT only | 1.046*** | 0.926*** | 1.777** | 0.724** |\n|  | (0.289) | (0.263) | (0.805) | (0.285) |\n| Assessment-Subjective Coherence Quality |  | 0.370*** | 0.337*** | 0.401*** |\n|  |  | (0.053) | (0.125) | (0.056) |\n| Female |  | -0.437* | -0.884 | -0.224 |\n|  |  | (0.238) | (0.569) | (0.255) |\n| English Native |  | -0.102 | -0.655 | 0.223 |\n|  |  | (0.218) | (0.534) | (0.238) |\n| Low Tenure |  | -0.038 | -0.610 | 0.229 |\n|  |  | (0.211) | (0.556) | (0.218) |\n| Location |  | 0.297 | -0.009 | 0.465* |\n|  |  | (0.231) | (0.515) | (0.245) |\n| Tech Openness |  | 0.219 | -0.150 | 0.344 |\n|  |  | (0.220) | (0.508) | (0.229) |\n| AI-exposure controls |  | Yes | Yes | Yes |\n| R2 | 0.085 | 0.246 | 0.222 | 0.328 |\n| GPT - GPT + overview | 0.098 | 0.103 | 0.531 | 0.007 |\n| Control mean | 5.856 | 5.856 | 5.325 | 5.954 |\n| Observations | 372 | 372 | 105 | 267 |",
+   "note": "Regression estimates for Task 2 Subjective Coherence, including correct/incorrect subgroups",
+   "markdown": "**Table 9. Outside the Frontier—Subjective Coherence Quality**\n| Variable | (1) Subjective Coherence Quality | (2) Subjective Coherence Quality | (3) Subjective Coherence Quality | (4) Subjective Coherence Quality |\n|---|---|---|---|---|\n| GPT + overview | 1.475*** | 1.330*** | 1.448** | 1.493*** |\n|  | (0.242) | (0.229) | (0.718) | (0.248) |\n| GPT only | 1.046*** | 0.926*** | 1.777** | 0.724** |\n|  | (0.289) | (0.263) | (0.805) | (0.285) |\n| Assessment—Subjective Coherence Quality |  | 0.370*** | 0.337*** | 0.401*** |\n|  |  | (0.053) | (0.125) | (0.056) |\n| Female |  | -0.437* | -0.884 | -0.224 |\n|  |  | (0.238) | (0.569) | (0.255) |\n| English Native |  | -0.102 | -0.655 | 0.223 |\n|  |  | (0.218) | (0.534) | (0.238) |\n| Low Tenure |  | -0.038 | -0.610 | 0.229 |\n|  |  | (0.211) | (0.556) | (0.218) |\n| Location |  | 0.297 | -0.009 | 0.465* |\n|  |  | (0.231) | (0.515) | (0.245) |\n| Tech Openness |  | 0.219 | -0.150 | 0.344 |\n|  |  | (0.220) | (0.508) | (0.229) |\n| AI-exposure controls |  | Yes | Yes | Yes |\n| R2 | 0.085 | 0.246 | 0.222 | 0.328 |\n| GPT - GPT + overview | 0.098 | 0.103 | 0.531 | 0.007 |\n| Control mean | 5.856 | 5.856 | 5.325 | 5.954 |\n| Observations | 372 | 372 | 105 | 267 |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 18,
+   "id": 22,
    "kind": "table",
    "page": 15,
    "text": "Table 10. Test Statistics and Effect Sizes—Treatments vs. Control",
@@ -1584,17 +1817,18 @@
     ]
    },
    "bears_on": [
-    "effect_reported",
+    "effect_value",
+    "effect_type",
     "p_value"
    ],
-   "note": "Standardized effect sizes and test statistics for both tasks",
+   "note": "Standardized effect sizes and p-values for all main outcomes",
    "markdown": "**Table 10. Test Statistics and Effect Sizes—Treatments vs. Control**\n| Variable | Treatment effect | Test statistic Name | Test statistic Value | p-value | Effect size Name | Effect size Value |\n|---|---|---|---|---|---|---|\n| Panel A: GPT only vs. control group |  |  |  |  |  |  |\n| Inside the frontier |  |  |  |  |  |  |\n| Quality | 1.307 | MWU | 15,674 | <0.000 | Rank biserial | 0.869 |\n| Completion | 0.090 | t-test | 4.349 | <0.000 | Cohen d | 0.528 |\n| Timing | -1,388.415 | t-test | -9.244 | <0.000 | Cohen d | -1.679 |\n| Outside the frontier |  |  |  |  |  |  |\n| Correctness | -0.139 | Chi squared | 9.481 | 0.002 | Cohen h | -0.337 |\n| Timing | -407.329 | t-test | -3.343 | 0.001 | Cohen d | -0.444 |\n| Subjective Coherence Quality | 1.046 | MWU | 10,021 | <0.000 | Rank biserial | 0.317 |\n| Panel B: GPT + overview vs. control group |  |  |  |  |  |  |\n| Inside the frontier |  |  |  |  |  |  |\n| Quality | 1.483 | MWU | 16,079 | <0.000 | Rank biserial | 0.963 |\n| Completion | 0.111 | t-test | 5.583 | <0.000 | Cohen d | 0.651 |\n| Timing | -1,129.143 | t-test | -8.352 | <0.000 | Cohen d | -1.365 |\n| Outside the frontier |  |  |  |  |  |  |\n| Correctness | -0.245 | Chi squared | 17.874 | <0.000 | Cohen h | -0.560 |\n| Timing | -689.191 | t-test | -5.980 | <0.000 | Cohen d | -0.752 |\n| Subjective Coherence Quality | 1.475 | MWU | 11,400 | <0.000 | Rank biserial | 0.414 |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 19,
+   "id": 23,
    "kind": "table",
    "page": 16,
    "text": "Table 11. Inside the Frontier—Quality (Individual Ideas)",
@@ -1740,16 +1974,16 @@
     "se",
     "n",
     "mean",
-    "p_value"
+    "measure"
    ],
-   "note": "Robustness check quality regression 1",
+   "note": "Robustness check with individual ideas",
    "markdown": "**Table 11. Inside the Frontier—Quality (Individual Ideas)**\n| Variable | (1) Quality | (2) Quality | (3) Quality |\n|---|---|---|---|\n| GPT + overview | 0.566*** | 0.584*** | 0.581*** |\n|  | (0.143) | (0.138) | (0.131) |\n| GPT only | 0.471*** | 0.491*** | 0.483*** |\n|  | (0.077) | (0.073) | (0.073) |\n| Assessment |  | 0.075*** | 0.081*** |\n|  |  | (0.024) | (0.023) |\n| Female |  | -0.002 | -0.020 |\n|  |  | (0.067) | (0.069) |\n| English Native |  | -0.007 | -0.007 |\n|  |  | (0.058) | (0.060) |\n| Low Tenure |  | -0.175*** | -0.177*** |\n|  |  | (0.036) | (0.036) |\n| Location |  | 0.049 | 0.042 |\n|  |  | (0.065) | (0.065) |\n| Tech Openness |  | -0.073** | -0.001 |\n|  |  | (0.031) | (0.037) |\n| AI-exposure controls |  |  | Yes |\n| R2 | 0.015 | 0.018 | 0.019 |\n| GPT - GPT + overview | 0.290 | 0.302 | 0.216 |\n| Control mean | 4.043 | 4.043 | 4.043 |\n| Observations | 15,404 | 15,404 | 15,404 |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 20,
+   "id": 24,
    "kind": "table",
    "page": 16,
    "text": "Table 12. Inside the Frontier—Quality (Design Experts)",
@@ -1895,9 +2129,9 @@
     "se",
     "n",
     "mean",
-    "p_value"
+    "measure"
    ],
-   "note": "Robustness check quality regression 2",
+   "note": "Robustness check with expert graders",
    "markdown": "**Table 12. Inside the Frontier—Quality (Design Experts)**\n| Variable | (1) Quality | (2) Quality | (3) Quality |\n|---|---|---|---|\n| GPT + overview | 1.748*** | 1.753*** | 1.775*** |\n|  | (0.067) | (0.063) | (0.066) |\n| GPT only | 1.613*** | 1.616*** | 1.629*** |\n|  | (0.072) | (0.071) | (0.071) |\n| Assessment |  | 0.182** | 0.175** |\n|  |  | (0.079) | (0.081) |\n| Female |  | -0.121* | -0.130** |\n|  |  | (0.063) | (0.064) |\n| English Native |  | 0.103 | 0.113 |\n|  |  | (0.068) | (0.071) |\n| Low Tenure |  | 0.039 | 0.038 |\n|  |  | (0.057) | (0.058) |\n| Location |  | 0.054 | 0.050 |\n|  |  | (0.073) | (0.075) |\n| Tech Openness |  | 0.078 | 0.074 |\n|  |  | (0.060) | (0.067) |\n| AI-exposure controls |  |  | Yes |\n| R2 | 0.663 | 0.685 | 0.690 |\n| GPT - GPT + overview | 0.070 | 0.060 | 0.049 |\n| Control mean | 4.498 | 4.498 | 4.498 |\n| Observations | 385 | 385 | 385 |",
    "check": "table_cells",
    "cells_found": "40/40",
@@ -1932,19 +2166,19 @@
   },
   {
    "group": "other_outcomes",
-   "answerable": "high",
-   "missing": ""
+   "answerable": "low",
+   "missing": "The paper does not report contrasts for behavior, self-reports, learning, or labor market outcomes beyond the task performance metrics."
   }
  ],
- "n_items": 20,
- "n_tables": 10,
- "n_failed": 0,
+ "n_items": 24,
+ "n_tables": 11,
+ "n_failed": 1,
  "n_outside": 0,
  "n_abstract": 0,
  "usage": {
-  "input_tokens": 23480,
-  "output_tokens": 11160,
-  "thinking_tokens": 12911,
+  "input_tokens": 23453,
+  "output_tokens": 12854,
+  "thinking_tokens": 8697,
   "model_version": "gemini-3.1-pro-preview"
  }
 }

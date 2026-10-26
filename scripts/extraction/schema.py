@@ -8,8 +8,7 @@ the summary, built from the taxonomy and the codebook so they cannot diverge.
 A field of the taxonomy is returned as an object {value, quote, page} when it has its own
 quote, with `proposed` added on open-vocabulary fields; as a plain value otherwise. A result
 row's statistics (n, mean, sd) share one quote (stats_quote, stats_page), its effect fields
-share another (effect_quote, effect_page) and the abstract number has abstract_quote and
-abstract_page. Confidence is rated per group with a level and a note.
+share another (effect_quote, effect_page). Confidence is rated per group with a level and a note.
 
 prompt_hash() covers the system prompt, the schemas and the model; extract.py refuses to run
 until the current hash has been logged with --write, so that every run is traceable to a
@@ -35,8 +34,7 @@ PROMPT_FILE = PROMPTS / "extract.md"
 VERSIONS = PROMPTS / "versions.jsonl"
 CODEBOOK = T.EXTRACTION / "codebook.md"
 LEVELS = ("high", "medium", "low")
-QUOTE_GROUPS = {"stats": ("stats_quote", "stats_page"), "effect": ("effect_quote", "effect_page"),
-                "abstract": ("abstract_quote", "abstract_page")}
+QUOTE_GROUPS = {"stats": ("stats_quote", "stats_page"), "effect": ("effect_quote", "effect_page")}
 JTYPE = {"string": "string", "text": "string", "integer": "integer", "number": "number", "boolean": "boolean",
          "enum": "string", "multi": "array", "list": "array"}
 
@@ -127,7 +125,7 @@ EXTRACT_SCHEMA = extract_schema()
 
 def _item_field_schema(v):
     """Pass 2: a field with its own evidence is {value, items: [ids]} (+ proposed on open fields);
-    result cells share stats_items / effect_items / abstract_items."""
+    result cells share stats_items / effect_items."""
     nullable = not v["required"]
     val = _value_type(v, nullable)
     if not wrapped(v):
@@ -176,31 +174,19 @@ the items alone. Return one JSON object with `study` and `tasks`, following the 
   the items that establish the value (one or more). A field marked open adds `"proposed"`.
   Every other field is a plain value (or null). A value no item supports is null.
 - In a result row, `n`, `mean` and `sd` cite `stats_items`; `effect_reported`,
-  `effect_value`, `se`, `ci_low`, `ci_high` and `p_value` cite `effect_items`;
-  `abstract_number` cites `abstract_items`. Copy numbers exactly as the item prints them.
+  `effect_value`, `se`, `ci_low`, `ci_high` and `p_value` cite `effect_items`. Copy numbers
+  exactly as the item prints them.
 - `confidence` rates each group (`design`, `sample` on the study; `task`, `complexity` on a
   task; `arm` on an arm; `results` on a row) as high, medium or low with a short note: high
   when an item states the value plainly, medium when it is inferred from several items,
   low when the items do not let you decide.
 - A category field takes one of the codes listed for it in the codebook, exactly as
   written, or `other` where the field is open.
-- You do not see the abstract: leave `abstract_number`, `abstract_items` and `is_main`
-  null; they are filled afterwards by matching the abstract's numbers to your rows.
+- `is_main` marks, per measure, the row the results section leads with (the main table's
+  full-sample specification); robustness checks, alternative estimators and secondary
+  specifications are rows of their own with `is_main` false.
 """
 
-ABSTRACT_MATCH_PROMPT = """# Matching the abstract's numbers to the extracted rows
-
-You are given a paper's abstract and the result rows extracted from its methods and
-results (one line per row: id, arm vs comparison arm, measure, subgroup, horizon, the
-numbers). For every number the abstract states about an effect of the AI, say which row it
-is the number of, or derives from (a percentage change computed from two means, a
-standardized difference of a mean difference): give the number exactly as the abstract
-prints it, the abstract sentence it sits in, verbatim, and the row id, or null when no row
-carries it. A number about the sample (how many participants) is not an effect: skip it.
-"""
-ABSTRACT_MATCH_SCHEMA = {"type": "object", "properties": {"matches": {"type": "array", "items": {"type": "object", "properties": {
-    "number": {"type": "string"}, "sentence": {"type": "string"}, "row": {"type": ["string", "null"]}},
-    "required": ["number", "sentence", "row"]}}}, "required": ["matches"]}
 
 
 def passage_system_prompt():
@@ -266,8 +252,7 @@ Return one JSON object with `study` and `tasks`, following the schema you are gi
   included). In a result row, `n`, `mean` and `sd` share one quote (`stats_quote`,
   `stats_page`: the table row or sentence they are printed in); `effect_reported`,
   `effect_value`, `se`, `ci_low`, `ci_high` and `p_value` share another (`effect_quote`,
-  `effect_page`); `abstract_number` has `abstract_quote` and `abstract_page` (the abstract
-  sentence). A quote group with no value is null.
+  `effect_page`). A quote group with no value is null.
 - `confidence` rates each group (`design`, `sample` on the study; `task`, `complexity` on a
   task; `arm` on an arm; `results` on a row) as high, medium or low with a short note, as
   the codebook's Confidence section says.

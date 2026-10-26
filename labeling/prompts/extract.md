@@ -1,4 +1,4 @@
-<!-- extraction prompt; hash 5c2af1507b; taxonomy schema 0e6a060204; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 35dc658163; taxonomy schema 12f950d57e; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -228,6 +228,14 @@ The extraction records, for every included paper, the study variables of the rev
   what a participant had to have or find beyond the instructions: documents, a codebase, data, tools, the internet, firm- or study-specific knowledge; handed over or to be supplied. Do not count the AI tool. Describe; do not score.
 - **`task_notes`** — Task notes (text)  
   anything a coder must know: exclusions, how arms map to the paper's conditions, discrepancies.
+- **`evidence_items`** — Evidence items (text; filled in code, not by the model)  
+  the numbered passages and tables the reader took from the methods and results, which every value of this record cites; tables as rendered tables.
+- **`extra_evidence_used`** — Extra evidence used (one category; filled by the coder, left empty by the model)  
+  yes when you needed something from the PDF that the evidence items do not contain to judge a label.
+    - `yes`
+    - `no`
+- **`extra_evidence`** — Extra evidence (text; filled by the coder, left empty by the model)  
+  the passages you used that the items lack: page and the text, one per line.
 - **`k_score`** — Knowledge & education: complex? (one category; filled by the coder, left empty by the model)  
   scored by the coder from the four descriptive fields with the rubric; left empty by the model.
     - `yes`
@@ -371,9 +379,7 @@ The extraction records, for every included paper, the study variables of the rev
 - **`estimated`** — Estimated (true / false)  
   true if any value in the row was read from a figure or computed rather than printed; say how in result_notes.
 - **`is_main`** — Main estimate (true / false)  
-  true for the row whose number the abstract states or derives from, or, when the abstract gives no number, the paper's headline specification of this measure; at most one per estimand.
-- **`abstract_number`** — Number in the abstract (text, one line; with its own quote)  
-  the number the abstract gives for this row, exactly as printed; the quote is the abstract sentence; null otherwise.
+  true for the paper's main specification of this measure: the estimate the results section leads with (the main table's full-sample row), not a robustness check, an alternative estimator or a secondary specification; at most one per estimand.
 - **`source`** — Source (text, one line)  
   'Table 2, column 3', 'Figure 1', 'p. 5 text'.
 - **`result_notes`** — Result notes (text)  
@@ -515,12 +521,11 @@ study fields that can be read, leave the tasks empty, and give the reason.
 - **Different contrasts are different rows:** intent-to-treat and treatment-on-the-treated,
   a second specification with controls, a different estimator. They share `measure`,
   `subgroup` and `horizon`, and `is_main` picks one of them.
-- **`is_main`** is true for the row whose number the abstract states or derives from; when
-  the abstract gives no number for a measure, for the exhibit the abstract or introduction
-  names; failing both, for the main table's full-sample specification. At most one main row
-  per (task, arm, vs_arm, measure, subgroup, horizon). `abstract_number` holds the number
-  as the abstract prints it, with the abstract sentence as its quote, and is null on every
-  other row.
+- **`is_main`** is true for the paper's main specification of a measure: the row the
+  results section leads with, usually the main table's full-sample estimate. Robustness
+  checks, alternative estimators and secondary specifications are rows with `is_main`
+  false. At most one main row per (task, arm, vs_arm, measure, subgroup, horizon). The
+  abstract plays no part: the record is built from the methods, results and appendix only.
 - **Numbers are copied as printed.** Nothing is rescaled, rounded or converted. A
   percentage stays a percentage; log points stay log points. An SD may be derived from a
   standard error or a confidence interval, and a mean difference from two means, only with
@@ -590,8 +595,7 @@ Return one JSON object with `study` and `tasks`, following the schema you are gi
   included). In a result row, `n`, `mean` and `sd` share one quote (`stats_quote`,
   `stats_page`: the table row or sentence they are printed in); `effect_reported`,
   `effect_value`, `se`, `ci_low`, `ci_high` and `p_value` share another (`effect_quote`,
-  `effect_page`); `abstract_number` has `abstract_quote` and `abstract_page` (the abstract
-  sentence). A quote group with no value is null.
+  `effect_page`). A quote group with no value is null.
 - `confidence` rates each group (`design`, `sample` on the study; `task`, `complexity` on a
   task; `arm` on an arm; `results` on a row) as high, medium or low with a short note, as
   the codebook's Confidence section says.

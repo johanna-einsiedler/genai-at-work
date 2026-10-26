@@ -62,7 +62,7 @@ def plain(rec):
         tt["arms"] = [node(a, "arm") for a in t.get("arms") or []]
         tt["results"] = [node(r, "result") for r in t.get("results") or []]
         for r, src in zip(tt["results"], t.get("results") or []):
-            for k in ("stats_quote", "stats_page", "effect_quote", "effect_page", "abstract_quote", "abstract_page"):
+            for k in ("stats_quote", "stats_page", "effect_quote", "effect_page"):
                 if src.get(k) is not None:
                     r[k] = src[k]
         tasks.append(tt)

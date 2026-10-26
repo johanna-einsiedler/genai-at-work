@@ -145,7 +145,7 @@ def V(field, level, type_, label, help_, *, sheet=None, options=None, extra=(), 
     `extra` adds options the sheet lacks (code, label, definition); `ev` is the evidence rule
     (value: its own quote; row: covered by the row's quote; none); `conf` the confidence group;
     `open_` allows the paper's own term; `filled` says who fills it (model, code, human,
-    summary); `qg` is the quote group of a result cell (stats, effect, abstract);
+    summary); `qg` is the quote group of a result cell (stats, effect);
     `derive_from` lists the descriptive fields an open category is re-derived from."""
     return {"field": field, "level": level, "type": type_, "label": label, "help": help_, "sheet": sheet,
             "options": options, "extra": list(extra), "ev": ev, "conf": conf, "open": open_,
@@ -406,11 +406,10 @@ VARIABLES = [
     V("p_value", "result", "number", "p", "as printed; null if only stars", qg="effect"),
     V("estimated", "result", "boolean", "Estimated", "true if any value in the row was read from a figure or "
       "computed rather than printed; say how in result_notes", ev="none"),
-    V("is_main", "result", "boolean", "Main estimate", "true for the row whose number the abstract states or "
-      "derives from, or, when the abstract gives no number, the paper's headline specification of this "
-      "measure; at most one per estimand", ev="none"),
-    V("abstract_number", "result", "string", "Number in the abstract", "the number the abstract gives for this "
-      "row, exactly as printed; the quote is the abstract sentence; null otherwise", qg="abstract"),
+    V("is_main", "result", "boolean", "Main estimate", "true for the paper's main specification of this "
+      "measure: the estimate the results section leads with (the main table's full-sample row), not a "
+      "robustness check, an alternative estimator or a secondary specification; at most one per estimand",
+      ev="none"),
     V("source", "result", "string", "Source", "'Table 2, column 3', 'Figure 1', 'p. 5 text'", ev="none"),
     V("result_notes", "result", "text", "Result notes", "derivations, which specification, caveats", ev="none"),
 ]

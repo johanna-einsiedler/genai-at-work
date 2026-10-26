@@ -163,6 +163,16 @@ def apply_mapping(rec, mapping):
     return n
 
 
+HIDDEN = ("confidence", "_proposed", "_runs")
+
+
+def runs_cols(obj):
+    """How many judge runs returned this unit and where they differed (pass 2 only)."""
+    rn = obj.get("_runs") or {}
+    return {"runs_found": rn.get("found"), "n_runs": rn.get("of"),
+            "runs_alt": json.dumps(rn["alt"], ensure_ascii=False) if rn.get("alt") else None}
+
+
 def final_record(mrec, corr):
     """The model record (plain) with the coder's record on top when the paper was reviewed."""
     mp = plain(mrec["record"])
@@ -326,24 +336,24 @@ def main() -> int:
         cx = load_complexity(rid) or {}
         cx_tasks = {t["task_id"]: t for t in cx.get("tasks") or []}
         st = rec["study"]
-        study_rows.append({"record_id": rid, "title": mrec.get("title"), "source": source, **{k: v for k, v in st.items() if k not in ("confidence", "_proposed")},
+        study_rows.append({"record_id": rid, "title": mrec.get("title"), "source": source, **{k: v for k, v in st.items() if k not in HIDDEN}, **runs_cols(st),
                            "proposed": st.get("_proposed"), "summary": s.get("summary", ""),
                            "year": (e.get("date") or "")[:4], "venue": e.get("venue"), "doi": e.get("doi")})
         for i, t in enumerate(rec["tasks"]):
             tid = t.get("task_id")
             c = cx_tasks.get(tid) or {}
             human_scores = {f: t.get(f) for f, _ in T.SCORE}
-            task_rows.append({"record_id": rid, **{k: v for k, v in t.items() if k not in ("arms", "results", "confidence", "_proposed")},
+            task_rows.append({"record_id": rid, **{k: v for k, v in t.items() if k not in ("arms", "results") + HIDDEN}, **runs_cols(t),
                               "proposed": t.get("_proposed"),
                               **{f"{f}_model": (c.get("scores") or {}).get(f) for f, _ in T.SCORE},
                               "complex_model": c.get("complex"),
                               "complex_human": (sum(v == "yes" for v in human_scores.values()) >= 3) if all(human_scores.values()) else None})
             for a in t.get("arms") or []:
-                arm_rows.append({"record_id": rid, "task_id": tid, **{k: v for k, v in a.items() if k not in ("confidence", "_proposed")},
+                arm_rows.append({"record_id": rid, "task_id": tid, **{k: v for k, v in a.items() if k not in HIDDEN}, **runs_cols(a),
                                  "proposed": a.get("_proposed")})
             for r in t.get("results") or []:
                 result_rows.append({"record_id": rid, "task_id": tid, "estimand": "|".join(str(x) for x in ekey(r)),
-                                    **{k: v for k, v in r.items() if k not in ("confidence", "_proposed")}, "proposed": r.get("_proposed"),
+                                    **{k: v for k, v in r.items() if k not in HIDDEN}, **runs_cols(r), "proposed": r.get("_proposed"),
                                     "task_label": t.get("task_label"), "soc_major_group": t.get("soc_major_group"),
                                     "design_type": t.get("design_type"), "complex_model": c.get("complex"),
                                     "ai_role": next((x.get("ai_role") for x in t.get("arms") or [] if x.get("arm_id") == r.get("arm")), None),

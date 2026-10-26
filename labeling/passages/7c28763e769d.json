@@ -3,8 +3,8 @@
  "title": "Experimental evidence on the productivity effects of generative artificial intelligence",
  "status": "done",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "fb1d63599c",
- "read_at": "2026-10-26T21:42:01",
+ "prompt_hash": "a398f1618d",
+ "read_at": "2026-10-26T22:08:16",
  "sections": {
   "headings": [
    [
@@ -90,17 +90,20 @@
    "id": 1,
    "kind": "passage",
    "page": 1,
-   "text": "In a preregistered online experiment, we recruited 453 experi-enced, college-educated professionals on the survey platform Prolific and assigned each to complete two occupation-specific, incentiv-ized writing tasks ( 21).",
+   "text": "In a preregistered online experiment, we recruited 453 experienced, college-educated professionals on the survey platform Prolific and assigned each to complete two occupation-specific, incentivized writing tasks (21). The experiment took place from 27 January to 21 February 2023 and involved GPT-3.5.",
    "table": null,
    "bears_on": [
-    "meets_criteria",
     "sample_size",
     "sample_population",
     "sample_expertise",
+    "data_source",
     "task_name",
-    "unit_of_analysis"
+    "task_id",
+    "ai_model",
+    "period_start",
+    "period_end"
    ],
-   "note": "Establishes the sample size, population, platform, and broad experimental setup.",
+   "note": "Sample size, platform, timing, AI model, and task structure.",
    "check": "page",
    "origin": "sections"
   },
@@ -108,17 +111,15 @@
    "id": 2,
    "kind": "passage",
    "page": 1,
-   "text": "The experiment took place from 27 January to 21 February 2023 and involved GPT-3.5. The occupations that we drew from were marketers, grant writers, consultants, data analysts, human resource professionals, and managers.",
+   "text": "The occupations that we drew from were marketers, grant writers, consultants, data analysts, human resource professionals, and managers.",
    "table": null,
    "bears_on": [
-    "period_start",
-    "period_end",
-    "ai_model",
-    "sample_population",
     "who",
-    "soc_major_group"
+    "sample_population_type",
+    "soc_major_group",
+    "sample_population"
    ],
-   "note": "Gives the study timeline, the specific AI model used, and the occupations of the participants.",
+   "note": "Participant occupations.",
    "check": "page",
    "origin": "sections"
   },
@@ -126,14 +127,16 @@
    "id": 3,
    "kind": "passage",
    "page": 1,
-   "text": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments designed to resem-ble real tasks performed in these occupations.",
+   "text": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments designed to resemble real tasks performed in these occupations.",
    "table": null,
    "bears_on": [
     "task_name",
-    "task_description",
-    "time_allotted"
+    "time_allotted",
+    "task_label",
+    "iwa",
+    "task_description"
    ],
-   "note": "Provides detail on what participants actually did and how much time they were given.",
+   "note": "Task description and allotted time.",
    "check": "page",
    "origin": "sections"
   },
@@ -141,12 +144,12 @@
    "id": 4,
    "kind": "passage",
    "page": 1,
-   "text": "They received a base pay-ment of $10 plus up to $14 in bonus payments for output quality, with the average overall rate of $17/hour substantially exceeding the Prolific standard of $12/hour.",
+   "text": "They received a base payment of $10 plus up to $14 in bonus payments for output quality, with the average overall rate of $17/hour substantially exceeding the Prolific standard of $12/hour.",
    "table": null,
    "bears_on": [
     "task_description"
    ],
-   "note": "Describes the incentive structure.",
+   "note": "Incentives for the task.",
    "check": "page",
    "origin": "sections"
   },
@@ -154,12 +157,13 @@
    "id": 5,
    "kind": "passage",
    "page": 1,
-   "text": "Output quality was assessed by blinded experienced professionals working in the same occupations. Evaluators were asked to treat the output as if encountered in a work setting and were incentivized to grade outputs c a r e f u l l y o n a s c a l e o f 1 t o 7(22).",
+   "text": "Output quality was assessed by blinded experienced professionals working in the same occupations. Evaluators were asked to treat the output as if encountered in a work setting and were incentivized to grade outputs carefully on a scale of 1 to 7 (22). Each piece of output was seen by three evaluators",
    "table": null,
    "bears_on": [
-    "graded_how"
+    "graded_how",
+    "task_structure"
    ],
-   "note": "Details how output quality was evaluated.",
+   "note": "How outputs were graded.",
    "check": "page",
    "origin": "sections"
   },
@@ -170,13 +174,15 @@
    "text": "We randomly assigned 50% of participants to the treatment group and 50% to the control group. The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
    "table": null,
    "bears_on": [
-    "experimental_design",
-    "design_type",
     "arm_id",
     "arm_label",
-    "arm_description"
+    "is_baseline",
+    "ai_model",
+    "arm_description",
+    "design_type",
+    "ai_role"
    ],
-   "note": "Describes the treatment condition and how AI was introduced.",
+   "note": "Treatment assignment and AI access.",
    "check": "page",
    "origin": "sections"
   },
@@ -184,13 +190,15 @@
    "id": 7,
    "kind": "passage",
    "page": 1,
-   "text": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold t h e t i m e a n d h a s s l e c o s t s o f s i g n u p c o n s t a n t between the two groups.",
+   "text": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups. The control group was not told they could use Overleaf on the second task",
    "table": null,
    "bears_on": [
-    "arm_description",
-    "is_baseline"
+    "arm_id",
+    "arm_label",
+    "is_baseline",
+    "arm_description"
    ],
-   "note": "Describes the control condition baseline.",
+   "note": "Control group design.",
    "check": "page",
    "origin": "sections"
   },
@@ -198,9 +206,9 @@
    "id": 8,
    "kind": "table",
    "page": 2,
-   "text": "Table 1 Descriptive statistics.",
+   "text": "Table 1. Descriptive statistics.",
    "table": {
-    "caption": "Table 1. Descriptive statistics.",
+    "caption": "Table 1. Descriptive statistics. This table presents descriptive statistics for our sample. We recode salary reports of >$500,000 to missing (affects two observations). “Employed” includes full-time and part-time employment. *P < 0.10; ** P < 0.05.",
     "header": [
      "Variable",
      "N (control)",
@@ -317,16 +325,15 @@
     ]
    },
    "bears_on": [
-    "sample_size",
     "n_arm",
-    "sample_population",
-    "mean",
-    "n",
+    "sample_size",
     "measure",
-    "statistic"
+    "mean",
+    "arm",
+    "subgroup"
    ],
-   "note": "Descriptive statistics indicating sample sizes and pretreatment balance across control and treatment arms.",
-   "markdown": "**Table 1. Descriptive statistics.**\n| Variable | N (control) | Mean (control) | N (treatment) | Mean (treatment) | Difference |\n|---|---|---|---|---|---|\n| Annual salary in main job ($) | 234 | 67,764 | 213 | 71,938 | 4173 |\n| Years of tenure in occupation | 234 | 10.49 | 215 | 10.07 | –0.43 |\n| Employed | 226 | 91% | 210 | 96% | 5.0%** |\n| Occupation: HR professional | 235 | 6% | 218 | 11% | 4.6%* |\n| Occupation: business consultant | 235 | 13% | 218 | 11% | –1.3% |\n| Occupation: data analyst | 235 | 11% | 218 | 11% | –0.0% |\n| Occupation: grant writer | 235 | 16% | 218 | 17% | 1.2% |\n| Occupation: manager | 235 | 43% | 218 | 41% | –1.7% |\n| Occupation: marketer | 235 | 11% | 218 | 9% | –2.3% |\n| Time spent (task 1, min) | 227 | 26.10 | 212 | 26.58 | 0.47 |\n| Average grade (task 1) | 233 | 3.63 | 211 | 3.77 | 0.15 |\n| Job satisfaction (task 1, scale of 1 to 10) | 234 | 6.30 | 215 | 6.34 | 0.04 |\n| Self-efficacy (task 1, scale of 1 to 10) | 234 | 6.89 | 215 | 6.90 | 0.01 |",
+   "note": "Descriptive statistics with Ns and pre-treatment means.",
+   "markdown": "**Table 1. Descriptive statistics. This table presents descriptive statistics for our sample. We recode salary reports of >$500,000 to missing (affects two observations). “Employed” includes full-time and part-time employment. *P < 0.10; ** P < 0.05.**\n| Variable | N (control) | Mean (control) | N (treatment) | Mean (treatment) | Difference |\n|---|---|---|---|---|---|\n| Annual salary in main job ($) | 234 | 67,764 | 213 | 71,938 | 4173 |\n| Years of tenure in occupation | 234 | 10.49 | 215 | 10.07 | –0.43 |\n| Employed | 226 | 91% | 210 | 96% | 5.0%** |\n| Occupation: HR professional | 235 | 6% | 218 | 11% | 4.6%* |\n| Occupation: business consultant | 235 | 13% | 218 | 11% | –1.3% |\n| Occupation: data analyst | 235 | 11% | 218 | 11% | –0.0% |\n| Occupation: grant writer | 235 | 16% | 218 | 17% | 1.2% |\n| Occupation: manager | 235 | 43% | 218 | 41% | –1.7% |\n| Occupation: marketer | 235 | 11% | 218 | 9% | –2.3% |\n| Time spent (task 1, min) | 227 | 26.10 | 212 | 26.58 | 0.47 |\n| Average grade (task 1) | 233 | 3.63 | 211 | 3.77 | 0.15 |\n| Job satisfaction (task 1, scale of 1 to 10) | 234 | 6.30 | 215 | 6.34 | 0.04 |\n| Self-efficacy (task 1, scale of 1 to 10) | 234 | 6.89 | 215 | 6.90 | 0.01 |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
@@ -335,13 +342,21 @@
    "id": 9,
    "kind": "passage",
    "page": 2,
-   "text": "Our partly within-person design, which controls for performance on the pretreatment task, should eliminate any influence of selective attrition on our results.",
+   "text": "In the treatment group, time taken on the posttreatment task dropped by 11 min (0.75 SDs) relative to the control group, who took an average of 27 min (P < 0.001).",
    "table": null,
    "bears_on": [
-    "design_type",
-    "experimental_design"
+    "measure",
+    "mean",
+    "effect_reported",
+    "p_value",
+    "direction",
+    "outcome_class",
+    "finding_type",
+    "arm",
+    "vs_arm",
+    "horizon"
    ],
-   "note": "Confirms the experimental identification strategy incorporates a within-person component using pretreatment tasks.",
+   "note": "Main effect on time taken.",
    "check": "page",
    "origin": "sections"
   },
@@ -349,62 +364,67 @@
    "id": 10,
    "kind": "passage",
    "page": 2,
-   "text": "Self-reported and objective measures indicated that ~10 to 20% of the control group used ChatGPT on the tasks",
+   "text": "Average evaluator grades in the treatment group increased by 0.45 SDs (P < 0.001), with similar increases for overall grades and specific grades for writing quality, content quality, and originality.",
    "table": null,
    "bears_on": [
-    "arm_notes"
+    "measure",
+    "effect_reported",
+    "p_value",
+    "direction",
+    "outcome_class",
+    "finding_type",
+    "arm",
+    "vs_arm",
+    "horizon"
    ],
-   "note": "Notes non-compliance in the control group.",
+   "note": "Main effect on average grades.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 11,
    "kind": "passage",
-   "page": 2,
-   "text": "In the treatment group, time taken on the posttreatment task d r o p p e d b y 1 1 m i n ( 0 . 7 5 S D s ) r e l a t i v e t o t h e control group, who took an average of 27 min (P < 0.001).",
+   "page": 3,
+   "text": "Treatment Effect: -0.75 SDs 95% CI: [-0.55, -0.95]",
    "table": null,
    "bears_on": [
-    "measure",
-    "outcome_class",
-    "finding_type",
-    "mean",
     "effect_reported",
-    "p_value"
+    "ci_low",
+    "ci_high",
+    "measure"
    ],
-   "note": "Reports the main productivity outcome regarding time saved.",
+   "note": "Effect and CI for time taken from Figure 1A.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 12,
    "kind": "passage",
-   "page": 2,
-   "text": "Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001), with similar increases for overall grades and specific grades for writing quality, content quality, and originality.",
+   "page": 3,
+   "text": "Treatment Effect: 0.41 SDs 95% CI: [0.23, 0.59]",
    "table": null,
    "bears_on": [
-    "measure",
-    "outcome_class",
-    "finding_type",
     "effect_reported",
-    "p_value"
+    "ci_low",
+    "ci_high",
+    "measure"
    ],
-   "note": "Reports the main productivity outcome regarding task quality.",
+   "note": "Effect and CI for average grades from Figure 1B.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 13,
    "kind": "passage",
-   "page": 2,
-   "text": "In our third incentive arm involving 20% of participants, we required participants to spend exactly 15 min on each task, thereby holding effort fixed across the treatment and control groups and allowing us to interpret any difference in grades as a pure effect of ChatGPT access on productive capacity. In this arm, the treatment increased grades by a similar albeit not statistically significant 0.33 SDs",
+   "page": 3,
+   "text": "Control, Mean: 27 Treatment, Mean: 17",
    "table": null,
    "bears_on": [
-    "subgroup",
-    "effect_reported",
-    "arm_description"
+    "mean",
+    "arm",
+    "measure"
    ],
-   "note": "Outcome for a specific subgroup with fixed time allowed.",
+   "note": "Means for time taken from Figure 1C.",
    "check": "page",
    "origin": "sections"
   },
@@ -412,37 +432,116 @@
    "id": 14,
    "kind": "passage",
    "page": 3,
-   "text": "A Time Taken Decreases Treatment Effect: -0.75 SDs 95% CI: [-0.55, -0.95] Self-Reported Time Spent (Minutes)",
+   "text": "Control: Mean 3.802 Treatment: Mean 4.53",
    "table": null,
    "bears_on": [
-    "effect_reported",
-    "ci_low",
-    "ci_high",
+    "mean",
+    "arm",
     "measure"
    ],
-   "note": "Extracted text from Figure 1 showing the standard deviations effect size and confidence interval for time taken.",
-   "check": "table_cells",
+   "note": "Means for grades from Figure 1D.",
+   "check": "page",
    "origin": "sections"
   },
   {
    "id": 15,
    "kind": "passage",
    "page": 3,
-   "text": "Minutes Spent on Second Task Control, Mean: 27 Treatment, Mean: 17",
+   "text": "In our third incentive arm involving 20% of participants, we required participants to spend exactly 15 min on each task, thereby holding effort fixed across the treatment and control groups and allowing us to interpret any difference in grades as a pure effect of ChatGPT access on productive capacity. In this arm, the treatment increased grades by a similar albeit not statistically significant 0.33 SDs (26).",
    "table": null,
    "bears_on": [
-    "mean",
+    "subgroup",
+    "effect_reported",
     "measure"
    ],
-   "note": "Extracted text from Figure 1 showing absolute mean time taken for both groups.",
-   "check": "page",
+   "note": "Effects for the flat incentive subgroup.",
+   "check": "other_page",
    "origin": "sections"
   },
   {
    "id": 16,
    "kind": "passage",
    "page": 3,
-   "text": "B Average Grades Increase Treatment Effect: 0.41 SDs 95% CI: [0.23, 0.59] Mean Grade",
+   "text": "In an additional intervention, after completing the second task, 30% of the treatment group were shown their first-task human-created output and given the opportunity to edit or replace it using ChatGPT.",
+   "table": null,
+   "bears_on": [
+    "arm_description"
+   ],
+   "note": "Additional treatment intervention details.",
+   "check": "other_page",
+   "origin": "sections"
+  },
+  {
+   "id": 17,
+   "kind": "passage",
+   "page": 4,
+   "text": "In the 2-week follow-up, 34% of former treatment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "mean",
+    "p_value",
+    "horizon",
+    "finding_type"
+   ],
+   "note": "2-week follow up job usage.",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 18,
+   "kind": "passage",
+   "page": 4,
+   "text": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treatment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "mean",
+    "p_value",
+    "horizon",
+    "finding_type"
+   ],
+   "note": "2-month follow up job usage.",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 19,
+   "kind": "passage",
+   "page": 5,
+   "text": "participants enjoyed the tasks more by 0.47 SDs when given access to ChatGPT (P < 0.001).",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "effect_reported",
+    "p_value",
+    "finding_type"
+   ],
+   "note": "Job satisfaction main text effect.",
+   "check": "other_page",
+   "origin": "sections"
+  },
+  {
+   "id": 20,
+   "kind": "passage",
+   "page": 5,
+   "text": "Treated participants’ concern for (P < 0.01) and excitement about (P < 0.001) future effects of AI on their occupations rose, and their overall optimism increased by 0.2 SDs (P < 0.05).",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "effect_reported",
+    "p_value",
+    "finding_type"
+   ],
+   "note": "Beliefs about automation main text effects.",
+   "check": "other_page",
+   "origin": "sections"
+  },
+  {
+   "id": 21,
+   "kind": "passage",
+   "page": 5,
+   "text": "Treatment Effect: 0.47 SDs 95% CI: [0.29, 0.65]",
    "table": null,
    "bears_on": [
     "effect_reported",
@@ -450,85 +549,7 @@
     "ci_high",
     "measure"
    ],
-   "note": "Extracted text from Figure 1 showing effect size and CI for grades.",
-   "check": "table_cells",
-   "origin": "sections"
-  },
-  {
-   "id": 17,
-   "kind": "passage",
-   "page": 3,
-   "text": "Percent of Essay-Grades 1 2 3 4 5 6 7 Second-Task Grade Control: Mean 3.802 Treatment: Mean 4.53",
-   "table": null,
-   "bears_on": [
-    "mean",
-    "measure"
-   ],
-   "note": "Extracted text from Figure 1 showing absolute mean grades for both groups.",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 18,
-   "kind": "passage",
-   "page": 3,
-   "text": "In the treatment group, 33% of participants reported submitting ChatGPT’s initial output without editing it, and 53% reported editing before submit-ting.",
-   "table": null,
-   "bears_on": [
-    "ai_role",
-    "arm_description"
-   ],
-   "note": "Details how participants interacted with the tool during the task.",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 19,
-   "kind": "passage",
-   "page": 4,
-   "text": "participants enjoyed the tasks more by 0.47 SDs when given access to ChatGPT (P < 0.001). Treated participants’ concern for ( P < 0.01) and excitement about (P < 0.001) future effects of AI on their oc-cupations rose, and their overall optimism increased by 0.2 SDs (P < 0.05).",
-   "table": null,
-   "bears_on": [
-    "measure",
-    "outcome_class",
-    "effect_reported",
-    "p_value"
-   ],
-   "note": "Self-reported subjective outcomes relating to job satisfaction and AI sentiments.",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 20,
-   "kind": "passage",
-   "page": 4,
-   "text": "In the 2-week follow-up, 34% of former treat-ment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
-   "table": null,
-   "bears_on": [
-    "measure",
-    "outcome_class",
-    "horizon",
-    "mean",
-    "p_value"
-   ],
-   "note": "Usage in the real labor market 2 weeks after.",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 21,
-   "kind": "passage",
-   "page": 4,
-   "text": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treat-ment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
-   "table": null,
-   "bears_on": [
-    "measure",
-    "outcome_class",
-    "horizon",
-    "mean",
-    "p_value"
-   ],
-   "note": "Usage in the real labor market 2 months after.",
+   "note": "Job satisfaction effect and CI from Figure 3A.",
    "check": "page",
    "origin": "sections"
   },
@@ -536,7 +557,7 @@
    "id": 22,
    "kind": "passage",
    "page": 5,
-   "text": "Beliefs About Automation Treatment Effect: 0.47 SDs 95% CI: [0.29, 0.65] -.4 -.2 0 .2 .4 Job Satisfaction (SDs) Pre-Treatment Post-Treatment Treated Control",
+   "text": "Treatment Effect: 0.19 SDs 95% CI: [-0.01, 0.39]",
    "table": null,
    "bears_on": [
     "effect_reported",
@@ -544,24 +565,22 @@
     "ci_high",
     "measure"
    ],
-   "note": "Effect size and CI for Job Satisfaction extracted from Figure 3.",
-   "model_text": "A Job Satisfaction Increases Treatment Effect: 0.47 SDs 95% CI: [0.29, 0.65] Job Satisfaction (SDs) Pre-Treatment Post-Treatment Treated Control",
-   "check": "snapped",
+   "note": "Self-efficacy effect and CI from Figure 3B.",
+   "check": "page",
    "origin": "sections"
   },
   {
    "id": 23,
    "kind": "passage",
    "page": 5,
-   "text": "B Self-Efficacy Marginally Increases Treatment Effect: 0.19 SDs 95% CI: [-0.01, 0.39] Self-Efficacy (SDs) Pre-Treatment Post-Treatment Treated Control",
+   "text": "Worried About Replacement diff: 0.266 SDs p-value: 0.005",
    "table": null,
    "bears_on": [
     "effect_reported",
-    "ci_low",
-    "ci_high",
+    "p_value",
     "measure"
    ],
-   "note": "Effect size and CI for Self-Efficacy extracted from Figure 3.",
+   "note": "Worried about replacement effect from Figure 3C.",
    "check": "table_cells",
    "origin": "sections"
   },
@@ -569,14 +588,14 @@
    "id": 24,
    "kind": "passage",
    "page": 5,
-   "text": "C Effects on Three Beliefs About Automation diff: 0.266 SDs p-value: 0.005 Worried About Replacement",
+   "text": "Excited About Enhancement diff: 0.379 SDs p-value: 0.000",
    "table": null,
    "bears_on": [
     "effect_reported",
     "p_value",
     "measure"
    ],
-   "note": "Effect on worrying about replacement extracted from Figure 3.",
+   "note": "Excited about enhancement effect from Figure 3C.",
    "check": "table_cells",
    "origin": "sections"
   },
@@ -584,29 +603,14 @@
    "id": 25,
    "kind": "passage",
    "page": 5,
-   "text": "diff: 0.379 SDs p-value: 0.000 Excited About Enhancement Average Response (1-10 Scale)",
+   "text": "Overall Optimism diff: 0.206 SDs p-value: 0.029",
    "table": null,
    "bears_on": [
     "effect_reported",
     "p_value",
     "measure"
    ],
-   "note": "Effect on excitement about enhancement extracted from Figure 3.",
-   "check": "table_cells",
-   "origin": "sections"
-  },
-  {
-   "id": 26,
-   "kind": "passage",
-   "page": 5,
-   "text": "diff: 0.206 SDs p-value: 0.029 Overall Optimism Control Treatment",
-   "table": null,
-   "bears_on": [
-    "effect_reported",
-    "p_value",
-    "measure"
-   ],
-   "note": "Effect on overall optimism extracted from Figure 3.",
+   "note": "Overall optimism effect from Figure 3C.",
    "check": "table_cells",
    "origin": "sections"
   }
@@ -619,13 +623,13 @@
   },
   {
    "group": "sample",
-   "answerable": "high",
-   "missing": ""
+   "answerable": "medium",
+   "missing": "Countries are unspecified (online platform Prolific)."
   },
   {
    "group": "tasks",
    "answerable": "medium",
-   "missing": "The exact wording of instructions and prompts given to participants are not reported in the main text; they are provided in the supplementary materials."
+   "missing": "Instructions given and exact prompt wording are missing (referred to supplementary materials)."
   },
   {
    "group": "arms",
@@ -643,15 +647,15 @@
    "missing": ""
   }
  ],
- "n_items": 26,
+ "n_items": 25,
  "n_tables": 1,
  "n_failed": 0,
  "n_outside": 0,
  "n_abstract": 0,
  "usage": {
-  "input_tokens": 10059,
-  "output_tokens": 4683,
-  "thinking_tokens": 9661,
+  "input_tokens": 10032,
+  "output_tokens": 4465,
+  "thinking_tokens": 9752,
   "model_version": "gemini-3.1-pro-preview"
  }
 }

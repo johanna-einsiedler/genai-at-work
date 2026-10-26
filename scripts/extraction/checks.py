@@ -280,8 +280,6 @@ def structure(rec, iwa_ids=None):
                 if k in mains:
                     fail(rat, "duplicate_main", "a second main row for the same estimand")
                 mains[k] = j
-            if value_of(r.get("abstract_number")) and value_of(r.get("is_main")) is not True:
-                warn(rat, "abstract_number_not_main", "abstract_number on a row that is not main")
         # sign of a mean difference against the arm means; baseline rows to compute g
         for j, r in enumerate(results):
             rat = f"{at}.results[{j}]"
@@ -371,19 +369,19 @@ def _selftest():
                           {"arm": "C", "vs_arm": None, "measure": "time (min)", "subgroup": "full sample", "horizon": None,
                            "n": 60, "mean": 30.0, "sd": 5.0, "stats_quote": "30.0 (5.0) n=60", "stats_page": 3,
                            "effect_value": None, "se": None, "ci_low": None, "ci_high": None, "p_value": None, "effect_reported": None,
-                           "is_main": False, "abstract_number": None, "contrast_type": None, "effect_type": None},
+                           "is_main": False, "contrast_type": None, "effect_type": None},
                           {"arm": "T1", "vs_arm": "C", "measure": "time (min)", "subgroup": "full sample", "horizon": None,
                            "n": 70, "mean": 20.0, "sd": 5.0, "stats_quote": "20.0 (5.0) n=70", "stats_page": 3,
                            "effect_reported": "-10 min", "effect_value": 10.0, "effect_type": {"value": "mean_difference", "proposed": None},
                            "se": 1.0, "ci_low": 8.0, "ci_high": 12.0, "p_value": 1.5, "effect_quote": "difference of 10 minutes (SE 1.0), CI [8, 12]", "effect_page": 3,
-                           "is_main": True, "abstract_number": "40%", "abstract_quote": "reduced time by 40%", "abstract_page": 1, "contrast_type": {"value": "ai_vs_no_ai", "proposed": None}},
+                           "is_main": True, "contrast_type": {"value": "ai_vs_no_ai", "proposed": None}},
                           {"arm": "T1", "vs_arm": "C", "measure": "time (min)", "subgroup": "full sample", "horizon": None,
                            "n": None, "mean": None, "sd": None, "effect_reported": "-9", "effect_value": -9.0, "effect_type": {"value": "mean_difference", "proposed": None},
-                           "effect_quote": "-9 with controls", "effect_page": 4, "is_main": True, "abstract_number": None, "contrast_type": {"value": "other", "proposed": ""},
+                           "effect_quote": "-9 with controls", "effect_page": 4, "is_main": True, "contrast_type": {"value": "other", "proposed": ""},
                            "se": None, "ci_low": None, "ci_high": None, "p_value": None},
                           {"arm": "T9", "vs_arm": "C", "measure": "quality", "subgroup": "full sample", "horizon": None,
                            "n": 70, "mean": 4.0, "sd": None, "stats_quote": "mean 4.1", "stats_page": 5, "effect_value": None,
-                           "se": None, "ci_low": None, "ci_high": None, "p_value": None, "effect_reported": None, "is_main": False, "abstract_number": None,
+                           "se": None, "ci_low": None, "ci_high": None, "p_value": None, "effect_reported": None, "is_main": False,
                            "contrast_type": {"value": "ai_vs_no_ai", "proposed": None}, "effect_type": None}]}]}
     issues = numbers_in_quotes(rec) + structure(rec) + categories(rec) + confidence(rec)
     codes = sorted(i["code"] for i in issues)

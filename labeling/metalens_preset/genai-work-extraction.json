@@ -1,11 +1,11 @@
 {
   "format": 2,
   "id": "genai-work-extraction",
-  "version": 6,
+  "version": 7,
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 23927f175f; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 12f950d57e; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -1457,15 +1457,8 @@
             "name": "is_main",
             "type": "boolean",
             "label": "Main estimate",
-            "help": "true for the row whose number the abstract states or derives from, or, when the abstract gives no number, the paper's headline specification of this measure; at most one per estimand",
+            "help": "true for the paper's main specification of this measure: the estimate the results section leads with (the main table's full-sample row), not a robustness check, an alternative estimator or a secondary specification; at most one per estimand",
             "evidence": "none"
-          },
-          {
-            "name": "abstract_number",
-            "type": "string",
-            "label": "Number in the abstract",
-            "help": "the number the abstract gives for this row, exactly as printed; the quote is the abstract sentence; null otherwise",
-            "evidence": "value"
           },
           {
             "name": "source",

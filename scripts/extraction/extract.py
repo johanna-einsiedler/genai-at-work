@@ -160,9 +160,9 @@ def _plain_cells(rec):
     return out
 
 
-def _row_key_map(cells_a, cells_b):
-    """Rows of b renamed to the row keys of a when the measure wording differs but the
-    arm, comparison arm, subgroup and horizon agree (difflib on the measure >= 0.6)."""
+def _row_renames(cells_a, cells_b):
+    """{row key of b: row key of a} where the measure wording differs but the arm, comparison
+    arm, subgroup and horizon agree (difflib on the measure >= 0.6)."""
     from difflib import SequenceMatcher
     rows_a = {re.match(r"(.*\.row\[)(.*)(\]\..*)", k).group(2) for k in cells_a if ".row[" in k}
     rows_b = {re.match(r"(.*\.row\[)(.*)(\]\..*)", k).group(2) for k in cells_b if ".row[" in k}
@@ -172,13 +172,24 @@ def _row_key_map(cells_a, cells_b):
         best, score = None, 0.0
         for ka in rows_a - set(rename.values()):
             pa = ka.split("|")
-            if len(pa) != len(pb) or pa[:3] != pb[:3] or pa[4:] != pb[4:]:
+            if len(pa) != len(pb) or len(pa) < 6 or pa[:3] != pb[:3]:
+                continue                                              # task, arm and comparison arm must agree
+            sm = SequenceMatcher(None, pa[3], pb[3]).ratio()         # measure wording
+            sg = SequenceMatcher(None, pa[4], pb[4]).ratio()         # subgroup wording
+            sh = 1.0 if pa[5] == pb[5] or not pa[5] or not pb[5] else SequenceMatcher(None, pa[5], pb[5]).ratio()
+            if sm < 0.6 or sg < 0.6 or sh < 0.6:
                 continue
-            sc = SequenceMatcher(None, pa[3], pb[3]).ratio()
+            sc = sm + sg + sh
             if sc > score:
                 best, score = ka, sc
-        if best and score >= 0.6:
+        if best:
             rename[kb] = best
+    return rename
+
+
+def _row_key_map(cells_a, cells_b):
+    """Cells of b under the row keys of a (see _row_renames)."""
+    rename = _row_renames(cells_a, cells_b)
     out = {}
     for k, v in cells_b.items():
         for kb, ka in rename.items():
@@ -256,51 +267,117 @@ def items_to_quotes(rec, items):
     return rec
 
 
-def row_lines(rec):
-    """One line per result row, with an id the abstract step can cite."""
-    out, ids = [], {}
-    for i, t in enumerate(rec.get("tasks") or []):
+PLAIN = ("enum", "multi", "boolean", "integer", "number", "list")
+QG = {v["field"]: v["qg"] for v in S.model_fields("result") if v.get("qg")}     # result field -> its quote group
+NUMERIC = ("n", "mean", "sd", "effect_reported", "effect_value", "se", "ci_low", "ci_high", "p_value")
+_UNIT_PARENT = re.compile(r"^(task\[[^\]]*\])\.(arm|row)\[")
+
+
+def _refs(rec, rename=None):
+    """The record's units and coded cells under the keys of _plain_cells: {unit path: object}
+    for the study, every task, arm and row (rows keyed by estimand, a run's key renamed to the
+    pool's through `rename`), and {cell path: (holder, field)}."""
+    rename = rename or {}
+    units, cells = {}, {}
+    study = rec.setdefault("study", {})
+    units["study"] = study
+    for v in S.model_fields("study"):
+        if v["type"] in PLAIN:
+            cells[f"study.{v['field']}"] = (study, v["field"])
+    for t in rec.get("tasks") or []:
         tid = C.value_of(t.get("task_id"))
-        for j, r in enumerate(t.get("results") or []):
-            rid_ = f"R{len(out) + 1}"
-            ids[rid_] = (i, j)
-            out.append(f"{rid_}: task {tid}, {C.value_of(r.get('arm'))} vs {C.value_of(r.get('vs_arm'))}; {C.value_of(r.get('measure'))}; "
-                       f"{C.value_of(r.get('subgroup'))}; {C.value_of(r.get('horizon')) or '-'}; n={C.value_of(r.get('n'))} mean={C.value_of(r.get('mean'))} "
-                       f"sd={C.value_of(r.get('sd'))} effect={C.value_of(r.get('effect_reported'))} ({C.value_of(r.get('effect_value'))})")
-    return out, ids
+        tp = f"task[{tid}]"
+        units[tp] = t
+        for v in S.model_fields("task"):
+            if v["type"] in PLAIN:
+                cells[f"{tp}.{v['field']}"] = (t, v["field"])
+        for a in t.get("arms") or []:
+            ap = f"{tp}.arm[{C.value_of(a.get('arm_id'))}]"
+            units[ap] = a
+            for v in S.model_fields("arm"):
+                if v["type"] in PLAIN:
+                    cells[f"{ap}.{v['field']}"] = (a, v["field"])
+        for r in t.get("results") or []:
+            key = "|".join(str(x) for x in C.estimand_key(tid, r))
+            rp = f"{tp}.row[{rename.get(key, key)}]"
+            units[rp] = r
+            for v in S.model_fields("result"):
+                if v["type"] in PLAIN:
+                    cells[f"{rp}.{v['field']}"] = (r, v["field"])
+    return units, cells
 
 
-def match_abstract(rec, rid, cache, client, model, pages):
-    """Fill abstract_number, abstract_quote/page and is_main from the abstract, which the
-    judge did not see: the pool's abstract matched to the extracted rows."""
-    from ..screening.common import load_pool
-    abstract = (load_pool().get(rid) or {}).get("abstract") or ""
-    lines, ids = row_lines(rec)
-    if not abstract or not lines:
-        return
-    user = f"Abstract:\n{abstract}\n\nRows:\n" + "\n".join(lines)
-    ans = cached_call(cache, client, f"abstract:{hashlib.sha256(user.encode()).hexdigest()[:12]}", S.ABSTRACT_MATCH_PROMPT, user,
-                      S.ABSTRACT_MATCH_SCHEMA, model=model, max_tokens=4000)
-    for m in ans.get("matches") or []:
-        if m.get("row") in ids:
-            i, j = ids[m["row"]]
-            r = rec["tasks"][i]["results"][j]
-            r["is_main"] = True
-            r["abstract_number"] = m.get("number")
-            sent = abstract_sentence(abstract, m.get("number") or "", m.get("sentence") or "")
-            r["abstract_quote"] = sent
-            pg = next((p_ for p_, body in pages.items() if C.norm(sent)[:60] in body), 1) if pages else 1
-            r["abstract_page"] = pg
-
-
-def abstract_sentence(abstract, number, sentence):
-    """The abstract's own sentence (verbatim) for a match: the one that prints the number
-    and overlaps the model's sentence most, so the quote is the paper's text, not a
-    paraphrase cut mid-word."""
-    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", abstract) if x.strip()]
-    cands = [x for x in sents if number and number in x] or sents
-    key = set(C.norm(sentence).split())
-    return max(cands, key=lambda x: len(key & set(C.norm(x).split()))) if cands else sentence
+def pool_runs(runs, best):
+    """One record from several judge runs, for the coder: every task, arm and row any run
+    returned (matched across runs by id, rows by estimand with the fuzzy measure match), each
+    coded cell the value most runs gave (ties to the medoid run, which seeds the pool). Each
+    unit carries `_runs` = {found, of, alt: {field: [[value, runs], ...]}}. Returns (record,
+    {cell: runs sharing the kept value}, {cell: alternatives} where runs differ, {unit: (found,
+    of)} for units not every run returned)."""
+    n = len(runs)
+    order = [best] + [i for i in range(n) if i != best]
+    pooled = json.loads(json.dumps(runs[best]))
+    units_p, cells_p = _refs(pooled)
+    found = {u: [best] for u in units_p}
+    votes = {c: [(best, C.value_of(h.get(f)))] for c, (h, f) in cells_p.items()}
+    holders = {best: cells_p}
+    for i in order[1:]:
+        rec = json.loads(json.dumps(runs[i]))
+        rename = _row_renames(_plain_cells(pooled), _plain_cells(rec))
+        units_i, cells_i = _refs(rec, rename)
+        holders[i] = cells_i
+        units_p, _ = _refs(pooled)
+        for u, obj in units_i.items():
+            if u in units_p:
+                found[u].append(i)
+                continue
+            found[u] = [i]
+            m = _UNIT_PARENT.match(u)
+            if not m:                                                  # a task this run alone returned: whole, arms and rows with it
+                pooled.setdefault("tasks", []).append(obj)
+            elif m.group(1) in units_p:                                # an arm or row under a shared task
+                units_p[m.group(1)].setdefault("arms" if m.group(2) == "arm" else "results", []).append(obj)
+        units_p, cells_p = _refs(pooled)
+        for c, (h, f) in cells_i.items():
+            if c in cells_p:
+                votes.setdefault(c, []).append((i, C.value_of(h.get(f))))
+    units_p, cells_p = _refs(pooled)
+    per_cell, alternatives = {}, {}
+    for c, vs in votes.items():
+        if c not in cells_p:
+            continue
+        tally = []                                                     # [value, runs, [run indices]], in the order of `order`
+        for i, v in vs:
+            for t in tally:
+                if _same(t[0], v):
+                    t[1] += 1
+                    t[2].append(i)
+                    break
+            else:
+                tally.append([v, 1, [i]])
+        tally.sort(key=lambda t: -t[1])                                # stable: a tie keeps the medoid's value first
+        win = tally[0]
+        src_h, src_f = holders[win[2][0]][c]
+        h, f = cells_p[c]
+        h[f] = json.loads(json.dumps(src_h.get(src_f)))                # the winning run's cell, its cited items with it
+        qg = QG.get(f) if ".row[" in c else None
+        if qg and src_h is not h:                                      # a row's numbers share the group's items: the winner's join
+            h[f"{qg}_items"] = list(dict.fromkeys((h.get(f"{qg}_items") or []) + (src_h.get(f"{qg}_items") or [])))
+        per_cell[c] = win[1]
+        if len(tally) > 1:
+            alternatives[c] = [[t[0], t[1]] for t in tally]
+    for t in pooled.get("tasks") or []:                                 # a row with no number and no cited item carries nothing
+        t["results"] = [r for r in t.get("results") or []
+                        if any(C.value_of(r.get(f)) is not None for f in NUMERIC) or r.get("stats_items") or r.get("effect_items")]
+    units_p, cells_p = _refs(pooled)
+    minority = {}
+    for u, obj in units_p.items():
+        k = len(found.get(u, []))
+        alt = {c[len(u) + 1:]: alternatives[c] for c in alternatives if c.startswith(u + ".") and "[" not in c[len(u) + 1:]}
+        obj["_runs"] = {"found": k, "of": n, "alt": alt}
+        if k < n:
+            minority[u] = (k, n)
+    return pooled, per_cell, alternatives, minority
 
 
 def extract_from_passages(rid, title, client, sdir, model=MODEL, min_agreement=0.9):
@@ -311,7 +388,7 @@ def extract_from_passages(rid, title, client, sdir, model=MODEL, min_agreement=0
     _, pages = load_text(rid)
     _, rpages = raw_pages(rid)
     cache = Cache(sdir / f"{rid}.jsonl")
-    user = f"Title: {title}\n\nAbstract:\n{p.get('abstract') or ''}\n\n# Evidence items\n\n{items_text(p)}"
+    user = f"Title: {title}\n\n# Evidence items\n\n{items_text(p)}"
     runs = []
     for k in (1, 2):
         runs.append(cached_call(cache, client, f"judge:{k}:{p['prompt_hash']}", S.passage_system_prompt(), user, S.PASSAGE_SCHEMA,
@@ -321,15 +398,18 @@ def extract_from_passages(rid, title, client, sdir, model=MODEL, min_agreement=0
         runs.append(cached_call(cache, client, f"judge:3:{p['prompt_hash']}", S.passage_system_prompt(), user, S.PASSAGE_SCHEMA,
                                 model=model, max_tokens=MAX_OUT))
         scores, best, per_cell = run_agreement(runs)
-    ans = json.loads(json.dumps(runs[best]))
+    ans, per_cell, alternatives, minority = pool_runs(runs, best)
     items_to_quotes(ans, p["items"])
-    match_abstract(ans, rid, cache, client, model, pages)
     quotes = C.verify_quotes(ans, pages, rpages)
     issues = C.run_all(ans, quotes, pages)
-    disagree = [path for path, n in per_cell.items() if n < len(runs)]
+    disagree = sorted(alternatives)
     for path in disagree:
+        alt = " | ".join(f"{json.dumps(v, ensure_ascii=False)} ({k} run{'s' if k > 1 else ''})" for v, k in alternatives[path])
         issues.append({"path": path, "code": "runs_disagree", "severity": "warn",
-                       "message": f"the {len(runs)} runs do not agree on this cell ({per_cell[path]} of {len(runs)} share the chosen value)"})
+                       "message": f"the runs differ on this cell; the majority is kept: {alt}"})
+    for path, (k, n) in sorted(minority.items()):
+        issues.append({"path": path, "code": "not_in_all_runs", "severity": "warn",
+                       "message": f"returned by {k} of {n} runs; pooled for the coder to keep or drop"})
     usage = {}
     for k in range(1, len(runs) + 1):
         u = (cache.get(f"judge:{k}:{p['prompt_hash']}") or {}).get("usage") or {}
@@ -349,6 +429,7 @@ def extract_from_passages(rid, title, client, sdir, model=MODEL, min_agreement=0
            "human_review": any(i["severity"] == "fail" for i in issues), "human_review_why": C.review_reasons(issues),
            "title_match": 1.0, "usage": usage, "runs": len(runs), "run_scores": [round(x, 3) for x in scores],
            "chosen_run": best + 1, "cells_disagree": len(disagree), "cells_total": len(per_cell),
+           "units_not_in_all_runs": len(minority),
            "evidence_items_md": items_text(p), "n_items": p["n_items"],
            "record": ans, "quotes": quotes, "issues": issues}
     MODEL_DIR.mkdir(parents=True, exist_ok=True)

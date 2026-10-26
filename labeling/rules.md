@@ -134,12 +134,11 @@ study fields that can be read, leave the tasks empty, and give the reason.
 - **Different contrasts are different rows:** intent-to-treat and treatment-on-the-treated,
   a second specification with controls, a different estimator. They share `measure`,
   `subgroup` and `horizon`, and `is_main` picks one of them.
-- **`is_main`** is true for the row whose number the abstract states or derives from; when
-  the abstract gives no number for a measure, for the exhibit the abstract or introduction
-  names; failing both, for the main table's full-sample specification. At most one main row
-  per (task, arm, vs_arm, measure, subgroup, horizon). `abstract_number` holds the number
-  as the abstract prints it, with the abstract sentence as its quote, and is null on every
-  other row.
+- **`is_main`** is true for the paper's main specification of a measure: the row the
+  results section leads with, usually the main table's full-sample estimate. Robustness
+  checks, alternative estimators and secondary specifications are rows with `is_main`
+  false. At most one main row per (task, arm, vs_arm, measure, subgroup, horizon). The
+  abstract plays no part: the record is built from the methods, results and appendix only.
 - **Numbers are copied as printed.** Nothing is rescaled, rounded or converted. A
   percentage stays a percentage; log points stay log points. An SD may be derived from a
   standard error or a confidence interval, and a mean difference from two means, only with

@@ -51,7 +51,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 6          # bumped with every change of the taxonomy schema or the preset
+PRESET_VERSION = 7          # bumped with every change of the taxonomy schema or the preset
 
 
 def _field(v):
@@ -138,9 +138,15 @@ def write_preset():
     spec = build_spec()
     PRESET_FILE.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     prompt_md = S.PROMPT_FILE.read_text(encoding="utf-8") if S.PROMPT_FILE.exists() else S.system_prompt()
-    (PRESET_DIR / f"{PRESET_ID}.prompt.md").write_text(
-        "<!-- the extraction runs outside Metalens (scripts/extraction/extract.py); this is its prompt, for reading -->\n\n"
-        + prompt_md, encoding="utf-8")
+    note = "<!-- the extraction runs outside Metalens (scripts/extraction/extract.py); this is its prompt, for reading -->\n\n"
+    (PRESET_DIR / f"{PRESET_ID}.prompt.md").write_text(note + prompt_md, encoding="utf-8")
+    # the same preset with the evidence-first review layout (Metalens branch evidence-layout):
+    # the reader's items first, under each the fields it bears on
+    ev = json.loads(json.dumps(spec))
+    ev["id"] = f"{PRESET_ID}-evidence"
+    ev["display"]["review"] = {"layout": "evidence", "items": "evidence_items"}
+    (PRESET_DIR / f"{PRESET_ID}-evidence.json").write_text(json.dumps(ev, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (PRESET_DIR / f"{PRESET_ID}-evidence.prompt.md").write_text(note + prompt_md, encoding="utf-8")
     return spec
 
 
@@ -150,11 +156,31 @@ def _plain(cell):
     return value_of(cell)
 
 
+def _runs_note(node):
+    """What the judge runs disagreed on, for the coder: 'runs: returned by 1 of 3; mean: 0.52 (2) | 0.54 (1)'."""
+    rn = (node or {}).get("_runs") or {}
+    parts = []
+    if rn.get("of") and rn.get("found", 0) < rn["of"]:
+        parts.append(f"returned by {rn['found']} of {rn['of']} runs")
+    for f, alts in (rn.get("alt") or {}).items():
+        parts.append(f"{f}: " + " | ".join(f"{json.dumps(v, ensure_ascii=False)} ({k})" for v, k in alts))
+    return "runs: " + "; ".join(parts) if parts else ""
+
+
 def _conf(node):
     out = {}
+    note = _runs_note(node)
     for g, c in ((node or {}).get("confidence") or {}).items():
-        out[g] = {"level": (c or {}).get("level") or "medium", "notes": (c or {}).get("notes") or ""}
+        notes = (c or {}).get("notes") or ""
+        out[g] = {"level": (c or {}).get("level") or "medium", "notes": f"{notes}  ·  {note}".strip(" ·") if note else notes}
     return out
+
+
+def _with_runs(row, node, field):
+    """The unit's notes field prefixed with the run note, so the disagreement is on the card itself."""
+    note = _runs_note(node)
+    if note:
+        row[field] = f"[{note}] {row.get(field) or ''}".strip()
 
 
 def _other(cell, v):
@@ -195,7 +221,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
         for it in (p or {}).get("items") or []:                        # every item under the fields it bears on
             if it.get("check") not in FOUND:
                 continue
-            tag = f"item {it['id']} ({it['kind']}" + (", abstract" if it.get("origin") in ("abstract", "front") else "") + ")"
+            tag = f"item {it['id']} ({it['kind']})"
             paths, lower = [], []
             for fld in it.get("bears_on") or []:
                 lvl = level_of.get(fld)
@@ -241,6 +267,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
         elif v["filled"] == "human":
             meta[v["field"]] = None
     meta["confidence"] = _conf(study)
+    _with_runs(meta, study, "study_notes")
     tasks = []
     for i, t in enumerate(rec.get("tasks") or []):
         at = f"tasks[{i}]"
@@ -260,6 +287,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
         if isinstance(d, dict) and d.get("quote"):
             ev(d["quote"], d.get("page"), at, "task")                           # the entry's own evidence
         out["confidence"] = _conf(t)
+        _with_runs(out, t, "task_notes")
         arms = []
         for j, a in enumerate(t.get("arms") or []):
             aat = f"{at}.arms[{j}]"
@@ -273,6 +301,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
             if isinstance(d, dict) and d.get("quote"):
                 ev(d["quote"], d.get("page"), aat, "arm")
             row["confidence"] = _conf(a)
+            _with_runs(row, a, "arm_notes")
             arms.append(row)
         results = []
         for j, r in enumerate(t.get("results") or []):
@@ -290,6 +319,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
                         ev(r[qk], r.get(pk), rat, grp)            # the row's own evidence: its first quote
                         row_cited = True
             row["confidence"] = _conf(r)
+            _with_runs(row, r, "result_notes")
             results.append(row)
         out["arms"], out["results"] = arms, results
         tasks.append(out)
