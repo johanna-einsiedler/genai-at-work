@@ -135,14 +135,14 @@ def build_spec():
             "mode": "import", "hidden": False, "brands": ["metalens"]},
         "prompt": {"text": "", "params": {}},
         "paper": {"fields": paper},
-        "entries": {"key": "tasks", "label": "Tasks", "help": "one per distinct task the participants performed, "
+        "entries": {"key": "tasks", "label": "Task", "help": "one per distinct task the participants performed, "
                     "with its arms (the reference arm included) and its result rows",
                     "cardinality": "many", "id_field": "task_id", "title": "{task_id} · {task_name}",
                     "evidence": "row", "fields": task,
                     "children": [
-                        {"key": "arms", "label": "Arms", "help": "one per condition of the task, the reference arm first",
+                        {"key": "arms", "label": "Arm", "help": "one per condition of the task, the reference arm first",
                          "title": "{arm_id} · {arm_label}", "evidence": "row", "fields": arms},
-                        {"key": "results", "label": "Results", "help": "one row per arm × measure × subgroup × horizon; "
+                        {"key": "results", "label": "Result", "help": "one row per arm × measure × subgroup × horizon; "
                          "reference-arm rows carry n, mean, sd only", "evidence": "row", "fields": results}]},
         "confidence": {"levels": ["high", "medium", "low"], "notes": True, "groups": groups},
         "display": {
