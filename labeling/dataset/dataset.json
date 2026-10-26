@@ -14,7 +14,7 @@
      "experimental_data"
     ],
     "unit_of_analysis": "individual",
-    "sample_population": "758 BCG consultants (~7% of their individual-contributor consulting workforce)",
+    "sample_population": "758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work. This is an elite group of knowledge workers with degrees from top universities around the world, such as Harvard, Yale, and Oxford.",
     "sample_population_type": "professionals_in_domain",
     "sample_expertise": "expert",
     "sample_size": 758,
@@ -25,23 +25,24 @@
     "period_start": 2023,
     "period_end": 2023,
     "focus_topic": [
-     "productivity"
+     "productivity",
+     "inequality"
     ],
     "focus_dimension": [
-     "supply"
+     "demand"
     ],
     "peer_reviewed": "no",
-    "study_notes": null,
+    "study_notes": "Two different tasks tested: inside and outside the AI capability frontier.",
     "summary": null,
     "evidence_statements": null,
     "confidence": {
      "design": {
       "level": "high",
-      "notes": "Experimental setup explicitly detailed in the abstract and text."
+      "notes": "Experimental RCT clearly stated."
      },
      "sample": {
       "level": "high",
-      "notes": "Clear descriptions of the BCG consultant population and sample sizes."
+      "notes": "Sample explicitly described."
      }
     }
    },
@@ -49,7 +50,7 @@
     {
      "task_id": "T1",
      "unit_kind": "task",
-     "task_name": "conceptualizing a footwear idea for niche markets",
+     "task_name": "conceptualize and develop new products",
      "task_label": "ideation",
      "soc_major_group": "13",
      "iwa": [
@@ -64,12 +65,12 @@
      "instructions_given": null,
      "who": "BCG consultants",
      "time_allotted": null,
-     "graded_how": "employed a set of human graders to evaluate each question that participants did not leave unanswered. ... mean grade assigned by humans",
-     "knowledge_education": "An elite group of knowledge workers with degrees from top universities (BCG consultants). They had to conceptualize footwear for niche markets.",
-     "goal_path_specification": "Participants needed to delineate every step involved from prototype description to market segmentation to entering the market.",
-     "interdependence": "The task involved sequentially conceptualizing a product and delineating steps from prototype to market entry.",
-     "resources_context": "No specific external context mentioned other than their general knowledge and the provided experimental material.",
-     "task_notes": "Task inside the AI frontier.",
+     "graded_how": "employed a set of human graders to evaluate each question that participants did not leave unanswered.",
+     "knowledge_education": "Business and market knowledge, conceptualization and writing skills.",
+     "goal_path_specification": "Open-ended business conceptualization.",
+     "interdependence": "Sequential task delineating steps from prototype to market entry.",
+     "resources_context": "No extra resources mentioned.",
+     "task_notes": "Inside the frontier task",
      "evidence_items": null,
      "extra_evidence_used": null,
      "extra_evidence": null,
@@ -80,11 +81,11 @@
      "confidence": {
       "task": {
        "level": "high",
-       "notes": "Task and materials are clearly delineated."
+       "notes": "Task 1 clearly explained."
       },
       "complexity": {
-       "level": "high",
-       "notes": "The knowledge needed and structure of the task are well described."
+       "level": "medium",
+       "notes": "Sufficient descriptive details inferred from task description."
       }
      },
      "arms": [
@@ -101,7 +102,7 @@
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Clearly designated baseline arm without AI access."
+         "notes": "Arms explicitly described."
         }
        }
       },
@@ -118,7 +119,7 @@
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Clearly described as GPT-4 access without additional prompt engineering."
+         "notes": "Arms explicitly described."
         }
        }
       },
@@ -135,7 +136,7 @@
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Clearly described as receiving the same AI tool with supplementary overview."
+         "notes": "Arms explicitly described."
         }
        }
       }
@@ -165,14 +166,14 @@
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": null,
        "abstract_number": null,
        "source": "Table 2",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Extracted from explicit summary statistics table."
+         "notes": "Baseline stats drawn directly from Table 2."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -201,20 +202,20 @@
        "effect_reported": "1.307***",
        "effect_value": 1.307,
        "effect_type": "regression_coefficient",
-       "effect_units": null,
+       "effect_units": "points",
        "se": 0.067,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": true,
+       "is_main": null,
        "abstract_number": null,
-       "source": "Table 4, column 1",
-       "result_notes": "Mean from Table 2, effect from Table 4.",
+       "source": "Table 4, (1)",
+       "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Clear regression coefficient provided in the table."
+         "notes": "Values explicitly extracted from regression tables."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -245,20 +246,20 @@
        "effect_reported": "1.482***",
        "effect_value": 1.482,
        "effect_type": "regression_coefficient",
-       "effect_units": null,
+       "effect_units": "points",
        "se": 0.061,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": null,
        "abstract_number": null,
-       "source": "Table 4, column 1",
-       "result_notes": "Mean from Table 2, effect from Table 4.",
+       "source": "Table 4, (1)",
+       "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Clear regression coefficient provided in the table."
+         "notes": "Values explicitly extracted from regression tables."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -274,7 +275,7 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "Percentage Completion",
+       "measure": "Completion",
        "outcome_class": "performance",
        "finding_type": "productivity_volume",
        "direction": "up",
@@ -282,7 +283,7 @@
        "subgroup": "full sample",
        "horizon": null,
        "measured_on": "output",
-       "statistic": "mean",
+       "statistic": "proportion",
        "n": 130,
        "mean": 0.82,
        "sd": 0.17,
@@ -295,14 +296,14 @@
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": null,
        "abstract_number": null,
        "source": "Table 2",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Statistics from Table 2."
+         "notes": "Baseline stats drawn directly from Table 2."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -316,7 +317,7 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "Percentage Completion",
+       "measure": "Completion",
        "outcome_class": "performance",
        "finding_type": "productivity_volume",
        "direction": "up",
@@ -324,33 +325,35 @@
        "subgroup": "full sample",
        "horizon": null,
        "measured_on": "output",
-       "statistic": "mean",
+       "statistic": "proportion",
        "n": 129,
        "mean": 0.91,
        "sd": 0.16,
        "effect_reported": "0.090***",
        "effect_value": 0.09,
        "effect_type": "regression_coefficient",
-       "effect_units": null,
+       "effect_units": "proportion",
        "se": 0.021,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
        "is_main": true,
-       "abstract_number": null,
-       "source": "Table 5, column 1",
-       "result_notes": "Mean from Table 2, effect from Table 5.",
+       "abstract_number": "12.2%",
+       "source": "Table 5, (1)",
+       "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Statistics clear."
+         "notes": "Values explicitly extracted from regression tables."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
        "stats_page": 6,
        "effect_quote": "Table 5. Inside the Frontier—Completion",
        "effect_page": 10,
+       "abstract_quote": "For each one of a set of 18 realistic knowledge tasks within the frontier of AI capabilities ranging from creative to analytical tasks, subjects using AI outperformed those not using AI, completing 12.2% more tasks and completing them 25.1% more quickly on average while also delivering solutions of significantly improved quality.",
+       "abstract_page": 2,
        "g": 0.5435476397555516,
        "g_lo": 0.2955165306419648,
        "g_hi": 0.7915787488691385,
@@ -360,7 +363,7 @@
       {
        "arm": "T2",
        "vs_arm": "C",
-       "measure": "Percentage Completion",
+       "measure": "Completion",
        "outcome_class": "performance",
        "finding_type": "productivity_volume",
        "direction": "up",
@@ -368,27 +371,27 @@
        "subgroup": "full sample",
        "horizon": null,
        "measured_on": "output",
-       "statistic": "mean",
+       "statistic": "proportion",
        "n": 126,
        "mean": 0.93,
        "sd": 0.15,
        "effect_reported": "0.111***",
        "effect_value": 0.111,
        "effect_type": "regression_coefficient",
-       "effect_units": null,
+       "effect_units": "proportion",
        "se": 0.02,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": null,
        "abstract_number": null,
-       "source": "Table 5, column 1",
-       "result_notes": "Mean from Table 2, effect from Table 5.",
+       "source": "Table 5, (1)",
+       "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Statistics clear."
+         "notes": "Values explicitly extracted from regression tables."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -414,8 +417,8 @@
        "measured_on": "worker",
        "statistic": "mean",
        "n": 130,
-       "mean": 5023.0,
-       "sd": 827.0,
+       "mean": 5023,
+       "sd": 827,
        "effect_reported": null,
        "effect_value": null,
        "effect_type": null,
@@ -425,14 +428,14 @@
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": null,
        "abstract_number": null,
        "source": "Table 2",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Statistics clear."
+         "notes": "Baseline stats drawn directly from Table 2."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -456,31 +459,33 @@
        "measured_on": "worker",
        "statistic": "mean",
        "n": 129,
-       "mean": 3635.0,
-       "sd": 1494.0,
-       "effect_reported": "- 1,388.415***",
+       "mean": 3635,
+       "sd": 1494,
+       "effect_reported": "-1,388.415***",
        "effect_value": -1388.415,
        "effect_type": "regression_coefficient",
-       "effect_units": null,
+       "effect_units": "points",
        "se": 150.204,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
        "is_main": true,
-       "abstract_number": null,
-       "source": "Table 6, column 1",
-       "result_notes": "Mean from Table 2, effect from Table 6.",
+       "abstract_number": "25.1%",
+       "source": "Table 6, (1)",
+       "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Statistics clear."
+         "notes": "Values explicitly extracted from regression tables."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
        "stats_page": 6,
        "effect_quote": "Table 6. Inside the Frontier—Timing",
        "effect_page": 11,
+       "abstract_quote": "For each one of a set of 18 realistic knowledge tasks within the frontier of AI capabilities ranging from creative to analytical tasks, subjects using AI outperformed those not using AI, completing 12.2% more tasks and completing them 25.1% more quickly on average while also delivering solutions of significantly improved quality.",
+       "abstract_page": 2,
        "g": 1.1473392938591167,
        "g_lo": 0.8844882141788992,
        "g_hi": 1.4101903735393342,
@@ -500,25 +505,25 @@
        "measured_on": "worker",
        "statistic": "mean",
        "n": 126,
-       "mean": 3894.0,
-       "sd": 1281.0,
-       "effect_reported": "- 1,129.143***",
+       "mean": 3894,
+       "sd": 1281,
+       "effect_reported": "-1,129.143***",
        "effect_value": -1129.143,
        "effect_type": "regression_coefficient",
-       "effect_units": null,
+       "effect_units": "points",
        "se": 135.181,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": null,
        "abstract_number": null,
-       "source": "Table 6, column 1",
-       "result_notes": "Mean from Table 2, effect from Table 6.",
+       "source": "Table 6, (1)",
+       "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Statistics clear."
+         "notes": "Values explicitly extracted from regression tables."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -536,27 +541,26 @@
     {
      "task_id": "T2",
      "unit_kind": "task",
-     "task_name": "business problem-solving tasks using quantitative data",
+     "task_name": "business problem-solving tasks",
      "task_label": "data_analysis",
      "soc_major_group": "13",
      "iwa": [
-      "4.A.2.a.4.I11",
-      "4.A.4.b.6.I05"
+      "4.A.2.a.4.I11"
      ],
      "task_structure": "closed",
      "task_embodiment": "remote",
      "experimental_design": "across_person",
      "design_type": "randomized_between",
-     "task_description": "The focus transitioned from the examination of the company’s distribution channels to brand analysis, with subjects having to analyze the company’s brand performance. Similarly to the assessment task, participants used insights from interviews and financial data to provide recommendations to the CEO.",
+     "task_description": "We settled on a task based on an existing business case that used data from a spreadsheet and a file presenting interviews with company insiders, which were adjusted, anonymized, and adapted to the goals of this experiment.",
      "instructions_given": null,
      "who": "BCG consultants",
      "time_allotted": null,
-     "graded_how": "evaluation metric is “correctness,” which is represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation and zero signifies otherwise.",
-     "knowledge_education": "Elite consultants possessing relevant degrees applied their expertise to brand analysis problems.",
-     "goal_path_specification": "Analyze brand performance using insights from interviews and financial data to provide accurate recommendations to CEO.",
-     "interdependence": "The task transitioned from assessing distribution channels to completing a brand analysis yielding a correct final recommendation.",
-     "resources_context": "Included insights from interviews and financial data to ground the recommendation.",
-     "task_notes": "Task identified as outside the AI capabilities frontier.",
+     "graded_how": "“correctness,” which is represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation and zero signifies otherwise.",
+     "knowledge_education": "Data analysis, business case problem-solving.",
+     "goal_path_specification": "Provide an accurate recommendation based on provided data.",
+     "interdependence": "Analyze multiple sources of data (spreadsheet, interviews).",
+     "resources_context": "Spreadsheet and file presenting interviews with company insiders.",
+     "task_notes": "Outside the frontier task",
      "evidence_items": null,
      "extra_evidence_used": null,
      "extra_evidence": null,
@@ -567,11 +571,11 @@
      "confidence": {
       "task": {
        "level": "high",
-       "notes": "Task identified well."
+       "notes": "Task 2 clearly explained."
       },
       "complexity": {
-       "level": "high",
-       "notes": "The knowledge needed and structure of the task are well described."
+       "level": "medium",
+       "notes": "Sufficient descriptive details inferred from task description."
       }
      },
      "arms": [
@@ -588,7 +592,7 @@
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Clearly designated baseline arm without AI access."
+         "notes": "Arms explicitly described."
         }
        }
       },
@@ -605,7 +609,7 @@
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Clearly described as GPT-4 access without additional prompt engineering."
+         "notes": "Arms explicitly described."
         }
        }
       },
@@ -622,7 +626,7 @@
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Clearly described as receiving the same AI tool with supplementary overview."
+         "notes": "Arms explicitly described."
         }
        }
       }
@@ -639,7 +643,7 @@
        "subgroup": "full sample",
        "horizon": null,
        "measured_on": "output",
-       "statistic": "mean",
+       "statistic": "proportion",
        "n": 129,
        "mean": 0.84,
        "sd": 0.36,
@@ -652,14 +656,14 @@
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": null,
        "abstract_number": null,
        "source": "Table 2",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Statistics directly pulled from tables."
+         "notes": "Baseline stats drawn directly from Table 2."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -681,33 +685,35 @@
        "subgroup": "full sample",
        "horizon": null,
        "measured_on": "output",
-       "statistic": "mean",
+       "statistic": "proportion",
        "n": 119,
        "mean": 0.71,
        "sd": 0.46,
-       "effect_reported": "- 0.139***",
+       "effect_reported": "-0.139***",
        "effect_value": -0.139,
        "effect_type": "regression_coefficient",
-       "effect_units": null,
+       "effect_units": "proportion",
        "se": 0.053,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
        "is_main": true,
-       "abstract_number": null,
-       "source": "Table 7, column 1",
-       "result_notes": "Mean from Table 2, effect from Table 7.",
+       "abstract_number": "19%",
+       "source": "Table 7, (1)",
+       "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Clear regression estimates."
+         "notes": "Values explicitly extracted from regression tables."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
        "stats_page": 6,
        "effect_quote": "Table 7. Outside the Frontier—Correctness",
        "effect_page": 12,
+       "abstract_quote": "However, for a complex managerial task selected to be outside the frontier, subjects using AI were 19% less likely to produce correct solutions compared with those without AI, pointing to potential limitations of AI supporting knowledge workers.",
+       "abstract_page": 2,
        "g": -0.3153248765822631,
        "g_lo": -0.5659839866589848,
        "g_hi": -0.06466576650554146,
@@ -725,27 +731,27 @@
        "subgroup": "full sample",
        "horizon": null,
        "measured_on": "output",
-       "statistic": "mean",
+       "statistic": "proportion",
        "n": 125,
        "mean": 0.6,
        "sd": 0.49,
-       "effect_reported": "- 0.245***",
+       "effect_reported": "-0.245***",
        "effect_value": -0.245,
        "effect_type": "regression_coefficient",
-       "effect_units": null,
+       "effect_units": "proportion",
        "se": 0.054,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": null,
        "abstract_number": null,
-       "source": "Table 7, column 1",
-       "result_notes": "Mean from Table 2, effect from Table 7.",
+       "source": "Table 7, (1)",
+       "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Clear regression estimates."
+         "notes": "Values explicitly extracted from regression tables."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -771,8 +777,8 @@
        "measured_on": "worker",
        "statistic": "mean",
        "n": 129,
-       "mean": 2260.0,
-       "sd": 917.0,
+       "mean": 2260,
+       "sd": 917,
        "effect_reported": null,
        "effect_value": null,
        "effect_type": null,
@@ -782,14 +788,14 @@
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": null,
        "abstract_number": null,
        "source": "Table 2",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Means directly available."
+         "notes": "Baseline stats drawn directly from Table 2."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -813,25 +819,25 @@
        "measured_on": "worker",
        "statistic": "mean",
        "n": 119,
-       "mean": 1853.0,
-       "sd": 995.0,
-       "effect_reported": "- 407.329***",
+       "mean": 1853,
+       "sd": 995,
+       "effect_reported": "-407.329***",
        "effect_value": -407.329,
        "effect_type": "regression_coefficient",
-       "effect_units": null,
+       "effect_units": "points",
        "se": 121.833,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": true,
+       "is_main": null,
        "abstract_number": null,
-       "source": "Table 8, column 1",
-       "result_notes": "Mean from Table 2, effect from Table 8.",
+       "source": "Table 8, (1)",
+       "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Statistics clear."
+         "notes": "Values explicitly extracted from regression tables."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -857,25 +863,25 @@
        "measured_on": "worker",
        "statistic": "mean",
        "n": 125,
-       "mean": 1571.0,
-       "sd": 920.0,
-       "effect_reported": "- 689.191***",
+       "mean": 1571,
+       "sd": 920,
+       "effect_reported": "-689.191***",
        "effect_value": -689.191,
        "effect_type": "regression_coefficient",
-       "effect_units": null,
+       "effect_units": "points",
        "se": 115.266,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": null,
        "abstract_number": null,
-       "source": "Table 8, column 1",
-       "result_notes": "Mean from Table 2, effect from Table 8.",
+       "source": "Table 8, (1)",
+       "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Statistics clear."
+         "notes": "Values explicitly extracted from regression tables."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -912,14 +918,14 @@
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": null,
        "abstract_number": null,
        "source": "Table 2",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Means directly available."
+         "notes": "Baseline stats drawn directly from Table 2."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -948,20 +954,20 @@
        "effect_reported": "1.046***",
        "effect_value": 1.046,
        "effect_type": "regression_coefficient",
-       "effect_units": null,
+       "effect_units": "points",
        "se": 0.289,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": true,
+       "is_main": null,
        "abstract_number": null,
-       "source": "Table 9, column 1",
-       "result_notes": "Mean from Table 2, effect from Table 9.",
+       "source": "Table 9, (1)",
+       "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Statistics clear."
+         "notes": "Values explicitly extracted from regression tables."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -992,20 +998,20 @@
        "effect_reported": "1.475***",
        "effect_value": 1.475,
        "effect_type": "regression_coefficient",
-       "effect_units": null,
+       "effect_units": "points",
        "se": 0.242,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": null,
        "abstract_number": null,
-       "source": "Table 9, column 1",
-       "result_notes": "Mean from Table 2, effect from Table 9.",
+       "source": "Table 9, (1)",
+       "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Statistics clear."
+         "notes": "Values explicitly extracted from regression tables."
         }
        },
        "stats_quote": "Table 2. Summary Statistics—Performance",
@@ -1038,9 +1044,9 @@
      "private_admin_data"
     ],
     "unit_of_analysis": "individual",
-    "sample_population": "software developers",
+    "sample_population": "software developers at Microsoft, Accenture, and Anonymous Company",
     "sample_population_type": "professionals_in_domain",
-    "sample_expertise": "mixed",
+    "sample_expertise": "expert",
     "sample_size": 4867,
     "sample_representativeness": "non_representative_sample",
     "countries": [
@@ -1053,21 +1059,20 @@
      "productivity"
     ],
     "focus_dimension": [
-     "supply",
-     "demand"
+     "supply"
     ],
     "peer_reviewed": "yes",
-    "study_notes": "Three field experiments pooled together. Extracted as four tasks: Microsoft, Accenture, Anonymous Company, and the Pooled sample which supplies the main abstract result.",
+    "study_notes": "Three field experiments were conducted at Microsoft, Accenture, and an Anonymous Company. A fourth abandoned experiment at Accenture is also reported. Results are also pooled across the three main experiments.",
     "summary": null,
     "evidence_statements": null,
     "confidence": {
      "design": {
       "level": "high",
-      "notes": "Clear description of the three field experiments."
+      "notes": "Clearly states field RCTs at three major companies using internal data."
      },
      "sample": {
       "level": "high",
-      "notes": "Sample sizes plainly stated in text and table 1."
+      "notes": "Sample sizes and characteristics are detailed."
      }
     }
    },
@@ -1075,27 +1080,26 @@
     {
      "task_id": "T1",
      "unit_kind": "task",
-     "task_name": "Software development at Microsoft",
+     "task_name": "software development at Microsoft",
      "task_label": "programming",
      "soc_major_group": "15",
      "iwa": [
-      "4.A.3.b.1.I01",
-      "4.A.3.b.1.I05"
+      "4.A.3.b.1.I01"
      ],
      "task_structure": "open_ended",
      "task_embodiment": "remote",
      "experimental_design": "across_person",
      "design_type": "randomized_between",
-     "task_description": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services.",
-     "instructions_given": "Participants in the treated group were informed by email about the opportunity to sign up for GitHub Copilot. The email also introduced GitHub Copilot as a productivity-enhancing tool and outlined its potential impact on their coding tasks",
+     "task_description": "This version of Copilot integrates with the software developers use for coding and acts as an intelligent autocompletion tool. A developer will work separately on her code, tracking smaller changes through 'commits' before submitting a pull request.",
+     "instructions_given": null,
      "who": "software developers",
      "time_allotted": null,
-     "graded_how": "evaluated by peers or supervisors",
-     "knowledge_education": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services.",
-     "goal_path_specification": "Before submitting a pull request, a developer will work separately on her code, tracking smaller changes through “commits.” Periodically , the developer will “build” the code they are working on, and we can observe whether it compiled successfully .",
-     "interdependence": "Specifically , as part of the code review process, pull requests (PRs) are evaluated by peers or supervisors. For each PR, we observe the number of reviewers and the number of reviewers who approved it.",
-     "resources_context": "This version of Copilot integrates with the software developers use for coding and acts as an intelligent autocompletion tool. As developers write code or plain text comments, Copilot analyzes the context and generates relevant code snippets, comments, and documentation.",
-     "task_notes": "Sample consists of 1,522 remaining eligible developers for analysis.",
+     "graded_how": "Output quantity measures like pull requests, commits, and builds, as well as code quality via approval rates and conflicts.",
+     "knowledge_education": "Participants were professional software developers who already possessed the coding skills required for their daily work at Microsoft.",
+     "goal_path_specification": "The objective was to complete ordinary software development tasks as part of their daily work, such as writing code and submitting pull requests.",
+     "interdependence": "Developers tracked smaller changes through commits and submitted their work as pull requests, which were then evaluated and merged by approvers.",
+     "resources_context": "Developers used their standard coding software and environment within Microsoft.",
+     "task_notes": null,
      "evidence_items": null,
      "extra_evidence_used": null,
      "extra_evidence": null,
@@ -1106,11 +1110,11 @@
      "confidence": {
       "task": {
        "level": "high",
-       "notes": "Clear task description."
+       "notes": "Well described software development task."
       },
       "complexity": {
        "level": "high",
-       "notes": "Software development workflow clearly explained."
+       "notes": "Details of standard developer workflows are provided."
       }
      },
      "arms": [
@@ -1122,29 +1126,29 @@
        "ai_role": "none",
        "is_agentic": null,
        "n_arm": null,
-       "arm_description": "Of these developers, 50.4% were randomly selected to receive access to GitHub Copilot.",
+       "arm_description": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
        "arm_notes": null,
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Untreated control group."
+         "notes": "Clear control condition."
         }
        }
       },
       {
        "arm_id": "T1",
-       "arm_label": "GitHub Copilot",
+       "arm_label": "Treated group",
        "is_baseline": false,
        "ai_model": "GitHub Copilot",
        "ai_role": "open_ended_assistance",
        "is_agentic": false,
        "n_arm": null,
-       "arm_description": "Participants in the treated group were informed by email about the opportunity to sign up for GitHub Copilot. The email also introduced GitHub Copilot as a productivity-enhancing tool and outlined its potential impact on their coding tasks",
+       "arm_description": "Participants in the treated group were informed by email about the opportunity to sign up for GitHub Copilot. It integrates with the software developers use for coding and acts as an intelligent autocompletion tool.",
        "arm_notes": null,
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Treatment arm description is clear."
+         "notes": "Clear treatment description."
         }
        }
       }
@@ -1162,7 +1166,7 @@
        "horizon": null,
        "measured_on": "worker",
        "statistic": "mean",
-       "n": 1522,
+       "n": 1521,
        "mean": 0.86,
        "sd": 1.49,
        "effect_reported": null,
@@ -1181,7 +1185,7 @@
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Baseline metrics from Table 2."
+         "notes": "Baseline metrics provided in Table 2."
         }
        },
        "stats_quote": "Table 2: Balance Table",
@@ -1204,13 +1208,13 @@
        "horizon": null,
        "measured_on": "worker",
        "statistic": "mean",
-       "n": 1522,
+       "n": null,
        "mean": null,
        "sd": null,
-       "effect_reported": "27.38",
+       "effect_reported": "27.38**",
        "effect_value": 27.38,
        "effect_type": "percent_change",
-       "effect_units": "%",
+       "effect_units": "percent",
        "se": 12.88,
        "ci_low": null,
        "ci_high": null,
@@ -1219,17 +1223,309 @@
        "is_main": false,
        "abstract_number": null,
        "source": "Table 3",
-       "result_notes": "Weighted IV effect from Table 3.",
+       "result_notes": "Microsoft W-IV",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Matches Table 3."
+         "notes": "Effects provided in Table 3."
         }
        },
-       "stats_quote": "In the original sample of the dataset, we have 1,746 individuals. We kept only software developers, which leaves us with 1,538, and we dropped people who switched organizations, leaving us 1,522.",
-       "stats_page": 24,
        "effect_quote": "Table 3: Experiment-by-Experiment Results",
        "effect_page": 12,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "C",
+       "vs_arm": null,
+       "measure": "Commits",
+       "outcome_class": "performance",
+       "finding_type": "productivity_volume",
+       "direction": "up",
+       "contrast_type": null,
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": 1521,
+       "mean": 9.43,
+       "sd": 14.86,
+       "effect_reported": null,
+       "effect_value": null,
+       "effect_type": null,
+       "effect_units": null,
+       "se": null,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Table 2",
+       "result_notes": null,
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Table 2"
+        }
+       },
+       "stats_quote": "Table 2: Balance Table",
+       "stats_page": 7,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Commits",
+       "outcome_class": "performance",
+       "finding_type": "productivity_volume",
+       "direction": "up",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": "18.32",
+       "effect_value": 18.32,
+       "effect_type": "percent_change",
+       "effect_units": "percent",
+       "se": 11.25,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Table 3",
+       "result_notes": "Microsoft W-IV",
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Table 3 W-IV"
+        }
+       },
+       "effect_quote": "Table 3: Experiment-by-Experiment Results",
+       "effect_page": 12,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "C",
+       "vs_arm": null,
+       "measure": "Builds",
+       "outcome_class": "performance",
+       "finding_type": "productivity_volume",
+       "direction": "up",
+       "contrast_type": null,
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": 1521,
+       "mean": 7.76,
+       "sd": 12.99,
+       "effect_reported": null,
+       "effect_value": null,
+       "effect_type": null,
+       "effect_units": null,
+       "se": null,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Table 2",
+       "result_notes": null,
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Table 2"
+        }
+       },
+       "stats_quote": "Table 2: Balance Table",
+       "stats_page": 7,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Builds",
+       "outcome_class": "performance",
+       "finding_type": "productivity_volume",
+       "direction": "up",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": "23.19",
+       "effect_value": 23.19,
+       "effect_type": "percent_change",
+       "effect_units": "percent",
+       "se": 14.2,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Table 3",
+       "result_notes": "Microsoft W-IV",
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Table 3 W-IV"
+        }
+       },
+       "effect_quote": "Table 3: Experiment-by-Experiment Results",
+       "effect_page": 12,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "C",
+       "vs_arm": null,
+       "measure": "Build Success Rate",
+       "outcome_class": "performance",
+       "finding_type": "productivity_quality",
+       "direction": "up",
+       "contrast_type": null,
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": 1521,
+       "mean": 0.72,
+       "sd": 0.3,
+       "effect_reported": null,
+       "effect_value": null,
+       "effect_type": null,
+       "effect_units": null,
+       "se": null,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Table 2",
+       "result_notes": null,
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Table 2"
+        }
+       },
+       "stats_quote": "Table 2: Balance Table",
+       "stats_page": 7,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Build Success Rate",
+       "outcome_class": "performance",
+       "finding_type": "productivity_quality",
+       "direction": "up",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": "-1.34",
+       "effect_value": -1.34,
+       "effect_type": "percent_change",
+       "effect_units": "percent",
+       "se": 4.23,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Table 3",
+       "result_notes": "Microsoft W-IV",
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Table 3 W-IV"
+        }
+       },
+       "effect_quote": "Table 3: Experiment-by-Experiment Results",
+       "effect_page": 12,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Hours To PR Completion",
+       "outcome_class": "performance",
+       "finding_type": "productivity_time",
+       "direction": "down",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": "-7.02",
+       "effect_value": -7.02,
+       "effect_type": "percent_change",
+       "effect_units": "percent",
+       "se": 25.27,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Table 4",
+       "result_notes": "Weighted IV",
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Table 4"
+        }
+       },
+       "effect_quote": "Table 4: Impact on Quality Measures at Microsoft.",
+       "effect_page": 14,
        "g": null,
        "g_lo": null,
        "g_hi": null,
@@ -1241,27 +1537,26 @@
     {
      "task_id": "T2",
      "unit_kind": "task",
-     "task_name": "Software development at Accenture",
+     "task_name": "software development at Accenture",
      "task_label": "programming",
      "soc_major_group": "15",
      "iwa": [
-      "4.A.3.b.1.I01",
-      "4.A.3.b.1.I05"
+      "4.A.3.b.1.I01"
      ],
      "task_structure": "open_ended",
      "task_embodiment": "remote",
      "experimental_design": "across_person",
      "design_type": "randomized_between",
-     "task_description": "The Accenture experiment started in the last week of July 2023 and included a number of Accenture offices located in Southeast Asia.",
-     "instructions_given": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session, which explained what GitHub Copilot is, how to use it, and its potential benefits.",
-     "who": "developers",
+     "task_description": "This version of Copilot integrates with the software developers use for coding and acts as an intelligent autocompletion tool. A developer will work separately on her code, tracking smaller changes through 'commits' before submitting a pull request.",
+     "instructions_given": null,
+     "who": "software developers at Accenture",
      "time_allotted": null,
-     "graded_how": "evaluated by peers or supervisors",
-     "knowledge_education": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services.",
-     "goal_path_specification": "Before submitting a pull request, a developer will work separately on her code, tracking smaller changes through “commits.” Periodically , the developer will “build” the code they are working on, and we can observe whether it compiled successfully .",
-     "interdependence": "Specifically , as part of the code review process, pull requests (PRs) are evaluated by peers or supervisors. For each PR, we observe the number of reviewers and the number of reviewers who approved it.",
-     "resources_context": "This version of Copilot integrates with the software developers use for coding and acts as an intelligent autocompletion tool. As developers write code or plain text comments, Copilot analyzes the context and generates relevant code snippets, comments, and documentation.",
-     "task_notes": "Sample consists of 316 developers in the final analytic sample.",
+     "graded_how": "Number of pull requests, commits, builds, and build success rate",
+     "knowledge_education": "Participants were professional software developers who already possessed the coding skills required for their daily work at Accenture.",
+     "goal_path_specification": "The objective was to complete ordinary software development tasks as part of their daily work, such as writing code and submitting pull requests.",
+     "interdependence": "Developers tracked smaller changes through commits and submitted their work as pull requests.",
+     "resources_context": "Developers used their standard coding software and environment.",
+     "task_notes": null,
      "evidence_items": null,
      "extra_evidence_used": null,
      "extra_evidence": null,
@@ -1272,11 +1567,11 @@
      "confidence": {
       "task": {
        "level": "high",
-       "notes": "Same work design."
+       "notes": "Second field experiment."
       },
       "complexity": {
        "level": "high",
-       "notes": "Software development workflow clearly explained."
+       "notes": "Work is identical to the first."
       }
      },
      "arms": [
@@ -1288,29 +1583,29 @@
        "ai_role": "none",
        "is_agentic": null,
        "n_arm": null,
-       "arm_description": "Randomization occurred at the developer level, with 61.3% of the 320 developers assigned to the treatment group.",
+       "arm_description": "Participants were randomly assigned to the control group without Copilot access.",
        "arm_notes": null,
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Clear arm baseline."
+         "notes": "Standard RCT control group."
         }
        }
       },
       {
        "arm_id": "T1",
-       "arm_label": "GitHub Copilot",
+       "arm_label": "Treatment group",
        "is_baseline": false,
        "ai_model": "GitHub Copilot",
        "ai_role": "open_ended_assistance",
        "is_agentic": false,
        "n_arm": null,
-       "arm_description": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session, which explained what GitHub Copilot is, how to use it, and its potential benefits.",
+       "arm_description": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session, which explained what GitHub Copilot is",
        "arm_notes": null,
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Includes extra training step."
+         "notes": "Clear treatment description."
         }
        }
       }
@@ -1347,7 +1642,7 @@
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Accenture baseline."
+         "notes": "Baseline from Table 2."
         }
        },
        "stats_quote": "Table 2: Balance Table",
@@ -1370,13 +1665,13 @@
        "horizon": null,
        "measured_on": "worker",
        "statistic": "mean",
-       "n": 316,
+       "n": null,
        "mean": null,
        "sd": null,
        "effect_reported": "17.94",
        "effect_value": 17.94,
        "effect_type": "percent_change",
-       "effect_units": "%",
+       "effect_units": "percent",
        "se": 18.72,
        "ci_low": null,
        "ci_high": null,
@@ -1385,15 +1680,13 @@
        "is_main": false,
        "abstract_number": null,
        "source": "Table 3",
-       "result_notes": "Weighted IV effect.",
+       "result_notes": "Accenture W-IV",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "From Table 3."
+         "notes": "Table 3 W-IV"
         }
        },
-       "stats_quote": "We start with the original dataset containing 369 individuals. After dropping individuals with no outcome measures, we are left with 320. After further dropping individuals who left the company , we are left with a final sample of 316.",
-       "stats_page": 24,
        "effect_quote": "Table 3: Experiment-by-Experiment Results",
        "effect_page": 12,
        "g": null,
@@ -1407,27 +1700,26 @@
     {
      "task_id": "T3",
      "unit_kind": "task",
-     "task_name": "Software development at Anonymous Company",
+     "task_name": "software development at Anonymous Company",
      "task_label": "programming",
      "soc_major_group": "15",
      "iwa": [
-      "4.A.3.b.1.I01",
-      "4.A.3.b.1.I05"
+      "4.A.3.b.1.I01"
      ],
      "task_structure": "open_ended",
      "task_embodiment": "remote",
      "experimental_design": "across_person",
      "design_type": "staggered_rollout_did",
-     "task_description": "The Anonymous Company experiment started in October 2023. It involved 3,054 developers who were all eventually invited to use Copilot.",
+     "task_description": "This version of Copilot integrates with the software developers use for coding and acts as an intelligent autocompletion tool. A developer will work separately on her code, tracking smaller changes through 'commits' before submitting a pull request.",
      "instructions_given": null,
-     "who": "developers",
+     "who": "software developers at Anonymous Company",
      "time_allotted": null,
-     "graded_how": "evaluated by peers or supervisors",
-     "knowledge_education": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services.",
-     "goal_path_specification": "Before submitting a pull request, a developer will work separately on her code, tracking smaller changes through “commits.” Periodically , the developer will “build” the code they are working on, and we can observe whether it compiled successfully .",
-     "interdependence": "Specifically , as part of the code review process, pull requests (PRs) are evaluated by peers or supervisors. For each PR, we observe the number of reviewers and the number of reviewers who approved it.",
-     "resources_context": "This version of Copilot integrates with the software developers use for coding and acts as an intelligent autocompletion tool. As developers write code or plain text comments, Copilot analyzes the context and generates relevant code snippets, comments, and documentation.",
-     "task_notes": "Sample consists of 3,030 remaining developers.",
+     "graded_how": "Number of pull requests",
+     "knowledge_education": "Participants were professional software developers who already possessed the coding skills required for their daily work.",
+     "goal_path_specification": "The objective was to complete ordinary software development tasks as part of their daily work, such as writing code and submitting pull requests.",
+     "interdependence": "Developers tracked smaller changes through commits and submitted their work as pull requests.",
+     "resources_context": "Developers used their standard coding software and environment.",
+     "task_notes": null,
      "evidence_items": null,
      "extra_evidence_used": null,
      "extra_evidence": null,
@@ -1438,45 +1730,45 @@
      "confidence": {
       "task": {
        "level": "high",
-       "notes": "Follows standard setup."
+       "notes": "Third experiment."
       },
       "complexity": {
        "level": "high",
-       "notes": "Software development workflow clearly explained."
+       "notes": "Same task."
       }
      },
      "arms": [
       {
        "arm_id": "C",
-       "arm_label": "Control",
+       "arm_label": "Not yet invited",
        "is_baseline": true,
        "ai_model": null,
        "ai_role": "none",
        "is_agentic": null,
        "n_arm": null,
-       "arm_description": "The invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023.",
+       "arm_description": "The invitation dates were randomized, with new invites being sent out weekly. Control units are those not yet invited.",
        "arm_notes": null,
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Not-yet-treated staggered rollout state."
+         "notes": "Clear rollout description."
         }
        }
       },
       {
        "arm_id": "T1",
-       "arm_label": "GitHub Copilot",
+       "arm_label": "Invited",
        "is_baseline": false,
        "ai_model": "GitHub Copilot",
        "ai_role": "open_ended_assistance",
        "is_agentic": false,
        "n_arm": null,
-       "arm_description": "The Anonymous Company experiment started in October 2023. It involved 3,054 developers who were all eventually invited to use Copilot.",
+       "arm_description": "Developers were invited to use Copilot.",
        "arm_notes": null,
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Staggered implementation."
+         "notes": "Clear treatment."
         }
        }
       }
@@ -1513,7 +1805,7 @@
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Anonymous company baseline."
+         "notes": "Baseline from Table 2."
         }
        },
        "stats_quote": "Table 2: Balance Table",
@@ -1536,13 +1828,13 @@
        "horizon": null,
        "measured_on": "worker",
        "statistic": "mean",
-       "n": 3030,
+       "n": null,
        "mean": null,
        "sd": null,
        "effect_reported": "54.03",
        "effect_value": 54.03,
        "effect_type": "percent_change",
-       "effect_units": "%",
+       "effect_units": "percent",
        "se": 42.63,
        "ci_low": null,
        "ci_high": null,
@@ -1551,15 +1843,13 @@
        "is_main": false,
        "abstract_number": null,
        "source": "Table 3",
-       "result_notes": "Weighted IV effect for Anonymous Company.",
+       "result_notes": "Anon. Comp. W-IV",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Wide confidence interval but reported directly."
+         "notes": "Table 3 W-IV"
         }
        },
-       "stats_quote": "The original sample has 3,054 individuals. We drop individuals who have shown/adopted before they were given access, and are left with a final sample of 3,030 individuals.",
-       "stats_page": 24,
        "effect_quote": "Table 3: Experiment-by-Experiment Results",
        "effect_page": 12,
        "g": null,
@@ -1573,27 +1863,26 @@
     {
      "task_id": "T4",
      "unit_kind": "task",
-     "task_name": "Software development (Pooled)",
+     "task_name": "software development across three companies (pooled)",
      "task_label": "programming",
      "soc_major_group": "15",
      "iwa": [
-      "4.A.3.b.1.I01",
-      "4.A.3.b.1.I05"
+      "4.A.3.b.1.I01"
      ],
      "task_structure": "open_ended",
      "task_embodiment": "remote",
      "experimental_design": "across_person",
-     "design_type": "other",
-     "task_description": "when data is combined across three experiments and 4,867 developers",
+     "design_type": "randomized_between",
+     "task_description": "This version of Copilot integrates with the software developers use for coding and acts as an intelligent autocompletion tool. A developer will work separately on her code, tracking smaller changes through 'commits' before submitting a pull request.",
      "instructions_given": null,
      "who": "software developers",
      "time_allotted": null,
-     "graded_how": "evaluated by peers or supervisors",
-     "knowledge_education": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services.",
-     "goal_path_specification": "Before submitting a pull request, a developer will work separately on her code, tracking smaller changes through “commits.” Periodically , the developer will “build” the code they are working on, and we can observe whether it compiled successfully .",
-     "interdependence": "Specifically , as part of the code review process, pull requests (PRs) are evaluated by peers or supervisors. For each PR, we observe the number of reviewers and the number of reviewers who approved it.",
-     "resources_context": "This version of Copilot integrates with the software developers use for coding and acts as an intelligent autocompletion tool. As developers write code or plain text comments, Copilot analyzes the context and generates relevant code snippets, comments, and documentation.",
-     "task_notes": "Represents the pooled results that yield the paper's headline abstract numbers.",
+     "graded_how": "Number of pull requests, commits, builds, and build success rate",
+     "knowledge_education": "Participants were professional software developers who already possessed the coding skills required for their daily work.",
+     "goal_path_specification": "The objective was to complete ordinary software development tasks as part of their daily work, such as writing code and submitting pull requests.",
+     "interdependence": "Developers tracked smaller changes through commits and submitted their work as pull requests.",
+     "resources_context": "Developers used their standard coding software and environment.",
+     "task_notes": "This task represents the pooled analysis across the three main companies.",
      "evidence_items": null,
      "extra_evidence_used": null,
      "extra_evidence": null,
@@ -1601,17 +1890,14 @@
      "g_score": null,
      "i_score": null,
      "r_score": null,
-     "_proposed": {
-      "design_type": "pooled_experiments"
-     },
      "confidence": {
       "task": {
        "level": "high",
-       "notes": "Pooled task to hold the headline finding."
+       "notes": "Pooled analysis clearly reported."
       },
       "complexity": {
        "level": "high",
-       "notes": "Identical structure to other tasks."
+       "notes": "Same work across firms."
       }
      },
      "arms": [
@@ -1623,29 +1909,29 @@
        "ai_role": "none",
        "is_agentic": null,
        "n_arm": null,
-       "arm_description": "when data is combined across three experiments",
+       "arm_description": "Control units across all three experiments.",
        "arm_notes": null,
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Aggregate of the three experiment baselines."
+         "notes": "Pooled baseline."
         }
        }
       },
       {
        "arm_id": "T1",
-       "arm_label": "GitHub Copilot",
+       "arm_label": "Copilot access",
        "is_baseline": false,
        "ai_model": "GitHub Copilot",
        "ai_role": "open_ended_assistance",
        "is_agentic": false,
        "n_arm": null,
-       "arm_description": "when data is combined across three experiments and 4,867 developers",
+       "arm_description": "Treated units across all three experiments.",
        "arm_notes": null,
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Aggregate treatment across the three arms."
+         "notes": "Pooled treatment."
         }
        }
       }
@@ -1662,7 +1948,7 @@
        "subgroup": "full sample",
        "horizon": null,
        "measured_on": "worker",
-       "statistic": "mean",
+       "statistic": null,
        "n": 4867,
        "mean": null,
        "sd": null,
@@ -1677,16 +1963,16 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": null,
-       "result_notes": null,
+       "source": "Text p. 24",
+       "result_notes": "Total analytic sample across the three companies.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Pooled baseline row."
+         "notes": "Total N inferred."
         }
        },
-       "stats_quote": "Though each experiment is noisy and results vary across experiments, when data is combined across three experiments and 4,867 developers, our analysis reveals a 26.08% increase (SE: 10.3%) in completed tasks among developers using the AI tool.",
-       "stats_page": 1,
+       "stats_quote": "In the original sample of the dataset, we have 1,746 individuals. We kept only software developers, which leaves us with 1,538, and we dropped people who switched organizations, leaving us 1,522.",
+       "stats_page": 24,
        "g": null,
        "g_lo": null,
        "g_hi": null,
@@ -1705,34 +1991,237 @@
        "horizon": null,
        "measured_on": "worker",
        "statistic": "mean",
-       "n": 4867,
+       "n": null,
        "mean": null,
        "sd": null,
-       "effect_reported": "26.08",
+       "effect_reported": "26.08**",
        "effect_value": 26.08,
        "effect_type": "percent_change",
-       "effect_units": "%",
+       "effect_units": "percent",
        "se": 10.3,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
        "is_main": true,
-       "abstract_number": "a 26.08% increase (SE: 10.3%) in completed tasks",
+       "abstract_number": "10.3%",
        "source": "Table 3",
-       "result_notes": "Main finding from Table 3 Pooled W-IV, matching the abstract.",
+       "result_notes": "Pooled W-IV.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Matches abstract main finding exactly."
+         "notes": "Main pooled W-IV estimate matches abstract."
         }
        },
-       "stats_quote": "Though each experiment is noisy and results vary across experiments, when data is combined across three experiments and 4,867 developers, our analysis reveals a 26.08% increase (SE: 10.3%) in completed tasks among developers using the AI tool.",
-       "stats_page": 1,
-       "effect_quote": "Though each experiment is noisy and results vary across experiments, when data is combined across three experiments and 4,867 developers, our analysis reveals a 26.08% increase (SE: 10.3%) in completed tasks among developers using the AI tool.",
-       "effect_page": 1,
-       "abstract_quote": "Though each experiment is noisy and results vary across experiments, when data is combined across three experiments and 4,867 developers, our analysis reveals a 26.08% increase (SE: 10.3%) in completed tasks among developers using the AI tool.",
+       "effect_quote": "Table 3: Experiment-by-Experiment Results",
+       "effect_page": 12,
+       "abstract_quote": "letions. Though each experiment is noisy and results vary across experiments, when data is combined across three experiments and 4,867 developers, our analysis reveals a 26.08% increase (SE: 10.3%) in completed tasks among developers using the AI tool",
        "abstract_page": 1,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Commits",
+       "outcome_class": "performance",
+       "finding_type": "productivity_volume",
+       "direction": "up",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": "13.55",
+       "effect_value": 13.55,
+       "effect_type": "percent_change",
+       "effect_units": "percent",
+       "se": 10.0,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Table 3",
+       "result_notes": "Pooled W-IV",
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Table 3 Pooled W-IV."
+        }
+       },
+       "effect_quote": "Table 3: Experiment-by-Experiment Results",
+       "effect_page": 12,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      }
+     ]
+    },
+    {
+     "task_id": "T5",
+     "unit_kind": "task",
+     "task_name": "software development at Accenture (abandoned)",
+     "task_label": "programming",
+     "soc_major_group": "15",
+     "iwa": [
+      "4.A.3.b.1.I01"
+     ],
+     "task_structure": "open_ended",
+     "task_embodiment": "remote",
+     "experimental_design": "across_person",
+     "design_type": "randomized_between",
+     "task_description": "This version of Copilot integrates with the software developers use for coding and acts as an intelligent autocompletion tool. A developer will work separately on her code, tracking smaller changes through 'commits' before submitting a pull request.",
+     "instructions_given": null,
+     "who": "software developers at Accenture",
+     "time_allotted": null,
+     "graded_how": "Number of pull requests, commits, builds, and build success rate",
+     "knowledge_education": "Participants were professional software developers who already possessed the coding skills required for their daily work.",
+     "goal_path_specification": "The objective was to complete ordinary software development tasks as part of their daily work, such as writing code and submitting pull requests.",
+     "interdependence": "Developers tracked smaller changes through commits and submitted their work as pull requests.",
+     "resources_context": "Developers used their standard coding software and environment.",
+     "task_notes": "This experiment was abandoned by the company after Accenture laid off 19,000 employees.",
+     "evidence_items": null,
+     "extra_evidence_used": null,
+     "extra_evidence": null,
+     "k_score": null,
+     "g_score": null,
+     "i_score": null,
+     "r_score": null,
+     "confidence": {
+      "task": {
+       "level": "high",
+       "notes": "Abandoned experiment."
+      },
+      "complexity": {
+       "level": "high",
+       "notes": "Same task."
+      }
+     },
+     "arms": [
+      {
+       "arm_id": "C",
+       "arm_label": "Control",
+       "is_baseline": true,
+       "ai_model": null,
+       "ai_role": "none",
+       "is_agentic": null,
+       "n_arm": null,
+       "arm_description": "Randomized to control without access.",
+       "arm_notes": null,
+       "confidence": {
+        "arm": {
+         "level": "high",
+         "notes": "Standard control."
+        }
+       }
+      },
+      {
+       "arm_id": "T1",
+       "arm_label": "Treatment",
+       "is_baseline": false,
+       "ai_model": "GitHub Copilot",
+       "ai_role": "open_ended_assistance",
+       "is_agentic": false,
+       "n_arm": null,
+       "arm_description": "Randomized to Copilot access.",
+       "arm_notes": null,
+       "confidence": {
+        "arm": {
+         "level": "high",
+         "notes": "Treatment standard."
+        }
+       }
+      }
+     ],
+     "results": [
+      {
+       "arm": "C",
+       "vs_arm": null,
+       "measure": "Pull Requests",
+       "outcome_class": "performance",
+       "finding_type": "productivity_volume",
+       "direction": "up",
+       "contrast_type": null,
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": 204,
+       "mean": 0.08,
+       "sd": 0.26,
+       "effect_reported": null,
+       "effect_value": null,
+       "effect_type": null,
+       "effect_units": null,
+       "se": null,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Table 7",
+       "result_notes": null,
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Table 7."
+        }
+       },
+       "stats_quote": "Still, this attrition was balanced across treatment and control, and we can thus subset to the 204 developers who were not let go for our analysis",
+       "stats_page": 32,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Pull Requests",
+       "outcome_class": "performance",
+       "finding_type": "productivity_volume",
+       "direction": "up",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": "-39.18",
+       "effect_value": -39.18,
+       "effect_type": "percent_change",
+       "effect_units": "percent",
+       "se": 36.78,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Table 8",
+       "result_notes": "W-IV",
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Table 8."
+        }
+       },
+       "effect_quote": "Table 8: Weighted IV Results for First Accenture Experiment",
+       "effect_page": 33,
        "g": null,
        "g_lo": null,
        "g_hi": null,
@@ -1777,17 +2266,17 @@
      "supply"
     ],
     "peer_reviewed": "yes",
-    "study_notes": "Preregistered online experiment on Prolific assigning occupation-specific writing tasks to professionals.",
+    "study_notes": null,
     "summary": null,
     "evidence_statements": null,
     "confidence": {
      "design": {
       "level": "high",
-      "notes": "Clearly stated as a preregistered online experiment with random assignment."
+      "notes": "The paper explicitly states a preregistered online experiment with random assignment."
      },
      "sample": {
       "level": "high",
-      "notes": "Sample size, population details, and recruitment platform explicitly provided."
+      "notes": "Clear descriptions of the participants, platform, and total sample size."
      }
     }
    },
@@ -1795,27 +2284,27 @@
     {
      "task_id": "T1",
      "unit_kind": "task",
-     "task_name": "Occupation-specific professional writing tasks",
+     "task_name": "Occupation-specific writing tasks",
      "task_label": "writing",
      "soc_major_group": "not_applicable",
      "iwa": [
       "4.A.3.b.6.I16",
-      "4.A.3.b.6.I12"
+      "4.A.3.b.6.I15"
      ],
      "task_structure": "open_ended",
      "task_embodiment": "remote",
      "experimental_design": "within_person",
      "design_type": "randomized_between",
-     "task_description": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments designed to resemble real tasks performed in these occupations. They received a base payment of $10 plus up to $14 in bonus payments for output quality.",
+     "task_description": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments designed to resemble real tasks performed in these occupations.",
      "instructions_given": null,
-     "who": "experienced, college-educated professionals",
+     "who": "experienced, college-educated professionals on the survey platform Prolific",
      "time_allotted": "20- to 30-min assignments",
-     "graded_how": "assessed by blinded experienced professionals working in the same occupations ... on a scale of 1 to 7",
-     "knowledge_education": "Domain-specific knowledge and professional expertise required to complete authentic writing tasks within the participant's respective occupation (e.g., HR, grant writing, marketing).",
-     "goal_path_specification": "Open-ended writing prompts where participants needed to draft professional documents from scratch. Multiple valid approaches could achieve a high evaluation score.",
-     "interdependence": "Independent drafting of a continuous text document (e.g., email, report) over a 20 to 30 minute session without real-time external human feedback.",
-     "resources_context": "Access to a standard online work environment on Prolific, using LaTeX Overleaf for the control group and basic text entry, incorporating domain-specific prompt scenarios.",
-     "task_notes": "Each participant completed two tasks; treatment group received ChatGPT for the second task.",
+     "graded_how": "Output quality was assessed by blinded experienced professionals working in the same occupations... on a scale of 1 to 7",
+     "knowledge_education": "Participants needed domain expertise in fields like marketing, consulting, and HR to complete occupation-specific writing assignments appropriately.",
+     "goal_path_specification": "The goal was clearly defined (e.g., writing a specific email or report) to resemble real tasks, while the path to formulate the text was open-ended.",
+     "interdependence": "A single writing piece was drafted individually over 20-30 minutes without mid-task feedback.",
+     "resources_context": "The task was conducted online; the control group registered for a LaTeX editor (Overleaf) to match setup friction.",
+     "task_notes": null,
      "evidence_items": null,
      "extra_evidence_used": null,
      "extra_evidence": null,
@@ -1826,11 +2315,11 @@
      "confidence": {
       "task": {
        "level": "high",
-       "notes": "Clear description of the professional writing task paradigm."
+       "notes": "Task type clearly identified."
       },
       "complexity": {
        "level": "medium",
-       "notes": "Inferred from the nature of short professional writing tasks using text editors/LLMs."
+       "notes": "Complexity inferred from context of 'experienced professionals' executing 'occupation-specific writing' online."
       }
      },
      "arms": [
@@ -1842,12 +2331,12 @@
        "ai_role": "none",
        "is_agentic": null,
        "n_arm": 235,
-       "arm_description": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups. The control group was not told they could use Overleaf on the second task",
-       "arm_notes": null,
+       "arm_description": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
+       "arm_notes": "Some non-compliance noted (~10-20% of control used ChatGPT).",
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Clear description of the control condition."
+         "notes": "Arms and instructions clearly described."
         }
        }
       },
@@ -1864,7 +2353,7 @@
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Clear description of the ChatGPT treatment condition."
+         "notes": "Clear description of access and tool used."
         }
        }
       }
@@ -1873,7 +2362,7 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "time taken (min)",
+       "measure": "Self-Reported Time Spent (Minutes)",
        "outcome_class": "performance",
        "finding_type": "productivity_time",
        "direction": "down",
@@ -1883,7 +2372,7 @@
        "measured_on": "worker",
        "statistic": "mean",
        "n": null,
-       "mean": 27,
+       "mean": 27.0,
        "sd": null,
        "effect_reported": null,
        "effect_value": null,
@@ -1896,16 +2385,16 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": null,
+       "source": "Figure 1",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Baseline mean time is explicitly provided in the text."
+         "notes": "Values reported clearly in text and figures."
         }
        },
-       "stats_quote": "In the treatment group, time taken on the posttreatment task dropped by 11 min (0.75 SDs) relative to the control group, who took an average of 27 min (P < 0.001).",
-       "stats_page": 2,
+       "stats_quote": "Minutes Spent on Second Task Control, Mean: 27 Treatment, Mean: 17",
+       "stats_page": 3,
        "g": null,
        "g_lo": null,
        "g_hi": null,
@@ -1915,7 +2404,7 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "time taken (min)",
+       "measure": "Self-Reported Time Spent (Minutes)",
        "outcome_class": "performance",
        "finding_type": "productivity_time",
        "direction": "down",
@@ -1925,41 +2414,43 @@
        "measured_on": "worker",
        "statistic": "mean",
        "n": null,
-       "mean": null,
+       "mean": 17.0,
        "sd": null,
-       "effect_reported": "dropped by 11 min (0.75 SDs)",
-       "effect_value": -11,
-       "effect_type": "mean_difference",
-       "effect_units": "minutes",
+       "effect_reported": "-0.75 SDs",
+       "effect_value": -0.75,
+       "effect_type": "standardized_difference",
+       "effect_units": "SDs",
        "se": null,
-       "ci_low": null,
-       "ci_high": null,
-       "p_value": 0.001,
+       "ci_low": -0.95,
+       "ci_high": -0.55,
+       "p_value": null,
        "estimated": false,
        "is_main": true,
-       "abstract_number": "decreased by 40%",
-       "source": null,
+       "abstract_number": "40%",
+       "source": "Figure 1",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Effect sizes clearly stated in the text and abstract."
+         "notes": "Extracted directly from Figure 1."
         }
        },
-       "effect_quote": "In the treatment group, time taken on the posttreatment task dropped by 11 min (0.75 SDs) relative to the control group, who took an average of 27 min (P < 0.001).",
-       "effect_page": 2,
-       "abstract_quote": "Our results show that ChatGPT substantially raised productivity: The average time taken decreased by 40% and output quality rose by 18%. Inequality between workers decreased, and concern and excitement about AI temporarily rose.",
-       "abstract_page": 0,
-       "g": null,
-       "g_lo": null,
-       "g_hi": null,
-       "g_se": null,
-       "g_source": null
+       "stats_quote": "Minutes Spent on Second Task Control, Mean: 27 Treatment, Mean: 17",
+       "stats_page": 3,
+       "effect_quote": "A Time Taken Decreases Treatment Effect: -0.75 SDs 95% CI: [-0.55, -0.95] Self-Reported Time Spent (Minutes)",
+       "effect_page": 3,
+       "abstract_quote": "The average time taken decreased by 40% and output quality rose by 18%.",
+       "abstract_page": 1,
+       "g": 0.75,
+       "g_lo": 0.55,
+       "g_hi": 0.95,
+       "g_se": 0.10204269058003104,
+       "g_source": "reported"
       },
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "Evaluator grades",
+       "measure": "Second-Task Grade",
        "outcome_class": "performance",
        "finding_type": "productivity_quality",
        "direction": "up",
@@ -1969,7 +2460,7 @@
        "measured_on": "output",
        "statistic": "mean",
        "n": null,
-       "mean": null,
+       "mean": 3.802,
        "sd": null,
        "effect_reported": null,
        "effect_value": null,
@@ -1982,14 +2473,16 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": null,
+       "source": "Figure 1",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Baseline row for evaluator grades."
+         "notes": "Clear mean grade from figure."
         }
        },
+       "stats_quote": "Percent of Essay-Grades 1 2 3 4 5 6 7 Second-Task Grade Control: Mean 3.802 Treatment: Mean 4.53",
+       "stats_page": 3,
        "g": null,
        "g_lo": null,
        "g_hi": null,
@@ -1999,7 +2492,7 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "Evaluator grades",
+       "measure": "Second-Task Grade",
        "outcome_class": "performance",
        "finding_type": "productivity_quality",
        "direction": "up",
@@ -2009,81 +2502,85 @@
        "measured_on": "output",
        "statistic": "mean",
        "n": null,
+       "mean": 4.53,
+       "sd": null,
+       "effect_reported": "0.41 SDs",
+       "effect_value": 0.41,
+       "effect_type": "standardized_difference",
+       "effect_units": "SDs",
+       "se": null,
+       "ci_low": 0.23,
+       "ci_high": 0.59,
+       "p_value": null,
+       "estimated": false,
+       "is_main": true,
+       "abstract_number": "18%",
+       "source": "Figure 1",
+       "result_notes": null,
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Extracted from Figure 1."
+        }
+       },
+       "stats_quote": "Percent of Essay-Grades 1 2 3 4 5 6 7 Second-Task Grade Control: Mean 3.802 Treatment: Mean 4.53",
+       "stats_page": 3,
+       "effect_quote": "B Average Grades Increase Treatment Effect: 0.41 SDs 95% CI: [0.23, 0.59] Mean Grade",
+       "effect_page": 3,
+       "abstract_quote": "The average time taken decreased by 40% and output quality rose by 18%.",
+       "abstract_page": 1,
+       "g": 0.41,
+       "g_lo": 0.22999999999999998,
+       "g_hi": 0.59,
+       "g_se": 0.09183842152202795,
+       "g_source": "reported"
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Average evaluator grades",
+       "outcome_class": "performance",
+       "finding_type": "productivity_quality",
+       "direction": "up",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "third incentive arm... spend exactly 15 min",
+       "horizon": null,
+       "measured_on": "output",
+       "statistic": "mean",
+       "n": null,
        "mean": null,
        "sd": null,
-       "effect_reported": "increased by 0.45 SDs",
-       "effect_value": 0.45,
+       "effect_reported": "0.33 SDs",
+       "effect_value": 0.33,
        "effect_type": "standardized_difference",
        "effect_units": "SDs",
        "se": null,
        "ci_low": null,
        "ci_high": null,
-       "p_value": 0.001,
+       "p_value": null,
        "estimated": false,
-       "is_main": true,
-       "abstract_number": "rose by 18%",
-       "source": null,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Text p. 2",
        "result_notes": null,
        "confidence": {
         "results": {
-         "level": "high",
-         "notes": "Effect cleanly reported as standardized difference."
+         "level": "medium",
+         "notes": "Subgroup effect reported plainly in the text."
         }
        },
-       "effect_quote": "Average evaluator grades in the treatment group increased by 0.45 SDs (P < 0.001), with similar increases for overall grades and specific grades for writing quality, content quality, and originality.",
+       "effect_quote": "In our third incentive arm involving 20% of participants, we required participants to spend exactly 15 min on each task, thereby holding effort fixed across the treatment and control groups and allowing us to interpret any difference in grades as a pure effect of ChatGPT access on productive capacity. In this arm, the treatment increased grades by a similar albeit not statistically significant 0.33 SDs",
        "effect_page": 2,
-       "abstract_quote": "Our results show that ChatGPT substantially raised productivity: The average time taken decreased by 40% and output quality rose by 18%. Inequality between workers decreased, and concern and excitement about AI temporarily rose.",
-       "abstract_page": 0,
-       "g": 0.45,
+       "g": 0.33,
        "g_lo": null,
        "g_hi": null,
        "g_se": null,
        "g_source": "reported"
       },
       {
-       "arm": "C",
-       "vs_arm": null,
-       "measure": "enjoyed the tasks more",
-       "outcome_class": "subjective",
-       "finding_type": "secondary_outcome",
-       "direction": "up",
-       "contrast_type": null,
-       "subgroup": "full sample",
-       "horizon": null,
-       "measured_on": "worker",
-       "statistic": "mean",
-       "n": null,
-       "mean": null,
-       "sd": null,
-       "effect_reported": null,
-       "effect_value": null,
-       "effect_type": null,
-       "effect_units": null,
-       "se": null,
-       "ci_low": null,
-       "ci_high": null,
-       "p_value": null,
-       "estimated": false,
-       "is_main": false,
-       "abstract_number": null,
-       "source": null,
-       "result_notes": null,
-       "confidence": {
-        "results": {
-         "level": "high",
-         "notes": "Baseline row for subjective enjoyment."
-        }
-       },
-       "g": null,
-       "g_lo": null,
-       "g_hi": null,
-       "g_se": null,
-       "g_source": null
-      },
-      {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "enjoyed the tasks more",
+       "measure": "Job Satisfaction (SDs)",
        "outcome_class": "subjective",
        "finding_type": "secondary_outcome",
        "direction": "up",
@@ -2091,7 +2588,7 @@
        "subgroup": "full sample",
        "horizon": null,
        "measured_on": "worker",
-       "statistic": "mean",
+       "statistic": null,
        "n": null,
        "mean": null,
        "sd": null,
@@ -2100,23 +2597,191 @@
        "effect_type": "standardized_difference",
        "effect_units": "SDs",
        "se": null,
-       "ci_low": null,
-       "ci_high": null,
-       "p_value": 0.001,
+       "ci_low": 0.29,
+       "ci_high": 0.65,
+       "p_value": null,
        "estimated": false,
-       "is_main": true,
+       "is_main": false,
        "abstract_number": null,
-       "source": null,
+       "source": "Figure 3",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Result for task enjoyment explicitly given."
+         "notes": "Values reported clearly in Figure 3."
         }
        },
-       "effect_quote": "participants enjoyed the tasks more by 0.47 SDs when given access to ChatGPT (P < 0.001). Treated participants’ concern for (P < 0.01) and excitement about (P < 0.001) future effects of AI on their occupations rose, and their overall optimism increased by 0.2 SDs (P < 0.05).",
-       "effect_page": 4,
+       "effect_quote": "Beliefs About Automation Treatment Effect: 0.47 SDs 95% CI: [0.29, 0.65] -.4 -.2 0 .2 .4 Job Satisfaction (SDs) Pre-Treatment Post-Treatment Treated Control",
+       "effect_page": 5,
        "g": 0.47,
+       "g_lo": 0.2899999999999999,
+       "g_hi": 0.65,
+       "g_se": 0.09183842152202797,
+       "g_source": "reported"
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Self-Efficacy (SDs)",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
+       "direction": "up",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": null,
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": "0.19 SDs",
+       "effect_value": 0.19,
+       "effect_type": "standardized_difference",
+       "effect_units": "SDs",
+       "se": null,
+       "ci_low": -0.01,
+       "ci_high": 0.39,
+       "p_value": null,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Figure 3",
+       "result_notes": null,
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Values reported clearly in Figure 3."
+        }
+       },
+       "effect_quote": "B Self-Efficacy Marginally Increases Treatment Effect: 0.19 SDs 95% CI: [-0.01, 0.39] Self-Efficacy (SDs) Pre-Treatment Post-Treatment Treated Control",
+       "effect_page": 5,
+       "g": 0.19,
+       "g_lo": -0.010000000000000009,
+       "g_hi": 0.39,
+       "g_se": 0.10204269058003107,
+       "g_source": "reported"
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Worried About Replacement",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
+       "direction": "neutral",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": null,
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": "0.266 SDs",
+       "effect_value": 0.266,
+       "effect_type": "standardized_difference",
+       "effect_units": "SDs",
+       "se": null,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": 0.005,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Figure 3",
+       "result_notes": null,
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Extracted from Figure 3 text layer."
+        }
+       },
+       "effect_quote": "C Effects on Three Beliefs About Automation diff: 0.266 SDs p-value: 0.005 Worried About Replacement",
+       "effect_page": 5,
+       "g": 0.266,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": "reported"
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Excited About Enhancement",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
+       "direction": "up",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": null,
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": "0.379 SDs",
+       "effect_value": 0.379,
+       "effect_type": "standardized_difference",
+       "effect_units": "SDs",
+       "se": null,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": 0.0,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Figure 3",
+       "result_notes": null,
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Extracted from Figure 3 text layer."
+        }
+       },
+       "effect_quote": "diff: 0.379 SDs p-value: 0.000 Excited About Enhancement Average Response (1-10 Scale)",
+       "effect_page": 5,
+       "g": 0.379,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": "reported"
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Overall Optimism",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
+       "direction": "up",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": null,
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": "0.206 SDs",
+       "effect_value": 0.206,
+       "effect_type": "standardized_difference",
+       "effect_units": "SDs",
+       "se": null,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": 0.029,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Figure 3",
+       "result_notes": null,
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Extracted from Figure 3 text layer."
+        }
+       },
+       "effect_quote": "diff: 0.206 SDs p-value: 0.029 Overall Optimism Control Treatment",
+       "effect_page": 5,
+       "g": 0.206,
        "g_lo": null,
        "g_hi": null,
        "g_se": null,
@@ -2125,7 +2790,7 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "using ChatGPT in their job (%)",
+       "measure": "using ChatGPT in their job in the past week",
        "outcome_class": "behaviour",
        "finding_type": "adoption_usage",
        "direction": "up",
@@ -2135,7 +2800,7 @@
        "measured_on": "worker",
        "statistic": "proportion",
        "n": null,
-       "mean": 18,
+       "mean": 18.0,
        "sd": null,
        "effect_reported": null,
        "effect_value": null,
@@ -2148,15 +2813,15 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": null,
+       "source": "Text p. 4",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Control proportion explicitly given."
+         "notes": "Proportion stated in text."
         }
        },
-       "stats_quote": "In the 2-week follow-up, 34% of former treatment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
+       "stats_quote": "In the 2-week follow-up, 34% of former treat-ment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
        "stats_page": 4,
        "g": null,
        "g_lo": null,
@@ -2167,7 +2832,7 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "using ChatGPT in their job (%)",
+       "measure": "using ChatGPT in their job in the past week",
        "outcome_class": "behaviour",
        "finding_type": "adoption_usage",
        "direction": "up",
@@ -2177,33 +2842,31 @@
        "measured_on": "worker",
        "statistic": "proportion",
        "n": null,
-       "mean": 34,
+       "mean": 34.0,
        "sd": null,
        "effect_reported": null,
        "effect_value": null,
-       "effect_type": "mean_difference",
+       "effect_type": null,
        "effect_units": null,
        "se": null,
        "ci_low": null,
        "ci_high": null,
-       "p_value": 0.001,
+       "p_value": null,
        "estimated": false,
        "is_main": true,
-       "abstract_number": "2 times as likely",
-       "source": null,
+       "abstract_number": "2",
+       "source": "Text p. 4",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Treatment proportion explicitly given."
+         "notes": "Proportion stated in text."
         }
        },
-       "stats_quote": "In the 2-week follow-up, 34% of former treatment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
+       "stats_quote": "In the 2-week follow-up, 34% of former treat-ment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
        "stats_page": 4,
-       "effect_quote": "In the 2-week follow-up, 34% of former treatment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
-       "effect_page": 4,
-       "abstract_quote": "Our results show that ChatGPT substantially raised productivity: The average time taken decreased by 40% and output quality rose by 18%. Inequality between workers decreased, and concern and excitement about AI temporarily rose.",
-       "abstract_page": 0,
+       "abstract_quote": "Workers exposed to ChatGPT during the experiment were 2 times as likely to report using it in their real job 2 weeks after the experiment and 1.6 times as likely 2 months after the experiment.",
+       "abstract_page": 1,
        "g": null,
        "g_lo": null,
        "g_hi": null,
@@ -2213,7 +2876,7 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "using ChatGPT in their job (%)",
+       "measure": "using ChatGPT in their jobs in the past week",
        "outcome_class": "behaviour",
        "finding_type": "adoption_usage",
        "direction": "up",
@@ -2223,7 +2886,7 @@
        "measured_on": "worker",
        "statistic": "proportion",
        "n": null,
-       "mean": 27,
+       "mean": 27.0,
        "sd": null,
        "effect_reported": null,
        "effect_value": null,
@@ -2236,15 +2899,15 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": null,
+       "source": "Text p. 4",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Control proportion explicitly given."
+         "notes": "Proportion stated in text."
         }
        },
-       "stats_quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treatment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
+       "stats_quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treat-ment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
        "stats_page": 4,
        "g": null,
        "g_lo": null,
@@ -2255,7 +2918,7 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "using ChatGPT in their job (%)",
+       "measure": "using ChatGPT in their jobs in the past week",
        "outcome_class": "behaviour",
        "finding_type": "adoption_usage",
        "direction": "up",
@@ -2265,33 +2928,31 @@
        "measured_on": "worker",
        "statistic": "proportion",
        "n": null,
-       "mean": 42,
+       "mean": 42.0,
        "sd": null,
        "effect_reported": null,
        "effect_value": null,
-       "effect_type": "mean_difference",
+       "effect_type": null,
        "effect_units": null,
        "se": null,
        "ci_low": null,
        "ci_high": null,
-       "p_value": 0.01,
+       "p_value": null,
        "estimated": false,
        "is_main": true,
-       "abstract_number": "1.6 times as likely",
-       "source": null,
+       "abstract_number": "1.6",
+       "source": "Text p. 4",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Treatment proportion explicitly given."
+         "notes": "Proportion stated in text."
         }
        },
-       "stats_quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treatment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
+       "stats_quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treat-ment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
        "stats_page": 4,
-       "effect_quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treatment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
-       "effect_page": 4,
-       "abstract_quote": "Our results show that ChatGPT substantially raised productivity: The average time taken decreased by 40% and output quality rose by 18%. Inequality between workers decreased, and concern and excitement about AI temporarily rose.",
-       "abstract_page": 0,
+       "abstract_quote": "Workers exposed to ChatGPT during the experiment were 2 times as likely to report using it in their real job 2 weeks after the experiment and 1.6 times as likely 2 months after the experiment.",
+       "abstract_page": 1,
        "g": null,
        "g_lo": null,
        "g_hi": null,
@@ -2329,23 +2990,27 @@
     "period_start": 2024,
     "period_end": 2024,
     "focus_topic": [
-     "productivity"
+     "productivity",
+     "other"
     ],
     "focus_dimension": [
      "demand"
     ],
     "peer_reviewed": "yes",
-    "study_notes": "Reversed design study where a chatbot partially replaces a physician's work by handling initial information counseling for patients, aiming to reduce consultation time.",
+    "study_notes": "Reversed design where the AI performs the consultation task in place of the physician, and outcomes are measured on the patients (recipients) and the physician's time.",
     "summary": null,
     "evidence_statements": null,
+    "_proposed": {
+     "focus_topic": "patient care quality"
+    },
     "confidence": {
      "design": {
       "level": "high",
-      "notes": "Clearly stated as a prospective comparative randomized study."
+      "notes": "Clearly stated as a prospective comparative study (field RCT)."
      },
      "sample": {
       "level": "high",
-      "notes": "Sample size and population are clearly described."
+      "notes": "Sample explicitly described in text and tables."
      }
     }
    },
@@ -2357,22 +3022,22 @@
      "task_label": "advising_recommending",
      "soc_major_group": "29",
      "iwa": [
-      "4.A.4.a.1.I05"
+      "4.A.4.b.6.I01"
      ],
      "task_structure": "open_ended",
      "task_embodiment": "co_present",
      "experimental_design": "across_person",
      "design_type": "randomized_between",
-     "task_description": "Participants were patients scheduled for a CT scan. The work was providing pre-CT information and obtaining informed consent. In the baseline, a physician performed the full standard consultation. In the treatment, the patient first interacted with a RAG-powered chatbot on an iPad to receive information, and then received the standard doctor's consultation.",
+     "task_description": "Patients received pre-CT information to obtain informed consent. The information was delivered either through the PIA chat app on an iPad, followed by a physician consultation, or solely through the standard physician consultation.",
      "instructions_given": null,
      "who": "physician",
      "time_allotted": null,
-     "graded_how": "Measured by the duration of the subsequent physician consultation, and patients rated information clarity, comprehension, and concerns on 10-point scales.",
-     "knowledge_education": "Patients required no medical knowledge as they were the recipients, but needed basic familiarity with using an iPad. The physician possessed standard clinical expertise.",
-     "goal_path_specification": "The objective was to communicate pre-CT information effectively and secure informed consent, navigated through an interactive conversational path.",
-     "interdependence": "The task involved real-time back-and-forth communication where questions were answered as they arose.",
-     "resources_context": "An iPad was provided in a clinical setting; the AI used a retrieval mechanism to access context-specific answers.",
-     "task_notes": "A reversed design mapping: the chatbot replaces the worker (physician) for the initial counseling. Outcomes like comprehension and clarity are measured on the recipient (patient), and consultation time is measured on the worker (physician).",
+     "graded_how": "Assessed via patient survey on Likert scales for satisfaction, clarity, comprehension, and concerns. Two radiologists also rated the AI chats.",
+     "knowledge_education": "Patients did not require specific medical knowledge, only the ability to read and interact with an iPad or physician.",
+     "goal_path_specification": "The goal was to complete pre-CT counseling and answer any patient queries to obtain informed consent.",
+     "interdependence": "In the AI arm, the chatbot session preceded the standard physician consultation.",
+     "resources_context": "Patients were provided with an iPad to interact with the chatbot or the physician.",
+     "task_notes": null,
      "evidence_items": null,
      "extra_evidence_used": null,
      "extra_evidence": null,
@@ -2383,28 +3048,28 @@
      "confidence": {
       "task": {
        "level": "high",
-       "notes": "The task and intervention are clearly described."
+       "notes": "Task and experimental design clearly described."
       },
       "complexity": {
        "level": "high",
-       "notes": "Patient counseling task complexity is straightforward."
+       "notes": "Information extracted readily from context."
       }
      },
      "arms": [
       {
        "arm_id": "C",
-       "arm_label": "Control group",
+       "arm_label": "control group",
        "is_baseline": true,
        "ai_model": null,
        "ai_role": "none",
        "is_agentic": null,
        "n_arm": 43,
-       "arm_description": "Participants received only the standard pre-CT physician consultation and informed consent, which is also routinely done via iPad at our institution, and were then asked the identical questions.",
+       "arm_description": "Participants received only the standard pre-CT physician consultation and informed consent, done via iPad.",
        "arm_notes": null,
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Clearly described as the standard consultation alone."
+         "notes": "Standard doctor consultation without AI."
         }
        }
       },
@@ -2412,16 +3077,16 @@
        "arm_id": "T1",
        "arm_label": "PIA group",
        "is_baseline": false,
-       "ai_model": "ChatGPT 4o",
+       "ai_model": "OpenAI's ChatGPT 4o with a structured retrieval mechanism",
        "ai_role": "ai_only",
        "is_agentic": false,
        "n_arm": 43,
-       "arm_description": "Participants first received pre-CT information via the PIA chat app on an iPad, after which they were asked to answer questions about satisfaction, clarity and comprehension of information, and concerns. Afterward, they underwent the standard physician consultation and informed consent process required for legal reasons.",
-       "arm_notes": null,
+       "arm_description": "Participants first received pre-CT information via the PIA chat app on an iPad. Afterward, they underwent the standard physician consultation and informed consent process.",
+       "arm_notes": "Reversed design: the chatbot delivers the information in place of the doctor's initial briefing.",
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Clearly described sequence of chatbot usage followed by human consultation."
+         "notes": "Clear description of the RAG-powered chatbot intervention."
         }
        }
       }
@@ -2430,101 +3095,13 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "clarity of the provided information",
-       "outcome_class": "performance",
-       "finding_type": "productivity_quality",
+       "measure": "extent to which the information covered all necessary aspects of the CT examination",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
        "direction": "up",
        "contrast_type": null,
        "subgroup": "full sample",
-       "horizon": null,
-       "measured_on": "recipient",
-       "statistic": "mean",
-       "n": 43,
-       "mean": 8.86,
-       "sd": 1.28,
-       "effect_reported": null,
-       "effect_value": null,
-       "effect_type": null,
-       "effect_units": null,
-       "se": null,
-       "ci_low": null,
-       "ci_high": null,
-       "p_value": null,
-       "estimated": false,
-       "is_main": false,
-       "abstract_number": null,
-       "source": "text",
-       "result_notes": null,
-       "confidence": {
-        "results": {
-         "level": "high",
-         "notes": "Means and SDs directly from text."
-        }
-       },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
-       "stats_page": 5,
-       "g": null,
-       "g_lo": null,
-       "g_hi": null,
-       "g_se": null,
-       "g_source": null
-      },
-      {
-       "arm": "T1",
-       "vs_arm": "C",
-       "measure": "clarity of the provided information",
-       "outcome_class": "performance",
-       "finding_type": "productivity_quality",
-       "direction": "up",
-       "contrast_type": "ai_vs_no_ai",
-       "subgroup": "full sample",
-       "horizon": null,
-       "measured_on": "recipient",
-       "statistic": "mean",
-       "n": 43,
-       "mean": 8.64,
-       "sd": 1.69,
-       "effect_reported": null,
-       "effect_value": null,
-       "effect_type": null,
-       "effect_units": null,
-       "se": null,
-       "ci_low": null,
-       "ci_high": null,
-       "p_value": 0.82,
-       "estimated": false,
-       "is_main": true,
-       "abstract_number": "PIA: 8.64 ± 1.69; control: 8.86 ± 1.28; p = 0.82",
-       "source": "text",
-       "result_notes": null,
-       "confidence": {
-        "results": {
-         "level": "high",
-         "notes": "Values map perfectly to text and abstract."
-        }
-       },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
-       "stats_page": 5,
-       "effect_quote": "Both groups rated the clarity of the provided information highly, with mean scores of 8.64 (SD: 1.69) in the PIA group and 8.86 (SD: 1.28) in the doctor consultation group (p = 0.82).",
-       "effect_page": 1,
-       "abstract_quote": "Both groups reported similarly high ratings for information clarity (PIA: 8.64 ± 1.69; control: 8.86 ± 1.28; p = 0.82) and overall comprehension (PIA: 8.81 ± 1.40; control: 8.93 ± 1.61; p = 0.35). However, the doctor consultation group showed greater effectiveness in alleviating patient concerns (8.30 ± 2.63 versus 6.46 ± 3.29; p = 0.003). The PIA group demonstrated significantly shorter subsequent consultation times (median: 120 s [interquartile range (IQR): 100–140] versus 195 s [IQR: 170–220]; p = 0.04).",
-       "abstract_page": 1,
-       "g": -0.14544214231482458,
-       "g_lo": -0.5686973228560315,
-       "g_hi": 0.27781303822638237,
-       "g_se": 0.2159504871218078,
-       "g_source": "arm_stats"
-      },
-      {
-       "arm": "C",
-       "vs_arm": null,
-       "measure": "information covered all necessary aspects",
-       "outcome_class": "performance",
-       "finding_type": "productivity_quality",
-       "direction": "up",
-       "contrast_type": null,
-       "subgroup": "full sample",
-       "horizon": null,
+       "horizon": "same session",
        "measured_on": "recipient",
        "statistic": "mean",
        "n": 43,
@@ -2541,15 +3118,15 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": "text",
+       "source": "p. 6 text",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Direct text extraction."
+         "notes": "Values explicitly stated."
         }
        },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+       "stats_quote": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
        "stats_page": 5,
        "g": null,
        "g_lo": null,
@@ -2560,13 +3137,13 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "information covered all necessary aspects",
-       "outcome_class": "performance",
-       "finding_type": "productivity_quality",
+       "measure": "extent to which the information covered all necessary aspects of the CT examination",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
        "direction": "up",
        "contrast_type": "ai_vs_no_ai",
        "subgroup": "full sample",
-       "horizon": null,
+       "horizon": "same session",
        "measured_on": "recipient",
        "statistic": "mean",
        "n": 43,
@@ -2581,17 +3158,17 @@
        "ci_high": null,
        "p_value": 0.58,
        "estimated": false,
-       "is_main": true,
+       "is_main": false,
        "abstract_number": null,
-       "source": "text",
+       "source": "p. 6 text",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Direct text extraction."
+         "notes": "Values explicitly stated."
         }
        },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+       "stats_quote": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
        "stats_page": 5,
        "effect_quote": "Similarly, the extent to which the information covered all necessary aspects of the CT examination was rated as 8.67 (SD: 1.83) for the PIA group and 8.81 (SD: 1.87) for the control group (p = 0.58), indicating that both methods were equally comprehensive.",
        "effect_page": 6,
@@ -2604,13 +3181,13 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "overall feeling of being informed",
-       "outcome_class": "performance",
-       "finding_type": "productivity_quality",
+       "measure": "Patients' overall feeling of being informed",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
        "direction": "up",
        "contrast_type": null,
        "subgroup": "full sample",
-       "horizon": null,
+       "horizon": "same session",
        "measured_on": "recipient",
        "statistic": "mean",
        "n": 43,
@@ -2625,18 +3202,20 @@
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
-       "abstract_number": null,
-       "source": "text",
+       "is_main": true,
+       "abstract_number": "1.61",
+       "source": "p. 6 text",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Referred to as 'overall comprehension' in abstract."
+         "notes": "Values explicitly stated."
         }
        },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+       "stats_quote": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
        "stats_page": 5,
+       "abstract_quote": "Both groups reported similarly high ratings for information clarity (PIA: 8.64 ± 1.69; control: 8.86 ± 1.28; p = 0.82) and overall comprehension (PIA: 8.81 ± 1.40; control: 8.93 ± 1.61; p = 0.35).",
+       "abstract_page": 1,
        "g": null,
        "g_lo": null,
        "g_hi": null,
@@ -2646,13 +3225,13 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "overall feeling of being informed",
-       "outcome_class": "performance",
-       "finding_type": "productivity_quality",
+       "measure": "Patients' overall feeling of being informed",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
        "direction": "up",
        "contrast_type": "ai_vs_no_ai",
        "subgroup": "full sample",
-       "horizon": null,
+       "horizon": "same session",
        "measured_on": "recipient",
        "statistic": "mean",
        "n": 43,
@@ -2668,20 +3247,20 @@
        "p_value": 0.35,
        "estimated": false,
        "is_main": true,
-       "abstract_number": "PIA: 8.81 ± 1.40; control: 8.93 ± 1.61; p = 0.35",
-       "source": "text",
+       "abstract_number": "1.40",
+       "source": "p. 6 text",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Directly supported by the text and abstract."
+         "notes": "Values explicitly stated."
         }
        },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+       "stats_quote": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
        "stats_page": 5,
        "effect_quote": "Patients’ overall feeling of being informed was also comparable, with the PIA group scoring 8.81 (SD: 1.40) and the control group scoring 8.93 (SD: 1.61; p = 0.35).",
        "effect_page": 6,
-       "abstract_quote": "Both groups reported similarly high ratings for information clarity (PIA: 8.64 ± 1.69; control: 8.86 ± 1.28; p = 0.82) and overall comprehension (PIA: 8.81 ± 1.40; control: 8.93 ± 1.61; p = 0.35). However, the doctor consultation group showed greater effectiveness in alleviating patient concerns (8.30 ± 2.63 versus 6.46 ± 3.29; p = 0.003). The PIA group demonstrated significantly shorter subsequent consultation times (median: 120 s [interquartile range (IQR): 100–140] versus 195 s [IQR: 170–220]; p = 0.04).",
+       "abstract_quote": "Both groups reported similarly high ratings for information clarity (PIA: 8.64 ± 1.69; control: 8.86 ± 1.28; p = 0.82) and overall comprehension (PIA: 8.81 ± 1.40; control: 8.93 ± 1.61; p = 0.35).",
        "abstract_page": 1,
        "g": -0.07882856551259936,
        "g_lo": -0.5016894039654857,
@@ -2693,12 +3272,12 @@
        "arm": "C",
        "vs_arm": null,
        "measure": "satisfaction with the method of delivering information",
-       "outcome_class": "performance",
-       "finding_type": "productivity_quality",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
        "direction": "up",
        "contrast_type": null,
        "subgroup": "full sample",
-       "horizon": null,
+       "horizon": "same session",
        "measured_on": "recipient",
        "statistic": "mean",
        "n": 43,
@@ -2715,15 +3294,15 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": "text",
+       "source": "p. 6 text",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Patient satisfaction rating."
+         "notes": "Values explicitly stated."
         }
        },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+       "stats_quote": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
        "stats_page": 5,
        "g": null,
        "g_lo": null,
@@ -2735,12 +3314,12 @@
        "arm": "T1",
        "vs_arm": "C",
        "measure": "satisfaction with the method of delivering information",
-       "outcome_class": "performance",
-       "finding_type": "productivity_quality",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
        "direction": "up",
        "contrast_type": "ai_vs_no_ai",
        "subgroup": "full sample",
-       "horizon": null,
+       "horizon": "same session",
        "measured_on": "recipient",
        "statistic": "mean",
        "n": 43,
@@ -2755,17 +3334,17 @@
        "ci_high": null,
        "p_value": 0.14,
        "estimated": false,
-       "is_main": true,
+       "is_main": false,
        "abstract_number": null,
-       "source": "text",
+       "source": "p. 6 text",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Direct text extraction."
+         "notes": "Values explicitly stated."
         }
        },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+       "stats_quote": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
        "stats_page": 5,
        "effect_quote": "Furthermore, satisfaction with the method of delivering information was high in both groups, with mean scores of 8.88 (SD: 1.43) for PIA versus 9.16 (SD: 1.43) for the control group (p = 0.14).",
        "effect_page": 6,
@@ -2778,13 +3357,13 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "addressed patient concerns or worries",
-       "outcome_class": "performance",
-       "finding_type": "productivity_quality",
+       "measure": "how well the information addressed patient concerns or worries",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
        "direction": "up",
        "contrast_type": null,
        "subgroup": "full sample",
-       "horizon": null,
+       "horizon": "same session",
        "measured_on": "recipient",
        "statistic": "mean",
        "n": 43,
@@ -2801,15 +3380,15 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": "text",
+       "source": "p. 6 text",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Recipient rating of how well concerns were addressed."
+         "notes": "Values explicitly stated."
         }
        },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+       "stats_quote": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
        "stats_page": 5,
        "g": null,
        "g_lo": null,
@@ -2820,13 +3399,13 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "addressed patient concerns or worries",
-       "outcome_class": "performance",
-       "finding_type": "productivity_quality",
+       "measure": "how well the information addressed patient concerns or worries",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
        "direction": "up",
        "contrast_type": "ai_vs_no_ai",
        "subgroup": "full sample",
-       "horizon": null,
+       "horizon": "same session",
        "measured_on": "recipient",
        "statistic": "mean",
        "n": 43,
@@ -2841,19 +3420,19 @@
        "ci_high": null,
        "p_value": 0.13,
        "estimated": false,
-       "is_main": true,
+       "is_main": false,
        "abstract_number": null,
-       "source": "text",
+       "source": "p. 6 text",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Direct text extraction."
+         "notes": "Values explicitly stated."
         }
        },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+       "stats_quote": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
        "stats_page": 5,
-       "effect_quote": "While no significant differences were found in how well the information addressed patient concerns or worries (PIA: 8.14 (SD: 2.81) compared to 8.77 (SD: 2.43) in the control group; p = 0.13), patients when asked if they still had concerns or worries about the upcoming examination, the doctor consultation group reported slightly fewer concerns, with a mean score of 8.30 (SD: 2.63) compared to 6.46 (SD: 3.29) in the PIA group, which was statistically significant (p = 0.003)",
+       "effect_quote": "While no significant differences were found in how well the information addressed patient concerns or worries (PIA: 8.14 (SD: 2.81) compared to 8.77 (SD: 2.43) in the control group; p = 0.13),",
        "effect_page": 6,
        "g": -0.23768049650207562,
        "g_lo": -0.6618670149347113,
@@ -2864,13 +3443,13 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "alleviating patient concerns",
+       "measure": "still had concerns or worries about the upcoming examination",
        "outcome_class": "subjective",
        "finding_type": "secondary_outcome",
        "direction": "up",
        "contrast_type": null,
        "subgroup": "full sample",
-       "horizon": null,
+       "horizon": "same session",
        "measured_on": "recipient",
        "statistic": "mean",
        "n": 43,
@@ -2885,18 +3464,20 @@
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
-       "abstract_number": null,
-       "source": "text",
+       "is_main": true,
+       "abstract_number": "2.63",
+       "source": "p. 6 text",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Higher score indicates fewer remaining concerns."
+         "notes": "Values explicitly stated. Higher value indicates fewer remaining concerns based on context."
         }
        },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+       "stats_quote": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
        "stats_page": 5,
+       "abstract_quote": "However, the doctor consultation group showed greater effectiveness in alleviating patient concerns (8.30 ± 2.63 versus 6.46 ± 3.29; p = 0.003).",
+       "abstract_page": 1,
        "g": null,
        "g_lo": null,
        "g_hi": null,
@@ -2906,13 +3487,13 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "alleviating patient concerns",
+       "measure": "still had concerns or worries about the upcoming examination",
        "outcome_class": "subjective",
        "finding_type": "secondary_outcome",
        "direction": "up",
        "contrast_type": "ai_vs_no_ai",
        "subgroup": "full sample",
-       "horizon": null,
+       "horizon": "same session",
        "measured_on": "recipient",
        "statistic": "mean",
        "n": 43,
@@ -2928,20 +3509,20 @@
        "p_value": 0.003,
        "estimated": false,
        "is_main": true,
-       "abstract_number": "8.30 ± 2.63 versus 6.46 ± 3.29; p = 0.003",
-       "source": "text",
+       "abstract_number": "3.29",
+       "source": "p. 6 text",
        "result_notes": null,
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Directly matches text and abstract."
+         "notes": "Values explicitly stated."
         }
        },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+       "stats_quote": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
        "stats_page": 5,
-       "effect_quote": "While no significant differences were found in how well the information addressed patient concerns or worries (PIA: 8.14 (SD: 2.81) compared to 8.77 (SD: 2.43) in the control group; p = 0.13), patients when asked if they still had concerns or worries about the upcoming examination, the doctor consultation group reported slightly fewer concerns, with a mean score of 8.30 (SD: 2.63) compared to 6.46 (SD: 3.29) in the PIA group, which was statistically significant (p = 0.003)",
+       "effect_quote": "patients when asked if they still had concerns or worries about the upcoming examination, the doctor consultation group reported slightly fewer concerns, with a mean score of 8.30 (SD: 2.63) compared to 6.46 (SD: 3.29) in the PIA group, which was statistically significant (p = 0.003)",
        "effect_page": 6,
-       "abstract_quote": "Both groups reported similarly high ratings for information clarity (PIA: 8.64 ± 1.69; control: 8.86 ± 1.28; p = 0.82) and overall comprehension (PIA: 8.81 ± 1.40; control: 8.93 ± 1.61; p = 0.35). However, the doctor consultation group showed greater effectiveness in alleviating patient concerns (8.30 ± 2.63 versus 6.46 ± 3.29; p = 0.003). The PIA group demonstrated significantly shorter subsequent consultation times (median: 120 s [interquartile range (IQR): 100–140] versus 195 s [IQR: 170–220]; p = 0.04).",
+       "abstract_quote": "However, the doctor consultation group showed greater effectiveness in alleviating patient concerns (8.30 ± 2.63 versus 6.46 ± 3.29; p = 0.003).",
        "abstract_page": 1,
        "g": -0.6122616387399952,
        "g_lo": -1.0447483430638698,
@@ -2952,17 +3533,17 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "consultation time (seconds)",
+       "measure": "consultation times (s)",
        "outcome_class": "performance",
        "finding_type": "productivity_time",
        "direction": "down",
        "contrast_type": null,
        "subgroup": "full sample",
-       "horizon": null,
+       "horizon": "same session",
        "measured_on": "worker",
        "statistic": "median",
        "n": 43,
-       "mean": 195.0,
+       "mean": 195,
        "sd": null,
        "effect_reported": null,
        "effect_value": null,
@@ -2973,18 +3554,20 @@
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
-       "abstract_number": null,
-       "source": "text",
+       "is_main": true,
+       "abstract_number": "195",
+       "source": "p. 6 text",
        "result_notes": "IQR: 170-220",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Median reported; IQR specified in notes."
+         "notes": "Values explicitly stated as medians."
         }
        },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+       "stats_quote": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
        "stats_page": 5,
+       "abstract_quote": "The PIA group demonstrated significantly shorter subsequent consultation times (median: 120 s [interquartile range (IQR): 100–140] versus 195 s [IQR: 170–220]; p = 0.04).",
+       "abstract_page": 1,
        "g": null,
        "g_lo": null,
        "g_hi": null,
@@ -2994,17 +3577,17 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "consultation time (seconds)",
+       "measure": "consultation times (s)",
        "outcome_class": "performance",
        "finding_type": "productivity_time",
        "direction": "down",
        "contrast_type": "ai_vs_no_ai",
        "subgroup": "full sample",
-       "horizon": null,
+       "horizon": "same session",
        "measured_on": "worker",
        "statistic": "median",
        "n": 43,
-       "mean": 120.0,
+       "mean": 120,
        "sd": null,
        "effect_reported": null,
        "effect_value": null,
@@ -3016,20 +3599,20 @@
        "p_value": 0.04,
        "estimated": false,
        "is_main": true,
-       "abstract_number": "median: 120 s [interquartile range (IQR): 100–140] versus 195 s [IQR: 170–220]; p = 0.04",
-       "source": "text",
+       "abstract_number": "120",
+       "source": "p. 6 text",
        "result_notes": "IQR: 100-140",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Median reported; IQR specified in notes."
+         "notes": "Values explicitly stated as medians."
         }
        },
-       "stats_quote": "Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+       "stats_quote": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
        "stats_page": 5,
        "effect_quote": "Patients who received PIA prior to the standard pre-CT doctor consultation and informed consent demonstrated significantly shorter consultation times, with a median duration of 120 s (IQR: 100–140) compared to 195 s (IQR: 170–220) for those who underwent the doctor consultation alone (p = 0.04).",
        "effect_page": 6,
-       "abstract_quote": "Both groups reported similarly high ratings for information clarity (PIA: 8.64 ± 1.69; control: 8.86 ± 1.28; p = 0.82) and overall comprehension (PIA: 8.81 ± 1.40; control: 8.93 ± 1.61; p = 0.35). However, the doctor consultation group showed greater effectiveness in alleviating patient concerns (8.30 ± 2.63 versus 6.46 ± 3.29; p = 0.003). The PIA group demonstrated significantly shorter subsequent consultation times (median: 120 s [interquartile range (IQR): 100–140] versus 195 s [IQR: 170–220]; p = 0.04).",
+       "abstract_quote": "The PIA group demonstrated significantly shorter subsequent consultation times (median: 120 s [interquartile range (IQR): 100–140] versus 195 s [IQR: 170–220]; p = 0.04).",
        "abstract_page": 1,
        "g": null,
        "g_lo": null,
@@ -3052,7 +3635,7 @@
     "exclusion_reason": null,
     "scale": "meso",
     "research_design": "quasi_exp",
-    "ai_measure": "experimental_access",
+    "ai_measure": "adoption",
     "data_source": [
      "private_admin_data"
     ],
@@ -3066,10 +3649,11 @@
      "Philippines",
      "United States"
     ],
-    "period_start": null,
-    "period_end": null,
+    "period_start": 2020,
+    "period_end": 2021,
     "focus_topic": [
      "productivity",
+     "entry_level",
      "inequality"
     ],
     "focus_dimension": [
@@ -3077,17 +3661,17 @@
      "demand"
     ],
     "peer_reviewed": "no",
-    "study_notes": "Staggered rollout of an AI assistant to technical support agents at a software company.",
+    "study_notes": "The paper uses data from a Fortune 500 company evaluating a staggered rollout of a generative AI assistant. A subset of workers was exposed to an earlier RCT, but the primary identification uses the staggered rollout via difference-in-differences on observational access data.",
     "summary": null,
     "evidence_statements": null,
     "confidence": {
      "design": {
       "level": "high",
-      "notes": "Clear description of the staggered DID empirical strategy."
+      "notes": "Clearly states a difference-in-differences design on admin data of 5,179 agents."
      },
      "sample": {
       "level": "high",
-      "notes": "Clear descriptions of the firm, location, and sample sizes."
+      "notes": "Sample sizes and characteristics are detailed."
      }
     }
    },
@@ -3095,27 +3679,28 @@
     {
      "task_id": "T1",
      "unit_kind": "task",
-     "task_name": "technical support chat",
+     "task_name": "answering technical support questions",
      "task_label": "customer_interaction",
      "soc_major_group": "43",
      "iwa": [
       "4.A.4.a.8.I03",
-      "4.A.3.b.1.I04"
+      "4.A.2.b.1.I02",
+      "4.A.4.a.1.I01"
      ],
      "task_structure": "open_ended",
      "task_embodiment": "remote",
      "experimental_design": "within_person",
      "design_type": "staggered_rollout_did",
-     "task_description": "Agents engaged in answering technical support questions from US-based small business owners via chat. Chats were randomly assigned and required agents to diagnose underlying technical problems, taking an average of 40 minutes per chat.",
+     "task_description": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
      "instructions_given": null,
      "who": "chat-based technical support agents",
      "time_allotted": "averaging 40 minutes",
-     "graded_how": "using three metrics that are standard in the customer service industry: “average handle time,” ... “resolution rate,” ... and “net promoter score,” (customer satisfaction)",
-     "knowledge_education": "Agents had to be capable of diagnosing and troubleshooting enterprise software technical problems for business owners.",
-     "goal_path_specification": "The goal was to successfully diagnose the underlying technical problem and resolve the customer's issue via a chat interface.",
-     "interdependence": "Agents work individually, and the quality of their output does not directly affect others. They are paid an hourly wage and bonuses based on their relative performance.",
-     "resources_context": "Agents had access to the data firm's internal documentation for relevant technical issues.",
-     "task_notes": "Staggered rollout design introduces AI assistance across agents over time.",
+     "graded_how": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction)",
+     "knowledge_education": "Agents needed the technical knowledge required to diagnose underlying software problems for business customers, as well as the ability to communicate fluently via chat in English.",
+     "goal_path_specification": "The goal was to successfully diagnose the customer's technical issue and resolve it. The path was discovered through ongoing conversation and reference to internal documentation.",
+     "interdependence": "The task consists of a real-time back-and-forth conversational flow with the customer over chat, requiring adaptation based on the customer's responses.",
+     "resources_context": "Agents had access to a history of the conversation and links to the data firm’s internal documentation for relevant technical issues.",
+     "task_notes": "Staggered rollout evaluated using difference-in-differences.",
      "evidence_items": null,
      "extra_evidence_used": null,
      "extra_evidence": null,
@@ -3126,45 +3711,45 @@
      "confidence": {
       "task": {
        "level": "high",
-       "notes": "Task nature clearly laid out."
+       "notes": "Task and metrics are very well described."
       },
       "complexity": {
-       "level": "medium",
-       "notes": "Derived from qualitative descriptions of the chat tasks."
+       "level": "high",
+       "notes": "Nature of the support chats clearly outlined."
       }
      },
      "arms": [
       {
        "arm_id": "C",
-       "arm_label": "Never Treated / Pre-AI",
+       "arm_label": "Never Treated / Treated, Pre",
        "is_baseline": true,
        "ai_model": null,
        "ai_role": "none",
        "is_agentic": null,
-       "n_arm": 3523,
-       "arm_description": "Periods in which workers are not able to access AI recommendations or prior to the adoption of the AI system.",
-       "arm_notes": "The baseline consists of the untreated observations in the staggered rollout design.",
+       "n_arm": 5179,
+       "arm_description": "Agents working prior to the deployment of the AI assistant, or agents who never received the AI assistant.",
+       "arm_notes": "Combines the pre-treatment periods of the ever-treated and the full observations of the never-treated.",
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "Clearly described as a staggered rollout with pre and untreated periods."
+         "notes": "Clear description of the baseline control group in the DiD design."
         }
        }
       },
       {
        "arm_id": "T1",
-       "arm_label": "Post AI X Ever Treated",
+       "arm_label": "Treated, Post",
        "is_baseline": false,
        "ai_model": "GPT with additional ML algorithms",
        "ai_role": "ai_advice",
        "is_agentic": false,
        "n_arm": 1636,
-       "arm_description": "The AI system generates real-time suggestions for how agents should respond to customers and links to the data firm’s internal documentation for relevant technical issues. Recommendations are based on a history of the conversation, and output is shown only to the agent, who has full discretion.",
-       "arm_notes": null,
+       "arm_description": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
+       "arm_notes": "Output shown only to the agent, with full discretion over adherence.",
        "confidence": {
         "arm": {
          "level": "high",
-         "notes": "The tool, its role, and discretion are explicitly outlined."
+         "notes": "Tool and access clearly detailed."
         }
        }
       }
@@ -3173,182 +3758,7 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "Log(Resolutions per Hour)",
-       "outcome_class": "performance",
-       "finding_type": "productivity_volume",
-       "direction": "up",
-       "contrast_type": null,
-       "subgroup": "full sample",
-       "horizon": null,
-       "measured_on": "worker",
-       "statistic": "mean",
-       "n": null,
-       "mean": null,
-       "sd": null,
-       "effect_reported": null,
-       "effect_value": null,
-       "effect_type": null,
-       "effect_units": null,
-       "se": null,
-       "ci_low": null,
-       "ci_high": null,
-       "p_value": null,
-       "estimated": null,
-       "is_main": null,
-       "abstract_number": null,
-       "source": "Table 2, column 6",
-       "result_notes": null,
-       "confidence": {
-        "results": {
-         "level": "high",
-         "notes": "Baseline row derived from regressions."
-        }
-       },
-       "g": null,
-       "g_lo": null,
-       "g_hi": null,
-       "g_se": null,
-       "g_source": null
-      },
-      {
-       "arm": "T1",
-       "vs_arm": "C",
-       "measure": "Log(Resolutions per Hour)",
-       "outcome_class": "performance",
-       "finding_type": "productivity_volume",
-       "direction": "up",
-       "contrast_type": "ai_vs_no_ai",
-       "subgroup": "full sample",
-       "horizon": null,
-       "measured_on": "worker",
-       "statistic": "mean",
-       "n": null,
-       "mean": null,
-       "sd": null,
-       "effect_reported": "0.138***",
-       "effect_value": 0.138,
-       "effect_type": "difference_in_differences",
-       "effect_units": "log points",
-       "se": 0.0199,
-       "ci_low": null,
-       "ci_high": null,
-       "p_value": null,
-       "estimated": false,
-       "is_main": true,
-       "abstract_number": "14%",
-       "source": "Table 2, column 6",
-       "result_notes": null,
-       "confidence": {
-        "results": {
-         "level": "high",
-         "notes": "Values taken directly from Table 2."
-        }
-       },
-       "effect_quote": "T able 2: Main Effects: Productivity (Resolutions per Hour) (1) (2) (3) (4) (5) (6) VARIABLES Res./Hr Res./Hr Res./Hr Log(Res./Hr) Log(Res./Hr) Log(Res./Hr",
-       "effect_page": 54,
-       "abstract_quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
-       "abstract_page": 0,
-       "g": null,
-       "g_lo": null,
-       "g_hi": null,
-       "g_se": null,
-       "g_source": null
-      },
-      {
-       "arm": "T1",
-       "vs_arm": "C",
-       "measure": "issues resolved per hour",
-       "outcome_class": "performance",
-       "finding_type": "skill_split",
-       "direction": "up",
-       "contrast_type": "ai_vs_no_ai",
-       "subgroup": "novice and low-skilled workers",
-       "horizon": null,
-       "measured_on": "worker",
-       "statistic": "mean",
-       "n": null,
-       "mean": null,
-       "sd": null,
-       "effect_reported": "34% improvement",
-       "effect_value": 34,
-       "effect_type": "percent_change",
-       "effect_units": "percent",
-       "se": null,
-       "ci_low": null,
-       "ci_high": null,
-       "p_value": null,
-       "estimated": false,
-       "is_main": false,
-       "abstract_number": "34% improvement",
-       "source": "Abstract",
-       "result_notes": null,
-       "confidence": {
-        "results": {
-         "level": "medium",
-         "notes": "Result is quoted from the abstract text."
-        }
-       },
-       "effect_quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
-       "effect_page": 0,
-       "abstract_quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
-       "abstract_page": 0,
-       "g": null,
-       "g_lo": null,
-       "g_hi": null,
-       "g_se": null,
-       "g_source": null
-      },
-      {
-       "arm": "T1",
-       "vs_arm": "C",
-       "measure": "issues resolved per hour",
-       "outcome_class": "performance",
-       "finding_type": "skill_split",
-       "direction": "up",
-       "contrast_type": "ai_vs_no_ai",
-       "subgroup": "experienced and highly skilled workers",
-       "horizon": null,
-       "measured_on": "worker",
-       "statistic": "mean",
-       "n": null,
-       "mean": null,
-       "sd": null,
-       "effect_reported": "minimal impact",
-       "effect_value": null,
-       "effect_type": "other",
-       "effect_units": null,
-       "se": null,
-       "ci_low": null,
-       "ci_high": null,
-       "p_value": null,
-       "estimated": false,
-       "is_main": false,
-       "abstract_number": "minimal impact",
-       "source": "Abstract",
-       "result_notes": null,
-       "_proposed": {
-        "effect_type": "qualitative"
-       },
-       "confidence": {
-        "results": {
-         "level": "medium",
-         "notes": "Result is quoted from the abstract text."
-        }
-       },
-       "effect_quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
-       "effect_page": 0,
-       "abstract_quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
-       "abstract_page": 0,
-       "g": null,
-       "g_lo": null,
-       "g_hi": null,
-       "g_se": null,
-       "g_source": null
-      },
-      {
-       "arm": "C",
-       "vs_arm": null,
-       "measure": "Resolutions per Hour",
+       "measure": "Resolutions Per Hour (Res./Hr)",
        "outcome_class": "performance",
        "finding_type": "productivity_volume",
        "direction": "up",
@@ -3371,15 +3781,15 @@
        "estimated": false,
        "is_main": null,
        "abstract_number": null,
-       "source": "Table 2, column 3",
-       "result_notes": "DV Mean from Table 2 column 3",
+       "source": "Table 2",
+       "result_notes": "Mean from DV Mean.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Baseline mean directly extracted."
+         "notes": "Baseline DV mean reported directly in Table 2."
         }
        },
-       "stats_quote": "T able 2: Main Effects: Productivity (Resolutions per Hour) (1) (2) (3) (4) (5) (6) VARIABLES Res./Hr Res./Hr Res./Hr Log(Res./Hr) Log(Res./Hr) Log(Res./Hr",
+       "stats_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)",
        "stats_page": 54,
        "g": null,
        "g_lo": null,
@@ -3390,7 +3800,7 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "Resolutions per Hour",
+       "measure": "Resolutions Per Hour (Res./Hr)",
        "outcome_class": "performance",
        "finding_type": "productivity_volume",
        "direction": "up",
@@ -3405,23 +3815,23 @@
        "effect_reported": "0.301***",
        "effect_value": 0.301,
        "effect_type": "difference_in_differences",
-       "effect_units": "Resolutions per Hour",
+       "effect_units": "chats",
        "se": 0.0498,
        "ci_low": null,
        "ci_high": null,
        "p_value": null,
        "estimated": false,
-       "is_main": false,
+       "is_main": true,
        "abstract_number": null,
-       "source": "Table 2, column 3",
-       "result_notes": null,
+       "source": "Table 2",
+       "result_notes": "Coefficient from Post AI X Ever Treated, Column 3.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Extracted from Table 2."
+         "notes": "Effect size and SE clearly reported in Table 2."
         }
        },
-       "effect_quote": "T able 2: Main Effects: Productivity (Resolutions per Hour) (1) (2) (3) (4) (5) (6) VARIABLES Res./Hr Res./Hr Res./Hr Log(Res./Hr) Log(Res./Hr) Log(Res./Hr",
+       "effect_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)",
        "effect_page": 54,
        "g": null,
        "g_lo": null,
@@ -3432,7 +3842,91 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "AHT (Min)",
+       "measure": "Log(Res./Hr)",
+       "outcome_class": "performance",
+       "finding_type": "productivity_volume",
+       "direction": "up",
+       "contrast_type": null,
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": null,
+       "effect_value": null,
+       "effect_type": null,
+       "effect_units": null,
+       "se": null,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": null,
+       "abstract_number": null,
+       "source": "Table 2",
+       "result_notes": "DV mean not provided for log.",
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Baseline log measure missing."
+        }
+       },
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Log(Res./Hr)",
+       "outcome_class": "performance",
+       "finding_type": "productivity_volume",
+       "direction": "up",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": "0.138***",
+       "effect_value": 0.138,
+       "effect_type": "difference_in_differences",
+       "effect_units": "log points",
+       "se": 0.0199,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": true,
+       "abstract_number": "15%",
+       "source": "Table 2",
+       "result_notes": "Coefficient from Post AI X Ever Treated, Column 6.",
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Effect clearly reported in Table 2."
+        }
+       },
+       "effect_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)",
+       "effect_page": 54,
+       "abstract_quote": "Access to AI assistance increases worker productivity, as measured by issues resolved per hour, by 15% on average, with substantial heterogeneity across workers.",
+       "abstract_page": 2,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "C",
+       "vs_arm": null,
+       "measure": "Average Handle Time (AHT) (minutes)",
        "outcome_class": "performance",
        "finding_type": "productivity_time",
        "direction": "down",
@@ -3455,15 +3949,15 @@
        "estimated": false,
        "is_main": null,
        "abstract_number": null,
-       "source": "Table 3, column 1",
-       "result_notes": "DV Mean from Table 3",
+       "source": "Table 3",
+       "result_notes": "Mean from DV Mean.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Mean from table."
+         "notes": "Baseline DV mean reported directly in Table 3."
         }
        },
-       "stats_quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
+       "stats_quote": "Table 3: Main Effects: Additional Outcomes",
        "stats_page": 55,
        "g": null,
        "g_lo": null,
@@ -3474,7 +3968,7 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "AHT (Min)",
+       "measure": "Average Handle Time (AHT) (minutes)",
        "outcome_class": "performance",
        "finding_type": "productivity_time",
        "direction": "down",
@@ -3497,15 +3991,15 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": "Table 3, column 1",
-       "result_notes": null,
+       "source": "Table 3",
+       "result_notes": "Coefficient from Post AI X Ever Treated, Column 1.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Extracted from Table 3."
+         "notes": "Effect clearly reported in Table 3."
         }
        },
-       "effect_quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
+       "effect_quote": "Table 3: Main Effects: Additional Outcomes",
        "effect_page": 55,
        "g": null,
        "g_lo": null,
@@ -3516,7 +4010,91 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "Resolution Rate",
+       "measure": "Calls/Hr",
+       "outcome_class": "performance",
+       "finding_type": "productivity_volume",
+       "direction": "up",
+       "contrast_type": null,
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": null,
+       "mean": 2.557,
+       "sd": null,
+       "effect_reported": null,
+       "effect_value": null,
+       "effect_type": null,
+       "effect_units": null,
+       "se": null,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": null,
+       "abstract_number": null,
+       "source": "Table 3",
+       "result_notes": "Mean from DV Mean.",
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Baseline DV mean reported directly in Table 3."
+        }
+       },
+       "stats_quote": "Table 3: Main Effects: Additional Outcomes",
+       "stats_page": 55,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "T1",
+       "vs_arm": "C",
+       "measure": "Calls/Hr",
+       "outcome_class": "performance",
+       "finding_type": "productivity_volume",
+       "direction": "up",
+       "contrast_type": "ai_vs_no_ai",
+       "subgroup": "full sample",
+       "horizon": null,
+       "measured_on": "worker",
+       "statistic": "mean",
+       "n": null,
+       "mean": null,
+       "sd": null,
+       "effect_reported": "0.366***",
+       "effect_value": 0.366,
+       "effect_type": "difference_in_differences",
+       "effect_units": "chats",
+       "se": 0.0363,
+       "ci_low": null,
+       "ci_high": null,
+       "p_value": null,
+       "estimated": false,
+       "is_main": false,
+       "abstract_number": null,
+       "source": "Table 3",
+       "result_notes": "Coefficient from Post AI X Ever Treated, Column 2.",
+       "confidence": {
+        "results": {
+         "level": "high",
+         "notes": "Effect clearly reported in Table 3."
+        }
+       },
+       "effect_quote": "Table 3: Main Effects: Additional Outcomes",
+       "effect_page": 55,
+       "g": null,
+       "g_lo": null,
+       "g_hi": null,
+       "g_se": null,
+       "g_source": null
+      },
+      {
+       "arm": "C",
+       "vs_arm": null,
+       "measure": "Resolution Rate (share)",
        "outcome_class": "performance",
        "finding_type": "productivity_quality",
        "direction": "up",
@@ -3539,15 +4117,15 @@
        "estimated": false,
        "is_main": null,
        "abstract_number": null,
-       "source": "Table 3, column 3",
-       "result_notes": "DV Mean from Table 3",
+       "source": "Table 3",
+       "result_notes": "Mean from DV Mean.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Mean from table."
+         "notes": "Baseline DV mean reported directly in Table 3."
         }
        },
-       "stats_quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
+       "stats_quote": "Table 3: Main Effects: Additional Outcomes",
        "stats_page": 55,
        "g": null,
        "g_lo": null,
@@ -3558,7 +4136,7 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "Resolution Rate",
+       "measure": "Resolution Rate (share)",
        "outcome_class": "performance",
        "finding_type": "productivity_quality",
        "direction": "up",
@@ -3573,7 +4151,7 @@
        "effect_reported": "0.0128*",
        "effect_value": 0.0128,
        "effect_type": "difference_in_differences",
-       "effect_units": "rate",
+       "effect_units": "share points",
        "se": 0.00717,
        "ci_low": null,
        "ci_high": null,
@@ -3581,15 +4159,15 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": "Table 3, column 3",
-       "result_notes": null,
+       "source": "Table 3",
+       "result_notes": "Coefficient from Post AI X Ever Treated, Column 3.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Extracted from Table 3."
+         "notes": "Effect clearly reported in Table 3."
         }
        },
-       "effect_quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
+       "effect_quote": "Table 3: Main Effects: Additional Outcomes",
        "effect_page": 55,
        "g": null,
        "g_lo": null,
@@ -3600,9 +4178,9 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "Customer Satisfaction (NPS)",
-       "outcome_class": "performance",
-       "finding_type": "productivity_quality",
+       "measure": "Net Promoter Score (NPS)",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
        "direction": "up",
        "contrast_type": null,
        "subgroup": "full sample",
@@ -3623,15 +4201,15 @@
        "estimated": false,
        "is_main": null,
        "abstract_number": null,
-       "source": "Table 3, column 4",
-       "result_notes": "DV Mean from Table 3",
+       "source": "Table 3",
+       "result_notes": "Mean from DV Mean.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Mean from table."
+         "notes": "Baseline DV mean reported directly in Table 3."
         }
        },
-       "stats_quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
+       "stats_quote": "Table 3: Main Effects: Additional Outcomes",
        "stats_page": 55,
        "g": null,
        "g_lo": null,
@@ -3642,9 +4220,9 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "Customer Satisfaction (NPS)",
-       "outcome_class": "performance",
-       "finding_type": "productivity_quality",
+       "measure": "Net Promoter Score (NPS)",
+       "outcome_class": "subjective",
+       "finding_type": "secondary_outcome",
        "direction": "up",
        "contrast_type": "ai_vs_no_ai",
        "subgroup": "full sample",
@@ -3657,7 +4235,7 @@
        "effect_reported": "-0.128",
        "effect_value": -0.128,
        "effect_type": "difference_in_differences",
-       "effect_units": "score",
+       "effect_units": "points",
        "se": 0.66,
        "ci_low": null,
        "ci_high": null,
@@ -3665,15 +4243,15 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": "Table 3, column 4",
-       "result_notes": null,
+       "source": "Table 3",
+       "result_notes": "Coefficient from Post AI X Ever Treated, Column 4.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Extracted from Table 3."
+         "notes": "Effect clearly reported in Table 3."
         }
        },
-       "effect_quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
+       "effect_quote": "Table 3: Main Effects: Additional Outcomes",
        "effect_page": 55,
        "g": null,
        "g_lo": null,
@@ -3684,7 +4262,7 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "Mean(Customer Sentiment)",
+       "measure": "Customer Sentiment",
        "outcome_class": "subjective",
        "finding_type": "secondary_outcome",
        "direction": "up",
@@ -3707,15 +4285,15 @@
        "estimated": false,
        "is_main": null,
        "abstract_number": null,
-       "source": "Table 4, column 1",
-       "result_notes": "DV Mean from Table 4",
+       "source": "Table 4",
+       "result_notes": "Mean from DV Mean.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Mean from table."
+         "notes": "Baseline DV mean reported directly in Table 4."
         }
        },
-       "stats_quote": "Table 4: Agent and Customer Sentiment (1) (2) VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment",
+       "stats_quote": "Table 4: Agent and Customer Sentiment",
        "stats_page": 56,
        "g": null,
        "g_lo": null,
@@ -3726,7 +4304,7 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "Mean(Customer Sentiment)",
+       "measure": "Customer Sentiment",
        "outcome_class": "subjective",
        "finding_type": "secondary_outcome",
        "direction": "up",
@@ -3741,7 +4319,7 @@
        "effect_reported": "0.177***",
        "effect_value": 0.177,
        "effect_type": "difference_in_differences",
-       "effect_units": "score",
+       "effect_units": "points",
        "se": 0.0133,
        "ci_low": null,
        "ci_high": null,
@@ -3749,15 +4327,15 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": "Table 4, column 1",
-       "result_notes": null,
+       "source": "Table 4",
+       "result_notes": "Coefficient from Post AI X Ever Treated, Column 1.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Extracted from Table 4."
+         "notes": "Effect clearly reported in Table 4."
         }
        },
-       "effect_quote": "Table 4: Agent and Customer Sentiment (1) (2) VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment",
+       "effect_quote": "Table 4: Agent and Customer Sentiment",
        "effect_page": 56,
        "g": null,
        "g_lo": null,
@@ -3768,7 +4346,7 @@
       {
        "arm": "C",
        "vs_arm": null,
-       "measure": "Mean(Agent Sentiment)",
+       "measure": "Agent Sentiment",
        "outcome_class": "subjective",
        "finding_type": "secondary_outcome",
        "direction": "up",
@@ -3791,15 +4369,15 @@
        "estimated": false,
        "is_main": null,
        "abstract_number": null,
-       "source": "Table 4, column 2",
-       "result_notes": "DV Mean from Table 4",
+       "source": "Table 4",
+       "result_notes": "Mean from DV Mean.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Mean from table."
+         "notes": "Baseline DV mean reported directly in Table 4."
         }
        },
-       "stats_quote": "Table 4: Agent and Customer Sentiment (1) (2) VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment",
+       "stats_quote": "Table 4: Agent and Customer Sentiment",
        "stats_page": 56,
        "g": null,
        "g_lo": null,
@@ -3810,7 +4388,7 @@
       {
        "arm": "T1",
        "vs_arm": "C",
-       "measure": "Mean(Agent Sentiment)",
+       "measure": "Agent Sentiment",
        "outcome_class": "subjective",
        "finding_type": "secondary_outcome",
        "direction": "up",
@@ -3825,7 +4403,7 @@
        "effect_reported": "0.0198***",
        "effect_value": 0.0198,
        "effect_type": "difference_in_differences",
-       "effect_units": "score",
+       "effect_units": "points",
        "se": 0.00315,
        "ci_low": null,
        "ci_high": null,
@@ -3833,15 +4411,15 @@
        "estimated": false,
        "is_main": false,
        "abstract_number": null,
-       "source": "Table 4, column 2",
-       "result_notes": null,
+       "source": "Table 4",
+       "result_notes": "Coefficient from Post AI X Ever Treated, Column 2.",
        "confidence": {
         "results": {
          "level": "high",
-         "notes": "Extracted from Table 4."
+         "notes": "Effect clearly reported in Table 4."
         }
        },
-       "effect_quote": "Table 4: Agent and Customer Sentiment (1) (2) VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment",
+       "effect_quote": "Table 4: Agent and Customer Sentiment",
        "effect_page": 56,
        "g": null,
        "g_lo": null,

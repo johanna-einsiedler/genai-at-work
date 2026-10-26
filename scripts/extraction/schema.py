@@ -184,7 +184,23 @@ the items alone. Return one JSON object with `study` and `tasks`, following the 
   low when the items do not let you decide.
 - A category field takes one of the codes listed for it in the codebook, exactly as
   written, or `other` where the field is open.
+- You do not see the abstract: leave `abstract_number`, `abstract_items` and `is_main`
+  null; they are filled afterwards by matching the abstract's numbers to your rows.
 """
+
+ABSTRACT_MATCH_PROMPT = """# Matching the abstract's numbers to the extracted rows
+
+You are given a paper's abstract and the result rows extracted from its methods and
+results (one line per row: id, arm vs comparison arm, measure, subgroup, horizon, the
+numbers). For every number the abstract states about an effect of the AI, say which row it
+is the number of, or derives from (a percentage change computed from two means, a
+standardized difference of a mean difference): give the number exactly as the abstract
+prints it, the abstract sentence it sits in, verbatim, and the row id, or null when no row
+carries it. A number about the sample (how many participants) is not an effect: skip it.
+"""
+ABSTRACT_MATCH_SCHEMA = {"type": "object", "properties": {"matches": {"type": "array", "items": {"type": "object", "properties": {
+    "number": {"type": "string"}, "sentence": {"type": "string"}, "row": {"type": ["string", "null"]}},
+    "required": ["number", "sentence", "row"]}}}, "required": ["matches"]}
 
 
 def passage_system_prompt():

@@ -97,8 +97,8 @@ comes before brevity: take **every table that reports an estimate of the effect 
 on any outcome, in full** — every outcome column and every row of coefficients with its
 standard errors, means and sample sizes — and every descriptive table that gives arm sizes,
 means or standard deviations; a result the second reader cannot find in your items is lost.
-The abstract is given apart: quote from it only the sentence that states a main number.
-The front matter (title block, affiliations) is given for the setting and the country only.
+You are given the methods, results and appendix only: the abstract, introduction and
+discussion are withheld on purpose, so that the record rests on what was done and found.
 
 Then, for each variable group listed, say how well your items let the second reader answer
 it (`answerable`: high, medium, low) and what is missing from the paper when it is not high.
@@ -214,8 +214,7 @@ def read_paper(rid, title, client, model=MODEL, abstract=""):
     sdir = STORE / f"{prompt_hash()}_{model}"
     sdir.mkdir(parents=True, exist_ok=True)
     cache = Cache(sdir / f"{rid}.jsonl")
-    user = (f"Title: {title}\n\nFront matter:\n{report.get('front_matter', '')}\n\nAbstract (given apart):\n{abstract}\n\n"
-            f"Methods, results and appendix:\n\n{text}")
+    user = f"Title: {title}\n\nMethods, results and appendix:\n\n{text}"      # no abstract, no front matter: what was done and found
     ans = cached_call(cache, client, "read:1", system_prompt(), user, READER_SCHEMA, model=model, max_tokens=48000)
     items = ans.get("items") or []
     for k, it in enumerate(items, 1):
@@ -229,8 +228,8 @@ def read_paper(rid, title, client, model=MODEL, abstract=""):
     for it in items:
         it["bears_on"] = [f for f in it.get("bears_on") or [] if f in fields]
         it["origin"] = in_sections(it, kept_norm, kept_pages, abs_norm, front_norm)
-        if it["origin"] in ("abstract", "front") and not re.search(r"\d", it.get("text") or ""):
-            it["origin"] = "outside"                   # the abstract may only supply a sentence with a number
+        if it["origin"] in ("abstract", "front"):
+            it["origin"] = "outside"                   # the abstract is not evidence of what was done
         if it["origin"] == "outside" and it.get("check") in FOUND:
             it["check"] = "outside_sections"           # found in the paper, but not in what the reader was given
     usage = (cache.get("read:1") or {}).get("usage") or {}

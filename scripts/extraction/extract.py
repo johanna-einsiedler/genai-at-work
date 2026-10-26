@@ -256,6 +256,42 @@ def items_to_quotes(rec, items):
     return rec
 
 
+def row_lines(rec):
+    """One line per result row, with an id the abstract step can cite."""
+    out, ids = [], {}
+    for i, t in enumerate(rec.get("tasks") or []):
+        tid = C.value_of(t.get("task_id"))
+        for j, r in enumerate(t.get("results") or []):
+            rid_ = f"R{len(out) + 1}"
+            ids[rid_] = (i, j)
+            out.append(f"{rid_}: task {tid}, {C.value_of(r.get('arm'))} vs {C.value_of(r.get('vs_arm'))}; {C.value_of(r.get('measure'))}; "
+                       f"{C.value_of(r.get('subgroup'))}; {C.value_of(r.get('horizon')) or '-'}; n={C.value_of(r.get('n'))} mean={C.value_of(r.get('mean'))} "
+                       f"sd={C.value_of(r.get('sd'))} effect={C.value_of(r.get('effect_reported'))} ({C.value_of(r.get('effect_value'))})")
+    return out, ids
+
+
+def match_abstract(rec, rid, cache, client, model, pages):
+    """Fill abstract_number, abstract_quote/page and is_main from the abstract, which the
+    judge did not see: the pool's abstract matched to the extracted rows."""
+    from ..screening.common import load_pool
+    abstract = (load_pool().get(rid) or {}).get("abstract") or ""
+    lines, ids = row_lines(rec)
+    if not abstract or not lines:
+        return
+    user = f"Abstract:\n{abstract}\n\nRows:\n" + "\n".join(lines)
+    ans = cached_call(cache, client, f"abstract:{hashlib.sha256(user.encode()).hexdigest()[:12]}", S.ABSTRACT_MATCH_PROMPT, user,
+                      S.ABSTRACT_MATCH_SCHEMA, model=model, max_tokens=4000)
+    for m in ans.get("matches") or []:
+        if m.get("row") in ids:
+            i, j = ids[m["row"]]
+            r = rec["tasks"][i]["results"][j]
+            r["is_main"] = True
+            r["abstract_number"] = m.get("number")
+            r["abstract_quote"] = m.get("sentence")
+            pg = next((p_ for p_, body in pages.items() if C.norm(m.get("sentence") or "")[:60] in body), 1) if pages else 1
+            r["abstract_page"] = pg
+
+
 def extract_from_passages(rid, title, client, sdir, model=MODEL, min_agreement=0.9):
     from .passages import items_text, load_passages
     p = load_passages(rid)
@@ -276,6 +312,7 @@ def extract_from_passages(rid, title, client, sdir, model=MODEL, min_agreement=0
         scores, best, per_cell = run_agreement(runs)
     ans = json.loads(json.dumps(runs[best]))
     items_to_quotes(ans, p["items"])
+    match_abstract(ans, rid, cache, client, model, pages)
     quotes = C.verify_quotes(ans, pages, rpages)
     issues = C.run_all(ans, quotes, pages)
     disagree = [path for path, n in per_cell.items() if n < len(runs)]
