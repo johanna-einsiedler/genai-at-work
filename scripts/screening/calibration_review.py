@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
-"""Review of the coders' full-text calibration labels before adjudication: per coder the
-potential inconsistencies, the papers the coders disagree on, and every label a reader of the
-criteria would question — as one offline page and a CSV of flags.
+"""Review of the coders' full-text calibration labels before adjudication: what is still
+missing per coder, where a label goes against the criteria or the rules agreed since, where
+one coder is inconsistent with themself, and where the coders disagree — one offline page and
+a CSV of flags.
 
     python3 -m scripts.screening.calibration_review [--no-model] [--exports DIR]
 
 Inputs: the coders' Metalens exports (search/fulltext/metalens/exports/, read as
-calibration_collect does), the sample (search/fulltext/calibration_T1.csv), the model's reading
-(search/fulltext/fulltext_scores.jsonl: judge probabilities, reasons, verified passages) and the
-pool. A paper counts as labelled when all four criteria are answered or one is false.
+calibration_collect does), the sample and its assignment (search/fulltext/calibration_T1.csv),
+the model's reading (search/fulltext/fulltext_scores.jsonl) and the pool. A paper counts as
+labelled when all four criteria are answered or one is false.
 
-Three kinds of flag:
-  coder      per coder: labelled but not verified, verified with a criterion empty, flagged
-             without a note, a hedging note, no sample size, a sample size far from the one
-             the model found, and every criterion where the coder's call and the model's
-             differ (with the model's reason and passages); plus, per model call pattern,
-             whether the coder's verdicts split.
-  pair       the double-coded papers where the two coders differ on a criterion or verdict.
-  rule       a model pass (Gemini, --no-model skips it): given the criteria as written, the
-             paper's abstract, the verified passages and the coder's labels and note, does any
-             label contradict the criterion's text? Potential only; a human decides.
+The rules agreed after the first round (RULES below) take precedence over the criteria text
+where they differ; both go to a model pass that, per labelled (coder, paper), tags the
+situations the paper presents (an AI-vs-AI contrast, a pre/post design, a learning outcome,
+a team unit, ...) and says whether each label is consistent with the criteria and rules
+given the abstract and the passages the reader quoted. From the tags the script derives the
+within-coder check (the same situation labelled both ways by one coder) and the cross-coder
+view (how the coders split on the same situation); the double-coded papers give the direct
+disagreements. Everything the model says is potential: a human decides.
 
-Writes search/fulltext/metalens/calibration_review.html and search/fulltext/calibration_review.csv.
-The model pass is cached in search/fulltext/metalens/review_cache.jsonl.
+Writes search/fulltext/metalens/calibration_review.html, search/fulltext/calibration_review.csv
+and search/fulltext/calibration_todo.csv; the model pass is cached in
+search/fulltext/metalens/review_cache.jsonl.
 """
 
 import argparse
@@ -44,42 +44,101 @@ if __package__ in (None, ""):
 from .calibration_collect import EXPORTS, FULL, read_exports  # noqa: E402
 from .common import load_pool  # noqa: E402
 from .fulltext_judge import CRITS, LABEL, criteria_text  # noqa: E402
-from .metalens_preset import HELP  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_HTML = FULL / "metalens" / "calibration_review.html"
 OUT_CSV = FULL / "calibration_review.csv"
+OUT_TODO = FULL / "calibration_todo.csv"
 CACHE = FULL / "metalens" / "review_cache.jsonl"
 _LOCK = threading.Lock()
+PROMPT_VERSION = "r2"                     # part of the cache key: a changed prompt re-runs the pass
 HEDGE = re.compile(r"\b(borderline|lean|unsure|not sure|uncertain|unclear|maybe|hard to say|difficult|\?)", re.I)
 SHORT = {"t1_ai_treatment": "AI treatment", "t1_work_outcome": "work outcome", "t1_per_person_team": "per person",
          "t1_design": "design"}
+CODERS = ("coder1", "coder2", "coder3")
+
+RULES = """
+## Rules agreed after the first round
+
+These take precedence over the criteria text where the two differ.
+
+- **R1 — before/after.** A pure before/after design (one group measured before and after
+  getting the AI) is a comparison and meets the design criterion.
+- **R2 — AI versus AI.** AI as the treatment also holds when every arm uses AI but the arms
+  get different forms of AI (two tools, two models, the same tool with and without a
+  feature, different roles of the AI): the contrast between forms of AI counts. It does
+  not hold when the only difference between the arms is training in the use of the same
+  AI (AI alone versus the same AI plus training).
+- **R3 — units other than the person.** When the outcome is observed per team or per
+  company the per-person criterion is met, with a size condition applied afterwards: (a)
+  teams: at least 200 people in total; when the team size is a range, take the bound that
+  lets the paper in (50 teams of 2 to 5 people pass, since 5 x 50 > 200); (b) companies:
+  assume at least 10 people per company, so at least 20 companies are needed.
+- **R4 — a test as the outcome.** A test scored as the outcome is a work outcome when it
+  is aligned with the evaluation of the task, that is, when the test is meant to measure
+  the quality of the work done with the AI; a test of what participants know or learned
+  afterwards is not.
+"""
+
+TAGS = {
+    "pre_post": ("t1_design", "one group measured before and after the AI (R1)"),
+    "ai_vs_ai": ("t1_ai_treatment", "every arm uses AI, in different forms (R2: counts)"),
+    "ai_vs_ai_training": ("t1_ai_treatment", "AI alone versus the same AI plus training (R2: does not count)"),
+    "non_generative_ai": ("t1_ai_treatment", "the tool is predictive, image-analysis, routing or scripted, not generative"),
+    "ai_alone": ("t1_ai_treatment", "AI evaluated on its own, no humans using it"),
+    "ai_as_method": ("t1_ai_treatment", "AI is only the researchers' method"),
+    "learning_outcome": ("t1_work_outcome", "the AI is used for feedback or training and the outcome is measured afterwards, unaided"),
+    "test_as_outcome": ("t1_work_outcome", "a scored test is the outcome (R4: counts when it measures the quality of the work)"),
+    "laypeople_task": ("t1_work_outcome", "a task laypeople do for themselves"),
+    "students_work_task": ("t1_work_outcome", "students or online participants doing a task that stands in for work"),
+    "subjective_only": ("t1_work_outcome", "only perceptions, attitudes, well-being or adoption are measured"),
+    "recipient_outcome": ("t1_work_outcome", "the outcome is measured on the recipients of the work (patients, customers)"),
+    "team_unit": ("t1_per_person_team", "the outcome is observed per team (R3a)"),
+    "firm_unit": ("t1_per_person_team", "the outcome is observed per company (R3b)"),
+    "aggregate_unit": ("t1_per_person_team", "the outcome exists only for occupations, markets, forums or countries"),
+    "survey_or_descriptive": ("t1_design", "survey, qualitative, descriptive or case study, no comparison"),
+    "protocol_or_review": ("t1_design", "a protocol, review, meta-analysis or theory"),
+    "labour_market_outcome": ("t1_work_outcome", "the outcome is a labour-market quantity (T3, not T1)"),
+    "language_learning": ("t1_work_outcome", "foreign-language learning"),
+}
 
 RULE_SCHEMA = {"type": "object", "properties": {
     **{c: {"type": "object", "properties": {"consistent": {"type": "string", "enum": ["yes", "no", "uncertain"]},
                                              "rule": {"type": "string"}, "reason": {"type": "string"}},
            "required": ["consistent", "rule", "reason"]} for c in CRITS},
+    "situations": {"type": "array", "items": {"type": "string", "enum": sorted(TAGS)}},
+    "unit": {"type": "object", "properties": {"kind": {"type": "string", "enum": ["person", "team", "firm", "aggregate", "other"]},
+                                              "n_people_lower": {"type": ["integer", "null"]}, "n_units": {"type": ["integer", "null"]}},
+             "required": ["kind", "n_people_lower", "n_units"]},
     "note_contradicts_label": {"type": "boolean"}, "note_comment": {"type": "string"}},
-    "required": CRITS + ["note_contradicts_label", "note_comment"]}
+    "required": CRITS + ["situations", "unit", "note_contradicts_label", "note_comment"]}
 
-RULE_PROMPT = """# Checking a coder's labels against the criteria
+RULE_PROMPT = """# Checking a coder's labels against the criteria and the agreed rules
 
-You are given the four Work experiments criteria of a systematic review, as written; one
-paper's title and abstract; passages a reader quoted from its full text, per criterion; and
-one coder's labels for the four criteria (true, false, or not answered), their sample-size
-entry and their note. The coder read the full paper; you did not.
+You are given the four Work experiments criteria of a systematic review as written, the
+rules agreed after the first round (they take precedence where they differ from the
+criteria), one paper's title and abstract, passages a reader quoted from its full text per
+criterion, and one coder's labels for the four criteria (true, false, or not answered), their
+sample-size entry and their note. The coder read the full paper; you did not.
 
-For each criterion the coder answered, say whether the label is consistent with the
-criterion's text given what you see: `yes` when the text and the passages support the label,
-`no` when the criterion's wording points the other way (quote the sentence of the criterion
-at stake in `rule`, and say in one sentence why), `uncertain` when the passages do not let
-you tell. An unanswered criterion is `yes` with an empty rule. Also say whether the coder's
-note contradicts their own labels (a note saying "not a work outcome" under a true label, a
-note that names a design the label denies), with a one-sentence comment.
+Answer three things.
 
-Be sparing: a `no` means a careful reader of the criteria would likely have answered
-otherwise, not that you would have weighed the paper differently. Where the coder read
-something in the full text the passages do not show, prefer `uncertain` to `no`.
+1. **situations**: every situation from the list that the paper presents, judged from the
+   abstract and the passages, whatever the coder answered: {tags}. Give none when none
+   applies.
+2. **unit**: on what the outcome is observed (person, team, firm, aggregate, other), the
+   lowest number of people the study involves that the text supports (null if unknown) and
+   the number of units when the unit is a team or a company (null if unknown).
+3. For each criterion the coder answered, whether the label is consistent with the criteria
+   and rules given what you see: `yes` when they support the label, `no` when their wording
+   points the other way (quote the sentence or rule at stake in `rule`, R1 to R4 by name
+   when a rule applies, and say why in one sentence), `uncertain` when the passages do not
+   let you tell. An unanswered criterion is `yes` with an empty rule. Also say whether the
+   coder's note contradicts their own labels, with a one-sentence comment.
+
+Be sparing: a `no` means a careful reader of the criteria and rules would likely have
+answered otherwise, not that you would have weighed the paper differently. Where the coder
+may have read something in the full text the passages do not show, prefer `uncertain`.
 
 """
 
@@ -89,12 +148,11 @@ something in the full text the passages do not show, prefer `uncertain` to `no`.
 def model_readings():
     out = {}
     p = FULL / "fulltext_scores.jsonl"
-    if not p.exists():
-        return out
-    for line in p.open():
-        r = json.loads(line)
-        if r.get("status") == "done":
-            out[r["record_id"]] = r
+    if p.exists():
+        for line in p.open():
+            r = json.loads(line)
+            if r.get("status") == "done":
+                out[r["record_id"]] = r
     return out
 
 
@@ -119,75 +177,45 @@ def model_call(m, c):
     return "true" if m["judge"][c] >= 0.5 else "false"
 
 
-def model_verdict(m):
-    return "include" if all(m["judge"][c] >= 0.5 for c in CRITS) else "exclude"
+# ------------------------------------------------------------------ to do
 
-
-# ------------------------------------------------------------------ flags
-
-def coder_flags(coder, rows, models):
-    """rows: {rid: {values, status}} of one coder."""
-    flags = []
-    pattern_verdicts = defaultdict(Counter)
-    for rid, g in rows.items():
-        v, st = g["values"], g["status"] or "unverified"
-        lab = labels_of(v)
-        note = (v.get("review_notes") or "").strip()
-        n = v.get("t1_n")
-        m = models.get(rid)
-        done = labelled(lab)
-        if done and st == "unverified":
-            flags.append((coder, rid, "coder", "unverified", "", "labelled but neither verified nor flagged"))
-        if st == "verified" and not done:
+def todo(by_coder, sample):
+    """Per coder: assigned papers not in the dataset, untouched, flagged without labels,
+    incomplete, verified with a cell empty."""
+    rows = []
+    for coder in CODERS:
+        mine = [rid for rid, a in sample.items() if coder in (a["primary"], a["second"])]
+        have = by_coder.get(coder, {})
+        for rid in mine:
+            role = "primary" if sample[rid]["primary"] == coder else "second"
+            if rid not in have:
+                rows.append({"coder": coder, "record_id": rid, "role": role, "what": "not_in_dataset", "detail": "in the package, never imported"})
+                continue
+            g = have[rid]
+            v, st = g["values"], g["status"] or "unverified"
+            lab = labels_of(v)
+            if labelled(lab):
+                if st == "verified" and not all(lab.values()) and verdict(lab) == "include":
+                    pass
+                continue
+            filled = [SHORT[c] for c in CRITS if lab[c]]
             empty = [SHORT[c] for c in CRITS if not lab[c]]
-            flags.append((coder, rid, "coder", "verified_incomplete", "", f"verified with no answer on {', '.join(empty)}"))
-        if st == "flagged" and not note:
-            flags.append((coder, rid, "coder", "flag_without_note", "", "flagged without a note"))
-        if note and HEDGE.search(note):
-            flags.append((coder, rid, "coder", "hedged_note", "", f"note hedges: “{note[:160]}”"))
-        if done and verdict(lab) == "include":
-            if n in (None, ""):
-                flags.append((coder, rid, "coder", "n_missing", "t1_n", "included without a sample size"))
-            elif m and m.get("t1_n", -1) > 0 and isinstance(n, (int, float)) and n > 0 and abs(n - m["t1_n"]) / max(n, m["t1_n"]) > 0.2:
-                flags.append((coder, rid, "coder", "n_differs", "t1_n", f"n = {n}, the model read {m['t1_n']} (“{(m.get('t1_n_quote') or '')[:120]}”)"))
-            elif m and m.get("t1_n", -1) > 0 and n == -1:
-                flags.append((coder, rid, "coder", "n_differs", "t1_n", f"n = -1 (not stated), the model read {m['t1_n']} (“{(m.get('t1_n_quote') or '')[:120]}”)"))
-        # a false after which later criteria were still answered is fine; a true on a criterion
-        # after a false is a slip only when the coder's own verdict is include: skip
-        if m:
-            for c in CRITS:
-                if lab[c] and lab[c] != model_call(m, c):
-                    flags.append((coder, rid, "coder", "differs_from_model", c,
-                                  f"{SHORT[c]}: coder {lab[c]}, model {m['judge'][c]:.2f} — {m['reasons_extractor'].get(c, '')[:200]}"))
-            if done:
-                pattern_verdicts["".join("T" if model_call(m, c) == "true" else "F" for c in CRITS)][verdict(lab)] += 1
-    for pat, cnt in pattern_verdicts.items():
-        if len(cnt) > 1:
-            flags.append((coder, "", "coder", "verdicts_split", pat, f"on papers the model calls {pat} (AI, outcome, per-person, design) the coder's verdicts split: {dict(cnt)}"))
-    return flags, pattern_verdicts
-
-
-def pair_flags(by_coder, sample):
-    out = []
-    for rid, s in sample.items():
-        a, b = s["primary"], s["second"]
-        if not b or rid not in by_coder.get(a, {}) or rid not in by_coder.get(b, {}):
-            continue
-        la, lb = labels_of(by_coder[a][rid]["values"]), labels_of(by_coder[b][rid]["values"])
-        if not (labelled(la) and labelled(lb)):
-            continue
-        diff = [c for c in CRITS if la[c] and lb[c] and la[c] != lb[c]]
-        if diff or verdict(la) != verdict(lb):
-            out.append({"record_id": rid, "a": a, "b": b, "la": la, "lb": lb, "diff": diff,
-                        "va": verdict(la), "vb": verdict(lb)})
-    return out
+            if not filled and st == "flagged":
+                rows.append({"coder": coder, "record_id": rid, "role": role, "what": "flagged_without_labels",
+                             "detail": (v.get("flagged_because") or v.get("review_notes") or "").strip()[:160]})
+            elif not filled:
+                rows.append({"coder": coder, "record_id": rid, "role": role, "what": "untouched", "detail": f"status {st}; nothing answered"})
+            else:
+                rows.append({"coder": coder, "record_id": rid, "role": role, "what": "incomplete",
+                             "detail": f"status {st}; answered {', '.join(filled)}; empty {', '.join(empty)}"})
+    return rows
 
 
 # ------------------------------------------------------------------ the model pass
 
 def rule_check(client, cache, coder, rid, v, pool_e, m):
     lab = labels_of(v)
-    key = hashlib.sha256(json.dumps([coder, rid, lab, v.get("t1_n"), v.get("review_notes")], sort_keys=True).encode()).hexdigest()[:16]
+    key = hashlib.sha256(json.dumps([PROMPT_VERSION, coder, rid, lab, v.get("t1_n"), v.get("review_notes")], sort_keys=True).encode()).hexdigest()[:16]
     if key in cache:
         return cache[key]["answer"]
     from ..extraction.llm import call
@@ -200,26 +228,55 @@ def rule_check(client, cache, coder, rid, v, pool_e, m):
             + "\n".join(passages) + "\n\n# The coder's labels\n\n"
             + "\n".join(f"- {LABEL[c]}: {lab[c] or 'not answered'}" for c in CRITS)
             + f"\n- sample size: {v.get('t1_n')}\n- note: {v.get('review_notes') or '(none)'}\n")
-    ans, err, usage = call(client, RULE_PROMPT + criteria_text(), user, RULE_SCHEMA, max_tokens=4000)
+    system = RULE_PROMPT.format(tags="; ".join(f"`{t}` = {d}" for t, (_, d) in TAGS.items())) + criteria_text() + RULES
+    ans, err, usage = call(client, system, user, RULE_SCHEMA, max_tokens=6000)
     if ans is None:
         return None
+    ans["situations"] = [t for t in ans.get("situations") or [] if t in TAGS]
     cache[key] = {"key": key, "coder": coder, "record_id": rid, "answer": ans, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     with _LOCK, CACHE.open("a") as f:
         f.write(json.dumps(cache[key], ensure_ascii=False) + "\n")
     return ans
 
 
+def threshold_flags(coder, rid, v, r):
+    """R3 applied in code to an included paper whose unit is a team or a company."""
+    lab = labels_of(v)
+    if verdict(lab) != "include" or not r:
+        return []
+    u = r.get("unit") or {}
+    out = []
+    if u.get("kind") == "team":
+        n = u.get("n_people_lower")
+        if n is not None and n < 200:
+            out.append((coder, rid, "rule", "threshold_team", "t1_n", f"R3a: a team unit with about {n} people (fewer than 200); coder n = {v.get('t1_n')}"))
+        elif n is None:
+            out.append((coder, rid, "rule", "threshold_unknown", "t1_n", f"R3a: a team unit, number of people not stated; coder n = {v.get('t1_n')}"))
+    if u.get("kind") == "firm":
+        k = u.get("n_units")
+        if k is not None and k < 20:
+            out.append((coder, rid, "rule", "threshold_firm", "t1_n", f"R3b: {k} companies (fewer than 20); coder n = {v.get('t1_n')}"))
+        elif k is None:
+            out.append((coder, rid, "rule", "threshold_unknown", "t1_n", f"R3b: a company unit, number of companies not stated; coder n = {v.get('t1_n')}"))
+    return out
+
+
 # ------------------------------------------------------------------ page
 
 CSS = """
 body{font:15px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;padding:0 18px 60px;color:#1d1d1b;background:#fbfaf7}
-main{max-width:1100px;margin:0 auto}h1{font-size:1.4rem;margin:22px 0 4px}h2{font-size:1.15rem;border-bottom:1px solid #ddd;padding-bottom:4px;margin:30px 0 10px}
-h3{font-size:1rem;margin:18px 0 6px}.mut{color:#6b6a66}.small{font-size:13px}table{border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:4px 8px;border-bottom:1px solid #e4e1da;vertical-align:top}
-.card{background:#fff;border:1px solid #e2dfd7;border-radius:8px;padding:12px 14px;margin:10px 0}.card h4{margin:0 0 4px;font-size:1rem}
-.lab{display:inline-block;padding:1px 7px;border-radius:9px;font-size:12px;border:1px solid #ccc;margin-right:4px}.true{color:#2d7d46;border-color:#2d7d46}.false{color:#b23a3a;border-color:#b23a3a}.na{color:#999}
-.flag{color:#b7791f}.bad{color:#b23a3a}.q{font-size:13px;color:#444;margin:2px 0 2px 12px}.abs{font-size:13px;color:#333}
-details summary{cursor:pointer}.tabs a{margin-right:14px}
+main{max-width:1120px;margin:0 auto}h1{font-size:1.4rem;margin:22px 0 4px}h2{font-size:1.2rem;border-bottom:1px solid #ddd;padding-bottom:4px;margin:34px 0 10px}
+h3{font-size:1.02rem;margin:20px 0 6px}h4{margin:0 0 4px;font-size:1rem}.mut{color:#6b6a66}.small{font-size:13px}
+table{border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:4px 8px;border-bottom:1px solid #e4e1da;vertical-align:top}
+.card{background:#fff;border:1px solid #e2dfd7;border-radius:8px;padding:12px 14px;margin:10px 0}
+.lab{display:inline-block;padding:1px 7px;border-radius:9px;font-size:12px;border:1px solid #ccc;margin-right:4px;background:#fff}.true{color:#2d7d46;border-color:#2d7d46}.false{color:#b23a3a;border-color:#b23a3a}.na{color:#999}
+.tag{display:inline-block;padding:0 6px;border-radius:6px;font-size:12px;background:#eee9df;margin-right:4px}.flag{color:#b7791f}.bad{color:#b23a3a}
+.q{font-size:13px;color:#444;margin:2px 0 2px 12px}.abs{font-size:13px;color:#333}details summary{cursor:pointer}.nav a{margin-right:14px}
 """
+
+
+def esc(x):
+    return html.escape("" if x is None else str(x))
 
 
 def lab_html(lab):
@@ -231,82 +288,151 @@ def model_html(m):
         return '<span class="mut">no model reading</span>'
     parts = []
     for c in CRITS:
-        parts.append(f'<div><b>{SHORT[c]}</b> p = {m["judge"][c]:.2f} <span class="mut small">{html.escape(m["reasons_extractor"].get(c, ""))}</span>')
+        parts.append(f'<div><b>{SHORT[c]}</b> p = {m["judge"][c]:.2f} <span class="mut small">{esc(m["reasons_extractor"].get(c, ""))}</span>')
         for e in (m.get("evidence") or {}).get(c, [])[:3]:
-            parts.append(f'<div class="q">p. {e["page"]}: “{html.escape(e["quote"][:300])}”</div>')
+            parts.append(f'<div class="q">p. {e["page"]}: “{esc(e["quote"][:300])}”</div>')
         parts.append("</div>")
     return "".join(parts)
 
 
-def build_page(by_coder, sample, models, pool, flags, pairs, rules, counts):
-    def esc(x):
-        return html.escape(str(x))
+def paper_head(rid, pool, models, rules_for_rid):
+    e = pool.get(rid) or {}
+    link = f"https://doi.org/{e['doi']}" if e.get("doi") else (e.get("url") or "")
+    tags = sorted({t for r in rules_for_rid for t in r.get("situations") or []})
+    m = models.get(rid)
+    return (f"<h4>{esc(e.get('title') or rid)} <a class='small' href='{esc(link)}'>link</a></h4>"
+            f"<div class='small mut'>{rid} · model: {('include' if m and all(m['judge'][c] >= 0.5 for c in CRITS) else 'exclude') if m else '?'}"
+            + (" · " + " ".join(f"<span class='tag'>{t}</span>" for t in tags) if tags else "") + "</div>")
+
+
+def coder_line(coder, g, r=None):
+    v = g["values"]
+    lab = labels_of(v)
+    s = f"<div><b>{coder}</b> ({verdict(lab)}, {g['status'] or 'unverified'}): {lab_html(lab)} n = {esc(v.get('t1_n'))}"
+    if v.get("review_notes"):
+        s += f"<div class='small'>note: {esc(v['review_notes'])}</div>"
+    if v.get("flagged_because"):
+        s += f"<div class='small mut'>flagged because: {esc(v['flagged_because'])}</div>"
+    if r:
+        nos = [(c, r[c]) for c in CRITS if r[c]["consistent"] == "no"]
+        for c, x in nos:
+            s += f"<div class='small flag'>{SHORT[c]}: {esc(x['reason'])} <span class='mut'>[{esc(x['rule'][:140])}]</span></div>"
+        if r.get("note_contradicts_label"):
+            s += f"<div class='small flag'>note vs labels: {esc(r.get('note_comment', ''))}</div>"
+    return s + "</div>"
+
+
+def paper_card(rid, coders_here, by_coder, rules, pool, models):
+    rs = [rules[(c, rid)] for c in coders_here if (c, rid) in rules]
+    e = pool.get(rid) or {}
+    body = [paper_head(rid, pool, models, rs)]
+    for c in coders_here:
+        body.append(coder_line(c, by_coder[c][rid], rules.get((c, rid))))
+    body.append(f"<details><summary>abstract</summary><div class='abs'>{esc(e.get('abstract') or '')}</div></details>")
+    body.append(f"<details><summary>the model's reading</summary>{model_html(models.get(rid))}</details>")
+    return "<div class='card'>" + "".join(body) + "</div>"
+
+
+def build_page(by_coder, sample, models, pool, rules, todo_rows, flags, counts):
     out = [f"<!doctype html><html><head><meta charset='utf-8'><title>Calibration review</title><style>{CSS}</style></head><body><main>",
-           "<h1>Full-text calibration — review of the coders' labels</h1>",
-           f"<div class='mut'>{time.strftime('%Y-%m-%d')} · exports in search/fulltext/metalens/exports/ · model reading: fulltext_scores.jsonl</div>",
-           "<p class='tabs'><a href='#pairs'>Coders disagree</a><a href='#coders'>Per coder</a><a href='#rules'>Against the criteria</a></p>",
-           "<h2>Progress</h2><table><tr><th>coder</th><th>papers</th><th>labelled</th><th>verified / flagged</th><th>include / exclude</th><th>agrees with the model (cells)</th></tr>"]
-    for coder, c in counts.items():
-        out.append(f"<tr><td>{coder}</td><td>{c['papers']}</td><td>{c['labelled']}</td><td>{c['verified']} / {c['flagged']}</td><td>{c['include']} / {c['exclude']}</td><td>{c['agree']} / {c['cells']}</td></tr>")
+           "<h1>Full-text calibration — the coders' labels against the criteria, the rules and each other</h1>",
+           f"<div class='mut'>{time.strftime('%Y-%m-%d')} · exports in search/fulltext/metalens/exports/ · situations, rule checks and units are a model's reading of the abstract and the quoted passages (not the full paper): potential, for a human to decide</div>",
+           "<p class='nav'><a href='#todo'>Still missing</a><a href='#rules'>(a) Against the rules</a><a href='#within'>(b) Within a coder</a><a href='#across'>(c) Across coders</a><a href='#model'>Model disagreements</a></p>",
+           "<h2 id='todo'>Progress and what is still missing</h2><table><tr><th>coder</th><th>assigned</th><th>in dataset</th><th>labelled</th><th>verified / flagged</th><th>include / exclude</th><th>missing</th></tr>"]
+    for coder in CODERS:
+        c = counts.get(coder, {})
+        miss = [t for t in todo_rows if t["coder"] == coder]
+        out.append(f"<tr><td>{coder}</td><td>{c.get('assigned', 0)}</td><td>{c.get('papers', 0)}</td><td>{c.get('labelled', 0)}</td><td>{c.get('verified', 0)} / {c.get('flagged', 0)}</td>"
+                   f"<td>{c.get('include', 0)} / {c.get('exclude', 0)}</td><td>{len(miss)}: " + ", ".join(f"{k} {n}" for k, n in Counter(t['what'] for t in miss).most_common()) + "</td></tr>")
     out.append("</table>")
-    # pairs
-    out.append(f"<h2 id='pairs'>Papers the two coders disagree on ({len(pairs)})</h2>")
-    if not pairs:
-        out.append("<p class='mut'>none yet (double-coded papers labelled by both)</p>")
-    for p in pairs:
-        rid, e, m = p["record_id"], pool.get(p["record_id"]) or {}, models.get(p["record_id"])
-        link = f"https://doi.org/{e['doi']}" if e.get("doi") else (e.get("url") or "")
-        va, vb = by_coder[p["a"]][rid]["values"], by_coder[p["b"]][rid]["values"]
-        out.append(f"<div class='card'><h4>{esc(e.get('title') or rid)} <a class='small' href='{esc(link)}'>link</a></h4>"
-                   f"<div class='small mut'>{rid} · differ on: {', '.join(SHORT[c] for c in p['diff']) or 'the verdict only'} · model: {model_verdict(m) if m else '?'}</div>"
-                   f"<div><b>{p['a']}</b> ({p['va']}): {lab_html(p['la'])} n = {esc(va.get('t1_n'))}<div class='small'>{esc(va.get('review_notes') or '')}</div></div>"
-                   f"<div><b>{p['b']}</b> ({p['vb']}): {lab_html(p['lb'])} n = {esc(vb.get('t1_n'))}<div class='small'>{esc(vb.get('review_notes') or '')}</div></div>"
-                   f"<details><summary>abstract</summary><div class='abs'>{esc(e.get('abstract') or '')}</div></details>"
-                   f"<details><summary>the model's reading</summary>{model_html(m)}</details>")
-        for coder in (p["a"], p["b"]):
+    for coder in CODERS:
+        miss = [t for t in todo_rows if t["coder"] == coder]
+        if not miss:
+            continue
+        out.append(f"<details open><summary><b>{coder}</b>: {len(miss)} to do</summary><table><tr><th>record</th><th>role</th><th>what</th><th>title</th><th>detail</th></tr>")
+        for t in miss:
+            out.append(f"<tr><td class='small'>{t['record_id']}</td><td class='small'>{t['role']}</td><td class='small'>{t['what'].replace('_', ' ')}</td><td class='small'>{esc((pool.get(t['record_id']) or {}).get('title', '')[:70])}</td><td class='small'>{esc(t['detail'])}</td></tr>")
+        out.append("</table></details>")
+
+    # (a) rule violations, per coder, grouped by the rule cited
+    out.append("<h2 id='rules'>(a) Labels that go against the criteria or the agreed rules</h2>")
+    out.append("<p class='small mut'>R1 before/after counts · R2 AI versus other forms of AI counts, AI versus the same AI plus training does not · R3 team units need 200 people, company units 20 companies · R4 a scored test counts when it measures the quality of the work. Everything else is the criteria text.</p>")
+    for coder in CODERS:
+        items = [f for f in flags if f[0] == coder and f[2] == "rule"]
+        out.append(f"<h3>{coder}: {len(items)} flags on {len({f[1] for f in items})} papers</h3>")
+        groups = defaultdict(list)
+        for f in items:
+            key = f[3] if f[3].startswith("threshold") else (re.search(r"\bR[1-4]\b", f[5]) or [None])[0] or f"criterion: {SHORT.get(f[4], f[4])}"
+            groups[key].append(f)
+        for key, fs in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+            out.append(f"<details open><summary><b>{esc(key)}</b> ({len(fs)})</summary>")
+            for rid in dict.fromkeys(f[1] for f in fs):
+                out.append(paper_card(rid, [coder], by_coder, rules, pool, models))
+            out.append("</details>")
+
+    # (b) within a coder: the same situation labelled both ways
+    out.append("<h2 id='within'>(b) Within one coder: the same situation labelled both ways</h2>")
+    out.append("<p class='small mut'>For each situation the model tagged, the coder's answers on the criterion it bears on. A split is not necessarily wrong (the papers differ in other respects) but is where a coder's own rule may have drifted.</p>")
+    for coder in CODERS:
+        rows = by_coder.get(coder, {})
+        by_tag = defaultdict(list)
+        for rid, g in rows.items():
             r = rules.get((coder, rid))
-            if r:
-                nos = [(c, r[c]) for c in CRITS if r[c]["consistent"] == "no"]
-                if nos or r.get("note_contradicts_label"):
-                    out.append(f"<div class='small flag'>rule check, {coder}: " + "; ".join(f"{SHORT[c]} — {esc(x['reason'])} (rule: “{esc(x['rule'][:160])}”)" for c, x in nos)
-                               + (f"; note contradicts labels: {esc(r.get('note_comment', ''))}" if r.get("note_contradicts_label") else "") + "</div>")
-        out.append("</div>")
-    # per coder
-    out.append("<h2 id='coders'>Per coder</h2>")
-    for coder in sorted(by_coder):
-        fl = [f for f in flags if f[0] == coder]
-        out.append(f"<h3>{coder}</h3>")
-        kinds = Counter(f[3] for f in fl)
-        out.append("<div class='small mut'>" + ", ".join(f"{k}: {n}" for k, n in kinds.most_common()) + "</div>")
-        for kind in ("verdicts_split", "verified_incomplete", "unverified", "flag_without_note", "hedged_note", "n_missing", "n_differs", "differs_from_model"):
-            items = [f for f in fl if f[3] == kind]
-            if not items:
+            if not r:
                 continue
-            out.append(f"<details{' open' if kind in ('verdicts_split', 'verified_incomplete', 'n_differs') else ''}><summary>{kind.replace('_', ' ')} ({len(items)})</summary><table>")
-            for f in items:
-                e = pool.get(f[1]) or {}
-                out.append(f"<tr><td class='small'>{f[1]}</td><td class='small'>{esc((e.get('title') or '')[:90])}</td><td class='small'>{esc(f[5])}</td></tr>")
-            out.append("</table></details>")
-    # rules
-    nos_all = [(coder, rid, c, r[c]) for (coder, rid), r in rules.items() for c in CRITS if r[c]["consistent"] == "no"]
-    unc_all = [(coder, rid, c) for (coder, rid), r in rules.items() for c in CRITS if r[c]["consistent"] == "uncertain"]
-    notes_bad = [(coder, rid, r.get("note_comment", "")) for (coder, rid), r in rules.items() if r.get("note_contradicts_label")]
-    out.append(f"<h2 id='rules'>Labels a reader of the criteria would question ({len(nos_all)} cells, {len(unc_all)} uncertain, {len(notes_bad)} notes)</h2>")
-    out.append("<p class='small mut'>A model pass over the criteria text, the abstract, the quoted passages and the coder's labels and note; it did not read the full paper. Potential only.</p>")
-    for coder in sorted(by_coder):
-        items = [x for x in nos_all if x[0] == coder]
-        out.append(f"<h3>{coder} ({len(items)})</h3>")
-        for _, rid, c, x in items:
-            e = pool.get(rid) or {}
-            lab = labels_of(by_coder[coder][rid]["values"])
-            out.append(f"<div class='card'><h4>{esc(e.get('title') or rid)}</h4><div class='small mut'>{rid} · {lab_html(lab)}</div>"
-                       f"<div><b>{SHORT[c]}</b>: {esc(x['reason'])}</div><div class='small mut'>rule: “{esc(x['rule'])}”</div>"
-                       f"<div class='small'>note: {esc(by_coder[coder][rid]['values'].get('review_notes') or '(none)')}</div>"
-                       f"<details><summary>the model's reading</summary>{model_html(models.get(rid))}</details></div>")
-        for _, rid, comment in [x for x in notes_bad if x[0] == coder]:
-            e = pool.get(rid) or {}
-            out.append(f"<div class='card'><h4>{esc(e.get('title') or rid)}</h4><div class='small mut'>{rid}</div><div class='flag'>note vs labels: {esc(comment)}</div>"
-                       f"<div class='small'>note: {esc(by_coder[coder][rid]['values'].get('review_notes') or '')}</div></div>")
+            lab = labels_of(g["values"])
+            for t in r.get("situations") or []:
+                crit = TAGS[t][0]
+                if lab[crit]:
+                    by_tag[t].append((rid, lab[crit]))
+        splits = {t: v for t, v in by_tag.items() if len({x[1] for x in v}) > 1}
+        out.append(f"<h3>{coder}: {len(splits)} split situations</h3>")
+        if by_tag:
+            out.append("<table><tr><th>situation</th><th>criterion</th><th>true</th><th>false</th></tr>")
+            for t, v in sorted(by_tag.items(), key=lambda kv: -len(kv[1])):
+                out.append(f"<tr><td><span class='tag'>{t}</span> <span class='small mut'>{esc(TAGS[t][1])}</span></td><td>{SHORT[TAGS[t][0]]}</td>"
+                           f"<td>{sum(1 for x in v if x[1] == 'true')}</td><td>{sum(1 for x in v if x[1] == 'false')}</td></tr>")
+            out.append("</table>")
+        for t, v in sorted(splits.items(), key=lambda kv: -len(kv[1])):
+            out.append(f"<details><summary><span class='tag'>{t}</span> {SHORT[TAGS[t][0]]}: {sum(1 for x in v if x[1] == 'true')} true, {sum(1 for x in v if x[1] == 'false')} false</summary>")
+            for rid, val in sorted(v, key=lambda x: x[1]):
+                out.append(paper_card(rid, [coder], by_coder, rules, pool, models))
+            out.append("</details>")
+
+    # (c) across coders
+    pairs = [f for f in flags if f[2] == "pair"]
+    out.append(f"<h2 id='across'>(c) Across coders</h2><h3>Double-coded papers the two coders decided differently ({len(pairs)})</h3>")
+    for f in pairs:
+        rid = f[1]
+        out.append(paper_card(rid, [c for c in f[0].split("+")], by_coder, rules, pool, models))
+    out.append("<h3>How the coders split on the same situation</h3><p class='small mut'>All labelled papers, by situation: each coder's true / false on the criterion the situation bears on. Differences between the columns are the readings to settle.</p>")
+    by_tag_coder = defaultdict(lambda: defaultdict(Counter))
+    for (coder, rid), r in rules.items():
+        lab = labels_of(by_coder[coder][rid]["values"])
+        for t in r.get("situations") or []:
+            crit = TAGS[t][0]
+            if lab[crit]:
+                by_tag_coder[t][coder][lab[crit]] += 1
+    out.append("<table><tr><th>situation</th><th>criterion</th>" + "".join(f"<th>{c} true / false</th>" for c in CODERS) + "</tr>")
+    for t, per in sorted(by_tag_coder.items(), key=lambda kv: -sum(sum(c.values()) for c in kv[1].values())):
+        out.append(f"<tr><td><span class='tag'>{t}</span> <span class='small mut'>{esc(TAGS[t][1])}</span></td><td>{SHORT[TAGS[t][0]]}</td>"
+                   + "".join(f"<td>{per[c]['true']} / {per[c]['false']}</td>" for c in CODERS) + "</tr>")
+    out.append("</table>")
+    for t, per in sorted(by_tag_coder.items(), key=lambda kv: -sum(sum(c.values()) for c in kv[1].values())):
+        papers = [(coder, rid) for (coder, rid), r in rules.items() if t in (r.get("situations") or []) and labels_of(by_coder[coder][rid]["values"])[TAGS[t][0]]]
+        out.append(f"<details><summary><span class='tag'>{t}</span> {len(papers)} labelled papers</summary>")
+        for coder, rid in sorted(papers, key=lambda x: (labels_of(by_coder[x[0]][x[1]]["values"])[TAGS[t][0]], x[0])):
+            out.append(paper_card(rid, [coder], by_coder, rules, pool, models))
+        out.append("</details>")
+
+    # model disagreements, collapsed
+    out.append("<h2 id='model'>Where a coder's call differs from the model's</h2>")
+    for coder in CODERS:
+        items = [f for f in flags if f[0] == coder and f[3] == "differs_from_model"]
+        out.append(f"<details><summary>{coder}: {len(items)} cells</summary><table>")
+        for f in items:
+            out.append(f"<tr><td class='small'>{f[1]}</td><td class='small'>{esc((pool.get(f[1]) or {}).get('title', '')[:80])}</td><td class='small'>{esc(f[5])}</td></tr>")
+        out.append("</table></details>")
     out.append("</main></body></html>")
     return "\n".join(out)
 
@@ -324,34 +450,50 @@ def main() -> int:
     for (coder, rid), g in got.items():
         by_coder[coder][rid] = g
     models, pool = model_readings(), load_pool()
-    flags, counts = [], {}
-    for coder, rows in sorted(by_coder.items()):
-        fl, _ = coder_flags(coder, rows, models)
-        flags += fl
+    counts, flags = {}, []
+    for coder in CODERS:
+        rows = by_coder.get(coder, {})
         labs = {rid: labels_of(g["values"]) for rid, g in rows.items()}
-        cells = [(labs[rid][c], model_call(models[rid], c)) for rid in rows if rid in models for c in CRITS if labs[rid][c]]
-        counts[coder] = {"papers": len(rows), "labelled": sum(labelled(l) for l in labs.values()),
+        counts[coder] = {"assigned": sum(1 for a_ in sample.values() if coder in (a_["primary"], a_["second"])),
+                         "papers": len(rows), "labelled": sum(labelled(l) for l in labs.values()),
                          "verified": sum(1 for g in rows.values() if g["status"] == "verified"),
                          "flagged": sum(1 for g in rows.values() if g["status"] == "flagged"),
                          "include": sum(verdict(l) == "include" for l in labs.values()),
-                         "exclude": sum(verdict(l) == "exclude" for l in labs.values()),
-                         "agree": sum(x == y for x, y in cells), "cells": len(cells)}
-    pairs = pair_flags(by_coder, sample)
-    for p in pairs:
-        flags.append((f"{p['a']}+{p['b']}", p["record_id"], "pair", "coders_differ", ",".join(p["diff"]),
-                      f"{p['a']} {p['va']} vs {p['b']} {p['vb']}; differ on {', '.join(SHORT[c] for c in p['diff']) or 'verdict'}"))
+                         "exclude": sum(verdict(l) == "exclude" for l in labs.values())}
+        for rid, g in rows.items():
+            v, lab, m = g["values"], labs[rid], models.get(rid)
+            note = (v.get("review_notes") or "").strip()
+            if note and HEDGE.search(note):
+                flags.append((coder, rid, "coder", "hedged_note", "", f"note hedges: “{note[:160]}”"))
+            if m:
+                for c in CRITS:
+                    if lab[c] and lab[c] != model_call(m, c):
+                        flags.append((coder, rid, "coder", "differs_from_model", c,
+                                      f"{SHORT[c]}: coder {lab[c]}, model {m['judge'][c]:.2f} — {m['reasons_extractor'].get(c, '')[:200]}"))
+    todo_rows = todo(by_coder, sample)
+    # pairs
+    for rid, s in sample.items():
+        a_, b_ = s["primary"], s["second"]
+        if not b_ or rid not in by_coder.get(a_, {}) or rid not in by_coder.get(b_, {}):
+            continue
+        la, lb = labels_of(by_coder[a_][rid]["values"]), labels_of(by_coder[b_][rid]["values"])
+        if labelled(la) and labelled(lb):
+            diff = [c for c in CRITS if la[c] and lb[c] and la[c] != lb[c]]
+            if diff or verdict(la) != verdict(lb):
+                flags.append((f"{a_}+{b_}", rid, "pair", "coders_differ", ",".join(diff),
+                              f"{a_} {verdict(la)} vs {b_} {verdict(lb)}; differ on {', '.join(SHORT[c] for c in diff) or 'the verdict'}"))
     rules = {}
     if not a.no_model:
         from ..extraction.llm import client as make_client
+        from concurrent.futures import ThreadPoolExecutor, as_completed
         cache = {}
         if CACHE.exists():
             for line in CACHE.open():
                 r = json.loads(line)
                 cache[r["key"]] = r
         client = make_client()
-        todo = [(coder, rid) for coder, rows in by_coder.items() for rid, g in rows.items() if labelled(labels_of(g["values"]))]
-        print(f"rule check: {len(todo)} labelled (coder, paper) pairs, about 3k input tokens each")
-        from concurrent.futures import ThreadPoolExecutor, as_completed
+        work_items = [(coder, rid) for coder in CODERS for rid, g in by_coder.get(coder, {}).items() if labelled(labels_of(g["values"]))]
+        print(f"rule check: {len(work_items)} labelled (coder, paper) pairs")
 
         def work(coder, rid):
             try:
@@ -360,29 +502,38 @@ def main() -> int:
                 print(f"   {coder} {rid}: {str(e)[:120]}", file=sys.stderr)
                 return coder, rid, None
         with ThreadPoolExecutor(max_workers=4) as ex:
-            for k, fut in enumerate(as_completed([ex.submit(work, c, r) for c, r in todo]), 1):
+            for k, fut in enumerate(as_completed([ex.submit(work, c, r) for c, r in work_items]), 1):
                 coder, rid, r = fut.result()
                 if r:
                     rules[(coder, rid)] = r
-                    for c in CRITS:
-                        if r[c]["consistent"] == "no":
-                            flags.append((coder, rid, "rule", "contradicts_criterion", c, f"{SHORT[c]}: {r[c]['reason']} [rule: {r[c]['rule'][:140]}]"))
-                    if r.get("note_contradicts_label"):
-                        flags.append((coder, rid, "rule", "note_contradicts_label", "", r.get("note_comment", "")))
                 if k % 25 == 0:
-                    print(f"   {k}/{len(todo)}")
+                    print(f"   {k}/{len(work_items)}")
+        for (coder, rid), r in rules.items():
+            v = by_coder[coder][rid]["values"]
+            for c in CRITS:
+                if r[c]["consistent"] == "no":
+                    flags.append((coder, rid, "rule", "contradicts", c, f"{SHORT[c]}: {r[c]['reason']} [{r[c]['rule'][:140]}]"))
+            if r.get("note_contradicts_label"):
+                flags.append((coder, rid, "rule", "note_contradicts_label", "", r.get("note_comment", "")))
+            flags += threshold_flags(coder, rid, v, r)
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
-    OUT_HTML.write_text(build_page(by_coder, sample, models, pool, flags, pairs, rules, counts), encoding="utf-8")
+    OUT_HTML.write_text(build_page(by_coder, sample, models, pool, rules, todo_rows, flags, counts), encoding="utf-8")
     with OUT_CSV.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["coder", "record_id", "kind", "flag", "criterion", "detail"])
         w.writerows(flags)
-    for coder, c in counts.items():
-        print(f"{coder}: {c['labelled']}/{c['papers']} labelled ({c['verified']} verified, {c['flagged']} flagged); "
-              f"include {c['include']}, exclude {c['exclude']}; agrees with the model on {c['agree']}/{c['cells']} cells")
-    kinds = Counter((f[2], f[3]) for f in flags)
-    print("flags:", ", ".join(f"{k[1]} {n}" for k, n in kinds.most_common()))
-    print(f"-> {OUT_HTML.relative_to(ROOT)} and {OUT_CSV.relative_to(ROOT)}")
+    with OUT_TODO.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["coder", "record_id", "role", "what", "title", "detail"])
+        w.writeheader()
+        for t in todo_rows:
+            w.writerow({**t, "title": (pool.get(t["record_id"]) or {}).get("title", "")})
+    for coder in CODERS:
+        c = counts[coder]
+        miss = Counter(t["what"] for t in todo_rows if t["coder"] == coder)
+        print(f"{coder}: {c['labelled']}/{c['assigned']} assigned papers labelled ({c['papers']} in the dataset; {c['verified']} verified, {c['flagged']} flagged); "
+              f"include {c['include']}, exclude {c['exclude']}; missing: {dict(miss) or 'none'}")
+    print("flags:", ", ".join(f"{k[1]} {n}" for k, n in Counter((f[2], f[3]) for f in flags).most_common()))
+    print(f"-> {OUT_HTML.relative_to(ROOT)}, {OUT_CSV.relative_to(ROOT)}, {OUT_TODO.relative_to(ROOT)}")
     return 0
 
 
