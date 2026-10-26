@@ -13,7 +13,7 @@ the shape collect_labels.py reads. The pages are written without <html>/<head>/<
 publish step adds them.
 
 --collect turns the documents pulled from a page's store (one JSON file per record, as the
-Artifact tool saves them) into labels_<coder>_<date>.json in search/screening/labelling/exports/,
+Artifact tool saves them) into labels_<coder>_<date>.json in screening/abstract/labelling/exports/,
 where collect_labels.py picks it up like any other export.
 """
 
@@ -29,6 +29,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import ABSTRACT_T3, CRITERIA_FILE  # noqa: E402
 from .common import CRITERIA, SCREEN, load_pool, read_csv  # noqa: E402
 from .label_ui import TIER_LABEL  # noqa: E402
 from .metalens_preset import HELP  # noqa: E402
@@ -484,8 +485,8 @@ def main() -> int:
             ap.error("--collect needs --coder")
         return collect(a.collect, a.coder, a.tier)
     pool = load_pool()
-    protocol = (SCREEN / "criteria.md").read_text(encoding="utf-8")
-    out = SCREEN / "labelling" / f"batch{a.batch}"
+    protocol = (CRITERIA_FILE).read_text(encoding="utf-8")
+    out = (ABSTRACT_T3 if a.tier == "T3" and a.batch >= 2 else SCREEN) / "labelling" / f"batch{a.batch}"
     out.mkdir(parents=True, exist_ok=True)
     for coder in a.coders.split(","):
         recs = records_for(coder, a.batch, a.tier, pool, a.seed)

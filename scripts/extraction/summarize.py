@@ -4,10 +4,10 @@ statement per finding, each with a verified quote and the result row it rests on
 
     python3 -m scripts.extraction.summarize [--ids FILE] [--workers 4] [--yes]
 
-Reads search/extraction/model/<rid>.json (extract.py) and the paper's text, calls the model
+Reads labeling/model/<rid>.json (extract.py) and the paper's text, calls the model
 with schema.SUMMARY_PROMPT (cached in the same store as the extraction, key summary:1), checks
 every quote against the PDF text and every result_ref against the record, and writes
-search/extraction/summaries/<rid>.json. A statement whose quote is not found, or whose
+labeling/summaries/<rid>.json. A statement whose quote is not found, or whose
 result_ref names no row, is an issue of the paper (checks.csv at merge time).
 """
 

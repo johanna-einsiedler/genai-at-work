@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """Collect the coders' exports and build the two sheets adjudicate.py compares.
 
-    python3 -m scripts.screening.collect_labels [--exports search/screening/labelling/exports]
+    python3 -m scripts.screening.collect_labels [--exports screening/abstract/labelling/exports]
 
 Reads every JSON or CSV export the labelling pages produced (any file name; the
 labeler comes from the content), keeps the newest change per (labeler, record),
 and writes:
 
-  search/screening/labels_long_raw.csv  one row per label, exactly as exported
-  search/screening/labels_long.csv      the same after the stop-at-first-false rule:
+  screening/abstract/labels_long_raw.csv  one row per label, exactly as exported
+  screening/abstract/labels_long.csv      the same after the stop-at-first-false rule:
                                         within a tier that holds a false, every other
                                         criterion is blanked (NA). The coders were told
                                         to stop at the first unmet criterion; this copy
                                         makes the labelling consistent with that rule.
-  search/screening/labels_A.csv         coder_a's labels per record (labels_assignment.csv),
-  search/screening/labels_B.csv         coder_b's; from the rule-applied copy
+  screening/abstract/labels_A.csv         coder_a's labels per record (labels_assignment.csv),
+  screening/abstract/labels_B.csv         coder_b's; from the rule-applied copy
 
 A record counts as labelled when every tier that retrieved it is labelled: all
 criteria filled, or at least one false. (The labelling page stamps `labelled_at`

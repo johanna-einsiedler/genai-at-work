@@ -15,15 +15,18 @@ Idempotent: a workspace whose paper.txt already exists is skipped unless --force
 """
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
 from pypdf import PdfReader
 
-ROOT = Path(__file__).resolve().parent.parent
-PDF_DIR = ROOT / "initial_set"
-WS_DIR = ROOT / "workspaces"
-RUBRIC = ROOT / "Classification_Rubric.md"
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.paths import INITIAL_SET, LABELING_ARCHIVE, ROOT  # noqa: E402
+PDF_DIR = INITIAL_SET
+WS_DIR = LABELING_ARCHIVE / "workspaces"
+RUBRIC = LABELING_ARCHIVE / "Classification_Rubric.md"
 
 # slug -> (pdf stem, short human title)
 PAPERS = {
@@ -359,7 +362,7 @@ def main() -> int:
         ws = WS_DIR / slug
         ws.mkdir(exist_ok=True)
 
-        relink(ws / "paper.pdf", Path("../..") / "initial_set" / pdf.name)
+        relink(ws / "paper.pdf", Path(os.path.relpath(INITIAL_SET / pdf.name, ws)))
         relink(ws / "rubric.md", Path("../..") / RUBRIC.name)
 
         txt = ws / "paper.txt"

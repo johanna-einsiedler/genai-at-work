@@ -25,12 +25,16 @@ import json
 import math
 import os
 import sys
+import sys
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
+    __package__ = "scripts.screening"
 # Mock runs point this at a scratch directory so the real sheets are never touched.
-SCREEN = Path(os.environ.get("SCREENING_DIR") or ROOT / "search" / "screening")
+from ..paths import ABSTRACT as SCREEN, ABSTRACTS, CRITERIA as CRITERIA_FILE, PDFS, FULLTEXT_T1  # noqa: E402,F401
 
 TIERS = ["T1", "T2", "T3"]
 CRITERIA = {
@@ -230,9 +234,9 @@ def write_jsonl(path, rows):
 
 def load_pool(path=None):
     """The merged pool (pool.jsonl), or the T1 pool wrapped in the merged shape."""
-    p = Path(path) if path else SCREEN / "pool.jsonl"
+    p = Path(path) if path else ABSTRACTS / "pool.jsonl"
     if not p.exists() and not path:
-        p = SCREEN / "T1_pool.jsonl"
+        p = ABSTRACTS / "T1_pool.jsonl"
     out = {}
     for e in read_jsonl(p):
         if "retrieved_by" not in e:                 # a single-tier pool file
@@ -319,7 +323,7 @@ if __name__ == "__main__":
     sys.exit(main())
 
 
-REJECTED = SCREEN.parent / "fulltext" / "rejected_pdfs.csv"
+REJECTED = PDFS / "rejected_pdfs.csv"
 
 
 def rejected_pdfs():

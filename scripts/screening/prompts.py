@@ -5,9 +5,9 @@
     python3 -m scripts.screening.prompts --list
     python3 -m scripts.screening.prompts --approve v3 --by "JE"   # a human read it in full
 
-A prompt file (search/screening/prompts/<version>.md) has three blocks:
+A prompt file (screening/abstract/prompts/<version>.md) has three blocks:
 
-    fixed      search/screening/criteria.md, verbatim. The human protocol. The
+    fixed      screening/criteria.md, verbatim. The human protocol. The
                tuning agent never touches it; load_prompt() refuses a version
                whose fixed block no longer matches criteria.md.
     guidance   clarifications and examples. The only block the prompt-tuning
@@ -33,9 +33,10 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import CRITERIA_FILE  # noqa: E402
 from .common import SCREEN, TIERS  # noqa: E402
 
-CRITERIA = SCREEN / "criteria.md"
+CRITERIA = CRITERIA_FILE
 PROMPTS = SCREEN / "prompts"
 LOG = PROMPTS / "versions.jsonl"
 

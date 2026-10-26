@@ -8,7 +8,7 @@ later ones — without reading a PDF.
 The call sees the field's definition and categories (the current ones) and the descriptive
 fields the category is derived from (taxonomy.py: derive_from), nothing else; it is cached by
 a hash of the field, the taxonomy schema and the texts, so an unchanged paper under an
-unchanged taxonomy costs nothing. Results go to search/extraction/relabel/<rid>.json; merge.py
+unchanged taxonomy costs nothing. Results go to labeling/relabel/<rid>.json; merge.py
 uses a relabelled value for a paper whose final record is the model's, and lists the cases
 where it differs from a coder's value instead of overwriting the coder.
 """

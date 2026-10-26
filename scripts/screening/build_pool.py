@@ -10,7 +10,7 @@ Steps:
   2. De-duplicate across sources: union-find on DOI, arXiv id (version
      stripped) and normalized title. Every source a paper came from is kept.
   3. Abstracts for records that have none, from (in order) the cached
-     backfill, publisher landing pages, and search/screening/manual_abstracts.csv
+     backfill, publisher landing pages, and screening/abstract/manual_abstracts.csv
      — the sheet a person fills for what no machine route reaches (SSRN blocks
      scripts with a 403; some records have no DOI).
      --backfill tries Crossref by DOI, then the DOI landing page's
@@ -24,7 +24,7 @@ Steps:
      hand) are set aside as not retrievable (pool_no_abstract.jsonl) instead
      of being screened from the title alone.
   5. Records published in a journal on the predatory-journal list
-     (search/screening/predatory_journals.csv; its origin and retrieval date
+     (screening/abstract/predatory_journals.csv; its origin and retrieval date
      are in predatory_journals.source.json) are kept and flagged: the field
      `predatory_list` carries the journal name as listed (None otherwise), for
      the sensitivity analysis that drops them. (Until 19 October 2026 they were
@@ -45,15 +45,15 @@ because the label sheets, the manual abstract sheet and the Zotero exports all
 refer to them.
 
 Writes:
-  search/screening/pool.jsonl                the merged pool (--variants), one line per paper
-  search/screening/pool_dropped.jsonl        papers dropped from every tier they were in
-  search/screening/pool_excluded.jsonl       empty since 19 Oct 2026 (listed journals are flagged, not removed)
-  search/screening/pool_no_abstract.jsonl    papers set aside as not retrievable (--drop-no-abstract)
-  search/screening/<tier>_pool.jsonl        per-tier view (flat schema), one line per unique paper
-  search/screening/<tier>_pool_dropped.jsonl flagged records that failed the
+  data/abstracts/pool.jsonl                the merged pool (--variants), one line per paper
+  data/abstracts/pool_dropped.jsonl        papers dropped from every tier they were in
+  data/abstracts/pool_excluded.jsonl       empty since 19 Oct 2026 (listed journals are flagged, not removed)
+  data/abstracts/pool_no_abstract.jsonl    papers set aside as not retrievable (--drop-no-abstract)
+  screening/abstract/<tier>_pool.jsonl        per-tier view (flat schema), one line per unique paper
+  screening/abstract/<tier>_pool_dropped.jsonl flagged records that failed the
                                              filter once their abstract was found
-  search/screening/<tier>_pool_excluded.jsonl empty, as above
-  search/screening/manual_abstracts.csv     rows still needing an abstract
+  screening/abstract/<tier>_pool_excluded.jsonl empty, as above
+  screening/abstract/manual_abstracts.csv     rows still needing an abstract
 """
 
 import argparse
@@ -83,8 +83,9 @@ from ..search.render import load_blocks, variant_groups  # noqa: E402
 from ..search.sources.base import USER_AGENT, with_contact  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS = ROOT / "search" / "results"
-OUT = ROOT / "search" / "screening"
+from ..paths import ABSTRACT, ABSTRACTS, SEARCH_RESULTS  # noqa: E402
+RESULTS = SEARCH_RESULTS
+OUT = ABSTRACTS
 BACKFILL = OUT / "abstract_backfill.json"
 MANUAL = OUT / "manual_abstracts.csv"
 PREDATORY = OUT / "predatory_journals.csv"
@@ -554,7 +555,7 @@ def main() -> int:
     changed = [e["record_id"] for e in kept
                if prior_abstract.get(e["record_id"]) and e.get("abstract")
                and jaccard(tokens(prior_abstract[e["record_id"]]), tokens(e["abstract"])) < RESCREEN_BELOW]
-    (OUT / "rescreen.csv").write_text("record_id\n" + "".join(r + "\n" for r in sorted(changed)))
+    (ABSTRACT / "rescreen.csv").write_text("record_id\n" + "".join(r + "\n" for r in sorted(changed)))
 
     # 6. not retrievable: no abstract after every route; set aside, not screened from the title
     unretrievable = []

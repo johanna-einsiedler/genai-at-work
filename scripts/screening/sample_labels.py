@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Draw the human-labelled sample and write the two labellers' sheets.
 
-    python3 -m scripts.screening.sample_labels [--design search/screening/sample_design.json]
+    python3 -m scripts.screening.sample_labels [--design screening/abstract/sample_design.json]
 
 Relevant papers are a minority of the pool, so a simple random sample of 200
 would hold too few includes to tune on or to measure how many the screener
-loses. Records are therefore drawn from strata (search/screening/sample_design.json
+loses. Records are therefore drawn from strata (screening/abstract/sample_design.json
 names them and gives each its allocation; the rules are defined below), and each
 record carries a weight (pool share / sample share of its stratum) that turns
 sample metrics back into pool-level estimates.

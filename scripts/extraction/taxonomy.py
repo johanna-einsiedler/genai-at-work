@@ -8,13 +8,13 @@ preset, the codebook, the checks, the merge and the manuscript table, so they ca
 
 The sheet (variable_taxonomy.xlsx, tab "taxonomy", exported by Google Sheets as
 "variable_taxonomy - taxonomy.csv") is version 1 of the taxonomy and is copied to
-search/extraction/taxonomy/base.csv; category definitions and classification notes come from
+labeling/taxonomy/base.csv; category definitions and classification notes come from
 it. Variables the sheet does not have yet (the task identity, the arms, the result rows, the
 design and contrast types, the summary) are defined here, in VARIABLES, with the same shape.
 
 The taxonomy is living. Open-vocabulary fields (OPEN) take the paper's own term when no
 category fits; taxonomy_update.py collects those terms per batch and, once the user accepts a
-proposal file, appends to search/extraction/taxonomy/amendments.jsonl. The effective taxonomy is
+proposal file, appends to labeling/taxonomy/amendments.jsonl. The effective taxonomy is
 base + amendments; every category records the batch that added it (`since`, "v1" for the
 sheet); schema_hash() covers both files, so a prompt or preset built from an older taxonomy is
 recognisable.
@@ -37,8 +37,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.extraction"
 
-ROOT = Path(__file__).resolve().parents[2]
-EXTRACTION = ROOT / "search" / "extraction"
+from ..paths import LABELING as EXTRACTION, ROOT  # noqa: E402
 TAX = EXTRACTION / "taxonomy"
 BASE = TAX / "base.csv"
 AMENDMENTS = TAX / "amendments.jsonl"

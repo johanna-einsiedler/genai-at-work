@@ -13,7 +13,7 @@ abstract_page. Confidence is rated per group with a level and a note.
 
 prompt_hash() covers the system prompt, the schemas and the model; extract.py refuses to run
 until the current hash has been logged with --write, so that every run is traceable to a
-prompt version in search/extraction/prompts/versions.jsonl.
+prompt version in labeling/prompts/versions.jsonl.
 """
 
 import argparse

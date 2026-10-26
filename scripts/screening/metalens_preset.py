@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the Metalens preset for full-text screening from the review's own protocol.
 
-    python3 -m scripts.screening.metalens_preset [--guidance v3] [--out search/screening/metalens_preset]
+    python3 -m scripts.screening.metalens_preset [--guidance v3] [--out screening/abstract/metalens_preset]
 
 Metalens (the authors' review interface) runs a *preset* on each PDF: a format-2
 JSON declaration of the fields to extract, their evidence and confidence rules,
@@ -34,6 +34,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import CRITERIA_FILE  # noqa: E402
 from .common import CRITERIA, SCREEN, TIERS  # noqa: E402
 from .prompts import load_prompt  # noqa: E402
 
@@ -221,7 +222,7 @@ contradicts itself — those are the papers a human reads first.
 
 
 def build_prompt(guidance_version=None):
-    criteria = (SCREEN / "criteria.md").read_text(encoding="utf-8").strip()
+    criteria = (CRITERIA_FILE).read_text(encoding="utf-8").strip()
     text = PROMPT_HEAD + criteria + PROMPT_TAIL
     default = ""
     if guidance_version:
@@ -234,7 +235,7 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--guidance", help="prompt version whose Guidance block becomes the default "
                                        "(e.g. the abstract loop's best version)")
-    ap.add_argument("--out", default=str(ROOT / "search" / "screening" / "metalens_preset"))
+    ap.add_argument("--out", default=str(SCREEN / "metalens_preset"))
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

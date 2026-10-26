@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the final Work experiments (T1) abstract-screening data into results/abstract_screening_T1/.
+"""Export the final Work experiments (T1) abstract-screening data into screening/abstract/T1/.
 
     python3 -m scripts.screening.export_t1_abstract_results
 
@@ -17,7 +17,7 @@ The folder is self-contained: its compare.py reads only the files written here. 
   fulltext_resolutions.csv   records whose abstract label was unclear and that were read in
                              full, with the verdict (written by hand; this script only checks it)
 
-Nothing here is recomputed: the files are copies of search/screening/ data in one place.
+Nothing here is recomputed: the files are copies of screening/abstract/ data in one place.
 """
 
 import csv
@@ -30,12 +30,13 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import ABSTRACTS  # noqa: E402
 from .common import SCREEN, load_pool, read_csv, write_csv  # noqa: E402
 
-ROOT = SCREEN.parent.parent
-OUT = ROOT / "results" / "abstract_screening_T1"
+from ..paths import ABSTRACT_T1, ROOT  # noqa: E402
+OUT = ABSTRACT_T1
 STORE = SCREEN / "llm" / "8c17a4b271_gemini-3.1-pro-preview_default"   # prompt t1v0, Gemini 3.1 Pro
-ARCHIVE = ROOT / "archive" / "abstract_screening_T1"      # the audit sheets and pages, moved there when the stage closed
+ARCHIVE = ABSTRACT_T1 / "archive"      # the audit sheets and pages, moved there when the stage closed
 AUDIT_LABELS = ARCHIVE / "labelling_audit" / "exports" / "artifact" / "labels"
 C = ["t1_ai_treatment", "t1_work_outcome", "t1_per_person_team", "t1_design"]
 WAS = re.compile(r"was ai_treatment=(\S+) work_outcome=(\S+) per_person_team=(\S+) design=(\S+)")
@@ -47,11 +48,11 @@ def link_of(e):
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    pool = load_pool(SCREEN / "T1_pool.jsonl")
+    pool = load_pool(ABSTRACTS / "T1_pool.jsonl")
     sample = {r["record_id"]: r for r in read_csv(SCREEN / "labels_sample.csv")}
     batch1 = [r for r in sample.values() if r["stratum"] == "T1" and (r.get("batch") or "1") == "1"]
     dropped = {}
-    p = SCREEN / "T1_pool_dropped.jsonl"
+    p = ABSTRACTS / "T1_pool_dropped.jsonl"
     if p.exists():
         for line in p.open():
             e = json.loads(line)

@@ -5,23 +5,25 @@
 
 Writes two things:
 
-1. The preset `genai-work-fulltext-t1` (search/screening/metalens_preset/, format 2, version 2):
-   one card per paper; for each of the four T1 criteria, in this order, the call (true /
-   false), the model's reasoning, the supporting passages, the contradictory passages, and
-   a field recording why the reviewer changed the call (evidence_missing /
-   quote_unsupported); then the sample size, a notes field, and on a second tab the model's
-   score and the reason the paper was flagged. Install it as the other
+1. The preset `genai-work-fulltext-t1` (screening/abstract/metalens_preset/, format 2, version 5):
+   one card per paper, drawn as one row per T1 criterion (Metalens's "criteria" review layout):
+   the call (true / false) to make, and under it the verified quotes the model found for that
+   criterion — unlabelled, in a fixed random order, each opening the passage in the PDF. Then
+   the sample size and a notes field; the reason the paper was flagged folds under "More".
+   The coding is BLIND: nothing of the model's reading reaches the reviewer — no prefilled
+   call, no probability, no reasoning, no side on a quote. The model's calls, probabilities,
+   reasons and quote sides stay in screening/fulltext/T1/fulltext_scores.jsonl, joined to the
+   reviewed records by record id for the analysis. Install it as the other
    presets: copy the two files into Metalens's preset directory.
 
 2. One import file per scored paper, paired with its PDF by file name, under
-   search/fulltext/metalens/import/ (<record_id>.json + <record_id>.pdf). Drop the
-   files on Metalens's Import page and choose the preset under "Review as". Each
-   criterion is prefilled with the model's call (true when the judge's mean
-   probability is at least 0.5, false otherwise; there is no "unclear"); its confidence
+   screening/fulltext/T1/metalens/import/ (<record_id>.json + <record_id>.pdf). Drop the
+   files on Metalens's Import page and choose the preset under "Review as". No
+   criterion is prefilled (see above); each one's confidence
    is the judge's certainty (high when the probability is at least 0.9 or at most 0.1,
    medium at 0.7 / 0.3, low otherwise), with the probabilities, the extractor's reason
    and any quote that failed the check in the notes; every verified quote is an
-   evidence item on its criterion, labelled supporting or questioning.
+   evidence item on its criterion, without its side.
 
 The reviewer sets each criterion to their own judgement; Metalens keeps the model's
 value in the edit history, so the dataset export plus the activity feed give the
@@ -39,50 +41,31 @@ if __package__ in (None, ""):
     __package__ = "scripts.screening"
 
 from ..textnorm import norm  # noqa: E402
-from .common import load_pool  # noqa: E402
+from .common import SCREEN, load_pool  # noqa: E402
 from .fulltext_judge import CRITS, FOUND, FULLTEXT, PROMPT_FILE, load_text, write_prompt_file  # noqa: E402
 from .metalens_preset import HELP  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PRESET_ID = "genai-work-fulltext-t1"
-PRESET_DIR = ROOT / "search" / "screening" / "metalens_preset"
+from ..paths import PDF_DIR as PDF  # noqa: E402
+PRESET_DIR = FULLTEXT / "metalens_preset"
 IMPORT = FULLTEXT / "metalens" / "import"
-PDF = FULLTEXT / "pdf"
 TRI = ["true", "false"]          # no "unclear": a paper that does not report it does not meet it
-OVERTURN = ["none", "evidence_missing", "quote_unsupported"]
-SIDE = {"supporting": "supporting", "questioning": "contradictory", "sample size": "sample size"}
 
 
 def build_spec():
     fields = []
     for c in CRITS:
         label, help_ = HELP[c]
-        fields.append({"name": c, "type": "enum", "required": True, "label": label,
-                       "help": help_ + ". Prefilled with the model's call; set your own judgement from the paper. "
+        fields.append({"name": c, "type": "enum", "required": False, "label": label,
+                       "help": help_ + ". Not prefilled: decide from the paper and the quotes; the model's probability and reasoning appear once you have chosen. "
                                "When the paper does not report what the criterion needs, choose false and say so in "
                                "the notes.",
                        "options": TRI, "evidence": "value", "confidence": c})
-        fields.append({"name": f"{c}_reason", "type": "text", "label": f"{HELP[c][0]}: model's reasoning",
-                       "help": "the judge's and the reader's probability that the criterion is met, and the reader's "
-                               "reason; for information", "evidence": "none"})
-        fields.append({"name": f"{c}_support", "type": "text", "label": f"{HELP[c][0]}: supporting evidence",
-                       "help": "passages the model quoted for the criterion being met, verified against the PDF text, "
-                               "with their page; click a quote in the evidence list to see it in the paper", "evidence": "none"})
-        fields.append({"name": f"{c}_contra", "type": "text", "label": f"{HELP[c][0]}: contradictory evidence",
-                       "help": "passages the model quoted against the criterion being met, verified against the PDF "
-                               "text, with their page", "evidence": "none"})
-        fields.append({"name": f"{c}_overturn", "type": "enum", "label": f"{HELP[c][0]}: why changed",
-                       "help": "only when you change the model's call: evidence_missing when the paper has the "
-                               "deciding passage but the model did not quote it; quote_unsupported when a quoted "
-                               "passage does not support the model's call",
-                       "options": OVERTURN, "evidence": "none"})
     fields += [
         {"name": "t1_n", "type": "integer", "label": "Analytic sample (n)",
          "help": "human participants in the main analysis; -1 when the paper does not state it",
          "evidence": "value", "confidence": "n"},
-        {"name": "ft_score", "type": "string", "label": "Model score",
-         "help": "mean over five judge runs of the minimum over criteria of the probability that the "
-                 "criterion is met; for information, do not edit", "evidence": "none"},
         {"name": "flagged_because", "type": "string", "label": "Flagged for review because",
          "help": "a quote the script could not find in the PDF text, or no convergence between reader and "
                  "judge; empty otherwise", "evidence": "none"},
@@ -93,7 +76,7 @@ def build_spec():
     groups.append({"id": "n", "label": "Sample size", "scope": "entry",
                    "help": "the analytic number of human participants"})
     return {
-        "format": 2, "id": PRESET_ID, "version": 2,
+        "format": 2, "id": PRESET_ID, "version": 5,
         "meta": {
             "title": "GenAI at work — Work experiments full-text review",
             "tagline": "Check the model's reading of each paper against the four Work experiments criteria; every call "
@@ -113,13 +96,18 @@ def build_spec():
                     "cardinality": "one", "title": "Work experiments full-text screening", "evidence": "none",
                     "fields": fields, "children": []},
         "confidence": {"levels": ["high", "medium", "low"], "notes": True, "groups": groups},
-        # per criterion, in this order: the call, the model's reasoning, the supporting passages, the
-        # contradictory passages, then "why changed"
-        "display": {"tabs": [
+        # the review draws one row per criterion (display.review, layout "criteria"): the call with the
+        # judge's probability as a chip, then the reader's reasoning and the quotes for and against;
+        # the tabs below are the fallback order and what the grid/CSV follow
+        "display": {"review": {"layout": "criteria", "blind": True,   # no call is prefilled: the coder's calls are the review
+                               "criteria": [{"call": c} for c in CRITS],
+                               "quotes": "mixed",                  # the quotes alone, unlabelled, in a fixed random order
+                               "fields": ["t1_n", "review_notes"]},
+                    "tabs": [
             {"id": "criteria", "label": "Criteria",
-             "fields": [x for c in CRITS for x in (c, f"{c}_reason", f"{c}_support", f"{c}_contra", f"{c}_overturn")]
+             "fields": list(CRITS)
                        + ["t1_n", "review_notes"]},
-            {"id": "model", "label": "Model", "fields": ["ft_score", "flagged_because"]}],
+            {"id": "model", "label": "Model", "fields": ["flagged_because"]}],
             "entries": "cards", "grid_rows": "entries", "triage": "low_confidence_first", "paper_panel": "open"},
     }
 
@@ -154,23 +142,14 @@ def import_file(r, e):
             continue
         seen.add(k)
         evidence.append({"snippet": q["quote"].strip(), "page": actual_page(q["quote"], int(q["page"] or 0), pages),
-                         "source": SIDE.get(q["side"], q["side"]), "field": f"screening[0].{q['criterion']}"})
-    def passages(c, side):
-        seen_q, lines = set(), []
-        for q in r["quotes"]:
-            if q["criterion"] != c or q["side"] != side or q["check"] not in FOUND or norm(q["quote"]) in seen_q:
-                continue
-            seen_q.add(norm(q["quote"]))
-            lines.append(f"p. {actual_page(q['quote'], int(q['page'] or 0), pages)}: \u201c{q['quote'].strip()}\u201d")
-        return "\n".join(lines) if lines else "(no passage quoted)"
+                         "source": "quote", "field": f"screening[0].{q['criterion']}"})   # no side: the reviewer must not learn the model's reading
     conf = {}
     for c in CRITS:
         p, x = r["judge"][c], r["extractor"][c]
         failed = [q for q in r["quotes"] if q["criterion"] == c and q["check"] == "not_found"]
-        note = (f"judge p = {p:.2f} (mean of 5 runs); reader p = {x:.2f}. "
-                f"Reader: {r['reasons_extractor'].get(c, '')}")
+        note = ""                                   # no probability reaches a reviewer; the level alone orders the queue
         if failed:
-            note += " Quote not found in the PDF text: " + " | ".join(
+            note = "Quote not found in the PDF text: " + " | ".join(
                 f"\"{q['quote'][:200]}\" (p. {q['page']})" for q in failed)
         conf[c] = {"level": level(p), "notes": note}
     n_ok = r["t1_n"] >= 0 and r["t1_n_check"] in FOUND
@@ -180,13 +159,11 @@ def import_file(r, e):
         evidence.append({"snippet": r["t1_n_quote"].strip(),
                          "page": actual_page(r["t1_n_quote"], int(r.get("t1_n_page") or 0), pages),
                          "source": "sample size", "field": "screening[0].t1_n"})
-    entry = {**{c: call(r["judge"][c]) for c in CRITS}, **{f"{c}_overturn": "none" for c in CRITS},
-             **{f"{c}_reason": f"judge p = {r['judge'][c]:.2f} (mean of 5 runs), reader p = {r['extractor'][c]:.2f}. "
-                               f"{r['reasons_extractor'].get(c, '')}" for c in CRITS},
-             **{f"{c}_support": passages(c, "supporting") for c in CRITS},
-             **{f"{c}_contra": passages(c, "questioning") for c in CRITS},
+    # blind coding: no call is prefilled — the coder decides from the paper and the quotes; the model's
+    # call is recoverable from the judge's probability (met when p >= 0.5) and the confidence notes
+    entry = {**{c: None for c in CRITS},
              "t1_n": r["t1_n"] if r["t1_n"] >= 0 else None,       # not stated: empty for the reviewer
-             "ft_score": f"{r['score']:.3f}", "flagged_because": r["human_review_why"],
+             "flagged_because": r["human_review_why"],
              "review_notes": None, "confidence": conf}
     year = (e.get("date") or "")[:4]
     meta = {"title": e.get("title"), "doi": e.get("doi"), "year": int(year) if year.isdigit() else None,
@@ -207,7 +184,7 @@ def main() -> int:
     want = {x.strip() for x in Path(a.ids).read_text().split()} if a.ids else None
     pool = load_pool()
     # only papers still kept by the abstract stage of the final pool
-    kept = {json.loads(l)["record_id"] for l in (ROOT / "search/screening/decisions.jsonl").open()
+    kept = {json.loads(l)["record_id"] for l in (SCREEN / "decisions.jsonl").open()
             if json.loads(l).get("status") == "kept"}
     want = (want & kept) if want else kept
     want &= set(pool)

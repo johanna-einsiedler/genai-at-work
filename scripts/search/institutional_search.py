@@ -62,7 +62,8 @@ from .render import (frozen_window, load_blocks, render_openalex,  # noqa: E402
 from .sources.base import RateLimitError, SourceError, fetch, with_contact  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-CACHE = ROOT / "search" / "raw" / "institutional"
+from ..paths import SEARCH_RAW  # noqa: E402
+CACHE = SEARCH_RAW / "institutional"
 
 SOURCES = {
     "nber":      {"route": "openalex", "filter": "primary_location.source.id:S2809516038"},

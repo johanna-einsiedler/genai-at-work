@@ -13,15 +13,15 @@ and File > Export Library as CSV gives one row per item with the tag in
 "Manual Tags" and the stored file path in "File Attachments". This script maps
 each row back to its pool record by that tag (falling back to DOI, arXiv id or
 normalised title if the tag was lost), copies the PDF to
-search/fulltext/pdf/<rid>.pdf and extracts its text with "=== PAGE n ===" markers
-to search/fulltext/txt/<rid>.txt — the same layout the quote checker expects.
+data/pdfs/pdf/<rid>.pdf and extracts its text with "=== PAGE n ===" markers
+to data/pdfs/txt/<rid>.txt — the same layout the quote checker expects.
 
-Writes search/fulltext/status.csv (one row per record seen) and
-search/fulltext/missing_pdf.csv (records of the requested set without a PDF,
+Writes screening/fulltext/T1/status.csv (one row per record seen) and
+screening/fulltext/T1/missing_pdf.csv (records of the requested set without a PDF,
 for hand retrieval).
 
 With --abstracts, the export's "Abstract Note" column is copied into
-search/screening/manual_abstracts.csv for the matching records (only where the
+screening/abstract/manual_abstracts.csv for the matching records (only where the
 sheet's abstract is still empty), and nothing else is touched; the next
 build_pool run picks them up and re-filters those records.
 """
@@ -37,11 +37,12 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import ABSTRACTS, FULLTEXT_T1  # noqa: E402
 from .common import SCREEN, load_pool, read_csv, write_csv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-FULL = ROOT / "search" / "fulltext"
-PDF, TXT = FULL / "pdf", FULL / "txt"
+from ..paths import FULLTEXT_T1 as FULL, PDFS, PDF_DIR, TXT_DIR  # noqa: E402
+PDF, TXT = PDF_DIR, TXT_DIR
 STATUS_COLS = ["rid", "pdf_found", "pdf_path", "pages", "chars", "chars_per_page", "text_ok",
                "zotero_key", "match", "note", "at"]
 
@@ -164,7 +165,7 @@ def extract(rid, force):
 
 def import_abstracts(csv_path, pool):
     """Zotero's 'Abstract Note' -> manual_abstracts.csv, for records still without one."""
-    sheet = SCREEN / "manual_abstracts.csv"
+    sheet = ABSTRACTS / "manual_abstracts.csv"
     rows = read_csv(sheet) if sheet.exists() else []
     by_id = {r["record_id"]: r for r in rows}
     idx = index_pool(pool)
@@ -201,7 +202,7 @@ def main() -> int:
     ap.add_argument("--csv", help="Zotero CSV export")
     ap.add_argument("--scan", action="store_true", help="only pick up PDFs already in pdf/")
     ap.add_argument("--pool", help="pool file (default: pool.jsonl, else T1_pool.jsonl)")
-    ap.add_argument("--set", default=str(SCREEN / "fulltext_set.csv"),
+    ap.add_argument("--set", default=str(FULLTEXT_T1 / "fulltext_set.csv"),
                     help="CSV with a record_id column: the records that need full text")
     ap.add_argument("--link", action="store_true", help="symlink into Zotero storage instead of copying")
     ap.add_argument("--force", action="store_true", help="re-copy and re-extract")
@@ -213,7 +214,7 @@ def main() -> int:
     if a.abstracts:
         # records set aside for want of an abstract are exactly the ones this fills
         pool = load_pool(a.pool)
-        na = SCREEN / "pool_no_abstract.jsonl"
+        na = ABSTRACTS / "pool_no_abstract.jsonl"
         if na.exists() and not a.pool:
             import json
             for line in na.open():
@@ -224,7 +225,7 @@ def main() -> int:
     TXT.mkdir(parents=True, exist_ok=True)
     pool = load_pool(a.pool)
     idx = index_pool(pool)
-    status = {r["rid"]: r for r in read_csv(FULL / "status.csv")} if (FULL / "status.csv").exists() else {}
+    status = {r["rid"]: r for r in read_csv(PDFS / "status.csv")} if (PDFS / "status.csv").exists() else {}
     for r in status.values():                      # CSV text "0" must not read as found
         r["pdf_found"] = int(str(r.get("pdf_found") or "0").strip() or 0)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -272,13 +273,13 @@ def main() -> int:
     for rid, st in status.items():                 # a PDF removed since (e.g. rejected) is missing again
         if st.get("pdf_found") and str(st.get("pdf_found")) == "1" and not (PDF / f"{rid}.pdf").exists():
             st.update(pdf_found=0, note="PDF removed (see rejected_pdfs.csv)", at=now)
-    write_csv(FULL / "status.csv", sorted(status.values(), key=lambda r: r["rid"]), STATUS_COLS)
+    write_csv(PDFS / "status.csv", sorted(status.values(), key=lambda r: r["rid"]), STATUS_COLS)
 
     wanted = [r["record_id"] for r in read_csv(a.set)] if Path(a.set).exists() else list(pool)
     missing = [{"rid": rid, "title": pool[rid].get("title"), "doi": pool[rid].get("doi"),
                 "url": pool[rid].get("url"), "tiers": "|".join(pool[rid].get("retrieved_by", []))}
                for rid in wanted if rid in pool and not status.get(rid, {}).get("pdf_found")]
-    write_csv(FULL / "missing_pdf.csv", missing, ["rid", "title", "doi", "url", "tiers"])
+    write_csv(PDFS / "missing_pdf.csv", missing, ["rid", "title", "doi", "url", "tiers"])
     found = sum(1 for rid in wanted if status.get(rid, {}).get("pdf_found"))
     bad = sum(1 for rid in wanted if status.get(rid, {}).get("pdf_found")
               and not int(status[rid].get("text_ok") or 0))

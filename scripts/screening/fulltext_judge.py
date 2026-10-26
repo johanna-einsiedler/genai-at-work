@@ -34,9 +34,9 @@ The procedure is the one the manuscript describes (Full text screening):
 No decision is taken here: the thresholds come from the calibration sample (split
 conformal, class-conditional), so this writes scores and the human-review flags only.
 
-Every call is cached per paper under search/fulltext/llm/<hash>_<model>/<rid>.jsonl,
+Every call is cached per paper under screening/fulltext/T1/llm/<hash>_<model>/<rid>.jsonl,
 keyed by the stage and its input, so an interrupted run resumes and a rerun with the
-same prompts costs nothing. Summary: search/fulltext/fulltext_scores.csv and .jsonl.
+same prompts costs nothing. Summary: screening/fulltext/T1/fulltext_scores.csv and .jsonl.
 """
 
 import argparse
@@ -62,11 +62,9 @@ from .common import CRITERIA, SCREEN, read_csv  # noqa: E402
 from .llm_screen import gemini_client  # noqa: E402
 from .prompts import load_prompt  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
-FULLTEXT = ROOT / "search" / "fulltext"
-TXT = FULLTEXT / "txt"
+from ..paths import FULLTEXT_T1 as FULLTEXT, PDFS, ROOT, TXT_DIR as TXT  # noqa: E402
 STORE = FULLTEXT / "llm"
-PROMPT_FILE = SCREEN / "prompts" / "fulltext_t1v0.md"
+PROMPT_FILE = FULLTEXT / "prompts" / "fulltext_t1v0.md"
 MODEL = "gemini-3.1-pro-preview"
 SOURCE_PROMPT = "t1v0"           # the approved abstract prompt the criteria come from
 CRITS = list(CRITERIA["T1"])     # t1_ai_treatment, t1_work_outcome, t1_per_person_team, t1_design
@@ -497,7 +495,7 @@ def screen_paper(rid, title, client, store_dir):
 
 def kept_with_text(tiers=("T1",)):
     dec = [json.loads(l) for l in (SCREEN / "decisions.jsonl").open()]
-    status = {r["rid"]: r for r in read_csv(FULLTEXT / "status.csv")} if (FULLTEXT / "status.csv").exists() else {}
+    status = {r["rid"]: r for r in read_csv(PDFS / "status.csv")} if (PDFS / "status.csv").exists() else {}
     out, scanned, no_pdf = [], [], []
     for d in dec:
         if d.get("status") != "kept":
@@ -612,7 +610,7 @@ def main() -> int:
     write_summary(results, store_dir)
     ok = [r for r in results if r.get("status") == "done"]
     print(f"done: {len(ok)} papers scored; human review flagged {sum(1 for r in ok if r['human_review'])}; "
-          f"errors {len(errors)} -> search/fulltext/fulltext_scores.csv")
+          f"errors {len(errors)} -> screening/fulltext/T1/fulltext_scores.csv")
     for rid, e in errors[:10]:
         print(f"   {rid}: {e}", file=sys.stderr)
     return 0

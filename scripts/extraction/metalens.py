@@ -5,7 +5,7 @@
     python3 -m scripts.extraction.metalens --import [--ids FILE] [--blind] [--force] [--out DIR]
     python3 -m scripts.extraction.metalens --validate [--ids FILE]  # check the import files with Metalens's validator
 
-The preset `genai-work-extraction` (search/screening/metalens_preset/) declares the taxonomy
+The preset `genai-work-extraction` (screening/abstract/metalens_preset/) declares the taxonomy
 as Metalens fields: the study variables as paper fields, one entry per task with two children
 (arms as cards, results as a table), confidence groups per level, tabs Results / Arms / Task
 / Complexity, the grid drawn one row per result. Its options come from the effective
@@ -14,11 +14,11 @@ allow_other, so a coder can type the paper's own term. In mode "import" the data
 outside Metalens (by extract.py), so the preset carries no prompt; the .prompt.md next to it
 is the prompt for reading.
 
-Import files: search/extraction/metalens/import/<rid>.json + <rid>.pdf, one per extracted
+Import files: labeling/metalens/import/<rid>.json + <rid>.pdf, one per extracted
 paper, in Metalens's result shape (paper_metadata, tasks[...], evidence[...], confidence). The
 model's values are prefilled with their quotes as evidence items (correction mode). With
 --blind nothing is prefilled: one empty task with empty arms and results, no evidence — the
-coder extracts from the PDF alone (the validation sample). search/extraction/metalens/
+coder extracts from the PDF alone (the validation sample). labeling/metalens/
 imported.csv records what was written and when; a paper already listed is skipped unless
 --force, because re-importing a paper into a reviewer's dataset deletes its history there.
 """
@@ -46,11 +46,11 @@ from .summarize import load_summary  # noqa: E402
 
 ROOT = T.ROOT
 PRESET_ID = "genai-work-extraction"
-PRESET_DIR = ROOT / "search" / "screening" / "metalens_preset"
+PRESET_DIR = T.EXTRACTION / "metalens_preset"
 PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
-PDF = FULLTEXT / "pdf"
+from ..paths import PDF_DIR as PDF  # noqa: E402
 PRESET_VERSION = 6          # bumped with every change of the taxonomy schema or the preset
 
 
@@ -107,7 +107,7 @@ def build_spec():
                            "against the highlighted passages, corrects cells, adds or deletes rows, scores the four "
                            "complexity dimensions blind, and verifies or flags each task. Category fields marked "
                            "open accept the paper's own term when no category fits. "
-                           f"Taxonomy schema {T.schema_hash()}; codebook in search/extraction/codebook.md.",
+                           f"Taxonomy schema {T.schema_hash()}; codebook in labeling/codebook.md.",
             "mode": "import", "hidden": False, "brands": ["metalens"]},
         "prompt": {"text": "", "params": {}},
         "paper": {"fields": paper},

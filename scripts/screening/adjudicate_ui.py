@@ -19,7 +19,7 @@ Queue: records are grouped by adjudicate.py's category (verdict disagreement,
 same verdict but different criteria, only t1_n differs, flagged, agreed, pending
 = not yet labelled by both); the page opens on the verdict disagreements. State
 is saved in localStorage (adj:<record_id>) and exported as JSON or CSV; the
-exports go to search/screening/labelling/exports/adjudication_<date>.json.
+exports go to screening/abstract/labelling/exports/adjudication_<date>.json.
 
 --collect reads those exports (newest change per record wins), applies the stop
 rule to the final labels (a false blanks the other criteria of its tier, as in the
@@ -41,6 +41,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import CRITERIA_FILE  # noqa: E402
 from .common import (ALL_CRITERIA, CRITERIA, LABEL_COLS, SCREEN, TIERS, apply_stop_rule,  # noqa: E402
                      decide, load_pool, load_sample, parse_n, read_csv, record_labelled,
                      reference_agg, row_tiers, tri, write_csv)
@@ -254,7 +255,7 @@ def build_page(out):
                          for t in TIERS for c in CRITERIA[t]],
             "tier_label": TIER_LABEL, "categories": list(order), "cat_label": CAT_LABEL,
             "reasons": REASONS, "themes": THEMES, "records": recs,
-            "protocol": (SCREEN / "criteria.md").read_text(encoding="utf-8")}
+            "protocol": (CRITERIA_FILE).read_text(encoding="utf-8")}
     html = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")

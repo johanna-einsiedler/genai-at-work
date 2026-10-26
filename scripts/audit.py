@@ -22,7 +22,10 @@ from pathlib import Path
 
 from textnorm import norm, page_map
 
-ROOT = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.paths import LABELING_ARCHIVE  # noqa: E402
+ROOT = LABELING_ARCHIVE
 DIMS = (
     "knowledge_education",
     "goal_path_specification",

@@ -38,6 +38,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import FULLTEXT_T1  # noqa: E402
 from .common import (ALL_CRITERIA, CRITERIA, LABEL_COLS, SCREEN, TIERS, TRI,  # noqa: E402
                      aggregate, decide, kappa, load_pool, load_reference, load_sample, record_labelled,
                      tier_labelled,
@@ -391,7 +392,7 @@ def main() -> int:
                 "fulltext_tiers", "exclusion_code", "t1_n", "runs", "rationale"]
         write_csv(QUEUES / "fulltext_queue.csv", kept, cols)
         write_csv(QUEUES / "excluded.csv", excl, cols)
-        write_csv(SCREEN / "fulltext_set.csv",
+        write_csv(FULLTEXT_T1 / "fulltext_set.csv",
                   [{"record_id": r["record_id"], "fulltext_tiers": r["fulltext_tiers"]}
                    for r in kept if r["fulltext_tiers"]], ["record_id", "fulltext_tiers"])
         labelled = set(load_sample())

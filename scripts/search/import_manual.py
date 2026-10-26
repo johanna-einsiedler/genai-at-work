@@ -7,7 +7,7 @@ results; this script does the rest:
 
     python3 -m scripts.search.import_manual --variant T1.primary
 
-It reads every export under  search/manual/exports/<tier>/<source>/  where <source> is
+It reads every export under  data/search/manual/exports/<tier>/<source>/  where <source> is
 the directory name (scopus, wos, ...),
 in any of these formats, detected by extension:
 
@@ -20,7 +20,7 @@ Each record then gets exactly the treatment a scripted source gets: the frozen
 window, the exact local filter on title + abstract, and — where the export has
 no abstract (Google Scholar never does) — a place on the flagged `unverified`
 list if its title matches the technology row. Results are written as
-search/results/<source>_<variant>_<date>.json, so build_pool.py merges them
+data/search/results/<source>_<variant>_<date>.json, so build_pool.py merges them
 like any other source, and the script reports how many papers each manual
 source contributed that no other source had.
 """
@@ -45,8 +45,9 @@ from .render import frozen_window, load_blocks, variant_groups  # noqa: E402
 ENGINE_MATCHED = {"scopus", "wos"}
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPORTS = ROOT / "search" / "manual" / "exports"
-POOL = ROOT / "search" / "screening"
+from ..paths import ABSTRACTS, SEARCH_MANUAL  # noqa: E402
+EXPORTS = SEARCH_MANUAL / "exports"
+POOL = ABSTRACTS
 
 
 # ------------------------------------------------------------------ parsers

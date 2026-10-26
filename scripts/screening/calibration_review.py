@@ -6,9 +6,9 @@ a CSV of flags.
 
     python3 -m scripts.screening.calibration_review [--no-model] [--exports DIR]
 
-Inputs: the coders' Metalens exports (search/fulltext/metalens/exports/, read as
-calibration_collect does), the sample and its assignment (search/fulltext/calibration_T1.csv),
-the model's reading (search/fulltext/fulltext_scores.jsonl) and the pool. A paper counts as
+Inputs: the coders' Metalens exports (screening/fulltext/T1/metalens/exports/, read as
+calibration_collect does), the sample and its assignment (screening/fulltext/T1/calibration_T1.csv),
+the model's reading (screening/fulltext/T1/fulltext_scores.jsonl) and the pool. A paper counts as
 labelled when all four criteria are answered or one is false.
 
 The rules agreed after the first round (RULES below) take precedence over the criteria text
@@ -20,9 +20,9 @@ within-coder check (the same situation labelled both ways by one coder) and the 
 view (how the coders split on the same situation); the double-coded papers give the direct
 disagreements. Everything the model says is potential: a human decides.
 
-Writes search/fulltext/metalens/calibration_review.html, search/fulltext/calibration_review.csv
-and search/fulltext/calibration_todo.csv; the model pass is cached in
-search/fulltext/metalens/review_cache.jsonl.
+Writes screening/fulltext/T1/metalens/calibration_review.html, screening/fulltext/T1/calibration_review.csv
+and screening/fulltext/T1/calibration_todo.csv; the model pass is cached in
+screening/fulltext/T1/metalens/review_cache.jsonl.
 """
 
 import argparse
@@ -397,7 +397,7 @@ def paper_card(rid, coders_here, by_coder, rules, pool, models):
 def build_page(by_coder, sample, models, pool, rules, todo_rows, flags, counts):
     out = [f"<!doctype html><html><head><meta charset='utf-8'><title>Calibration review</title><style>{CSS}</style></head><body><main>",
            "<h1>Full-text calibration — the coders' labels against the criteria, the rules and each other</h1>",
-           f"<div class='mut'>{time.strftime('%Y-%m-%d')} · exports in search/fulltext/metalens/exports/ · situations, rule checks and units are a model's reading of the abstract and the quoted passages (not the full paper): potential, for a human to decide</div>",
+           f"<div class='mut'>{time.strftime('%Y-%m-%d')} · exports in screening/fulltext/T1/metalens/exports/ · situations, rule checks and units are a model's reading of the abstract and the quoted passages (not the full paper): potential, for a human to decide</div>",
            "<p class='nav'><a href='#todo'>Still missing</a><a href='#rules'>(a) Against the rules</a><a href='#within'>(b) Within a coder</a><a href='#across'>(c) Across coders</a><a href='#model'>Model disagreements</a></p>",
            "<h2 id='todo'>Progress and what is still missing</h2><table><tr><th>coder</th><th>assigned</th><th>in dataset</th><th>labelled</th><th>verified / flagged</th><th>include / exclude</th><th>missing</th></tr>"]
     for coder in CODERS:

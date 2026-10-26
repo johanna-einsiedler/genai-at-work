@@ -3,7 +3,7 @@
 
     python3 -m scripts.screening.apply_n_rule
 
-Reads search/fulltext/fulltext_decisions.jsonl and search/fulltext/review_queue.csv
+Reads screening/fulltext/T1/fulltext_decisions.jsonl and screening/fulltext/T1/review_queue.csv
 (the reviewer columns, where filled). A paper's final verdict for a tier is the
 reviewer's when the reviewer filled one in, else the model's; a paper the model
 left uncertain and nobody reviewed is listed, not included.

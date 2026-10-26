@@ -6,7 +6,7 @@ probability it was drawn for blind labelling, and which coder has it.
     python3 -m scripts.extraction.sampling_frame --topup    # extend to papers extracted since
     python3 -m scripts.extraction.sampling_frame --status
 
-Strata, over the extracted papers (search/extraction/model/, meets_criteria not false):
+Strata, over the extracted papers (labeling/model/, meets_criteria not false):
   T  the 20-paper test set of the workbook (list_paper_test_set), labelled blind by two authors
   R  routed to a human by the checks (human_review = 1 in extractions.csv), correction mode
   U  the rest; a seeded uniform draw of N_BLIND of them is labelled blind by one coder each,
@@ -16,7 +16,7 @@ the first N_BLIND are the sample, the next RESERVE the reserve, used only for a 
 no coder can process (decided before labelling and recorded in `replaces`). A top-up draws
 from the new U papers at the same rate, so the frame stays a probability sample.
 
-Writes search/extraction/sampling_frame.csv: record_id, stratum, pi, sampled, order, primary,
+Writes labeling/sampling_frame.csv: record_id, stratum, pi, sampled, order, primary,
 second, replaces, title, added_in. The coders are dealt in rotation; T papers go to coder1 and
 coder2 (the two authors of the manuscript's test set).
 """

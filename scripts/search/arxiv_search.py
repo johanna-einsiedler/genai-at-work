@@ -12,14 +12,14 @@ stemming only ever adds matches, it never removes an exact one. Hence:
               any page >= 500); single terms page at 2,000 in ~15 s. Terms with
               many hits are bisected by date so no slice pages too deep.
   2. PULL     every title + abstract, cached per term and date slice under
-              search/raw/arxiv/terms/. Re-runs skip complete past slices, and
+              data/search/raw/arxiv/terms/. Re-runs skip complete past slices, and
               all tiers share the technology block, so one harvest serves
               T1, T2 and T3.
   3. REFINE   apply the full variant locally: exact, case-insensitive,
               word-bounded matching on title + abstract. No stemmer, so
               `developer` no longer matches "we develop" and the terms
               dropped for the engine (render.stem_unsafe) are usable again.
-  4. STORE    search/results/arxiv_<variant>_<date>.json, with the exact filter
+  4. STORE    data/search/results/arxiv_<variant>_<date>.json, with the exact filter
               used, the harvest completeness, per-row cumulative counts, and
               for every record WHICH terms matched in each row.
 
@@ -62,8 +62,9 @@ from .localfilter import refine, store, term_regex  # noqa: E402,F401
 from .sources.base import SourceError, fetch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-CACHE = ROOT / "search" / "raw" / "arxiv"
-OUT = ROOT / "search" / "results"
+from ..paths import SEARCH_RAW, SEARCH_RESULTS  # noqa: E402
+CACHE = SEARCH_RAW / "arxiv"
+OUT = SEARCH_RESULTS
 API = "https://export.arxiv.org/api/query"
 NS = {"a": "http://www.w3.org/2005/Atom",
       "o": "http://a9.com/-/spec/opensearch/1.1/",
@@ -199,7 +200,7 @@ def _term_dir(q):
 def harvest(terms, d0, d1, refresh=False, offline=False, log=print):
     """Pull every record matching any term (engine-side, stemmed), with caching.
 
-    Cache: search/raw/arxiv/terms/<hash>/ holds query.txt, manifest.json and
+    Cache: data/search/raw/arxiv/terms/<hash>/ holds query.txt, manifest.json and
     one JSONL per date slice. A slice is reused if complete and entirely in the
     past; the running month is always re-pulled because it is still growing.
     """

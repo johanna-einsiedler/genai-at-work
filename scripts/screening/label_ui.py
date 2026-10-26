@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write one self-contained labelling page per coder.
 
-    python3 -m scripts.screening.label_ui [--coders coder1,coder2,coder3] [--out search/screening/labelling]
+    python3 -m scripts.screening.label_ui [--coders coder1,coder2,coder3] [--out screening/abstract/labelling]
 
 Each page (coder1.html, ...) carries the coder's records (from labels_assignment.csv
 and the pool), the criteria with short help, the protocol text (criteria.md), and
@@ -15,7 +15,7 @@ export to continue on another machine (the newer change wins per record).
 
 No external resources: the file works from disk, offline. localStorage is per
 browser, so coders export JSON at the end of each session; the exports go to
-search/screening/labelling/exports/ and collect_labels.py reads them.
+screening/abstract/labelling/exports/ and collect_labels.py reads them.
 """
 
 import argparse
@@ -28,6 +28,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import ABSTRACT_T3, CRITERIA_FILE  # noqa: E402
 from .common import ALL_CRITERIA, CRITERIA, SCREEN, TIERS, load_pool, read_csv  # noqa: E402
 from .metalens_preset import HELP  # noqa: E402  (short label + help per criterion)
 
@@ -183,9 +184,9 @@ def main() -> int:
                   if (r.get("batch") or "1") == str(a.batch) and (not a.tier or r["stratum"] == a.tier)}
         assignment = [r for r in assignment if r["record_id"] in sample]
         only = (a.tier,) if a.tier else None
-        out = out / f"batch{a.batch}"
+        out = (ABSTRACT_T3 / "labelling" if a.tier == "T3" and a.batch >= 2 else out) / f"batch{a.batch}"
         out.mkdir(parents=True, exist_ok=True)
-    protocol = (SCREEN / "criteria.md").read_text(encoding="utf-8")
+    protocol = (CRITERIA_FILE).read_text(encoding="utf-8")
     seed = json.loads(Path(a.design).read_text()).get("seed", 0)
     for coder in [c.strip() for c in a.coders.split(",")]:
         html, n = build(coder, assignment, pool, protocol, seed, only)

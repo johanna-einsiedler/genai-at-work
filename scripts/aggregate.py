@@ -8,9 +8,11 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WS_DIR = ROOT / "workspaces"
-OUT_DIR = ROOT / "results"
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.paths import LABELING_ARCHIVE, ROOT  # noqa: E402
+WS_DIR = LABELING_ARCHIVE / "workspaces"
+OUT_DIR = LABELING_ARCHIVE / "results"
 
 DIMS = [
     ("knowledge_education", "Knowledge"),

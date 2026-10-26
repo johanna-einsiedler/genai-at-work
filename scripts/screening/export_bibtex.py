@@ -3,10 +3,10 @@
 
     python3 -m scripts.screening.export_bibtex --tier T1                    # the whole pool
     python3 -m scripts.screening.export_bibtex --tier T1 --missing-abstract # records with no abstract
-    python3 -m scripts.screening.export_bibtex --ids search/screening/fulltext_set.csv
+    python3 -m scripts.screening.export_bibtex --ids screening/abstract/fulltext_set.csv
                                                  # a CSV with a record_id column, or ids one per line
 
-Writes search/screening/zotero/<tier>_<what>.bib. In Zotero: File > Import, then
+Writes data/abstracts/zotero/<tier>_<what>.bib. In Zotero: File > Import, then
 select the imported items and choose "Find Available PDF".
 
 Every entry carries its record id twice: as the citation key (rid_<id>) and as a
@@ -24,10 +24,11 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import ABSTRACTS  # noqa: E402
 from .common import SCREEN, load_pool, read_csv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = SCREEN / "zotero"
+OUT = ABSTRACTS / "zotero"
 
 
 def tex(s):
@@ -67,7 +68,7 @@ def main() -> int:
     g.add_argument("--ids", help="CSV with a record_id column, or a file with one id per line")
     a = ap.parse_args()
 
-    pool_path = a.pool or ((SCREEN / "pool.jsonl") if (SCREEN / "pool.jsonl").exists()
+    pool_path = a.pool or ((ABSTRACTS / "pool.jsonl") if (ABSTRACTS / "pool.jsonl").exists()
                            else SCREEN / f"{a.tier}_pool.jsonl")
     pool = list(load_pool(pool_path).values())
     what = "pool"

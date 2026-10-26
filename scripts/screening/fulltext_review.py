@@ -7,16 +7,16 @@ From the full-text screener's runs for one prompt it derives, per paper and
 tier, the verdict (common.decide: all true -> include, any false -> exclude,
 else uncertain), checks every quote against the page text, and writes:
 
-  search/fulltext/fulltext_decisions.jsonl   one line per paper
-  search/fulltext/quote_checks.csv           one line per criterion quote
-  search/fulltext/review_queue.csv           what a human reads, with the reason:
+  screening/fulltext/T1/fulltext_decisions.jsonl   one line per paper
+  screening/fulltext/T1/quote_checks.csv           one line per criterion quote
+  screening/fulltext/T1/review_queue.csv           what a human reads, with the reason:
                                              model_exclude | high_uncertainty | quote_failed
                                              | uncertain | spotcheck; reviewer columns to fill
-  search/fulltext/spotcheck_includes.csv     the seeded 10% of the model's inclusions
-  search/fulltext/validation_sample.csv      up to --validation-n papers, split tune_seen /
+  screening/fulltext/T1/spotcheck_includes.csv     the seeded 10% of the model's inclusions
+  screening/fulltext/T1/validation_sample.csv      up to --validation-n papers, split tune_seen /
                                              tune_dev / test (never redrawn once it exists)
-  search/fulltext/validation_A.csv, _B.csv   the two reviewers' sheets for that sample
-  search/fulltext/blind_sheet.csv            the test half: one author judges these before
+  screening/fulltext/T1/validation_A.csv, _B.csv   the two reviewers' sheets for that sample
+  screening/fulltext/T1/blind_sheet.csv            the test half: one author judges these before
                                              seeing the model's answers
 
 A quote passes when its normalised first 100 characters occur in the cited page
@@ -41,6 +41,7 @@ from .fulltext_screen import FULL, MODEL, TXT, load_set, request_hash  # noqa: E
 from .prompts import load_prompt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
+from ..paths import FULLTEXT_T1 as FULL, PDFS, PDF_DIR, TXT_DIR  # noqa: E402
 
 
 def quote_found(quote, page, pmap):
@@ -179,7 +180,7 @@ def main() -> int:
         if reasons:
             queue.append({**r, "reasons": "|".join(reasons),
                           "verdicts_text": json.dumps(r["verdicts"]),
-                          "pdf_path": str(FULL / "pdf" / f"{r['record_id']}.pdf"),
+                          "pdf_path": str(PDF_DIR / f"{r['record_id']}.pdf"),
                           "reviewer_include": "", "reviewer_tier": "", "reviewer_n": "",
                           "reviewer_notes": ""})
     qcols = ["record_id", "title", "tiers", "reasons", "verdicts_text", "t1_n", "url", "pdf_path",
@@ -206,7 +207,7 @@ def main() -> int:
                   "tiers": s["tiers"],
                   "link": f"https://doi.org/{pool[s['record_id']]['doi']}"
                   if pool.get(s["record_id"], {}).get("doi") else "",
-                  "pdf_path": str(FULL / "pdf" / f"{s['record_id']}.pdf"),
+                  "pdf_path": str(PDF_DIR / f"{s['record_id']}.pdf"),
                   **{c: "" for c in LABEL_COLS}, "notes": ""} for s in sample]
         cols = ["record_id", "title", "tiers", "link", "pdf_path"] + LABEL_COLS + ["notes"]
         for name in ("validation_A.csv", "validation_B.csv"):

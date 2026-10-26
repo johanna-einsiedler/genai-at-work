@@ -5,7 +5,7 @@ filled from the pool.
 
     python3 -m scripts.extraction.merge [--strict]
 
-Inputs: search/extraction/model/<rid>.json (extract.py), summaries/<rid>.json,
+Inputs: labeling/model/<rid>.json (extract.py), summaries/<rid>.json,
 complexity/<rid>.json, corrections/<rid>.<coder>.json (pull.py), taxonomy/mapping.csv
 (taxonomy_update.py --accept), sampling_frame.csv (sampling_frame.py), the screening pool.
 Model values are never edited in place: the corrections are a layer applied here, every time.
@@ -14,7 +14,7 @@ A paper's final record is the coder's when a coder reviewed it (every task verif
 flagged); the adjudicated file <rid>.adjudicated.json wins over coders, and the sampling
 frame's primary coder over a second coder. Otherwise the final record is the model's.
 
-Outputs in search/extraction/dataset/: study.csv, tasks.csv, arms.csv, results.csv (with g,
+Outputs in labeling/dataset/: study.csv, tasks.csv, arms.csv, results.csv (with g,
 g_lo, g_hi, g_source), cells.csv (one row per cell: model value, human value, corrected),
 checks.csv (issues on the final records), statements.csv, papers.csv (stage per paper) and
 dataset.json (the nested final records). --strict exits 1 when a final record fails a check.

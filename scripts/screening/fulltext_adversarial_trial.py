@@ -12,8 +12,8 @@ when it finds them unconvincing, and say in its reason why they do not change th
 For each paper the variant is run as a first reading only (no convergence loop), its quotes are
 checked against the PDF text exactly as in fulltext_judge.py, and the blind judge is run on the
 verified passages. The baseline is the first reading of the main run and its judge check, read
-from the main store. Calls go to their own store, search/fulltext/llm/adversarial_trial/, so the
-main run is untouched. Writes search/fulltext/adversarial_trial.csv and prints the comparison.
+from the main store. Calls go to their own store, screening/fulltext/T1/llm/adversarial_trial/, so the
+main run is untouched. Writes screening/fulltext/T1/adversarial_trial.csv and prints the comparison.
 """
 
 import argparse

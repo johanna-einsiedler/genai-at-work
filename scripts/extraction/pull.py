@@ -5,16 +5,16 @@
 
 Each coder reviews in their own Metalens dataset, named "<mode> <coder>" ("assisted coder1",
 "blind coder2"), and downloads it with the dataset page's Export JSON; put the files in
-search/extraction/metalens/exports/. The newest export per dataset wins. A paper's record id
+labeling/metalens/exports/. The newest export per dataset wins. A paper's record id
 is its PDF's file name (<record_id>.pdf). Two export shapes are read: the dataset export
 (papers[].records[].values, one record per task) and the release export
 (results.papers[].result, the full result object with paper_metadata).
 
 For every paper of an export, the coder's record is rebuilt in the model record's shape
 (study, tasks with arms and results, plain values) and diffed against
-search/extraction/model/<rid>.json: tasks are matched by task_id, arms by arm_id, result rows
+labeling/model/<rid>.json: tasks are matched by task_id, arms by arm_id, result rows
 by their estimand key (arm, vs_arm, measure, subgroup, horizon), so an added or deleted row
-survives as such. Written to search/extraction/corrections/<rid>.<coder>.json with the
+survives as such. Written to labeling/corrections/<rid>.<coder>.json with the
 verification status per task and, when an activity file (the dataset's /activity feed saved as
 JSON) is given, the editor and time of each change. The dataset export carries no study-level
 fields; a release export or an activity file does, and the script says when study fields

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """An offline page for deciding on a list of suggested label corrections.
 
-    python3 -m scripts.screening.label_review_page [--review search/screening/t3_label_review.csv]
+    python3 -m scripts.screening.label_review_page [--review screening/abstract/t3_label_review.csv]
 
 One card per record: title and link, the abstract, each coder's labels, the reference labels
 and the adjudication note, the suggested change with the rule behind it. The reviewer accepts
@@ -21,6 +21,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import ABSTRACT_T3  # noqa: E402
 from .common import CRITERIA, SCREEN, load_pool, read_csv, tri  # noqa: E402
 from .metalens_preset import HELP  # noqa: E402
 
@@ -29,9 +30,9 @@ TIER = {"t3": "T3", "t1": "T1"}
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--review", default=str(SCREEN / "t3_label_review.csv"))
+    ap.add_argument("--review", default=str(ABSTRACT_T3 / "t3_label_review.csv"))
     ap.add_argument("--tier", default="T3")
-    ap.add_argument("--out", default=str(SCREEN / "labelling" / "t3_label_review.html"))
+    ap.add_argument("--out", default=str(ABSTRACT_T3 / "labelling" / "t3_label_review.html"))
     a = ap.parse_args()
     rows = read_csv(a.review)
     pool = load_pool()

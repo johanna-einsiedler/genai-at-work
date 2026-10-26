@@ -9,7 +9,7 @@ the pair comes first, so every pair and every coder gets the same share of each
 tier and split (within one record per group). 360 records -> 120 per pair, 240
 per coder. Deterministic: the same sample gives the same assignment.
 
-Writes search/screening/labels_assignment.csv: record_id, coder_a, coder_b.
+Writes screening/abstract/labels_assignment.csv: record_id, coder_a, coder_b.
 """
 
 import argparse

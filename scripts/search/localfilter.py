@@ -23,7 +23,8 @@ from pathlib import Path
 from .render import variant_groups
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "search" / "results"
+from ..paths import SEARCH_RESULTS  # noqa: E402
+OUT = SEARCH_RESULTS
 MATCHING = ("exact, case-insensitive, word-bounded; hyphen and space interchangeable; "
             "optional plural s/es on the final word; '*' matches '*', '-', space or nothing")
 

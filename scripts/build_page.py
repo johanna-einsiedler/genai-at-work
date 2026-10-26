@@ -5,9 +5,11 @@ import html
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "results" / "overview.json"
-OUT = ROOT / "results" / "overview.html"
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.paths import LABELING_ARCHIVE, ROOT  # noqa: E402
+DATA = LABELING_ARCHIVE / "results" / "overview.json"
+OUT = LABELING_ARCHIVE / "results" / "overview.html"
 
 DIMS = [
     ("knowledge_education", "K", "Knowledge &amp; education"),

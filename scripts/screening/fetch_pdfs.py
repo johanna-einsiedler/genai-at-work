@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Fetch open-access PDFs for a set of records into search/fulltext/pdf/<record_id>.pdf.
+"""Fetch open-access PDFs for a set of records into data/pdfs/pdf/<record_id>.pdf.
 
     python3 -m scripts.screening.fetch_pdfs --ids ids.txt            # a file of record ids
     python3 -m scripts.screening.fetch_pdfs --decisions [--tiers T1]  # records the screener kept
     python3 -m scripts.screening.fetch_pdfs --ids ids.txt --dry-run   # list the routes, download nothing
 
 Open-access routes only, tried in order and logged per record in
-search/fulltext/fetch_log.csv:
+screening/fulltext/T1/fetch_log.csv:
   arxiv      arXiv id in the record's DOIs or URL -> arxiv.org/pdf/<id>
   nber       DOI 10.3386/w<n> -> the NBER working-paper PDF
   s2         Semantic Scholar's openAccessPdf (from the raw download caches, else the public API)
@@ -39,10 +39,10 @@ if __package__ in (None, ""):
 from .common import SCREEN, load_pool, read_csv, write_csv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-FULL = ROOT / "search" / "fulltext"
-PDF = FULL / "pdf"
-LOG = FULL / "fetch_log.csv"
-S2_INDEX = FULL / "s2_oa_index.json"
+from ..paths import FULLTEXT_T1 as FULL, PDFS, PDF_DIR, TXT_DIR, SEARCH_RAW  # noqa: E402
+PDF = PDF_DIR
+LOG = PDFS / "fetch_log.csv"
+S2_INDEX = PDFS / "s2_oa_index.json"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 BLOCKED = ("ssrn.com", "cepr.org", "brookings.edu", "scholar.google")
 LOG_COLS = ["record_id", "route", "url", "result", "bytes", "at"]
@@ -89,7 +89,7 @@ def s2_index():
     if S2_INDEX.exists():
         return json.loads(S2_INDEX.read_text())
     idx = {}
-    for f in glob.glob(str(ROOT / "search" / "raw" / "s2" / "**" / "*.jsonl"), recursive=True):
+    for f in glob.glob(str(SEARCH_RAW / "s2" / "**" / "*.jsonl"), recursive=True):
         for line in open(f, encoding="utf-8", errors="ignore"):
             if '"openAccessPdf": {' not in line and '"openAccessPdf":{' not in line:
                 continue
@@ -219,7 +219,7 @@ def fetch_one(e, idx, dry_run=False):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ids", help="file of record ids")
-    ap.add_argument("--decisions", action="store_true", help="records included or sent to full text in search/screening/decisions.jsonl")
+    ap.add_argument("--decisions", action="store_true", help="records included or sent to full text in screening/abstract/decisions.jsonl")
     ap.add_argument("--tiers", default="T1")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int)

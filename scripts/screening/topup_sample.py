@@ -13,7 +13,7 @@ weights of every stratum are recomputed (pool share over sample share). Strata n
 
 Coders: rotating pairs within (stratum, split), as assign_coders.py does, appended to
 labels_assignment.csv; then one labelling page per coder with only the new records,
-under search/screening/labelling/batch<k>/ (the exports go to the usual exports folder).
+under screening/abstract/labelling/batch<k>/ (the exports go to the usual exports folder).
 """
 
 import argparse
@@ -28,6 +28,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.screening"
 
 from .assign_coders import assign  # noqa: E402
+from ..paths import CRITERIA_FILE  # noqa: E402
 from .common import SCREEN, load_pool, read_csv, write_csv  # noqa: E402
 
 SAMPLE_COLS = ["record_id", "stratum", "weight", "split", "tiers", "sources", "title", "link", "batch"]
@@ -90,7 +91,7 @@ def main() -> int:
     from .label_ui import build
     out = SCREEN / "labelling" / f"batch{a.batch}"
     out.mkdir(parents=True, exist_ok=True)
-    protocol = (SCREEN / "criteria.md").read_text(encoding="utf-8")
+    protocol = (CRITERIA_FILE).read_text(encoding="utf-8")
     pages = []
     for c in coders:
         html, n = build(c, asg_new, pool, protocol, seed)

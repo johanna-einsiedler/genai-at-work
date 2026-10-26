@@ -4,7 +4,7 @@ use the model's values everywhere and the coders' values on a random subset to c
 with valid intervals.
 
     python3 -m scripts.extraction.ppi --selftest
-    python3 -m scripts.extraction.ppi [--out results/extraction/ppi_estimates.json]
+    python3 -m scripts.extraction.ppi [--out labeling/ppi_estimates.json]
 
 The paper is the unit. For a statistic, paper i has the model's value f_i (every paper) and,
 on the n labelled papers of the random validation stratum U, the coder's value y_i.
@@ -42,7 +42,7 @@ from . import taxonomy as T  # noqa: E402
 
 DATASET = T.EXTRACTION / "dataset"
 FRAME = T.EXTRACTION / "sampling_frame.csv"
-OUT = T.ROOT / "results" / "extraction" / "ppi_estimates.json"
+OUT = T.EXTRACTION / "ppi_estimates.json"
 Z = 1.959964
 MIN_LABELLED = 5
 BOOT = 2000

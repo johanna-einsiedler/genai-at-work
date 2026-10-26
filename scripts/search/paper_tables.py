@@ -28,8 +28,9 @@ if __package__ in (None, ""):
 from .render import frozen_entry, load_blocks, render_openalex, variant_groups  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS = ROOT / "search" / "results"
-POOL = ROOT / "search" / "screening"
+from ..paths import ABSTRACT, ABSTRACTS, ABSTRACT_T1, LABELING, SEARCH_RESULTS  # noqa: E402
+RESULTS = SEARCH_RESULTS
+POOL = ABSTRACTS
 
 # The paper reports two tiers under these names (exposure measures, T2, are curated by hand
 # and are not part of the search reported).
@@ -284,7 +285,7 @@ def sources_table_both(blocks, label="tab:sources"):
 
 # ---------------------------------------------------------------- taxonomy
 
-TAXONOMY = ROOT / "search" / "extraction" / "taxonomy" / "base.csv"     # the taxonomy module reads it
+TAXONOMY = LABELING / "taxonomy" / "base.csv"     # the taxonomy module reads it
 
 
 def _tex_cell(s):
@@ -326,7 +327,7 @@ def agreement_table():
     from scripts.screening.common import row_tiers as _row_tiers
     TIERS = [t for _, t in globals()["TIERS"]]
     row_tiers = lambda r: [t for t in _row_tiers(r) if t in TIERS]
-    screen = ROOT / "search" / "screening"
+    screen = ABSTRACT
     long = {(r["labeler"], r["record_id"]): r for r in read_csv(screen / "labels_long.csv")}
     asg = {r["record_id"]: r for r in read_csv(screen / "labels_assignment.csv")}
     sample = {r["record_id"]: r for r in read_csv(screen / "labels_sample.csv")}
@@ -398,12 +399,12 @@ def appendix(blocks):
         q = esc(render_openalex(variant_groups(variant, blocks))[0])
         out.append(f"\\subsection*{{{NAME[label]}}}\n\n{{\\footnotesize\\ttfamily\\sloppy\\noindent {q}\\par}}\n")
     out.append(prompt_appendix())
-    stats = ROOT / "results" / "abstract_screening_T1" / "tables" / "appendix_t1_screening.tex"
-    if stats.exists():                       # written by results/abstract_screening_T1/compare.py
+    stats = ABSTRACT_T1 / "tables" / "appendix_t1_screening.tex"
+    if stats.exists():                       # written by screening/abstract/T1/compare.py
         out.append("%==========================================================================\n"
                    + stats.read_text())
-    ext = ROOT / "results" / "extraction" / "tables" / "appendix_extraction.tex"
-    if ext.exists():                         # written by results/extraction/compare.py
+    ext = LABELING / "tables" / "appendix_extraction.tex"
+    if ext.exists():                         # written by labeling/compare.py
         out.append("%==========================================================================\n"
                    + ext.read_text())
     return "\n".join(out)
@@ -524,7 +525,7 @@ def main() -> int:
         e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
         t = t[:s] + taxonomy_table() + t[e:]
 
-    if "\\label{tab:agreement}" in t and (ROOT / "search" / "screening" / "labels_long.csv").exists():
+    if "\\label{tab:agreement}" in t and (ABSTRACT / "labels_long.csv").exists():
         lab = t.index("\\label{tab:agreement}")
         s = t.rindex("\\begin{longtable}", 0, lab)
         e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")

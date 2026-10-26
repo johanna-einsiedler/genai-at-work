@@ -24,7 +24,7 @@ Semantic Scholar behaves:
 
 Set S2_API_KEY for a free key; unkeyed access is rate-limited to roughly one
 request per second and answers HTTP 429 readily. Downloads are cached per
-year under search/raw/s2/; the current year is always re-pulled.
+year under data/search/raw/s2/; the current year is always re-pulled.
 """
 
 import argparse
@@ -47,7 +47,8 @@ from .render import (_clause, frozen_window, group_terms, load_blocks,  # noqa: 
 from .sources.base import SourceError, fetch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-CACHE = ROOT / "search" / "raw" / "s2"
+from ..paths import SEARCH_RAW  # noqa: E402
+CACHE = SEARCH_RAW / "s2"
 API = "https://api.semanticscholar.org/graph/v1/paper/search/bulk"
 FIELDS = "title,abstract,year,publicationDate,venue,externalIds,authors,publicationTypes"
 KEY = os.environ.get("S2_API_KEY")

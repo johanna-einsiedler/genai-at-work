@@ -7,11 +7,11 @@
     python3 -m scripts.extraction.extract --write-prompt [--note TEXT]
 
 One call per paper (Gemini, the system prompt of schema.py: the codebook, the answer format,
-the O*NET list), cached under search/extraction/llm/<prompt hash>_<model>/<rid>.jsonl, so an
+the O*NET list), cached under labeling/llm/<prompt hash>_<model>/<rid>.jsonl, so an
 interrupted run resumes and a rerun with the same prompt costs nothing; a paper whose text
 changed since the cached call is read again. Every quote is checked against the PDF text
 (scripts/screening/fulltext_judge.check_quote, snap_quote), the checks of checks.py are run,
-and the record is written to search/extraction/model/<rid>.json with its quotes, issues and
+and the record is written to labeling/model/<rid>.json with its quotes, issues and
 the human-review flag. extractions.csv/.jsonl summarise the run.
 
 The prompt must be logged before a run: the hash of the current prompt (codebook + rules +

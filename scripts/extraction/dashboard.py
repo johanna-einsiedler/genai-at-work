@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the dashboard page from the canonical dataset and the PPI estimates.
 
-    python3 -m scripts.extraction.dashboard [--out results/extraction/dashboard.html]
+    python3 -m scripts.extraction.dashboard [--out labeling/dashboard.html]
 
 One self-contained HTML file (no external libraries): the state of the pipeline (papers per
 stage and stratum), the headline statistics with their prediction-powered intervals, the
@@ -26,7 +26,7 @@ if __package__ in (None, ""):
 from . import taxonomy as T  # noqa: E402
 
 DATASET = T.EXTRACTION / "dataset"
-RESULTS = T.ROOT / "results" / "extraction"
+RESULTS = T.EXTRACTION
 OUT = RESULTS / "dashboard.html"
 
 

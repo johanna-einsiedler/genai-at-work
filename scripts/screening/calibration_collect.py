@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read the coders' Metalens exports back into calibration labels.
 
-    python3 -m scripts.screening.calibration_collect [--exports search/fulltext/metalens/exports]
+    python3 -m scripts.screening.calibration_collect [--exports screening/fulltext/T1/metalens/exports]
 
 Each coder reviews their papers in their own Metalens dataset and downloads it with the
 dataset page's "Export JSON" button. Put the files in the exports folder; the coder is read
@@ -9,7 +9,7 @@ from the dataset title ("calibration coder1") or, failing that, from the file na
 paper's record id is its PDF's file name (<record_id>.pdf). A paper counts as reviewed once
 the coder pressed "verify" (or "flag") on it; the newest export of a coder wins.
 
-Writes search/fulltext/calibration_labels.csv, one row per (paper, coder): the coder's value
+Writes screening/fulltext/T1/calibration_labels.csv, one row per (paper, coder): the coder's value
 for each criterion next to the model's call, the overturn reasons, the sample size, notes,
 and the paper-level label (include when all four criteria are true, exclude otherwise;
 the coders answer true or false only). Prints progress per coder, how often the coders changed the
@@ -29,7 +29,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.screening"
 
 ROOT = Path(__file__).resolve().parents[2]
-FULL = ROOT / "search" / "fulltext"
+from ..paths import FULLTEXT_T1 as FULL, PDFS, PDF_DIR, TXT_DIR  # noqa: E402
 EXPORTS = FULL / "metalens" / "exports"
 OUT = FULL / "calibration_labels.csv"
 CRITS = ["t1_ai_treatment", "t1_work_outcome", "t1_per_person_team", "t1_design"]

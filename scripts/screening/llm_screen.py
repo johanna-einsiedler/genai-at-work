@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LLM title/abstract screening, after Henninger et al. (2026), with repeated runs.
 
-The system prompt is a versioned prompt file (search/screening/prompts/<v>.md):
+The system prompt is a versioned prompt file (screening/abstract/prompts/<v>.md):
 the criteria verbatim, a Guidance block the tuning loop may rewrite, and the
 output rules. The model answers every criterion of every tier separately
 (true / false / unclear) through a JSON schema; verdicts are derived afterwards
@@ -17,7 +17,7 @@ makes a criterion "unclear", which keeps the paper in (evaluate.py).
     python3 -m scripts.screening.llm_screen --prompt v3 --ids pool --batch --yes   # whole pool, Batches API
     python3 -m scripts.screening.llm_screen --prompt v3 --ids pool --batch --submit-only  # submit, collect later
 
-Results are cached per (prompt hash, model, effort) under search/screening/llm/,
+Results are cached per (prompt hash, model, effort) under screening/abstract/llm/,
 one JSONL line per run, so re-runs only fill what is missing and a prompt edit
 starts a fresh, separately recorded run. Submitted batches are logged in
 batches.jsonl and collected on the next invocation if the process is killed.

@@ -10,7 +10,7 @@ abstract apart, and the codebook's variables as questions; it returns items — 
 passage (one page) or a table (caption, header, rows, as the text layer prints them) — each
 with the fields it bears on, and per variable group a confidence that the items suffice.
 Every passage is checked against the page text (quote check, snapping, table cells) and
-every table row's numbers against the page. Written to search/extraction/passages/<rid>.json;
+every table row's numbers against the page. Written to labeling/passages/<rid>.json;
 pass 2 (extract.py --from-passages) answers from the items alone.
 """
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export full-text screening results for review in Metalens.
 
-    python3 -m scripts.screening.metalens_export [--ids search/fulltext/validation_sample.csv] [--schema metalens.json]
+    python3 -m scripts.screening.metalens_export [--ids screening/fulltext/T1/validation_sample.csv] [--schema metalens.json]
 
 Metalens (the authors' review interface) shows a paper's PDF next to the model's
 answers with the quoted evidence highlighted. Its input schema has not been
@@ -9,7 +9,7 @@ supplied yet, so `to_metalens()` emits our native shape and marks the export
 "schema": "pending". Once the schema arrives, map the native fields in that one
 function and pass --schema to validate every file against it.
 
-Native shape, per paper (search/fulltext/metalens/<rid>.json):
+Native shape, per paper (screening/fulltext/T1/metalens/<rid>.json):
   record_id, title, pdf_path, tiers, verdicts, evidence[] (tier, criterion, answer,
   uncertainty, quote, page, quote_found), t1_n {value, quote, page}, participants,
   rationale.

@@ -4,9 +4,9 @@ model's value, the change events, and the row alignment (rows added or deleted b
 
     python3 -m scripts.extraction.collect_labels
 
-Reads search/extraction/corrections/<rid>.<coder>.json (pull.py), model/<rid>.json and
-sampling_frame.csv; writes results/extraction/human_cells.csv, events.csv, row_alignment.csv
-and papers_labelled.csv. results/extraction/compare.py computes the tables from these.
+Reads labeling/corrections/<rid>.<coder>.json (pull.py), model/<rid>.json and
+sampling_frame.csv; writes labeling/human_cells.csv, events.csv, row_alignment.csv
+and papers_labelled.csv. labeling/compare.py computes the tables from these.
 """
 
 import csv
@@ -25,7 +25,7 @@ from .merge import cells_of  # noqa: E402
 from .pull import CORRECTIONS, plain  # noqa: E402
 from .sampling_frame import FRAME  # noqa: E402
 
-OUT = T.ROOT / "results" / "extraction"
+OUT = T.EXTRACTION
 
 
 def _cell(x):

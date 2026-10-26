@@ -7,7 +7,10 @@ from pathlib import Path
 
 from textnorm import norm  # canonical — must match audit.py's comparator exactly
 
-ROOT = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.paths import LABELING_ARCHIVE  # noqa: E402
+ROOT = LABELING_ARCHIVE
 
 
 kinds = {}

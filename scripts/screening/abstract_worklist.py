@@ -11,7 +11,7 @@ first), opens the next five in tabs, and remembers which rows were ticked.
 Regenerate it after each pool rebuild; ticked rows whose record has an
 abstract by then simply disappear.
 
-Writes search/screening/zotero/abstract_worklist.html.
+Writes data/abstracts/zotero/abstract_worklist.html.
 """
 
 import argparse
@@ -24,6 +24,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import ABSTRACTS  # noqa: E402
 from .common import SCREEN, load_pool  # noqa: E402
 
 ORDER = {"T1": 0, "T2": 1, "T3": 2}
@@ -39,13 +40,13 @@ def page_url(e):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default=str(SCREEN / "zotero" / "abstract_worklist.html"))
+    ap.add_argument("--out", default=str(ABSTRACTS / "zotero" / "abstract_worklist.html"))
     ap.add_argument("--tier", help="only records retrieved by this tier, e.g. T1")
     ap.add_argument("--new", help="file of record ids to mark as new (listed first)")
     a = ap.parse_args()
     new = set(Path(a.new).read_text().split()) if a.new else set()
     miss = [e for e in load_pool().values() if not e.get("abstract") and page_url(e)]
-    na = SCREEN / "pool_no_abstract.jsonl"           # set aside as not retrievable: still listed,
+    na = ABSTRACTS / "pool_no_abstract.jsonl"           # set aside as not retrievable: still listed,
     if na.exists():                                   # so a second pass can recover them
         import json
         miss += [e for e in (json.loads(l) for l in na.open()) if page_url(e)]

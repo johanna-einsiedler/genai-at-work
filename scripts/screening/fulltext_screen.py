@@ -7,8 +7,8 @@
     python3 -m scripts.screening.fulltext_screen --prompt f0 --batch --yes      # the whole set
     python3 -m scripts.screening.fulltext_screen --prompt f0 --mock             # no API
 
-Input: search/screening/fulltext_set.csv (record_id, fulltext_tiers — written by
-evaluate.py --pool) and the page-marked text files search/fulltext/txt/<rid>.txt
+Input: screening/abstract/fulltext_set.csv (record_id, fulltext_tiers — written by
+evaluate.py --pool) and the page-marked text files data/pdfs/txt/<rid>.txt
 (zotero_import.py). Only the tiers that reached full text are assessed.
 
 For every criterion the model returns an answer (true / false / unclear), an
@@ -17,7 +17,7 @@ fulltext_review.py checks each quote against the page text, derives the verdicts
 with the same rule as the abstract stage (common.decide) and builds the review
 queues. Sample size is recorded (t1_n), never judged here.
 
-Runs are cached under search/fulltext/llm/<hash>_<model>_<effort>/<rid>.jsonl,
+Runs are cached under screening/fulltext/T1/llm/<hash>_<model>_<effort>/<rid>.jsonl,
 one per paper, so a rerun only does what is missing.
 """
 
@@ -32,6 +32,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import FULLTEXT_T1  # noqa: E402
 from .common import (ALL_CRITERIA, CRITERIA, SCREEN, TIERS, TRI,  # noqa: E402
                      load_pool, read_csv)
 from .llm_screen import (PRICE, Store, _batches, _collect, _save_batches, parse,  # noqa: E402
@@ -40,8 +41,7 @@ from .prompts import load_prompt, prompt_hash, write_prompt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 # Mock runs point this at a scratch directory, like SCREENING_DIR for the abstract stage.
-FULL = Path(os.environ.get("FULLTEXT_DIR") or ROOT / "search" / "fulltext")
-TXT = FULL / "txt"
+from ..paths import FULLTEXT_T1 as FULL, PDFS, PDF_DIR, TXT_DIR as TXT  # noqa: E402
 MODEL = "gemini-3.1-pro-preview"      # the model every run used; pass --model to change it
 
 OUTPUT_BLOCK = """## Output
@@ -102,7 +102,7 @@ def request_hash(prompt_text):
 
 def load_set(path=None):
     """{record_id: [tiers]} from fulltext_set.csv."""
-    p = Path(path) if path else SCREEN / "fulltext_set.csv"
+    p = Path(path) if path else FULLTEXT_T1 / "fulltext_set.csv"
     if not p.exists():
         raise SystemExit(f"no {p}; run evaluate.py --pool first")
     return {r["record_id"]: [t for t in r["fulltext_tiers"].split("|") if t]
@@ -306,7 +306,7 @@ def screen_one(rec, tiers, text, prompt, model=MODEL, effort="high", max_tokens=
 class TuningStage:
     """What tune_prompt.py needs from the full-text stage.
 
-    Sample and reference labels live under search/fulltext/: validation_sample.csv
+    Sample and reference labels live under screening/fulltext/T1/: validation_sample.csv
     (record_id, split, tiers) from fulltext_review.py and labels_reference.csv from
     adjudicate.py run on the two reviewers' validation sheets.
     """

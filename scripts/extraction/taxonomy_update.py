@@ -3,7 +3,7 @@
 the current taxonomy with one model call, and let the user accept the result.
 
     python3 -m scripts.extraction.taxonomy_update --batch NAME [--ids FILE] [--min-papers 3]
-    python3 -m scripts.extraction.taxonomy_update --accept search/extraction/taxonomy/proposals/NAME.json [--by NAME]
+    python3 -m scripts.extraction.taxonomy_update --accept labeling/taxonomy/proposals/NAME.json [--by NAME]
 
 Proposals come from the model records (an open field with value `other` and a proposed term)
 and from the coders' corrections (a term typed in Metalens). The call sees, per open field,

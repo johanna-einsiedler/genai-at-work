@@ -4,7 +4,7 @@
     python3 -m scripts.screening.adjudicate              # queue + agreement report; the reference
                                                          # once every disagreement is resolved
     python3 -m scripts.screening.adjudicate --mock-fill  # tests only: fabricate A, B and 'agreed'
-    python3 -m scripts.screening.adjudicate --dir search/fulltext --a validation_A.csv --b validation_B.csv
+    python3 -m scripts.screening.adjudicate --dir screening/fulltext/T1 --a validation_A.csv --b validation_B.csv
                                                          # the full-text reviewers' sheets
 
 A sheet row carries a `tiers` column (the tiers whose search retrieved the record,

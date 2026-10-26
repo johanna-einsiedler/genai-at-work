@@ -5,11 +5,11 @@
 
 The scorer sees the four descriptions of one task (knowledge_education,
 goal_path_specification, interdependence, resources_context) and the rubric
-(search/extraction/complexity_rubric.md), nothing else of the paper; two runs give a
+(labeling/complexity_rubric.md), nothing else of the paper; two runs give a
 model-vs-model agreement per dimension. The call is keyed by a hash of the four texts, so a
 corrected description is re-scored and an unchanged one costs nothing. A task is Complex when
 at least three of the four dimensions score yes. Written to
-search/extraction/complexity/<rid>.json; these scores never enter Metalens (the coder scores
+labeling/complexity/<rid>.json; these scores never enter Metalens (the coder scores
 blind too).
 """
 

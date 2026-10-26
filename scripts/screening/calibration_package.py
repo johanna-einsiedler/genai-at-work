@@ -10,7 +10,7 @@ calibration papers.
     python3 -m scripts.screening.calibration_package
     python3 -m scripts.screening.calibration_package --test 10    # a trial set outside the sample
 
-Each coder gets, under search/fulltext/metalens/calibration/<coder>/: papers/ (the import
+Each coder gets, under screening/fulltext/T1/metalens/calibration/<coder>/: papers/ (the import
 file and the PDF of every calibration paper the coder labels, primary or second), the preset
 genai-work-fulltext-t1.json, checklist.csv (their papers in labelling order) and README.md
 (set-up, what to do per paper, how to save). Run after fulltext_metalens.py; it refuses if
@@ -23,9 +23,10 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-IMPORT = ROOT / "search" / "fulltext" / "metalens" / "import"
-BASE = ROOT / "search" / "fulltext" / "metalens" / "calibration"
-PRESET = ROOT / "search" / "screening" / "metalens_preset" / "genai-work-fulltext-t1.json"
+from ..paths import ABSTRACTS, FULLTEXT_T1  # noqa: E402
+IMPORT = FULLTEXT_T1 / "metalens" / "import"
+BASE = FULLTEXT_T1 / "metalens" / "calibration"
+PRESET = FULLTEXT_T1 / "metalens_preset" / "genai-work-fulltext-t1.json"
 CODERS = ("coder1", "coder2", "coder3")
 
 GUIDE = """# Full-text calibration: {coder}
@@ -73,7 +74,7 @@ Then:
 ## Saving your work
 
 At the end of every session, open the dataset page and press **Export JSON**. Send the file,
-or put it in `search/fulltext/metalens/exports/`. Keep *{coder}* in the dataset title so the
+or put it in `screening/fulltext/T1/metalens/exports/`. Keep *{coder}* in the dataset title so the
 labels are attributed to you; a later export replaces an earlier one.
 """
 
@@ -88,8 +89,8 @@ TEST_NOTE = """> **Trial run.** These {n} papers are not part of the calibration
 def test_package(n, seed=20261020):
     import json
     import random
-    drawn = {r["record_id"] for r in csv.DictReader((ROOT / "search" / "fulltext" / "calibration_T1.csv").open())}
-    res = [json.loads(l) for l in (ROOT / "search" / "fulltext" / "fulltext_scores.jsonl").open()]
+    drawn = {r["record_id"] for r in csv.DictReader((FULLTEXT_T1 / "calibration_T1.csv").open())}
+    res = [json.loads(l) for l in (FULLTEXT_T1 / "fulltext_scores.jsonl").open()]
     res = [r for r in res if r.get("status") == "done" and r["record_id"] not in drawn
            and (IMPORT / f"{r['record_id']}.json").exists() and "title not found" not in r["human_review_why"]]
     rng = random.Random(seed)
@@ -108,7 +109,7 @@ def test_package(n, seed=20261020):
     if d.exists():
         shutil.rmtree(d)
     (d / "papers").mkdir(parents=True)
-    pool = {json.loads(l)["record_id"]: json.loads(l) for l in (ROOT / "search" / "screening" / "T1_pool.jsonl").open()}
+    pool = {json.loads(l)["record_id"]: json.loads(l) for l in (ABSTRACTS / "T1_pool.jsonl").open()}
     with (d / "checklist.csv").open("w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["order", "record_id", "why_chosen", "model_score", "title"])
@@ -135,7 +136,7 @@ def test_package(n, seed=20261020):
 def main() -> int:
     if len(sys.argv) > 2 and sys.argv[1] == "--test":
         return test_package(int(sys.argv[2]))
-    rows = [r for r in csv.DictReader((ROOT / "search" / "fulltext" / "calibration_T1.csv").open())
+    rows = [r for r in csv.DictReader((FULLTEXT_T1 / "calibration_T1.csv").open())
             if r["role"] == "sample"]
     missing = [r["record_id"] for r in rows if not (IMPORT / f"{r['record_id']}.json").exists()]
     if missing:
@@ -166,7 +167,7 @@ def main() -> int:
                     zf.write(f, f.relative_to(BASE))
         print(f"{c}: {len(mine)} papers ({n_p} primary, {len(mine) - n_p} second) -> {z.relative_to(ROOT)} "
               f"({z.stat().st_size // 1_000_000} MB)")
-    (ROOT / "search" / "fulltext" / "metalens" / "exports").mkdir(parents=True, exist_ok=True)
+    (FULLTEXT_T1 / "metalens" / "exports").mkdir(parents=True, exist_ok=True)
     return 0
 
 

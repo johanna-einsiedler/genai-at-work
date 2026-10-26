@@ -10,7 +10,7 @@ else by normalised title. So a PDF saved with the Zotero Connector from a landin
 which creates a new item without our tag, is matched as well.
 
 The matched rows are written in Zotero's CSV export vocabulary and handed to
-zotero_import.py, which copies each PDF to search/fulltext/pdf/<record_id>.pdf, extracts
+zotero_import.py, which copies each PDF to data/pdfs/pdf/<record_id>.pdf, extracts
 its page-marked text and rewrites status.csv and missing_pdf.csv for --set.
 """
 
@@ -29,6 +29,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import ABSTRACTS  # noqa: E402
 from .common import SCREEN, load_pool  # noqa: E402
 from .zotero_import import index_pool, match_row  # noqa: E402
 
@@ -83,7 +84,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     pool = load_pool()
-    na = SCREEN / "pool_no_abstract.jsonl"
+    na = ABSTRACTS / "pool_no_abstract.jsonl"
     if na.exists():
         for line in na.open():
             e = json.loads(line)
@@ -100,13 +101,13 @@ def main() -> int:
         set_file = Path(a.set)
         wanted = {r["record_id"] for r in csv.DictReader(set_file.open())}
     else:                                 # every record the abstract screener kept for T1
-        t1 = {json.loads(l)["record_id"] for l in (SCREEN / "T1_pool.jsonl").open()}
+        t1 = {json.loads(l)["record_id"] for l in (ABSTRACTS / "T1_pool.jsonl").open()}
         wanted = {json.loads(l)["record_id"] for l in (SCREEN / "decisions.jsonl").open()
                   if json.loads(l)["status"] == "kept"} & t1
         set_file = tmpdir / "kept_T1.csv"
         set_file.write_text("record_id\n" + "".join(f"{r}\n" for r in sorted(wanted)))
     rows = [r for r in rows if r["Manual Tags"][4:] in wanted]
-    have = {p.stem for p in (ROOT / "search" / "fulltext" / "pdf").glob("*.pdf")}
+    have = {p.stem for p in PDF_DIR.glob("*.pdf")}
     new = {r["Manual Tags"][4:] for r in rows} - have
     print(f"Zotero items with a stored PDF matched to the records wanted: {len(rows)} (by {how}, all records); "
           f"new to the pipeline: {len(new)}")

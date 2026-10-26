@@ -24,7 +24,7 @@ from .common import CRITERIA, SCREEN, load_pool, read_csv, tri  # noqa: E402
 from .metalens_preset import HELP  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-FULL = ROOT / "search" / "fulltext"
+from ..paths import FULLTEXT_T1 as FULL, PDFS, PDF_DIR, TXT_DIR  # noqa: E402
 
 
 def page_link(e):
@@ -58,7 +58,7 @@ def main() -> int:
     cards = []
     for i, rid in enumerate(ids, 1):
         e = pool.get(rid, {})
-        pdf = FULL / "pdf" / f"{rid}.pdf"
+        pdf = PDF_DIR / f"{rid}.pdf"
         links = [f'<a href="{html.escape(page_link(e))}" target="_blank" rel="noopener">paper page</a>']
         if pdf.exists():
             links.insert(0, f'<a href="file://{html.escape(str(pdf))}" target="_blank">PDF on disk</a>')

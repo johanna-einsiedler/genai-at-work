@@ -10,7 +10,7 @@ finding type, the arm's AI role, the study's expertise). For each group with at 
 statements the model writes one paragraph (4 to 10 sentences) from the statements alone, each
 sentence ending with the ids it rests on, as [rid:k]; the script rejects a paragraph with an
 uncited sentence or an id outside the group, asks once more, then marks the group failed.
-Drafts go to results/extraction/synthesis/<group>.md with the statements listed under them;
+Drafts go to labeling/synthesis/<group>.md with the statements listed under them;
 a group whose statements have not changed (hash) is not redrafted. The manuscript's prose is
 the authors'; these are its raw material, traceable to a quoted passage each.
 """
@@ -32,7 +32,7 @@ from . import taxonomy as T  # noqa: E402
 from .llm import MODEL, call, client as make_client  # noqa: E402
 
 DATASET = T.EXTRACTION / "dataset"
-OUT = T.ROOT / "results" / "extraction" / "synthesis"
+OUT = T.EXTRACTION / "synthesis"
 CACHE = OUT / ".cache.jsonl"
 SCHEMA = {"type": "object", "properties": {"paragraph": {"type": "string"}}, "required": ["paragraph"]}
 CITE = re.compile(r"\[([0-9a-f]{12}:\d+)(?:,\s*[0-9a-f]{12}:\d+)*\]")
@@ -148,7 +148,7 @@ def main() -> int:
                 groups[(dim, val)].append(s)
     client = None
     index = ["# Synthesis drafts\n", "One paragraph per group, every sentence citing statement ids ([record:k], see "
-             "search/extraction/dataset/statements.csv). Drafts, not prose for the manuscript.\n"]
+             "labeling/dataset/statements.csv). Drafts, not prose for the manuscript.\n"]
     n_new = n_fail = 0
     written = set()
     for (dim, val), items in sorted(groups.items()):

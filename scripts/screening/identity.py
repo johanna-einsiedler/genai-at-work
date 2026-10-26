@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Paper identity: the same paper under two record ids, found from titles and abstracts.
 
-    python3 -m scripts.screening.identity                 # report on search/screening/pool.jsonl
+    python3 -m scripts.screening.identity                 # report on data/abstracts/pool.jsonl
     python3 -m scripts.screening.identity --apply         # merge duplicates in the pool files
 
 The pool build links records that share a DOI or an arXiv id, or whose normalised titles are
@@ -21,7 +21,7 @@ below:
 
 Borderline pairs (a near-identical title with abstracts sharing 0.2 to 0.3, or a title similarity
 of 0.6 to 0.9 with abstracts sharing 0.3 to 0.5) are kept apart and listed in
-search/screening/identity_borderline.csv for information: a duplicate that survives is read
+screening/abstract/identity_borderline.csv for information: a duplicate that survives is read
 twice at full text and caught there, which costs a reading and loses nothing. In the pool, unrelated abstracts never exceed a Jaccard of about 0.2, versions of one paper rarely
 fall below 0.3, and similar titles with little abstract overlap are different papers on the same
 topic (the bulk of the near pairs), so the thresholds sit in the gaps. Candidate pairs come from an inverted
@@ -48,12 +48,13 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import ABSTRACTS  # noqa: E402
 from .common import SCREEN, read_csv  # noqa: E402
 
 TITLE_SAME, TITLE_NEAR = 0.9, 0.6
 ABS_SAME, ABS_DIFF, ABS_RETITLED = 0.3, 0.2, 0.5
 RESCREEN_BELOW = 0.8          # a carried-forward record whose abstract moved below this is screened again
-BORDERLINE = SCREEN / "identity_borderline.csv"
+BORDERLINE = ABSTRACTS / "identity_borderline.csv"
 SCREENERS = [("t1v0", "gemini-3.1-pro-preview", "default"), ("t3v0", "gemini-3.1-pro-preview", "default")]
 STOP = {"the", "and", "for", "with", "that", "this", "from", "are", "was", "were", "our", "their",
         "study", "studies", "results", "using", "based", "between", "into", "than", "also", "these",
@@ -307,7 +308,7 @@ def write_review(rows):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--pool", default=str(SCREEN / "pool.jsonl"))
+    ap.add_argument("--pool", default=str(ABSTRACTS / "pool.jsonl"))
     ap.add_argument("--apply", action="store_true", help="rewrite the pool files with duplicates merged")
     a = ap.parse_args()
     pool_path = Path(a.pool)

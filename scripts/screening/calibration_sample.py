@@ -18,8 +18,8 @@ coders see the same mix; DOUBLE papers, an equal number per coder pair and sprea
 the strata, get a second coder who labels independently. With N = 150 and DOUBLE = 30,
 each coder labels 50 papers as primary and 10 as second coder.
 
-Writes search/fulltext/calibration_T1.csv and three download lists (via export_bibtex), in
-search/screening/zotero/: T1_calibration_sample_missing_pdf.bib (download first),
+Writes screening/fulltext/T1/calibration_T1.csv and three download lists (via export_bibtex), in
+data/abstracts/zotero/: T1_calibration_sample_missing_pdf.bib (download first),
 T1_calibration_reserve_missing_pdf.bib, and T1_t1_kept_missing_pdf.bib (every other kept T1
 record without a PDF). --status refreshes all three after new PDFs arrive.
 """
@@ -37,11 +37,12 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
+from ..paths import ABSTRACTS  # noqa: E402
 from .common import SCREEN  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "search" / "fulltext" / "calibration_T1.csv"
-PDF = ROOT / "search" / "fulltext" / "pdf"
+from ..paths import ABSTRACTS, FULLTEXT_T1, PDFS, PDF_DIR as PDF  # noqa: E402
+OUT = FULLTEXT_T1 / "calibration_T1.csv"
 SEED = 20261019
 N, RESERVE, DOUBLE = 150, 30, 30
 CODERS = ["coder1", "coder2", "coder3"]
@@ -51,7 +52,7 @@ COLS = ["order", "record_id", "role", "stratum", "primary", "second", "pdf", "ti
 
 
 def population():
-    pool = {json.loads(l)["record_id"]: json.loads(l) for l in (SCREEN / "T1_pool.jsonl").open()}
+    pool = {json.loads(l)["record_id"]: json.loads(l) for l in (ABSTRACTS / "T1_pool.jsonl").open()}
     dec = [json.loads(l) for l in (SCREEN / "decisions.jsonl").open()]
     out = []
     for d in dec:
@@ -99,12 +100,12 @@ def draw():
 
 
 def _bib(ids, stem):
-    path = ROOT / "search" / "screening" / "zotero" / f"{stem}.txt"
+    path = ABSTRACTS / "zotero" / f"{stem}.txt"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(ids) + "\n")
     subprocess.run([sys.executable, "-m", "scripts.screening.export_bibtex", "--ids", str(path)], cwd=ROOT,
                    check=True, stdout=subprocess.DEVNULL)
-    return f"search/screening/zotero/T1_{stem}.bib"
+    return f"data/abstracts/zotero/T1_{stem}.bib"
 
 
 def write_missing_bib(rows):
@@ -113,19 +114,19 @@ def write_missing_bib(rows):
     sample = [r["record_id"] for r in rows if r["role"] == "sample" and not r["pdf"]]
     reserve = [r["record_id"] for r in rows if r["role"] == "reserve" and not r["pdf"]]
     cal = {r["record_id"] for r in rows if r["role"] in ("sample", "unobtainable")}   # tried already
-    miss_csv = ROOT / "search" / "fulltext" / "missing_pdf.csv"
+    miss_csv = PDFS / "missing_pdf.csv"
     rest = [r["rid"] for r in csv.DictReader(miss_csv.open()) if r["rid"] not in cal] if miss_csv.exists() else []
-    old = ROOT / "search" / "screening" / "zotero" / "T1_calibration_T1_missing_pdf.bib"
+    old = ABSTRACTS / "zotero" / "T1_calibration_T1_missing_pdf.bib"
     old.unlink(missing_ok=True)
-    (ROOT / "search" / "screening" / "zotero" / "calibration_T1_missing_pdf.txt").unlink(missing_ok=True)
+    (ABSTRACTS / "zotero" / "calibration_T1_missing_pdf.txt").unlink(missing_ok=True)
     return {"calibration sample": (len(sample), _bib(sample, "calibration_sample_missing_pdf")),
             "calibration reserve": (len(reserve), _bib(reserve, "calibration_reserve_missing_pdf")),
             "all other kept T1 records": (len(rest), _bib(rest, "t1_kept_missing_pdf"))}
 
 
 
-WORKLIST = ROOT / "search" / "screening" / "zotero" / "calibration_pdf_worklist.html"
-GENERAL_WORKLIST = ROOT / "search" / "screening" / "zotero" / "kept_pdf_worklist.html"
+WORKLIST = ABSTRACTS / "zotero" / "calibration_pdf_worklist.html"
+GENERAL_WORKLIST = ABSTRACTS / "zotero" / "kept_pdf_worklist.html"
 
 
 def page_link(r):
@@ -140,7 +141,7 @@ def page_link(r):
 def write_general_worklist(ids):
     """The same click-through page for every other kept T1 record still without a PDF,
     grouped by publisher (DOI prefix) so one site's papers come one after another."""
-    pool = {json.loads(l)["record_id"]: json.loads(l) for l in (SCREEN / "T1_pool.jsonl").open()}
+    pool = {json.loads(l)["record_id"]: json.loads(l) for l in (ABSTRACTS / "T1_pool.jsonl").open()}
     rows = []
     for rid in ids:
         e = pool.get(rid) or {}
@@ -303,7 +304,7 @@ def main() -> int:
             print(f"to download, {what}: {n} -> {path}")
         ns, nr = write_worklist(rows)
         print(f"click-through page ({ns} sample, {nr} reserve): {WORKLIST.relative_to(ROOT)}")
-        rest = [x for x in (ROOT / "search" / "screening" / "zotero" / "t1_kept_missing_pdf.txt").read_text().split() if x]
+        rest = [x for x in (ABSTRACTS / "zotero" / "t1_kept_missing_pdf.txt").read_text().split() if x]
         ng, _ = write_general_worklist(rest)
         print(f"click-through page for all other kept papers ({ng}): {GENERAL_WORKLIST.relative_to(ROOT)}")
         return 0
