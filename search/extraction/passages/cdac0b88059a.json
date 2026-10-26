@@ -1,0 +1,961 @@
+{
+ "record_id": "cdac0b88059a",
+ "title": "Generative AI at Work",
+ "status": "done",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "0e8056c77b",
+ "read_at": "2026-10-26T20:22:57",
+ "sections": {
+  "headings": [
+   [
+    "intro",
+    "1.1 Technical Primer"
+   ],
+   [
+    "methods",
+    "2 Our Setting: LLMs for Customer Support"
+   ],
+   [
+    "methods",
+    "2.2 Data Firm Background"
+   ],
+   [
+    "methods",
+    "2.3 AI System Design"
+   ],
+   [
+    "methods",
+    "3 Deployment, Data, and Empirical Strategy"
+   ],
+   [
+    "methods",
+    "3.2 Summary Statistics"
+   ],
+   [
+    "methods",
+    "3.3 Empirical Strategy"
+   ],
+   [
+    "results",
+    "4 Main Results"
+   ],
+   [
+    "methods",
+    "4.2.1 Pre-treatment Worker Skill"
+   ],
+   [
+    "methods",
+    "4.2.2 Pre-treatment Worker Experience"
+   ],
+   [
+    "results",
+    "5 Adherence, Learning, and Conversational Change"
+   ],
+   [
+    "results",
+    "5.1 Adherence to AI recommendations"
+   ],
+   [
+    "results",
+    "5.2 Worker Learning"
+   ],
+   [
+    "results",
+    "6.3 Attrition"
+   ],
+   [
+    "discussion",
+    "7 Conclusion"
+   ],
+   [
+    "references",
+    "References"
+   ],
+   [
+    "appendix",
+    "Figure 1: Sample AI Output"
+   ],
+   [
+    "appendix",
+    "Figure 2: Ra w Productivity Distributions, by AI Treatment"
+   ],
+   [
+    "appendix",
+    "Figure 3: Event Studies, Resolutions Per Hour"
+   ],
+   [
+    "appendix",
+    "Figure 4: Event Studies, Additional Outcomes"
+   ],
+   [
+    "methods",
+    "Months to/from AI Deployment"
+   ],
+   [
+    "appendix",
+    "Figure 5: Heterogeneity of AI Impact, by Skill and Tenure"
+   ],
+   [
+    "results",
+    "Skill, Additional Outcomes"
+   ],
+   [
+    "appendix",
+    "Figure 8: Experience Cur ves by Deployment Cohort"
+   ],
+   [
+    "appendix",
+    "Figure 9: Heterogeneity of AI Impact, by AI Adherence"
+   ],
+   [
+    "appendix",
+    "Figure 10: AI Adherence over Time"
+   ],
+   [
+    "methods",
+    "Months Since AI Deployment"
+   ],
+   [
+    "appendix",
+    "Figure 11: Productivity during AI System Outages"
+   ],
+   [
+    "results",
+    "A. High Initial Adherence"
+   ],
+   [
+    "appendix",
+    "Figure 13: Within Agent Textual Analysis"
+   ],
+   [
+    "appendix",
+    "Figure 15: Conversation Sentiment"
+   ],
+   [
+    "methods",
+    "Months to/from AI Deployment"
+   ],
+   [
+    "appendix",
+    "Figure 16: Impact of AI on Chat Escalation"
+   ],
+   [
+    "appendix",
+    "Figure 17: Impact of AI Model Deployment on Worker Attrition"
+   ],
+   [
+    "appendix",
+    "Table 1: Applicant Summary Statistics"
+   ],
+   [
+    "appendix",
+    "Table 4: Agent and Customer Sentiment"
+   ],
+   [
+    "methods",
+    "Appendix Materials"
+   ],
+   [
+    "methods",
+    "Months to/from AI Deployment"
+   ],
+   [
+    "results",
+    "Outcomes"
+   ],
+   [
+    "results",
+    "AI Percent Adherence"
+   ]
+  ],
+  "found_methods": true,
+  "found_results": true,
+  "mode": "methods+results+appendix",
+  "chars_total": 127020,
+  "chars_kept": 83608,
+  "abstract_found": true,
+  "front_matter": " NBER WORKING PAPER SERIES GENERATIVE AI AT WORK Erik Brynjolfsson Danielle Li Lindsey R. Raymond Working Paper 31161 http://www.nber.org/papers/w31161 NATIONAL BUREAU OF ECONOMIC RESEARCH 1050 Massachusetts Avenue Cambridge, MA 02138 April 2023, revised November 2023 We are grateful to Daron Acemoglu, David Autor, Amittai Axelrod, Eleanor Dillon, Zayd Enam, Luis Garicano, Alex Frankel, Sam Manning, Sendhil Mullainathan, Emma Pierson, Scott Stern, Ashesh Rambachan, John Van Reenen, Raffaella Sadun, Kathryn Shaw, Christopher Stanton, Sebastian Thrun, and various seminar participants for helpful comments and suggestions. We thank Max Feng for providing excellent research assistance and the Stanford Digital Economy Lab for funding. The content is solely the responsibility of the authors and does not necessarily represent the official views of Stanford University, MIT, or the National Bureau of Economic Research. At least one co-author has disclosed additional relationships of potential relevance for this research. Further information is available online at http://www.nber.org/papers/w31161 NBER working papers are circulated for discussion and comment purposes. They have not been peer-reviewed or been subject to the review by the NBER Board of Directors that accompanies official NBER publications. © 2023 by Erik Brynjolfsson, Danielle Li, and Lindsey R. Raymond. All rights reserved. Short sections of text, not to exceed two paragraphs, may be quoted without explicit permission pr"
+ },
+ "abstract": "New AI tools have the potential to change the way workers perform and learn, but little is known about their impacts on the job. In this paper, we study the staggered introduction of a generative AI-based conversational assistant using data from 5,179 customer support agents. Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement  for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers. We provide suggestive evidence that the AI model disseminates the best practices of more able workers and helps newer workers move down the experience curve. In addition, we find that AI assistance improves customer sentiment, increases employee retention, and may lead to worker learning. Our results suggest that access to generative AI can increase productivity, with large heterogeneity in effects across workers. Erik Brynjolfsson Stanford Digital Economy Laboratory 353 Jane Stanford Way, Office 136 Stanford, CA 94305 and NBER erik.brynjolfsson@gmail.com Danielle Li MIT Sloan School of Management 100 Main St, E62-484 Cambridge, MA 02142 and NBER d_li@mit.edu Lindsey R. Raymond MIT Sloan School of Management 100 Main Street E62-489 Cambridge, MA 02142 lindsey.r.raymond@gmail.com The emergence of generative artificial intelligence (AI) has attracted significant attention, but few studies have examined its economic impact. While various generative AI tools have performed well in laboratory settings, excitement about their potential has been tempered by concerns that these tools may be less effective in real-world settings, where they may encounter unfamiliar prob- lems, face organizational resistance, or provide misleading information in a consequential environ- ment (Peng et al.,2023a; Roose, 2023). Inthispaper, westudytheadoptionofagenerativeAItoolthatprovidesconversationalguidance for customer support agents.1 This is, to our knowledge, the first study of the impact of generative AI when deployed at scale in the workplace. We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour. In contrast to studies of prior waves of computerization, we find that these gains accrue disproportionately to less-experienced and lower-skill workers.2 We argue that this occurs because generative AI systems work by capturing and disseminating the patterns of behavior that characterize the most productive agents, including knowledge that has eluded automation from earlier waves of computerization. Computers and software have transformed the economy with their ability to perform certain tasks with far more precision, speed, and consistency than humans. To be effective, these systems typically require explicit and detailed instructions for how to transform inputs into outputs: when engineers write code to perform a task, they are codifying that task.3 Yet b",
+ "items": [
+  {
+   "id": 1,
+   "kind": "passage",
+   "page": 0,
+   "text": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+   "table": null,
+   "bears_on": [
+    "abstract_number",
+    "measure",
+    "subgroup"
+   ],
+   "note": "Main abstract finding regarding productivity and subgroups.",
+   "check": "elsewhere"
+  },
+  {
+   "id": 2,
+   "kind": "passage",
+   "page": 11,
+   "text": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "table": null,
+   "bears_on": [
+    "sample_population",
+    "sample_population_type",
+    "countries"
+   ],
+   "note": "Describes the worker population and geographic setting of the firm.",
+   "check": "page"
+  },
+  {
+   "id": 3,
+   "kind": "passage",
+   "page": 11,
+   "text": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
+   "table": null,
+   "bears_on": [
+    "task_name",
+    "task_description",
+    "time_allotted"
+   ],
+   "note": "Explains the main task, clients, and time spent per interaction.",
+   "check": "page"
+  },
+  {
+   "id": 4,
+   "kind": "passage",
+   "page": 12,
+   "text": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction)",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "graded_how"
+   ],
+   "note": "Lists key productivity outcome metrics evaluated in the study.",
+   "check": "page"
+  },
+  {
+   "id": 5,
+   "kind": "passage",
+   "page": 12,
+   "text": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
+   "table": null,
+   "bears_on": [
+    "interdependence",
+    "who"
+   ],
+   "note": "Clarifies worker interdependence and incentives.",
+   "check": "page"
+  },
+  {
+   "id": 6,
+   "kind": "passage",
+   "page": 12,
+   "text": "The AI system we study combines a recent version of GPT with additional ML algorithms specifically fine-tuned to focus on customer service interactions. The system is further trained on a large set of customer-agent conversations that have been labeled with a variety of outcomes and characteristics",
+   "table": null,
+   "bears_on": [
+    "ai_model",
+    "arm_description"
+   ],
+   "note": "Describes the tool given to the treatment group.",
+   "check": "page"
+  },
+  {
+   "id": 7,
+   "kind": "passage",
+   "page": 13,
+   "text": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
+   "table": null,
+   "bears_on": [
+    "ai_role",
+    "arm_description"
+   ],
+   "note": "Describes how the AI takes part in the work task.",
+   "check": "other_page"
+  },
+  {
+   "id": 8,
+   "kind": "passage",
+   "page": 13,
+   "text": "Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
+   "table": null,
+   "bears_on": [
+    "is_agentic",
+    "arm_description"
+   ],
+   "note": "Clarifies the non-agentic role of the tool and the agents' discretion over it.",
+   "check": "page"
+  },
+  {
+   "id": 9,
+   "kind": "passage",
+   "page": 13,
+   "text": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+   "table": null,
+   "bears_on": [
+    "experimental_design",
+    "research_design"
+   ],
+   "note": "Explains the staggered rollout design for human access.",
+   "model_text": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents. The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+   "check": "snapped"
+  },
+  {
+   "id": 10,
+   "kind": "passage",
+   "page": 13,
+   "text": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+   "table": null,
+   "bears_on": [
+    "sample_size",
+    "n_arm"
+   ],
+   "note": "Reports the total analytic sample sizes for agents and chats.",
+   "check": "page"
+  },
+  {
+   "id": 11,
+   "kind": "passage",
+   "page": 14,
+   "text": "Our primary measure of productivity is resolutions per hour (RPH), the number of chats a worker is able to successfully resolve per hour. An agent’s RPH is determined by several factors: the average time it takes an agent to complete a conversation, the number of conversations they are able to handle per hour",
+   "table": null,
+   "bears_on": [
+    "measure"
+   ],
+   "note": "Details the main RPH metric.",
+   "check": "not_found"
+  },
+  {
+   "id": 12,
+   "kind": "passage",
+   "page": 15,
+   "text": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t",
+   "table": null,
+   "bears_on": [
+    "unit_of_analysis",
+    "design_type"
+   ],
+   "note": "Declares the empirical strategy and unit of analysis.",
+   "check": "page"
+  },
+  {
+   "id": 13,
+   "kind": "passage",
+   "page": 17,
+   "text": "We divide agents into quintiles using a skill index based on their average call efficiency, resolution rate, and surveyed customer satisfaction in the quarter prior to the adoption of the AI system. These skill quintiles are defined within a firm-month.",
+   "table": null,
+   "bears_on": [
+    "subgroup"
+   ],
+   "note": "Defines the skill index for subgroup analysis.",
+   "check": "page"
+  },
+  {
+   "id": 14,
+   "kind": "passage",
+   "page": 18,
+   "text": "To do so, we divide agents into five groups based on their tenure at the time the AI model is introduced. Some agents have less than a month of tenure when they receive AI access, while others have more than a year of experience.",
+   "table": null,
+   "bears_on": [
+    "subgroup"
+   ],
+   "note": "Defines the tenure groups for subgroup analysis.",
+   "check": "page"
+  },
+  {
+   "id": 15,
+   "kind": "passage",
+   "page": 22,
+   "text": "To study this, we examine how workers perform during periods in which they are not able to access AI-recommendations due to technical issues at the AI firm. Outages occur occasionally in our data and can last anywhere from a few minutes to a few hours.",
+   "table": null,
+   "bears_on": [
+    "outcome_class",
+    "measure"
+   ],
+   "note": "Introduces the outage periods used to test learning and skill retention.",
+   "check": "page"
+  },
+  {
+   "id": 16,
+   "kind": "passage",
+   "page": 26,
+   "text": "To assess this, we attempt to capture the affective nature of both agent and customer text, using sentiment analysis (Mejova, 2009). For this analysis, we use SiEBERT, an LLM that is fine-tuned for sentiment analysis using a variety of datasets",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "outcome_class"
+   ],
+   "note": "Describes the sentiment analysis measures taken on the chats.",
+   "check": "page"
+  },
+  {
+   "id": 17,
+   "kind": "passage",
+   "page": 27,
+   "text": "The outcome variable we focus on is the share of an agent’s chats in which a customer requests to speak to a manager or supervisor, aggregated to the year-month level.",
+   "table": null,
+   "bears_on": [
+    "measure"
+   ],
+   "note": "Defines the chat escalation request measure.",
+   "check": "page"
+  },
+  {
+   "id": 18,
+   "kind": "passage",
+   "page": 28,
+   "text": "For this analysis, we compare attrition rates among treated agents to those of untreated agents with the same tenure. We drop observations for treated agents before treatment because they do not experience attrition by construction (they must survive to be treated in the future).",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "outcome_class"
+   ],
+   "note": "Defines the worker attrition and turnover measure.",
+   "check": "page"
+  },
+  {
+   "id": 19,
+   "kind": "table",
+   "page": 53,
+   "text": "Table 1: Applicant Summary Statistics\nVariable All Never Treated Treated, Pre Treated, Post",
+   "table": {
+    "caption": "Table 1: Applicant Summary Statistics",
+    "header": [
+     "Variable",
+     "All",
+     "Never Treated",
+     "Treated, Pre",
+     "Treated, Post"
+    ],
+    "rows": [
+     [
+      "Chats",
+      "3,007,501",
+      "945,954",
+      "882,105",
+      "1,180,446"
+     ],
+     [
+      "Agents",
+      "5,179",
+      "3,523",
+      "1,341",
+      "1,636"
+     ],
+     [
+      "Number of Teams",
+      "133",
+      "111",
+      "80",
+      "81"
+     ],
+     [
+      "Share US Agents",
+      ".11",
+      ".15",
+      ".081",
+      ".072"
+     ],
+     [
+      "Distinct Locations",
+      "25",
+      "25",
+      "18",
+      "17"
+     ],
+     [
+      "Average Chats per Month",
+      "127",
+      "83",
+      "147",
+      "188"
+     ],
+     [
+      "Average Handle Time (Min)",
+      "41",
+      "43",
+      "43",
+      "35"
+     ],
+     [
+      "St. Average Handle Time (Min)",
+      "23",
+      "24",
+      "24",
+      "22"
+     ],
+     [
+      "Resolution Rate",
+      ".82",
+      ".78",
+      ".82",
+      ".84"
+     ],
+     [
+      "Resolutions Per Hour",
+      "2.1",
+      "1.7",
+      "2",
+      "2.5"
+     ],
+     [
+      "Customer Satisfaction (NPS)",
+      "79",
+      "78",
+      "80",
+      "80"
+     ]
+    ]
+   },
+   "bears_on": [
+    "n_arm",
+    "mean",
+    "sd",
+    "measure",
+    "sample_size"
+   ],
+   "note": "Descriptive statistics per treatment group condition.",
+   "markdown": "**Table 1: Applicant Summary Statistics**\n| Variable | All | Never Treated | Treated, Pre | Treated, Post |\n|---|---|---|---|---|\n| Chats | 3,007,501 | 945,954 | 882,105 | 1,180,446 |\n| Agents | 5,179 | 3,523 | 1,341 | 1,636 |\n| Number of Teams | 133 | 111 | 80 | 81 |\n| Share US Agents | .11 | .15 | .081 | .072 |\n| Distinct Locations | 25 | 25 | 18 | 17 |\n| Average Chats per Month | 127 | 83 | 147 | 188 |\n| Average Handle Time (Min) | 41 | 43 | 43 | 35 |\n| St. Average Handle Time (Min) | 23 | 24 | 24 | 22 |\n| Resolution Rate | .82 | .78 | .82 | .84 |\n| Resolutions Per Hour | 2.1 | 1.7 | 2 | 2.5 |\n| Customer Satisfaction (NPS) | 79 | 78 | 80 | 80 |",
+   "check": "table_cells",
+   "cells_found": "40/40"
+  },
+  {
+   "id": 20,
+   "kind": "table",
+   "page": 54,
+   "text": "Table 2: Main Effects: Productivity (Resolutions per Hour)\nVARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr)",
+   "table": {
+    "caption": "Table 2: Main Effects: Productivity (Resolutions per Hour)",
+    "header": [
+     "VARIABLES",
+     "(1) Res./Hr",
+     "(2) Res./Hr",
+     "(3) Res./Hr",
+     "(4) Log(Res./Hr)",
+     "(5) Log(Res./Hr)",
+     "(6) Log(Res./Hr)"
+    ],
+    "rows": [
+     [
+      "Post AI X Ever Treated",
+      "0.468***",
+      "0.371***",
+      "0.301***",
+      "0.221***",
+      "0.180***",
+      "0.138***"
+     ],
+     [
+      "",
+      "(0.0542)",
+      "(0.0520)",
+      "(0.0498)",
+      "(0.0211)",
+      "(0.0188)",
+      "(0.0199)"
+     ],
+     [
+      "Ever Treated",
+      "0.109*",
+      "",
+      "",
+      "0.0572*",
+      "",
+      ""
+     ],
+     [
+      "",
+      "(0.0582)",
+      "",
+      "",
+      "(0.0316)",
+      "",
+      ""
+     ],
+     [
+      "Observations",
+      "13,225",
+      "12,328",
+      "12,328",
+      "12,776",
+      "11,904",
+      "11,904"
+     ],
+     [
+      "R-squared",
+      "0.250",
+      "0.563",
+      "0.575",
+      "0.260",
+      "0.571",
+      "0.592"
+     ],
+     [
+      "Year Month FE",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES"
+     ],
+     [
+      "Location FE",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES"
+     ],
+     [
+      "Agent FE",
+      "-",
+      "YES",
+      "YES",
+      "-",
+      "YES",
+      "YES"
+     ],
+     [
+      "Agent Tenure FE",
+      "-",
+      "-",
+      "YES",
+      "-",
+      "-",
+      "YES"
+     ],
+     [
+      "DV Mean",
+      "2.121",
+      "2.174",
+      "2.174",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "bears_on": [
+    "effect_reported",
+    "se",
+    "p_value",
+    "n",
+    "is_main",
+    "mean"
+   ],
+   "note": "Headline productivity estimates for Resolutions per Hour.",
+   "markdown": "**Table 2: Main Effects: Productivity (Resolutions per Hour)**\n| VARIABLES | (1) Res./Hr | (2) Res./Hr | (3) Res./Hr | (4) Log(Res./Hr) | (5) Log(Res./Hr) | (6) Log(Res./Hr) |\n|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | 0.468*** | 0.371*** | 0.301*** | 0.221*** | 0.180*** | 0.138*** |\n|  | (0.0542) | (0.0520) | (0.0498) | (0.0211) | (0.0188) | (0.0199) |\n| Ever Treated | 0.109* |  |  | 0.0572* |  |  |\n|  | (0.0582) |  |  | (0.0316) |  |  |\n| Observations | 13,225 | 12,328 | 12,328 | 12,776 | 11,904 | 11,904 |\n| R-squared | 0.250 | 0.563 | 0.575 | 0.260 | 0.571 | 0.592 |\n| Year Month FE | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES |\n| Agent FE | - | YES | YES | - | YES | YES |\n| Agent Tenure FE | - | - | YES | - | - | YES |\n| DV Mean | 2.121 | 2.174 | 2.174 |  |  |  |",
+   "check": "table_cells",
+   "cells_found": "31/31"
+  },
+  {
+   "id": 21,
+   "kind": "table",
+   "page": 55,
+   "text": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)",
+   "table": {
+    "caption": "Table 3: Main Effects: Additional Outcomes",
+    "header": [
+     "VARIABLES",
+     "(1) AHT",
+     "(2) Calls/Hr",
+     "(3) Res. Rate",
+     "(4) NPS",
+     "(5) Log(AHT)",
+     "(6) Log(Calls/Hr)",
+     "(7) Log(Res. Rate)",
+     "(8) Log(NPS)"
+    ],
+    "rows": [
+     [
+      "Post AI X Ever Treated",
+      "-3.750***",
+      "0.366***",
+      "0.0128*",
+      "-0.128",
+      "-0.0851***",
+      "0.149***",
+      "0.00973*",
+      "-0.000406"
+     ],
+     [
+      "",
+      "(0.476)",
+      "(0.0363)",
+      "(0.00717)",
+      "(0.660)",
+      "(0.0110)",
+      "(0.0142)",
+      "(0.00529)",
+      "(0.00915)"
+     ],
+     [
+      "Observations",
+      "21,885",
+      "21,885",
+      "12,328",
+      "12,578",
+      "21,885",
+      "21,885",
+      "11,904",
+      "12,188"
+     ],
+     [
+      "R-squared",
+      "0.590",
+      "0.564",
+      "0.369",
+      "0.525",
+      "0.622",
+      "0.610",
+      "0.394",
+      "0.565"
+     ],
+     [
+      "Year Month FE",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES"
+     ],
+     [
+      "Location FE",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES"
+     ],
+     [
+      "Agent FE",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES"
+     ],
+     [
+      "Agent Tenure FE",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES"
+     ],
+     [
+      "DV Mean",
+      "40.65",
+      "2.557",
+      "0.821",
+      "79.58",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "bears_on": [
+    "effect_reported",
+    "se",
+    "p_value",
+    "n",
+    "mean"
+   ],
+   "note": "Estimates for supplementary work productivity outcomes.",
+   "markdown": "**Table 3: Main Effects: Additional Outcomes**\n| VARIABLES | (1) AHT | (2) Calls/Hr | (3) Res. Rate | (4) NPS | (5) Log(AHT) | (6) Log(Calls/Hr) | (7) Log(Res. Rate) | (8) Log(NPS) |\n|---|---|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | -3.750*** | 0.366*** | 0.0128* | -0.128 | -0.0851*** | 0.149*** | 0.00973* | -0.000406 |\n|  | (0.476) | (0.0363) | (0.00717) | (0.660) | (0.0110) | (0.0142) | (0.00529) | (0.00915) |\n| Observations | 21,885 | 21,885 | 12,328 | 12,578 | 21,885 | 21,885 | 11,904 | 12,188 |\n| R-squared | 0.590 | 0.564 | 0.369 | 0.525 | 0.622 | 0.610 | 0.394 | 0.565 |\n| Year Month FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Agent FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Agent Tenure FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| DV Mean | 40.65 | 2.557 | 0.821 | 79.58 |  |  |  |  |",
+   "check": "table_cells",
+   "cells_found": "36/36"
+  },
+  {
+   "id": 22,
+   "kind": "table",
+   "page": 56,
+   "text": "Table 4: Agent and Customer Sentiment\nVARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment)",
+   "table": {
+    "caption": "Table 4: Agent and Customer Sentiment",
+    "header": [
+     "VARIABLES",
+     "(1) Mean(Customer Sentiment)",
+     "(2) Mean(Agent Sentiment)"
+    ],
+    "rows": [
+     [
+      "Post AI X Ever Treated",
+      "0.177***",
+      "0.0198***"
+     ],
+     [
+      "",
+      "(0.0133)",
+      "(0.00315)"
+     ],
+     [
+      "Observations",
+      "21,218",
+      "21,218"
+     ],
+     [
+      "R-squared",
+      "0.485",
+      "0.596"
+     ],
+     [
+      "Year Month FE",
+      "YES",
+      "YES"
+     ],
+     [
+      "Location FE",
+      "YES",
+      "YES"
+     ],
+     [
+      "Agent FE",
+      "YES",
+      "YES"
+     ],
+     [
+      "Agent Tenure FE",
+      "YES",
+      "YES"
+     ],
+     [
+      "DV Mean",
+      "0.141",
+      "0.896"
+     ]
+    ]
+   },
+   "bears_on": [
+    "effect_reported",
+    "se",
+    "p_value",
+    "n",
+    "mean"
+   ],
+   "note": "Estimates of AI tool access on conversation sentiment.",
+   "markdown": "**Table 4: Agent and Customer Sentiment**\n| VARIABLES | (1) Mean(Customer Sentiment) | (2) Mean(Agent Sentiment) |\n|---|---|---|\n| Post AI X Ever Treated | 0.177*** | 0.0198*** |\n|  | (0.0133) | (0.00315) |\n| Observations | 21,218 | 21,218 |\n| R-squared | 0.485 | 0.596 |\n| Year Month FE | YES | YES |\n| Location FE | YES | YES |\n| Agent FE | YES | YES |\n| Agent Tenure FE | YES | YES |\n| DV Mean | 0.141 | 0.896 |",
+   "check": "table_cells",
+   "cells_found": "10/10"
+  },
+  {
+   "id": 23,
+   "kind": "table",
+   "page": 67,
+   "text": "Table A.1: Main Effects: Productivity (Log(Resolutions per Hour)), Alternative Difference-in-Difference Estimators\n Point Estimate Standard Error Lower Bound 95% Confidence Interval Upper Bound 95% Confidence Interval",
+   "table": {
+    "caption": "Table A.1: Main Effects: Productivity (Log(Resolutions per Hour)), Alternative Difference-in-Difference Estimators",
+    "header": [
+     "",
+     "Point Estimate",
+     "Standard Error",
+     "Lower Bound 95% Confidence Interval",
+     "Upper Bound 95% Confidence Interval"
+    ],
+    "rows": [
+     [
+      "TWFE-OLS",
+      "0.137",
+      "0.014",
+      "0.108",
+      "0.165"
+     ],
+     [
+      "Borusyak-Jaravel-Spiess",
+      "0.257",
+      "0.028",
+      "0.203",
+      "0.311"
+     ],
+     [
+      "Callaway-Sant’Anna",
+      "0.239",
+      "0.025",
+      "0.189",
+      "0.289"
+     ],
+     [
+      "DeChaisemartin-D’Haultfoeuille",
+      "0.116",
+      "0.021",
+      "0.075",
+      "0.156"
+     ],
+     [
+      "Sun-Abraham",
+      "0.237",
+      "0.037",
+      "0.165",
+      "0.308"
+     ]
+    ]
+   },
+   "bears_on": [
+    "effect_reported",
+    "se",
+    "ci_low",
+    "ci_high"
+   ],
+   "note": "Robustness check with alternative estimators.",
+   "markdown": "**Table A.1: Main Effects: Productivity (Log(Resolutions per Hour)), Alternative Difference-in-Difference Estimators**\n|  | Point Estimate | Standard Error | Lower Bound 95% Confidence Interval | Upper Bound 95% Confidence Interval |\n|---|---|---|---|---|\n| TWFE-OLS | 0.137 | 0.014 | 0.108 | 0.165 |\n| Borusyak-Jaravel-Spiess | 0.257 | 0.028 | 0.203 | 0.311 |\n| Callaway-Sant’Anna | 0.239 | 0.025 | 0.189 | 0.289 |\n| DeChaisemartin-D’Haultfoeuille | 0.116 | 0.021 | 0.075 | 0.156 |\n| Sun-Abraham | 0.237 | 0.037 | 0.165 | 0.308 |",
+   "check": "table_cells",
+   "cells_found": "20/20"
+  }
+ ],
+ "groups": [
+  {
+   "group": "design",
+   "answerable": "high",
+   "missing": ""
+  },
+  {
+   "group": "sample",
+   "answerable": "high",
+   "missing": ""
+  },
+  {
+   "group": "tasks",
+   "answerable": "high",
+   "missing": ""
+  },
+  {
+   "group": "arms",
+   "answerable": "high",
+   "missing": ""
+  },
+  {
+   "group": "results",
+   "answerable": "high",
+   "missing": ""
+  },
+  {
+   "group": "other_outcomes",
+   "answerable": "high",
+   "missing": ""
+  }
+ ],
+ "n_items": 23,
+ "n_tables": 5,
+ "n_failed": 1,
+ "usage": {
+  "input_tokens": 24833,
+  "output_tokens": 6001,
+  "thinking_tokens": 7162,
+  "model_version": "gemini-3.1-pro-preview"
+ }
+}

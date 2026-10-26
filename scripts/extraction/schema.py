@@ -123,6 +123,78 @@ def extract_schema():
 
 
 EXTRACT_SCHEMA = extract_schema()
+
+
+def _item_field_schema(v):
+    """Pass 2: a field with its own evidence is {value, items: [ids]} (+ proposed on open fields);
+    result cells share stats_items / effect_items / abstract_items."""
+    nullable = not v["required"]
+    val = _value_type(v, nullable)
+    if not wrapped(v):
+        return val
+    props, req = {"value": val}, ["value"]
+    if v["ev"] == "value" and not v["qg"]:
+        props["items"] = {"type": "array", "items": {"type": "integer"}}
+        req.append("items")
+    if v["open"]:
+        props["proposed"] = {"type": ["string", "null"]}
+        req.append("proposed")
+    return {"type": "object", "properties": props, "required": req}
+
+
+def _item_object(fields, extra=None, conf_groups=()):
+    props = {v["field"]: _item_field_schema(v) for v in fields}
+    props.update(extra or {})
+    if conf_groups:
+        props["confidence"] = _conf(conf_groups)
+    return {"type": "object", "properties": props, "required": list(props)}
+
+
+def passage_schema():
+    results = _item_object(model_fields("result"),
+                           extra={f"{g}_items": {"type": "array", "items": {"type": "integer"}} for g in QUOTE_GROUPS},
+                           conf_groups=groups("result"))
+    arms = _item_object(model_fields("arm"), conf_groups=groups("arm"))
+    tasks = _item_object(model_fields("task"), extra={"arms": {"type": "array", "items": arms},
+                                                      "results": {"type": "array", "items": results}},
+                         conf_groups=groups("task"))
+    study = _item_object(model_fields("study"), conf_groups=groups("study"))
+    return {"type": "object", "properties": {"study": study, "tasks": {"type": "array", "items": tasks}},
+            "required": ["study", "tasks"]}
+
+
+PASSAGE_SCHEMA = passage_schema()
+
+PASSAGE_ANSWER = """
+## How to answer (from the items)
+
+You are given numbered evidence items — passages and tables a first reader took from the
+paper's methods, results and appendix — and nothing else of the paper. Fill the record from
+the items alone. Return one JSON object with `study` and `tasks`, following the schema.
+
+- A field with its own evidence is an object `{"value": ..., "items": [ids]}`: the ids of
+  the items that establish the value (one or more). A field marked open adds `"proposed"`.
+  Every other field is a plain value (or null). A value no item supports is null.
+- In a result row, `n`, `mean` and `sd` cite `stats_items`; `effect_reported`,
+  `effect_value`, `se`, `ci_low`, `ci_high` and `p_value` cite `effect_items`;
+  `abstract_number` cites `abstract_items`. Copy numbers exactly as the item prints them.
+- `confidence` rates each group (`design`, `sample` on the study; `task`, `complexity` on a
+  task; `arm` on an arm; `results` on a row) as high, medium or low with a short note: high
+  when an item states the value plainly, medium when it is inferred from several items,
+  low when the items do not let you decide.
+- A category field takes one of the codes listed for it in the codebook, exactly as
+  written, or `other` where the field is open.
+"""
+
+
+def passage_system_prompt():
+    return HEAD.replace("You read the full text of one paper", "You fill the record of one paper from the evidence items of a first reading") \
+        .replace("The text was extracted from the PDF;\neach page starts with a line `=== PAGE n ===`, and n is the page number you cite. Read the\nwhole paper, tables and appendices included, before answering; the main results usually\nsit in tables, and the task instructions in an appendix.", "") \
+        + codebook_text() + PASSAGE_ANSWER + iwa_block()
+
+
+def passage_prompt_hash():
+    return hashlib.sha256(json.dumps([passage_system_prompt(), PASSAGE_SCHEMA, MODEL, T.schema_hash()], sort_keys=True).encode()).hexdigest()[:10]
 SCHEMA_NODE_LIMIT = 880          # above this Gemini answered 400 INVALID_ARGUMENT (990 failed, 896 passed)
 
 

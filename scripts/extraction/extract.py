@@ -24,6 +24,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import sys
 import threading
 import time
@@ -132,6 +133,181 @@ def extract_paper(rid, title, client, sdir, model=MODEL):
     return out
 
 
+# ------------------------------------------------------------------ pass 2: from the items
+
+def _plain_cells(rec):
+    """{path: value} of every coded or numeric cell, rows keyed by task_id / arm_id / estimand."""
+    out = {}
+    study = rec.get("study") or {}
+    for v in S.model_fields("study"):
+        if v["type"] in ("enum", "multi", "boolean", "integer", "number"):
+            out[f"study.{v['field']}"] = C.value_of(study.get(v["field"]))
+    for t in rec.get("tasks") or []:
+        tid = C.value_of(t.get("task_id"))
+        for v in S.model_fields("task"):
+            if v["type"] in ("enum", "multi", "boolean", "integer", "number", "list"):
+                out[f"task[{tid}].{v['field']}"] = C.value_of(t.get(v["field"]))
+        for a in t.get("arms") or []:
+            aid = C.value_of(a.get("arm_id"))
+            for v in S.model_fields("arm"):
+                if v["type"] in ("enum", "multi", "boolean", "integer", "number"):
+                    out[f"task[{tid}].arm[{aid}].{v['field']}"] = C.value_of(a.get(v["field"]))
+        for r in t.get("results") or []:
+            key = "|".join(str(x) for x in C.estimand_key(tid, r))
+            for v in S.model_fields("result"):
+                if v["type"] in ("enum", "multi", "boolean", "integer", "number"):
+                    out[f"task[{tid}].row[{key}].{v['field']}"] = C.value_of(r.get(v["field"]))
+    return out
+
+
+def _row_key_map(cells_a, cells_b):
+    """Rows of b renamed to the row keys of a when the measure wording differs but the
+    arm, comparison arm, subgroup and horizon agree (difflib on the measure >= 0.6)."""
+    from difflib import SequenceMatcher
+    rows_a = {re.match(r"(.*\.row\[)(.*)(\]\..*)", k).group(2) for k in cells_a if ".row[" in k}
+    rows_b = {re.match(r"(.*\.row\[)(.*)(\]\..*)", k).group(2) for k in cells_b if ".row[" in k}
+    rename = {}
+    for kb in rows_b - rows_a:
+        pb = kb.split("|")
+        best, score = None, 0.0
+        for ka in rows_a - set(rename.values()):
+            pa = ka.split("|")
+            if len(pa) != len(pb) or pa[:3] != pb[:3] or pa[4:] != pb[4:]:
+                continue
+            sc = SequenceMatcher(None, pa[3], pb[3]).ratio()
+            if sc > score:
+                best, score = ka, sc
+        if best and score >= 0.6:
+            rename[kb] = best
+    out = {}
+    for k, v in cells_b.items():
+        for kb, ka in rename.items():
+            if f".row[{kb}]" in k:
+                k = k.replace(f".row[{kb}]", f".row[{ka}]")
+                break
+        out[k] = v
+    return out
+
+
+def _same(a, b):
+    if isinstance(a, (int, float)) and not isinstance(a, bool) and isinstance(b, (int, float)) and not isinstance(b, bool):
+        return abs(float(a) - float(b)) < 1e-9
+    if isinstance(a, list) and isinstance(b, list):
+        return sorted(map(str, a)) == sorted(map(str, b))
+    return a == b
+
+
+def run_agreement(runs):
+    """(per-run agreement with the others, {path: number of runs sharing the chosen run's value})."""
+    cells = [_plain_cells(r) for r in runs]
+    cells = [cells[0]] + [_row_key_map(cells[0], c) for c in cells[1:]]
+    paths = sorted(set().union(*cells))
+    scores = []
+    for i in range(len(runs)):
+        agree = sum(1 for p in paths for j in range(len(runs)) if j != i and _same(cells[i].get(p), cells[j].get(p)))
+        scores.append(agree / max(1, len(paths) * (len(runs) - 1)))
+    best = max(range(len(runs)), key=lambda i: scores[i])
+    per_cell = {p: 1 + sum(1 for j in range(len(runs)) if j != best and _same(cells[best].get(p), cells[j].get(p))) for p in paths}
+    return scores, best, per_cell
+
+
+def items_to_quotes(rec, items):
+    """Give every item-cited cell the quote and page of its first cited item, so the record
+    has the shape of a one-pass record for the checks, the import and the merge."""
+    by_id = {it["id"]: it for it in items}
+
+    def cells_text(ids):
+        parts = []
+        for i in ids:
+            it = by_id[i]
+            if it.get("kind") == "table" and it.get("table"):
+                tb = it["table"]
+                parts.append(" ".join([tb.get("caption", "")] + [str(c) for c in tb.get("header") or []] + [str(c) for row in tb.get("rows") or [] for c in row]))
+            else:
+                parts.append(it.get("text") or "")
+        return " \n ".join(parts)
+
+    def fill(cell):
+        if isinstance(cell, dict) and "items" in cell:
+            ids = [i for i in cell.get("items") or [] if i in by_id]
+            it = by_id[ids[0]] if ids else None
+            cell["quote"] = (it.get("text") or "") if it else ""
+            cell["page"] = int(it.get("page") or 0) if it else 0
+            cell["items"] = ids
+            cell["quote_cells"] = cells_text(ids)          # every cited item's text and table cells, for the number check
+        return cell
+    for v in S.model_fields("study"):
+        fill((rec.get("study") or {}).get(v["field"]))
+    for t in rec.get("tasks") or []:
+        for v in S.model_fields("task"):
+            fill(t.get(v["field"]))
+        for a in t.get("arms") or []:
+            for v in S.model_fields("arm"):
+                fill(a.get(v["field"]))
+        for r in t.get("results") or []:
+            for v in S.model_fields("result"):
+                fill(r.get(v["field"]))
+            for grp, (qk, pk) in S.QUOTE_GROUPS.items():
+                ids = [i for i in r.get(f"{grp}_items") or [] if i in by_id]
+                r[qk] = by_id[ids[0]]["text"] if ids else None
+                r[pk] = int(by_id[ids[0]].get("page") or 0) if ids else None
+                r[f"{grp}_items"] = ids
+                r[f"{qk}_cells"] = cells_text(ids) if ids else None
+    return rec
+
+
+def extract_from_passages(rid, title, client, sdir, model=MODEL, min_agreement=0.9):
+    from .passages import items_text, load_passages
+    p = load_passages(rid)
+    if not p or p.get("status") != "done":
+        return {"record_id": rid, "status": "no_passages"}
+    _, pages = load_text(rid)
+    _, rpages = raw_pages(rid)
+    cache = Cache(sdir / f"{rid}.jsonl")
+    user = f"Title: {title}\n\nAbstract:\n{p.get('abstract') or ''}\n\n# Evidence items\n\n{items_text(p)}"
+    runs = []
+    for k in (1, 2):
+        runs.append(cached_call(cache, client, f"judge:{k}:{p['prompt_hash']}", S.passage_system_prompt(), user, S.PASSAGE_SCHEMA,
+                                model=model, max_tokens=MAX_OUT))
+    scores, best, per_cell = run_agreement(runs)
+    if min(scores) < min_agreement:
+        runs.append(cached_call(cache, client, f"judge:3:{p['prompt_hash']}", S.passage_system_prompt(), user, S.PASSAGE_SCHEMA,
+                                model=model, max_tokens=MAX_OUT))
+        scores, best, per_cell = run_agreement(runs)
+    ans = json.loads(json.dumps(runs[best]))
+    items_to_quotes(ans, p["items"])
+    quotes = C.verify_quotes(ans, pages, rpages)
+    issues = C.run_all(ans, quotes, pages)
+    disagree = [path for path, n in per_cell.items() if n < len(runs)]
+    for path in disagree:
+        issues.append({"path": path, "code": "runs_disagree", "severity": "warn",
+                       "message": f"the {len(runs)} runs do not agree on this cell ({per_cell[path]} of {len(runs)} share the chosen value)"})
+    usage = {}
+    for k in range(1, len(runs) + 1):
+        u = (cache.get(f"judge:{k}:{p['prompt_hash']}") or {}).get("usage") or {}
+        for kk in ("input_tokens", "output_tokens", "thinking_tokens"):
+            usage[kk] = usage.get(kk, 0) + (u.get(kk) or 0)
+    study, tasks = ans.get("study") or {}, ans.get("tasks") or []
+    out = {"record_id": rid, "title": title, "status": "done", "mode": "passages", "model": model,
+           "prompt_hash": S.passage_prompt_hash(), "passage_hash": p["prompt_hash"], "schema_hash": T.schema_hash(),
+           "text_id": None, "extracted_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+           "meets_criteria": C.value_of(study.get("meets_criteria")),
+           "n_tasks": len(tasks), "n_arms": sum(len(t.get("arms") or []) for t in tasks),
+           "n_results": sum(len(t.get("results") or []) for t in tasks),
+           "quotes_total": len(quotes), "quotes_failed": sum(q["check"] not in FOUND for q in quotes),
+           "quotes_snapped": sum(q["check"] == "snapped" for q in quotes),
+           "issues_fail": sum(i["severity"] == "fail" for i in issues), "issues_warn": sum(i["severity"] == "warn" for i in issues),
+           "low_confidence": sum(i["code"] == "low_confidence" for i in issues),
+           "human_review": any(i["severity"] == "fail" for i in issues), "human_review_why": C.review_reasons(issues),
+           "title_match": 1.0, "usage": usage, "runs": len(runs), "run_scores": [round(x, 3) for x in scores],
+           "chosen_run": best + 1, "cells_disagree": len(disagree), "cells_total": len(per_cell),
+           "evidence_items_md": items_text(p), "n_items": p["n_items"],
+           "record": ans, "quotes": quotes, "issues": issues}
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    (MODEL_DIR / f"{rid}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    return out
+
+
 def load_model(rid):
     p = MODEL_DIR / f"{rid}.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
@@ -185,6 +361,8 @@ def main() -> int:
     ap.add_argument("--write-prompt", action="store_true")
     ap.add_argument("--note", default="")
     ap.add_argument("--yes", action="store_true", help="run without the confirmation prompt")
+    ap.add_argument("--from-passages", action="store_true", help="pass 2: answer from the items of passages.py, two runs (a third on disagreement)")
+    ap.add_argument("--min-agreement", type=float, default=0.9, help="with --from-passages: below this cell agreement between two runs a third run decides")
     a = ap.parse_args()
     if a.write_prompt:
         print(f"prompt {S.write_prompt(a.note)} written and logged")
@@ -196,14 +374,14 @@ def main() -> int:
         return 0
     if not (a.ids or a.min_score is not None):
         ap.error("give --ids FILE or --min-score X")
-    if not S.current_is_logged():
+    if not a.from_passages and not S.current_is_logged():
         raise SystemExit(f"the prompt ({S.prompt_hash()}) is not the last logged version: read the codebook and "
                          "run with --write-prompt --note '...' to log it before extracting")
     ids = [x for x in Path(a.ids).read_text().split() if x] if a.ids else None
     todo = select(ids, a.min_score)
     if a.limit:
         todo = todo[:a.limit]
-    sdir = store_dir(a.model)
+    sdir = (STORE / f"{S.passage_prompt_hash()}_{a.model}") if a.from_passages else store_dir(a.model)
     sdir.mkdir(parents=True, exist_ok=True)
     cached = [rid for rid, _ in todo if (sdir / f"{rid}.jsonl").exists()]
     fresh = [(rid, t) for rid, t in todo if rid not in set(cached)]
@@ -221,6 +399,8 @@ def main() -> int:
 
     def work(rid, title):
         try:
+            if a.from_passages:
+                return extract_from_passages(rid, title, client, sdir, a.model, a.min_agreement)
             return extract_paper(rid, title, client, sdir, a.model)
         except Exception as e:
             return {"record_id": rid, "status": f"error: {str(e)[:200]}"}
@@ -234,6 +414,7 @@ def main() -> int:
             if r.get("status") == "done":
                 print(f"[{k}/{len(todo)}] {r['record_id']} tasks {r['n_tasks']} arms {r['n_arms']} rows {r['n_results']} "
                       f"quotes {r['quotes_total']} failed {r['quotes_failed']} issues {r['issues_fail']}/{r['issues_warn']}"
+                      + (f" runs {r['runs']} agree {min(r['run_scores']):.2f} disagree {r['cells_disagree']}/{r['cells_total']}" if r.get("mode") == "passages" else "")
                       + (f"  -> review: {r['human_review_why']}" if r["human_review"] else ""))
             else:
                 print(f"[{k}/{len(todo)}] {r['record_id']} {r['status']}")

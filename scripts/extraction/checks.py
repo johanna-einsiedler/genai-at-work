@@ -166,7 +166,10 @@ def numbers_in_quotes(rec, pages=None):
     issues = []
     for path, holder, qk, pk, backed in quote_sites(rec):
         for v, val in backed:
-            if v["type"] in NUMERIC and val is not None and not number_in_quote(val, holder.get(qk)):
+            text = holder.get(qk) or ""
+            if holder.get(qk + "_cells"):                       # pass 2: the cited items' text and table cells
+                text = text + " \n " + holder[qk + "_cells"]
+            if v["type"] in NUMERIC and val is not None and not number_in_quote(val, text):
                 at = path if path.endswith(v["field"]) else f"{path}:{v['field']}"
                 if v["field"] in SOFT and pages is not None and number_on_page(val, int(holder.get(pk) or 0), pages):
                     issues.append({"path": at, "code": "number_on_page_not_in_quote", "severity": "warn",

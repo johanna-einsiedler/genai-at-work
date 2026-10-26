@@ -286,6 +286,12 @@ VARIABLES = [
       conf="complexity", required=True),
     V("task_notes", "task", "text", "Task notes", "anything a coder must know: exclusions, how arms map to the "
       "paper's conditions, discrepancies", ev="none"),
+    V("evidence_items", "task", "text", "Evidence items", "the numbered passages and tables the reader took from the "
+      "methods and results, which every value of this record cites; tables as rendered tables", ev="none", filled="code"),
+    V("extra_evidence_used", "task", "enum", "Extra evidence used", "yes when you needed something from the PDF "
+      "that the evidence items do not contain to judge a label", options=YES_NO, ev="none", filled="human"),
+    V("extra_evidence", "task", "text", "Extra evidence", "the passages you used that the items lack: page and "
+      "the text, one per line", ev="none", filled="human"),
     V("k_score", "task", "enum", "Knowledge & education: complex?", "scored by the coder from the four "
       "descriptive fields with the rubric; left empty by the model", options=YES_NO, ev="none", filled="human"),
     V("g_score", "task", "enum", "Goal & path: complex?", "see k_score", options=YES_NO, ev="none",

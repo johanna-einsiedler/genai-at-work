@@ -1,11 +1,11 @@
 {
   "format": 2,
   "id": "genai-work-extraction",
-  "version": 5,
+  "version": 6,
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 0e6a060204; codebook in search/extraction/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 23927f175f; codebook in search/extraction/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -862,6 +862,37 @@
         "evidence": "none"
       },
       {
+        "name": "evidence_items",
+        "type": "text",
+        "label": "Evidence items",
+        "help": "the numbered passages and tables the reader took from the methods and results, which every value of this record cites; tables as rendered tables",
+        "evidence": "none"
+      },
+      {
+        "name": "extra_evidence_used",
+        "type": "enum",
+        "label": "Extra evidence used",
+        "help": "yes when you needed something from the PDF that the evidence items do not contain to judge a label. Left empty by the model: score blind from the four descriptions with the rubric",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "extra_evidence",
+        "type": "text",
+        "label": "Extra evidence",
+        "help": "the passages you used that the items lack: page and the text, one per line. Left empty by the model: score blind from the four descriptions with the rubric",
+        "evidence": "none"
+      },
+      {
         "name": "k_score",
         "type": "enum",
         "label": "Knowledge & education: complex?",
@@ -1550,6 +1581,15 @@
           "g_score",
           "i_score",
           "r_score"
+        ]
+      },
+      {
+        "id": "evidence",
+        "label": "Evidence",
+        "fields": [
+          "evidence_items",
+          "extra_evidence_used",
+          "extra_evidence"
         ]
       }
     ],

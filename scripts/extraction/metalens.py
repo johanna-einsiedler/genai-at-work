@@ -51,7 +51,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 PDF = FULLTEXT / "pdf"
-PRESET_VERSION = 5          # bumped with every change of the taxonomy schema or the preset
+PRESET_VERSION = 6          # bumped with every change of the taxonomy schema or the preset
 
 
 def _field(v):
@@ -125,8 +125,9 @@ def build_spec():
             "tabs": [
                 {"id": "results", "label": "Results", "fields": ["results"]},
                 {"id": "arms", "label": "Arms", "fields": ["arms"]},
-                {"id": "task", "label": "Task", "fields": [f for f in task_fields if f not in complexity_fields]},
-                {"id": "complexity", "label": "Complexity", "fields": complexity_fields}],
+                {"id": "task", "label": "Task", "fields": [f for f in task_fields if f not in complexity_fields + ["evidence_items", "extra_evidence_used", "extra_evidence"]]},
+                {"id": "complexity", "label": "Complexity", "fields": complexity_fields},
+                {"id": "evidence", "label": "Evidence", "fields": ["evidence_items", "extra_evidence_used", "extra_evidence"]}],
             "entries": "cards", "grid_rows": "results", "triage": "low_confidence_first", "paper_panel": "open",
             "locate": {"results": {"anchor_fields": ["measure", "subgroup"]}}},
     }
@@ -215,6 +216,9 @@ def import_file(m, e, pages, summary=None, blind=False):
         for v in T.by_level("task"):
             if v["filled"] == "human":
                 out[v["field"]] = None
+                continue
+            if v["filled"] == "code":
+                out[v["field"]] = m.get("evidence_items_md") if v["field"] == "evidence_items" else None
                 continue
             cell = t.get(v["field"])
             out[v["field"]] = _other(cell, v)

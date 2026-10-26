@@ -2,117 +2,188 @@
  "record_id": "cdac0b88059a",
  "title": "Generative AI at Work",
  "status": "done",
+ "mode": "passages",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "5c2af1507b",
- "schema_hash": "0e6a060204",
- "text_id": "eea27bca1a0f4cb1",
- "extracted_at": "2026-10-23T15:14:46",
+ "prompt_hash": "015d5abe4f",
+ "passage_hash": "0e8056c77b",
+ "schema_hash": "23927f175f",
+ "text_id": null,
+ "extracted_at": "2026-10-26T20:29:35",
  "meets_criteria": true,
  "n_tasks": 1,
  "n_arms": 2,
- "n_results": 15,
- "quotes_total": 58,
- "quotes_failed": 6,
- "quotes_snapped": 3,
- "issues_fail": 6,
- "issues_warn": 1,
+ "n_results": 16,
+ "quotes_total": 51,
+ "quotes_failed": 0,
+ "quotes_snapped": 13,
+ "issues_fail": 0,
+ "issues_warn": 160,
  "low_confidence": 0,
- "human_review": true,
- "human_review_why": "quote_not_found x6",
+ "human_review": false,
+ "human_review_why": "",
  "title_match": 1.0,
  "usage": {
-  "input_tokens": 53852,
-  "output_tokens": 9553,
-  "thinking_tokens": 8676,
-  "model_version": "gemini-3.1-pro-preview"
+  "input_tokens": 78312,
+  "output_tokens": 25449,
+  "thinking_tokens": 17061
  },
+ "runs": 3,
+ "run_scores": [
+  0.796,
+  0.72,
+  0.786
+ ],
+ "chosen_run": 1,
+ "cells_disagree": 158,
+ "cells_total": 455,
+ "evidence_items_md": "[1] (p. 0, passage, bears on abstract_number, measure, subgroup) “Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.”\n  note: Main abstract finding regarding productivity and subgroups.\n\n[2] (p. 11, passage, bears on sample_population, sample_population_type, countries) “Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.”\n  note: Describes the worker population and geographic setting of the firm.\n\n[3] (p. 11, passage, bears on task_name, task_description, time_allotted) “Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.”\n  note: Explains the main task, clients, and time spent per interaction.\n\n[4] (p. 12, passage, bears on measure, graded_how) “Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction)”\n  note: Lists key productivity outcome metrics evaluated in the study.\n\n[5] (p. 12, passage, bears on interdependence, who) “Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.”\n  note: Clarifies worker interdependence and incentives.\n\n[6] (p. 12, passage, bears on ai_model, arm_description) “The AI system we study combines a recent version of GPT with additional ML algorithms specifically fine-tuned to focus on customer service interactions. The system is further trained on a large set of customer-agent conversations that have been labeled with a variety of outcomes and characteristics”\n  note: Describes the tool given to the treatment group.\n\n[7] (p. 13, passage, bears on ai_role, arm_description) “Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.”\n  note: Describes how the AI takes part in the work task.\n\n[8] (p. 13, passage, bears on is_agentic, arm_description) “Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.”\n  note: Clarifies the non-agentic role of the tool and the agents' discretion over it.\n\n[9] (p. 13, passage, bears on experimental_design, research_design) “The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents”\n  note: Explains the staggered rollout design for human access.\n\n[10] (p. 13, passage, bears on sample_size, n_arm) “In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.”\n  note: Reports the total analytic sample sizes for agents and chats.\n\n[12] (p. 15, passage, bears on unit_of_analysis, design_type) “We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t”\n  note: Declares the empirical strategy and unit of analysis.\n\n[13] (p. 17, passage, bears on subgroup) “We divide agents into quintiles using a skill index based on their average call efficiency, resolution rate, and surveyed customer satisfaction in the quarter prior to the adoption of the AI system. These skill quintiles are defined within a firm-month.”\n  note: Defines the skill index for subgroup analysis.\n\n[14] (p. 18, passage, bears on subgroup) “To do so, we divide agents into five groups based on their tenure at the time the AI model is introduced. Some agents have less than a month of tenure when they receive AI access, while others have more than a year of experience.”\n  note: Defines the tenure groups for subgroup analysis.\n\n[15] (p. 22, passage, bears on outcome_class, measure) “To study this, we examine how workers perform during periods in which they are not able to access AI-recommendations due to technical issues at the AI firm. Outages occur occasionally in our data and can last anywhere from a few minutes to a few hours.”\n  note: Introduces the outage periods used to test learning and skill retention.\n\n[16] (p. 26, passage, bears on measure, outcome_class) “To assess this, we attempt to capture the affective nature of both agent and customer text, using sentiment analysis (Mejova, 2009). For this analysis, we use SiEBERT, an LLM that is fine-tuned for sentiment analysis using a variety of datasets”\n  note: Describes the sentiment analysis measures taken on the chats.\n\n[17] (p. 27, passage, bears on measure) “The outcome variable we focus on is the share of an agent’s chats in which a customer requests to speak to a manager or supervisor, aggregated to the year-month level.”\n  note: Defines the chat escalation request measure.\n\n[18] (p. 28, passage, bears on measure, outcome_class) “For this analysis, we compare attrition rates among treated agents to those of untreated agents with the same tenure. We drop observations for treated agents before treatment because they do not experience attrition by construction (they must survive to be treated in the future).”\n  note: Defines the worker attrition and turnover measure.\n\n[19] (p. 53, table, bears on n_arm, mean, sd, measure, sample_size)\n**Table 1: Applicant Summary Statistics**\n| Variable | All | Never Treated | Treated, Pre | Treated, Post |\n|---|---|---|---|---|\n| Chats | 3,007,501 | 945,954 | 882,105 | 1,180,446 |\n| Agents | 5,179 | 3,523 | 1,341 | 1,636 |\n| Number of Teams | 133 | 111 | 80 | 81 |\n| Share US Agents | .11 | .15 | .081 | .072 |\n| Distinct Locations | 25 | 25 | 18 | 17 |\n| Average Chats per Month | 127 | 83 | 147 | 188 |\n| Average Handle Time (Min) | 41 | 43 | 43 | 35 |\n| St. Average Handle Time (Min) | 23 | 24 | 24 | 22 |\n| Resolution Rate | .82 | .78 | .82 | .84 |\n| Resolutions Per Hour | 2.1 | 1.7 | 2 | 2.5 |\n| Customer Satisfaction (NPS) | 79 | 78 | 80 | 80 |\n  note: Descriptive statistics per treatment group condition.\n\n[20] (p. 54, table, bears on effect_reported, se, p_value, n, is_main, mean)\n**Table 2: Main Effects: Productivity (Resolutions per Hour)**\n| VARIABLES | (1) Res./Hr | (2) Res./Hr | (3) Res./Hr | (4) Log(Res./Hr) | (5) Log(Res./Hr) | (6) Log(Res./Hr) |\n|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | 0.468*** | 0.371*** | 0.301*** | 0.221*** | 0.180*** | 0.138*** |\n|  | (0.0542) | (0.0520) | (0.0498) | (0.0211) | (0.0188) | (0.0199) |\n| Ever Treated | 0.109* |  |  | 0.0572* |  |  |\n|  | (0.0582) |  |  | (0.0316) |  |  |\n| Observations | 13,225 | 12,328 | 12,328 | 12,776 | 11,904 | 11,904 |\n| R-squared | 0.250 | 0.563 | 0.575 | 0.260 | 0.571 | 0.592 |\n| Year Month FE | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES |\n| Agent FE | - | YES | YES | - | YES | YES |\n| Agent Tenure FE | - | - | YES | - | - | YES |\n| DV Mean | 2.121 | 2.174 | 2.174 |  |  |  |\n  note: Headline productivity estimates for Resolutions per Hour.\n\n[21] (p. 55, table, bears on effect_reported, se, p_value, n, mean)\n**Table 3: Main Effects: Additional Outcomes**\n| VARIABLES | (1) AHT | (2) Calls/Hr | (3) Res. Rate | (4) NPS | (5) Log(AHT) | (6) Log(Calls/Hr) | (7) Log(Res. Rate) | (8) Log(NPS) |\n|---|---|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | -3.750*** | 0.366*** | 0.0128* | -0.128 | -0.0851*** | 0.149*** | 0.00973* | -0.000406 |\n|  | (0.476) | (0.0363) | (0.00717) | (0.660) | (0.0110) | (0.0142) | (0.00529) | (0.00915) |\n| Observations | 21,885 | 21,885 | 12,328 | 12,578 | 21,885 | 21,885 | 11,904 | 12,188 |\n| R-squared | 0.590 | 0.564 | 0.369 | 0.525 | 0.622 | 0.610 | 0.394 | 0.565 |\n| Year Month FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Agent FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Agent Tenure FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| DV Mean | 40.65 | 2.557 | 0.821 | 79.58 |  |  |  |  |\n  note: Estimates for supplementary work productivity outcomes.\n\n[22] (p. 56, table, bears on effect_reported, se, p_value, n, mean)\n**Table 4: Agent and Customer Sentiment**\n| VARIABLES | (1) Mean(Customer Sentiment) | (2) Mean(Agent Sentiment) |\n|---|---|---|\n| Post AI X Ever Treated | 0.177*** | 0.0198*** |\n|  | (0.0133) | (0.00315) |\n| Observations | 21,218 | 21,218 |\n| R-squared | 0.485 | 0.596 |\n| Year Month FE | YES | YES |\n| Location FE | YES | YES |\n| Agent FE | YES | YES |\n| Agent Tenure FE | YES | YES |\n| DV Mean | 0.141 | 0.896 |\n  note: Estimates of AI tool access on conversation sentiment.\n\n[23] (p. 67, table, bears on effect_reported, se, ci_low, ci_high)\n**Table A.1: Main Effects: Productivity (Log(Resolutions per Hour)), Alternative Difference-in-Difference Estimators**\n|  | Point Estimate | Standard Error | Lower Bound 95% Confidence Interval | Upper Bound 95% Confidence Interval |\n|---|---|---|---|---|\n| TWFE-OLS | 0.137 | 0.014 | 0.108 | 0.165 |\n| Borusyak-Jaravel-Spiess | 0.257 | 0.028 | 0.203 | 0.311 |\n| Callaway-Sant’Anna | 0.239 | 0.025 | 0.189 | 0.289 |\n| DeChaisemartin-D’Haultfoeuille | 0.116 | 0.021 | 0.075 | 0.156 |\n| Sun-Abraham | 0.237 | 0.037 | 0.165 | 0.308 |\n  note: Robustness check with alternative estimators.",
+ "n_items": 23,
  "record": {
   "study": {
    "meets_criteria": {
     "value": true,
-    "quote": "In this paper, we study the staggered introduction of a generative AI-based conversational assistant using data from 5,179 customer support agents.",
-    "page": 2
+    "items": [
+     1,
+     6,
+     9,
+     12
+    ],
+    "quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+    "page": 0,
+    "quote_cells": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers. \n The AI system we study combines a recent version of GPT with additional ML algorithms specifically fine-tuned to focus on customer service interactions. The system is further trained on a large set of customer-agent conversations that have been labeled with a variety of outcomes and characteristics \n The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t"
    },
    "exclusion_reason": null,
    "scale": {
     "value": "meso",
-    "quote": "In this paper, we study the staggered introduction of a generative AI-based conversational assistant using data from 5,179 customer support agents.",
-    "page": 2
+    "items": [
+     2,
+     10
+    ],
+    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+    "page": 11,
+    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period."
    },
    "research_design": {
     "value": "quasi_exp",
-    "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression",
-    "page": 13
+    "items": [
+     9,
+     12
+    ],
+    "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+    "page": 13,
+    "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t"
    },
    "ai_measure": {
-    "value": "adoption",
-    "quote": "study the deployment of their tool at one of their client firms, (hereafter, the “data firm",
-    "page": 11,
-    "model_quote": "we study the deployment of their tool at one of their client firms, (hereafter, the “data firm”)."
+    "value": "experimental_access",
+    "items": [
+     9,
+     12
+    ],
+    "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+    "page": 13,
+    "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t"
    },
    "data_source": {
     "value": [
      "private_admin_data"
     ],
-    "quote": "All data come from the firm’s internal software systems.",
-    "page": 35,
-    "proposed": null
+    "items": [
+     2
+    ],
+    "proposed": null,
+    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+    "page": 11,
+    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "Our primary level of analysis... is aggregated to the agent-month level",
-    "page": 12,
-    "proposed": null
+    "items": [
+     12
+    ],
+    "proposed": null,
+    "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t",
+    "page": 15,
+    "quote_cells": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t"
    },
    "sample_population": {
-    "value": "customer support agents",
-    "quote": "data from 5,179 customer support agents.",
-    "page": 2
+    "value": "chat-based technical support agents",
+    "items": [
+     2
+    ],
+    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+    "page": 11,
+    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
    },
    "sample_population_type": {
     "value": "professionals_in_domain",
-    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software... It employs a variety of chat-based technical support agents",
-    "page": 9,
-    "proposed": null
+    "items": [
+     2
+    ],
+    "proposed": null,
+    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+    "page": 11,
+    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
    },
    "sample_expertise": {
     "value": "mixed",
-    "quote": "agents are grouped into quintiles, with the most productive agents within each firm in quintile 5 and the least productive in quintile 1.",
-    "page": 39
+    "items": [
+     1,
+     13,
+     14
+    ],
+    "quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+    "page": 0,
+    "quote_cells": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers. \n We divide agents into quintiles using a skill index based on their average call efficiency, resolution rate, and surveyed customer satisfaction in the quarter prior to the adoption of the AI system. These skill quintiles are defined within a firm-month. \n To do so, we divide agents into five groups based on their tenure at the time the AI model is introduced. Some agents have less than a month of tenure when they receive AI access, while others have more than a year of experience."
    },
    "sample_size": {
     "value": 5179,
-    "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents.",
-    "page": 11
+    "items": [
+     10,
+     19
+    ],
+    "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+    "page": 13,
+    "quote_cells": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period. \n Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80"
    },
    "sample_representativeness": {
     "value": "non_representative_sample",
-    "quote": "data from 5,000 agents working for a Fortune 500 software firm that provides business process software.",
-    "page": 2
+    "items": [
+     2
+    ],
+    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+    "page": 11,
+    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
    },
    "countries": {
     "value": [
      "Philippines",
      "United States"
     ],
-    "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-    "page": 9
+    "items": [
+     2
+    ],
+    "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+    "page": 11,
+    "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
    },
    "period_start": {
-    "value": 2020,
-    "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
-    "page": 11
+    "value": null,
+    "items": [],
+    "quote": "",
+    "page": 0,
+    "quote_cells": ""
    },
    "period_end": {
-    "value": 2021,
-    "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
-    "page": 11
+    "value": null,
+    "items": [],
+    "quote": "",
+    "page": 0,
+    "quote_cells": ""
    },
    "focus_topic": {
     "value": [
      "productivity",
-     "inequality",
-     "entry_level"
+     "inequality"
     ],
     "proposed": null
    },
@@ -120,15 +191,15 @@
     "supply",
     "demand"
    ],
-   "study_notes": "Staggered rollout difference-in-differences on agent-level productivity metrics.",
+   "study_notes": "Staggered rollout of an AI assistant to technical support agents at a software company.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear description of staggered rollout and difference-in-differences methodology."
+     "notes": "Clear description of the staggered DID empirical strategy."
     },
     "sample": {
      "level": "high",
-     "notes": "Sample size and demographics clearly described in text and tables."
+     "notes": "Clear descriptions of the firm, location, and sample sizes."
     }
    }
   },
@@ -136,164 +207,266 @@
    {
     "task_id": "T1",
     "unit_kind": "task",
-    "task_name": "chat-based technical support",
+    "task_name": "technical support chat",
     "task_label": {
      "value": "customer_interaction",
-     "quote": "answering technical support questions from US-based small business owners.",
-     "page": 9,
-     "proposed": null
+     "items": [
+      2,
+      3
+     ],
+     "proposed": null,
+     "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+     "page": 11,
+     "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem."
     },
     "soc_major_group": {
      "value": "43",
-     "quote": "chat-based technical support agents",
-     "page": 9
+     "items": [
+      2,
+      3
+     ],
+     "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+     "page": 11,
+     "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem."
     },
     "iwa": [
-     "4.A.4.a.8.I03"
+     "4.A.4.a.8.I03",
+     "4.A.3.b.1.I04"
     ],
     "task_structure": {
      "value": "open_ended",
-     "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
-     "page": 12,
-     "model_quote": "the job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+     "items": [
+      3,
+      4
+     ],
+     "quote": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
+     "page": 11,
+     "quote_cells": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. \n Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction)"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "answering technical support questions from US-based small business owners.",
-     "page": 9
+     "items": [
+      2,
+      3
+     ],
+     "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+     "page": 11,
+     "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem."
     },
     "experimental_design": {
      "value": "within_person",
-     "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression... we also include controls for time-invariant agent-level fixed effects",
-     "page": 13
+     "items": [
+      12
+     ],
+     "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t",
+     "page": 15,
+     "quote_cells": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t"
     },
     "design_type": {
      "value": "staggered_rollout_did",
-     "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.",
-     "page": 11,
-     "proposed": null
+     "items": [
+      9,
+      12
+     ],
+     "proposed": null,
+     "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+     "page": 13,
+     "quote_cells": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents \n We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t"
     },
     "task_description": {
-     "value": "Agents provide chat-based technical support to US-based small business owners. Support sessions average 40 minutes, during which agents attempt to diagnose and resolve the underlying technical problem while handling customer frustrations.",
-     "quote": "answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
-     "page": 9
+     "value": "Agents engaged in answering technical support questions from US-based small business owners via chat. Chats were randomly assigned and required agents to diagnose underlying technical problems, taking an average of 40 minutes per chat.",
+     "items": [
+      3
+     ],
+     "quote": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
+     "page": 11,
+     "quote_cells": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem."
     },
     "instructions_given": {
      "value": null,
-     "quote": "null",
-     "page": 0
+     "items": [],
+     "quote": "",
+     "page": 0,
+     "quote_cells": ""
     },
     "who": {
      "value": "chat-based technical support agents",
-     "quote": "chat-based technical support agents",
-     "page": 9
+     "items": [
+      2
+     ],
+     "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+     "page": 11,
+     "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries."
     },
     "time_allotted": {
-     "value": null,
-     "quote": "null",
-     "page": 0
+     "value": "averaging 40 minutes",
+     "items": [
+      3
+     ],
+     "quote": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
+     "page": 11,
+     "quote_cells": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem."
     },
     "graded_how": {
-     "value": "average handle time, resolution rate, and net promoter score",
-     "quote": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,”",
-     "page": 10
+     "value": "using three metrics that are standard in the customer service industry: “average handle time,” ... “resolution rate,” ... and “net promoter score,” (customer satisfaction)",
+     "items": [
+      4
+     ],
+     "quote": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction)",
+     "page": 12,
+     "quote_cells": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction)"
     },
     "knowledge_education": {
-     "value": "The job requires detailed product knowledge, problem-solving skills, and the ability to manage emotional customer conversations.",
-     "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
-     "page": 12,
-     "model_quote": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+     "value": "Agents had to be capable of diagnosing and troubleshooting enterprise software technical problems for business owners.",
+     "items": [
+      2,
+      3
+     ],
+     "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+     "page": 11,
+     "quote_cells": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. \n Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem."
     },
     "goal_path_specification": {
-     "value": "Agents must identify the specific underlying problem causing a technical issue and determine the correct set of solutions or workarounds.",
-     "quote": "an AI/agent must identify which types of underlying problems are most likely to lead a customer to be unable to log in and think about which solutions typically resolve these problems",
-     "page": 9
+     "value": "The goal was to successfully diagnose the underlying technical problem and resolve the customer's issue via a chat interface.",
+     "items": [
+      3,
+      4
+     ],
+     "quote": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
+     "page": 11,
+     "quote_cells": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem. \n Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction)"
     },
     "interdependence": {
-     "value": "Agents work individually and handle multiple chats at once. They can ask managers for help if they are unsure how to proceed.",
-     "quote": "Agents work individually, and the quality of their output does not directly affect others... agents attempt to resolve customer problems but can seek the help of supervisors when they are unsure of how to proceed.",
-     "page": 10
+     "value": "Agents work individually, and the quality of their output does not directly affect others. They are paid an hourly wage and bonuses based on their relative performance.",
+     "items": [
+      5
+     ],
+     "quote": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
+     "page": 12,
+     "quote_cells": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents."
     },
     "resources_context": {
-     "value": "Agents have access to an internal company knowledge base for product and process information.",
-     "quote": "Our data firm has an extensive set of documentation for their technical support agents, known as the knowledge base, which is like an internal company Wikipedia for product and process information.",
-     "page": 56
+     "value": "Agents had access to the data firm's internal documentation for relevant technical issues.",
+     "items": [
+      7
+     ],
+     "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
+     "page": 13,
+     "quote_cells": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation."
     },
-    "task_notes": null,
+    "task_notes": "Staggered rollout design introduces AI assistance across agents over time.",
     "arms": [
      {
       "arm_id": "C",
-      "arm_label": "Never Treated / Pre-treatment",
+      "arm_label": "Never Treated / Pre-AI",
       "is_baseline": true,
       "ai_model": {
        "value": null,
-       "quote": "null",
-       "page": 0
+       "items": [],
+       "quote": "",
+       "page": 0,
+       "quote_cells": ""
       },
       "ai_role": {
        "value": "none",
-       "quote": "null",
+       "items": [],
+       "proposed": null,
+       "quote": "",
        "page": 0,
-       "proposed": null
+       "quote_cells": ""
       },
       "is_agentic": {
        "value": null,
-       "quote": "null",
-       "page": 0
+       "items": [],
+       "quote": "",
+       "page": 0,
+       "quote_cells": ""
       },
       "n_arm": {
-       "value": 5179,
-       "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents.",
-       "page": 11
+       "value": 3523,
+       "items": [
+        19
+       ],
+       "quote": "Table 1: Applicant Summary Statistics\nVariable All Never Treated Treated, Pre Treated, Post",
+       "page": 53,
+       "quote_cells": "Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80"
       },
       "arm_description": {
-       "value": "Agents complete customer support chats without the help of the AI assistant.",
-       "quote": "agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”)",
-       "page": 11
+       "value": "Periods in which workers are not able to access AI recommendations or prior to the adoption of the AI system.",
+       "items": [
+        12,
+        15
+       ],
+       "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t",
+       "page": 15,
+       "quote_cells": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t \n To study this, we examine how workers perform during periods in which they are not able to access AI-recommendations due to technical issues at the AI firm. Outages occur occasionally in our data and can last anywhere from a few minutes to a few hours."
       },
-      "arm_notes": null,
+      "arm_notes": "The baseline consists of the untreated observations in the staggered rollout design.",
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Baseline clearly defined as periods or agents without AI model deployment."
+        "notes": "Clearly described as a staggered rollout with pre and untreated periods."
        }
       }
      },
      {
       "arm_id": "T1",
-      "arm_label": "Treated, Post",
+      "arm_label": "Post AI X Ever Treated",
       "is_baseline": false,
       "ai_model": {
-       "value": "GPT family of large language models developed by OpenAI",
-       "quote": "The tool we study is built on a recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
-       "page": 2
+       "value": "GPT with additional ML algorithms",
+       "items": [
+        6
+       ],
+       "quote": "The AI system we study combines a recent version of GPT with additional ML algorithms specifically fine-tuned to focus on customer service interactions. The system is further trained on a large set of customer-agent conversations that have been labeled with a variety of outcomes and characteristics",
+       "page": 12,
+       "quote_cells": "The AI system we study combines a recent version of GPT with additional ML algorithms specifically fine-tuned to focus on customer service interactions. The system is further trained on a large set of customer-agent conversations that have been labeled with a variety of outcomes and characteristics"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
-       "page": 11,
-       "proposed": null
+       "items": [
+        7,
+        8
+       ],
+       "proposed": null,
+       "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
+       "page": 13,
+       "quote_cells": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation. \n Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions."
       },
       "is_agentic": {
        "value": false,
-       "quote": "It is designed to augment agents, who remain responsible for the conversation and are free to ignore its suggestions.",
-       "page": 2
+       "items": [
+        8
+       ],
+       "quote": "Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
+       "page": 13,
+       "quote_cells": "Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions."
       },
       "n_arm": {
        "value": 1636,
-       "quote": "Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
-       "page": 11
+       "items": [
+        10,
+        19
+       ],
+       "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+       "page": 13,
+       "quote_cells": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period. \n Table 1: Applicant Summary Statistics Variable All Never Treated Treated, Pre Treated, Post Chats 3,007,501 945,954 882,105 1,180,446 Agents 5,179 3,523 1,341 1,636 Number of Teams 133 111 80 81 Share US Agents .11 .15 .081 .072 Distinct Locations 25 25 18 17 Average Chats per Month 127 83 147 188 Average Handle Time (Min) 41 43 43 35 St. Average Handle Time (Min) 23 24 24 22 Resolution Rate .82 .78 .82 .84 Resolutions Per Hour 2.1 1.7 2 2.5 Customer Satisfaction (NPS) 79 78 80 80"
       },
       "arm_description": {
-       "value": "Agents receive real-time suggested responses and links to relevant internal technical documentation, which they can choose to use, modify, or ignore.",
-       "quote": "It monitors customer chats and provides agents with real-time suggestions for how to respond. It is designed to augment agents, who remain responsible for the conversation and are free to ignore its suggestions.",
-       "page": 2
+       "value": "The AI system generates real-time suggestions for how agents should respond to customers and links to the data firm’s internal documentation for relevant technical issues. Recommendations are based on a history of the conversation, and output is shown only to the agent, who has full discretion.",
+       "items": [
+        7,
+        8
+       ],
+       "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
+       "page": 13,
+       "quote_cells": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation. \n Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions."
       },
       "arm_notes": null,
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The nature of the AI assistance is clearly described."
+        "notes": "The tool, its role, and discretion are explicitly outlined."
        }
       }
      }
@@ -302,7 +475,244 @@
      {
       "arm": "C",
       "vs_arm": null,
-      "measure": "Resolutions Per Hour",
+      "measure": "Log(Resolutions per Hour)",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_volume",
+       "proposed": null
+      },
+      "direction": "up",
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": "mean",
+      "n": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "estimated": null,
+      "is_main": null,
+      "abstract_number": null,
+      "source": "Table 2, column 6",
+      "result_notes": null,
+      "stats_items": [],
+      "effect_items": [],
+      "abstract_items": [],
+      "confidence": {
+       "results": {
+        "level": "high",
+        "notes": "Baseline row derived from regressions."
+       }
+      },
+      "stats_quote": null,
+      "stats_page": null,
+      "stats_quote_cells": null,
+      "effect_quote": null,
+      "effect_page": null,
+      "effect_quote_cells": null,
+      "abstract_quote": null,
+      "abstract_page": null,
+      "abstract_quote_cells": null
+     },
+     {
+      "arm": "T1",
+      "vs_arm": "C",
+      "measure": "Log(Resolutions per Hour)",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_volume",
+       "proposed": null
+      },
+      "direction": "up",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": "mean",
+      "n": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.138***",
+      "effect_value": 0.138,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.0199,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "estimated": false,
+      "is_main": true,
+      "abstract_number": "14%",
+      "source": "Table 2, column 6",
+      "result_notes": null,
+      "stats_items": [],
+      "effect_items": [
+       20
+      ],
+      "abstract_items": [
+       1
+      ],
+      "confidence": {
+       "results": {
+        "level": "high",
+        "notes": "Values taken directly from Table 2."
+       }
+      },
+      "stats_quote": null,
+      "stats_page": null,
+      "stats_quote_cells": null,
+      "effect_quote": "T able 2: Main Effects: Productivity (Resolutions per Hour) (1) (2) (3) (4) (5) (6) VARIABLES Res./Hr Res./Hr Res./Hr Log(Res./Hr) Log(Res./Hr) Log(Res./Hr",
+      "effect_page": 54,
+      "effect_quote_cells": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221*** 0.180*** 0.138***  (0.0542) (0.0520) (0.0498) (0.0211) (0.0188) (0.0199) Ever Treated 0.109*   0.0572*    (0.0582)   (0.0316)   Observations 13,225 12,328 12,328 12,776 11,904 11,904 R-squared 0.250 0.563 0.575 0.260 0.571 0.592 Year Month FE YES YES YES YES YES YES Location FE YES YES YES YES YES YES Agent FE - YES YES - YES YES Agent Tenure FE - - YES - - YES DV Mean 2.121 2.174 2.174   ",
+      "abstract_quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+      "abstract_page": 0,
+      "abstract_quote_cells": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+      "model_effect_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)\nVARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr)"
+     },
+     {
+      "arm": "T1",
+      "vs_arm": "C",
+      "measure": "issues resolved per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "skill_split",
+       "proposed": null
+      },
+      "direction": "up",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "subgroup": "novice and low-skilled workers",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": "mean",
+      "n": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "34% improvement",
+      "effect_value": 34,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "estimated": false,
+      "is_main": false,
+      "abstract_number": "34% improvement",
+      "source": "Abstract",
+      "result_notes": null,
+      "stats_items": [],
+      "effect_items": [
+       1
+      ],
+      "abstract_items": [
+       1
+      ],
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "Result is quoted from the abstract text."
+       }
+      },
+      "stats_quote": null,
+      "stats_page": null,
+      "stats_quote_cells": null,
+      "effect_quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+      "effect_page": 0,
+      "effect_quote_cells": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+      "abstract_quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+      "abstract_page": 0,
+      "abstract_quote_cells": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers."
+     },
+     {
+      "arm": "T1",
+      "vs_arm": "C",
+      "measure": "issues resolved per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "skill_split",
+       "proposed": null
+      },
+      "direction": "up",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "subgroup": "experienced and highly skilled workers",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": "mean",
+      "n": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "minimal impact",
+      "effect_value": null,
+      "effect_type": {
+       "value": "other",
+       "proposed": "qualitative"
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "estimated": false,
+      "is_main": false,
+      "abstract_number": "minimal impact",
+      "source": "Abstract",
+      "result_notes": null,
+      "stats_items": [],
+      "effect_items": [
+       1
+      ],
+      "abstract_items": [
+       1
+      ],
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "Result is quoted from the abstract text."
+       }
+      },
+      "stats_quote": null,
+      "stats_page": null,
+      "stats_quote_cells": null,
+      "effect_quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+      "effect_page": 0,
+      "effect_quote_cells": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+      "abstract_quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+      "abstract_page": 0,
+      "abstract_quote_cells": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers."
+     },
+     {
+      "arm": "C",
+      "vs_arm": null,
+      "measure": "Resolutions per Hour",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_volume",
@@ -331,28 +741,37 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
-      "estimated": null,
-      "is_main": false,
+      "estimated": false,
+      "is_main": null,
       "abstract_number": null,
-      "source": "Table 2, column 2",
-      "result_notes": null,
-      "stats_quote": "DV Mean 2.174",
-      "stats_page": 54,
-      "effect_quote": null,
-      "effect_page": null,
-      "abstract_quote": null,
-      "abstract_page": null,
+      "source": "Table 2, column 3",
+      "result_notes": "DV Mean from Table 2 column 3",
+      "stats_items": [
+       20
+      ],
+      "effect_items": [],
+      "abstract_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Baseline mean directly extracted from table."
+        "notes": "Baseline mean directly extracted."
        }
-      }
+      },
+      "stats_quote": "T able 2: Main Effects: Productivity (Resolutions per Hour) (1) (2) (3) (4) (5) (6) VARIABLES Res./Hr Res./Hr Res./Hr Log(Res./Hr) Log(Res./Hr) Log(Res./Hr",
+      "stats_page": 54,
+      "stats_quote_cells": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221*** 0.180*** 0.138***  (0.0542) (0.0520) (0.0498) (0.0211) (0.0188) (0.0199) Ever Treated 0.109*   0.0572*    (0.0582)   (0.0316)   Observations 13,225 12,328 12,328 12,776 11,904 11,904 R-squared 0.250 0.563 0.575 0.260 0.571 0.592 Year Month FE YES YES YES YES YES YES Location FE YES YES YES YES YES YES Agent FE - YES YES - YES YES Agent Tenure FE - - YES - - YES DV Mean 2.121 2.174 2.174   ",
+      "effect_quote": null,
+      "effect_page": null,
+      "effect_quote_cells": null,
+      "abstract_quote": null,
+      "abstract_page": null,
+      "abstract_quote_cells": null,
+      "model_stats_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)\nVARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr)"
      },
      {
       "arm": "T1",
       "vs_arm": "C",
-      "measure": "Log(Resolutions Per Hour)",
+      "measure": "Resolutions per Hour",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_volume",
@@ -370,39 +789,48 @@
       "n": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "0.138",
-      "effect_value": 0.138,
+      "effect_reported": "0.301***",
+      "effect_value": 0.301,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log points",
-      "se": 0.0199,
+      "effect_units": "Resolutions per Hour",
+      "se": 0.0498,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "estimated": false,
-      "is_main": true,
-      "abstract_number": "14%",
-      "source": "Table 2, column 6",
-      "result_notes": "Main preferred specification with agent and tenure fixed effects.",
-      "stats_quote": null,
-      "stats_page": null,
-      "effect_quote": "0.138*** (0.0199)",
-      "effect_page": 54,
-      "abstract_quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average",
-      "abstract_page": 2,
+      "is_main": false,
+      "abstract_number": null,
+      "source": "Table 2, column 3",
+      "result_notes": null,
+      "stats_items": [],
+      "effect_items": [
+       20
+      ],
+      "abstract_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Main finding in log points easily mapped to the 14% mentioned in the abstract."
+        "notes": "Extracted from Table 2."
        }
-      }
+      },
+      "stats_quote": null,
+      "stats_page": null,
+      "stats_quote_cells": null,
+      "effect_quote": "T able 2: Main Effects: Productivity (Resolutions per Hour) (1) (2) (3) (4) (5) (6) VARIABLES Res./Hr Res./Hr Res./Hr Log(Res./Hr) Log(Res./Hr) Log(Res./Hr",
+      "effect_page": 54,
+      "effect_quote_cells": "Table 2: Main Effects: Productivity (Resolutions per Hour) VARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr) Post AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221*** 0.180*** 0.138***  (0.0542) (0.0520) (0.0498) (0.0211) (0.0188) (0.0199) Ever Treated 0.109*   0.0572*    (0.0582)   (0.0316)   Observations 13,225 12,328 12,328 12,776 11,904 11,904 R-squared 0.250 0.563 0.575 0.260 0.571 0.592 Year Month FE YES YES YES YES YES YES Location FE YES YES YES YES YES YES Agent FE - YES YES - YES YES Agent Tenure FE - - YES - - YES DV Mean 2.121 2.174 2.174   ",
+      "abstract_quote": null,
+      "abstract_page": null,
+      "abstract_quote_cells": null,
+      "model_effect_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)\nVARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr)"
      },
      {
       "arm": "C",
       "vs_arm": null,
-      "measure": "Average Handle Time (Min)",
+      "measure": "AHT (Min)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -431,28 +859,37 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
-      "estimated": null,
-      "is_main": false,
+      "estimated": false,
+      "is_main": null,
       "abstract_number": null,
-      "source": "Table 3, column 5",
-      "result_notes": null,
-      "stats_quote": "DV Mean 40.65",
-      "stats_page": 55,
-      "effect_quote": null,
-      "effect_page": null,
-      "abstract_quote": null,
-      "abstract_page": null,
+      "source": "Table 3, column 1",
+      "result_notes": "DV Mean from Table 3",
+      "stats_items": [
+       21
+      ],
+      "effect_items": [],
+      "abstract_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Table 3 summary statistics."
+        "notes": "Mean from table."
        }
-      }
+      },
+      "stats_quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
+      "stats_page": 55,
+      "stats_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    ",
+      "effect_quote": null,
+      "effect_page": null,
+      "effect_quote_cells": null,
+      "abstract_quote": null,
+      "abstract_page": null,
+      "abstract_quote_cells": null,
+      "model_stats_quote": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)"
      },
      {
       "arm": "T1",
       "vs_arm": "C",
-      "measure": "Log(Average Handle Time)",
+      "measure": "AHT (Min)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -470,134 +907,43 @@
       "n": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "-0.0851",
-      "effect_value": -0.0851,
+      "effect_reported": "-3.750***",
+      "effect_value": -3.75,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log points",
-      "se": 0.011,
+      "effect_units": "minutes",
+      "se": 0.476,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "estimated": false,
-      "is_main": true,
-      "abstract_number": null,
-      "source": "Table 3, column 5",
-      "result_notes": null,
-      "stats_quote": null,
-      "stats_page": null,
-      "effect_quote": "-0.0851*** (0.0110)",
-      "effect_page": 55,
-      "abstract_quote": null,
-      "abstract_page": null,
-      "confidence": {
-       "results": {
-        "level": "high",
-        "notes": "Directly from Table 3."
-       }
-      }
-     },
-     {
-      "arm": "C",
-      "vs_arm": null,
-      "measure": "Chats Per Hour",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_volume",
-       "proposed": null
-      },
-      "direction": "up",
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "subgroup": "full sample",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": "mean",
-      "n": null,
-      "mean": 2.557,
-      "sd": null,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "estimated": null,
       "is_main": false,
       "abstract_number": null,
-      "source": "Table 3, column 6",
+      "source": "Table 3, column 1",
       "result_notes": null,
-      "stats_quote": "DV Mean 2.557",
-      "stats_page": 55,
-      "effect_quote": null,
-      "effect_page": null,
-      "abstract_quote": null,
-      "abstract_page": null,
+      "stats_items": [],
+      "effect_items": [
+       21
+      ],
+      "abstract_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Table 3 summary statistics."
+        "notes": "Extracted from Table 3."
        }
-      }
-     },
-     {
-      "arm": "T1",
-      "vs_arm": "C",
-      "measure": "Log(Chats Per Hour)",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_volume",
-       "proposed": null
       },
-      "direction": "up",
-      "contrast_type": {
-       "value": "ai_vs_no_ai",
-       "proposed": null
-      },
-      "subgroup": "full sample",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": "mean",
-      "n": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "0.149",
-      "effect_value": 0.149,
-      "effect_type": {
-       "value": "difference_in_differences",
-       "proposed": null
-      },
-      "effect_units": "log points",
-      "se": 0.0142,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "estimated": false,
-      "is_main": true,
-      "abstract_number": null,
-      "source": "Table 3, column 6",
-      "result_notes": null,
       "stats_quote": null,
       "stats_page": null,
-      "effect_quote": "0.149*** (0.0142)",
+      "stats_quote_cells": null,
+      "effect_quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
       "effect_page": 55,
+      "effect_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    ",
       "abstract_quote": null,
       "abstract_page": null,
-      "confidence": {
-       "results": {
-        "level": "high",
-        "notes": "Directly from Table 3."
-       }
-      }
+      "abstract_quote_cells": null,
+      "model_effect_quote": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)"
      },
      {
       "arm": "C",
@@ -615,7 +961,7 @@
       },
       "subgroup": "full sample",
       "horizon": null,
-      "measured_on": "output",
+      "measured_on": "worker",
       "statistic": "mean",
       "n": null,
       "mean": 0.821,
@@ -631,28 +977,37 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
-      "estimated": null,
-      "is_main": false,
+      "estimated": false,
+      "is_main": null,
       "abstract_number": null,
-      "source": "Table 3, column 7",
-      "result_notes": null,
-      "stats_quote": "DV Mean 0.821",
-      "stats_page": 55,
-      "effect_quote": null,
-      "effect_page": null,
-      "abstract_quote": null,
-      "abstract_page": null,
+      "source": "Table 3, column 3",
+      "result_notes": "DV Mean from Table 3",
+      "stats_items": [
+       21
+      ],
+      "effect_items": [],
+      "abstract_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Table 3 summary statistics."
+        "notes": "Mean from table."
        }
-      }
+      },
+      "stats_quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
+      "stats_page": 55,
+      "stats_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    ",
+      "effect_quote": null,
+      "effect_page": null,
+      "effect_quote_cells": null,
+      "abstract_quote": null,
+      "abstract_page": null,
+      "abstract_quote_cells": null,
+      "model_stats_quote": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)"
      },
      {
       "arm": "T1",
       "vs_arm": "C",
-      "measure": "Log(Resolution Rate)",
+      "measure": "Resolution Rate",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -665,39 +1020,48 @@
       },
       "subgroup": "full sample",
       "horizon": null,
-      "measured_on": "output",
+      "measured_on": "worker",
       "statistic": "mean",
       "n": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "0.00973",
-      "effect_value": 0.00973,
+      "effect_reported": "0.0128*",
+      "effect_value": 0.0128,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log points",
-      "se": 0.00529,
+      "effect_units": "rate",
+      "se": 0.00717,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "estimated": false,
-      "is_main": true,
+      "is_main": false,
       "abstract_number": null,
-      "source": "Table 3, column 7",
+      "source": "Table 3, column 3",
       "result_notes": null,
-      "stats_quote": null,
-      "stats_page": null,
-      "effect_quote": "0.00973* (0.00529)",
-      "effect_page": 55,
-      "abstract_quote": null,
-      "abstract_page": null,
+      "stats_items": [],
+      "effect_items": [
+       21
+      ],
+      "abstract_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Directly from Table 3."
+        "notes": "Extracted from Table 3."
        }
-      }
+      },
+      "stats_quote": null,
+      "stats_page": null,
+      "stats_quote_cells": null,
+      "effect_quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
+      "effect_page": 55,
+      "effect_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    ",
+      "abstract_quote": null,
+      "abstract_page": null,
+      "abstract_quote_cells": null,
+      "model_effect_quote": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)"
      },
      {
       "arm": "C",
@@ -731,28 +1095,37 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
-      "estimated": null,
-      "is_main": false,
+      "estimated": false,
+      "is_main": null,
       "abstract_number": null,
-      "source": "Table 3, column 8",
-      "result_notes": null,
-      "stats_quote": "DV Mean 79.58",
-      "stats_page": 55,
-      "effect_quote": null,
-      "effect_page": null,
-      "abstract_quote": null,
-      "abstract_page": null,
+      "source": "Table 3, column 4",
+      "result_notes": "DV Mean from Table 3",
+      "stats_items": [
+       21
+      ],
+      "effect_items": [],
+      "abstract_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Table 3 summary statistics."
+        "notes": "Mean from table."
        }
-      }
+      },
+      "stats_quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
+      "stats_page": 55,
+      "stats_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    ",
+      "effect_quote": null,
+      "effect_page": null,
+      "effect_quote_cells": null,
+      "abstract_quote": null,
+      "abstract_page": null,
+      "abstract_quote_cells": null,
+      "model_stats_quote": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)"
      },
      {
       "arm": "T1",
       "vs_arm": "C",
-      "measure": "Log(Customer Satisfaction (NPS))",
+      "measure": "Customer Satisfaction (NPS)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -770,134 +1143,102 @@
       "n": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "-0.000406",
-      "effect_value": -0.000406,
+      "effect_reported": "-0.128",
+      "effect_value": -0.128,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log points",
-      "se": 0.00915,
+      "effect_units": "score",
+      "se": 0.66,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "estimated": false,
-      "is_main": true,
+      "is_main": false,
       "abstract_number": null,
-      "source": "Table 3, column 8",
+      "source": "Table 3, column 4",
       "result_notes": null,
+      "stats_items": [],
+      "effect_items": [
+       21
+      ],
+      "abstract_items": [],
+      "confidence": {
+       "results": {
+        "level": "high",
+        "notes": "Extracted from Table 3."
+       }
+      },
       "stats_quote": null,
       "stats_page": null,
-      "effect_quote": "-0.000406 (0.00915)",
+      "stats_quote_cells": null,
+      "effect_quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
       "effect_page": 55,
+      "effect_quote_cells": "Table 3: Main Effects: Additional Outcomes VARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS) Post AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128 -0.0851*** 0.149*** 0.00973* -0.000406  (0.476) (0.0363) (0.00717) (0.660) (0.0110) (0.0142) (0.00529) (0.00915) Observations 21,885 21,885 12,328 12,578 21,885 21,885 11,904 12,188 R-squared 0.590 0.564 0.369 0.525 0.622 0.610 0.394 0.565 Year Month FE YES YES YES YES YES YES YES YES Location FE YES YES YES YES YES YES YES YES Agent FE YES YES YES YES YES YES YES YES Agent Tenure FE YES YES YES YES YES YES YES YES DV Mean 40.65 2.557 0.821 79.58    ",
       "abstract_quote": null,
       "abstract_page": null,
-      "confidence": {
-       "results": {
-        "level": "high",
-        "notes": "Directly from Table 3."
-       }
-      }
+      "abstract_quote_cells": null,
+      "model_effect_quote": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)"
      },
      {
-      "arm": "T1",
-      "vs_arm": "C",
-      "measure": "Log(Resolutions Per Hour)",
-      "outcome_class": "performance",
+      "arm": "C",
+      "vs_arm": null,
+      "measure": "Mean(Customer Sentiment)",
+      "outcome_class": "subjective",
       "finding_type": {
-       "value": "skill_split",
+       "value": "secondary_outcome",
        "proposed": null
       },
       "direction": "up",
       "contrast_type": {
-       "value": "ai_vs_no_ai",
+       "value": null,
        "proposed": null
       },
-      "subgroup": "lowest skill quintile",
+      "subgroup": "full sample",
       "horizon": null,
-      "measured_on": "worker",
+      "measured_on": "recipient",
       "statistic": "mean",
       "n": null,
-      "mean": null,
+      "mean": 0.141,
       "sd": null,
-      "effect_reported": "0.29",
-      "effect_value": 0.29,
+      "effect_reported": null,
+      "effect_value": null,
       "effect_type": {
-       "value": "difference_in_differences",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "log points",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
-      "estimated": true,
-      "is_main": false,
-      "abstract_number": "34%",
-      "source": "Page 15 text / Figure 5",
-      "result_notes": "Estimated from the text mapping Figure 5.",
-      "stats_quote": null,
-      "stats_page": null,
-      "effect_quote": "most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour",
-      "effect_page": 15,
-      "abstract_quote": "including a 34% improvement for novice and low-skilled workers",
-      "abstract_page": 2,
-      "confidence": {
-       "results": {
-        "level": "high",
-        "notes": "Number stated plainly in the text referring to Figure 5."
-       }
-      }
-     },
-     {
-      "arm": "T1",
-      "vs_arm": "C",
-      "measure": "Log(Resolutions Per Hour)",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "skill_split",
-       "proposed": null
-      },
-      "direction": "up",
-      "contrast_type": {
-       "value": "ai_vs_no_ai",
-       "proposed": null
-      },
-      "subgroup": "agents with less than 1 month of tenure",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": "mean",
-      "n": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "0.38",
-      "effect_value": 0.38,
-      "effect_type": {
-       "value": "difference_in_differences",
-       "proposed": null
-      },
-      "effect_units": "log points",
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "estimated": true,
-      "is_main": false,
+      "estimated": false,
+      "is_main": null,
       "abstract_number": null,
-      "source": "Page 16 text",
-      "result_notes": "Estimated from text mapping Figure 5.",
-      "stats_quote": null,
-      "stats_page": null,
-      "effect_quote": "Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement",
-      "effect_page": 16,
-      "abstract_quote": null,
-      "abstract_page": null,
+      "source": "Table 4, column 1",
+      "result_notes": "DV Mean from Table 4",
+      "stats_items": [
+       22
+      ],
+      "effect_items": [],
+      "abstract_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Number stated plainly in the text."
+        "notes": "Mean from table."
        }
-      }
+      },
+      "stats_quote": "Table 4: Agent and Customer Sentiment (1) (2) VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment",
+      "stats_page": 56,
+      "stats_quote_cells": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***  (0.0133) (0.00315) Observations 21,218 21,218 R-squared 0.485 0.596 Year Month FE YES YES Location FE YES YES Agent FE YES YES Agent Tenure FE YES YES DV Mean 0.141 0.896",
+      "effect_quote": null,
+      "effect_page": null,
+      "effect_quote_cells": null,
+      "abstract_quote": null,
+      "abstract_page": null,
+      "abstract_quote_cells": null,
+      "model_stats_quote": "Table 4: Agent and Customer Sentiment\nVARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment)"
      },
      {
       "arm": "T1",
@@ -920,34 +1261,102 @@
       "n": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "0.177",
+      "effect_reported": "0.177***",
       "effect_value": 0.177,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "points",
+      "effect_units": "score",
       "se": 0.0133,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "estimated": false,
-      "is_main": true,
-      "abstract_number": "improves customer sentiment",
+      "is_main": false,
+      "abstract_number": null,
       "source": "Table 4, column 1",
       "result_notes": null,
-      "stats_quote": null,
-      "stats_page": null,
-      "effect_quote": "0.177*** (0.0133)",
-      "effect_page": 56,
-      "abstract_quote": "In addition, we find that AI assistance improves customer sentiment, increases employee retention, and may lead to worker learning.",
-      "abstract_page": 2,
+      "stats_items": [],
+      "effect_items": [
+       22
+      ],
+      "abstract_items": [],
       "confidence": {
        "results": {
         "level": "high",
-        "notes": "Extracted directly from Table 4."
+        "notes": "Extracted from Table 4."
        }
-      }
+      },
+      "stats_quote": null,
+      "stats_page": null,
+      "stats_quote_cells": null,
+      "effect_quote": "Table 4: Agent and Customer Sentiment (1) (2) VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment",
+      "effect_page": 56,
+      "effect_quote_cells": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***  (0.0133) (0.00315) Observations 21,218 21,218 R-squared 0.485 0.596 Year Month FE YES YES Location FE YES YES Agent FE YES YES Agent Tenure FE YES YES DV Mean 0.141 0.896",
+      "abstract_quote": null,
+      "abstract_page": null,
+      "abstract_quote_cells": null,
+      "model_effect_quote": "Table 4: Agent and Customer Sentiment\nVARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment)"
+     },
+     {
+      "arm": "C",
+      "vs_arm": null,
+      "measure": "Mean(Agent Sentiment)",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "direction": "up",
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": "mean",
+      "n": null,
+      "mean": 0.896,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "estimated": false,
+      "is_main": null,
+      "abstract_number": null,
+      "source": "Table 4, column 2",
+      "result_notes": "DV Mean from Table 4",
+      "stats_items": [
+       22
+      ],
+      "effect_items": [],
+      "abstract_items": [],
+      "confidence": {
+       "results": {
+        "level": "high",
+        "notes": "Mean from table."
+       }
+      },
+      "stats_quote": "Table 4: Agent and Customer Sentiment (1) (2) VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment",
+      "stats_page": 56,
+      "stats_quote_cells": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***  (0.0133) (0.00315) Observations 21,218 21,218 R-squared 0.485 0.596 Year Month FE YES YES Location FE YES YES Agent FE YES YES Agent Tenure FE YES YES DV Mean 0.141 0.896",
+      "effect_quote": null,
+      "effect_page": null,
+      "effect_quote_cells": null,
+      "abstract_quote": null,
+      "abstract_page": null,
+      "abstract_quote_cells": null,
+      "model_stats_quote": "Table 4: Agent and Customer Sentiment\nVARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment)"
      },
      {
       "arm": "T1",
@@ -970,94 +1379,53 @@
       "n": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "0.0198",
+      "effect_reported": "0.0198***",
       "effect_value": 0.0198,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "points",
+      "effect_units": "score",
       "se": 0.00315,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "estimated": false,
-      "is_main": true,
+      "is_main": false,
       "abstract_number": null,
       "source": "Table 4, column 2",
       "result_notes": null,
+      "stats_items": [],
+      "effect_items": [
+       22
+      ],
+      "abstract_items": [],
+      "confidence": {
+       "results": {
+        "level": "high",
+        "notes": "Extracted from Table 4."
+       }
+      },
       "stats_quote": null,
       "stats_page": null,
-      "effect_quote": "0.0198*** (0.00315)",
+      "stats_quote_cells": null,
+      "effect_quote": "Table 4: Agent and Customer Sentiment (1) (2) VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment",
       "effect_page": 56,
+      "effect_quote_cells": "Table 4: Agent and Customer Sentiment VARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment) Post AI X Ever Treated 0.177*** 0.0198***  (0.0133) (0.00315) Observations 21,218 21,218 R-squared 0.485 0.596 Year Month FE YES YES Location FE YES YES Agent FE YES YES Agent Tenure FE YES YES DV Mean 0.141 0.896",
       "abstract_quote": null,
       "abstract_page": null,
-      "confidence": {
-       "results": {
-        "level": "high",
-        "notes": "Extracted directly from Table 4."
-       }
-      }
-     },
-     {
-      "arm": "T1",
-      "vs_arm": "C",
-      "measure": "Attrition Likelihood",
-      "outcome_class": "labour_market",
-      "finding_type": {
-       "value": "employment_hiring",
-       "proposed": null
-      },
-      "direction": "down",
-      "contrast_type": {
-       "value": "ai_vs_no_ai",
-       "proposed": null
-      },
-      "subgroup": "agents with less than 6 months of experience",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": "mean",
-      "n": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "-0.10",
-      "effect_value": -0.1,
-      "effect_type": {
-       "value": "difference_in_differences",
-       "proposed": null
-      },
-      "effect_units": "points",
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "estimated": true,
-      "is_main": true,
-      "abstract_number": "increases employee retention",
-      "source": "Page 26 text",
-      "result_notes": "Effect extracted from text referring to Figure 17 attrition results for new agents.",
-      "stats_quote": null,
-      "stats_page": null,
-      "effect_quote": "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease",
-      "effect_page": 26,
-      "abstract_quote": "In addition, we find that AI assistance improves customer sentiment, increases employee retention, and may lead to worker learning.",
-      "abstract_page": 2,
-      "confidence": {
-       "results": {
-        "level": "high",
-        "notes": "Estimate is stated directly in the text discussing the figure."
-       }
-      }
+      "abstract_quote_cells": null,
+      "model_effect_quote": "Table 4: Agent and Customer Sentiment\nVARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment)"
      }
     ],
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task and experimental procedure are very well documented."
+      "notes": "Task nature clearly laid out."
      },
      "complexity": {
-      "level": "high",
-      "notes": "Sufficient detail in the descriptions of agent duties to fill out the complexity forms."
+      "level": "medium",
+      "notes": "Derived from qualitative descriptions of the chat tasks."
      }
     }
    }
@@ -1066,398 +1434,1284 @@
  "quotes": [
   {
    "path": "study.meets_criteria",
-   "quote": "In this paper, we study the staggered introduction of a generative AI-based conversational assistant using data from 5,179 customer support agents.",
-   "page": 2,
-   "check": "page"
+   "quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+   "page": 0,
+   "check": "elsewhere"
   },
   {
    "path": "study.scale",
-   "quote": "In this paper, we study the staggered introduction of a generative AI-based conversational assistant using data from 5,179 customer support agents.",
-   "page": 2,
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
    "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression",
+   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
    "page": 13,
-   "check": "elsewhere"
+   "check": "page"
   },
   {
    "path": "study.ai_measure",
-   "quote": "study the deployment of their tool at one of their client firms, (hereafter, the “data firm",
-   "page": 11,
-   "check": "snapped",
-   "model_quote": "we study the deployment of their tool at one of their client firms, (hereafter, the “data firm”)."
+   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+   "page": 13,
+   "check": "page"
   },
   {
    "path": "study.data_source",
-   "quote": "All data come from the firm’s internal software systems.",
-   "page": 35,
-   "check": "elsewhere"
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "Our primary level of analysis... is aggregated to the agent-month level",
-   "page": 12,
-   "check": "not_found"
+   "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t",
+   "page": 15,
+   "check": "page"
   },
   {
    "path": "study.sample_population",
-   "quote": "data from 5,179 customer support agents.",
-   "page": 2,
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
    "check": "page"
   },
   {
    "path": "study.sample_population_type",
-   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software... It employs a variety of chat-based technical support agents",
-   "page": 9,
-   "check": "fragments"
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "study.sample_expertise",
-   "quote": "agents are grouped into quintiles, with the most productive agents within each firm in quintile 5 and the least productive in quintile 1.",
-   "page": 39,
+   "quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+   "page": 0,
    "check": "elsewhere"
   },
   {
    "path": "study.sample_size",
-   "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents.",
-   "page": 11,
-   "check": "elsewhere"
+   "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+   "page": 13,
+   "check": "page"
   },
   {
    "path": "study.sample_representativeness",
-   "quote": "data from 5,000 agents working for a Fortune 500 software firm that provides business process software.",
-   "page": 2,
-   "check": "elsewhere"
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "study.countries",
-   "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
-   "page": 9,
-   "check": "elsewhere"
-  },
-  {
-   "path": "study.period_start",
-   "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
    "page": 11,
-   "check": "elsewhere"
-  },
-  {
-   "path": "study.period_end",
-   "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
-   "page": 11,
-   "check": "elsewhere"
+   "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "answering technical support questions from US-based small business owners.",
-   "page": 9,
-   "check": "elsewhere"
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "chat-based technical support agents",
-   "page": 9,
-   "check": "elsewhere"
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
-   "page": 12,
-   "check": "snapped",
-   "model_quote": "the job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+   "quote": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "answering technical support questions from US-based small business owners.",
-   "page": 9,
-   "check": "elsewhere"
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "tasks[0].experimental_design",
-   "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression... we also include controls for time-invariant agent-level fixed effects",
-   "page": 13,
-   "check": "fragments"
+   "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t",
+   "page": 15,
+   "check": "page"
   },
   {
    "path": "tasks[0].design_type",
-   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.",
-   "page": 11,
-   "check": "elsewhere"
+   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents",
+   "page": 13,
+   "check": "page"
   },
   {
    "path": "tasks[0].task_description",
-   "quote": "answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
-   "page": 9,
-   "check": "elsewhere"
-  },
-  {
-   "path": "tasks[0].instructions_given",
-   "quote": "null",
-   "page": 0,
-   "check": "empty"
+   "quote": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "tasks[0].who",
-   "quote": "chat-based technical support agents",
-   "page": 9,
-   "check": "elsewhere"
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "tasks[0].time_allotted",
-   "quote": "null",
-   "page": 0,
-   "check": "empty"
+   "quote": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "tasks[0].graded_how",
-   "quote": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,”",
-   "page": 10,
-   "check": "elsewhere"
+   "quote": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction)",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
-   "page": 12,
-   "check": "snapped",
-   "model_quote": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+   "quote": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "an AI/agent must identify which types of underlying problems are most likely to lead a customer to be unable to log in and think about which solutions typically resolve these problems",
-   "page": 9,
-   "check": "elsewhere"
+   "quote": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners. Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "Agents work individually, and the quality of their output does not directly affect others... agents attempt to resolve customer problems but can seek the help of supervisors when they are unsure of how to proceed.",
-   "page": 10,
-   "check": "fragments"
+   "quote": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "Our data firm has an extensive set of documentation for their technical support agents, known as the knowledge base, which is like an internal company Wikipedia for product and process information.",
-   "page": 56,
-   "check": "elsewhere"
-  },
-  {
-   "path": "tasks[0].arms[0].ai_model",
-   "quote": "null",
-   "page": 0,
-   "check": "empty"
-  },
-  {
-   "path": "tasks[0].arms[0].ai_role",
-   "quote": "null",
-   "page": 0,
-   "check": "empty"
-  },
-  {
-   "path": "tasks[0].arms[0].is_agentic",
-   "quote": "null",
-   "page": 0,
-   "check": "empty"
+   "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
+   "page": 13,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].arms[0].n_arm",
-   "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents.",
-   "page": 11,
-   "check": "elsewhere"
+   "quote": "Table 1: Applicant Summary Statistics\nVariable All Never Treated Treated, Pre Treated, Post",
+   "page": 53,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].arm_description",
-   "quote": "agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”)",
-   "page": 11,
-   "check": "elsewhere"
+   "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:\nyit “ δt ` αi ` βAIit ` γXit ` ϵit (1)\nOur outcome variables yit capture various measures of productivity for agent i in year-month t",
+   "page": 15,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "The tool we study is built on a recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
-   "page": 2,
-   "check": "elsewhere"
+   "quote": "The AI system we study combines a recent version of GPT with additional ML algorithms specifically fine-tuned to focus on customer service interactions. The system is further trained on a large set of customer-agent conversations that have been labeled with a variety of outcomes and characteristics",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
-   "page": 11,
-   "check": "elsewhere"
+   "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
+   "page": 13,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "It is designed to augment agents, who remain responsible for the conversation and are free to ignore its suggestions.",
-   "page": 2,
-   "check": "elsewhere"
+   "quote": "Importantly, the AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
+   "page": 13,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].n_arm",
-   "quote": "Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
-   "page": 11,
-   "check": "elsewhere"
+   "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+   "page": 13,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].arm_description",
-   "quote": "It monitors customer chats and provides agents with real-time suggestions for how to respond. It is designed to augment agents, who remain responsible for the conversation and are free to ignore its suggestions.",
-   "page": 2,
-   "check": "elsewhere"
-  },
-  {
-   "path": "tasks[0].results[0].stats",
-   "quote": "DV Mean 2.174",
-   "page": 54,
-   "check": "table_cells"
+   "quote": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. In both cases, recommendations are based on a history of the conversation.",
+   "page": 13,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].results[1].effect",
-   "quote": "0.138*** (0.0199)",
+   "quote": "T able 2: Main Effects: Productivity (Resolutions per Hour) (1) (2) (3) (4) (5) (6) VARIABLES Res./Hr Res./Hr Res./Hr Log(Res./Hr) Log(Res./Hr) Log(Res./Hr",
    "page": 54,
-   "check": "table_cells"
+   "check": "snapped",
+   "model_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)\nVARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr)"
   },
   {
    "path": "tasks[0].results[1].abstract",
-   "quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average",
-   "page": 2,
-   "check": "page"
+   "quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+   "page": 0,
+   "check": "elsewhere"
   },
   {
-   "path": "tasks[0].results[2].stats",
-   "quote": "DV Mean 40.65",
-   "page": 55,
-   "check": "page"
+   "path": "tasks[0].results[2].effect",
+   "quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+   "page": 0,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[2].abstract",
+   "quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+   "page": 0,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].results[3].effect",
-   "quote": "-0.0851*** (0.0110)",
-   "page": 55,
-   "check": "table_cells"
+   "quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+   "page": 0,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[3].abstract",
+   "quote": "Access to the tool increases productivity, as measured by issues resolved per hour, by 14% on average, including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers.",
+   "page": 0,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].results[4].stats",
-   "quote": "DV Mean 2.557",
-   "page": 55,
-   "check": "table_cells"
+   "quote": "T able 2: Main Effects: Productivity (Resolutions per Hour) (1) (2) (3) (4) (5) (6) VARIABLES Res./Hr Res./Hr Res./Hr Log(Res./Hr) Log(Res./Hr) Log(Res./Hr",
+   "page": 54,
+   "check": "snapped",
+   "model_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)\nVARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr)"
   },
   {
    "path": "tasks[0].results[5].effect",
-   "quote": "0.149*** (0.0142)",
-   "page": 55,
-   "check": "table_cells"
+   "quote": "T able 2: Main Effects: Productivity (Resolutions per Hour) (1) (2) (3) (4) (5) (6) VARIABLES Res./Hr Res./Hr Res./Hr Log(Res./Hr) Log(Res./Hr) Log(Res./Hr",
+   "page": 54,
+   "check": "snapped",
+   "model_quote": "Table 2: Main Effects: Productivity (Resolutions per Hour)\nVARIABLES (1) Res./Hr (2) Res./Hr (3) Res./Hr (4) Log(Res./Hr) (5) Log(Res./Hr) (6) Log(Res./Hr)"
   },
   {
    "path": "tasks[0].results[6].stats",
-   "quote": "DV Mean 0.821",
+   "quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
    "page": 55,
-   "check": "table_cells"
+   "check": "snapped",
+   "model_quote": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)"
   },
   {
    "path": "tasks[0].results[7].effect",
-   "quote": "0.00973* (0.00529)",
+   "quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
    "page": 55,
-   "check": "table_cells"
+   "check": "snapped",
+   "model_quote": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)"
   },
   {
    "path": "tasks[0].results[8].stats",
-   "quote": "DV Mean 79.58",
+   "quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
    "page": 55,
-   "check": "table_cells"
+   "check": "snapped",
+   "model_quote": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)"
   },
   {
    "path": "tasks[0].results[9].effect",
-   "quote": "-0.000406 (0.00915)",
+   "quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
    "page": 55,
-   "check": "table_cells"
+   "check": "snapped",
+   "model_quote": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)"
   },
   {
-   "path": "tasks[0].results[10].effect",
-   "quote": "most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour",
-   "page": 15,
-   "check": "elsewhere"
-  },
-  {
-   "path": "tasks[0].results[10].abstract",
-   "quote": "including a 34% improvement for novice and low-skilled workers",
-   "page": 2,
-   "check": "page"
+   "path": "tasks[0].results[10].stats",
+   "quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
+   "page": 55,
+   "check": "snapped",
+   "model_quote": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)"
   },
   {
    "path": "tasks[0].results[11].effect",
-   "quote": "Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement",
-   "page": 16,
-   "check": "elsewhere"
+   "quote": "T able 3: Main Effects: Additional Outcomes (1) (2) (3) (4) (5) (6) (7) (8) VARIABLES AHT Calls/Hr Res. Rate NPS Log(AHT) Log(Calls/Hr) Log(Res. Rate) Log(NPS",
+   "page": 55,
+   "check": "snapped",
+   "model_quote": "Table 3: Main Effects: Additional Outcomes\nVARIABLES (1) AHT (2) Calls/Hr (3) Res. Rate (4) NPS (5) Log(AHT) (6) Log(Calls/Hr) (7) Log(Res. Rate) (8) Log(NPS)"
   },
   {
-   "path": "tasks[0].results[12].effect",
-   "quote": "0.177*** (0.0133)",
+   "path": "tasks[0].results[12].stats",
+   "quote": "Table 4: Agent and Customer Sentiment (1) (2) VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment",
    "page": 56,
-   "check": "table_cells"
-  },
-  {
-   "path": "tasks[0].results[12].abstract",
-   "quote": "In addition, we find that AI assistance improves customer sentiment, increases employee retention, and may lead to worker learning.",
-   "page": 2,
-   "check": "page"
+   "check": "snapped",
+   "model_quote": "Table 4: Agent and Customer Sentiment\nVARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment)"
   },
   {
    "path": "tasks[0].results[13].effect",
-   "quote": "0.0198*** (0.00315)",
+   "quote": "Table 4: Agent and Customer Sentiment (1) (2) VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment",
    "page": 56,
-   "check": "table_cells"
+   "check": "snapped",
+   "model_quote": "Table 4: Agent and Customer Sentiment\nVARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment)"
   },
   {
-   "path": "tasks[0].results[14].effect",
-   "quote": "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease",
-   "page": 26,
-   "check": "elsewhere"
+   "path": "tasks[0].results[14].stats",
+   "quote": "Table 4: Agent and Customer Sentiment (1) (2) VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment",
+   "page": 56,
+   "check": "snapped",
+   "model_quote": "Table 4: Agent and Customer Sentiment\nVARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment)"
   },
   {
-   "path": "tasks[0].results[14].abstract",
-   "quote": "In addition, we find that AI assistance improves customer sentiment, increases employee retention, and may lead to worker learning.",
-   "page": 2,
-   "check": "page"
+   "path": "tasks[0].results[15].effect",
+   "quote": "Table 4: Agent and Customer Sentiment (1) (2) VARIABLES Mean(Customer Sentiment) Mean(Agent Sentiment",
+   "page": 56,
+   "check": "snapped",
+   "model_quote": "Table 4: Agent and Customer Sentiment\nVARIABLES (1) Mean(Customer Sentiment) (2) Mean(Agent Sentiment)"
   }
  ],
  "issues": [
   {
-   "path": "study.unit_of_analysis",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 12): \"Our primary level of analysis... is aggregated to the agent-month level\""
-  },
-  {
-   "path": "tasks[0].instructions_given",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 0): \"null\""
-  },
-  {
-   "path": "tasks[0].time_allotted",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 0): \"null\""
-  },
-  {
-   "path": "tasks[0].arms[0].ai_model",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 0): \"null\""
-  },
-  {
-   "path": "tasks[0].arms[0].ai_role",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 0): \"null\""
-  },
-  {
-   "path": "tasks[0].arms[0].is_agentic",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 0): \"null\""
-  },
-  {
-   "path": "tasks[0].results[10]",
+   "path": "tasks[0].results[2]",
    "code": "abstract_number_not_main",
    "severity": "warn",
    "message": "abstract_number on a row that is not main"
+  },
+  {
+   "path": "tasks[0].results[3]",
+   "code": "abstract_number_not_main",
+   "severity": "warn",
+   "message": "abstract_number on a row that is not main"
+  },
+  {
+   "path": "study.focus_topic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|aht (min)|full sample|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|aht (min)|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|aht (min)|full sample|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|aht (min)|full sample|].mean",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|aht (min)|full sample|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|aht (min)|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|aht (min)|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|average handle time (min)|full sample|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|average handle time (min)|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|average handle time (min)|full sample|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|average handle time (min)|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|average handle time (min)|full sample|].mean",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|average handle time (min)|full sample|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|average handle time (min)|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|average handle time (min)|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|calls/hr|full sample|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|calls/hr|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|calls/hr|full sample|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|calls/hr|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|calls/hr|full sample|].mean",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|calls/hr|full sample|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|calls/hr|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|calls/hr|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|customer satisfaction (nps)|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|customer satisfaction (nps)|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|experienced and highly skilled workers|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|experienced and highly skilled workers|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|experienced and highly skilled workers|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|experienced and highly skilled workers|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|experienced and highly skilled workers|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|experienced and highly skilled workers|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|experienced and highly skilled workers|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|full sample|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|full sample|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|full sample|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|novice and low-skilled workers|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|novice and low-skilled workers|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|novice and low-skilled workers|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|novice and low-skilled workers|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|novice and low-skilled workers|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|novice and low-skilled workers|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|log(resolutions per hour)|novice and low-skilled workers|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|mean(agent sentiment)|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|mean(agent sentiment)|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|mean(customer sentiment)|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|mean(customer sentiment)|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|mean(customer sentiment)|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|resolution rate|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|resolution rate|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|resolutions per hour|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|C|None|resolutions per hour|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht (min)|full sample|].contrast_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht (min)|full sample|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht (min)|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht (min)|full sample|].effect_value",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht (min)|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht (min)|full sample|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht (min)|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht (min)|full sample|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht (min)|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht (min)|full sample|].se",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|aht (min)|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|average handle time (min)|full sample|].contrast_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|average handle time (min)|full sample|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|average handle time (min)|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|average handle time (min)|full sample|].effect_value",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|average handle time (min)|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|average handle time (min)|full sample|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|average handle time (min)|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|average handle time (min)|full sample|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|average handle time (min)|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|average handle time (min)|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|average handle time (min)|full sample|].se",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|average handle time (min)|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].contrast_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].effect_value",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].se",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|calls/hr|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|customer satisfaction (nps)|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|customer satisfaction (nps)|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|customer satisfaction (nps)|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|experienced and highly skilled workers|].contrast_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|experienced and highly skilled workers|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|experienced and highly skilled workers|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|experienced and highly skilled workers|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|experienced and highly skilled workers|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|experienced and highly skilled workers|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|experienced and highly skilled workers|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|experienced and highly skilled workers|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|experienced and highly skilled workers|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|novice and low-skilled workers|].contrast_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|novice and low-skilled workers|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|novice and low-skilled workers|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|novice and low-skilled workers|].effect_value",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|novice and low-skilled workers|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|novice and low-skilled workers|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|novice and low-skilled workers|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|novice and low-skilled workers|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|novice and low-skilled workers|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|issues resolved per hour|novice and low-skilled workers|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (1 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(aht)|full sample|].contrast_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(aht)|full sample|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(aht)|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(aht)|full sample|].effect_value",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(aht)|full sample|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(aht)|full sample|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(aht)|full sample|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(aht)|full sample|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(aht)|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(aht)|full sample|].se",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|experienced and highly skilled workers|].contrast_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|experienced and highly skilled workers|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|experienced and highly skilled workers|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|experienced and highly skilled workers|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|experienced and highly skilled workers|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|experienced and highly skilled workers|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|experienced and highly skilled workers|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|experienced and highly skilled workers|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|novice and low-skilled workers|].contrast_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|novice and low-skilled workers|].direction",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|novice and low-skilled workers|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|novice and low-skilled workers|].effect_value",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|novice and low-skilled workers|].estimated",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|novice and low-skilled workers|].finding_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|novice and low-skilled workers|].is_main",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|novice and low-skilled workers|].measured_on",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|novice and low-skilled workers|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|log(resolutions per hour)|novice and low-skilled workers|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(agent sentiment)|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(agent sentiment)|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(agent sentiment)|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(customer sentiment)|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(customer sentiment)|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(customer sentiment)|full sample|].outcome_class",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|mean(customer sentiment)|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|resolution rate|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|resolution rate|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|resolution rate|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|resolutions per hour|full sample|].effect_type",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|resolutions per hour|full sample|].n",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].row[T1|T1|C|resolutions per hour|full sample|].statistic",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
+  },
+  {
+   "path": "task[T1].soc_major_group",
+   "code": "runs_disagree",
+   "severity": "warn",
+   "message": "the 3 runs do not agree on this cell (2 of 3 share the chosen value)"
   }
  ]
 }
