@@ -49,6 +49,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT_HTML = FULL / "metalens" / "calibration_review.html"
 OUT_CSV = FULL / "calibration_review.csv"
 OUT_TODO = FULL / "calibration_todo.csv"
+DECISIONS = FULL / "calibration_decisions.csv"       # the authors' decisions on contested cells
 CACHE = FULL / "metalens" / "review_cache.jsonl"
 _LOCK = threading.Lock()
 PROMPT_VERSION = "r2"                     # part of the cache key: a changed prompt re-runs the pass
@@ -175,6 +176,45 @@ def labelled(lab):
 
 def model_call(m, c):
     return "true" if m["judge"][c] >= 0.5 else "false"
+
+
+def load_decisions():
+    """{(record_id, criterion): row} — value true | false | open."""
+    if not DECISIONS.exists():
+        return {}
+    with DECISIONS.open(encoding="utf-8") as f:
+        return {(r["record_id"], r["criterion"]): r for r in csv.DictReader(f)}
+
+
+def apply_decisions(flags, by_coder, decisions):
+    """A rule flag on a decided cell: dropped when the coder's label is the decided value
+    (the coder was right), kept as `decided_otherwise` when it is not. Returns the flags
+    and the extra flags for decided cells the coder got wrong but no model flag touched."""
+    out, seen = [], set()
+    for f in flags:
+        coder, rid, kind, flag, crit, detail = f
+        d = decisions.get((rid, crit))
+        if kind == "rule" and d and d["value"] in ("true", "false"):
+            lab = labels_of(by_coder[coder][rid]["values"])[crit] if rid in by_coder.get(coder, {}) else ""
+            if lab == d["value"]:
+                continue                                    # resolved: the coder was right
+            out.append((coder, rid, "rule", "decided_otherwise", crit, f"{SHORT[crit]}: decided {d['value']} ({d['by']}: {d['note']}); the coder has {lab}"))
+            seen.add((coder, rid, crit))
+            continue
+        if kind == "rule" and d and d["value"] == "open":
+            out.append((coder, rid, "rule", "open_question", crit, f"{SHORT[crit]}: left open ({d['by']}: {d['note']}) — {detail}"))
+            seen.add((coder, rid, crit))
+            continue
+        out.append(f)
+    for (rid, crit), d in decisions.items():
+        if d["value"] not in ("true", "false"):
+            continue
+        for coder, rows in by_coder.items():
+            if rid in rows and (coder, rid, crit) not in seen:
+                lab = labels_of(rows[rid]["values"])[crit]
+                if lab and lab != d["value"]:
+                    out.append((coder, rid, "rule", "decided_otherwise", crit, f"{SHORT[crit]}: decided {d['value']} ({d['by']}: {d['note']}); the coder has {lab}"))
+    return out
 
 
 # ------------------------------------------------------------------ to do
@@ -362,7 +402,8 @@ def build_page(by_coder, sample, models, pool, rules, todo_rows, flags, counts):
         out.append(f"<h3>{coder}: {len(items)} flags on {len({f[1] for f in items})} papers</h3>")
         groups = defaultdict(list)
         for f in items:
-            key = f[3] if f[3].startswith("threshold") else (re.search(r"\bR[1-4]\b", f[5]) or [None])[0] or f"criterion: {SHORT.get(f[4], f[4])}"
+            key = ("decided by the authors" if f[3] == "decided_otherwise" else "open question" if f[3] == "open_question" else
+                   f[3] if f[3].startswith("threshold") else (re.search(r"\bR[1-4]\b", f[5]) or [None])[0] or f"criterion: {SHORT.get(f[4], f[4])}")
             groups[key].append(f)
         for key, fs in sorted(groups.items(), key=lambda kv: -len(kv[1])):
             out.append(f"<details open><summary><b>{esc(key)}</b> ({len(fs)})</summary>")
@@ -437,12 +478,110 @@ def build_page(by_coder, sample, models, pool, rules, todo_rows, flags, counts):
     return "\n".join(out)
 
 
+# ------------------------------------------------------------------ per-coder pages
+
+CODER_JS = r"""
+const KEY='calrev:'+CODER+':';
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function load(){document.querySelectorAll('.resp').forEach(el=>{const v=LS.get(KEY+el.dataset.id);if(v){const d=JSON.parse(v);el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===d.answer));el.querySelector('textarea').value=d.note||''}});count()}
+function save(el){const d={answer:(el.querySelector('button.on')||{}).dataset?.v||'',note:el.querySelector('textarea').value,at:new Date().toISOString()};LS.set(KEY+el.dataset.id,JSON.stringify(d));count()}
+document.querySelectorAll('.resp').forEach(el=>{el.querySelectorAll('button').forEach(b=>b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');save(el)});el.querySelector('textarea').oninput=()=>save(el)});
+function rows(){return [...document.querySelectorAll('.resp')].map(el=>{const d=JSON.parse(LS.get(KEY+el.dataset.id)||'{}');return {coder:CODER,record_id:el.dataset.rid,criterion:el.dataset.crit,section:el.dataset.sec,flag:el.dataset.flag,my_label:el.dataset.lab,answer:d.answer||'',note:d.note||'',at:d.at||''}})}
+function count(){const r=rows();document.getElementById('status').textContent=r.filter(x=>x.answer).length+' of '+r.length+' answered'}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const stamp=()=>new Date().toISOString().slice(0,10);
+document.getElementById('expjson').onclick=()=>download(`calibration_review_${CODER}_${stamp()}.json`,JSON.stringify({coder:CODER,exported_at:new Date().toISOString(),responses:rows()},null,1),'application/json');
+document.getElementById('expcsv').onclick=()=>{const rs=rows();const cols=Object.keys(rs[0]);const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download(`calibration_review_${CODER}_${stamp()}.csv`,[cols.join(',')].concat(rs.map(r=>cols.map(c=>q(r[c])).join(','))).join('\n'),'text/csv')};
+load();
+"""
+
+
+def response_box(coder, rid, crit, sec, flag, lab, other):
+    """Agree / disagree buttons and a note, remembered in the browser."""
+    change = f"change to {other}" if other else "change"
+    return (f"<div class='resp' data-id='{sec}:{rid}:{crit}' data-rid='{rid}' data-crit='{crit}' data-sec='{sec}' data-flag='{esc(flag)}' data-lab='{esc(lab)}'>"
+            f"<button data-v='agree'>I agree — {esc(change)}</button> <button data-v='disagree'>I disagree — keep {esc(lab) or 'mine'}</button> "
+            f"<button data-v='discuss'>discuss</button> <textarea placeholder='why (optional)'></textarea></div>")
+
+
+def other_value(lab):
+    return {"true": "false", "false": "true"}.get(lab, "")
+
+
+def coder_page(coder, by_coder, rules, pool, models, flags, decisions):
+    rows = by_coder.get(coder, {})
+    mine = [f for f in flags if f[0] == coder and f[2] == "rule"]
+    out = [f"<!doctype html><html><head><meta charset='utf-8'><title>Calibration review — {coder}</title><style>{CSS}"
+           ".resp{margin:8px 0 2px;padding:8px;background:#f4f1ea;border-radius:6px}.resp button{font:inherit;font-size:13px;padding:3px 9px;border:1px solid #bbb;border-radius:6px;background:#fff;cursor:pointer;margin-right:4px}"
+           ".resp button.on{background:#1f5f8b;color:#fff;border-color:#1f5f8b}.resp textarea{display:block;width:100%;max-width:640px;margin-top:6px;font:inherit;font-size:13px;min-height:34px}"
+           ".bar{position:sticky;top:0;background:#fbfaf7;padding:8px 0;border-bottom:1px solid #ddd;z-index:2}.bar button{font:inherit;font-size:13px;padding:3px 9px}"
+           f"</style></head><body><main><h1>Full-text calibration — {coder}: labels to look at again</h1>",
+           "<div class='bar'><span id='status' class='mut'></span> &nbsp; <button id='expjson'>export JSON</button> <button id='expcsv'>export CSV</button> "
+           "<span class='small mut'>answers are saved in this browser; export when done and send the file</span></div>",
+           "<p class='small mut'>Two lists. (1) Labels that a reader of the criteria and of the rules agreed since (R1 before/after counts; R2 AI versus other forms of AI counts, AI versus the same AI plus training does not; "
+           "R3 team units need 200 people, company units 20 companies; R4 a scored test counts when it measures the quality of the work) would have answered otherwise, or that the authors have since decided; "
+           "(2) situations you labelled both ways. For each, say whether you agree (your label changes), disagree (it stays) or want to discuss it. "
+           "The reasons were written by a model from the abstract and the passages it quoted; where you read something else in the full paper, say so.</p>"]
+    # (1) violations
+    by_rid = defaultdict(list)
+    for f in mine:
+        by_rid[f[1]].append(f)
+    out.append(f"<h2>(1) Labels to check against the criteria and rules ({len(mine)} on {len(by_rid)} papers)</h2>")
+    for rid, fs in by_rid.items():
+        e = pool.get(rid) or {}
+        g = rows[rid]
+        lab = labels_of(g["values"])
+        r = rules.get((coder, rid))
+        out.append("<div class='card'>" + paper_head(rid, pool, models, [r] if r else []))
+        out.append(f"<div>Your labels: {lab_html(lab)} n = {esc(g['values'].get('t1_n'))}" + (f"<div class='small'>your note: {esc(g['values'].get('review_notes'))}</div>" if g["values"].get("review_notes") else "") + "</div>")
+        for f in fs:
+            crit = f[4] or ""
+            cur = lab.get(crit, "") if crit else ""
+            out.append(f"<div class='flag' style='margin-top:6px'>{esc(f[5])}</div>")
+            out.append(response_box(coder, rid, crit or "note", "violation", f[3], cur, other_value(cur) if crit else ""))
+        out.append(f"<details><summary>abstract</summary><div class='abs'>{esc(e.get('abstract') or '')}</div></details>"
+                   f"<details><summary>the model's reading</summary>{model_html(models.get(rid))}</details></div>")
+    # (2) within-coder splits
+    by_tag = defaultdict(list)
+    for rid, g in rows.items():
+        r = rules.get((coder, rid))
+        if not r:
+            continue
+        lab = labels_of(g["values"])
+        for t in r.get("situations") or []:
+            crit = TAGS[t][0]
+            if lab[crit]:
+                by_tag[t].append((rid, lab[crit]))
+    splits = {t: v for t, v in by_tag.items() if len({x[1] for x in v}) > 1}
+    out.append(f"<h2>(2) Situations you labelled both ways ({len(splits)})</h2>")
+    out.append("<p class='small mut'>For each situation, your papers with your answer on the criterion it bears on. A split can be right (the papers differ otherwise); where it is not, mark the papers whose label should change.</p>")
+    for t, v in sorted(splits.items(), key=lambda kv: -len(kv[1])):
+        crit = TAGS[t][0]
+        out.append(f"<details open><summary><span class='tag'>{t}</span> {esc(TAGS[t][1])} — <b>{SHORT[crit]}</b>: {sum(1 for x in v if x[1] == 'true')} true, {sum(1 for x in v if x[1] == 'false')} false</summary>")
+        for rid, val in sorted(v, key=lambda x: x[1]):
+            e = pool.get(rid) or {}
+            g = rows[rid]
+            lab = labels_of(g["values"])
+            d = decisions.get((rid, crit))
+            out.append("<div class='card'>" + paper_head(rid, pool, models, [rules[(coder, rid)]])
+                       + f"<div>Your labels: {lab_html(lab)}" + (f"<div class='small'>your note: {esc(g['values'].get('review_notes'))}</div>" if g["values"].get("review_notes") else "") + "</div>"
+                       + (f"<div class='small flag'>decided by the authors: {SHORT[crit]} = {d['value']} ({esc(d['note'])})</div>" if d else "")
+                       + f"<div class='small mut' style='margin-top:4px'>Is <b>{SHORT[crit]} = {val}</b> right for this paper?</div>"
+                       + response_box(coder, rid, crit, f"split:{t}", "split", val, other_value(val))
+                       + f"<details><summary>abstract</summary><div class='abs'>{esc(e.get('abstract') or '')}</div></details>"
+                       + f"<details><summary>the model's reading</summary>{model_html(models.get(rid))}</details></div>")
+        out.append("</details>")
+    out.append(f"</main><script>const CODER='{coder}';{CODER_JS}</script></body></html>")
+    return "\n".join(out)
+
+
 # ------------------------------------------------------------------ main
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--exports", default=str(EXPORTS))
     ap.add_argument("--no-model", action="store_true")
+    ap.add_argument("--coder-pages", default="coder2,coder3", help="coders who get their own page with agree/disagree (empty to skip)")
     a = ap.parse_args()
     sample = {r["record_id"]: r for r in csv.DictReader((FULL / "calibration_T1.csv").open()) if r["role"] == "sample"}
     got = read_exports(a.exports)
@@ -482,7 +621,7 @@ def main() -> int:
             if diff or verdict(la) != verdict(lb):
                 flags.append((f"{a_}+{b_}", rid, "pair", "coders_differ", ",".join(diff),
                               f"{a_} {verdict(la)} vs {b_} {verdict(lb)}; differ on {', '.join(SHORT[c] for c in diff) or 'the verdict'}"))
-    rules = {}
+    rules, decisions = {}, load_decisions()
     if not a.no_model:
         from ..extraction.llm import client as make_client
         from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -516,8 +655,16 @@ def main() -> int:
             if r.get("note_contradicts_label"):
                 flags.append((coder, rid, "rule", "note_contradicts_label", "", r.get("note_comment", "")))
             flags += threshold_flags(coder, rid, v, r)
+    decisions = load_decisions()
+    flags = apply_decisions(flags, by_coder, decisions)
+    if a.no_model:
+        pass
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
     OUT_HTML.write_text(build_page(by_coder, sample, models, pool, rules, todo_rows, flags, counts), encoding="utf-8")
+    for coder in [c for c in a.coder_pages.split(",") if c]:
+        p = OUT_HTML.with_name(f"calibration_review_{coder}.html")
+        p.write_text(coder_page(coder, by_coder, rules, pool, models, flags, decisions), encoding="utf-8")
+        print(f"   {coder}: {p.relative_to(ROOT)}")
     with OUT_CSV.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["coder", "record_id", "kind", "flag", "criterion", "detail"])
