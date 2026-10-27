@@ -624,7 +624,7 @@ def assemble(es, em, de, ex=None):
                     "finding_type": cell("result", "finding_type", o.get("finding_type")), "direction": o.get("direction"),
                     "subgroup": e.get("subgroup") or "full sample", "horizon": e.get("horizon"), "measured_on": o.get("measured_on"),
                     "statistic": None, "cluster_level": est.get("cluster_level"), "estimated": False, "source": _source(est.get("source")),
-                    "estimand_id": e["estimand_id"], "confidence": {"results": {"level": "medium", "notes": f"{role}; mapped from {(est.get('source') or {}).get('exhibit')}"}}}
+                    "outcome": e.get("outcome_id"), "estimate": est.get("estimate_id"), "estimand_id": e["estimand_id"], "confidence": {"results": {"level": "medium", "notes": f"{role}; mapped from {(est.get('source') or {}).get('exhibit')}"}}}
             key = (e.get("vs_arm_id"), e.get("outcome_id"), e.get("subgroup"), e.get("horizon"))
             has_ref = any(est.get(k) is not None for k in ("n_ref", "mean_ref", "sd_ref"))
             fq, fpg = figure_quote(ex or {}, est.get("source"), est)   # a figure's numbers as the quote of what was read off it

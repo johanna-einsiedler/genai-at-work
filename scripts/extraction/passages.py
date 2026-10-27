@@ -114,8 +114,9 @@ def questions_text():
         parts = [(lv, [v for v in (T.field(f, lv) for f in fs) if v["filled"] == "model"]) for lv, fs in T.stage_parts(st)]
         if not any(vs for _, vs in parts):
             continue
-        lines.append(f"\n### {letter}. {st['label']} — {T.LEVEL_TITLE[st['level']]}"
-                     + (f", then {T.LEVEL_TITLE[st['child_level']]} under each" if st.get("child_fields") else ""))
+        own = any(vs for lv, vs in parts if lv == st["level"])        # a stage of code-filled tables titles by its rows
+        lines.append(f"\n### {letter}. {st['label']} — {T.LEVEL_TITLE[st['level']] if own else T.LEVEL_TITLE[st['child_level']]}"
+                     + (f", then {T.LEVEL_TITLE[st['child_level']]} under each" if st.get("child_fields") and own else ""))
         lines.append(" ".join(st["help"].split()))
         for lv, vs in parts:
             if lv != st["level"] and vs:

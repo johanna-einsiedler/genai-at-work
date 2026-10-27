@@ -55,7 +55,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 8          # bumped with every change of the taxonomy schema or the preset
+PRESET_VERSION = 9          # bumped with every change of the taxonomy schema or the preset
 
 
 def _field(v):
@@ -71,14 +71,22 @@ def _field(v):
         if v["open"]:
             f["allow_other"] = True
     if v["columns"]:
-        f["columns"] = [{"name": c["name"], "type": c.get("type", "string"), "label": c.get("label") or c["name"],
-                         **{k: c[k] for k in ("help", "options", "verbatim", "required") if c.get(k)}} for c in v["columns"]]
+        cols = []
+        for c in v["columns"]:
+            d = {"name": c["name"], "type": c.get("type", "string"), "label": c.get("label") or c["name"],
+                 **{k: c[k] for k in ("help", "verbatim", "required") if c.get(k)}}
+            opts = T.option_rows(c["options_from"], "result") if c.get("options_from") else c.get("options")
+            if opts:                                                    # a column's codes, with their definitions as tooltips
+                d["options"] = [{"value": o["code"], "label": o["label"], **({"help": " ".join(o["definition"].split())} if o.get("definition") else {})}
+                                if isinstance(o, dict) else o for o in opts]
+            cols.append(d)
+        f["columns"] = cols
     ev = v["ev"]
     if v["type"] == "table":
         f["evidence"] = "row" if ev == "row" else "none"
     else:
         f["evidence"] = ev if ev in ("value", "row", "none") else "none"
-    if v["filled"] == "human":
+    if v["filled"] == "human" and v["field"].endswith("_score"):
         f["help"] += ". Left empty by the model: score blind from the four descriptions with the rubric"
     if v["conf"]:
         f["confidence"] = v["conf"]
@@ -103,13 +111,15 @@ def review_stages():
         d = {"id": st["id"], "label": st["label"]}          # the instruction stays in the codebook and the prompt, not on the panel
         if st["level"] == "study":
             d["paper_fields"] = list(st["fields"])
+            if st.get("child_fields"):                               # the model's table over each task's rows
+                d["child"], d["child_fields"] = CHILD_OF[st["child_level"]], list(st["child_fields"])
         elif st["level"] == "task":
             d["fields"] = list(st["fields"])
             if st.get("child_fields"):
                 d["child"], d["child_fields"] = CHILD_OF[st["child_level"]], list(st["child_fields"])
         else:
             d["child"], d["child_fields"] = CHILD_OF[st["level"]], list(st["fields"])
-        for k in ("auto_id", "copy_from_sibling"):
+        for k in ("auto_id", "copy_from_sibling", "accept_rows"):
             if st.get(k):
                 d[k] = json.loads(json.dumps(st[k]))
         out.append(d)
@@ -239,12 +249,73 @@ def _other(cell, v):
     return val
 
 
-def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
+def split_items(sp):
+    """The evidence items of a split import: the exhibits (tables, figures with their numbers,
+    the sentences that state numbers) and the sentences the passes rest on, each tagged with
+    the fields of the stage it serves, so the staged view lists it there."""
+    from ..textnorm import norm
+    items, seen = [], {}
+
+    def add(kind, page, text, note, bears_on, locate=None):
+        key = norm(text or "")[:120]
+        if not key:
+            return
+        if key in seen:
+            it = items[seen[key]]
+            it["bears_on"] = sorted(set(it["bears_on"]) | set(bears_on))
+            return
+        seen[key] = len(items)
+        items.append({"n": len(items) + 1, "page": int(page or 0), "kind": kind, "text": text, "note": note,
+                      "bears_on": sorted(set(bears_on)), "locate": locate or text})
+    ex, es, rec = sp["exhibits"], sp["estimands"], sp["record"]["record"]
+    for tb in ex.get("tables") or []:
+        md = "\n\n".join(((f"**Panel {p['panel']}**\n\n" if p.get("panel") else "") + (p.get("markdown") or "")) for p in tb.get("panels") or [])
+        add("table", tb.get("page"), f"**{tb.get('id')}. {tb.get('caption')}**\n\n{md}" + (f"\n\n*{tb['notes']}*" if tb.get("notes") else ""),
+            f"{tb.get('id')}: {tb.get('cells_found')}/{tb.get('cells_checked')} cells found on the page", ["model_estimates"], locate=tb.get("caption"))
+    for fg in ex.get("figures") or []:
+        nums = "\n".join(f"- {n.get('label')}: {n.get('value')}" for n in fg.get("numbers") or [])
+        add("table", fg.get("page"), f"**{fg.get('id')}. {fg.get('caption')}**\n\n{fg.get('note') or ''}\n\n{nums}",
+            f"{fg.get('id')}: {fg.get('numbers_found')}/{fg.get('numbers_checked')} numbers found on the page", ["model_estimates"], locate=fg.get("caption"))
+    for tn in ex.get("text_numbers") or []:
+        if tn.get("check") in FOUND:
+            add("passage", tn.get("page"), tn.get("quote"), tn.get("about"), ["model_estimates"])
+    for t in es.get("tasks") or []:
+        if t.get("check") in FOUND:
+            add("passage", t.get("page"), t.get("quote"), f"task {t['task_id']}: {t['name']}", ["task_name"])
+    for a in es.get("arms") or []:
+        if a.get("check") in FOUND:
+            add("passage", a.get("page"), a.get("quote"), f"arm {a['arm_id']}: {a['label']}", ["arm_label", "arm_description"])
+        if a.get("n_quote") and a.get("n_check") in FOUND:
+            add("passage", a.get("n_page"), a.get("n_quote"), f"arm {a['arm_id']}: n = {a.get('n')}", ["n_arm"])
+    for o in es.get("outcomes") or []:
+        if o.get("check") in FOUND:
+            add("passage", o.get("page"), o.get("quote"), f"outcome {o['outcome_id']}: {o['measure']}", ["outcomes"])
+    for e2 in es.get("estimands") or []:
+        if e2.get("check") in FOUND:
+            add("passage", e2.get("page"), e2.get("quote"), f"{e2['estimand_id']}: {e2['statement']}", ["model_estimands"])
+
+    def cells_of(obj, level):
+        for v in T.by_level(level):
+            c = obj.get(v["field"])
+            if isinstance(c, dict) and c.get("quote") and c.get("_check") in FOUND and not v.get("hidden"):
+                add("passage", c.get("page"), c["quote"], f"{v['field']} = {c.get('value')}", [v["field"]])
+    cells_of(rec.get("study") or {}, "study")
+    for t in rec.get("tasks") or []:
+        cells_of(t, "task")
+        for a in t.get("arms") or []:
+            cells_of(a, "arm")
+    return items
+
+
+def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, split=None):
     """blind: nothing of the model and no evidence; evidence_only: the reader's items (passages
-    and tables) shown and highlighted, no label prefilled and no task; else the model's record
-    with every cell's evidence tagged with the item it cites. In every mode the items sit in the
-    paper-level table `evidence_items` (empty when blind) and each found item has one evidence
-    row of its own, so the stages layout can list it with a jump into the PDF."""
+    and tables) shown and highlighted, no label prefilled and no task; split: the four-pass
+    extraction (scripts/extraction/split.py) — no task and no label either, the exhibits and the
+    passes' sentences as the items, the model's estimands and estimates in their paper tables
+    for the alignment and results stages; else the model's record with every cell's evidence
+    tagged with the item it cites. In every mode the items sit in the paper-level table
+    `evidence_items` (empty when blind) and each found item has one evidence row of its own,
+    so the stages layout can list it with a jump into the PDF."""
     from .merge import peer_reviewed
     from .passages import load_passages
     rec = m["record"]
@@ -281,6 +352,45 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
             "authors": e.get("authors") or [], "journal": e.get("venue")}
     study_groups = S.groups("study")
     task_groups = S.groups("task")
+    if split:
+        note = {"level": "medium", "notes": "the structure is yours: tasks, arms and outcomes from the evidence; the model's estimands and estimates appear from the alignment stage on"}
+        for v in T.by_level("study"):
+            meta[v["field"]] = [] if v["type"] == "table" else None
+        meta["confidence"] = {g: dict(note) for g in study_groups}
+        sitems = split_items(split)
+        meta["evidence_items"] = [{k: it[k] for k in ("n", "page", "kind", "text", "note", "bears_on")} for it in sitems]
+        for it in sitems:
+            ev(it["locate"], it["page"], "paper_metadata.evidence_items", f"item {it['n']} ({it['kind']})")
+        es, rec2 = split["estimands"], split["record"]["record"]
+        outs = {o["outcome_id"]: o for o in es.get("outcomes") or []}
+        rows = []
+        for e2 in es.get("estimands") or []:
+            k = len(rows)
+            rows.append({"estimand_id": e2["estimand_id"], "task": e2["task_id"], "arm": e2["arm_id"], "vs_arm": e2["vs_arm_id"],
+                         "outcome": (outs.get(e2["outcome_id"]) or {}).get("measure") or e2["outcome_id"], "subgroup": e2.get("subgroup"),
+                         "horizon": e2.get("horizon"), "statement": e2["statement"], "exhibits": ", ".join(e2.get("exhibits") or []) or None,
+                         "match": None, "coder_outcome": None, "note": None})
+            if e2.get("check") in FOUND:
+                ev(e2["quote"], e2["page"], f"paper_metadata.model_estimands[{k}]", "estimand")
+        meta["model_estimands"] = rows
+        rows = []
+        cols = {c["name"] for c in T.field("model_estimates", "study")["columns"]}
+        for t in rec2.get("tasks") or []:
+            for r in t.get("results") or []:
+                row = {"task": t.get("task_id")}
+                for v in T.by_level("result"):
+                    if v["field"] in cols:
+                        row[v["field"]] = _other(r.get(v["field"]), v)
+                row.update({"estimate_id": r.get("estimate_id"), "estimand_id": r.get("estimand_id"), "role": r.get("role"),
+                            "is_main": bool(r.get("is_main")), "verdict": None, "note": None})
+                k = len(rows)
+                rows.append(row)
+                parts = r.get("_quote_parts") or [(r.get("effect_quote") or r.get("stats_quote"), r.get("effect_page") or r.get("stats_page"))]
+                for q, pg in parts:
+                    if q:
+                        ev(q, pg, f"paper_metadata.model_estimates[{k}]", "estimate")
+        meta["model_estimates"] = rows
+        return {"paper_metadata": meta, "tasks": [], "evidence": evidence, "source_pdf": f"{m['record_id']}.pdf"}
     if blind or evidence_only:
         note = {"level": "medium", "notes": "evidence shown, no label prefilled: judge from the items and the PDF" if evidence_only
                 else "blind extraction: nothing was prefilled"}
@@ -318,7 +428,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
                         ev(st["quote"], st["page"], f"paper_metadata.evidence_statements[{k}]", "statement")
                 meta["evidence_statements"] = rows
         elif v["filled"] == "human":
-            meta[v["field"]] = None
+            meta[v["field"]] = [] if v["type"] == "table" else None
     for it in items.values():
         ev(it.get("text"), it.get("page"), "paper_metadata.evidence_items", tag(it))
     meta["confidence"] = _conf(study)
@@ -390,14 +500,29 @@ def read_imported():
         return {r["record_id"]: r for r in csv.DictReader(f)}
 
 
-def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_only=False):
-    """out_dir: write somewhere else (a trial set for the interface) without touching imported.csv."""
+SPLIT_DIR = T.EXTRACTION / "split"
+IMPORT_SPLIT = T.EXTRACTION / "metalens" / "import_split"
+
+
+def load_split(rid):
+    d = SPLIT_DIR / rid
+    if not (d / "record.json").exists():
+        return None
+    return {"record": json.loads((d / "record.json").read_text(encoding="utf-8")),
+            "estimands": json.loads((d / "estimands.json").read_text(encoding="utf-8")),
+            "exhibits": json.loads((d / "exhibits.json").read_text(encoding="utf-8"))}
+
+
+def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_only=False, split=False):
+    """out_dir: write somewhere else (a trial set for the interface) without touching imported.csv;
+    split: the four-pass records of labeling/split/ instead of the judge's, into import_split/."""
     scratch = out_dir is not None
-    out_dir = Path(out_dir) if out_dir else IMPORT
+    out_dir = Path(out_dir) if out_dir else (IMPORT_SPLIT if split else IMPORT)
     out_dir.mkdir(parents=True, exist_ok=True)
-    done = {} if scratch else read_imported()
+    done = {} if (scratch or split) else read_imported()
     pool = load_pool()
-    ids = ids or [p.stem for p in sorted(MODEL_DIR.glob("*.json"))]
+    ids = ids or ([p.name for p in sorted(SPLIT_DIR.glob("*")) if (p / "record.json").exists()] if split
+                  else [p.stem for p in sorted(MODEL_DIR.glob("*.json"))])
     written, skipped, issues_total = [], [], 0
     try:
         sys.path.insert(0, str(Path("/Users/einsie0004/Documents/research/42_labelling_software/prod_pipeline copy")))
@@ -409,11 +534,12 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
         if rid in done and not force:
             skipped.append(rid)
             continue
-        m = load_model(rid)
+        sp = load_split(rid) if split else None
+        m = sp["record"] if split else load_model(rid)
         if not m or m.get("status") != "done":
             continue
         _, pages = load_text(rid)
-        obj = import_file(m, pool.get(rid) or {}, pages, load_summary(rid), blind=blind, evidence_only=evidence_only)
+        obj = import_file(m, pool.get(rid) or {}, pages, load_summary(rid), blind=blind, evidence_only=evidence_only, split=sp)
         if PS and spec:
             problems = [x for x in PS.validate_result(obj, spec) if x.get("code") not in ("missing_confidence",)]
             issues_total += len(problems)
@@ -423,11 +549,11 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
         src = PDF / f"{rid}.pdf"
         if src.exists():
             shutil.copyfile(src, out_dir / f"{rid}.pdf")
-        done[rid] = {"record_id": rid, "mode": "blind" if blind else "evidence" if evidence_only else "assisted", "prompt_hash": m.get("prompt_hash"),
+        done[rid] = {"record_id": rid, "mode": "split" if split else "blind" if blind else "evidence" if evidence_only else "assisted", "prompt_hash": m.get("prompt_hash"),
                      "schema_hash": T.schema_hash(), "preset_version": PRESET_VERSION,
                      "written_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
         written.append(rid)
-    if scratch:
+    if scratch or split:
         return written, skipped, issues_total
     IMPORTED.parent.mkdir(parents=True, exist_ok=True)
     with IMPORTED.open("w", newline="", encoding="utf-8") as f:
@@ -445,6 +571,7 @@ def main() -> int:
     ap.add_argument("--ids")
     ap.add_argument("--blind", action="store_true", help="nothing prefilled, no evidence")
     ap.add_argument("--evidence", action="store_true", help="the reader's passages and tables shown and highlighted, no label prefilled")
+    ap.add_argument("--split", action="store_true", help="the four-pass records of labeling/split/: structure blind, the model's estimands and estimates in their stages")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--out", help="write the import files to this folder instead, without recording them (a trial)")
     a = ap.parse_args()
@@ -472,9 +599,9 @@ def main() -> int:
         if a.validate:
             print("validation runs as part of --import; use --import --force on a scratch copy to re-check")
         if a.do_import:
-            written, skipped, issues = write_imports(ids, a.blind, a.force, a.out, a.evidence)
-            where = Path(a.out) if a.out else IMPORT
-            print(f"import files: {len(written)} written ({'blind' if a.blind else 'evidence only' if a.evidence else 'assisted'}), {len(skipped)} already "
+            written, skipped, issues = write_imports(ids, a.blind, a.force, a.out, a.evidence, a.split)
+            where = Path(a.out) if a.out else IMPORT_SPLIT if a.split else IMPORT
+            print(f"import files: {len(written)} written ({'split' if a.split else 'blind' if a.blind else 'evidence only' if a.evidence else 'assisted'}), {len(skipped)} already "
                   f"imported (skipped; --force to rewrite), {issues} validator issues -> {where}/")
     return 0
 

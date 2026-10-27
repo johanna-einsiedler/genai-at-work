@@ -165,6 +165,58 @@ ITEM_COLUMNS = [{"name": "n", "type": "integer", "label": "No.", "required": Tru
                  "help": "the passage verbatim; for a table its caption and rows as markdown"},
                 {"name": "note", "type": "string", "label": "Note"},
                 {"name": "bears_on", "type": "list", "label": "Bears on"}]
+# the coder's outcome list (blind), the model's estimand list and the model's estimates of a
+# split extraction (scripts/extraction/split.py): `options_from` names the result field whose
+# codes a column takes
+OUTCOME_COLUMNS = [{"name": "outcome_id", "type": "string", "label": "Id", "required": True, "help": "O1, O2 … in the paper's order"},
+                   {"name": "task", "type": "string", "label": "Task", "help": "the task the outcome is measured on (T1 …)"},
+                   {"name": "measure", "type": "string", "label": "Measure", "required": True, "help": "the outcome as the paper names it"},
+                   {"name": "measure_unit", "type": "string", "label": "Unit", "help": "minutes, a 1-10 scale, percent, USD"},
+                   {"name": "direction", "type": "enum", "label": "Better", "options_from": "direction", "help": "which side is better"},
+                   {"name": "outcome_class", "type": "enum", "label": "Class", "options_from": "outcome_class"},
+                   {"name": "finding_type", "type": "enum", "label": "Finding type", "options_from": "finding_type"},
+                   {"name": "measured_on", "type": "enum", "label": "Measured on", "options_from": "measured_on"}]
+ESTIMAND_COLUMNS = [{"name": "estimand_id", "type": "string", "label": "Id"},
+                    {"name": "task", "type": "string", "label": "Task"}, {"name": "arm", "type": "string", "label": "Arm"},
+                    {"name": "vs_arm", "type": "string", "label": "vs"}, {"name": "outcome", "type": "string", "label": "Outcome (the model's name)"},
+                    {"name": "subgroup", "type": "string", "label": "Subgroup"}, {"name": "horizon", "type": "string", "label": "Horizon"},
+                    {"name": "statement", "type": "text", "label": "Statement"}, {"name": "exhibits", "type": "string", "label": "Exhibits"},
+                    {"name": "match", "type": "enum", "label": "Match", "options": [
+                        {"code": "matched", "label": "matched", "definition": "one of your outcomes: give its id in coder_outcome"},
+                        {"code": "model_only_keep", "label": "model only, keep", "definition": "an outcome you missed and the paper reports: add it to your outcomes"},
+                        {"code": "model_only_drop", "label": "model only, drop", "definition": "the paper does not estimate this"},
+                        {"code": "unsure", "label": "unsure", "definition": "say why in the note"}],
+                     "help": "your verdict on the model's estimand"},
+                    {"name": "coder_outcome", "type": "string", "label": "Your outcome", "help": "the id of your outcome (O1 …) this estimand belongs to"},
+                    {"name": "note", "type": "string", "label": "Note"}]
+ESTIMATE_COLUMNS = [{"name": "task", "type": "string", "label": "Task"}, {"name": "estimate_id", "type": "string", "label": "Id"},
+                    {"name": "estimand_id", "type": "string", "label": "Estimand"},
+                    {"name": "role", "type": "enum", "label": "Role", "options": [
+                        {"code": "main", "label": "main", "definition": "the estimate the authors lead with for this estimand"},
+                        {"code": "supporting", "label": "supporting", "definition": "another specification presented alongside"},
+                        {"code": "robustness", "label": "robustness", "definition": "a check: appendix, alternative estimator, restriction"},
+                        {"code": "reference", "label": "reference arm", "definition": "the reference arm's printed statistics for this estimand"},
+                        {"code": "orphan", "label": "orphan", "definition": "a number in an exhibit the model could not place"}]},
+                    {"name": "arm", "type": "string", "label": "Arm"}, {"name": "vs_arm", "type": "string", "label": "vs"},
+                    {"name": "measure", "type": "string", "label": "Measure"}, {"name": "measure_unit", "type": "string", "label": "Unit"},
+                    {"name": "subgroup", "type": "string", "label": "Subgroup"}, {"name": "horizon", "type": "string", "label": "Horizon"},
+                    {"name": "n", "type": "integer", "label": "n"}, {"name": "n_obs", "type": "integer", "label": "n obs"},
+                    {"name": "mean", "type": "number", "label": "Mean"}, {"name": "sd", "type": "number", "label": "SD"},
+                    {"name": "effect_reported", "type": "string", "label": "Effect (as printed)"}, {"name": "effect_value", "type": "number", "label": "Effect"},
+                    {"name": "effect_type", "type": "string", "label": "Effect type"}, {"name": "effect_units", "type": "string", "label": "Units"},
+                    {"name": "se", "type": "number", "label": "SE"}, {"name": "ci_low", "type": "number", "label": "CI low"},
+                    {"name": "ci_high", "type": "number", "label": "CI high"}, {"name": "p_value", "type": "number", "label": "p"},
+                    {"name": "p_reported", "type": "string", "label": "p printed"}, {"name": "cluster_level", "type": "string", "label": "Clustered on"},
+                    {"name": "source", "type": "string", "label": "Source", "help": "the exhibit, panel, column and row the numbers were read from"},
+                    {"name": "is_main", "type": "boolean", "label": "Main"},
+                    {"name": "verdict", "type": "enum", "label": "Verdict", "options": [
+                        {"code": "accepted", "label": "accepted", "definition": "checked against the PDF and taken as a result row (＋ row)"},
+                        {"code": "wrong", "label": "wrong", "definition": "a number or its mapping is wrong: say what in the note"},
+                        {"code": "duplicate", "label": "duplicate", "definition": "the same estimate as another row"},
+                        {"code": "not_an_estimate", "label": "not an estimate", "definition": "not an estimate of a with-versus-without-AI contrast"},
+                        {"code": "unsure", "label": "unsure", "definition": "say why in the note"}],
+                     "help": "your verdict after checking the cell in the PDF"},
+                    {"name": "note", "type": "string", "label": "Note"}]
 
 # The variables are listed in the order the record is built, stage by stage (STAGES below):
 # the model's output schema, the codebook and the coder's stage panels follow this order.
@@ -231,6 +283,14 @@ VARIABLES = [
     V("summary", "study", "text", "Summary", "four to eight sentences stating the paper's main findings with "
       "their numbers, in plain language; written by the summary call, nothing that is not in the paper",
       ev="none", filled="summary"),
+    # ---- study: the split extraction's structure and alignment (coder's outcomes blind; the model's lists from the alignment stage on)
+    V("outcomes", "study", "table", "Outcomes", "one row per outcome measure the paper reports with a contrast between "
+      "arms, listed by the coder from the evidence before the model's list is shown", ev="none", filled="human", columns=OUTCOME_COLUMNS),
+    V("model_estimands", "study", "table", "Model estimands", "what the model found the paper estimates: one row per task, "
+      "arm against reference arm, outcome, subgroup and horizon, with the coder's match verdict", ev="row", filled="code",
+      columns=ESTIMAND_COLUMNS),
+    V("model_estimates", "study", "table", "Model estimates", "the model's estimates, one per estimand and specification with "
+      "the cell they were read from; ＋ row accepts one as a result row", ev="row", filled="code", columns=ESTIMATE_COLUMNS),
     V("evidence_statements", "study", "table", "Evidence statements", "one row per finding of the summary: the "
       "finding in one sentence with the number as printed, backed by the quoted passage; result_ref names "
       "the result row it rests on as task_id/arm_id/measure, or is null for a finding with no row",
@@ -467,6 +527,9 @@ VARIABLES = [
       "robustness check, an alternative estimator or a secondary specification; at most one per estimand",
       ev="none"),
     V("source", "result", "string", "Source", "'Table 2, column 3', 'Figure 1', 'p. 5 text'", ev="none"),
+    V("outcome", "result", "string", "Outcome", "the id (O1 …) of the outcome in the coder's outcomes list", ev="none", filled="human"),
+    V("estimate", "result", "string", "Estimate", "the id of the model estimate this row was accepted from; empty for a row added by hand",
+      ev="none", filled="code"),
     V("result_notes", "result", "text", "Result notes", "derivations, which specification, caveats", ev="none"),
 ]
 
@@ -518,6 +581,18 @@ STAGES = [
              "comparison across populations (unassisted experts against assisted novices, adopters against "
              "non-adopters, two firms) each arm describes its own. Describe what the arm got. When the paper's tasks "
              "share their arms, copy the arms from the first task to the others."},
+    {"id": "outcomes", "label": "Outcomes", "level": "study", "fields": ["outcomes"],
+     "help": "List every outcome measure the paper reports with a contrast between arms — work performance, time, "
+             "quality, behaviour, use of the tool, self-reports, learning, labour-market outcomes — one row each, from "
+             "the evidence: its id (O1, O2 …), the task it is measured on, the measure as the paper names it, its unit, "
+             "which side is better, and its classes. Do this before the next stage, which shows what the model listed."},
+    {"id": "alignment", "label": "Alignment", "level": "study", "fields": ["model_estimands"],
+     "help": "The model's list of what the paper estimates: one row per task, arm against reference arm, outcome, "
+             "subgroup and horizon, with the sentence it rests on (click the row's page tag). Mark each row: matched "
+             "when it is one of your outcomes (its id in coder_outcome); model_only_keep when the model found an outcome "
+             "you missed and the paper does report it (add it to your outcomes); model_only_drop when the paper does not "
+             "estimate it; unsure otherwise. An outcome of yours with no row here is one the model missed: note it in "
+             "its outcomes row."},
     {"id": "ai", "label": "AI as treatment", "level": "arm",
      "fields": ["ai_model", "ai_role", "is_agentic", "ai_measure"],
      "help": "For each treatment arm, code the AI: the exact system with its version and access route, the role it "
@@ -526,12 +601,18 @@ STAGES = [
              "experimenters, an exposure index, adoption, observed usage). A no-AI reference arm takes none for the "
              "role and null for the rest; a reference arm that is another AI system or the AI alone is coded like a "
              "treatment arm."},
-    {"id": "results", "label": "Results", "level": "result",
-     "fields": ["arm", "vs_arm", "measure", "measure_unit", "outcome_class", "finding_type", "direction", "contrast_type",
-                "estimand_type", "subgroup", "horizon", "measured_on", "statistic", "n", "n_obs", "cluster_level", "mean",
-                "sd", "effect_reported", "effect_value", "effect_type", "effect_units", "se", "ci_low", "ci_high",
-                "p_value", "p_reported", "estimated", "is_main", "source", "result_notes"],
-     "help": "For each task and each of its arms, enter the result rows: one row per arm, outcome measure, subgroup "
+    {"id": "results", "label": "Results", "level": "study", "fields": ["model_estimates"],
+     "child_level": "result",
+     "child_fields": ["arm", "vs_arm", "outcome", "measure", "measure_unit", "outcome_class", "finding_type", "direction", "contrast_type",
+                      "estimand_type", "subgroup", "horizon", "measured_on", "statistic", "n", "n_obs", "cluster_level", "mean",
+                      "sd", "effect_reported", "effect_value", "effect_type", "effect_units", "se", "ci_low", "ci_high",
+                      "p_value", "p_reported", "estimated", "is_main", "source", "estimate", "result_notes"],
+     "accept_rows": {"from": "model_estimates", "child": "results", "id_column": "estimate_id", "id_field": "estimate",
+                     "verdict_column": "verdict", "accepted": "accepted", "task_column": "task"},
+     "help": "The model's estimates come first, one per estimand and specification with the cell they were read from: "
+             "check each against the PDF (click its page tag); ＋ row accepts it as a result row under its task and marks "
+             "it accepted; mark wrong, duplicate or not_an_estimate otherwise, with a note. Then add by hand any estimate "
+             "the model missed. For each task and each of its arms the rows are: one row per arm, outcome measure, subgroup "
              "and horizon, the reference arm's rows included. A reference-arm row carries n, mean and sd; a "
              "treatment row carries them when printed and the effect against vs_arm with its standard error, "
              "interval and p as printed. Name the measure and its unit, class the outcome by what was measured, say "
@@ -547,7 +628,7 @@ STAGES = [
              "every statement with a number should rest on a row. Write in study_notes what a later reader must "
              "know about the paper as a whole; then verify or flag each task."},
 ]
-STAGE_LETTERS = "abcdef"
+STAGE_LETTERS = "abcdefgh"
 
 
 def stage_parts(st):

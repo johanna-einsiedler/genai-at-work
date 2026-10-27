@@ -1,11 +1,11 @@
 {
   "format": 2,
   "id": "genai-work-extraction-evidence",
-  "version": 8,
+  "version": 9,
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments) — staged review",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 4a692f48d2; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 1175c6a06c; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -324,7 +324,7 @@
         "name": "vendor_affiliated",
         "type": "enum",
         "label": "Vendor affiliated",
-        "help": "whether an author is affiliated with, or the study was funded or run by, the provider of the AI tool studied (the firm that makes or sells it); read from the title page and the funding note by the coder, which the model does not see. Left empty by the model: score blind from the four descriptions with the rubric",
+        "help": "whether an author is affiliated with, or the study was funded or run by, the provider of the AI tool studied (the firm that makes or sells it); read from the title page and the funding note by the coder, which the model does not see",
         "options": [
           {
             "value": "yes",
@@ -420,6 +420,482 @@
         "evidence": "none"
       },
       {
+        "name": "outcomes",
+        "type": "table",
+        "label": "Outcomes",
+        "help": "one row per outcome measure the paper reports with a contrast between arms, listed by the coder from the evidence before the model's list is shown",
+        "columns": [
+          {
+            "name": "outcome_id",
+            "type": "string",
+            "label": "Id",
+            "help": "O1, O2 … in the paper's order",
+            "required": true
+          },
+          {
+            "name": "task",
+            "type": "string",
+            "label": "Task",
+            "help": "the task the outcome is measured on (T1 …)"
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "label": "Measure",
+            "help": "the outcome as the paper names it",
+            "required": true
+          },
+          {
+            "name": "measure_unit",
+            "type": "string",
+            "label": "Unit",
+            "help": "minutes, a 1-10 scale, percent, USD"
+          },
+          {
+            "name": "direction",
+            "type": "enum",
+            "label": "Better",
+            "help": "which side is better",
+            "options": [
+              {
+                "value": "up",
+                "label": "up"
+              },
+              {
+                "value": "down",
+                "label": "down"
+              },
+              {
+                "value": "neutral",
+                "label": "neutral"
+              }
+            ]
+          },
+          {
+            "name": "outcome_class",
+            "type": "enum",
+            "label": "Class",
+            "options": [
+              {
+                "value": "performance",
+                "label": "work performance",
+                "help": "the work produced or the task performed, measured by graders, instruments, timers, counts or an answer key: time, output volume, quality, accuracy, errors, completion, creativity or novelty rated by others"
+              },
+              {
+                "value": "behaviour",
+                "label": "behaviour",
+                "help": "what people did, observed: use or adoption of the AI, reliance on or acceptance of its suggestions, take-up of the assigned condition, time allocation across tasks, effort, help-seeking, collaboration"
+              },
+              {
+                "value": "subjective",
+                "label": "subjective report",
+                "help": "what people reported about themselves or the work: satisfaction, enjoyment, well-being, stress, perceived agency or autonomy, trust, confidence, self-assessed performance, beliefs, attitudes, intentions"
+              },
+              {
+                "value": "learning",
+                "label": "learning",
+                "help": "skill or knowledge measured afterwards without the AI: post-tests, retention tests, unaided performance after working with the tool"
+              },
+              {
+                "value": "labour_market",
+                "label": "labour market",
+                "help": "employment status, retention or attrition, earnings, hours, promotion, hiring"
+              }
+            ]
+          },
+          {
+            "name": "finding_type",
+            "type": "enum",
+            "label": "Finding type",
+            "options": [
+              {
+                "value": "productivity_time",
+                "label": "productivity_effect time",
+                "help": "Time gain vs a no-AI control, at task or worker level"
+              },
+              {
+                "value": "productivity_volume",
+                "label": "productivity_effect volume",
+                "help": "Output volume gain vs a no-AI control, at task or worker level"
+              },
+              {
+                "value": "productivity_quality",
+                "label": "productivity_effect quality",
+                "help": "Quality gain vs a no-AI control, at task or worker level"
+              },
+              {
+                "value": "employment_hiring",
+                "label": "employment - hiring"
+              },
+              {
+                "value": "wages_earnings",
+                "label": "wages - earnings"
+              },
+              {
+                "value": "labor_demand",
+                "label": "labor demand"
+              },
+              {
+                "value": "skill_split",
+                "label": "skill_split",
+                "help": "Lower- vs higher-skill effect"
+              },
+              {
+                "value": "task_shift",
+                "label": "task_shift",
+                "help": "Change in share/volume of a kind of work"
+              },
+              {
+                "value": "output_diversity",
+                "label": "output_diversity",
+                "help": "Collective output diversity across people or items"
+              },
+              {
+                "value": "performance_dispersion",
+                "label": "performance dispersion",
+                "help": "dispersion or inequality of performance across people"
+              },
+              {
+                "value": "adoption_usage",
+                "label": "adoption or usage",
+                "help": "adoption or usage of AI as the outcome"
+              },
+              {
+                "value": "secondary_outcome",
+                "label": "secondary outcome",
+                "help": "well-being, attitudes, beliefs, trust"
+              },
+              {
+                "value": "other",
+                "label": "other",
+                "help": "A result fitting none of the rest"
+              }
+            ]
+          },
+          {
+            "name": "measured_on",
+            "type": "enum",
+            "label": "Measured on",
+            "options": [
+              {
+                "value": "worker",
+                "label": "the worker",
+                "help": "the person doing the task: their time, throughput, errors, use of the tool, self-reports"
+              },
+              {
+                "value": "output",
+                "label": "the output",
+                "help": "the work product, graded by others or against a key"
+              },
+              {
+                "value": "recipient",
+                "label": "the recipient",
+                "help": "the person the work is for: a patient's comprehension of a consultation, a customer's satisfaction with the service"
+              }
+            ]
+          }
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "model_estimands",
+        "type": "table",
+        "label": "Model estimands",
+        "help": "what the model found the paper estimates: one row per task, arm against reference arm, outcome, subgroup and horizon, with the coder's match verdict",
+        "columns": [
+          {
+            "name": "estimand_id",
+            "type": "string",
+            "label": "Id"
+          },
+          {
+            "name": "task",
+            "type": "string",
+            "label": "Task"
+          },
+          {
+            "name": "arm",
+            "type": "string",
+            "label": "Arm"
+          },
+          {
+            "name": "vs_arm",
+            "type": "string",
+            "label": "vs"
+          },
+          {
+            "name": "outcome",
+            "type": "string",
+            "label": "Outcome (the model's name)"
+          },
+          {
+            "name": "subgroup",
+            "type": "string",
+            "label": "Subgroup"
+          },
+          {
+            "name": "horizon",
+            "type": "string",
+            "label": "Horizon"
+          },
+          {
+            "name": "statement",
+            "type": "text",
+            "label": "Statement"
+          },
+          {
+            "name": "exhibits",
+            "type": "string",
+            "label": "Exhibits"
+          },
+          {
+            "name": "match",
+            "type": "enum",
+            "label": "Match",
+            "help": "your verdict on the model's estimand",
+            "options": [
+              {
+                "value": "matched",
+                "label": "matched",
+                "help": "one of your outcomes: give its id in coder_outcome"
+              },
+              {
+                "value": "model_only_keep",
+                "label": "model only, keep",
+                "help": "an outcome you missed and the paper reports: add it to your outcomes"
+              },
+              {
+                "value": "model_only_drop",
+                "label": "model only, drop",
+                "help": "the paper does not estimate this"
+              },
+              {
+                "value": "unsure",
+                "label": "unsure",
+                "help": "say why in the note"
+              }
+            ]
+          },
+          {
+            "name": "coder_outcome",
+            "type": "string",
+            "label": "Your outcome",
+            "help": "the id of your outcome (O1 …) this estimand belongs to"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "label": "Note"
+          }
+        ],
+        "evidence": "row"
+      },
+      {
+        "name": "model_estimates",
+        "type": "table",
+        "label": "Model estimates",
+        "help": "the model's estimates, one per estimand and specification with the cell they were read from; ＋ row accepts one as a result row",
+        "columns": [
+          {
+            "name": "task",
+            "type": "string",
+            "label": "Task"
+          },
+          {
+            "name": "estimate_id",
+            "type": "string",
+            "label": "Id"
+          },
+          {
+            "name": "estimand_id",
+            "type": "string",
+            "label": "Estimand"
+          },
+          {
+            "name": "role",
+            "type": "enum",
+            "label": "Role",
+            "options": [
+              {
+                "value": "main",
+                "label": "main",
+                "help": "the estimate the authors lead with for this estimand"
+              },
+              {
+                "value": "supporting",
+                "label": "supporting",
+                "help": "another specification presented alongside"
+              },
+              {
+                "value": "robustness",
+                "label": "robustness",
+                "help": "a check: appendix, alternative estimator, restriction"
+              },
+              {
+                "value": "reference",
+                "label": "reference arm",
+                "help": "the reference arm's printed statistics for this estimand"
+              },
+              {
+                "value": "orphan",
+                "label": "orphan",
+                "help": "a number in an exhibit the model could not place"
+              }
+            ]
+          },
+          {
+            "name": "arm",
+            "type": "string",
+            "label": "Arm"
+          },
+          {
+            "name": "vs_arm",
+            "type": "string",
+            "label": "vs"
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "label": "Measure"
+          },
+          {
+            "name": "measure_unit",
+            "type": "string",
+            "label": "Unit"
+          },
+          {
+            "name": "subgroup",
+            "type": "string",
+            "label": "Subgroup"
+          },
+          {
+            "name": "horizon",
+            "type": "string",
+            "label": "Horizon"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "label": "n"
+          },
+          {
+            "name": "n_obs",
+            "type": "integer",
+            "label": "n obs"
+          },
+          {
+            "name": "mean",
+            "type": "number",
+            "label": "Mean"
+          },
+          {
+            "name": "sd",
+            "type": "number",
+            "label": "SD"
+          },
+          {
+            "name": "effect_reported",
+            "type": "string",
+            "label": "Effect (as printed)"
+          },
+          {
+            "name": "effect_value",
+            "type": "number",
+            "label": "Effect"
+          },
+          {
+            "name": "effect_type",
+            "type": "string",
+            "label": "Effect type"
+          },
+          {
+            "name": "effect_units",
+            "type": "string",
+            "label": "Units"
+          },
+          {
+            "name": "se",
+            "type": "number",
+            "label": "SE"
+          },
+          {
+            "name": "ci_low",
+            "type": "number",
+            "label": "CI low"
+          },
+          {
+            "name": "ci_high",
+            "type": "number",
+            "label": "CI high"
+          },
+          {
+            "name": "p_value",
+            "type": "number",
+            "label": "p"
+          },
+          {
+            "name": "p_reported",
+            "type": "string",
+            "label": "p printed"
+          },
+          {
+            "name": "cluster_level",
+            "type": "string",
+            "label": "Clustered on"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "label": "Source",
+            "help": "the exhibit, panel, column and row the numbers were read from"
+          },
+          {
+            "name": "is_main",
+            "type": "boolean",
+            "label": "Main"
+          },
+          {
+            "name": "verdict",
+            "type": "enum",
+            "label": "Verdict",
+            "help": "your verdict after checking the cell in the PDF",
+            "options": [
+              {
+                "value": "accepted",
+                "label": "accepted",
+                "help": "checked against the PDF and taken as a result row (＋ row)"
+              },
+              {
+                "value": "wrong",
+                "label": "wrong",
+                "help": "a number or its mapping is wrong: say what in the note"
+              },
+              {
+                "value": "duplicate",
+                "label": "duplicate",
+                "help": "the same estimate as another row"
+              },
+              {
+                "value": "not_an_estimate",
+                "label": "not an estimate",
+                "help": "not an estimate of a with-versus-without-AI contrast"
+              },
+              {
+                "value": "unsure",
+                "label": "unsure",
+                "help": "say why in the note"
+              }
+            ]
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "label": "Note"
+          }
+        ],
+        "evidence": "row"
+      },
+      {
         "name": "evidence_statements",
         "type": "table",
         "label": "Evidence statements",
@@ -467,11 +943,11 @@
             "name": "kind",
             "type": "enum",
             "label": "Kind",
+            "required": true,
             "options": [
               "passage",
               "table"
-            ],
-            "required": true
+            ]
           },
           {
             "name": "text",
@@ -1679,6 +2155,20 @@
             "evidence": "none"
           },
           {
+            "name": "outcome",
+            "type": "string",
+            "label": "Outcome",
+            "help": "the id (O1 …) of the outcome in the coder's outcomes list",
+            "evidence": "none"
+          },
+          {
+            "name": "estimate",
+            "type": "string",
+            "label": "Estimate",
+            "help": "the id of the model estimate this row was accepted from; empty for a row added by hand",
+            "evidence": "none"
+          },
+          {
             "name": "result_notes",
             "type": "text",
             "label": "Result notes",
@@ -1869,6 +2359,20 @@
           }
         },
         {
+          "id": "outcomes",
+          "label": "Outcomes",
+          "paper_fields": [
+            "outcomes"
+          ]
+        },
+        {
+          "id": "alignment",
+          "label": "Alignment",
+          "paper_fields": [
+            "model_estimands"
+          ]
+        },
+        {
           "id": "ai",
           "label": "AI as treatment",
           "child": "arms",
@@ -1882,10 +2386,14 @@
         {
           "id": "results",
           "label": "Results",
+          "paper_fields": [
+            "model_estimates"
+          ],
           "child": "results",
           "child_fields": [
             "arm",
             "vs_arm",
+            "outcome",
             "measure",
             "measure_unit",
             "outcome_class",
@@ -1914,8 +2422,18 @@
             "estimated",
             "is_main",
             "source",
+            "estimate",
             "result_notes"
-          ]
+          ],
+          "accept_rows": {
+            "from": "model_estimates",
+            "child": "results",
+            "id_column": "estimate_id",
+            "id_field": "estimate",
+            "verdict_column": "verdict",
+            "accepted": "accepted",
+            "task_column": "task"
+          }
         },
         {
           "id": "check",

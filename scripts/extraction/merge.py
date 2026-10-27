@@ -163,7 +163,7 @@ def apply_mapping(rec, mapping):
     return n
 
 
-HIDDEN = ("confidence", "_proposed", "_runs", "evidence_items")
+HIDDEN = ("confidence", "_proposed", "_runs", "evidence_items", "outcomes", "model_estimands", "model_estimates")
 
 SAMPLE_FIELDS = ("sample_population_type", "sample_expertise", "sample_representativeness", "countries")
 REPR_RANK = {"non_representative_sample": 0, "representative_sample": 1, "population_wide": 2}
