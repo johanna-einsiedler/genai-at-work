@@ -210,7 +210,7 @@ def write_preset():
     # per item, its text flagged verbatim so public copies cut it.
     ev = json.loads(json.dumps(spec))
     ev["id"] = f"{PRESET_ID}-evidence"
-    ev["meta"]["title"] = spec["meta"]["title"] + " — staged review"      # its own title: a coder's account keeps one copy per title
+    ev["meta"]["title"] = f"{spec['meta']['title']} — staged review v{PRESET_VERSION}"   # the version in the title: a coder's account keeps one copy per version
     ev["display"]["review"] = {"layout": "stages", "items": "evidence_items", "stages": review_stages(),
                                "verify": "paper"}       # the coder builds the entries: no per-entry verdict, one "done" per paper
     (PRESET_DIR / f"{PRESET_ID}-evidence.json").write_text(json.dumps(ev, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

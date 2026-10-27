@@ -1,6 +1,6 @@
 <!-- the extraction runs outside Metalens (scripts/extraction/extract.py); this is its prompt, for reading -->
 
-<!-- extraction prompt; hash f2ce10da22; taxonomy schema 618e40e9ae; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 1f96847d03; taxonomy schema 45645eefdf; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -97,7 +97,6 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `within_person`: the same people do the task with and without the AI
     - `across_person`: different people in the arms
     - `not_applicable`: no with-versus-without contrast at the person level
-    - `not_applicable`: no with-versus-without-AI comparison
 - **`unit_of_analysis`** — Unit of analysis (one category; required; with its own quote; open: `other` + the paper's term allowed; confidence group `design`)  
   the unit the main estimates are computed on.
     - `individual`
