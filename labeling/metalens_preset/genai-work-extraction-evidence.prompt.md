@@ -1,6 +1,6 @@
 <!-- the extraction runs outside Metalens (scripts/extraction/extract.py); this is its prompt, for reading -->
 
-<!-- extraction prompt; hash e71f9d3157; taxonomy schema 4a692f48d2; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 9d33076141; taxonomy schema 4a692f48d2; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -40,9 +40,9 @@ Fields: `focus_topic`, `focus_dimension`
 
 ### c. Tasks (task)
 
-Establish the tasks: one per distinct piece of work done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work scored on several measures is one task). Create a task for each and code its name, category, occupation and work activities, its structure and embodiment, how the output was graded, and the four complexity descriptions (describe, never score). The four scores are given afterwards by the coder from the descriptions alone.
+Establish the tasks: one per distinct piece of work done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work scored on several measures is one task). Create a task for each and code its name, category, occupation and work activities, its structure and embodiment, how the output was graded, and score the four complexity dimensions with the rubric, marking in the paper the sentences the scores rest on.
 
-Fields: `task_id`, `task_name`, `task_label`, `soc_major_group`, `iwa`, `task_structure`, `task_embodiment`, `graded_how`, `knowledge_education`, `goal_path_specification`, `interdependence`, `resources_context`, `k_score`, `g_score`, `i_score`, `r_score`, `task_notes`
+Fields: `task_id`, `task_name`, `task_label`, `soc_major_group`, `iwa`, `task_structure`, `task_embodiment`, `graded_how`, `k_score`, `g_score`, `i_score`, `r_score`, `task_notes`
 
 ### d. Samples and arms (arm)
 
@@ -237,18 +237,18 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `physical`: The task requires bodily work or the handling of physical objects, materials or equipment.
 - **`graded_how`** — Graded how (text, one line; with its own quote; confidence group `task`)  
   who or what evaluated the output and against what standard.
-- **`knowledge_education`** — Knowledge & education (evidence) (text; required; with its own quote; confidence group `complexity`)  
+- **`knowledge_education`** — Knowledge & education (evidence) (text; required; with its own quote; confidence group `complexity`; not shown to the coder)  
   what a person had to already know to do this at all: domain and level, scaffolding provided, what they still had to bring. Describe; do not score.
-- **`goal_path_specification`** — Goal & path (evidence) (text; required; with its own quote; confidence group `complexity`)  
+- **`goal_path_specification`** — Goal & path (evidence) (text; required; with its own quote; confidence group `complexity`; not shown to the coder)  
   how a solver would work out how to proceed: route obvious or discovered, one right answer or many, could one commit to a wrong route and fail; the objective and the done-state. Describe; do not score.
-- **`interdependence`** — Interdependence (evidence) (text; required; with its own quote; confidence group `complexity`)  
+- **`interdependence`** — Interdependence (evidence) (text; required; with its own quote; confidence group `complexity`; not shown to the coder)  
   the internal structure of the work: parts of different kinds or one repeated unit; feedback while working; would an early mistake surface during the work or only at the end. Describe; do not score.
-- **`resources_context`** — Resources & context (evidence) (text; required; with its own quote; confidence group `complexity`)  
+- **`resources_context`** — Resources & context (evidence) (text; required; with its own quote; confidence group `complexity`; not shown to the coder)  
   what a participant had to have or find beyond the instructions: documents, a codebase, data, tools, the internet, firm- or study-specific knowledge; handed over or to be supplied. Do not count the AI tool. Describe; do not score.
 - **`task_notes`** — Task notes (text)  
   what a coder must know about the task: what participants did when the name does not say it, how arms map to the paper's conditions, a design that differs from the study's design_type, in a reversed design the worker the AI replaces, discrepancies.
 - **`k_score`** — Knowledge & education: complex? (one category; filled by the coder, left empty by the model)  
-  scored by the coder from the four descriptive fields with the rubric; left empty by the model.
+  scored by the coder from the paper with the rubric, marking the sentences relied on; left empty by the model.
     - `yes`
     - `no`
 - **`g_score`** — Goal & path: complex? (one category; filled by the coder, left empty by the model)  
@@ -540,10 +540,12 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
 - **`iwa`** lists up to three O*NET intermediate work activities, most central first, chosen
   from the list given; an id outside the list is rejected in code. Choose from the activity
   the output demands, as for the task label.
-- **The four complexity fields** describe; they never score. Write what a person had to
-  know, how a solver would find the route, how the parts of the work hang together and what
-  feedback came during the work, and what had to be found or brought beyond the
-  instructions. The scores are given later, blind, from these descriptions.
+- **The four complexity fields** (model only; not shown to coders) describe; they never
+  score. Write what a person had to know, how a solver would find the route, how the parts
+  of the work hang together and what feedback came during the work, and what had to be
+  found or brought beyond the instructions. The model's scores are given later, blind, from
+  these descriptions; a coder scores the four dimensions from the paper with the rubric and
+  marks the sentences each score rests on.
 
 ## Arms
 
@@ -1112,7 +1114,7 @@ score and one sentence of reason that points to what in the description decides 
 # Task complexity rubric
 
 
-Each task is scored on four binary (Yes/No) dimensions from the four descriptive fields of its extraction (`knowledge_education`, `goal_path_specification`, `interdependence`, `resources_context`), never from the paper's own framing of the task and never from its grading structure. A task is **Complex** when it scores Yes on at least three of the four dimensions; otherwise it is **Simple**. The scorer sees the four descriptions and nothing else of the paper.
+Each task is scored on four binary (Yes/No) dimensions from the four descriptive fields of its extraction (`knowledge_education`, `goal_path_specification`, `interdependence`, `resources_context`), never from the paper's own framing of the task and never from its grading structure. A task is **Complex** when it scores Yes on at least three of the four dimensions; otherwise it is **Simple**. The model's scorer sees the four descriptions and nothing else of the paper; a coder scores from the paper itself and marks the sentences each score rests on.
 
 ### Dimension 1: Knowledge and Education
 

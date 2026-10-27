@@ -140,16 +140,18 @@ def complexity_rubric(base=None):
 # ------------------------------------------------------------------ the variables
 
 def V(field, level, type_, label, help_, *, sheet=None, options=None, extra=(), ev="value", conf=None,
-      open_=False, required=False, filled="model", qg=None, columns=None, derive_from=None):
+      open_=False, required=False, filled="model", qg=None, columns=None, derive_from=None, hidden=False):
     """One variable. `sheet` names the sheet variable the options and definitions come from;
     `extra` adds options the sheet lacks (code, label, definition); `ev` is the evidence rule
     (value: its own quote; row: covered by the row's quote; none); `conf` the confidence group;
     `open_` allows the paper's own term; `filled` says who fills it (model, code, human,
     summary); `qg` is the quote group of a result cell (stats, effect);
-    `derive_from` lists the descriptive fields an open category is re-derived from."""
+    `derive_from` lists the descriptive fields an open category is re-derived from; `hidden`
+    keeps the field out of the coder's preset and stages (the model still fills it)."""
     return {"field": field, "level": level, "type": type_, "label": label, "help": help_, "sheet": sheet,
             "options": options, "extra": list(extra), "ev": ev, "conf": conf, "open": open_,
-            "required": required, "filled": filled, "qg": qg, "columns": columns, "derive_from": derive_from}
+            "required": required, "filled": filled, "qg": qg, "columns": columns, "derive_from": derive_from,
+            "hidden": hidden}
 
 
 YES_NO = [{"code": "yes", "label": "Yes"}, {"code": "no", "label": "No"}]
@@ -263,22 +265,22 @@ VARIABLES = [
       conf="task"),
     V("knowledge_education", "task", "text", "Knowledge & education (evidence)", "what a person had to already "
       "know to do this at all: domain and level, scaffolding provided, what they still had to bring. Describe; "
-      "do not score", conf="complexity", required=True),
+      "do not score", conf="complexity", required=True, hidden=True),
     V("goal_path_specification", "task", "text", "Goal & path (evidence)", "how a solver would work out how to "
       "proceed: route obvious or discovered, one right answer or many, could one commit to a wrong route and "
-      "fail; the objective and the done-state. Describe; do not score", conf="complexity", required=True),
+      "fail; the objective and the done-state. Describe; do not score", conf="complexity", required=True, hidden=True),
     V("interdependence", "task", "text", "Interdependence (evidence)", "the internal structure of the work: parts "
       "of different kinds or one repeated unit; feedback while working; would an early mistake surface during "
-      "the work or only at the end. Describe; do not score", conf="complexity", required=True),
+      "the work or only at the end. Describe; do not score", conf="complexity", required=True, hidden=True),
     V("resources_context", "task", "text", "Resources & context (evidence)", "what a participant had to have or "
       "find beyond the instructions: documents, a codebase, data, tools, the internet, firm- or study-specific "
       "knowledge; handed over or to be supplied. Do not count the AI tool. Describe; do not score",
-      conf="complexity", required=True),
+      conf="complexity", required=True, hidden=True),
     V("task_notes", "task", "text", "Task notes", "what a coder must know about the task: what participants did "
       "when the name does not say it, how arms map to the paper's conditions, a design that differs from the "
       "study's design_type, in a reversed design the worker the AI replaces, discrepancies", ev="none"),
-    V("k_score", "task", "enum", "Knowledge & education: complex?", "scored by the coder from the four "
-      "descriptive fields with the rubric; left empty by the model", options=YES_NO, ev="none", filled="human"),
+    V("k_score", "task", "enum", "Knowledge & education: complex?", "scored by the coder from the paper with "
+      "the rubric, marking the sentences relied on; left empty by the model", options=YES_NO, ev="none", filled="human"),
     V("g_score", "task", "enum", "Goal & path: complex?", "see k_score", options=YES_NO, ev="none",
       filled="human"),
     V("i_score", "task", "enum", "Interdependence: complex?", "see k_score", options=YES_NO, ev="none",
@@ -493,15 +495,13 @@ STAGES = [
      "help": "Code what the findings speak to: the focus topics and the perspective they take (demand, supply)."},
     {"id": "tasks", "label": "Tasks", "level": "task",
      "fields": ["task_id", "task_name", "task_label", "soc_major_group", "iwa", "task_structure", "task_embodiment",
-                "graded_how", "knowledge_education", "goal_path_specification", "interdependence", "resources_context",
-                "k_score", "g_score", "i_score", "r_score", "task_notes"],
+                "graded_how", "k_score", "g_score", "i_score", "r_score", "task_notes"],
      "auto_id": {"field": "task_id", "next": "T{n}"},
      "help": "Establish the tasks: one per distinct piece of work done by a distinct sample (the same work given "
              "to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work "
              "scored on several measures is one task). Create a task for each and code its name, category, "
-             "occupation and work activities, its structure and embodiment, how the output was graded, and the "
-             "four complexity descriptions (describe, never score). The four scores are given afterwards by the "
-             "coder from the descriptions alone."},
+             "occupation and work activities, its structure and embodiment, how the output was graded, and score "
+             "the four complexity dimensions with the rubric, marking in the paper the sentences the scores rest on."},
     {"id": "arms", "label": "Samples and arms", "level": "arm",
      "fields": ["arm_id", "arm_label", "is_baseline", "control_type", "sample_population", "sample_population_type",
                 "sample_expertise", "sample_representativeness", "countries", "n_arm", "arm_description", "arm_notes"],
@@ -582,8 +582,10 @@ def check_stages():
         if aid and (aid["field"] not in st["fields"] or "{n}" not in aid["next"]):
             bad.append(f"stage {st['id']}: auto_id must name a field of the stage and a pattern with {{n}}")
     for v in VARIABLES:
-        if v["field"] not in seen and v["field"] != "evidence_items":
+        if v["field"] not in seen and v["field"] != "evidence_items" and not v.get("hidden"):
             bad.append(f"{v['field']!r} ({v['level']}) is in no stage")
+        if v.get("hidden") and v["field"] in seen:
+            bad.append(f"{v['field']!r} is hidden from the coder but listed in stage {seen[v['field']]}")
     return bad
 
 

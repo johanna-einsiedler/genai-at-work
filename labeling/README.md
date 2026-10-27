@@ -91,8 +91,10 @@ them; `▤ Fields` shows the generic cards instead):
   performance incentives, vendor affiliation;
 - **b. Study concepts** — focus topic and dimension;
 - **c. Tasks** — read the task evidence, press `＋ add Task` once per distinct work × sample
-  (the id is allotted), fill the labels, how the output was graded and the four complexity
-  descriptions; the four scores afterwards from the descriptions alone (`complexity_rubric.md`);
+  (the id is allotted), fill the labels and how the output was graded, and score the four
+  complexity dimensions with `complexity_rubric.md` from the paper, marking in the PDF the
+  sentences each score rests on (the model's own descriptions of the four dimensions are not
+  shown);
 - **d. Samples and arms** — per task the reference arm (`is_baseline`, with `control_type`)
   and one treatment arm per AI condition; each arm's sample; "same as reference" copies the
   sample fields from the reference arm, "copy arms from task …" carries the arms to the

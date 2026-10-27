@@ -79,6 +79,8 @@ def variables_md():
                 flags.append("written by the summary call")
             if v["conf"]:
                 flags.append(f"confidence group `{v['conf']}`")
+            if v.get("hidden"):
+                flags.append("not shown to the coder")
             out.append(f"- **`{v['field']}`** — {v['label']} ({kind}" + ("; " + "; ".join(flags) if flags else "") + ")  ")
             out.append(f"  {v['help']}.")
             if v["columns"]:
@@ -126,7 +128,8 @@ def rubric_md():
            "extraction (`knowledge_education`, `goal_path_specification`, `interdependence`, "
            "`resources_context`), never from the paper's own framing of the task and never from its grading "
            "structure. A task is **Complex** when it scores Yes on at least three of the four dimensions; "
-           "otherwise it is **Simple**. The scorer sees the four descriptions and nothing else of the paper.\n"]
+           "otherwise it is **Simple**. The model's scorer sees the four descriptions and nothing else of the "
+           "paper; a coder scores from the paper itself and marks the sentences each score rests on.\n"]
     for i, (fld, dim, definition, notes) in enumerate(rows, 1):
         out.append(f"### Dimension {i}: {dim}\n")
         for para in [p for p in re.split(r"\n\s*\n|\n(?=(?:Yes|No) —)", definition) if p.strip()]:
@@ -180,6 +183,11 @@ def check():
                 fields[({"arms": "arm", "results": "result"}.get(ch["key"], ch["key"]), f["name"])] = f
         for v in T.variables():
             f = fields.get((v["level"], v["field"]))
+            if v.get("hidden"):
+                if f:
+                    print(f"preset shows the hidden field {v['field']}")
+                    bad += 1
+                continue
             if not f:
                 print(f"preset lacks {v['level']}.{v['field']}")
                 bad += 1

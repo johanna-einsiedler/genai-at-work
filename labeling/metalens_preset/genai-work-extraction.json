@@ -26,15 +26,18 @@
         "options": [
           {
             "value": "micro",
-            "label": "Micro"
+            "label": "Micro",
+            "help": "A study at the scale of individuals (e.g. a lab experiment, n of humans in the hundreds)"
           },
           {
             "value": "meso",
-            "label": "Meso"
+            "label": "Meso",
+            "help": "A study at the scale of organisations (e.g. firms, n of humans studied in the thousands)"
           },
           {
             "value": "macro",
-            "label": "Macro"
+            "label": "Macro",
+            "help": "A study at the scale of countries or regions (e.g. a country or region, n of humans studied in the millions)"
           }
         ],
         "evidence": "value",
@@ -48,19 +51,23 @@
         "options": [
           {
             "value": "lab_rct",
-            "label": "lab_rct"
+            "label": "lab_rct",
+            "help": "Randomized controlled trial in a artificial lab environment."
           },
           {
             "value": "field_rct",
-            "label": "field_rct"
+            "label": "field_rct",
+            "help": "Randomized controlled trial in real-world setting."
           },
           {
             "value": "quasi_exp",
-            "label": "quasi_exp"
+            "label": "quasi_exp",
+            "help": "IV design, diff-in-diff, regression discontinuity"
           },
           {
             "value": "observational",
-            "label": "observational"
+            "label": "observational",
+            "help": "Correlational analysis without causal claims"
           }
         ],
         "evidence": "value",
@@ -74,43 +81,53 @@
         "options": [
           {
             "value": "randomized_between",
-            "label": "randomized, between subjects"
+            "label": "randomized, between subjects",
+            "help": "people (or teams, firms) randomly assigned to arms, each doing the task once"
           },
           {
             "value": "randomized_within",
-            "label": "randomized, within subjects"
+            "label": "randomized, within subjects",
+            "help": "the same people do the task in several arms, in a randomized order or on randomized items"
           },
           {
             "value": "pre_post_single_group",
-            "label": "pre/post, one group"
+            "label": "pre/post, one group",
+            "help": "one group measured before and after getting the AI, no untreated comparison group"
           },
           {
             "value": "staggered_rollout_did",
-            "label": "staggered rollout / difference-in-differences"
+            "label": "staggered rollout / difference-in-differences",
+            "help": "units get the AI at different times and the comparison is treated versus not-yet-treated"
           },
           {
             "value": "natural_experiment",
-            "label": "natural experiment"
+            "label": "natural experiment",
+            "help": "access set by an event outside the study (a ban, an outage, a release date) and compared across it"
           },
           {
             "value": "regression_discontinuity",
-            "label": "regression discontinuity"
+            "label": "regression discontinuity",
+            "help": "access depends on a threshold and the comparison is made at it"
           },
           {
             "value": "instrumental_variable",
-            "label": "instrumental variable"
+            "label": "instrumental variable",
+            "help": "use is instrumented by something that shifts it without affecting the outcome otherwise"
           },
           {
             "value": "observational_comparison",
-            "label": "observational comparison"
+            "label": "observational comparison",
+            "help": "users compared with non-users without an assignment mechanism, with or without controls"
           },
           {
             "value": "none",
-            "label": "none"
+            "label": "none",
+            "help": "no with-versus-without-AI comparison in the paper"
           },
           {
             "value": "other",
-            "label": "other"
+            "label": "other",
+            "help": "none of the categories fits: give the paper's own term in `proposed`"
           }
         ],
         "allow_other": true,
@@ -125,15 +142,18 @@
         "options": [
           {
             "value": "within_person",
-            "label": "within person"
+            "label": "within person",
+            "help": "one person gets to do the same task with and without AI"
           },
           {
             "value": "across_person",
-            "label": "across person"
+            "label": "across person",
+            "help": "two different samples one gets AI one doesn't"
           },
           {
             "value": "not_applicable",
-            "label": "not applicable"
+            "label": "not applicable",
+            "help": "no with-versus-without-AI comparison"
           }
         ],
         "evidence": "value",
@@ -167,7 +187,8 @@
           },
           {
             "value": "other",
-            "label": "other"
+            "label": "other",
+            "help": "none of the categories fits: give the paper's own term in `proposed`"
           }
         ],
         "allow_other": true,
@@ -198,27 +219,33 @@
           },
           {
             "value": "public_admin_data",
-            "label": "public admin data"
+            "label": "public admin data",
+            "help": "e.g. Statistics Denmark"
           },
           {
             "value": "private_admin_data",
-            "label": "private admin data"
+            "label": "private admin data",
+            "help": "e.g. ADP payroll data"
           },
           {
             "value": "ai_usage_data",
-            "label": "AI usage data"
+            "label": "AI usage data",
+            "help": "e.g. Anthropic economic index, Google ATLAS"
           },
           {
             "value": "online_cvs",
-            "label": "online CVs"
+            "label": "online CVs",
+            "help": "e.g. Revelio, LinkedIn"
           },
           {
             "value": "online_platform_data",
-            "label": "online platform data"
+            "label": "online platform data",
+            "help": "e.g. Github"
           },
           {
             "value": "online_freelancing_data",
-            "label": "online freelancing data"
+            "label": "online freelancing data",
+            "help": "e.g. Upwork, Fiverrr, MTurk"
           }
         ],
         "allow_other": true,
@@ -263,7 +290,8 @@
           },
           {
             "value": "not_stated",
-            "label": "not stated"
+            "label": "not stated",
+            "help": "the paper does not say"
           }
         ],
         "evidence": "value",
@@ -285,7 +313,8 @@
           },
           {
             "value": "not_stated",
-            "label": "not stated"
+            "label": "not stated",
+            "help": "the paper does not say"
           }
         ],
         "evidence": "value",
@@ -307,7 +336,8 @@
           },
           {
             "value": "not_stated",
-            "label": "not stated"
+            "label": "not stated",
+            "help": "the paper does not say"
           }
         ],
         "evidence": "none"
@@ -320,19 +350,23 @@
         "options": [
           {
             "value": "inequality",
-            "label": "inequality"
+            "label": "inequality",
+            "help": "Findings are about inequality effects of AI."
           },
           {
             "value": "productivity",
-            "label": "productivity"
+            "label": "productivity",
+            "help": "Findings are about productivity effects of AI."
           },
           {
             "value": "substitute_complement",
-            "label": "substitute_complement"
+            "label": "substitute_complement",
+            "help": "Findings relate to the substitutions of humans by AI and/or to AI and humans complementing each other."
           },
           {
             "value": "entry_level",
-            "label": "entry_level"
+            "label": "entry_level",
+            "help": "Findings speak to the debate on AI affecting entry-level jobs."
           }
         ],
         "allow_other": true,
@@ -346,11 +380,13 @@
         "options": [
           {
             "value": "demand",
-            "label": "demand"
+            "label": "demand",
+            "help": "employer perspective"
           },
           {
             "value": "supply",
-            "label": "supply"
+            "label": "supply",
+            "help": "worker perspective"
           }
         ],
         "evidence": "value"
@@ -491,75 +527,93 @@
         "options": [
           {
             "value": "writing",
-            "label": "Writing"
+            "label": "Writing",
+            "help": "Producing new prose text from scratch. E.g., drafting a cover letter, press release or essay."
           },
           {
             "value": "editing_feedback",
-            "label": "Editing & Feedback"
+            "label": "Editing & Feedback",
+            "help": "Improving existing text or work, or giving written feedback on it. E.g., revising a draft for clarity, giving peer feedback on an essay."
           },
           {
             "value": "summarizing_synthesis",
-            "label": "Summarizing & synthesis"
+            "label": "Summarizing & synthesis",
+            "help": "Condensing or integrating given source material into a shorter account that stays faithful to the sources. E.g., summarizing a report, synthesizing findings from several papers."
           },
           {
             "value": "translation",
-            "label": "Translation"
+            "label": "Translation",
+            "help": "Translating from one language into another while preserving the meaning."
           },
           {
             "value": "programming",
-            "label": "Programming"
+            "label": "Programming",
+            "help": "Writing, modifying, debugging or testing code."
           },
           {
             "value": "data_analysis",
-            "label": "Data analysis"
+            "label": "Data analysis",
+            "help": "Processing and analyzing quantitative data to produce results, models or insights. E.g., running a regression, building a spreadsheet model."
           },
           {
             "value": "information_search",
-            "label": "Information search"
+            "label": "Information search",
+            "help": "Finding information from external sources to answer questions. E.g.,searching the web."
           },
           {
             "value": "problem_solving_reasoning",
-            "label": "Problem solving & reasoning"
+            "label": "Problem solving & reasoning",
+            "help": "Solving problems through reasoning. E.g., math problems, logic puzzles, exam questions."
           },
           {
             "value": "classification_detection",
-            "label": "Classification & detection"
+            "label": "Classification & detection",
+            "help": "Assigning items to predefined categories. E.g., labelling X-rays as normal/abnormal, flagging fake news."
           },
           {
             "value": "evaluation_selection",
-            "label": "Evaluation & selection"
+            "label": "Evaluation & selection",
+            "help": "Judging the quality of items or choosing among options, where no predefined category scheme exists. E.g., screening CVs, grading essays, picking an investment."
           },
           {
             "value": "forecasting",
-            "label": "Forecasting"
+            "label": "Forecasting",
+            "help": "Predicting future outcomes or unknown quantities. E.g., predicting recidivism, forecasting sales."
           },
           {
             "value": "ideation",
-            "label": "Ideation"
+            "label": "Ideation",
+            "help": "Generating new ideas or concepts. E.g., brainstorming product or business ideas."
           },
           {
             "value": "visual_design",
-            "label": "Visual design"
+            "label": "Visual design",
+            "help": "Creating visual artifacts. E.g., illustrations, UI mockups, slides."
           },
           {
             "value": "advising_recommending",
-            "label": "Advising & recommending"
+            "label": "Advising & recommending",
+            "help": "Producing a recommendation tailored to a specific person's or organization's situation. E.g., a treatment plan, legal advice, a consulting recommendation."
           },
           {
             "value": "customer_interaction",
-            "label": "Customer interaction"
+            "label": "Customer interaction",
+            "help": "Real-time, conversational service with clients or customers. E.g., support chats."
           },
           {
             "value": "planning_scheduling",
-            "label": "Planning & scheduling"
+            "label": "Planning & scheduling",
+            "help": "Producing a plan, schedule or allocation of resources over time. E.g., a project plan, event itinerary, shift schedule."
           },
           {
             "value": "persuasion_negotiation",
-            "label": "Persuasion & negotiation"
+            "label": "Persuasion & negotiation",
+            "help": "Producing messages or bargaining behavior aimed at changing another party's beliefs, decisions or terms. E.g., writing a convincing message, negotiating a deal."
           },
           {
             "value": "physical_manual_tasks",
-            "label": "Physical & manual tasks"
+            "label": "Physical & manual tasks",
+            "help": "catch all for tasks where the core activity is bodily work or handling physical objects, materials or equipment. E.g., assembling components, operating machinery, providing hands-on patient care."
           },
           {
             "value": "other",
@@ -670,7 +724,8 @@
           },
           {
             "value": "not_applicable",
-            "label": "Not applicable"
+            "label": "Not applicable",
+            "help": "Anything not fitting above."
           }
         ],
         "evidence": "value",
@@ -692,11 +747,13 @@
         "options": [
           {
             "value": "closed",
-            "label": "Closed"
+            "label": "Closed",
+            "help": "scored by accuracy against a unambiguous solution"
           },
           {
             "value": "open_ended",
-            "label": "open-ended"
+            "label": "open-ended",
+            "help": "quality-rated"
           }
         ],
         "evidence": "value",
@@ -710,15 +767,18 @@
         "options": [
           {
             "value": "remote",
-            "label": "remote - disembodied"
+            "label": "remote - disembodied",
+            "help": "task can be done with no need for physical presence, e.g. remotely via a computer (or phone)"
           },
           {
             "value": "co_present",
-            "label": "Co-present"
+            "label": "Co-present",
+            "help": "The task requires physical presence, mainly because it involves face-to-face interaction with people, but not manual work. E.g., teaching a class, conducting a patient consultation, in-store sales."
           },
           {
             "value": "physical",
-            "label": "Physical"
+            "label": "Physical",
+            "help": "The task requires bodily work or the handling of physical objects, materials or equipment."
           }
         ],
         "evidence": "value",
@@ -733,38 +793,6 @@
         "confidence": "task"
       },
       {
-        "name": "knowledge_education",
-        "type": "text",
-        "label": "Knowledge & education (evidence)",
-        "help": "what a person had to already know to do this at all: domain and level, scaffolding provided, what they still had to bring. Describe; do not score",
-        "evidence": "value",
-        "confidence": "complexity"
-      },
-      {
-        "name": "goal_path_specification",
-        "type": "text",
-        "label": "Goal & path (evidence)",
-        "help": "how a solver would work out how to proceed: route obvious or discovered, one right answer or many, could one commit to a wrong route and fail; the objective and the done-state. Describe; do not score",
-        "evidence": "value",
-        "confidence": "complexity"
-      },
-      {
-        "name": "interdependence",
-        "type": "text",
-        "label": "Interdependence (evidence)",
-        "help": "the internal structure of the work: parts of different kinds or one repeated unit; feedback while working; would an early mistake surface during the work or only at the end. Describe; do not score",
-        "evidence": "value",
-        "confidence": "complexity"
-      },
-      {
-        "name": "resources_context",
-        "type": "text",
-        "label": "Resources & context (evidence)",
-        "help": "what a participant had to have or find beyond the instructions: documents, a codebase, data, tools, the internet, firm- or study-specific knowledge; handed over or to be supplied. Do not count the AI tool. Describe; do not score",
-        "evidence": "value",
-        "confidence": "complexity"
-      },
-      {
         "name": "task_notes",
         "type": "text",
         "label": "Task notes",
@@ -775,7 +803,7 @@
         "name": "k_score",
         "type": "enum",
         "label": "Knowledge & education: complex?",
-        "help": "scored by the coder from the four descriptive fields with the rubric; left empty by the model. Left empty by the model: score blind from the four descriptions with the rubric",
+        "help": "scored by the coder from the paper with the rubric, marking the sentences relied on; left empty by the model. Left empty by the model: score blind from the four descriptions with the rubric",
         "options": [
           {
             "value": "yes",
@@ -877,39 +905,48 @@
             "options": [
               {
                 "value": "no_ai_concurrent",
-                "label": "no AI, concurrent group"
+                "label": "no AI, concurrent group",
+                "help": "a concurrent group or condition doing the task without the AI, drawn from the same pool (randomized or assigned; design_type says which)"
               },
               {
                 "value": "no_ai_prior",
-                "label": "no AI, the same units before"
+                "label": "no AI, the same units before",
+                "help": "the same people or units before access: a pre-period, an own baseline, the not-yet-treated state of a rollout"
               },
               {
                 "value": "placebo_tool",
-                "label": "another, non-AI tool"
+                "label": "another, non-AI tool",
+                "help": "the comparison condition got a non-AI aid instead: a search engine, documentation, templates, a checklist, non-generative software"
               },
               {
                 "value": "other_ai",
-                "label": "another AI"
+                "label": "another AI",
+                "help": "a different AI system or configuration is the comparison (an older model, no retrieval, a different prompt or interface, non-agentic); every arm uses AI"
               },
               {
                 "value": "expert_benchmark",
-                "label": "expert benchmark"
+                "label": "expert benchmark",
+                "help": "unassisted experts or incumbents whose performance is the reference for AI-assisted others: a different population, not an assigned condition"
               },
               {
                 "value": "ai_alone",
-                "label": "the AI alone"
+                "label": "the AI alone",
+                "help": "the AI's own output with no human; recorded only when the paper's contrast is against it, with n_arm null"
               },
               {
                 "value": "external_norm",
-                "label": "external norm"
+                "label": "external norm",
+                "help": "a published norm, a historical rate or a market benchmark; no participants"
               },
               {
                 "value": "none",
-                "label": "none"
+                "label": "none",
+                "help": "no comparison: a single arm, descriptive"
               },
               {
                 "value": "other",
-                "label": "other"
+                "label": "other",
+                "help": "none of the categories fits: give the paper's own term in `proposed`"
               }
             ],
             "allow_other": true,
@@ -932,27 +969,33 @@
             "options": [
               {
                 "value": "students",
-                "label": "students"
+                "label": "students",
+                "help": "university or school students"
               },
               {
                 "value": "crowdworkers_online_panel",
-                "label": "crowdworkers/online panel"
+                "label": "crowdworkers/online panel",
+                "help": "Prolific, MTurk, similar platforms"
               },
               {
                 "value": "general_population",
-                "label": "general population"
+                "label": "general population",
+                "help": "Representative or convenience samples of the public or sub-population"
               },
               {
                 "value": "professionals_in_domain",
-                "label": "Professionals, in-domain"
+                "label": "Professionals, in-domain",
+                "help": "People working in the occupation the task comes from such as consultants on consulting tasks, radiologists on X-ray"
               },
               {
                 "value": "professionals_out_of_domain",
-                "label": "Professionals, out-of-domain"
+                "label": "Professionals, out-of-domain",
+                "help": "Professionals doing a task outside their field"
               },
               {
                 "value": "recipients",
-                "label": "recipients of the work"
+                "label": "recipients of the work",
+                "help": "the people the work is for, when the outcomes are measured on them: patients counselled, customers served, students taught (a reversed design, see the rules)"
               },
               {
                 "value": "other",
@@ -971,19 +1014,23 @@
             "options": [
               {
                 "value": "novice",
-                "label": "Novice"
+                "label": "Novice",
+                "help": "No training or experience in the task domain."
               },
               {
                 "value": "intermediate",
-                "label": "Intermediate"
+                "label": "Intermediate",
+                "help": "Some training, such as students in the field or junior staff."
               },
               {
                 "value": "expert",
-                "label": "Expert"
+                "label": "Expert",
+                "help": "Trained and experienced professionals."
               },
               {
                 "value": "mixed",
-                "label": "Mixed"
+                "label": "Mixed",
+                "help": "Different levels mixed together."
               },
               {
                 "value": "not_applicable",
@@ -1001,15 +1048,18 @@
             "options": [
               {
                 "value": "population_wide",
-                "label": "Population-wide"
+                "label": "Population-wide",
+                "help": "e.g. register data in Denmark"
               },
               {
                 "value": "representative_sample",
-                "label": "representative sample"
+                "label": "representative sample",
+                "help": "e.g. household or firm survey"
               },
               {
                 "value": "non_representative_sample",
-                "label": "non-representative sample"
+                "label": "non-representative sample",
+                "help": "e.g. small experiment"
               }
             ],
             "evidence": "value",
@@ -1062,27 +1112,33 @@
             "options": [
               {
                 "value": "open_ended_assistance",
-                "label": "Open-ended assistance"
+                "label": "Open-ended assistance",
+                "help": "The human has open-ended access and uses it however they like"
               },
               {
                 "value": "ai_review",
-                "label": "AI review"
+                "label": "AI review",
+                "help": "The human produces the work and AI provides feedback."
               },
               {
                 "value": "ai_advice",
-                "label": "AI advice"
+                "label": "AI advice",
+                "help": "AI gives a recommendation like a prediction or a label but human makes decision. E.g. radiology image classification or algorithmic hiring"
               },
               {
                 "value": "human_review",
-                "label": "Human review"
+                "label": "Human review",
+                "help": "AI produces the work and the human reviews it."
               },
               {
                 "value": "ai_only",
-                "label": "AI-only"
+                "label": "AI-only",
+                "help": "Full delegation with human limited to prompting, guiding and giving feedback."
               },
               {
                 "value": "none",
-                "label": "none"
+                "label": "none",
+                "help": "the arm did not use AI (a no-AI reference arm)"
               },
               {
                 "value": "other",
@@ -1109,7 +1165,8 @@
             "options": [
               {
                 "value": "exposure",
-                "label": "exposure"
+                "label": "exposure",
+                "help": "exposure index like Eloundu et al."
               },
               {
                 "value": "adoption",
@@ -1117,11 +1174,13 @@
               },
               {
                 "value": "observed_usage",
-                "label": "observed usage"
+                "label": "observed usage",
+                "help": "e.g. though usage data logs"
               },
               {
                 "value": "experimental_access",
-                "label": "experimental access"
+                "label": "experimental access",
+                "help": "the study assigns or provides the AI tool (experiments)"
               }
             ],
             "evidence": "value",
@@ -1172,23 +1231,28 @@
             "options": [
               {
                 "value": "performance",
-                "label": "work performance"
+                "label": "work performance",
+                "help": "the work produced or the task performed, measured by graders, instruments, timers, counts or an answer key: time, output volume, quality, accuracy, errors, completion, creativity or novelty rated by others"
               },
               {
                 "value": "behaviour",
-                "label": "behaviour"
+                "label": "behaviour",
+                "help": "what people did, observed: use or adoption of the AI, reliance on or acceptance of its suggestions, take-up of the assigned condition, time allocation across tasks, effort, help-seeking, collaboration"
               },
               {
                 "value": "subjective",
-                "label": "subjective report"
+                "label": "subjective report",
+                "help": "what people reported about themselves or the work: satisfaction, enjoyment, well-being, stress, perceived agency or autonomy, trust, confidence, self-assessed performance, beliefs, attitudes, intentions"
               },
               {
                 "value": "learning",
-                "label": "learning"
+                "label": "learning",
+                "help": "skill or knowledge measured afterwards without the AI: post-tests, retention tests, unaided performance after working with the tool"
               },
               {
                 "value": "labour_market",
-                "label": "labour market"
+                "label": "labour market",
+                "help": "employment status, retention or attrition, earnings, hours, promotion, hiring"
               }
             ],
             "evidence": "row",
@@ -1202,15 +1266,18 @@
             "options": [
               {
                 "value": "productivity_time",
-                "label": "productivity_effect time"
+                "label": "productivity_effect time",
+                "help": "Time gain vs a no-AI control, at task or worker level"
               },
               {
                 "value": "productivity_volume",
-                "label": "productivity_effect volume"
+                "label": "productivity_effect volume",
+                "help": "Output volume gain vs a no-AI control, at task or worker level"
               },
               {
                 "value": "productivity_quality",
-                "label": "productivity_effect quality"
+                "label": "productivity_effect quality",
+                "help": "Quality gain vs a no-AI control, at task or worker level"
               },
               {
                 "value": "employment_hiring",
@@ -1226,31 +1293,38 @@
               },
               {
                 "value": "skill_split",
-                "label": "skill_split"
+                "label": "skill_split",
+                "help": "Lower- vs higher-skill effect"
               },
               {
                 "value": "task_shift",
-                "label": "task_shift"
+                "label": "task_shift",
+                "help": "Change in share/volume of a kind of work"
               },
               {
                 "value": "output_diversity",
-                "label": "output_diversity"
+                "label": "output_diversity",
+                "help": "Collective output diversity across people or items"
               },
               {
                 "value": "performance_dispersion",
-                "label": "performance dispersion"
+                "label": "performance dispersion",
+                "help": "dispersion or inequality of performance across people"
               },
               {
                 "value": "adoption_usage",
-                "label": "adoption or usage"
+                "label": "adoption or usage",
+                "help": "adoption or usage of AI as the outcome"
               },
               {
                 "value": "secondary_outcome",
-                "label": "secondary outcome"
+                "label": "secondary outcome",
+                "help": "well-being, attitudes, beliefs, trust"
               },
               {
                 "value": "other",
-                "label": "other"
+                "label": "other",
+                "help": "A result fitting none of the rest"
               }
             ],
             "allow_other": true,
@@ -1286,43 +1360,53 @@
             "options": [
               {
                 "value": "ai_vs_no_ai",
-                "label": "AI vs no AI"
+                "label": "AI vs no AI",
+                "help": "an AI arm against a no-AI reference arm (concurrent or placebo tool)"
               },
               {
                 "value": "pre_vs_post",
-                "label": "post vs pre"
+                "label": "post vs pre",
+                "help": "the same units after getting the AI against before"
               },
               {
                 "value": "ai_vs_ai",
-                "label": "AI vs AI"
+                "label": "AI vs AI",
+                "help": "two AI arms against each other (two tools, two models)"
               },
               {
                 "value": "ai_variant",
-                "label": "AI variant"
+                "label": "AI variant",
+                "help": "an AI arm against the same AI with a feature, prompt or interface changed"
               },
               {
                 "value": "dose",
-                "label": "dose"
+                "label": "dose",
+                "help": "more versus less use or access to the same AI"
               },
               {
                 "value": "vs_benchmark",
-                "label": "vs benchmark"
+                "label": "vs benchmark",
+                "help": "an arm against a benchmark that is not a condition of the study: unassisted experts, a published norm"
               },
               {
                 "value": "human_ai_vs_ai",
-                "label": "human+AI vs AI alone"
+                "label": "human+AI vs AI alone",
+                "help": "people using the AI against the AI's own output with no human"
               },
               {
                 "value": "interaction",
-                "label": "interaction"
+                "label": "interaction",
+                "help": "the difference between two subgroups' AI effects"
               },
               {
                 "value": "association",
-                "label": "association"
+                "label": "association",
+                "help": "users against non-users without assignment"
               },
               {
                 "value": "other",
-                "label": "other"
+                "label": "other",
+                "help": "none of the categories fits: give the paper's own term in `proposed`"
               }
             ],
             "allow_other": true,
@@ -1336,19 +1420,23 @@
             "options": [
               {
                 "value": "itt",
-                "label": "intent to treat"
+                "label": "intent to treat",
+                "help": "by assigned condition, whether or not the tool was used"
               },
               {
                 "value": "tot",
-                "label": "treatment on the treated"
+                "label": "treatment on the treated",
+                "help": "the effect for those who used the tool, with assignment as the instrument (LATE, TOT)"
               },
               {
                 "value": "per_protocol",
-                "label": "per protocol"
+                "label": "per protocol",
+                "help": "users or compliers only, by actual use, without instrumenting"
               },
               {
                 "value": "not_applicable",
-                "label": "not applicable"
+                "label": "not applicable",
+                "help": "no assignment: an observational association or a descriptive comparison"
               }
             ],
             "evidence": "none"
@@ -1376,15 +1464,18 @@
             "options": [
               {
                 "value": "worker",
-                "label": "the worker"
+                "label": "the worker",
+                "help": "the person doing the task: their time, throughput, errors, use of the tool, self-reports"
               },
               {
                 "value": "output",
-                "label": "the output"
+                "label": "the output",
+                "help": "the work product, graded by others or against a key"
               },
               {
                 "value": "recipient",
-                "label": "the recipient"
+                "label": "the recipient",
+                "help": "the person the work is for: a patient's comprehension of a consultation, a customer's satisfaction with the service"
               }
             ],
             "evidence": "row",
@@ -1673,10 +1764,6 @@
         "id": "complexity",
         "label": "Complexity",
         "fields": [
-          "knowledge_education",
-          "goal_path_specification",
-          "interdependence",
-          "resources_context",
           "k_score",
           "g_score",
           "i_score",

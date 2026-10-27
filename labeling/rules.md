@@ -84,10 +84,12 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
 - **`iwa`** lists up to three O*NET intermediate work activities, most central first, chosen
   from the list given; an id outside the list is rejected in code. Choose from the activity
   the output demands, as for the task label.
-- **The four complexity fields** describe; they never score. Write what a person had to
-  know, how a solver would find the route, how the parts of the work hang together and what
-  feedback came during the work, and what had to be found or brought beyond the
-  instructions. The scores are given later, blind, from these descriptions.
+- **The four complexity fields** (model only; not shown to coders) describe; they never
+  score. Write what a person had to know, how a solver would find the route, how the parts
+  of the work hang together and what feedback came during the work, and what had to be
+  found or brought beyond the instructions. The model's scores are given later, blind, from
+  these descriptions; a coder scores the four dimensions from the paper with the rubric and
+  marks the sentences each score rests on.
 
 ## Arms
 

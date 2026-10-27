@@ -66,7 +66,8 @@ def _field(v):
         opts = v["options"]
         if v["open"] and v["type"] == "multi":
             opts = [o for o in opts if o["code"] != "other"]       # the free term typed by the coder IS the other
-        f["options"] = [{"value": o["code"], "label": o["label"]} for o in opts]
+        f["options"] = [{"value": o["code"], "label": o["label"], **({"help": " ".join(o["definition"].split())} if o.get("definition") else {})}
+                        for o in opts]                                  # the definition shows as a tooltip
         if v["open"]:
             f["allow_other"] = True
     if v["columns"]:
@@ -113,13 +114,14 @@ def review_stages():
 
 
 def build_spec():
-    paper = [_field(v) for v in T.by_level("study")]
-    task = [_field(v) for v in T.by_level("task")]
-    arms = [_field(v) for v in T.by_level("arm")]
-    results = [_field(v) for v in T.by_level("result")]
+    shown = lambda lvl: [v for v in T.by_level(lvl) if not v.get("hidden")]     # hidden: the model fills it, the coder never sees it
+    paper = [_field(v) for v in shown("study")]
+    task = [_field(v) for v in shown("task")]
+    arms = [_field(v) for v in shown("arm")]
+    results = [_field(v) for v in shown("result")]
     groups = [{"id": g, "label": g.capitalize(), "scope": GROUP_SCOPE[g], "help": GROUP_HELP[g]} for g in GROUP_HELP]
-    task_fields = [v["field"] for v in T.by_level("task")]
-    complexity_fields = [f for f, _, _ in T.COMPLEXITY] + [f for f, _ in T.SCORE]
+    task_fields = [v["field"] for v in T.by_level("task") if not v.get("hidden")]
+    complexity_fields = [f for f, _ in T.SCORE]
     return {
         "format": 2, "id": PRESET_ID, "version": PRESET_VERSION,
         "meta": {
@@ -322,6 +324,8 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
         at = f"tasks[{i}]"
         out = {}
         for v in T.by_level("task"):
+            if v.get("hidden"):
+                continue
             if v["filled"] in ("human", "code"):
                 out[v["field"]] = None
                 continue
@@ -329,8 +333,8 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
             out[v["field"]] = _other(cell, v)
             if v["ev"] == "value":
                 ev_cell(cell, f"{at}.{v['field']}")
-        d = t.get("knowledge_education")                                       # the entry's own evidence: the
-        if isinstance(d, dict):                                                 # first complexity description's items
+        d = t.get("knowledge_education")                                       # the entry's own evidence: the items of
+        if isinstance(d, dict):                                                 # the first (hidden) complexity description
             ev_items(d.get("items"), at, fallback=d)
         out["confidence"] = _conf(t)
         _with_runs(out, t, "task_notes")
