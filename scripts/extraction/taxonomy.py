@@ -493,30 +493,31 @@ STAGES = [
     {"id": "concepts", "label": "Study concepts", "level": "study",
      "fields": ["focus_topic", "focus_dimension"],
      "help": "Code what the findings speak to: the focus topics and the perspective they take (demand, supply)."},
-    {"id": "tasks", "label": "Tasks", "level": "task",
+    {"id": "tasks", "label": "Tasks and samples", "level": "task",
      "fields": ["task_id", "task_name", "task_label", "soc_major_group", "iwa", "task_structure", "task_embodiment",
                 "graded_how", "k_score", "g_score", "i_score", "r_score", "task_notes"],
-     "auto_id": {"field": "task_id", "next": "T{n}"},
-     "help": "Establish the tasks: one per distinct piece of work done by a distinct sample (the same work given "
-             "to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work "
-             "scored on several measures is one task). Create a task for each and code its name, category, "
-             "occupation and work activities, its structure and embodiment, how the output was graded, and score "
-             "the four complexity dimensions with the rubric, marking in the paper the sentences the scores rest on."},
-    {"id": "arms", "label": "Samples and arms", "level": "arm",
-     "fields": ["arm_id", "arm_label", "is_baseline", "control_type", "sample_population", "sample_population_type",
-                "sample_expertise", "sample_representativeness", "countries", "n_arm", "arm_description", "arm_notes"],
-     "auto_id": {"field": "arm_id", "first": "C", "next": "T{n}"},
+     # the arms under each task: the sentences that establish a task say who did it, and a task is
+     # distinct work by a distinct sample, so the task and its samples are coded together
+     "child_level": "arm",
+     "child_fields": ["arm_id", "arm_label", "is_baseline", "control_type", "sample_population", "sample_population_type",
+                      "sample_expertise", "sample_representativeness", "countries", "n_arm", "arm_description", "arm_notes"],
+     "auto_id": [{"field": "task_id", "next": "T{n}"}, {"field": "arm_id", "first": "C", "next": "T{n}"}],
      "copy_from_sibling": {"when": "is_baseline",
                            "fields": ["sample_population", "sample_population_type", "sample_expertise",
                                       "sample_representativeness", "countries"]},
-     "help": "For each task, split the sample into its arms: one reference arm (is_baseline), the arm the others "
-             "are compared with, and one treatment arm per AI condition, in the paper's order. Say what the "
-             "reference arm is with control_type. Code each arm's sample: who the people are, their population "
-             "type, expertise and representativeness, their countries and how many did the task in this arm. In a "
-             "randomized split these are the same for every arm (copy them from the reference arm); in a comparison "
-             "across populations (unassisted experts against assisted novices, adopters against non-adopters, two "
-             "firms) each arm describes its own. Describe what the arm got. When the paper's tasks share their arms, "
-             "copy the arms from the first task to the others."},
+     "help": "Establish the tasks and, under each, its arms. A task is one distinct piece of work done by a distinct "
+             "sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two "
+             "tasks; one piece of work scored on several measures is one task). Create a task for each and code its "
+             "name, category, occupation and work activities, its structure and embodiment, how the output was "
+             "graded, and score the four complexity dimensions with the rubric, marking in the paper the sentences "
+             "the scores rest on. Then split the task's sample into its arms: one reference arm (is_baseline), the "
+             "arm the others are compared with, and one treatment arm per AI condition, in the paper's order. Say "
+             "what the reference arm is with control_type. Code each arm's sample: who the people are, their "
+             "population type, expertise and representativeness, their countries and how many did the task in this "
+             "arm. In a randomized split these are the same for every arm (copy them from the reference arm); in a "
+             "comparison across populations (unassisted experts against assisted novices, adopters against "
+             "non-adopters, two firms) each arm describes its own. Describe what the arm got. When the paper's tasks "
+             "share their arms, copy the arms from the first task to the others."},
     {"id": "ai", "label": "AI as treatment", "level": "arm",
      "fields": ["ai_model", "ai_role", "is_agentic", "ai_measure"],
      "help": "For each treatment arm, code the AI: the exact system with its version and access route, the role it "
@@ -546,20 +547,29 @@ STAGES = [
              "every statement with a number should rest on a row. Write in study_notes what a later reader must "
              "know about the paper as a whole; then verify or flag each task."},
 ]
-STAGE_LETTERS = "abcdefg"
+STAGE_LETTERS = "abcdef"
+
+
+def stage_parts(st):
+    """The (level, fields) pairs a stage names: its own level and, on a stage that also carries
+    the rows of a lower level under each of its units (the arms under each task), that level."""
+    parts = [(st["level"], st["fields"])]
+    if st.get("child_fields"):
+        parts.append((st["child_level"], st["child_fields"]))
+    return parts
 
 
 def stage_of(field):
     """The stage a field belongs to, or None (the items table belongs to none)."""
     for st in STAGES:
-        if field in st["fields"]:
+        if any(field in fs for _, fs in stage_parts(st)):
             return st
     return None
 
 
 def by_stage(stage_id):
     st = next(s for s in STAGES if s["id"] == stage_id)
-    return [field(f, st["level"]) for f in st["fields"]]
+    return [field(f, lv) for lv, fs in stage_parts(st) for f in fs]
 
 
 def check_stages():
@@ -569,18 +579,21 @@ def check_stages():
     names = {(v["level"], v["field"]) for v in VARIABLES}
     seen = {}
     for st in STAGES:
-        for f in st["fields"]:
-            if (st["level"], f) not in names:
-                bad.append(f"stage {st['id']}: {f!r} is not a {st['level']} variable")
-            if f in seen:
-                bad.append(f"{f!r} is in stages {seen[f]} and {st['id']}")
-            seen[f] = st["id"]
+        for lv, fs in stage_parts(st):
+            for f in fs:
+                if (lv, f) not in names:
+                    bad.append(f"stage {st['id']}: {f!r} is not a {lv} variable")
+                if f in seen:
+                    bad.append(f"{f!r} is in stages {seen[f]} and {st['id']}")
+                seen[f] = st["id"]
+        rows = set(st.get("child_fields") or st["fields"])            # the fields of the stage's rows
         cfs = st.get("copy_from_sibling")
-        if cfs and (cfs["when"] not in st["fields"] or any(f not in st["fields"] for f in cfs["fields"])):
-            bad.append(f"stage {st['id']}: copy_from_sibling names fields outside the stage")
-        aid = st.get("auto_id")
-        if aid and (aid["field"] not in st["fields"] or "{n}" not in aid["next"]):
-            bad.append(f"stage {st['id']}: auto_id must name a field of the stage and a pattern with {{n}}")
+        if cfs and (cfs["when"] not in rows or any(f not in rows for f in cfs["fields"])):
+            bad.append(f"stage {st['id']}: copy_from_sibling names fields outside the stage's rows")
+        aids = st.get("auto_id") or []
+        for aid in (aids if isinstance(aids, list) else [aids]):
+            if aid["field"] not in set(st["fields"]) | set(st.get("child_fields") or []) or "{n}" not in aid["next"]:
+                bad.append(f"stage {st['id']}: auto_id must name a field of the stage and a pattern with {{n}}")
     for v in VARIABLES:
         if v["field"] not in seen and v["field"] != "evidence_items" and not v.get("hidden"):
             bad.append(f"{v['field']!r} ({v['level']}) is in no stage")

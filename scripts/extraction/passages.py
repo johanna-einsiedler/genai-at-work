@@ -111,14 +111,17 @@ def questions_text():
     so the items are tagged to the fields of the stage they serve."""
     lines = []
     for letter, st in zip(T.STAGE_LETTERS, T.STAGES):
-        fields = [T.field(f, st["level"]) for f in st["fields"]]
-        fields = [v for v in fields if v["filled"] == "model"]
-        if not fields:
+        parts = [(lv, [v for v in (T.field(f, lv) for f in fs) if v["filled"] == "model"]) for lv, fs in T.stage_parts(st)]
+        if not any(vs for _, vs in parts):
             continue
-        lines.append(f"\n### {letter}. {st['label']} — {T.LEVEL_TITLE[st['level']]}")
+        lines.append(f"\n### {letter}. {st['label']} — {T.LEVEL_TITLE[st['level']]}"
+                     + (f", then {T.LEVEL_TITLE[st['child_level']]} under each" if st.get("child_fields") else ""))
         lines.append(" ".join(st["help"].split()))
-        for v in fields:
-            lines.append(f"- `{v['field']}`: {v['help'][:160]}")
+        for lv, vs in parts:
+            if lv != st["level"] and vs:
+                lines.append(f"Per {lv}:")
+            for v in vs:
+                lines.append(f"- `{v['field']}`: {v['help'][:160]}")
     return "## The record to fill (machine names for `bears_on`, by stage)\n" + "\n".join(lines) + "\n\n## Variable groups\n" + \
         "\n".join(f"- `{g}`: {d}" for g, d in GROUPS) + "\n"
 

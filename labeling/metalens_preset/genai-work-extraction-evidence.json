@@ -1815,7 +1815,7 @@
         },
         {
           "id": "tasks",
-          "label": "Tasks",
+          "label": "Tasks and samples",
           "fields": [
             "task_id",
             "task_name",
@@ -1831,14 +1831,6 @@
             "r_score",
             "task_notes"
           ],
-          "auto_id": {
-            "field": "task_id",
-            "next": "T{n}"
-          }
-        },
-        {
-          "id": "arms",
-          "label": "Samples and arms",
           "child": "arms",
           "child_fields": [
             "arm_id",
@@ -1854,11 +1846,17 @@
             "arm_description",
             "arm_notes"
           ],
-          "auto_id": {
-            "field": "arm_id",
-            "first": "C",
-            "next": "T{n}"
-          },
+          "auto_id": [
+            {
+              "field": "task_id",
+              "next": "T{n}"
+            },
+            {
+              "field": "arm_id",
+              "first": "C",
+              "next": "T{n}"
+            }
+          ],
           "copy_from_sibling": {
             "when": "is_baseline",
             "fields": [

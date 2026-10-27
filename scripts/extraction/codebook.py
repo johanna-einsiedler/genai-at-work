@@ -94,13 +94,17 @@ def stages_md():
     """The stages the record is built in, each with its instruction and its fields: the coder's
     panels, the model's order and this text are one list (taxonomy.STAGES)."""
     out = ["## Stages\n",
-           "The record is built in seven stages, in the order a paper is read. Each stage names the fields of one "
-           "level and opens with its instruction; the reader's items that bear on the stage's fields are its "
-           "evidence. The model fills the record in this order; a coder works through the stages in Metalens.\n"]
+           "The record is built in six stages, in the order a paper is read. Each stage names the fields of one "
+           "level (the tasks stage also the arms under each task) and opens with its instruction; the reader's "
+           "items that bear on the stage's fields are its evidence. The model fills the record in this order; a "
+           "coder works through the stages in Metalens.\n"]
     for letter, st in zip(T.STAGE_LETTERS, T.STAGES):
-        out.append(f"### {letter}. {st['label']} ({st['level']})\n")
+        kid = st.get("child_fields")
+        out.append(f"### {letter}. {st['label']} ({st['level']}{', then ' + st['child_level'] + 's under each' if kid else ''})\n")
         out.append(" ".join(st["help"].split()) + "\n")
         out.append("Fields: " + ", ".join(f"`{f}`" for f in st["fields"]) + "\n")
+        if kid:
+            out.append(f"Per {st['child_level']}: " + ", ".join(f"`{f}`" for f in kid) + "\n")
     return "\n".join(out)
 
 

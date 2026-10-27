@@ -96,7 +96,8 @@ CHILD_OF = {"arm": "arms", "result": "results"}
 
 def review_stages():
     """display.review.stages for the Metalens stages layout, from taxonomy.STAGES: a stage names
-    paper fields, entry fields, or one child and its fields; stage d carries the copy rule."""
+    paper fields, entry fields (with, on the tasks stage, the arms under each task), or one child
+    and its fields; the stage with the arms carries the copy rule and one auto id per level."""
     out = []
     for st in T.STAGES:
         d = {"id": st["id"], "label": st["label"]}          # the instruction stays in the codebook and the prompt, not on the panel
@@ -104,11 +105,13 @@ def review_stages():
             d["paper_fields"] = list(st["fields"])
         elif st["level"] == "task":
             d["fields"] = list(st["fields"])
+            if st.get("child_fields"):
+                d["child"], d["child_fields"] = CHILD_OF[st["child_level"]], list(st["child_fields"])
         else:
             d["child"], d["child_fields"] = CHILD_OF[st["level"]], list(st["fields"])
         for k in ("auto_id", "copy_from_sibling"):
             if st.get(k):
-                d[k] = dict(st[k])
+                d[k] = json.loads(json.dumps(st[k]))
         out.append(d)
     return out
 

@@ -6,7 +6,7 @@ The extraction records, for every included paper, the study variables of the rev
 
 ## Stages
 
-The record is built in seven stages, in the order a paper is read. Each stage names the fields of one level and opens with its instruction; the reader's items that bear on the stage's fields are its evidence. The model fills the record in this order; a coder works through the stages in Metalens.
+The record is built in six stages, in the order a paper is read. Each stage names the fields of one level (the tasks stage also the arms under each task) and opens with its instruction; the reader's items that bear on the stage's fields are its evidence. The model fills the record in this order; a coder works through the stages in Metalens.
 
 ### a. Study design (study)
 
@@ -20,31 +20,27 @@ Code what the findings speak to: the focus topics and the perspective they take 
 
 Fields: `focus_topic`, `focus_dimension`
 
-### c. Tasks (task)
+### c. Tasks and samples (task, then arms under each)
 
-Establish the tasks: one per distinct piece of work done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work scored on several measures is one task). Create a task for each and code its name, category, occupation and work activities, its structure and embodiment, how the output was graded, and score the four complexity dimensions with the rubric, marking in the paper the sentences the scores rest on.
+Establish the tasks and, under each, its arms. A task is one distinct piece of work done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work scored on several measures is one task). Create a task for each and code its name, category, occupation and work activities, its structure and embodiment, how the output was graded, and score the four complexity dimensions with the rubric, marking in the paper the sentences the scores rest on. Then split the task's sample into its arms: one reference arm (is_baseline), the arm the others are compared with, and one treatment arm per AI condition, in the paper's order. Say what the reference arm is with control_type. Code each arm's sample: who the people are, their population type, expertise and representativeness, their countries and how many did the task in this arm. In a randomized split these are the same for every arm (copy them from the reference arm); in a comparison across populations (unassisted experts against assisted novices, adopters against non-adopters, two firms) each arm describes its own. Describe what the arm got. When the paper's tasks share their arms, copy the arms from the first task to the others.
 
 Fields: `task_id`, `task_name`, `task_label`, `soc_major_group`, `iwa`, `task_structure`, `task_embodiment`, `graded_how`, `k_score`, `g_score`, `i_score`, `r_score`, `task_notes`
 
-### d. Samples and arms (arm)
+Per arm: `arm_id`, `arm_label`, `is_baseline`, `control_type`, `sample_population`, `sample_population_type`, `sample_expertise`, `sample_representativeness`, `countries`, `n_arm`, `arm_description`, `arm_notes`
 
-For each task, split the sample into its arms: one reference arm (is_baseline), the arm the others are compared with, and one treatment arm per AI condition, in the paper's order. Say what the reference arm is with control_type. Code each arm's sample: who the people are, their population type, expertise and representativeness, their countries and how many did the task in this arm. In a randomized split these are the same for every arm (copy them from the reference arm); in a comparison across populations (unassisted experts against assisted novices, adopters against non-adopters, two firms) each arm describes its own. Describe what the arm got. When the paper's tasks share their arms, copy the arms from the first task to the others.
-
-Fields: `arm_id`, `arm_label`, `is_baseline`, `control_type`, `sample_population`, `sample_population_type`, `sample_expertise`, `sample_representativeness`, `countries`, `n_arm`, `arm_description`, `arm_notes`
-
-### e. AI as treatment (arm)
+### d. AI as treatment (arm)
 
 For each treatment arm, code the AI: the exact system with its version and access route, the role it took in the work (open-ended assistance, review of the human's work, advice, human review of its output, AI-only), whether it was agentic, and how AI enters the study for this arm (given by the experimenters, an exposure index, adoption, observed usage). A no-AI reference arm takes none for the role and null for the rest; a reference arm that is another AI system or the AI alone is coded like a treatment arm.
 
 Fields: `ai_model`, `ai_role`, `is_agentic`, `ai_measure`
 
-### f. Results (result)
+### e. Results (result)
 
 For each task and each of its arms, enter the result rows: one row per arm, outcome measure, subgroup and horizon, the reference arm's rows included. A reference-arm row carries n, mean and sd; a treatment row carries them when printed and the effect against vs_arm with its standard error, interval and p as printed. Name the measure and its unit, class the outcome by what was measured, say which side is better, what the row compares (contrast_type), which estimand it is (intent-to-treat, treatment-on-the-treated, per protocol), on whom it is measured, the observations behind the estimate when they differ from the people, what the standard errors are clustered on, and the table or figure it comes from. Every outcome measured with a with-versus-without-AI contrast is a row, whatever its kind; different specifications of one estimand are separate rows, and is_main marks the one the results section leads with.
 
 Fields: `arm`, `vs_arm`, `measure`, `measure_unit`, `outcome_class`, `finding_type`, `direction`, `contrast_type`, `estimand_type`, `subgroup`, `horizon`, `measured_on`, `statistic`, `n`, `n_obs`, `cluster_level`, `mean`, `sd`, `effect_reported`, `effect_value`, `effect_type`, `effect_units`, `se`, `ci_low`, `ci_high`, `p_value`, `p_reported`, `estimated`, `is_main`, `source`, `result_notes`
 
-### g. Summary and check (study)
+### f. Summary and check (study)
 
 Read the summary and its evidence statements against the rows (in a blind import they are empty): every statement with a number should rest on a row. Write in study_notes what a later reader must know about the paper as a whole; then verify or flag each task.
 
