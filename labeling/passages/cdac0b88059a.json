@@ -3,8 +3,8 @@
  "title": "Generative AI at Work",
  "status": "done",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "cac0862d9b",
- "read_at": "2026-10-27T02:30:38",
+ "prompt_hash": "21fcaca67f",
+ "read_at": "2026-10-27T04:21:48",
  "sections": {
   "headings": [
    [
@@ -182,13 +182,17 @@
    "id": 1,
    "kind": "passage",
    "page": 11,
-   "text": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms.",
+   "text": "Our data firm is a Fortune 500 enterprise software company that specializes in business process software for small and medium-sized businesses in the United States. It employs a variety of chat-based technical support agents, both directly and through third-party firms. The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries. Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners.",
    "table": null,
    "bears_on": [
     "sample_population",
-    "data_source"
+    "sample_population_type",
+    "countries",
+    "task_name",
+    "task_label",
+    "soc_major_group"
    ],
-   "note": "Describes the firm and the workers",
+   "note": "Establishes the population, task and setting of the study.",
    "check": "page",
    "origin": "sections"
   },
@@ -196,42 +200,41 @@
    "id": 2,
    "kind": "passage",
    "page": 11,
-   "text": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "text": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
    "table": null,
    "bears_on": [
-    "countries"
+    "task_notes",
+    "task_name"
    ],
-   "note": "Worker locations",
+   "note": "Details on the structure and length of the work.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 3,
    "kind": "passage",
-   "page": 11,
-   "text": "Across locations, agents are engaged in a fairly uniform job: answering technical support questions from US-based small business owners.",
+   "page": 12,
+   "text": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,” (customer satisfaction), which is calculated by randomly surveying customers after a chat and calculating the percentage of customers who would recommend an agent minus the percentage who would not.",
    "table": null,
    "bears_on": [
-    "task_name",
-    "task_label",
-    "soc_major_group"
+    "measure",
+    "outcome_class",
+    "finding_type"
    ],
-   "note": "Describes the task",
+   "note": "Defines the core productivity measures of the job.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 4,
    "kind": "passage",
-   "page": 11,
-   "text": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
+   "page": 12,
+   "text": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
    "table": null,
    "bears_on": [
-    "task_notes",
-    "task_structure",
-    "goal_path_specification"
+    "incentivized"
    ],
-   "note": "Details on the chat task",
+   "note": "Confirms agents receive performance-based pay.",
    "check": "page",
    "origin": "sections"
   },
@@ -239,13 +242,12 @@
    "id": 5,
    "kind": "passage",
    "page": 12,
-   "text": "Agents work individually, and the quality of their output does not directly affect others. Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
+   "text": "The AI system we study combines a recent version of GPT with additional ML algorithms specifically fine-tuned to focus on customer service interactions. The system is further trained on a large set of customer-agent conversations that have been labeled with a variety of outcomes and characteristics",
    "table": null,
    "bears_on": [
-    "incentivized",
-    "interdependence"
+    "ai_model"
    ],
-   "note": "Incentives and work structure",
+   "note": "Identifies the AI model.",
    "check": "page",
    "origin": "sections"
   },
@@ -253,119 +255,164 @@
    "id": 6,
    "kind": "passage",
    "page": 12,
-   "text": "The AI system we study combines a recent version of GPT with additional ML algorithms specifically fine-tuned to focus on customer service interactions.",
+   "text": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues. [...] The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
    "table": null,
    "bears_on": [
-    "ai_model"
+    "ai_role",
+    "is_agentic",
+    "arm_description"
    ],
-   "note": "Details on the AI model",
-   "check": "page",
+   "note": "Describes the role of the AI as providing non-agentic advice the human can incorporate.",
+   "check": "fragments",
    "origin": "sections"
   },
   {
    "id": 7,
    "kind": "passage",
-   "page": 12,
-   "text": "Once deployed, the AI system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues.",
+   "page": 13,
+   "text": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.13 The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents. Appendix FigureA.2 documents the progression of deployment among agents",
    "table": null,
    "bears_on": [
-    "ai_role",
-    "resources_context"
+    "experimental_design",
+    "design_type",
+    "period_start",
+    "period_end"
    ],
-   "note": "How AI interacts with the agent",
-   "check": "page",
+   "note": "Rollout strategy and timeframe of the study.",
+   "model_text": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents. The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents. [...] The bulk of the adoption occurs between November 2020 and February 2021.",
+   "check": "snapped",
    "origin": "sections"
   },
   {
    "id": 8,
    "kind": "passage",
    "page": 13,
-   "text": "The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
+   "text": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period. Most agents in our sample, 89%, are located outside of the United States, primarily in the Philippines.",
    "table": null,
    "bears_on": [
-    "ai_role",
-    "arm_description"
+    "sample_size",
+    "n_arm"
    ],
-   "note": "Agentic role and discretion",
+   "note": "Counts of the subjects and chat volumes in the sample.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 9,
    "kind": "passage",
-   "page": 13,
-   "text": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.",
+   "page": 14,
+   "text": "Our primary measure of productivity is resolutions per hour (RPH), the number of chats a worker is able to successfully resolve per hour... average handle time (AHT), chats per hour (CPH), and resolution rate (RR)... net promoter score (NPS)",
    "table": null,
    "bears_on": [
-    "design_type",
-    "research_design",
-    "ai_measure"
+    "measure",
+    "measure_unit"
    ],
-   "note": "Experimental design",
-   "check": "page",
+   "note": "Outcomes with acronyms used in the tables.",
+   "check": "fragments",
    "origin": "sections"
   },
   {
    "id": 10,
    "kind": "passage",
-   "page": 13,
-   "text": "The bulk of the adoption occurs between November 2020 and February 2021.",
+   "page": 15,
+   "text": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression: yit = δt + αi + βAIit + γXit + ϵit [...] All regressions include year-month fixed effects δt [...] agent-level fixed effects αi and time-varying agent tenure. Standard errors are clustered at the agent level.",
    "table": null,
    "bears_on": [
-    "period_start",
-    "period_end"
+    "research_design",
+    "design_type",
+    "cluster_level",
+    "unit_of_analysis"
    ],
-   "note": "Date of adoption",
-   "check": "page",
+   "note": "Econometric specification and standard error clustering.",
+   "check": "fragments",
    "origin": "sections"
   },
   {
    "id": 11,
    "kind": "passage",
-   "page": 13,
-   "text": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+   "page": 17,
+   "text": "We divide agents into quintiles using a skill index based on their average call efficiency, resolution rate, and surveyed customer satisfaction in the quarter prior to the adoption of the AI system. These skill quintiles are defined within a firm-month. To isolate the impact of worker skill, we also control for worker tenure at AI deployment.",
    "table": null,
    "bears_on": [
-    "sample_size",
-    "n_arm"
+    "subgroup"
    ],
-   "note": "Sample size",
+   "note": "Definition of the skill subgroups used in the heterogeneity analysis.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 12,
    "kind": "passage",
-   "page": 14,
-   "text": "Our primary measure of productivity is resolutions per hour (RPH), the number of chats a worker is able to successfully resolve per hour.",
+   "page": 18,
+   "text": "To do so, we divide agents into five groups based on their tenure at the time the AI model is introduced. Some agents have less than a month of tenure when they receive AI access, while others have more than a year of experience. To isolate the impact of worker tenure, we control for worker skill when given access to the AI.",
    "table": null,
    "bears_on": [
-    "measure",
-    "outcome_class"
+    "subgroup"
    ],
-   "note": "Primary outcome",
+   "note": "Definition of the tenure subgroups used in heterogeneity analysis.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 13,
    "kind": "passage",
-   "page": 14,
-   "text": "We measure these individually as, respectively, average handle time (AHT), chats per hour (CPH), and resolution rate (RR). In addition, we also observe a measure of customer satisfaction through an agent’s net promoter score (NPS)",
+   "page": 20,
+   "text": "We measure “adherence” starting at the chat level, using the share of AI recommendations that each agent follows. Our AI firm codes agents as having adhered to a recommendation if they either click to copy the suggested AI text or if they self-input something very similar. We take this chat-level measure and aggregate it to the agent-month level.",
    "table": null,
    "bears_on": [
     "measure",
-    "outcome_class"
+    "ai_measure"
    ],
-   "note": "Other outcomes",
+   "note": "Defines how usage of the AI is captured.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 14,
+   "kind": "passage",
+   "page": 26,
+   "text": "To assess this, we attempt to capture the affective nature of both agent and customer text, using sentiment analysis (Mejova, 2009). For this analysis, we use SiEBERT [...] Sentiment is measured on a scale from -1 to 1, where -1 indicates negative sentiment and 1 indicates positive.",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "measure_unit"
+   ],
+   "note": "Defines the sentiment outcomes used in Table 4.",
+   "check": "fragments",
+   "origin": "sections"
+  },
+  {
+   "id": 15,
+   "kind": "passage",
+   "page": 27,
+   "text": "The outcome variable we focus on is the share of an agent’s chats in which a customer requests to speak to a manager or supervisor, aggregated to the year-month level. We focus on requests",
+   "table": null,
+   "bears_on": [
+    "measure"
+   ],
+   "note": "Defines the managerial escalation measure.",
+   "model_text": "The outcome variable we focus on is the share of an agent’s chats in which a customer requests to speak to a manager or supervisor, aggregated to the year-month level. We focus on requests for escalation rather than actual escalations",
+   "check": "snapped",
+   "origin": "sections"
+  },
+  {
+   "id": 16,
+   "kind": "passage",
+   "page": 26,
+   "text": "For this analysis, we compare attrition rates among treated agents to those of untreated agents with the same tenure. We drop observations for treated agents before treatment because they do not experience attrition by construction",
+   "table": null,
+   "bears_on": [
+    "measure"
+   ],
+   "note": "Defines how attrition outcomes are analyzed.",
+   "check": "elsewhere",
+   "origin": "sections"
+  },
+  {
+   "id": 17,
    "kind": "table",
    "page": 53,
-   "text": "Applicant Summary Statistics",
+   "text": "Table 1: Applicant Summary Statistics",
    "table": {
     "caption": "Table 1: Applicant Summary Statistics",
     "header": [
@@ -457,21 +504,22 @@
    },
    "bears_on": [
     "n_arm",
+    "sample_size",
     "mean",
     "sd",
-    "sample_population_type"
+    "measure"
    ],
-   "note": "Arm sizes and descriptive statistics",
+   "note": "Descriptive statistics split by study arms with N and baseline means.",
    "markdown": "**Table 1: Applicant Summary Statistics**\n| Variable | All | Never Treated | Treated, Pre | Treated, Post |\n|---|---|---|---|---|\n| Chats | 3,007,501 | 945,954 | 882,105 | 1,180,446 |\n| Agents | 5,179 | 3,523 | 1,341 | 1,636 |\n| Number of Teams | 133 | 111 | 80 | 81 |\n| Share US Agents | .11 | .15 | .081 | .072 |\n| Distinct Locations | 25 | 25 | 18 | 17 |\n| Average Chats per Month | 127 | 83 | 147 | 188 |\n| Average Handle Time (Min) | 41 | 43 | 43 | 35 |\n| St. Average Handle Time (Min) | 23 | 24 | 24 | 22 |\n| Resolution Rate | .82 | .78 | .82 | .84 |\n| Resolutions Per Hour | 2.1 | 1.7 | 2 | 2.5 |\n| Customer Satisfaction (NPS) | 79 | 78 | 80 | 80 |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 15,
+   "id": 18,
    "kind": "table",
    "page": 54,
-   "text": "Main Effects: Productivity (Resolutions per Hour)",
+   "text": "Table 2: Main Effects: Productivity (Resolutions per Hour)",
    "table": {
     "caption": "Table 2: Main Effects: Productivity (Resolutions per Hour)",
     "header": [
@@ -588,21 +636,20 @@
    "bears_on": [
     "effect_reported",
     "se",
-    "p_reported",
-    "mean",
-    "n_obs"
+    "n_obs",
+    "mean"
    ],
-   "note": "Primary performance effects",
+   "note": "Main productivity results on the Resolutions per Hour measure.",
    "markdown": "**Table 2: Main Effects: Productivity (Resolutions per Hour)**\n| VARIABLES | (1) Res./Hr | (2) Res./Hr | (3) Res./Hr | (4) Log(Res./Hr) | (5) Log(Res./Hr) | (6) Log(Res./Hr) |\n|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | 0.468*** | 0.371*** | 0.301*** | 0.221*** | 0.180*** | 0.138*** |\n|  | (0.0542) | (0.0520) | (0.0498) | (0.0211) | (0.0188) | (0.0199) |\n| Ever Treated | 0.109* | 0.0572* |  |  |  |  |\n|  | (0.0582) | (0.0316) |  |  |  |  |\n| Observations | 13,225 | 12,328 | 12,328 | 12,776 | 11,904 | 11,904 |\n| R-squared | 0.250 | 0.563 | 0.575 | 0.260 | 0.571 | 0.592 |\n| Year Month FE | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES |\n| Agent FE | - | YES | YES | - | YES | YES |\n| Agent Tenure FE | - | - | YES | - | - | YES |\n| DV Mean | 2.121 | 2.174 | 2.174 |  |  |  |",
    "check": "table_cells",
    "cells_found": "31/31",
    "origin": "sections"
   },
   {
-   "id": 16,
+   "id": 19,
    "kind": "table",
    "page": 55,
-   "text": "Main Effects: Additional Outcomes",
+   "text": "Table 3: Main Effects: Additional Outcomes",
    "table": {
     "caption": "Table 3: Main Effects: Additional Outcomes",
     "header": [
@@ -721,21 +768,20 @@
    "bears_on": [
     "effect_reported",
     "se",
-    "p_reported",
-    "mean",
-    "n_obs"
+    "n_obs",
+    "mean"
    ],
-   "note": "Additional performance effects",
+   "note": "Main results on additional outcomes: AHT, Calls/Hr, Resolution Rate, and NPS.",
    "markdown": "**Table 3: Main Effects: Additional Outcomes**\n| VARIABLES | (1) AHT | (2) Calls/Hr | (3) Res. Rate | (4) NPS | (5) Log(AHT) | (6) Log(Calls/Hr) | (7) Log(Res. Rate) | (8) Log(NPS) |\n|---|---|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | -3.750*** | 0.366*** | 0.0128* | -0.128 | -0.0851*** | 0.149*** | 0.00973* | -0.000406 |\n|  | (0.476) | (0.0363) | (0.00717) | (0.660) | (0.0110) | (0.0142) | (0.00529) | (0.00915) |\n| Observations | 21,885 | 21,885 | 12,328 | 12,578 | 21,885 | 21,885 | 11,904 | 12,188 |\n| R-squared | 0.590 | 0.564 | 0.369 | 0.525 | 0.622 | 0.610 | 0.394 | 0.565 |\n| Year Month FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Agent FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Agent Tenure FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| DV Mean | 40.65 | 2.557 | 0.821 | 79.58 |  |  |  |  |",
    "check": "table_cells",
    "cells_found": "36/36",
    "origin": "sections"
   },
   {
-   "id": 17,
+   "id": 20,
    "kind": "table",
    "page": 56,
-   "text": "Agent and Customer Sentiment",
+   "text": "Table 4: Agent and Customer Sentiment",
    "table": {
     "caption": "Table 4: Agent and Customer Sentiment",
     "header": [
@@ -794,135 +840,20 @@
    "bears_on": [
     "effect_reported",
     "se",
-    "p_reported",
-    "mean",
-    "n_obs"
+    "n_obs",
+    "mean"
    ],
-   "note": "Sentiment effects",
+   "note": "Results for text sentiment for customers and agents.",
    "markdown": "**Table 4: Agent and Customer Sentiment**\n| VARIABLES | (1) Mean(Customer Sentiment) | (2) Mean(Agent Sentiment) |\n|---|---|---|\n| Post AI X Ever Treated | 0.177*** | 0.0198*** |\n|  | (0.0133) | (0.00315) |\n| Observations | 21,218 | 21,218 |\n| R-squared | 0.485 | 0.596 |\n| Year Month FE | YES | YES |\n| Location FE | YES | YES |\n| Agent FE | YES | YES |\n| Agent Tenure FE | YES | YES |\n| DV Mean | 0.141 | 0.896 |",
    "check": "table_cells",
    "cells_found": "10/10",
    "origin": "sections"
   },
   {
-   "id": 18,
-   "kind": "passage",
-   "page": 17,
-   "text": "the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour. In contrast, AI assistance does not lead to any productivity increase for the most skilled workers",
-   "table": null,
-   "bears_on": [
-    "subgroup",
-    "effect_reported",
-    "effect_value",
-    "mean"
-   ],
-   "note": "Skill subgroup effects",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 19,
-   "kind": "passage",
-   "page": 18,
-   "text": "Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance). In contrast, we see no effect for agents with more than a year of tenure.",
-   "table": null,
-   "bears_on": [
-    "subgroup",
-    "effect_reported",
-    "effect_value"
-   ],
-   "note": "Tenure subgroup effects",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 20,
-   "kind": "passage",
-   "page": 20,
-   "text": "The average adherence rate is 38%, with an interquartile range of 23% to 50%: agents frequently ignore recommendations.",
-   "table": null,
-   "bears_on": [
-    "finding_type"
-   ],
-   "note": "Adherence behavior",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
    "id": 21,
-   "kind": "passage",
-   "page": 21,
-   "text": "among agents in the lowest quintile, we still see a 10% gain in productivity, but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.",
-   "table": null,
-   "bears_on": [
-    "subgroup",
-    "effect_reported",
-    "effect_value"
-   ],
-   "note": "Impact by adherence",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 22,
-   "kind": "passage",
-   "page": 24,
-   "text": "We form our text embeddings using all-MiniLM-L6-v2, an LLM that is specifically intended to capture and cluster semantic information to assess similarity across text",
-   "table": null,
-   "bears_on": [
-    "measure"
-   ],
-   "note": "Conversational change metric",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 23,
-   "kind": "passage",
-   "page": 25,
-   "text": "The magnitude of this change—moving from 0.55 similarity to 0.61 similarity... suggests that AI assistance is associated with a substantial narrowing of language gaps.",
-   "table": null,
-   "bears_on": [
-    "effect_reported",
-    "mean"
-   ],
-   "note": "Similarity change result",
-   "check": "fragments",
-   "origin": "sections"
-  },
-  {
-   "id": 24,
-   "kind": "passage",
-   "page": 28,
-   "text": "Relative to a baseline rate of approximately 6 percentage points, these coefficients suggest that AI assistance generates an almost 25% decline in customer requests to speak to a manager.",
-   "table": null,
-   "bears_on": [
-    "effect_reported",
-    "mean"
-   ],
-   "note": "Escalation to manager outcome",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 25,
-   "kind": "passage",
-   "page": 28,
-   "text": "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.",
-   "table": null,
-   "bears_on": [
-    "effect_reported",
-    "mean"
-   ],
-   "note": "Attrition outcome",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 26,
    "kind": "table",
-   "page": 65,
-   "text": "Main Effects: Alternative Difference-in-Difference Estimators",
+   "page": 10,
+   "text": "Table A.1: Main Effects: Productivity (Log(Resolutions per Hour)), Alternative Difference-in-Difference Estimators",
    "table": {
     "caption": "Table A.1: Main Effects: Productivity (Log(Resolutions per Hour)), Alternative Difference-in-Difference Estimators",
     "header": [
@@ -976,23 +907,10 @@
     "ci_low",
     "ci_high"
    ],
-   "note": "Robustness check estimators",
+   "note": "Alternative specifications check for main outcomes.",
    "markdown": "**Table A.1: Main Effects: Productivity (Log(Resolutions per Hour)), Alternative Difference-in-Difference Estimators**\n|  | Point Estimate | Standard Error | Lower Bound 95% Confidence Interval | Upper Bound 95% Confidence Interval |\n|---|---|---|---|---|\n| TWFE-OLS | 0.137 | 0.014 | 0.108 | 0.165 |\n| Borusyak-Jaravel-Spiess | 0.257 | 0.028 | 0.203 | 0.311 |\n| Callaway-Sant’Anna | 0.239 | 0.025 | 0.189 | 0.289 |\n| DeChaisemartin-D’Haultfoeuille | 0.116 | 0.021 | 0.075 | 0.156 |\n| Sun-Abraham | 0.237 | 0.037 | 0.165 | 0.308 |",
    "check": "table_cells",
    "cells_found": "20/20",
-   "origin": "sections"
-  },
-  {
-   "id": 27,
-   "kind": "passage",
-   "page": 19,
-   "text": "Workers who are never treated (blue line) slowly improve their productivity with experience, reaching approximately 2.5 resolutions per hour 8 to 10 months later. In contrast, workers who always have access to AI assistance (red line) increase their productivity to 2.5 resolutions per hour after only two months",
-   "table": null,
-   "bears_on": [
-    "effect_reported"
-   ],
-   "note": "Learning curve speed",
-   "check": "page",
    "origin": "sections"
   }
  ],
@@ -1028,15 +946,15 @@
    "missing": ""
   }
  ],
- "n_items": 27,
+ "n_items": 21,
  "n_tables": 5,
  "n_failed": 0,
  "n_outside": 0,
  "n_abstract": 0,
  "usage": {
-  "input_tokens": 24966,
-  "output_tokens": 5972,
-  "thinking_tokens": 13439,
+  "input_tokens": 24802,
+  "output_tokens": 5768,
+  "thinking_tokens": 9173,
   "model_version": "gemini-3.1-pro-preview"
  }
 }

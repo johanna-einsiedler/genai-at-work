@@ -1,0 +1,112 @@
+{
+ "record_id": "2eef8259dbde",
+ "status": "done",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "9d33076141",
+ "summarized_at": "2026-10-27T04:50:48",
+ "summary": "This study conducted a field randomized controlled trial among 7,137 knowledge workers across 66 firms to evaluate the effects of access to Microsoft 365 Copilot, an integrated generative AI tool. The findings show that treated workers reduced their weekly Outlook total session time by 1.37 hours (intent-to-treat) and 2.03 hours (local average treatment effect) compared to the control group. Access to the AI tool also increased workers' weekly email-free work time by 2.20 hours in the local average treatment effect estimation. Treated workers experienced an intent-to-treat reduction of 6.69 in the number of unique emails read per week. Copilot use also led to a local average treatment effect decrease of 0.49 hours per week in out-of-hours Outlook session time. However, the intervention did not produce significant changes in the time spent in Teams meetings, which showed an intent-to-treat increase of 0.10 hours per week. There was also no significant change in the average document time to complete in Word, which decreased by 3.98 hours in the intent-to-treat analysis.",
+ "statements": [
+  {
+   "id": "2eef8259dbde:1",
+   "statement": "This study conducted a field randomized controlled trial among 7,137 knowledge workers across 66 firms to evaluate the effects of access to Microsoft 365 Copilot, an integrated generative AI tool.",
+   "quote": "We present evidence from a field experiment across 66 firms and 7,137 knowledge workers. Workers were randomly selected to access a generative AI tool integrated into applications they already used at work for email, meetings, and writing.",
+   "page": 1,
+   "check": "page",
+   "result_ref": null
+  },
+  {
+   "id": "2eef8259dbde:2",
+   "statement": "The findings show that treated workers reduced their weekly Outlook total session time by 1.37 hours (intent-to-treat) and 2.03 hours (local average treatment effect) compared to the control group.",
+   "quote": "Outlook total session time 11.65 -1.37** -2.03** 6441 250145 (6.81) (0.13) (0.19)",
+   "page": 9,
+   "check": "page",
+   "result_ref": "T1/T1/Outlook total session time vs C",
+   "result_ref_resolved": null
+  },
+  {
+   "id": "2eef8259dbde:3",
+   "statement": "Access to the AI tool also increased workers' weekly email-free work time by 2.20 hours in the local average treatment effect estimation.",
+   "quote": "Email-free work time 26.18 1.48** 2.20** 6441 250145 (6.77) (0.14) (0.21)",
+   "page": 9,
+   "check": "page",
+   "result_ref": "T1/T1/Email-free work time [> 3 months] vs C",
+   "result_ref_resolved": {
+    "task": 0,
+    "row": 15
+   }
+  },
+  {
+   "id": "2eef8259dbde:4",
+   "statement": "Treated workers experienced an intent-to-treat reduction of 6.69 in the number of unique emails read per week.",
+   "quote": "Emails read 160.83 -6.69** -10.02** 6387 223702 (117.74) (1.62) (2.43)",
+   "page": 9,
+   "check": "page",
+   "result_ref": "T1/T1/Emails read vs C",
+   "result_ref_resolved": null
+  },
+  {
+   "id": "2eef8259dbde:5",
+   "statement": "Copilot use also led to a local average treatment effect decrease of 0.49 hours per week in out-of-hours Outlook session time.",
+   "quote": "Outlook out-of-hours session time 2.19 -0.33** -0.49** 6441 250145 (1.84) (0.038) (0.057)",
+   "page": 9,
+   "check": "page",
+   "result_ref": "T1/T1/Outlook out-of-hours session time [> 3 months] vs C",
+   "result_ref_resolved": {
+    "task": 0,
+    "row": 17
+   }
+  },
+  {
+   "id": "2eef8259dbde:6",
+   "statement": "However, the intervention did not produce significant changes in the time spent in Teams meetings, which showed an intent-to-treat increase of 0.10 hours per week.",
+   "quote": "Teams meeting time 5.22 0.10 0.14 6170 155003 (3.65) (0.054) (0.076)",
+   "page": 9,
+   "check": "page",
+   "result_ref": "T2/T1/Teams meeting time [> 3 months] vs C",
+   "result_ref_resolved": {
+    "task": 1,
+    "row": 1
+   }
+  },
+  {
+   "id": "2eef8259dbde:7",
+   "statement": "There was also no significant change in the average document time to complete in Word, which decreased by 3.98 hours in the intent-to-treat analysis.",
+   "quote": "Avg. document time to complete 186.54 -3.98 -5.27 2521 29683 (94.20) (8.96) (11.86)",
+   "page": 9,
+   "check": "page",
+   "result_ref": "T3/T1/Avg. document time to complete [> 3 months] vs C",
+   "result_ref_resolved": {
+    "task": 2,
+    "row": 4
+   }
+  }
+ ],
+ "issues": [
+  {
+   "path": "evidence_statements[0]",
+   "code": "statement_without_row",
+   "severity": "warn",
+   "message": "a finding with a number rests on no result row (a missed row?)"
+  },
+  {
+   "path": "evidence_statements[1]",
+   "code": "result_ref_unknown",
+   "severity": "warn",
+   "message": "result_ref 'T1/T1/Outlook total session time vs C' names no row of the record"
+  },
+  {
+   "path": "evidence_statements[3]",
+   "code": "result_ref_unknown",
+   "severity": "warn",
+   "message": "result_ref 'T1/T1/Emails read vs C' names no row of the record"
+  }
+ ],
+ "usage": {
+  "input_tokens": 29310,
+  "output_tokens": 1225,
+  "thinking_tokens": 8687,
+  "model_version": "gemini-3.1-pro-preview"
+ },
+ "statements_total": 7,
+ "statements_failed": 0
+}
