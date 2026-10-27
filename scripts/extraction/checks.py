@@ -226,21 +226,6 @@ CONTRAST_FOR = {"no_ai_concurrent": {"ai_vs_no_ai"}, "no_ai_prior": {"pre_vs_pos
                 "placebo_tool": {"ai_vs_no_ai"}, "other_ai": {"ai_vs_ai", "ai_variant", "dose"},
                 "expert_benchmark": {"vs_benchmark"}, "external_norm": {"vs_benchmark"}, "ai_alone": {"human_ai_vs_ai"}}
 ROW_OWN_CONTRASTS = {"interaction", "association", "other", None}
-_POOL_IDS = None
-
-
-def pool_ids():
-    """The record ids of the screening pool (for same_study_as); empty when the pool is not at hand."""
-    global _POOL_IDS
-    if _POOL_IDS is None:
-        try:
-            from ..screening.common import load_pool
-            _POOL_IDS = set(load_pool())
-        except Exception:
-            _POOL_IDS = set()
-    return _POOL_IDS
-
-
 def structure(rec, iwa_ids=None):
     issues = []
     iwa_ids = T.iwa_ids() if iwa_ids is None else iwa_ids
@@ -260,9 +245,6 @@ def structure(rec, iwa_ids=None):
         if d is not None and not DATE_RE.match(normalize_date(d)):
             warn(f"study.{f}", "bad_date", f"{f} {d!r} cannot be read as YYYY, YYYY-MM or YYYY-MM-DD")
     sample_size = _num(value_of(study.get("sample_size")))
-    same = value_of(study.get("same_study_as"))
-    if same and pool_ids() and same not in pool_ids():
-        fail("study.same_study_as", "same_study_unknown", f"same_study_as {same!r} is not a record of the pool")
     task_ids = [value_of(t.get("task_id")) for t in tasks]
     if len(set(task_ids)) != len(task_ids):
         fail("tasks", "duplicate_task_id", f"task ids repeat: {task_ids}")
@@ -431,7 +413,6 @@ def _selftest():
     rec = {"study": {"period_start": {"value": "spring 2023", "quote": "q", "page": 1},
                      "sample_size": {"value": 100, "quote": "100 participants", "page": 2},
                      "experimental_design": {"value": "across_person", "quote": "q", "page": 1},
-                     "same_study_as": "nope",
                      "confidence": {"design": {"level": "low", "notes": "guess"}}},
            "tasks": [{"task_id": "T1", "iwa": ["4.A.1.a.1.I01", "bogus"],
                       "arms": [{"arm_id": "C", "is_baseline": True, "n_arm": {"value": 60, "quote": "60", "page": 1},
@@ -460,8 +441,7 @@ def _selftest():
     codes = sorted(i["code"] for i in issues)
     want = ["arm_unknown", "arm_sample_missing", "bad_date", "contrast_mismatch", "control_type_on_treatment", "duplicate_main",
             "iwa_unknown", "low_confidence", "n_arm_exceeds_sample", "n_exceeds_arm", "n_obs_below_n", "no_baseline_row",
-            "no_estimand_type", "number_not_in_quote", "other_without_term", "p_out_of_range", "same_study_unknown",
-            "sign_disagrees"]
+            "no_estimand_type", "number_not_in_quote", "other_without_term", "p_out_of_range", "sign_disagrees"]
     missing = [w for w in want if w not in codes]
     assert not missing, f"missing {missing}; got {codes}"
     assert [normalize_date(x) for x in ("Jan 2022", "March 15, 2023", "2023/03", 2023, "2024-11-11", "15 Apr 2024", "spring 2023")] \

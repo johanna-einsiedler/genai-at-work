@@ -223,9 +223,6 @@ VARIABLES = [
       "states its question or reads its findings in these terms", sheet="focus topic", open_=True),
     V("focus_dimension", "study", "multi", "Focus dimension", "whose perspective the findings take: workers' supply "
       "of labour or firms' demand for it; quoted as focus_topic", sheet="focus dimension"),
-    V("same_study_as", "study", "string", "Same study as", "the record id of another included paper that "
-      "reports the same experiment or data (a working paper and its published version, two papers on one "
-      "rollout), so the analysis counts the study once; null otherwise", ev="none"),
     # ---- study: stage g, summary and check
     V("peer_reviewed", "study", "enum", "Peer reviewed", "filled in code from the record's venue and the "
       "predatory-journal list, not by the model", sheet="peer-reviewed", ev="none", filled="code"),
@@ -247,17 +244,14 @@ VARIABLES = [
     # ---- task: stage c
     V("task_id", "task", "string", "Task id", "T1, T2, ... in the order the paper presents the tasks; "
       "S2.T1 when the paper's studies are numbered and repeat tasks", ev="row", required=True),
-    V("unit_kind", "task", "enum", "Unit kind", "task for a Work experiments paper; analysis_population for a "
-      "labour-market paper, where the entry is the population an estimate is for", ev="none",
-      options=[{"code": "task", "label": "task"}, {"code": "analysis_population", "label": "analysis population"}]),
     V("task_name", "task", "string", "Task name", "a short unique name for the task made from the paper's "
       "description: 'classification of chest X-rays', 'mid-level professional writing', 'customer support "
       "chats'", sheet="Open task label", ev="row", conf="task", required=True),
     V("task_label", "task", "enum", "Task label", "the category the core activity of the task falls in",
-      sheet="Task label", conf="task", open_=True, derive_from=["task_name", "task_description"]),
+      sheet="Task label", conf="task", open_=True, derive_from=["task_name", "knowledge_education"]),
     V("soc_major_group", "task", "enum", "SOC major group", "the occupation the task belongs to (the work, "
       "not the participants): a legal memo is Legal (23) whoever writes it; not_applicable when none fits",
-      sheet="SOC major group (2 digit)", conf="task", derive_from=["task_name", "task_description"]),
+      sheet="SOC major group (2 digit)", conf="task", derive_from=["task_name", "knowledge_education"]),
     V("iwa", "task", "list", "O*NET work activities", "up to three Intermediate Work Activity ids from the "
       "list given (4.A.2.b.2.I04 and the like), the activities the task consists of, most central first",
       sheet="Intermediate Work Activities (IWA from O*NET)", ev="none", conf="task"),
@@ -265,15 +259,6 @@ VARIABLES = [
       "open_ended when the output is quality-rated", sheet="Task structure", conf="task"),
     V("task_embodiment", "task", "enum", "Embodiment", "whether the task needs physical presence",
       sheet="Task embodiment", conf="task"),
-    V("task_description", "task", "text", "What participants did", "plain prose, start to finish: the material "
-      "they got, what they had to produce, how long they had, how it was graded; the quote is the passage that "
-      "describes the task", conf="task", required=True),
-    V("instructions_given", "task", "text", "Instructions", "the literal task wording given to participants "
-      "(usually in an appendix); the quote IS the instruction; null if not printed", conf="task"),
-    V("who", "task", "string", "Who performed it", "the workers: occupation, seniority, recruitment channel, as stated; "
-      "in a reversed design the worker the AI replaces ('the radiologist's pre-CT counselling, done by the chatbot')",
-      conf="task"),
-    V("time_allotted", "task", "string", "Time allotted", "as stated; null if not stated"),
     V("graded_how", "task", "string", "Graded how", "who or what evaluated the output and against what standard",
       conf="task"),
     V("knowledge_education", "task", "text", "Knowledge & education (evidence)", "what a person had to already "
@@ -289,12 +274,9 @@ VARIABLES = [
       "find beyond the instructions: documents, a codebase, data, tools, the internet, firm- or study-specific "
       "knowledge; handed over or to be supplied. Do not count the AI tool. Describe; do not score",
       conf="complexity", required=True),
-    V("task_notes", "task", "text", "Task notes", "anything a coder must know: exclusions, how arms map to the "
-      "paper's conditions, a design that differs from the study's design_type, discrepancies", ev="none"),
-    V("extra_evidence_used", "task", "enum", "Extra evidence used", "yes when you needed something from the PDF "
-      "that the evidence items do not contain to judge a label", options=YES_NO, ev="none", filled="human"),
-    V("extra_evidence", "task", "text", "Extra evidence", "the passages you used that the items lack: page and "
-      "the text, one per line", ev="none", filled="human"),
+    V("task_notes", "task", "text", "Task notes", "what a coder must know about the task: what participants did "
+      "when the name does not say it, how arms map to the paper's conditions, a design that differs from the "
+      "study's design_type, in a reversed design the worker the AI replaces, discrepancies", ev="none"),
     V("k_score", "task", "enum", "Knowledge & education: complex?", "scored by the coder from the four "
       "descriptive fields with the rubric; left empty by the model", options=YES_NO, ev="none", filled="human"),
     V("g_score", "task", "enum", "Goal & path: complex?", "see k_score", options=YES_NO, ev="none",
@@ -507,26 +489,23 @@ STAGES = [
              "of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the "
              "others noted in task_notes."},
     {"id": "concepts", "label": "Study concepts", "level": "study",
-     "fields": ["focus_topic", "focus_dimension", "same_study_as"],
-     "help": "Code what the findings speak to: the focus topics and the perspective they take (demand, supply). "
-             "When another included paper reports the same experiment or data (a working paper and its published "
-             "version, two papers on one rollout), name its record id in same_study_as so the analysis counts the "
-             "study once."},
+     "fields": ["focus_topic", "focus_dimension"],
+     "help": "Code what the findings speak to: the focus topics and the perspective they take (demand, supply)."},
     {"id": "tasks", "label": "Tasks", "level": "task",
-     "fields": ["task_id", "unit_kind", "task_name", "task_label", "soc_major_group", "iwa", "task_structure",
-                "task_embodiment", "task_description", "instructions_given", "who", "time_allotted", "graded_how",
-                "knowledge_education", "goal_path_specification", "interdependence", "resources_context", "task_notes",
-                "extra_evidence_used", "extra_evidence", "k_score", "g_score", "i_score", "r_score"],
+     "fields": ["task_id", "task_name", "task_label", "soc_major_group", "iwa", "task_structure", "task_embodiment",
+                "graded_how", "knowledge_education", "goal_path_specification", "interdependence", "resources_context",
+                "k_score", "g_score", "i_score", "r_score", "task_notes"],
+     "auto_id": {"field": "task_id", "next": "T{n}"},
      "help": "Establish the tasks: one per distinct piece of work done by a distinct sample (the same work given "
              "to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work "
              "scored on several measures is one task). Create a task for each and code its name, category, "
-             "occupation and work activities, its structure and embodiment, what participants did, the "
-             "instructions, who performed it, the time allotted and how the output was graded, and the four "
-             "complexity descriptions (describe, never score). The four scores are given afterwards by the coder "
-             "from the descriptions alone."},
+             "occupation and work activities, its structure and embodiment, how the output was graded, and the "
+             "four complexity descriptions (describe, never score). The four scores are given afterwards by the "
+             "coder from the descriptions alone."},
     {"id": "arms", "label": "Samples and arms", "level": "arm",
      "fields": ["arm_id", "arm_label", "is_baseline", "control_type", "sample_population", "sample_population_type",
                 "sample_expertise", "sample_representativeness", "countries", "n_arm", "arm_description", "arm_notes"],
+     "auto_id": {"field": "arm_id", "first": "C", "next": "T{n}"},
      "copy_from_sibling": {"when": "is_baseline",
                            "fields": ["sample_population", "sample_population_type", "sample_expertise",
                                       "sample_representativeness", "countries"]},
@@ -599,6 +578,9 @@ def check_stages():
         cfs = st.get("copy_from_sibling")
         if cfs and (cfs["when"] not in st["fields"] or any(f not in st["fields"] for f in cfs["fields"])):
             bad.append(f"stage {st['id']}: copy_from_sibling names fields outside the stage")
+        aid = st.get("auto_id")
+        if aid and (aid["field"] not in st["fields"] or "{n}" not in aid["next"]):
+            bad.append(f"stage {st['id']}: auto_id must name a field of the stage and a pattern with {{n}}")
     for v in VARIABLES:
         if v["field"] not in seen and v["field"] != "evidence_items":
             bad.append(f"{v['field']!r} ({v['level']}) is in no stage")

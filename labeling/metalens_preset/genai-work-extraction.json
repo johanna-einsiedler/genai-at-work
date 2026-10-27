@@ -5,7 +5,7 @@
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 0a020c494e; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 4a692f48d2; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -356,13 +356,6 @@
         "evidence": "value"
       },
       {
-        "name": "same_study_as",
-        "type": "string",
-        "label": "Same study as",
-        "help": "the record id of another included paper that reports the same experiment or data (a working paper and its published version, two papers on one rollout), so the analysis counts the study once; null otherwise",
-        "evidence": "none"
-      },
-      {
         "name": "peer_reviewed",
         "type": "enum",
         "label": "Peer reviewed",
@@ -481,23 +474,6 @@
         "label": "Task id",
         "help": "T1, T2, ... in the order the paper presents the tasks; S2.T1 when the paper's studies are numbered and repeat tasks",
         "evidence": "row"
-      },
-      {
-        "name": "unit_kind",
-        "type": "enum",
-        "label": "Unit kind",
-        "help": "task for a Work experiments paper; analysis_population for a labour-market paper, where the entry is the population an estimate is for",
-        "options": [
-          {
-            "value": "task",
-            "label": "task"
-          },
-          {
-            "value": "analysis_population",
-            "label": "analysis population"
-          }
-        ],
-        "evidence": "none"
       },
       {
         "name": "task_name",
@@ -749,37 +725,6 @@
         "confidence": "task"
       },
       {
-        "name": "task_description",
-        "type": "text",
-        "label": "What participants did",
-        "help": "plain prose, start to finish: the material they got, what they had to produce, how long they had, how it was graded; the quote is the passage that describes the task",
-        "evidence": "value",
-        "confidence": "task"
-      },
-      {
-        "name": "instructions_given",
-        "type": "text",
-        "label": "Instructions",
-        "help": "the literal task wording given to participants (usually in an appendix); the quote IS the instruction; null if not printed",
-        "evidence": "value",
-        "confidence": "task"
-      },
-      {
-        "name": "who",
-        "type": "string",
-        "label": "Who performed it",
-        "help": "the workers: occupation, seniority, recruitment channel, as stated; in a reversed design the worker the AI replaces ('the radiologist's pre-CT counselling, done by the chatbot')",
-        "evidence": "value",
-        "confidence": "task"
-      },
-      {
-        "name": "time_allotted",
-        "type": "string",
-        "label": "Time allotted",
-        "help": "as stated; null if not stated",
-        "evidence": "value"
-      },
-      {
         "name": "graded_how",
         "type": "string",
         "label": "Graded how",
@@ -823,31 +768,7 @@
         "name": "task_notes",
         "type": "text",
         "label": "Task notes",
-        "help": "anything a coder must know: exclusions, how arms map to the paper's conditions, a design that differs from the study's design_type, discrepancies",
-        "evidence": "none"
-      },
-      {
-        "name": "extra_evidence_used",
-        "type": "enum",
-        "label": "Extra evidence used",
-        "help": "yes when you needed something from the PDF that the evidence items do not contain to judge a label. Left empty by the model: score blind from the four descriptions with the rubric",
-        "options": [
-          {
-            "value": "yes",
-            "label": "Yes"
-          },
-          {
-            "value": "no",
-            "label": "No"
-          }
-        ],
-        "evidence": "none"
-      },
-      {
-        "name": "extra_evidence",
-        "type": "text",
-        "label": "Extra evidence",
-        "help": "the passages you used that the items lack: page and the text, one per line. Left empty by the model: score blind from the four descriptions with the rubric",
+        "help": "what a coder must know about the task: what participants did when the name does not say it, how arms map to the paper's conditions, a design that differs from the study's design_type, in a reversed design the worker the AI replaces, discrepancies",
         "evidence": "none"
       },
       {
@@ -1738,17 +1659,12 @@
         "label": "Task",
         "fields": [
           "task_id",
-          "unit_kind",
           "task_name",
           "task_label",
           "soc_major_group",
           "iwa",
           "task_structure",
           "task_embodiment",
-          "task_description",
-          "instructions_given",
-          "who",
-          "time_allotted",
           "graded_how",
           "task_notes"
         ]
@@ -1765,14 +1681,6 @@
           "g_score",
           "i_score",
           "r_score"
-        ]
-      },
-      {
-        "id": "evidence",
-        "label": "Evidence",
-        "fields": [
-          "extra_evidence_used",
-          "extra_evidence"
         ]
       }
     ],

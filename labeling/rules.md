@@ -18,9 +18,9 @@ what a group of participants was given to do the work with, and who those partic
 measure, one subgroup and one horizon.
 
 A paper with several studies that differ only in the sample (a replication) gets one task per
-study. A labour-market paper (no participants doing a task) is extracted with `unit_kind =
-analysis_population`: one entry per population an estimate is reported for, no arms, and the
-result rows carry the estimates; its rules are added when that tier is extracted.
+study. A labour-market paper (no participants doing a task) is extracted with one entry per
+population an estimate is reported for, no arms, and the result rows carry the estimates; its
+fields and rules are added when that tier is extracted.
 
 ## Which papers
 
@@ -63,10 +63,6 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
 - **`focus_topic`** and **`focus_dimension`** are what the paper's findings speak to, not
   what it mentions; the quote is the passage where the paper states its question or reads
   its findings in those terms (in the methods or results, since the introduction is withheld).
-- **`same_study_as`** names the record id of another included paper that reports the same
-  experiment or data (a working paper and its published version; two papers on one
-  rollout), so that the analysis counts the study once. The earlier paper points to the
-  later one, or the one the authors call the main one.
 
 ## Tasks
 
@@ -75,7 +71,9 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
   then negotiating) are separate tasks even when done by the same people in one session.
 - **`task_name`** is a short, unique, descriptive name from the paper's own account
   ("drafting a legal memo", "resolving customer-support chats"), never the paper's label
-  ("Task 1") alone.
+  ("Task 1") alone; what participants did, when the name does not say it, goes in
+  `task_notes`. **`graded_how`** says who or what evaluated the output and against what
+  standard.
 - **`task_label`** classifies the core activity, what the output is judged on, not the
   domain: writing a medical note is writing; diagnosing from an X-ray is classification;
   solving a coding problem is programming; answering exam questions is problem solving.
@@ -143,8 +141,8 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
 - **Reversed designs.** When the AI does the task in place of the worker and nobody prompts
   or supervises it while the work is delivered (a chatbot counselling patients before a
   scan, an AI answering support tickets on its own), the treatment arm is `ai_role =
-  ai_only`, the reference arm is the worker doing the same task without the tool, and `who`
-  names the worker the AI replaces. The outcomes are then usually measured on the people
+  ai_only`, the reference arm is the worker doing the same task without the tool, and
+  `task_notes` names the worker the AI replaces. The outcomes are then usually measured on the people
   the work is for: the arms' sample fields describe them (`sample_population_type =
   recipients`, `n_arm` their number), the task's `soc_major_group` is still the
   occupation the work belongs to, and every result row says on whom it is measured

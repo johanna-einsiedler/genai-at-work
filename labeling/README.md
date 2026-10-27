@@ -69,8 +69,7 @@ set that is not recorded in `metalens/imported.csv`):
   reader's item it cites and highlighted in the PDF;
 - **`--evidence`**: every passage and table the reader took (numbered, tables rendered) in the
   paper-level items table and highlighted in the PDF, **no label prefilled and no task** — the
-  coder builds the record stage by stage from the items and the PDF and says whether extra
-  evidence was needed;
+  coder builds the record stage by stage from the items and the PDF;
 - **`--blind`**: nothing at all; the coder extracts from the PDF with the codebook.
 
 Two presets are written by `metalens.py --preset`: `genai-work-extraction` (generic cards,
@@ -90,11 +89,10 @@ them; `▤ Fields` shows the generic cards instead):
 - **a. Study design** — meets the criteria, scale, research and identification design,
   within/across person, unit of analysis, data sources, period, sample size, preregistration,
   performance incentives, vendor affiliation;
-- **b. Study concepts** — focus topic and dimension; `same_study_as` for a second paper on
-  the same experiment;
-- **c. Tasks** — read the task evidence, press `＋ add task` once per distinct work × sample,
-  fill the labels and the four complexity descriptions; the four scores afterwards from the
-  descriptions alone (`complexity_rubric.md`);
+- **b. Study concepts** — focus topic and dimension;
+- **c. Tasks** — read the task evidence, press `＋ add Task` once per distinct work × sample
+  (the id is allotted), fill the labels, how the output was graded and the four complexity
+  descriptions; the four scores afterwards from the descriptions alone (`complexity_rubric.md`);
 - **d. Samples and arms** — per task the reference arm (`is_baseline`, with `control_type`)
   and one treatment arm per AI condition; each arm's sample; "same as reference" copies the
   sample fields from the reference arm, "copy arms from task …" carries the arms to the

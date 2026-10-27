@@ -105,8 +105,9 @@ def review_stages():
             d["fields"] = list(st["fields"])
         else:
             d["child"], d["child_fields"] = CHILD_OF[st["level"]], list(st["fields"])
-        if st.get("copy_from_sibling"):
-            d["copy_from_sibling"] = dict(st["copy_from_sibling"])
+        for k in ("auto_id", "copy_from_sibling"):
+            if st.get(k):
+                d[k] = dict(st[k])
         out.append(d)
     return out
 
@@ -149,9 +150,8 @@ def build_spec():
             "tabs": [
                 {"id": "results", "label": "Results", "fields": ["results"]},
                 {"id": "arms", "label": "Arms", "fields": ["arms"]},
-                {"id": "task", "label": "Task", "fields": [f for f in task_fields if f not in complexity_fields + ["extra_evidence_used", "extra_evidence"]]},
-                {"id": "complexity", "label": "Complexity", "fields": complexity_fields},
-                {"id": "evidence", "label": "Evidence", "fields": ["extra_evidence_used", "extra_evidence"]}],
+                {"id": "task", "label": "Task", "fields": [f for f in task_fields if f not in complexity_fields]},
+                {"id": "complexity", "label": "Complexity", "fields": complexity_fields}],
             "entries": "cards", "grid_rows": "results", "triage": "low_confidence_first", "paper_panel": "open",
             "locate": {"results": {"anchor_fields": ["measure", "subgroup"]}}},
     }
@@ -329,9 +329,9 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
             out[v["field"]] = _other(cell, v)
             if v["ev"] == "value":
                 ev_cell(cell, f"{at}.{v['field']}")
-        d = t.get("task_description")
-        if isinstance(d, dict):
-            ev_items(d.get("items"), at, fallback=d)                             # the entry's own evidence
+        d = t.get("knowledge_education")                                       # the entry's own evidence: the
+        if isinstance(d, dict):                                                 # first complexity description's items
+            ev_items(d.get("items"), at, fallback=d)
         out["confidence"] = _conf(t)
         _with_runs(out, t, "task_notes")
         arms = []
