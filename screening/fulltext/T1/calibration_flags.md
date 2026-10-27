@@ -7,50 +7,31 @@ Everything flagged against the rules comes from a model's reading of the abstrac
 
 **Still missing (12):** `8e1bd383f451` untouched; `2285ca349965` untouched; `9f18535dd35f` untouched; `6afaba9e16c0` untouched; `2eef8259dbde` untouched; `a83294a07156` untouched; `ea8108a58476` untouched; `af044e33a478` untouched; `91f4fd8b019b` untouched; `9ebf3ec059f7` untouched; `33d3c15df2f2` flagged_without_labels; `ff1b17e7894b` untouched
 
-### (1) Against the criteria or the rules: 20 (+2 parked, decided open)
+### (1) Against the criteria or the rules: 3 (+2 parked, decided open)
 
-- `e4335453631c` Balancing Artificial Intelligence and Human Guidance in Teacher Educat — **paper** · note_contradicts_label: The coder questions whether an 'AI vs. human' comparison is acceptable and marks the criterion false, but comparing using the AI with not using it (a human control) is exactly what the criterion requires.
-- `3a9642a922f2` Beyond Advice-taking: How AI Reasoning Prompts Physician Reflection in — **AI treatment** · decided_otherwise: AI treatment: decided false (JE: Beyond Advice-taking: XGBoost/SHAP prediction model is not generative AI); the coder has true
-- `46eaa320e8f3` Implementation of Artificial Intelligence for Scribing in an Outpatien — **AI treatment** · decided_otherwise: AI treatment: decided true (JE: AI scribing in an outpatient mental health clinic: all criteria met); the coder has false
-- `4f2c2238a73c` Detecting AI Errors: Examining the Impact of Transfer of Training and  — **AI treatment** · decided_otherwise: AI treatment: decided true (JE: Detecting AI Errors: a NoAI control arm exists); the coder has false
-- `94c3d65c0e25` Development of an AI-Powered Virtual Lab for Pharmaceutical Fermentati — **AI treatment** · decided_otherwise: AI treatment: decided false (JE: Virtual lab for fermentation education: not generative AI); the coder has true
-- `96255934cd77` Overconfidence without Understanding: AI Explanations Increase the Ill — **AI treatment** · decided_otherwise: AI treatment: decided true (JE: Overconfidence without Understanding: ChatGPT is the treatment); the coder has false
-- `e4335453631c` Balancing Artificial Intelligence and Human Guidance in Teacher Educat — **AI treatment** · decided_otherwise: AI treatment: decided true (JE: Balancing AI and Human Guidance in Teacher Education: AI as the treatment (AI-guided vs instructor-led)); the coder has false
-- `37e8d8fd459d` AI- and Big Data-Driven Innovation in Vocational Education: A Case Stu — **design** · decided_otherwise: design: decided true (JE: AI- and Big Data-Driven Innovation in Vocational Education: randomised experimental and control groups); the coder has false
-- `46eaa320e8f3` Implementation of Artificial Intelligence for Scribing in an Outpatien — **design** · decided_otherwise: design: decided true (JE: AI scribing in an outpatient mental health clinic: before/after counts (R1)); the coder has false
-- `6126c119a151` A Designer-in-the-loop Controllable Visual Style Generation Framework  — **design** · contradicts: design: The study compares different image generation methods using a randomized blind assessment, which satisfies the requirement for a comparison. [An experimental or quasi-experimental design with a comparison]
-- `80d87a2d68ad` Impact of an AI medical scribe after 375 000 notes generated across ca — **design** · decided_otherwise: design: decided false (JE: AI medical scribe after 375 000 notes: retrospective survey with recalled baseline is not a comparison design); the coder has true
-- `a39e5de02f82` Decision Making on Draft: Human-AI Collaboration in Supply Chains — **t1_n** · n_decided_otherwise: n: decided 204 (JE: Decision Making on Draft: 122 was the number of Beer Game roles; Study 2 has 204 individuals (the smallest study meeting all criteria and the threshold)); the coder has 122
-- `0de0974dc232` Still Waters, Rapid Currents: Early Labor Market Transformation under  — **work outcome** · decided_otherwise: work outcome: decided false (JE: Still Waters: labour-market outcomes (T3); not a work outcome); the coder has true
-- `6b4381ee3bae` How AI-Generated Prompts Shape Emotional Expression in Digital Drawing — **work outcome** · decided_otherwise: work outcome: decided false (JE: Digital drawing and emotional expression: not a work outcome); the coder has true
-- `94c3d65c0e25` Development of an AI-Powered Virtual Lab for Pharmaceutical Fermentati — **work outcome** · open_question: work outcome: left open (JE: the lab emulates a work task (yield, fault resolution), not only a test score; left open) — work outcome: The AI tool is a virtual lab used for vocational training, meaning the subsequent improvements in physical product yield and fault resolution represent learning outcomes rather than aided work performance. [The AI must be used while the measured output is produced: an AI tutor, feedback tool or training whose effect is measured afterwards, on un]
-- `c14a4e6cd924` To Tell or to Ask? Comparing the Effects of Targeted vs. Socratic AI H — **work outcome** · decided_otherwise: work outcome: decided true (JE: To Tell or to Ask?: time, attempts and keystrokes to solve the coding question with the AI count as a work outcome); the coder has false
-- `c2994f6a8659` AI-Assisted Lesson Planning and Teacher Development: A Mixed-Methods S — **work outcome** · decided_otherwise: work outcome: decided false (JE: AI-Assisted Lesson Planning: not a work outcome); the coder has true
-- `e30f80a03b9c` Emergent Learner Agency in Implicit Human–AI Collaboration: How Suppor — **work outcome** · decided_otherwise: work outcome: decided false (JE: Emergent Learner Agency: not a work outcome); the coder has true
-- `f74e76e12297` Goals, Properly Technical: Special Education Teachers Using ChatGPT to — **work outcome** · decided_otherwise: work outcome: decided true (JE: IEP goals written by special-education teachers: a work outcome); the coder has false
+- `c14a4e6cd924` To Tell or to Ask? Comparing the Effects of Targeted vs. Socratic AI H — **paper** · note_contradicts_label: The note 'learning outcome' points to a type of outcome that explicitly fails criterion 2, contradicting the 'true' label, although the study's immediate coding performance metrics actually do satisfy the criterion.
+- `6126c119a151` A Designer-in-the-loop Controllable Visual Style Generation Framework  — **design** · contradicts: design: The study employs an experimental procedure with randomized blind assessment to compare different generation methods, which meets the criterion for an experimental design. [An experimental or quasi-experimental design with a comparison]
 - `f7628adde73a` Can ChatGPT Ease Digital Fatigue? Short-Cycle Content Curation for Uni — **work outcome** · contradicts: work outcome: The study measures daily screen time as a proxy for lecture preparation time, which is a valid work outcome alongside the well-being measure, so the outcome is not well-being alone. [The outcome is performance on a work task: productivity, time, throughput, output quality, accuracy, creativity or novelty of the work produ]
 
 Parked (the decision says open):
 - `057d94eaeba5` Economic Evaluation of the Use of Artificial Intelligence in Stress Ec — per person · per person: The passages report the accuracy per patient appropriately referred, meaning the outcome is reported per recipient rather than per clinician doing the work. [R7 — the unit that does the wo
 - `12f0bb0cf974` Large language model-assisted triage in sexual health clinics: Accurac — per person · per person: Rule R7 states that the criterion is not met when the outcome is reported only per recipient or encounter; here, triage accuracy is reported pooled per patient encounter (e.g., 271 of 329 
 
-### (2a) The same situation labelled both ways: 9 situations
+### (2a) The same situation labelled both ways: 8 situations
 
+- **ai_alone** on AI treatment — true: `52cebb82ddd2`, `46ed13df34b5` · false: `6126c119a151`
 - **ai_as_method** on AI treatment — true: `a1b85b3fc72f` · false: `18ebc1353915`
+- **ai_vs_ai** on AI treatment — true: `e30f80a03b9c`, `8c71242fbdd4`, `c14a4e6cd924`, `46ed13df34b5` · false: `6126c119a151`, `3a9642a922f2`
 - **laypeople_task** on work outcome — true: `8e1009b68ca0` · false: `57162b9da1cd`, `4108c72f1005`
-- **learning_outcome** on work outcome — true: `c2994f6a8659`, `3a9642a922f2`, `94c3d65c0e25`, `e30f80a03b9c` · false: `37e8d8fd459d`, `0ae57f3a2520`, `96255934cd77`, `c14a4e6cd924`
-- **non_generative_ai** on AI treatment — true: `3a9642a922f2`, `94c3d65c0e25` · false: `50f31216d721`, `4108c72f1005`, `057d94eaeba5`
-- **pre_post** on design — true: `3a9642a922f2`, `0ae57f3a2520`, `80d87a2d68ad`, `12f0bb0cf974` · false: `46eaa320e8f3`
-- **several_studies** on design — true: `21591ee02028`, `a39e5de02f82`, `4f2c2238a73c`, `569ee61eb9f2`, `0234ccbfa012`, `46ed13df34b5` · false: `37e8d8fd459d`
-- **students_work_task** on work outcome — true: `2ff07497c0ed`, `50f31216d721`, `a44bdfd8596c`, `a9d533fc74da`, `a39e5de02f82`, `94c3d65c0e25`, `e30f80a03b9c`, `7c28763e769d`, `ca48642b8aff`, `6933be654d01`, `221ab826bf01`, `ac4f61c9598b`, `d553d54e8c8b`, `e1cfe37e931e`, `6676ed5ccd19`, `46ed13df34b5` · false: `37e8d8fd459d`, `0ae57f3a2520`, `f74e76e12297`, `96255934cd77`, `c14a4e6cd924`
-- **survey_or_descriptive** on design — true: `80d87a2d68ad` · false: `37e8d8fd459d`
-- **test_as_outcome** on work outcome — true: `6933be654d01`, `ac4f61c9598b` · false: `37e8d8fd459d`, `0ae57f3a2520`
+- **learning_outcome** on work outcome — true: `e4335453631c`, `3a9642a922f2`, `c14a4e6cd924` · false: `37e8d8fd459d`, `c2994f6a8659`, `0ae57f3a2520`, `e30f80a03b9c`, `96255934cd77`
+- **students_work_task** on work outcome — true: `2ff07497c0ed`, `50f31216d721`, `e4335453631c`, `a44bdfd8596c`, `a9d533fc74da`, `a39e5de02f82`, `94c3d65c0e25`, `7c28763e769d`, `ca48642b8aff`, `6933be654d01`, `f74e76e12297`, `221ab826bf01`, `ac4f61c9598b`, `d553d54e8c8b`, `c14a4e6cd924`, `e1cfe37e931e`, `6676ed5ccd19`, `46ed13df34b5` · false: `37e8d8fd459d`, `0ae57f3a2520`, `e30f80a03b9c`
+- **survey_or_descriptive** on design — true: `37e8d8fd459d` · false: `80d87a2d68ad`
+- **test_as_outcome** on work outcome — true: `e4335453631c`, `6933be654d01`, `ac4f61c9598b` · false: `37e8d8fd459d`, `0ae57f3a2520`
 
-### (2b) Double-coded papers this coder disagrees on: 4
+### (2b) Double-coded papers this coder disagrees on: 3
 
+- `3a9642a922f2` Beyond Advice-taking: How AI Reasoning Prompts Physician Reflection in — coder1 exclude vs coder3 include; differ on AI treatment
 - `a1b85b3fc72f` Does scientific writing converge to U.S. english? evidence from genera — coder3 include vs coder1 exclude; differ on work outcome
-- `e4335453631c` Balancing Artificial Intelligence and Human Guidance in Teacher Educat — coder1 exclude vs coder3 include; differ on AI treatment
-- `6b4381ee3bae` How AI-Generated Prompts Shape Emotional Expression in Digital Drawing — coder3 exclude vs coder1 include; differ on work outcome
 - `57162b9da1cd` "can You Tell Me?": Designing Copilots to Support Human Judgement in O — coder1 exclude vs coder3 include; differ on work outcome
 
 ### Notes that hedge: 9
@@ -161,12 +142,11 @@ Parked (the decision says open):
 - **several_studies** on design — true: `adc2e1f5559d`, `a21e56bc3647`, `efdb63fcc740`, `973b1a36d094` · false: `4691351b4b82`
 - **students_work_task** on work outcome — true: `d1c4da812d67`, `fef47ae1cff1`, `381181c99ffb`, `adc2e1f5559d`, `e4335453631c`, `ea4f681009cb`, `fd1024b1b47b`, `1a80b4856f5b`, `340cea3cbaf9`, `b44c5f9d750b`, `918caa69d6c6`, `efdb63fcc740`, `ee6810ace4d8`, `973b1a36d094`, `6d27b84170f5`, `5c529dfac859` · false: `4f69f336a666`
 
-### (2b) Double-coded papers this coder disagrees on: 6
+### (2b) Double-coded papers this coder disagrees on: 5
 
+- `3a9642a922f2` Beyond Advice-taking: How AI Reasoning Prompts Physician Reflection in — coder1 exclude vs coder3 include; differ on AI treatment
 - `a1b85b3fc72f` Does scientific writing converge to U.S. english? evidence from genera — coder3 include vs coder1 exclude; differ on work outcome
 - `5b7c0b65b85f` The Effectiveness of Artificial Intelligence in Enhancing the Journali — coder2 exclude vs coder3 exclude; differ on AI treatment
-- `e4335453631c` Balancing Artificial Intelligence and Human Guidance in Teacher Educat — coder1 exclude vs coder3 include; differ on AI treatment
-- `6b4381ee3bae` How AI-Generated Prompts Shape Emotional Expression in Digital Drawing — coder3 exclude vs coder1 include; differ on work outcome
 - `0ae086733d81` Gender Differences in the Use of ChatGPT as Generative Artificial Inte — coder3 exclude vs coder2 include; differ on per person
 - `57162b9da1cd` "can You Tell Me?": Designing Copilots to Support Human Judgement in O — coder1 exclude vs coder3 include; differ on work outcome
 

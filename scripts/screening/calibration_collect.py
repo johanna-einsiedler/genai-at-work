@@ -32,6 +32,8 @@ ROOT = Path(__file__).resolve().parents[2]
 from ..paths import FULLTEXT_T1 as FULL, PDFS, PDF_DIR, TXT_DIR  # noqa: E402
 EXPORTS = FULL / "metalens" / "exports"
 OUT = FULL / "calibration_labels.csv"
+DECISIONS = FULL / "calibration_decisions.csv"    # the authors' decisions on contested cells (record_id, criterion, value)
+DECIDED_AS = "coder1"                            # the coder whose cells the decisions replace (the authors code as coder1)
 CRITS = ["t1_ai_treatment", "t1_work_outcome", "t1_per_person_team", "t1_design"]
 
 
@@ -108,6 +110,28 @@ def read_exports(folder):
                 ranks[key] = rk
                 rows[key] = {"values": rec.get("values") or {}, "status": rec.get("verification_status"),
                              "export": f.name}
+    return apply_decisions(rows)
+
+
+def apply_decisions(rows):
+    """The authors' decisions replace DECIDED_AS's cells on the decided papers (a value `open`
+    leaves the cell); the changed cells are listed under `decided`."""
+    if not DECIDED_AS or not DECISIONS.exists():
+        return rows
+    n = 0
+    for d in csv.DictReader(DECISIONS.open(encoding="utf-8")):
+        key, crit, val = (DECIDED_AS, d["record_id"]), d["criterion"], d["value"]
+        if key not in rows or val == "open":
+            continue
+        if crit == "t1_n" and val.isdigit():
+            val = int(val)
+        v = rows[key]["values"]
+        if v.get(crit) != val:
+            n += 1
+            rows[key].setdefault("decided", []).append(crit)
+        v[crit] = val
+    print(f"   {DECIDED_AS}: the authors' decisions ({DECISIONS.name}) replace the coder's cells on decided papers; {n} cells changed",
+          file=sys.stderr)
     return rows
 
 
