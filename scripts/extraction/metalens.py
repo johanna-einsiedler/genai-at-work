@@ -55,7 +55,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 12         # bumped with every change of the taxonomy schema or the preset
+PRESET_VERSION = 13         # bumped with every change of the taxonomy schema or the preset
 
 
 def _field(v):
@@ -64,8 +64,8 @@ def _field(v):
     # in the model output"; which fields must be filled is checked by checks.py on the model side
     if v["options"]:
         opts = v["options"]
-        if v["open"] and v["type"] == "multi":
-            opts = [o for o in opts if o["code"] != "other"]       # the free term typed by the coder IS the other
+        if v["open"]:
+            opts = [o for o in opts if o["code"] != "other"]       # the free term typed by the coder IS the other ("Other…")
         f["options"] = [{"value": o["code"], "label": o["label"], **({"help": " ".join(o["definition"].split())} if o.get("definition") else {})}
                         for o in opts]                                  # the definition shows as a tooltip
         if v["open"]:

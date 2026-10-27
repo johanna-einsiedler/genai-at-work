@@ -1,11 +1,11 @@
 {
   "format": 2,
   "id": "genai-work-extraction",
-  "version": 12,
+  "version": 13,
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 6f824ccf9b; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema da49a0c48e; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -123,11 +123,6 @@
             "value": "none",
             "label": "none",
             "help": "no with-versus-without-AI comparison in the paper"
-          },
-          {
-            "value": "other",
-            "label": "other",
-            "help": "none of the categories fits: give the paper's own term in `proposed`"
           }
         ],
         "allow_other": true,
@@ -184,11 +179,6 @@
           {
             "value": "region_or_country",
             "label": "region or country"
-          },
-          {
-            "value": "other",
-            "label": "other",
-            "help": "none of the categories fits: give the paper's own term in `proposed`"
           }
         ],
         "allow_other": true,
@@ -919,10 +909,6 @@
             "value": "physical_manual_tasks",
             "label": "Physical & manual tasks",
             "help": "catch all for tasks where the core activity is bodily work or handling physical objects, materials or equipment. E.g., assembling components, operating machinery, providing hands-on patient care."
-          },
-          {
-            "value": "other",
-            "label": "Other"
           }
         ],
         "allow_other": true,
@@ -1195,6 +1181,13 @@
             "evidence": "row"
           },
           {
+            "name": "compared_with",
+            "type": "string",
+            "label": "Compared with",
+            "help": "the arm_id of the reference arm this arm is compared with; empty when the task has one reference arm (then every other arm is compared with it)",
+            "evidence": "none"
+          },
+          {
             "name": "control_type",
             "type": "enum",
             "label": "Control type",
@@ -1239,11 +1232,6 @@
                 "value": "none",
                 "label": "none",
                 "help": "no comparison: a single arm, descriptive"
-              },
-              {
-                "value": "other",
-                "label": "other",
-                "help": "none of the categories fits: give the paper's own term in `proposed`"
               }
             ],
             "allow_other": true,
@@ -1293,10 +1281,6 @@
                 "value": "recipients",
                 "label": "recipients of the work",
                 "help": "the people the work is for, when the outcomes are measured on them: patients counselled, customers served, students taught (a reversed design, see the rules)"
-              },
-              {
-                "value": "other",
-                "label": "Other"
               }
             ],
             "allow_other": true,
@@ -1436,10 +1420,6 @@
                 "value": "none",
                 "label": "none",
                 "help": "the arm did not use AI (a no-AI reference arm)"
-              },
-              {
-                "value": "other",
-                "label": "Other"
               }
             ],
             "allow_other": true,
@@ -1637,11 +1617,6 @@
                 "value": "secondary_outcome",
                 "label": "secondary outcome",
                 "help": "well-being, attitudes, beliefs, trust"
-              },
-              {
-                "value": "other",
-                "label": "other",
-                "help": "A result fitting none of the rest"
               }
             ],
             "allow_other": true,
@@ -1805,11 +1780,6 @@
                 "value": "secondary_outcome",
                 "label": "secondary outcome",
                 "help": "well-being, attitudes, beliefs, trust"
-              },
-              {
-                "value": "other",
-                "label": "other",
-                "help": "A result fitting none of the rest"
               }
             ],
             "allow_other": true,
@@ -1887,11 +1857,6 @@
                 "value": "association",
                 "label": "association",
                 "help": "users against non-users without assignment"
-              },
-              {
-                "value": "other",
-                "label": "other",
-                "help": "none of the categories fits: give the paper's own term in `proposed`"
               }
             ],
             "allow_other": true,
@@ -2091,10 +2056,6 @@
               {
                 "value": "simulated",
                 "label": "simulated"
-              },
-              {
-                "value": "other",
-                "label": "other"
               }
             ],
             "allow_other": true,

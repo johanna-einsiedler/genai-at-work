@@ -1,4 +1,4 @@
-<!-- extraction prompt; hash e7a97f57d1; taxonomy schema 6f824ccf9b; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 5c11a19af5; taxonomy schema da49a0c48e; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -36,7 +36,7 @@ Name what the paper did, from the evidence, and nothing more yet. One task per d
 
 Fields: `task_id`, `task_name`
 
-Per arm: `arm_id`, `arm_label`, `is_baseline`, `arm_description`, `ai_model`, `ai_role`
+Per arm: `arm_id`, `arm_label`, `is_baseline`, `compared_with`, `arm_description`, `ai_model`, `ai_role`
 
 Per outcome: `outcome_id`, `outcome_name`, `how_measured`
 
@@ -278,6 +278,8 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
   the paper's own name for the condition ('Control', 'ChatGPT access', 'GPT-4 + overview').
 - **`is_baseline`** — Reference arm (true / false; required; covered by the row's quote)  
   true for the one arm of the task the others are compared with: usually the people doing the work without the AI, or before getting it; control_type says what the comparison is.
+- **`compared_with`** — Compared with (text, one line; filled by the coder, left empty by the model)  
+  the arm_id of the reference arm this arm is compared with; empty when the task has one reference arm (then every other arm is compared with it).
 - **`control_type`** — Control type (one category; with its own quote; open: `other` + the paper's term allowed; confidence group `arm`)  
   what the reference arm is, on the reference arm only (null on the treatment arms).
     - `no_ai_concurrent` (no AI, concurrent group): a concurrent group or condition doing the task without the AI, drawn from the same pool (randomized or assigned; design_type says which)
@@ -605,7 +607,9 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
 
 - **Every task has exactly one reference arm** (`is_baseline = true`, `arm_id = C`), the arm
   the others are compared with, unless `control_type = none` (a single arm, nothing to
-  compare with). **`control_type`** says what the reference arm is, and is set on the
+  compare with); a task with several reference arms (two control groups, say) names on each
+  treatment arm, in **`compared_with`**, the reference arm it is compared with, empty when
+  there is one. **`control_type`** says what the reference arm is, and is set on the
   reference arm only:
   - `no_ai_concurrent`: a concurrent group or condition doing the task without the AI,
     drawn from the same pool, randomized or assigned (`design_type` says which). In a

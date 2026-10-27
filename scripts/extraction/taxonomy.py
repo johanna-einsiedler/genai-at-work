@@ -346,6 +346,8 @@ VARIABLES = [
     V("is_baseline", "arm", "boolean", "Reference arm", "true for the one arm of the task the others are "
       "compared with: usually the people doing the work without the AI, or before getting it; control_type "
       "says what the comparison is", ev="row", required=True),
+    V("compared_with", "arm", "string", "Compared with", "the arm_id of the reference arm this arm is compared with; "
+      "empty when the task has one reference arm (then every other arm is compared with it)", ev="none", filled="human"),
     V("control_type", "arm", "enum", "Control type", "what the reference arm is, on the reference arm only "
       "(null on the treatment arms)",
       options=[
@@ -576,7 +578,7 @@ STAGES = [
              "they take (demand, supply)."},
     {"id": "define", "label": "Define the units", "level": "task",
      "fields": ["task_id", "task_name"],
-     "children": [{"level": "arm", "fields": ["arm_id", "arm_label", "is_baseline", "arm_description", "ai_model", "ai_role"]},
+     "children": [{"level": "arm", "fields": ["arm_id", "arm_label", "is_baseline", "compared_with", "arm_description", "ai_model", "ai_role"]},
                   {"level": "outcome", "fields": ["outcome_id", "outcome_name", "how_measured"]}],
      "auto_id": [{"field": "task_id", "next": "T{n}"}, {"field": "arm_id", "first": "C", "next": "T{n}"},
                  {"field": "outcome_id", "next": "O{n}"}],

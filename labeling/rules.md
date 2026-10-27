@@ -96,7 +96,9 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
 
 - **Every task has exactly one reference arm** (`is_baseline = true`, `arm_id = C`), the arm
   the others are compared with, unless `control_type = none` (a single arm, nothing to
-  compare with). **`control_type`** says what the reference arm is, and is set on the
+  compare with); a task with several reference arms (two control groups, say) names on each
+  treatment arm, in **`compared_with`**, the reference arm it is compared with, empty when
+  there is one. **`control_type`** says what the reference arm is, and is set on the
   reference arm only:
   - `no_ai_concurrent`: a concurrent group or condition doing the task without the AI,
     drawn from the same pool, randomized or assigned (`design_type` says which). In a
