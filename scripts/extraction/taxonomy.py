@@ -181,7 +181,7 @@ ESTIMAND_COLUMNS = [{"name": "estimand_id", "type": "string", "label": "Id"},
                     {"name": "task", "type": "string", "label": "Task"}, {"name": "arm", "type": "string", "label": "Arm"},
                     {"name": "vs_arm", "type": "string", "label": "vs"}, {"name": "outcome", "type": "string", "label": "Outcome (the model's name)"},
                     {"name": "subgroup", "type": "string", "label": "Subgroup"}, {"name": "horizon", "type": "string", "label": "Horizon"},
-                    {"name": "statement", "type": "text", "label": "Statement"}, {"name": "exhibits", "type": "string", "label": "Exhibits"},
+                    {"name": "exhibits", "type": "string", "label": "Exhibits"},
                     {"name": "match", "type": "enum", "label": "Match", "options": [
                         {"code": "matched", "label": "matched", "definition": "one of your outcomes: give its id in coder_outcome"},
                         {"code": "model_only_keep", "label": "model only, keep", "definition": "an outcome you missed and the paper reports: add it to your outcomes"},
@@ -544,7 +544,7 @@ STAGES = [
     {"id": "design", "label": "Study design", "level": "study",
      "fields": ["scale", "research_design", "design_type", "experimental_design",
                 "unit_of_analysis", "data_source", "period_start", "period_end", "sample_size", "preregistered",
-                "incentivized", "vendor_affiliated"],
+                "incentivized", "vendor_affiliated", "focus_topic", "focus_dimension"],
      "help": "Code the paper as a whole from the items on how the study was set up: its scale; the research design "
              "and the identification design of the main with-versus-without-AI comparison; whether the same people "
              "worked with and without the AI or different people did; the unit the estimates are computed on; the "
@@ -552,10 +552,8 @@ STAGES = [
              "analytic sample; whether the study was preregistered and whether pay or grades depended on performance; "
              "and, from the title page, whether an author is affiliated with, or the study funded by, the provider "
              "of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the "
-             "others noted in task_notes."},
-    {"id": "concepts", "label": "Study concepts", "level": "study",
-     "fields": ["focus_topic", "focus_dimension"],
-     "help": "Code what the findings speak to: the focus topics and the perspective they take (demand, supply)."},
+             "others noted in task_notes. Then code what the findings speak to: the focus topics and the perspective "
+             "they take (demand, supply)."},
     {"id": "tasks", "label": "Tasks, samples and outcomes", "level": "task",
      "fields": ["task_id", "task_name", "task_label", "soc_major_group", "iwa", "task_structure", "task_embodiment",
                 "k_score", "g_score", "i_score", "r_score", "task_notes", "outcomes"],
@@ -628,7 +626,7 @@ STAGES = [
              "every statement with a number should rest on a row. Write in study_notes what a later reader must "
              "know about the paper as a whole; then verify or flag each task."},
 ]
-STAGE_LETTERS = "abcdefg"
+STAGE_LETTERS = "abcdef"
 
 
 def stage_parts(st):

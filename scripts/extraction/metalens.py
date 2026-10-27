@@ -55,7 +55,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 10         # bumped with every change of the taxonomy schema or the preset
+PRESET_VERSION = 11         # bumped with every change of the taxonomy schema or the preset
 
 
 def _field(v):
@@ -198,7 +198,8 @@ def write_preset():
     ev = json.loads(json.dumps(spec))
     ev["id"] = f"{PRESET_ID}-evidence"
     ev["meta"]["title"] = spec["meta"]["title"] + " — staged review"      # its own title: a coder's account keeps one copy per title
-    ev["display"]["review"] = {"layout": "stages", "items": "evidence_items", "stages": review_stages()}
+    ev["display"]["review"] = {"layout": "stages", "items": "evidence_items", "stages": review_stages(),
+                               "verify": "paper"}       # the coder builds the entries: no per-entry verdict, one "done" per paper
     (PRESET_DIR / f"{PRESET_ID}-evidence.json").write_text(json.dumps(ev, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (PRESET_DIR / f"{PRESET_ID}-evidence.prompt.md").write_text(note + prompt_md, encoding="utf-8")
     return spec
@@ -368,7 +369,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
             k = len(rows)
             rows.append({"estimand_id": e2["estimand_id"], "task": e2["task_id"], "arm": e2["arm_id"], "vs_arm": e2["vs_arm_id"],
                          "outcome": (outs.get(e2["outcome_id"]) or {}).get("measure") or e2["outcome_id"], "subgroup": e2.get("subgroup"),
-                         "horizon": e2.get("horizon"), "statement": e2["statement"], "exhibits": ", ".join(e2.get("exhibits") or []) or None,
+                         "horizon": e2.get("horizon"), "exhibits": ", ".join(e2.get("exhibits") or []) or None,
                          "match": None, "coder_outcome": None, "note": None})
             if e2.get("check") in FOUND:
                 ev(e2["quote"], e2["page"], f"paper_metadata.model_estimands[{k}]", "estimand")
