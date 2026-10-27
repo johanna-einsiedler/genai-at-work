@@ -19,14 +19,16 @@ Parked (the decision says open):
 
 ### (2a) The same situation labelled both ways: 8 situations
 
-- **ai_alone** on AI treatment — true: `52cebb82ddd2`, `46ed13df34b5` · false: `6126c119a151`
-- **ai_as_method** on AI treatment — true: `a1b85b3fc72f` · false: `18ebc1353915`
-- **ai_vs_ai** on AI treatment — true: `e30f80a03b9c`, `8c71242fbdd4`, `c14a4e6cd924`, `46ed13df34b5` · false: `6126c119a151`, `3a9642a922f2`
-- **laypeople_task** on work outcome — true: `8e1009b68ca0` · false: `57162b9da1cd`, `4108c72f1005`
-- **learning_outcome** on work outcome — true: `e4335453631c`, `3a9642a922f2`, `c14a4e6cd924` · false: `37e8d8fd459d`, `c2994f6a8659`, `0ae57f3a2520`, `e30f80a03b9c`, `96255934cd77`
-- **students_work_task** on work outcome — true: `2ff07497c0ed`, `50f31216d721`, `e4335453631c`, `a44bdfd8596c`, `a9d533fc74da`, `a39e5de02f82`, `94c3d65c0e25`, `7c28763e769d`, `ca48642b8aff`, `6933be654d01`, `f74e76e12297`, `221ab826bf01`, `ac4f61c9598b`, `d553d54e8c8b`, `c14a4e6cd924`, `e1cfe37e931e`, `6676ed5ccd19`, `46ed13df34b5` · false: `37e8d8fd459d`, `0ae57f3a2520`, `e30f80a03b9c`
-- **survey_or_descriptive** on design — true: `37e8d8fd459d` · false: `80d87a2d68ad`
-- **test_as_outcome** on work outcome — true: `e4335453631c`, `6933be654d01`, `ac4f61c9598b` · false: `37e8d8fd459d`, `0ae57f3a2520`
+The answer given most often is taken as the coder's rule; the papers answered the other way are the ones to check.
+
+- **ai_alone** on AI treatment — usually true (2 papers); false on: `6126c119a151` A Designer-in-the-loop Controllable Visual Style G. Examples the usual way: `52cebb82ddd2`, `46ed13df34b5`
+- **ai_as_method** on AI treatment — no majority: true on `a1b85b3fc72f` Does scientific writing converge to U.S. english? ; false on `18ebc1353915` Does the long-term administration of proton pump i
+- **ai_vs_ai** on AI treatment — usually true (4 papers); false on: `6126c119a151` A Designer-in-the-loop Controllable Visual Style G; `3a9642a922f2` Beyond Advice-taking: How AI Reasoning Prompts Phy. Examples the usual way: `e30f80a03b9c`, `8c71242fbdd4`, `c14a4e6cd924`, `46ed13df34b5`
+- **laypeople_task** on work outcome — usually false (2 papers); true on: `8e1009b68ca0` Evaluation of a Retrieval-Augmented Generation-Pow. Examples the usual way: `57162b9da1cd`, `4108c72f1005`
+- **learning_outcome** on work outcome — usually false (5 papers); true on: `e4335453631c` Balancing Artificial Intelligence and Human Guidan; `3a9642a922f2` Beyond Advice-taking: How AI Reasoning Prompts Phy; `c14a4e6cd924` To Tell or to Ask? Comparing the Effects of Target. Examples the usual way: `37e8d8fd459d`, `c2994f6a8659`, `0ae57f3a2520`, `e30f80a03b9c`
+- **students_work_task** on work outcome — usually true (18 papers); false on: `37e8d8fd459d` AI- and Big Data-Driven Innovation in Vocational E; `0ae57f3a2520` Chatbots in the Classroom: Understanding the Impac; `e30f80a03b9c` Emergent Learner Agency in Implicit Human–AI Colla. Examples the usual way: `2ff07497c0ed`, `50f31216d721`, `e4335453631c`, `a44bdfd8596c`
+- **survey_or_descriptive** on design — no majority: true on `37e8d8fd459d` AI- and Big Data-Driven Innovation in Vocational E; false on `80d87a2d68ad` Impact of an AI medical scribe after 375 000 notes
+- **test_as_outcome** on work outcome — usually true (3 papers); false on: `37e8d8fd459d` AI- and Big Data-Driven Innovation in Vocational E; `0ae57f3a2520` Chatbots in the Classroom: Understanding the Impac. Examples the usual way: `e4335453631c`, `6933be654d01`, `ac4f61c9598b`
 
 ### (2b) Double-coded papers this coder disagrees on: 3
 
@@ -84,12 +86,14 @@ Parked (the decision says open):
 
 ### (2a) The same situation labelled both ways: 6 situations
 
-- **learning_outcome** on work outcome — true: `ffe6f9a001f2`, `ea8108a58476`, `170c398fbad7`, `b735897a5d58` · false: `1e5ca8a844d7`, `09a5a98fffef`, `6577a6755ef0`
-- **pre_post** on design — true: `0ae086733d81` · false: `9732db6a7b8b`, `2a3f996abce2`, `5b7c0b65b85f`, `57c5ca18611b`
-- **recipient_outcome** on work outcome — true: `9732db6a7b8b`, `043d0a7673fb`, `481252009d56`, `33594d56d790`, `b1aa9440307c` · false: `d22b60b85ee4`
-- **students_work_task** on work outcome — true: `4a47eb92f39e`, `2fe864a01d7e`, `ffe6f9a001f2`, `8ad73b0a2e8a`, `0ae086733d81`, `680849de6a79`, `cefd257cec26`, `8e1bd383f451`, `adb7ce81d410`, `09dd226df2e2`, `043d0a7673fb`, `481252009d56`, `9c132026f394`, `2285ca349965`, `5b7c0b65b85f`, `b63d14fecce9` · false: `8161929b9a47`, `1e5ca8a844d7`, `a83294a07156`, `09a5a98fffef`, `6577a6755ef0`, `9dcb74e22d4e`
-- **survey_or_descriptive** on design — true: `b1aa9440307c` · false: `d2a572062d17`
-- **test_as_outcome** on work outcome — true: `0ae086733d81`, `481252009d56`, `5b7c0b65b85f` · false: `8161929b9a47`, `09a5a98fffef`
+The answer given most often is taken as the coder's rule; the papers answered the other way are the ones to check.
+
+- **learning_outcome** on work outcome — usually true (4 papers); false on: `1e5ca8a844d7` Coaching or Crutching? The Impact of AI Collaborat; `09a5a98fffef` Generative AI and the Productivity Divide: Human-A; `6577a6755ef0` Generative AI Based Learning In Computer Scince Fo. Examples the usual way: `ffe6f9a001f2`, `ea8108a58476`, `170c398fbad7`, `b735897a5d58`
+- **pre_post** on design — usually false (4 papers); true on: `0ae086733d81` Gender Differences in the Use of ChatGPT as Genera. Examples the usual way: `9732db6a7b8b`, `2a3f996abce2`, `5b7c0b65b85f`, `57c5ca18611b`
+- **recipient_outcome** on work outcome — usually true (5 papers); false on: `d22b60b85ee4` Generative AI and Sales Productivity: Field Experi. Examples the usual way: `9732db6a7b8b`, `043d0a7673fb`, `481252009d56`, `33594d56d790`
+- **students_work_task** on work outcome — usually true (16 papers); false on: `8161929b9a47` AI-ASSISTED LEARNING VS TRADITIONAL METHODS: A COM; `1e5ca8a844d7` Coaching or Crutching? The Impact of AI Collaborat; `a83294a07156` Examining the Effects of a Large Language Model-Ba; `09a5a98fffef` Generative AI and the Productivity Divide: Human-A; `6577a6755ef0` Generative AI Based Learning In Computer Scince Fo; `9dcb74e22d4e` Unraveling the Impact: An Empirical Investigation . Examples the usual way: `4a47eb92f39e`, `2fe864a01d7e`, `ffe6f9a001f2`, `8ad73b0a2e8a`
+- **survey_or_descriptive** on design — no majority: true on `b1aa9440307c` The double-edged sword of generative AI in dermato; false on `d2a572062d17` AI as a Democratizing Force in Indie Game Developm
+- **test_as_outcome** on work outcome — usually true (3 papers); false on: `8161929b9a47` AI-ASSISTED LEARNING VS TRADITIONAL METHODS: A COM; `09a5a98fffef` Generative AI and the Productivity Divide: Human-A. Examples the usual way: `0ae086733d81`, `481252009d56`, `5b7c0b65b85f`
 
 ### (2b) Double-coded papers this coder disagrees on: 2
 
@@ -131,16 +135,18 @@ Parked (the decision says open):
 
 ### (2a) The same situation labelled both ways: 10 situations
 
-- **ai_alone** on AI treatment — true: `a21e56bc3647` · false: `18ebc1353915`
-- **ai_as_method** on AI treatment — true: `4f69f336a666`, `6b4381ee3bae` · false: `18ebc1353915`
-- **ai_vs_ai** on AI treatment — true: `3a9642a922f2` · false: `8aadf6a9816e`
-- **ai_vs_ai_training** on AI treatment — true: `43d60f4bf29e` · false: `60748033fdaf`
-- **laypeople_task** on work outcome — true: `57162b9da1cd` · false: `6b4381ee3bae`
-- **learning_outcome** on work outcome — true: `fef47ae1cff1`, `e4335453631c`, `3a9642a922f2`, `cb8ab91d782f`, `340cea3cbaf9`, `b44c5f9d750b`, `5e0a84910c2f`, `c95d8b705991` · false: `4f69f336a666`
-- **non_generative_ai** on AI treatment — true: `3a9642a922f2`, `b44c5f9d750b`, `a118d5f04111` · false: `3c64a86d7ceb`
-- **recipient_outcome** on work outcome — true: `d2a572062d17`, `debcb5d23d89`, `a21e56bc3647`, `5e0a84910c2f` · false: `3c64a86d7ceb`
-- **several_studies** on design — true: `adc2e1f5559d`, `a21e56bc3647`, `efdb63fcc740`, `973b1a36d094` · false: `4691351b4b82`
-- **students_work_task** on work outcome — true: `d1c4da812d67`, `fef47ae1cff1`, `381181c99ffb`, `adc2e1f5559d`, `e4335453631c`, `ea4f681009cb`, `fd1024b1b47b`, `1a80b4856f5b`, `340cea3cbaf9`, `b44c5f9d750b`, `918caa69d6c6`, `efdb63fcc740`, `ee6810ace4d8`, `973b1a36d094`, `6d27b84170f5`, `5c529dfac859` · false: `4f69f336a666`
+The answer given most often is taken as the coder's rule; the papers answered the other way are the ones to check.
+
+- **ai_alone** on AI treatment — no majority: true on `a21e56bc3647` Customizing Large Language Models for Business Con; false on `18ebc1353915` Does the long-term administration of proton pump i
+- **ai_as_method** on AI treatment — usually true (2 papers); false on: `18ebc1353915` Does the long-term administration of proton pump i. Examples the usual way: `4f69f336a666`, `6b4381ee3bae`
+- **ai_vs_ai** on AI treatment — no majority: true on `3a9642a922f2` Beyond Advice-taking: How AI Reasoning Prompts Phy; false on `8aadf6a9816e` How AI-Assisted Decision-Making Paradigms and Expl
+- **ai_vs_ai_training** on AI treatment — no majority: true on `43d60f4bf29e` Navigating the Jagged Technological Frontier: Fiel; false on `60748033fdaf` Enhancing EFL Learners’ Competence in Translating 
+- **laypeople_task** on work outcome — no majority: true on `57162b9da1cd` "can You Tell Me?": Designing Copilots to Support ; false on `6b4381ee3bae` How AI-Generated Prompts Shape Emotional Expressio
+- **learning_outcome** on work outcome — usually true (8 papers); false on: `4f69f336a666` Enhancing Empathic Communication in Healthcare Edu. Examples the usual way: `fef47ae1cff1`, `e4335453631c`, `3a9642a922f2`, `cb8ab91d782f`
+- **non_generative_ai** on AI treatment — usually true (3 papers); false on: `3c64a86d7ceb` The Application of AI in Primary Care General Prac. Examples the usual way: `3a9642a922f2`, `b44c5f9d750b`, `a118d5f04111`
+- **recipient_outcome** on work outcome — usually true (4 papers); false on: `3c64a86d7ceb` The Application of AI in Primary Care General Prac. Examples the usual way: `d2a572062d17`, `debcb5d23d89`, `a21e56bc3647`, `5e0a84910c2f`
+- **several_studies** on design — usually true (4 papers); false on: `4691351b4b82` On Worker Behavior in the AI-Enabled Service Triad. Examples the usual way: `adc2e1f5559d`, `a21e56bc3647`, `efdb63fcc740`, `973b1a36d094`
+- **students_work_task** on work outcome — usually true (16 papers); false on: `4f69f336a666` Enhancing Empathic Communication in Healthcare Edu. Examples the usual way: `d1c4da812d67`, `fef47ae1cff1`, `381181c99ffb`, `adc2e1f5559d`
 
 ### (2b) Double-coded papers this coder disagrees on: 5
 

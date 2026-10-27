@@ -570,7 +570,8 @@ def coder_page(coder, by_coder, rules, pool, models, flags, decisions):
             out.append(response_box(coder, rid, crit or "note", "violation", f[3], cur, other_value(cur) if crit else ""))
         out.append(f"<details><summary>abstract</summary><div class='abs'>{esc(e.get('abstract') or '')}</div></details>"
                    f"<details><summary>the model's reading</summary>{model_html(models.get(rid))}</details></div>")
-    # (2) within-coder splits
+    # (2) within-coder splits: the answer the coder gave most often is taken as their rule; the
+    # papers answered the other way are the ones to check, with the evidence; the rest are the examples
     by_tag = defaultdict(list)
     for rid, g in rows.items():
         r = rules.get((coder, rid))
@@ -583,22 +584,43 @@ def coder_page(coder, by_coder, rules, pool, models, flags, decisions):
                 by_tag[t].append((rid, lab[crit]))
     splits = {t: v for t, v in by_tag.items() if len({x[1] for x in v}) > 1}
     out.append(f"<h2>(2) Situations you labelled both ways ({len(splits)})</h2>")
-    out.append("<p class='small mut'>For each situation, your papers with your answer on the criterion it bears on. A split can be right (the papers differ otherwise); where it is not, mark the papers whose label should change.</p>")
+    out.append("<p class='small mut'>For each situation, the answer you gave most often is taken as your rule. The papers you answered the other way come first, "
+               "with the evidence (a reader's check of your label against the criteria and rules, the model's reading of the passages, the abstract): say for each "
+               "whether the label should change. Under them, the papers you judged the usual way, as examples. A split can be right: the papers differ otherwise.</p>")
     for t, v in sorted(splits.items(), key=lambda kv: -len(kv[1])):
         crit = TAGS[t][0]
-        out.append(f"<details open><summary><span class='tag'>{t}</span> {esc(TAGS[t][1])} — <b>{SHORT[crit]}</b>: {sum(1 for x in v if x[1] == 'true')} true, {sum(1 for x in v if x[1] == 'false')} false</summary>")
-        for rid, val in sorted(v, key=lambda x: x[1]):
+        n_true, n_false = sum(1 for x in v if x[1] == "true"), sum(1 for x in v if x[1] == "false")
+        major = None if n_true == n_false else ("true" if n_true > n_false else "false")
+        check = [x for x in v if major is None or x[1] != major]
+        examples = [x for x in v if major is not None and x[1] == major]
+        head = (f"usually <b>{major}</b> ({len(examples)} papers), <b>{other_value(major)}</b> on {len(check)}" if major
+                else f"{n_true} true, {n_false} false — no majority, both sides listed")
+        out.append(f"<details open><summary><span class='tag'>{t}</span> {esc(TAGS[t][1])} — <b>{SHORT[crit]}</b>: {head}</summary>")
+        for rid, val in sorted(check, key=lambda x: x[1]):
             e = pool.get(rid) or {}
             g = rows[rid]
             lab = labels_of(g["values"])
             d = decisions.get((rid, crit))
-            out.append("<div class='card'>" + paper_head(rid, pool, models, [rules[(coder, rid)]])
+            r = rules[(coder, rid)]
+            rc = r[crit] if r[crit].get("reason") else None
+            out.append("<div class='card'>" + paper_head(rid, pool, models, [r])
                        + f"<div>Your labels: {lab_html(lab)}" + (f"<div class='small'>your note: {esc(g['values'].get('review_notes'))}</div>" if g["values"].get("review_notes") else "") + "</div>"
                        + (f"<div class='small flag'>decided by the authors: {SHORT[crit]} = {d['value']} ({esc(d['note'])})</div>" if d else "")
-                       + f"<div class='small mut' style='margin-top:4px'>Is <b>{SHORT[crit]} = {val}</b> right for this paper?</div>"
+                       + (f"<div class='small'>a reader of the criteria and rules finds <b>{SHORT[crit]} = {val}</b> "
+                          + {"yes": "consistent with them", "no": "against them", "uncertain": "undecidable from the passages"}.get(rc["consistent"], rc["consistent"])
+                          + f": {esc(rc['reason'])}" + (f" <span class='mut'>[{esc(rc['rule'][:140])}]</span>" if rc.get("rule") else "") + "</div>" if rc else "")
+                       + f"<div class='small mut' style='margin-top:4px'>You answered <b>{SHORT[crit]} = {val}</b> here"
+                       + (f" and <b>{major}</b> on your other {len(examples)} papers in this situation." if major else ".") + " Is this one right?</div>"
                        + response_box(coder, rid, crit, f"split:{t}", "split", val, other_value(val))
-                       + f"<details><summary>abstract</summary><div class='abs'>{esc(e.get('abstract') or '')}</div></details>"
-                       + f"<details><summary>the model's reading</summary>{model_html(models.get(rid))}</details></div>")
+                       + f"<details open><summary>the model's reading</summary>{model_html(models.get(rid))}</details>"
+                       + f"<details><summary>abstract</summary><div class='abs'>{esc(e.get('abstract') or '')}</div></details></div>")
+        if examples:
+            out.append(f"<details open><summary>Judged the usual way, {SHORT[crit]} = {major}: {len(examples)} papers</summary><ul class='small'>")
+            for rid, val in examples:
+                e = pool.get(rid) or {}
+                note = (rows[rid]["values"].get("review_notes") or "").strip()
+                out.append(f"<li>{esc(e.get('title') or rid)} <span class='mut'>{rid}</span>" + (f" — <span class='mut'>“{esc(note[:120])}”</span>" if note else "") + "</li>")
+            out.append("</ul></details>")
         out.append("</details>")
     out.append(f"</main><script>const CODER='{coder}';{CODER_JS}</script></body></html>")
     return "\n".join(out)

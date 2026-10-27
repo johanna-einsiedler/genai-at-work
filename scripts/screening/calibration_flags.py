@@ -123,8 +123,16 @@ def main() -> int:
                     splits[(t, c)][lab[c]].append(rid)
         both = {k: v for k, v in splits.items() if v["true"] and v["false"]}
         out.append(f"\n### (2a) The same situation labelled both ways: {len(both)} situations\n")
+        out.append("The answer given most often is taken as the coder's rule; the papers answered the other way are the ones to check.\n")
         for (t, c), v in sorted(both.items()):
-            out.append(f"- **{t}** on {SHORT.get(c, c)} — true: " + ", ".join(f"`{x}`" for x in v["true"]) + " · false: " + ", ".join(f"`{x}`" for x in v["false"]))
+            if len(v["true"]) == len(v["false"]):
+                out.append(f"- **{t}** on {SHORT.get(c, c)} — no majority: true on " + ", ".join(f"`{x}` {title(x)[:50]}" for x in v["true"])
+                           + "; false on " + ", ".join(f"`{x}` {title(x)[:50]}" for x in v["false"]))
+                continue
+            major = "true" if len(v["true"]) > len(v["false"]) else "false"
+            minor = "false" if major == "true" else "true"
+            out.append(f"- **{t}** on {SHORT.get(c, c)} — usually {major} ({len(v[major])} papers); {minor} on: "
+                       + "; ".join(f"`{x}` {title(x)[:50]}" for x in v[minor]) + f". Examples the usual way: " + ", ".join(f"`{x}`" for x in v[major][:4]))
         pairs = [f for f in flags if f["kind"] == "pair" and coder in f["coder"].split("+")]
         out.append(f"\n### (2b) Double-coded papers this coder disagrees on: {len(pairs)}\n")
         for f in pairs:
