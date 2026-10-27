@@ -168,13 +168,6 @@ ITEM_COLUMNS = [{"name": "n", "type": "integer", "label": "No.", "required": Tru
 # the model's output schema, the codebook and the coder's stage panels follow this order.
 VARIABLES = [
     # ---- study: stage a, design
-    V("meets_criteria", "study", "boolean", "Meets the criteria",
-      "true when the paper is a Work experiments study as the review defines it: people use a generative AI "
-      "tool, a work outcome is measured per person, team or firm, and there is an experimental or "
-      "quasi-experimental comparison; false excludes the paper here, with the reason in exclusion_reason",
-      conf="design", required=True),
-    V("exclusion_reason", "study", "string", "Exclusion reason",
-      "when meets_criteria is false: which criterion fails and why, one sentence; null otherwise", ev="none"),
     V("scale", "study", "enum", "Scale", "the scale of the study, by the size of the human population studied",
       sheet="Scale", conf="design", required=True),
     V("research_design", "study", "enum", "Research design", "the paper's identification strategy, in the "
@@ -210,8 +203,9 @@ VARIABLES = [
       sheet="Unit of analysis", conf="design", required=True, open_=True),
     V("data_source", "study", "multi", "Data source", "all that apply", sheet="Data Source", conf="design",
       open_=True),
-    V("period_start", "study", "integer", "Data period start", "first year of the data; null if not stated"),
-    V("period_end", "study", "integer", "Data period end", "last year of the data; null if not stated"),
+    V("period_start", "study", "string", "Data period start", "when the data begin, as precisely as the paper "
+      "states it: '2023', '2023-03' or '2023-03-15' (the year of the experiment for a lab study); null if not stated"),
+    V("period_end", "study", "string", "Data period end", "when the data end, in the same form; null if not stated"),
     V("sample_size", "study", "integer", "Sample size", "number of human subjects in the analytic sample across "
       "the paper's tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
       conf="design", required=True),
@@ -221,13 +215,14 @@ VARIABLES = [
       "advancement depended on their performance in the task (performance pay, a bonus, a graded assignment), "
       "not merely on taking part", options=YES_NO_NS, conf="design"),
     V("vendor_affiliated", "study", "enum", "Vendor affiliated", "whether an author is affiliated with, or the "
-      "study was funded or run by, the provider of the AI tool studied (the firm that makes or sells it)",
-      options=YES_NO_NS, conf="design"),
+      "study was funded or run by, the provider of the AI tool studied (the firm that makes or sells it); read from "
+      "the title page and the funding note by the coder, which the model does not see", options=YES_NO_NS, ev="none",
+      filled="human"),
     # ---- study: stage b, concepts
-    V("focus_topic", "study", "multi", "Focus topic", "what the findings speak to", sheet="focus topic", ev="none",
-      open_=True),
-    V("focus_dimension", "study", "multi", "Focus dimension", "whose perspective the findings take",
-      sheet="focus dimension", ev="none"),
+    V("focus_topic", "study", "multi", "Focus topic", "what the findings speak to; the quote is where the paper "
+      "states its question or reads its findings in these terms", sheet="focus topic", open_=True),
+    V("focus_dimension", "study", "multi", "Focus dimension", "whose perspective the findings take: workers' supply "
+      "of labour or firms' demand for it; quoted as focus_topic", sheet="focus dimension"),
     V("same_study_as", "study", "string", "Same study as", "the record id of another included paper that "
       "reports the same experiment or data (a working paper and its published version, two papers on one "
       "rollout), so the analysis counts the study once; null otherwise", ev="none"),
@@ -500,17 +495,17 @@ VARIABLES = [
 
 STAGES = [
     {"id": "design", "label": "Study design", "level": "study",
-     "fields": ["meets_criteria", "exclusion_reason", "scale", "research_design", "design_type", "experimental_design",
+     "fields": ["scale", "research_design", "design_type", "experimental_design",
                 "unit_of_analysis", "data_source", "period_start", "period_end", "sample_size", "preregistered",
                 "incentivized", "vendor_affiliated"],
-     "help": "Code the paper as a whole from the items on how the study was set up: whether it meets the criteria; "
-             "its scale; the research design and the identification design of the main with-versus-without-AI "
-             "comparison; whether the same people worked with and without the AI or different people did; the unit "
-             "the estimates are computed on; the data sources; the years the data cover; the number of human "
-             "subjects in the analytic sample; whether the study was preregistered, whether pay or grades depended "
-             "on performance, and whether an author is affiliated with, or the study funded by, the provider of the "
-             "AI. A paper whose tasks differ in design takes the design of its main comparison here, the others "
-             "noted in task_notes."},
+     "help": "Code the paper as a whole from the items on how the study was set up: its scale; the research design "
+             "and the identification design of the main with-versus-without-AI comparison; whether the same people "
+             "worked with and without the AI or different people did; the unit the estimates are computed on; the "
+             "data sources; when the data begin and end, as precisely as stated; the number of human subjects in the "
+             "analytic sample; whether the study was preregistered and whether pay or grades depended on performance; "
+             "and, from the title page, whether an author is affiliated with, or the study funded by, the provider "
+             "of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the "
+             "others noted in task_notes."},
     {"id": "concepts", "label": "Study concepts", "level": "study",
      "fields": ["focus_topic", "focus_dimension", "same_study_as"],
      "help": "Code what the findings speak to: the focus topics and the perspective they take (demand, supply). "

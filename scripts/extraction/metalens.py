@@ -44,7 +44,7 @@ from ..screening.fulltext_judge import FULLTEXT, load_text  # noqa: E402
 from ..screening.fulltext_metalens import actual_page  # noqa: E402
 from . import schema as S  # noqa: E402
 from . import taxonomy as T  # noqa: E402
-from .checks import FOUND_ALL as FOUND, value_of  # noqa: E402
+from .checks import FOUND_ALL as FOUND, normalize_date, value_of  # noqa: E402
 from .extract import MODEL_DIR, load_model  # noqa: E402
 from .summarize import load_summary  # noqa: E402
 
@@ -295,6 +295,8 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False):
         if v["filled"] == "model":
             cell = study.get(v["field"])
             meta[v["field"]] = _other(cell, v)
+            if v["field"] in ("period_start", "period_end"):
+                meta[v["field"]] = normalize_date(meta[v["field"]])
             if v["ev"] == "value":
                 ev_cell(cell, f"paper_metadata.{v['field']}")
         elif v["filled"] == "code":

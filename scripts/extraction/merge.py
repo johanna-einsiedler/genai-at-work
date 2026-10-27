@@ -358,6 +358,8 @@ def main() -> int:
         n_mapped += apply_mapping(rec, mapping)
         e = pool.get(rid) or {}
         rec["study"]["peer_reviewed"] = peer_reviewed(e)
+        for f in ("period_start", "period_end"):
+            rec["study"][f] = C.normalize_date(rec["study"].get(f))
         add_effect_sizes(rec)
         issues = C.structure(rec) + C.categories(rec) + relabel_issues
         s = load_summary(rid) or {}
@@ -414,7 +416,7 @@ def main() -> int:
             stmt_rows.append({"record_id": rid, **x})
         paper_rows.append({"record_id": rid, "title": mrec.get("title"), "stage": "reviewed" if source != "model" else ("imported" if any(all_corr) else "extracted"),
                            "source": source, "coder": (corr or {}).get("coder", ""), "mode": (corr or {}).get("mode", ""),
-                           "stratum": fr.get("stratum", ""), "pi": fr.get("pi", ""), "meets_criteria": st.get("meets_criteria"),
+                           "stratum": fr.get("stratum", ""), "pi": fr.get("pi", ""),
                            "human_review": int(bool(mrec.get("human_review"))), "human_review_why": mrec.get("human_review_why", ""),
                            "fails_final": fails, "n_tasks": len(rec["tasks"]), "n_results": sum(len(t.get("results") or []) for t in rec["tasks"]),
                            "prompt_hash": mrec.get("prompt_hash"), "schema_hash": mrec.get("schema_hash")})

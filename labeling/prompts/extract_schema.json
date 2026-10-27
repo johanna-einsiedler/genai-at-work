@@ -4,31 +4,6 @@
   "study": {
    "type": "object",
    "properties": {
-    "meets_criteria": {
-     "type": "object",
-     "properties": {
-      "value": {
-       "type": "boolean"
-      },
-      "quote": {
-       "type": "string"
-      },
-      "page": {
-       "type": "integer"
-      }
-     },
-     "required": [
-      "value",
-      "quote",
-      "page"
-     ]
-    },
-    "exclusion_reason": {
-     "type": [
-      "string",
-      "null"
-     ]
-    },
     "scale": {
      "type": "object",
      "properties": {
@@ -178,7 +153,7 @@
      "properties": {
       "value": {
        "type": [
-        "integer",
+        "string",
         "null"
        ]
       },
@@ -200,7 +175,7 @@
      "properties": {
       "value": {
        "type": [
-        "integer",
+        "string",
         "null"
        ]
       },
@@ -280,14 +255,43 @@
       "page"
      ]
     },
-    "vendor_affiliated": {
+    "focus_topic": {
      "type": "object",
      "properties": {
       "value": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "quote": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      },
+      "proposed": {
        "type": [
         "string",
         "null"
        ]
+      }
+     },
+     "required": [
+      "value",
+      "quote",
+      "page",
+      "proposed"
+     ]
+    },
+    "focus_dimension": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
       },
       "quote": {
        "type": "string"
@@ -301,33 +305,6 @@
       "quote",
       "page"
      ]
-    },
-    "focus_topic": {
-     "type": "object",
-     "properties": {
-      "value": {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      },
-      "proposed": {
-       "type": [
-        "string",
-        "null"
-       ]
-      }
-     },
-     "required": [
-      "value",
-      "proposed"
-     ]
-    },
-    "focus_dimension": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
     },
     "same_study_as": {
      "type": [
@@ -371,8 +348,6 @@
     }
    },
    "required": [
-    "meets_criteria",
-    "exclusion_reason",
     "scale",
     "research_design",
     "design_type",
@@ -384,7 +359,6 @@
     "sample_size",
     "preregistered",
     "incentivized",
-    "vendor_affiliated",
     "focus_topic",
     "focus_dimension",
     "same_study_as",

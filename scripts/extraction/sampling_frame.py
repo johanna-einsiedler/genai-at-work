@@ -6,7 +6,7 @@ probability it was drawn for blind labelling, and which coder has it.
     python3 -m scripts.extraction.sampling_frame --topup    # extend to papers extracted since
     python3 -m scripts.extraction.sampling_frame --status
 
-Strata, over the extracted papers (labeling/model/, meets_criteria not false):
+Strata, over the extracted papers (labeling/model/):
   T  the 20-paper test set of the workbook (list_paper_test_set), labelled blind by two authors
   R  routed to a human by the checks (human_review = 1 in extractions.csv), correction mode
   U  the rest; a seeded uniform draw of N_BLIND of them is labelled blind by one coder each,
@@ -51,7 +51,7 @@ def population():
     if not SUMMARY_CSV.exists():
         return out
     for r in read_csv(SUMMARY_CSV):
-        if r.get("status") != "done" or r.get("meets_criteria") == "0":
+        if r.get("status") != "done":
             continue
         out[r["record_id"]] = {"title": r.get("title") or "", "routed": r.get("human_review") == "1"}
     return out

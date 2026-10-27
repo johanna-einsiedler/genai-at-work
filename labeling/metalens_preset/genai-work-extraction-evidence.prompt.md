@@ -1,6 +1,6 @@
 <!-- the extraction runs outside Metalens (scripts/extraction/extract.py); this is its prompt, for reading -->
 
-<!-- extraction prompt; hash 53b84a281e; taxonomy schema f2a6694980; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 5a0d69ad6f; taxonomy schema 0a020c494e; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -28,9 +28,9 @@ The record is built in seven stages, in the order a paper is read. Each stage na
 
 ### a. Study design (study)
 
-Code the paper as a whole from the items on how the study was set up: whether it meets the criteria; its scale; the research design and the identification design of the main with-versus-without-AI comparison; whether the same people worked with and without the AI or different people did; the unit the estimates are computed on; the data sources; the years the data cover; the number of human subjects in the analytic sample; whether the study was preregistered, whether pay or grades depended on performance, and whether an author is affiliated with, or the study funded by, the provider of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the others noted in task_notes.
+Code the paper as a whole from the items on how the study was set up: its scale; the research design and the identification design of the main with-versus-without-AI comparison; whether the same people worked with and without the AI or different people did; the unit the estimates are computed on; the data sources; when the data begin and end, as precisely as stated; the number of human subjects in the analytic sample; whether the study was preregistered and whether pay or grades depended on performance; and, from the title page, whether an author is affiliated with, or the study funded by, the provider of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the others noted in task_notes.
 
-Fields: `meets_criteria`, `exclusion_reason`, `scale`, `research_design`, `design_type`, `experimental_design`, `unit_of_analysis`, `data_source`, `period_start`, `period_end`, `sample_size`, `preregistered`, `incentivized`, `vendor_affiliated`
+Fields: `scale`, `research_design`, `design_type`, `experimental_design`, `unit_of_analysis`, `data_source`, `period_start`, `period_end`, `sample_size`, `preregistered`, `incentivized`, `vendor_affiliated`
 
 ### b. Study concepts (study)
 
@@ -72,10 +72,6 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
 
 ### Study (once per paper)
 
-- **`meets_criteria`** — Meets the criteria (true / false; required; with its own quote; confidence group `design`)  
-  true when the paper is a Work experiments study as the review defines it: people use a generative AI tool, a work outcome is measured per person, team or firm, and there is an experimental or quasi-experimental comparison; false excludes the paper here, with the reason in exclusion_reason.
-- **`exclusion_reason`** — Exclusion reason (text, one line)  
-  when meets_criteria is false: which criterion fails and why, one sentence; null otherwise.
 - **`scale`** — Scale (one category; required; with its own quote; confidence group `design`)  
   the scale of the study, by the size of the human population studied.
     - `micro`: A study at the scale of individuals (e.g. a lab experiment, n of humans in the hundreds)
@@ -125,10 +121,10 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `online_platform_data`: e.g. Github
     - `online_freelancing_data`: e.g. Upwork, Fiverrr, MTurk
     - `other`: Any other data source
-- **`period_start`** — Data period start (integer; with its own quote)  
-  first year of the data; null if not stated.
-- **`period_end`** — Data period end (integer; with its own quote)  
-  last year of the data; null if not stated.
+- **`period_start`** — Data period start (text, one line; with its own quote)  
+  when the data begin, as precisely as the paper states it: '2023', '2023-03' or '2023-03-15' (the year of the experiment for a lab study); null if not stated.
+- **`period_end`** — Data period end (text, one line; with its own quote)  
+  when the data end, in the same form; null if not stated.
 - **`sample_size`** — Sample size (integer; required; with its own quote; confidence group `design`)  
   number of human subjects in the analytic sample across the paper's tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated.
 - **`preregistered`** — Preregistered (one category; with its own quote; confidence group `design`)  
@@ -141,20 +137,20 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `yes`
     - `no`
     - `not_stated`: the paper does not say
-- **`vendor_affiliated`** — Vendor affiliated (one category; with its own quote; confidence group `design`)  
-  whether an author is affiliated with, or the study was funded or run by, the provider of the AI tool studied (the firm that makes or sells it).
+- **`vendor_affiliated`** — Vendor affiliated (one category; filled by the coder, left empty by the model)  
+  whether an author is affiliated with, or the study was funded or run by, the provider of the AI tool studied (the firm that makes or sells it); read from the title page and the funding note by the coder, which the model does not see.
     - `yes`
     - `no`
     - `not_stated`: the paper does not say
-- **`focus_topic`** — Focus topic (several categories; open: `other` + the paper's term allowed)  
-  what the findings speak to.
+- **`focus_topic`** — Focus topic (several categories; with its own quote; open: `other` + the paper's term allowed)  
+  what the findings speak to; the quote is where the paper states its question or reads its findings in these terms.
     - `inequality`: Findings are about inequality effects of AI.
     - `productivity`: Findings are about productivity effects of AI.
     - `substitute_complement`: Findings relate to the substitutions of humans by AI and/or to AI and humans complementing each other.
     - `entry_level`: Findings speak to the debate on AI affecting entry-level jobs.
     - `other`: none of the categories fits: give the paper's own term in `proposed`
-- **`focus_dimension`** — Focus dimension (several categories)  
-  whose perspective the findings take.
+- **`focus_dimension`** — Focus dimension (several categories; with its own quote)  
+  whose perspective the findings take: workers' supply of labour or firms' demand for it; quoted as focus_topic.
     - `demand`: employer perspective
     - `supply`: worker perspective
 - **`same_study_as`** — Same study as (text, one line)  
@@ -504,16 +500,11 @@ result rows carry the estimates; its rules are added when that tier is extracted
 
 ## Which papers
 
-`meets_criteria` is true when, in at least one task, people used a generative AI tool, a
-work outcome was measured for the people, teams or firms doing the work, and that outcome is
-compared with doing the work without the tool or before having it (randomized, staggered,
-pre/post, natural experiment, instrument, discontinuity, or an observational comparison the
-authors treat as the estimate of interest). It is false when the AI is only the researchers'
-method, when the AI is evaluated alone, when every arm uses AI and there is no no-AI
-comparison anywhere in the paper, when the only outcomes are learning, grades, health,
-consumer experience, attitudes or adoption, or when the paper is a protocol, a survey, a
-review or theory. A false value excludes the paper from the dataset; still extract the
-study fields that can be read, leave the tasks empty, and give the reason.
+Every paper that reaches extraction passed the full-text screening; the extractor does not
+decide inclusion again. A paper in which no task yields a result row (the AI was only the
+researchers' method, every arm used AI with no comparison, the outcomes are all outside the
+review's scope) is extracted with its study fields and empty tasks, the reason in
+`study_notes`; the missing rows send it to a coder.
 
 ## Study design
 
@@ -528,8 +519,9 @@ study fields that can be read, leave the tasks empty, and give the reason.
   individual in an experiment.
 - **`sample_size`** is the number of human subjects in the analytic sample across the
   paper's tasks; `n_arm` and `n` give the arm- and row-level counts.
-- **`period_start`** and **`period_end`** are the years the data cover (the year of the
-  experiment for a lab study).
+- **`period_start`** and **`period_end`** are when the data begin and end, as precisely as
+  the paper states it: a year, a year and month, or a full date (`2023`, `2023-03`,
+  `2023-03-15`); the time of the experiment for a lab study.
 - **`data_source`**: experimental_data = outcomes measured in the study's own experiment;
   job_postings = vacancy or posting data; worker_household_survey = a survey of workers or
   households; firm_survey = a survey of firms; public_admin_data = registers and statistics
@@ -537,12 +529,16 @@ study fields that can be read, leave the tasks empty, and give the reason.
   ai_usage_data = logs of AI use from a provider; online_cvs = résumé or profile data;
   online_platform_data = activity on a platform (GitHub, Stack Overflow); online_freelancing_data
   = freelancing marketplaces; any other source is typed as the paper's own term.
-- **`preregistered`**, **`incentivized`**, **`vendor_affiliated`** are read from what the
-  paper states (a registration, the payment scheme, the author affiliations and funding);
-  `not_stated` when it does not say. Performance incentives means pay, a grade or an
-  advancement that depended on how well the task was done, not a flat fee for taking part.
+- **`preregistered`** and **`incentivized`** are read from what the paper states (a
+  registration; the payment scheme); `not_stated` when it does not say. Performance
+  incentives means pay, a grade or an advancement that depended on how well the task was
+  done, not a flat fee for taking part; for employees, a bonus or evaluation tied to the
+  measured performance. **`vendor_affiliated`** is read by the coder from the title page
+  and the funding note, which the model does not see: an author employed by, or the study
+  funded or run by, the firm that makes or sells the AI tool studied.
 - **`focus_topic`** and **`focus_dimension`** are what the paper's findings speak to, not
-  what it mentions.
+  what it mentions; the quote is the passage where the paper states its question or reads
+  its findings in those terms (in the methods or results, since the introduction is withheld).
 - **`same_study_as`** names the record id of another included paper that reports the same
   experiment or data (a working paper and its published version; two papers on one
   rollout), so that the analysis counts the study once. The earlier paper points to the

@@ -194,6 +194,32 @@ def estimand_key(task_id, r):
             (value_of(r.get("subgroup")) or "full sample").strip().lower(), (value_of(r.get("horizon")) or "").strip().lower())
 
 
+DATE_RE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
+MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+
+
+def normalize_date(x):
+    """A period as the paper words it -> 'YYYY', 'YYYY-MM' or 'YYYY-MM-DD' when it can be read
+    ('Jan 2022', 'March 15, 2023', '2023/03', 2023); otherwise the value as given."""
+    if x is None:
+        return None
+    s = str(x).strip()
+    if DATE_RE.match(s):
+        return s
+    if re.fullmatch(r"\d{4}", s.split(".")[0]) and isinstance(x, (int, float)):
+        return s.split(".")[0]
+    m = re.fullmatch(r"(\d{4})[/.](\d{1,2})(?:[/.](\d{1,2}))?", s)
+    if m:
+        y, mo, d = m.groups()
+        return f"{y}-{int(mo):02d}" + (f"-{int(d):02d}" if d else "")
+    m = re.fullmatch(r"(?:(\d{1,2})\s+)?([A-Za-z]{3,9})\.?\s+(\d{4})", s) or re.fullmatch(r"([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})", s)
+    if m:
+        g = m.groups()
+        day, mon, year = (g[0], g[1], g[2]) if g[1] and g[1][0].isalpha() else (g[1], g[0], g[2])
+        mo = MONTHS.get((mon or "")[:3].lower())
+        if mo:
+            return f"{year}-{mo:02d}" + (f"-{int(day):02d}" if day else "")
+    return s
 NO_AI_CONTROLS = {None, "no_ai_concurrent", "no_ai_prior", "placebo_tool", "external_norm", "none"}
 # the contrast a row against the reference arm may carry, by what the reference arm is
 CONTRAST_FOR = {"no_ai_concurrent": {"ai_vs_no_ai"}, "no_ai_prior": {"pre_vs_post", "ai_vs_no_ai"},
@@ -227,11 +253,12 @@ def structure(rec, iwa_ids=None):
 
     study = rec.get("study") or {}
     tasks = rec.get("tasks") or []
-    meets = value_of(study.get("meets_criteria"))
-    if meets is True and not any(t.get("results") for t in tasks):
-        fail("tasks", "no_results", "meets_criteria is true but no result row was extracted")
-    if meets is False and not value_of(study.get("exclusion_reason")):
-        warn("study.exclusion_reason", "no_reason", "meets_criteria is false without a reason")
+    if not any(t.get("results") for t in tasks):
+        fail("tasks", "no_results", "no result row was extracted")
+    for f in ("period_start", "period_end"):
+        d = value_of(study.get(f))
+        if d is not None and not DATE_RE.match(normalize_date(d)):
+            warn(f"study.{f}", "bad_date", f"{f} {d!r} cannot be read as YYYY, YYYY-MM or YYYY-MM-DD")
     sample_size = _num(value_of(study.get("sample_size")))
     same = value_of(study.get("same_study_as"))
     if same and pool_ids() and same not in pool_ids():
@@ -401,7 +428,7 @@ def review_reasons(issues):
 # ------------------------------------------------------------------ selftest
 
 def _selftest():
-    rec = {"study": {"meets_criteria": {"value": True, "quote": "q", "page": 1},
+    rec = {"study": {"period_start": {"value": "spring 2023", "quote": "q", "page": 1},
                      "sample_size": {"value": 100, "quote": "100 participants", "page": 2},
                      "experimental_design": {"value": "across_person", "quote": "q", "page": 1},
                      "same_study_as": "nope",
@@ -431,12 +458,14 @@ def _selftest():
                            "contrast_type": {"value": "ai_vs_no_ai", "proposed": None}, "effect_type": None}]}]}
     issues = numbers_in_quotes(rec) + structure(rec) + categories(rec) + confidence(rec)
     codes = sorted(i["code"] for i in issues)
-    want = ["arm_unknown", "arm_sample_missing", "contrast_mismatch", "control_type_on_treatment", "duplicate_main",
+    want = ["arm_unknown", "arm_sample_missing", "bad_date", "contrast_mismatch", "control_type_on_treatment", "duplicate_main",
             "iwa_unknown", "low_confidence", "n_arm_exceeds_sample", "n_exceeds_arm", "n_obs_below_n", "no_baseline_row",
             "no_estimand_type", "number_not_in_quote", "other_without_term", "p_out_of_range", "same_study_unknown",
             "sign_disagrees"]
     missing = [w for w in want if w not in codes]
     assert not missing, f"missing {missing}; got {codes}"
+    assert [normalize_date(x) for x in ("Jan 2022", "March 15, 2023", "2023/03", 2023, "2024-11-11", "15 Apr 2024", "spring 2023")] \
+        == ["2022-01", "2023-03-15", "2023-03", "2023", "2024-11-11", "2024-04-15", "spring 2023"]
     assert number_in_quote(0.41, "an effect of 0.41 SDs") and number_in_quote(40, "by 40%") \
         and number_in_quote(0.4, "by 40%") and number_in_quote(1475, "n = 1,475 agents") \
         and not number_in_quote(0.4, "by 10.45") and number_in_quote(-0.18, "−0.18 (0.05)") \

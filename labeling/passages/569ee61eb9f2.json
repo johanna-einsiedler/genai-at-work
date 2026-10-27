@@ -3,8 +3,8 @@
  "title": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers",
  "status": "done",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "fb46510e20",
- "read_at": "2026-10-27T00:35:47",
+ "prompt_hash": "6a2a264df7",
+ "read_at": "2026-10-27T01:15:21",
  "sections": {
   "headings": [
    [
@@ -162,18 +162,32 @@
    "id": 1,
    "kind": "passage",
    "page": 4,
-   "text": "AI assistants for software development offer intelligent code suggestions and autocompletion within integrated development environments. As of 2024, prominent examples include GitHub Copilot, Cursor, and Replit Ghostwriter. In our study , we examine the effects of one of these tools, GitHub Copilot. GitHub Copilot was developed by GitHub in partnership with OpenAI.",
+   "text": "We investigate the effects of adopting the version of GitHub Copilot that existed during our experiment period, i.e., 2022-2023. This version of Copilot integrates with the software developers use for coding and acts as an intelligent autocompletion tool.",
    "table": null,
    "bears_on": [
     "ai_model",
-    "vendor_affiliated"
+    "ai_role"
    ],
-   "note": "Names the AI tool and developer.",
+   "note": "AI system and its role",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 2,
+   "kind": "passage",
+   "page": 4,
+   "text": "As developers write code or plain text comments, Copilot analyzes the context and generates relevant code snippets, comments, and documentation. It can autocomplete code that developers might manually type or suggest snippets they would otherwise need to search for online.",
+   "table": null,
+   "bears_on": [
+    "is_agentic",
+    "ai_role"
+   ],
+   "note": "AI capabilities",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 3,
    "kind": "table",
    "page": 5,
    "text": "Table 1: Comparison of Key Experiment Design Features",
@@ -225,49 +239,30 @@
     ]
    },
    "bears_on": [
-    "sample_size",
+    "design_type",
     "period_start",
     "period_end",
-    "design_type",
-    "experimental_design",
-    "unit_of_analysis",
-    "sample_population"
+    "n_arm",
+    "sample_population",
+    "cluster_level"
    ],
-   "note": "Key experimental design features for the 3 experiments.",
+   "note": "Design features for all three experiments",
    "markdown": "**Table 1: Comparison of Key Experiment Design Features**\n|  | Microsoft | Accenture | Anonymous Co. |\n|---|---|---|---|\n| Experiment Period | Sept 2022–Apr 2023 | Jul 2023–Dec 2023 | Sept 2023–Oct 2023 |\n| Sample Period | Jan 2022–Apr 2024 | Jul 2022–Mar 2024 | Jun 2023–Feb 2024 |\n| Sample Size | 1,746 developers | 320 developers | 3,054 developers |\n| Encouragement | Yes (Email) | Yes (Email, training, and nudges) | No |\n| Assignment Level | Individual & team-level | Individual-level | Team-level |\n| Design | Treatment-control randomization | Treatment-control randomization | Randomized staggered rollout |",
    "check": "table_cells",
    "cells_found": "9/9",
    "origin": "sections"
   },
   {
-   "id": 3,
-   "kind": "passage",
-   "page": 5,
-   "text": "The experiment at Microsoft started in the ﬁrst week of September 2022, involving 1,746 developers primarily located in the United States. Of these developers, 50.4% were randomly selected to receive access to GitHub Copilot. 7 Randomization was implemented at both the individual and the team levels",
-   "table": null,
-   "bears_on": [
-    "sample_population",
-    "countries",
-    "n_arm"
-   ],
-   "note": "Microsoft sample details.",
-   "model_text": "The experiment at Microsoft started in the ﬁrst week of September 2022, involving 1,746 developers primarily located in the United States. Of these developers, 50.4% were randomly selected to receive access to GitHub Copilot. Randomization was implemented at both the individual and the team levels.",
-   "check": "snapped",
-   "origin": "sections"
-  },
-  {
    "id": 4,
    "kind": "passage",
    "page": 5,
-   "text": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services. They occupy various positions in the company , ranging from entry-level developers to managers.",
+   "text": "We analyze three randomized experiments conducted with software developers at Microsoft, Accenture, and Anonymous Company.",
    "table": null,
    "bears_on": [
-    "task_name",
-    "task_description",
-    "who",
-    "sample_population"
+    "sample_population",
+    "scale"
    ],
-   "note": "Microsoft tasks and roles.",
+   "note": "Identifies the three populations",
    "check": "page",
    "origin": "sections"
   },
@@ -275,43 +270,43 @@
    "id": 5,
    "kind": "passage",
    "page": 5,
-   "text": "Participants in the treated group were informed by email about the opportunity to sign up for GitHub Copilot. The email also introduced GitHub Copilot as a productivity-enhancing tool and outlined its potential impact on their coding tasks",
+   "text": "The experiment at Microsoft started in the ﬁrst week of September 2022, involving 1,746 developers primarily located in the United States. Of these developers, 50.4% were randomly selected to receive access to GitHub Copilot. 7 Randomization was implemented at both the individual and the team levels",
    "table": null,
    "bears_on": [
-    "arm_description",
-    "instructions_given"
+    "countries",
+    "n_arm",
+    "design_type",
+    "cluster_level"
    ],
-   "note": "Email instruction given to Microsoft treatment group.",
-   "check": "page",
+   "note": "Microsoft experiment details",
+   "model_text": "The experiment at Microsoft started in the ﬁrst week of September 2022, involving 1,746 developers primarily located in the United States. Of these developers, 50.4% were randomly selected to receive access to GitHub Copilot. Randomization was implemented at both the individual and the team levels.",
+   "check": "snapped",
    "origin": "sections"
   },
   {
    "id": 6,
    "kind": "passage",
-   "page": 6,
-   "text": "The Accenture experiment started in the last week of July 2023 and included a number of Accenture ofﬁces located in Southeast Asia. Randomization occurred at the developer level, with 61.3% of the 320 developers assigned to the treatment group.",
+   "page": 5,
+   "text": "Participants in the treated group were informed by email about the opportunity to sign up for GitHub Copilot. The email also introduced GitHub Copilot as a productivity-enhancing tool and outlined its potential impact on their coding tasks",
    "table": null,
    "bears_on": [
-    "sample_population",
-    "countries",
-    "n_arm"
+    "arm_description"
    ],
-   "note": "Accenture sample details.",
+   "note": "Microsoft treatment arm",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 7,
    "kind": "passage",
-   "page": 6,
-   "text": "The Anonymous Company experiment started in October 2023. It involved 3,054 developers who were all eventually invited to use Copilot. The invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023.",
+   "page": 5,
+   "text": "Control group participants did not receive any communication as part of the study , even when they were eventually allowed access.",
    "table": null,
    "bears_on": [
-    "sample_population",
-    "countries",
-    "n_arm"
+    "arm_description",
+    "control_type"
    ],
-   "note": "Anonymous Co sample details.",
+   "note": "Microsoft control arm",
    "check": "page",
    "origin": "sections"
   },
@@ -319,18 +314,87 @@
    "id": 8,
    "kind": "passage",
    "page": 6,
-   "text": "A main outcome of interest is the number of “pull requests”. A pull request can be thought of as a unit of work for software developers. ... We use three additional outcome variables related to the developers’ workﬂow. ... “commits.” ... “build” the code they are working on, and we can observe whether it compiled successfully.",
+   "text": "The Accenture experiment started in the last week of July 2023 and included a number of Accenture ofﬁces located in Southeast Asia. Randomization occurred at the developer level, with 61.3% of the 320 developers assigned to the treatment group.",
+   "table": null,
+   "bears_on": [
+    "countries",
+    "n_arm",
+    "design_type"
+   ],
+   "note": "Accenture experiment details",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 9,
+   "kind": "passage",
+   "page": 6,
+   "text": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session, which explained what GitHub Copilot is, how to use it, and its potential beneﬁts.",
+   "table": null,
+   "bears_on": [
+    "arm_description"
+   ],
+   "note": "Accenture treatment arm",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 10,
+   "kind": "passage",
+   "page": 6,
+   "text": "The Anonymous Company experiment started in October 2023. It involved 3,054 developers who were all eventually invited to use Copilot. The invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023.",
+   "table": null,
+   "bears_on": [
+    "design_type",
+    "n_arm"
+   ],
+   "note": "Anonymous Company experiment details",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 11,
+   "kind": "passage",
+   "page": 6,
+   "text": "All three participating organizations use the version control software GitHub. By observing the developers’ GitHub activity , we can analyze many of the output metrics that are part of their workﬂow.",
+   "table": null,
+   "bears_on": [
+    "data_source"
+   ],
+   "note": "Data source",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 12,
+   "kind": "passage",
+   "page": 6,
+   "text": "A main outcome of interest is the number of “pull requests”. A pull request can be thought of as a unit of work for software developers.",
    "table": null,
    "bears_on": [
     "measure",
     "outcome_class"
    ],
-   "note": "Details of the main outcomes.",
-   "check": "fragments",
+   "note": "Primary outcome variable",
+   "check": "page",
    "origin": "sections"
   },
   {
-   "id": 9,
+   "id": 13,
+   "kind": "passage",
+   "page": 6,
+   "text": "We use three additional outcome variables related to the developers’ workﬂow. Before submitting a pull request, a developer will work separately on her code, tracking smaller changes through “commits.” Periodically , the developer will “build” the code they are working on, and we can observe whether it compiled successfully .",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "outcome_class"
+   ],
+   "note": "Additional outcome variables",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 14,
    "kind": "table",
    "page": 7,
    "text": "Table 2: Balance Table",
@@ -477,44 +541,71 @@
    "bears_on": [
     "mean",
     "sd",
-    "measure",
     "subgroup"
    ],
-   "note": "Pre-treatment balance, providing control and treatment means and SDs.",
+   "note": "Pre-treatment summary statistics and balance for all arms",
    "markdown": "**Table 2: Balance Table**\n|  | Control Mean | Control SD | Treatment Mean | Treatment SD | Difference | p-value |\n|---|---|---|---|---|---|---|\n| Panel A: Microsoft |  |  |  |  |  |  |\n| Pull Requests | 0.86 | 1.49 | 0.87 | 1.50 | 0.01 | 0.88 |\n| Commits | 9.43 | 14.86 | 9.36 | 14.80 | -0.07 | 0.94 |\n| Builds | 7.76 | 12.99 | 7.67 | 12.73 | -0.09 | 0.91 |\n| Build Success Rate | 0.72 | 0.30 | 0.75 | 0.29 | 0.02 | 0.33 |\n| Short Tenure | 0.48 | 0.50 | 0.52 | 0.50 | 0.04 | 0.23 |\n| Junior Level | 0.55 | 0.50 | 0.61 | 0.49 | 0.06 | 0.03** |\n| Panel B: Accenture |  |  |  |  |  |  |\n| Pull Requests | 0.13 | 0.47 | 0.14 | 0.47 | 0.00 | 0.85 |\n| Commits | 2.56 | 6.00 | 3.64 | 7.25 | 1.08 | 0.01** |\n| Builds | 0.96 | 2.54 | 1.10 | 2.68 | 0.14 | 0.38 |\n| Build Success Rate | 0.51 | 0.37 | 0.54 | 0.38 | 0.03 | 0.40 |\n| Panel C: Anonymous |  |  |  |  |  |  |\n| Pull Requests | 0.73 | 1.23 | 0.73 | 1.19 | -0.00 | 0.99 |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 10,
+   "id": 15,
    "kind": "passage",
    "page": 10,
-   "text": "We exploit the experimental variation and address imperfect compliance by using assignment to treatment as an instrument for GitHub Copilot adoption. Hence, we estimate a local average treatment effect (LATE) that captures the impact of Copilot adoption on treatment group developers encouraged to try it.",
-   "table": null,
-   "bears_on": [
-    "estimand_type"
-   ],
-   "note": "Estimand.",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 11,
-   "kind": "passage",
-   "page": 10,
-   "text": "For each experiment, we observe data at the developer-week level.",
+   "text": "For each experiment, we observe data at the developer-week level. To gain precision, we control for both developer and week ﬁxed effects",
    "table": null,
    "bears_on": [
     "unit_of_analysis",
     "measured_on"
    ],
-   "note": "Unit of observation.",
+   "note": "Unit of analysis",
    "check": "page",
    "origin": "sections"
   },
   {
-   "id": 12,
+   "id": 16,
+   "kind": "passage",
+   "page": 10,
+   "text": "We exploit the experimental variation and address imperfect compliance by using assignment to treatment as an instrument for GitHub Copilot adoption. Hence, we estimate a local average treatment effect (LATE)",
+   "table": null,
+   "bears_on": [
+    "estimand_type",
+    "ai_measure"
+   ],
+   "note": "Estimand type",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 17,
+   "kind": "passage",
+   "page": 11,
+   "text": "To avoid arbitrary decisions about which post-experiment periods to include in the analysis, we weight the 2SLS estimates by the (period-by-period) difference in adoption across treatment and control groups.",
+   "table": null,
+   "bears_on": [
+    "estimand_type",
+    "result_notes"
+   ],
+   "note": "Weighted IV strategy explanation",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 18,
+   "kind": "passage",
+   "page": 11,
+   "text": "To aid interpretation, we express coefﬁcients as percentage effects by dividing each by the pre-treatment mean in the control group and multiplying by 100.",
+   "table": null,
+   "bears_on": [
+    "effect_units"
+   ],
+   "note": "Units for effect sizes in result tables",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 19,
    "kind": "table",
    "page": 12,
    "text": "Table 3: Experiment-by-Experiment Results",
@@ -625,17 +716,31 @@
    "bears_on": [
     "effect_reported",
     "se",
-    "measure",
+    "p_reported",
+    "is_main",
     "estimand_type"
    ],
-   "note": "Main effects table for output quantities.",
+   "note": "Main results for all experiments and combined pooled effects",
    "markdown": "**Table 3: Experiment-by-Experiment Results**\n| Outcome | Microsoft DiD | Microsoft W-IV | Accenture DiD | Accenture W-IV | Anon. Comp. DiD | Anon. Comp. W-IV | Pooled DiD | Pooled W-IV |\n|---|---|---|---|---|---|---|---|---|\n| Pull Requests | 7.63*** | 27.38** | 52.65*** | 17.94 | 1.70 | 54.03 | 6.24*** | 26.08** |\n|  | (2.49) | (12.88) | (9.46) | (18.72) | (2.47) | (42.63) | (1.72) | (10.3) |\n| Commits | 7.03*** | 18.32 | 12.85 | -4.48 | - | - | 7.25*** | 13.55 |\n|  | (2.32) | (11.25) | (11.62) | (21.88) | - | - | (2.28) | (10.0) |\n| Builds | 7.11*** | 23.19 | 39.66*** | 92.40*** | - | - | 8.23*** | 38.38*** |\n|  | (2.65) | (14.20) | (14.03) | (26.78) | - | - | (2.6) | (12.55) |\n| Build Success Rate | -0.65 | -1.34 | -20.72*** | -17.40** | - | - | -1.13 | -5.53 |\n|  | (0.79) | (4.23) | (5.06) | (7.12) | - | - | (0.78) | (3.64) |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 13,
+   "id": 20,
+   "kind": "passage",
+   "page": 12,
+   "text": "Standard errors are clustered at the level of treatment assignment, which varies across experiments (Microsoft: mixed team-level and individual assignment; Accenture: individual assignment; Anonymous Company: team-level assignment.)",
+   "table": null,
+   "bears_on": [
+    "cluster_level"
+   ],
+   "note": "Clustering level for standard errors",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 21,
    "kind": "table",
    "page": 14,
    "text": "Table 4: Impact on Quality Measures at Microsoft.",
@@ -738,74 +843,100 @@
    "bears_on": [
     "effect_reported",
     "se",
-    "measure",
+    "p_reported",
     "mean",
-    "sd"
+    "sd",
+    "measure",
+    "outcome_class"
    ],
-   "note": "Effects on quality measures at Microsoft.",
+   "note": "Additional code quality outcomes for Microsoft",
    "markdown": "**Table 4: Impact on Quality Measures at Microsoft.**\n| Outcome | Mean Dep | ITT | IV | Weighted IV |\n|---|---|---|---|---|\n| Approval Rate | 0.60 | 3.78*** | 24.02** | 9.88*** |\n|  | (0.17) | (1.16) | (11.54) | (3.28) |\n| Any Approver? | 0.37 | 4.01** | 17.83 | 6.87* |\n|  | (0.48) | (1.92) | (13.70) | (4.08) |\n| # Comments Received | 0.92 | 11.98 | 120.34 | 22.65 |\n|  | (2.13) | (9.93) | (73.55) | (28.07) |\n| # Conﬂicts | 0.02 | -3.05 | -126.81 | 7.52 |\n|  | (0.07) | (15.66) | (110.03) | (50.16) |\n| # Conﬂicts Per File | 0.01 | 1.65 | -31.40 | -9.50 |\n|  | (0.04) | (6.80) | (44.92) | (23.92) |\n| Hours To PR Completion | 21.84 | 8.74 | 58.77 | -7.02 |\n|  | (48.55) | (8.05) | (55.03) | (25.27) |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 14,
+   "id": 22,
    "kind": "passage",
-   "page": 19,
-   "text": "short-tenure developers increase their output by 27% to 39% while long-tenure developers experience smaller gains of 8% to 13%. ... junior developers increase their output by 21% to 40% while senior developers have more marginal gains of 7% to 16%.",
+   "page": 18,
+   "text": "short-tenure developers increase their output by 27% to 39% while long-tenure developers experience smaller gains of 8% to 13%.",
    "table": null,
    "bears_on": [
     "effect_reported",
     "subgroup"
    ],
-   "note": "Heterogeneity in effects based on subgroups.",
-   "check": "fragments",
+   "note": "Subgroup effect heterogeneity by tenure",
+   "check": "other_page",
    "origin": "sections"
   },
   {
-   "id": 15,
+   "id": 23,
    "kind": "passage",
-   "page": 24,
-   "text": "In the original sample of the dataset, we have 1,746 individuals. We kept only software developers, which leaves us with 1,538, and we dropped people who switched organizations, leaving us 1,522. Finally , we dropped one individual who adopted Copilot before the experiment started, with a ﬁnal sample of 1,521.",
+   "page": 18,
+   "text": "junior developers increase their output by 21% to 40% while senior developers have more marginal gains of 7% to 16%.",
    "table": null,
    "bears_on": [
-    "sample_size",
-    "n_arm"
+    "effect_reported",
+    "subgroup"
    ],
-   "note": "Microsoft final sample.",
+   "note": "Subgroup effect heterogeneity by level",
+   "check": "other_page",
+   "origin": "sections"
+  },
+  {
+   "id": 24,
+   "kind": "passage",
+   "page": 24,
+   "text": "In the original sample of the dataset, we have 1,746 individuals. We kept only software developers, which leaves us with 1,538, and we dropped people who switched organizations, leaving us 1,522.",
+   "table": null,
+   "bears_on": [
+    "sample_size"
+   ],
+   "note": "Analytic sample construction Microsoft part 1",
    "check": "page",
    "origin": "sections"
   },
   {
-   "id": 16,
+   "id": 25,
+   "kind": "passage",
+   "page": 24,
+   "text": "Finally , we dropped one individual who adopted Copilot before the experiment started, with a ﬁnal sample of 1,521.",
+   "table": null,
+   "bears_on": [
+    "sample_size"
+   ],
+   "note": "Analytic sample construction Microsoft part 2",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 26,
    "kind": "passage",
    "page": 24,
    "text": "We start with the original dataset containing 369 individuals. After dropping individuals with no outcome measures, we are left with 320. After further dropping individuals who left the company , we are left with a ﬁnal sample of 316.",
    "table": null,
    "bears_on": [
-    "sample_size",
-    "n_arm"
+    "sample_size"
    ],
-   "note": "Accenture final sample.",
+   "note": "Analytic sample construction Accenture",
    "check": "page",
    "origin": "sections"
   },
   {
-   "id": 17,
+   "id": 27,
    "kind": "passage",
    "page": 24,
    "text": "The original sample has 3,054 individuals. We drop individuals who have shown/adopted before they were given access, and are left with a ﬁnal sample of 3,030 individuals.",
    "table": null,
    "bears_on": [
-    "sample_size",
-    "n_arm"
+    "sample_size"
    ],
-   "note": "Anonymous Co final sample.",
+   "note": "Analytic sample construction Anonymous Company",
    "check": "page",
    "origin": "sections"
   },
   {
-   "id": 18,
+   "id": 28,
    "kind": "table",
    "page": 25,
    "text": "Table 5: ITT Estimates of Effect of Copilot.",
@@ -898,16 +1029,17 @@
    "bears_on": [
     "effect_reported",
     "se",
-    "estimand_type"
+    "estimand_type",
+    "p_reported"
    ],
-   "note": "Intention to treat results.",
+   "note": "Alternative Intent-to-treat estimates",
    "markdown": "**Table 5: ITT Estimates of Effect of Copilot.**\n| Outcome | Microsoft ITT | Microsoft IV | Accenture ITT | Accenture IV | Pooled ITT | Pooled IV |\n|---|---|---|---|---|---|---|\n| Pull Requests | 3.91 | 22.19 | 9.41 | 18.65 | 4.66 | 20.16 |\n|  | (3.83) | (22.02) | (9.65) | (18.96) | (3.56) | (14.37) |\n| Commits | 3.20 | 18.19 | 1.65 | 3.28 | 3.08 | 11.93 |\n|  | (3.40) | (19.45) | (11.54) | (22.86) | (3.26) | (14.81) |\n| Builds | 5.09 | 28.89 | 56.45*** | 111.90*** | 9.49** | 64.84*** |\n|  | (4.22) | (24.27) | (13.79) | (27.77) | (4.04) | (18.27) |\n| Build Success Rate | 0.33 | 1.81 | -9.73* | -17.24* | -0.22 | -5.14 |\n|  | (1.38) | (7.65) | (5.73) | (10.09) | (1.34) | (6.1) |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
   },
   {
-   "id": 19,
+   "id": 29,
    "kind": "table",
    "page": 27,
    "text": "Table 6: Dynamic Treatment Effects",
@@ -982,31 +1114,56 @@
    "bears_on": [
     "effect_reported",
     "se",
+    "p_reported",
     "horizon"
    ],
-   "note": "Dynamic treatment effects (short vs long term).",
+   "note": "Effects broken out by time horizon",
    "markdown": "**Table 6: Dynamic Treatment Effects**\n| Outcome | DiD Short Term | DiD Long Term | WIV Short Term | WIV Long Term |\n|---|---|---|---|---|\n| Pull Requests | 2.16 | 10.55*** | 32.39* | 31.51 |\n|  | (2.45) | (3.35) | (18.39) | (22.17) |\n| Commits | 4.24* | 7.13** | 29.33 | 14.83 |\n|  | (2.37) | (3.24) | (18.41) | (19.41) |\n| Builds | 4.43* | 7.46** | 36.21 | 19.55 |\n|  | (2.57) | (3.62) | (22.21) | (23.58) |\n| Build Success Rate | -1.17 | -1.52 | -5.47 | 1.39 |\n|  | (0.81) | (0.97) | (7.73) | (6.57) |",
    "check": "table_cells",
    "cells_found": "32/32",
    "origin": "sections"
   },
   {
-   "id": 20,
+   "id": 30,
    "kind": "passage",
-   "page": 32,
-   "text": "This experiment was abandoned by the company after Accenture laid off 19,000 employees that same month (cnn.com), including 42% of the developers participating in this experiment. Still, this attrition was balanced across treatment and control, and we can thus subset to the 204 developers who were not let go for our analysis",
+   "page": 29,
+   "text": "At Microsoft, most developers are responsible for maintaining and evolving long-lived ﬁrst-party products and cloud services. Their code ships directly to users and is updated continuously; therefore, the teams own design, implementation, automated testing, and post-release telemetry in a single, tight feedback loop.",
    "table": null,
    "bears_on": [
-    "sample_size",
-    "n_arm",
-    "exclusion_reason"
+    "task_description"
    ],
-   "note": "First Accenture experiment details, mentions 204 developers.",
+   "note": "Microsoft task description",
    "check": "page",
    "origin": "sections"
   },
   {
-   "id": 21,
+   "id": 31,
+   "kind": "passage",
+   "page": 29,
+   "text": "Accenture is a service-based company that specializes in resolving client issues and providing support for pre-existing applications, primarily to external clients, rather than developing proprietary products. The majority of software development work focuses on client projects across various industries.",
+   "table": null,
+   "bears_on": [
+    "task_description"
+   ],
+   "note": "Accenture task description",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 32,
+   "kind": "passage",
+   "page": 29,
+   "text": "In such companies, software developers usually work on three overlapping roles—(i) ﬁrmware developers who write code that runs on the computer chips that control hardware components, (ii) factory-automation engineers who build supervisory control software for assembly lines, and (iii) integration engineers",
+   "table": null,
+   "bears_on": [
+    "task_description"
+   ],
+   "note": "Anonymous Company task description",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 33,
    "kind": "table",
    "page": 32,
    "text": "Table 7: Balance Table for First Accenture Experiment",
@@ -1062,16 +1219,17 @@
    },
    "bears_on": [
     "mean",
-    "sd"
+    "sd",
+    "task_notes"
    ],
-   "note": "Balance for the first Accenture experiment.",
+   "note": "Pre-treatment balance for dropped Accenture experiment",
    "markdown": "**Table 7: Balance Table for First Accenture Experiment**\n|  | Control Mean | Control Std. Dev | Treatment Mean | Treatment Std. Dev | Difference | p-value |\n|---|---|---|---|---|---|---|\n| Pull Requests | 0.08 | 0.26 | 0.09 | 0.29 | 0.02 | 0.38 |\n| Commits | 6.28 | 11.24 | 5.28 | 10.09 | -1.00 | 0.30 |\n| Builds | 5.32 | 10.32 | 5.23 | 10.52 | -0.09 | 0.93 |\n| Build Success Rate | 0.49 | 0.33 | 0.50 | 0.33 | 0.01 | 0.60 |",
    "check": "table_cells",
    "cells_found": "24/24",
    "origin": "sections"
   },
   {
-   "id": 22,
+   "id": 34,
    "kind": "table",
    "page": 33,
    "text": "Table 8: Weighted IV Results for First Accenture Experiment",
@@ -1126,21 +1284,22 @@
    },
    "bears_on": [
     "effect_reported",
-    "se"
+    "se",
+    "task_notes"
    ],
-   "note": "Effects for the first Accenture experiment.",
+   "note": "Results for the dropped Accenture experiment",
    "markdown": "**Table 8: Weighted IV Results for First Accenture Experiment**\n| Outcome | Accenture #1 |\n|---|---|\n| Pull Requests | -39.18 |\n|  | (36.78) |\n| Commits | 43.04 |\n|  | (38.80) |\n| Builds | 12.33 |\n|  | (53.60) |\n| Build Success Rate | -0.99 |\n|  | (16.51) |\n| N Developers | 204 |\n| N Clusters | 204 |",
    "check": "table_cells",
    "cells_found": "10/10",
    "origin": "sections"
   },
   {
-   "id": 23,
+   "id": 35,
    "kind": "table",
    "page": 35,
-   "text": "Table 9: Alternative Speciﬁcations for Experimental Results",
+   "text": "Table 9: Alternative Specifications for Experimental Results",
    "table": {
-    "caption": "Table 9: Alternative Speciﬁcations for Experimental Results",
+    "caption": "Table 9: Alternative Specifications for Experimental Results",
     "header": [
      "Outcome",
      "Microsoft DiD",
@@ -1318,10 +1477,11 @@
    "bears_on": [
     "effect_reported",
     "se",
-    "p_value"
+    "estimand_type",
+    "p_reported"
    ],
-   "note": "Extremely wide robustness table showing IV, DiD, Poisson.",
-   "markdown": "**Table 9: Alternative Speciﬁcations for Experimental Results**\n| Outcome | Microsoft DiD | Microsoft DiD-P | Microsoft IV | Microsoft W-IV | Accenture DiD | Accenture DiD-P | Accenture IV | Accenture W-IV | Anon. Comp. DiD | Anon. Comp. DiD-P | Anon. Comp. IV | Anon. Comp. WIV | Pooled DiD | Pooled DiD-P | Pooled IV | Pooled W-IV |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Pull Requests | 7.63*** | 6.81*** | 10.53 | 27.38** | 52.65*** | 22.54** | 15.97 | 17.94 | 1.70 | 2.77 | 54.03 | 54.03 | 6.24*** | 5.23*** | 18.73 | 26.08** |\n|  | (2.49) | (2.52) | (24.82) | (12.88) | (9.46) | (9.35) | (21.26) | (18.72) | (2.47) | (2.35) | (42.63) | (42.63) | (1.72) | (1.69) | (15.1) | (10.3) |\n| Commits | 7.03*** | 6.42*** | 5.54 | 18.32 | 12.85 | -8.67 | -3.60 | -4.48 | - | - | - | - | 7.25*** | 5.82** | 0.97 | 13.55 |\n|  | (2.32) | (2.46) | (22.20) | (11.25) | (11.62) | (12.08) | (22.19) | (21.88) | - | - | - | - | (2.28) | (2.41) | (15.69) | (10.0) |\n| Builds | 7.11*** | 7.25*** | 5.87 | 23.19 | 39.66*** | 13.70 | 96.05*** | 92.40*** | - | - | - | - | 8.23*** | 7.56*** | 49.66** | 38.38*** |\n|  | (2.65) | (2.74) | (27.25) | (14.20) | (14.03) | (12.10) | (28.05) | (26.78) | - | - | - | - | (2.6) | (2.67) | (19.55) | (12.55) |\n| Build Success Rate | -0.65 | -0.66 | 3.92 | -1.34 | -20.72*** | -19.59*** | -18.10* | -17.40** | - | - | - | - | -1.13 | -1.05 | -5.39 | -5.53 |\n|  | (0.79) | (0.78) | (8.17) | (4.23) | (5.06) | (5.36) | (9.55) | (7.12) | - | - | - | - | (0.78) | (0.77) | (6.21) | (3.64) |",
+   "note": "Alternative specifications and estimations for robust coverage",
+   "markdown": "**Table 9: Alternative Specifications for Experimental Results**\n| Outcome | Microsoft DiD | Microsoft DiD-P | Microsoft IV | Microsoft W-IV | Accenture DiD | Accenture DiD-P | Accenture IV | Accenture W-IV | Anon. Comp. DiD | Anon. Comp. DiD-P | Anon. Comp. IV | Anon. Comp. WIV | Pooled DiD | Pooled DiD-P | Pooled IV | Pooled W-IV |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Pull Requests | 7.63*** | 6.81*** | 10.53 | 27.38** | 52.65*** | 22.54** | 15.97 | 17.94 | 1.70 | 2.77 | 54.03 | 54.03 | 6.24*** | 5.23*** | 18.73 | 26.08** |\n|  | (2.49) | (2.52) | (24.82) | (12.88) | (9.46) | (9.35) | (21.26) | (18.72) | (2.47) | (2.35) | (42.63) | (42.63) | (1.72) | (1.69) | (15.1) | (10.3) |\n| Commits | 7.03*** | 6.42*** | 5.54 | 18.32 | 12.85 | -8.67 | -3.60 | -4.48 | - | - | - | - | 7.25*** | 5.82** | 0.97 | 13.55 |\n|  | (2.32) | (2.46) | (22.20) | (11.25) | (11.62) | (12.08) | (22.19) | (21.88) | - | - | - | - | (2.28) | (2.41) | (15.69) | (10.0) |\n| Builds | 7.11*** | 7.25*** | 5.87 | 23.19 | 39.66*** | 13.70 | 96.05*** | 92.40*** | - | - | - | - | 8.23*** | 7.56*** | 49.66** | 38.38*** |\n|  | (2.65) | (2.74) | (27.25) | (14.20) | (14.03) | (12.10) | (28.05) | (26.78) | - | - | - | - | (2.6) | (2.67) | (19.55) | (12.55) |\n| Build Success Rate | -0.65 | -0.66 | 3.92 | -1.34 | -20.72*** | -19.59*** | -18.10* | -17.40** | - | - | - | - | -1.13 | -1.05 | -5.39 | -5.53 |\n|  | (0.79) | (0.78) | (8.17) | (4.23) | (5.06) | (5.36) | (9.55) | (7.12) | - | - | - | - | (0.78) | (0.77) | (6.21) | (3.64) |",
    "check": "table_cells",
    "cells_found": "40/40",
    "origin": "sections"
@@ -1355,19 +1515,19 @@
   },
   {
    "group": "other_outcomes",
-   "answerable": "low",
-   "missing": "Self-reports, learning, and labour-market outcomes are not measured."
+   "answerable": "high",
+   "missing": ""
   }
  ],
- "n_items": 23,
+ "n_items": 35,
  "n_tables": 9,
  "n_failed": 0,
  "n_outside": 0,
  "n_abstract": 0,
  "usage": {
-  "input_tokens": 23949,
-  "output_tokens": 8379,
-  "thinking_tokens": 11035,
+  "input_tokens": 23934,
+  "output_tokens": 9606,
+  "thinking_tokens": 14254,
   "model_version": "gemini-3.1-pro-preview"
  }
 }

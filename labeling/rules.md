@@ -24,16 +24,11 @@ result rows carry the estimates; its rules are added when that tier is extracted
 
 ## Which papers
 
-`meets_criteria` is true when, in at least one task, people used a generative AI tool, a
-work outcome was measured for the people, teams or firms doing the work, and that outcome is
-compared with doing the work without the tool or before having it (randomized, staggered,
-pre/post, natural experiment, instrument, discontinuity, or an observational comparison the
-authors treat as the estimate of interest). It is false when the AI is only the researchers'
-method, when the AI is evaluated alone, when every arm uses AI and there is no no-AI
-comparison anywhere in the paper, when the only outcomes are learning, grades, health,
-consumer experience, attitudes or adoption, or when the paper is a protocol, a survey, a
-review or theory. A false value excludes the paper from the dataset; still extract the
-study fields that can be read, leave the tasks empty, and give the reason.
+Every paper that reaches extraction passed the full-text screening; the extractor does not
+decide inclusion again. A paper in which no task yields a result row (the AI was only the
+researchers' method, every arm used AI with no comparison, the outcomes are all outside the
+review's scope) is extracted with its study fields and empty tasks, the reason in
+`study_notes`; the missing rows send it to a coder.
 
 ## Study design
 
@@ -48,8 +43,9 @@ study fields that can be read, leave the tasks empty, and give the reason.
   individual in an experiment.
 - **`sample_size`** is the number of human subjects in the analytic sample across the
   paper's tasks; `n_arm` and `n` give the arm- and row-level counts.
-- **`period_start`** and **`period_end`** are the years the data cover (the year of the
-  experiment for a lab study).
+- **`period_start`** and **`period_end`** are when the data begin and end, as precisely as
+  the paper states it: a year, a year and month, or a full date (`2023`, `2023-03`,
+  `2023-03-15`); the time of the experiment for a lab study.
 - **`data_source`**: experimental_data = outcomes measured in the study's own experiment;
   job_postings = vacancy or posting data; worker_household_survey = a survey of workers or
   households; firm_survey = a survey of firms; public_admin_data = registers and statistics
@@ -57,12 +53,16 @@ study fields that can be read, leave the tasks empty, and give the reason.
   ai_usage_data = logs of AI use from a provider; online_cvs = résumé or profile data;
   online_platform_data = activity on a platform (GitHub, Stack Overflow); online_freelancing_data
   = freelancing marketplaces; any other source is typed as the paper's own term.
-- **`preregistered`**, **`incentivized`**, **`vendor_affiliated`** are read from what the
-  paper states (a registration, the payment scheme, the author affiliations and funding);
-  `not_stated` when it does not say. Performance incentives means pay, a grade or an
-  advancement that depended on how well the task was done, not a flat fee for taking part.
+- **`preregistered`** and **`incentivized`** are read from what the paper states (a
+  registration; the payment scheme); `not_stated` when it does not say. Performance
+  incentives means pay, a grade or an advancement that depended on how well the task was
+  done, not a flat fee for taking part; for employees, a bonus or evaluation tied to the
+  measured performance. **`vendor_affiliated`** is read by the coder from the title page
+  and the funding note, which the model does not see: an author employed by, or the study
+  funded or run by, the firm that makes or sells the AI tool studied.
 - **`focus_topic`** and **`focus_dimension`** are what the paper's findings speak to, not
-  what it mentions.
+  what it mentions; the quote is the passage where the paper states its question or reads
+  its findings in those terms (in the methods or results, since the introduction is withheld).
 - **`same_study_as`** names the record id of another included paper that reports the same
   experiment or data (a working paper and its published version; two papers on one
   rollout), so that the analysis counts the study once. The earlier paper points to the

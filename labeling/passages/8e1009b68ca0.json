@@ -3,8 +3,8 @@
  "title": "Evaluation of a Retrieval-Augmented Generation-Powered Chatbot for Pre-CT Informed Consent: a Prospective Comparative Study",
  "status": "done",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "fb46510e20",
- "read_at": "2026-10-27T00:35:29",
+ "prompt_hash": "6a2a264df7",
+ "read_at": "2026-10-27T01:14:26",
  "sections": {
   "headings": [
    [
@@ -58,10 +58,18 @@
    "id": 1,
    "kind": "passage",
    "page": 2,
-   "text": "This monocentric prospective comparative study developed and leveraged a RAG-powered chat application named PIA, evaluating the feasibility, usability, and effectiveness of integrating PIA for obtaining pre-CT informed consent into the clinical workflow between November and December 2024. Participants were randomly assigned to one of two groups.",
+   "text": "Participants were randomly assigned to one of two groups. In the PIA group, participants first received pre-CT information via the PIA chat app on an iPad, after which they were asked to answer questions about satisfaction, clarity and comprehension of information, and concerns. Afterward, they underwent the standard physician consultation and informed consent process required for legal reasons.",
    "table": null,
-   "bears_on": [],
-   "note": "Establishes study design, setup, and randomization of participants.",
+   "bears_on": [
+    "research_design",
+    "experimental_design",
+    "arm_id",
+    "arm_label",
+    "arm_description",
+    "task_name",
+    "task_description"
+   ],
+   "note": "Describes the treatment arm and the task structure.",
    "check": "page",
    "origin": "sections"
   },
@@ -69,10 +77,16 @@
    "id": 2,
    "kind": "passage",
    "page": 2,
-   "text": "In the PIA group, participants first received pre-CT information via the PIA chat app on an iPad, after which they were asked to answer questions about satisfaction, clarity and comprehension of information, and concerns. Afterward, they underwent the standard physician consultation and informed consent process required for legal reasons.",
+   "text": "In contrast, the control group received only the standard pre-CT physician consultation and informed consent, which is also routinely done via iPad at our institution, and were then asked the identical questions.",
    "table": null,
-   "bears_on": [],
-   "note": "Describes the treatment arm and the sequence of tasks for the PIA group.",
+   "bears_on": [
+    "control_type",
+    "is_baseline",
+    "arm_id",
+    "arm_label",
+    "arm_description"
+   ],
+   "note": "Describes the baseline control group.",
    "check": "page",
    "origin": "sections"
   },
@@ -80,43 +94,58 @@
    "id": 3,
    "kind": "passage",
    "page": 2,
-   "text": "In contrast, the control group received only the standard pre-CT physician consultation and informed consent, which is also routinely done via iPad at our institution, and were then asked the identical questions.",
+   "text": "Eligible participants were individuals aged 18 years or older who were scheduled for CT imaging as part of standard diagnostic or clinical care at the [anonymized] on November 11, November 12, December 9, or December 10, 2024.",
    "table": null,
-   "bears_on": [],
-   "note": "Describes the control arm and their workflow.",
+   "bears_on": [
+    "period_start",
+    "period_end",
+    "sample_population",
+    "who"
+   ],
+   "note": "Identifies the participant population and the precise dates of data collection.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 4,
    "kind": "passage",
-   "page": 2,
-   "text": "If patients could not use the iPad themselves, a staff member assisted in filling out the responses. However, in the intervention group, this assistance did not include any additional explanation of the procedure beyond what was provided by the chatbot.",
+   "page": 3,
+   "text": "We developed six ten-point Likert-scale questions to compare the perceived clarity of information, reduction of concerns, level of information, and satisfaction with information in the PIA group after information counseling with PIA alone versus after the doctor-led counseling and informed consent process alone in the control group.",
    "table": null,
-   "bears_on": [],
-   "note": "Notes the constraints on human assistance provided to participants using the AI.",
+   "bears_on": [
+    "measure",
+    "measure_unit",
+    "task_structure"
+   ],
+   "note": "Lists the primary self-reported outcome measures and their scale.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 5,
    "kind": "passage",
-   "page": 2,
-   "text": "The sample size was determined with a priori power analysis for an independent-sample t-test (two-sided α = 0.05, power = 0.80) to detect a moderate effect size of Cohen’s d = 0.60. This effect size corresponds to a one-point difference on the ten-point Likert scale questions.",
+   "page": 3,
+   "text": "Additionally, we recorded the duration of the doctor consultation and informed consent discussion, following either the use of the PIA or the standard doctor consultation alone.",
    "table": null,
-   "bears_on": [],
-   "note": "Provides power analysis and planned sample sizing.",
+   "bears_on": [
+    "measure"
+   ],
+   "note": "Introduces the duration outcome.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 6,
    "kind": "passage",
-   "page": 2,
-   "text": "Eligible participants were individuals aged 18 years or older who were scheduled for CT imaging as part of standard diagnostic or clinical care at the [anonymized] on November 11, November 12, December 9, or December 10, 2024.",
+   "page": 3,
+   "text": "PIA is a RAG-powered chatbot designed to facilitate pre-CT informed consent in German. It integrates OpenAI’s ChatGPT 4o with a structured retrieval mechanism to provide accurate, context-specific answers to patient queries [14].",
    "table": null,
-   "bears_on": [],
-   "note": "Defines the sample eligibility, task context, and time period.",
+   "bears_on": [
+    "ai_model",
+    "ai_role",
+    "ai_measure"
+   ],
+   "note": "Details the AI tool used in the treatment arm.",
    "check": "page",
    "origin": "sections"
   },
@@ -124,63 +153,132 @@
    "id": 7,
    "kind": "passage",
    "page": 3,
-   "text": "We developed six ten-point Likert-scale questions to compare the perceived clarity of information, reduction of concerns, level of information, and satisfaction with information in the PIA group after information counseling with PIA alone versus after the doctor-led counseling and informed consent process alone in the control group.",
+   "text": "Finally, two radiologists with eight (R1) and nine (R2) years of experience in cross-sectional imaging were asked to rate each PIA chat independently regarding overall quality (poor, fair, good, very good, excellent), scientific and clinical evidence (strongly disagree, disagree, neutral, agree, strongly agree)",
    "table": null,
-   "bears_on": [],
-   "note": "Describes the self-reported outcome measures and when they were administered.",
+   "bears_on": [
+    "task_id",
+    "task_description",
+    "who",
+    "measure",
+    "task_name"
+   ],
+   "note": "Establishes a second task evaluating the chatbot's output.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 8,
    "kind": "passage",
-   "page": 3,
-   "text": "Additionally, we recorded the duration of the doctor consultation and informed consent discussion, following either the use of the PIA or the standard doctor consultation alone.",
+   "page": 5,
+   "text": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
    "table": null,
-   "bears_on": [],
-   "note": "Identifies the main quantitative work outcome (consultation duration).",
+   "bears_on": [
+    "sample_size",
+    "n_arm"
+   ],
+   "note": "Provides total sample size and arm sizes.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 9,
    "kind": "passage",
-   "page": 3,
-   "text": "PIA is a RAG-powered chatbot designed to facilitate pre-CT informed consent in German. It integrates OpenAI’s ChatGPT 4o with a structured retrieval mechanism to provide accurate, context-specific answers to patient queries [14].",
+   "page": 1,
+   "text": "Both groups rated the clarity of the provided information highly, with mean scores of 8.64 (SD: 1.69) in the PIA group and 8.86 (SD: 1.28) in the doctor consultation group (p = 0.82).",
    "table": null,
    "bears_on": [
-    "ai_model"
+    "measure",
+    "mean",
+    "sd",
+    "p_value"
    ],
-   "note": "Details the AI tool, the underlying LLM, and its application.",
-   "check": "page",
-   "origin": "sections"
+   "note": "Results for information clarity.",
+   "check": "outside_sections",
+   "origin": "outside"
   },
   {
    "id": 10,
    "kind": "passage",
-   "page": 3,
-   "text": "The knowledge base, derived from pre-CT information sheets and databases, is divided into discrete paragraphs, and semantic embeddings are generated for each using the German-language model mxbai-embed-large-v1 from Mixedbread, deployed on local servers to ensure data privacy [15].",
+   "page": 6,
+   "text": "Similarly, the extent to which the information covered all necessary aspects of the CT examination was rated as 8.67 (SD: 1.83) for the PIA group and 8.81 (SD: 1.87) for the control group (p = 0.58), indicating that both methods were equally comprehensive.",
    "table": null,
    "bears_on": [
-    "ai_model"
+    "measure",
+    "mean",
+    "sd",
+    "p_value"
    ],
-   "note": "Details the semantic retrieval model and context of data infrastructure.",
+   "note": "Results for comprehensiveness of information.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 11,
    "kind": "passage",
-   "page": 5,
-   "text": "Of 143 patients who underwent CT scans between November and December 2024, a total of 134 eligible patients were invited to participate in the study, of whom 86 agreed, resulting in a response rate of 64.18%, see Fig. 2. Participants were evenly divided between the PIA group (n = 43) and the control group (n = 43).",
+   "page": 6,
+   "text": "Patients’ overall feeling of being informed was also comparable, with the PIA group scoring 8.81 (SD: 1.40) and the control group scoring 8.93 (SD: 1.61; p = 0.35).",
    "table": null,
-   "bears_on": [],
-   "note": "Gives the final sample sizes for the overall study and by arm.",
+   "bears_on": [
+    "measure",
+    "mean",
+    "sd",
+    "p_value"
+   ],
+   "note": "Results for overall feeling of being informed.",
    "check": "page",
    "origin": "sections"
   },
   {
    "id": 12,
+   "kind": "passage",
+   "page": 6,
+   "text": "Furthermore, satisfaction with the method of delivering information was high in both groups, with mean scores of 8.88 (SD: 1.43) for PIA versus 9.16 (SD: 1.43) for the control group (p = 0.14).",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "mean",
+    "sd",
+    "p_value"
+   ],
+   "note": "Results for satisfaction with the delivery method.",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 13,
+   "kind": "passage",
+   "page": 6,
+   "text": "While no significant differences were found in how well the information addressed patient concerns or worries (PIA: 8.14 (SD: 2.81) compared to 8.77 (SD: 2.43) in the control group; p = 0.13), patients when asked if they still had concerns or worries about the upcoming examination, the doctor consultation group reported slightly fewer concerns, with a mean score of 8.30 (SD: 2.63) compared to 6.46 (SD: 3.29) in the PIA group, which was statistically significant (p = 0.003)",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "mean",
+    "sd",
+    "p_value"
+   ],
+   "note": "Results for addressing concerns and remaining concerns.",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 14,
+   "kind": "passage",
+   "page": 6,
+   "text": "Patients who received PIA prior to the standard pre-CT doctor consultation and informed consent demonstrated significantly shorter consultation times, with a median duration of 120 s (IQR: 100–140) compared to 195 s (IQR: 170–220) for those who underwent the doctor consultation alone (p = 0.04).",
+   "table": null,
+   "bears_on": [
+    "measure",
+    "measure_unit",
+    "mean",
+    "p_value",
+    "result_notes"
+   ],
+   "note": "Results for consultation duration, reporting medians and IQRs.",
+   "check": "page",
+   "origin": "sections"
+  },
+  {
+   "id": 15,
    "kind": "table",
    "page": 6,
    "text": "Table 1 Overview of baseline characteristics for the total cohort and for the Patient Information Assistant (PIA) and doctor-consultation-only control groups, respectively",
@@ -357,55 +455,15 @@
      ]
     ]
    },
-   "bears_on": [],
-   "note": "Descriptive statistics detailing sample populations and confirming group comparability.",
+   "bears_on": [
+    "n_arm",
+    "sample_population",
+    "sample_expertise"
+   ],
+   "note": "Descriptive table showing N and distributions of baseline characteristics across arms.",
    "markdown": "**Table 1 Overview of baseline characteristics for the total cohort and for the Patient Information Assistant (PIA) and doctor-consultation-only control groups, respectively**\n| Variable | Total | PIA | Control group | p-value comparison |\n|---|---|---|---|---|\n| Age (N = 86) |  |  |  | 0.680 |\n| Median years (IQR) | 60.0 (49.0–69.0) | 60.0 (50.0–69.5) | 61.0 (49.5–69.0) |  |\n| Sex (N = 86) |  |  |  | 0.660 |\n| Male, n (%) | 50 (58.14%) | 26 (60.47%) | 24 (55.81%) |  |\n| Female, n (%) | 36 (41.86%) | 17 (39.53%) | 19 (44.19%) |  |\n| Highest educational level (N = 77) |  |  |  | 0.197 |\n| None, n (%) | 1 (1.30%) | 0 | 1 (2.56%) |  |\n| Lower Secondary School Diploma, n (%) | 13 (16.88%) | 4 (10.57%) | 9 (23.08%) |  |\n| Intermediate Secondary School Diploma, n (%) | 22 (28.57%) | 15 (39.47%) | 7 (17.95%) |  |\n| High School Diploma, n (%) | 13 (16.88%) | 6 (15.79%) | 7 (17.95%) |  |\n| University Degree, n (%) | 28 (36.56%) | 13 (34.21%) | 15 (38.46%) |  |\n| Use of technical devices (e.g., smartphone or laptop) (N = 85) |  |  |  | 0.157 |\n| Never, n (%) | 3 (3.53%) | 0 | 3 (6.98%) |  |\n| Rarely, n (%) | 0 | 0 | 0 |  |\n| More than once a week, n (%) | 3 (3.53%) | 2 (4.76%) | 1 (2.33%) |  |\n| Several times a week, n (%) | 5 (5.88%) | 4 (9.52%) | 1 (2.33%) |  |\n| Daily, n (%) | 74 (87.06%) | 36 (85.71%) | 38 (88.37%) |  |\n| Health status (N = 85) |  |  |  | 0.108 |\n| Very poor, n (%) | 16 (18.82%) | 8 (19.05%) | 8 (18.60%) |  |\n| Poor, n (%) | 21 (24.71%) | 11 (26.19%) | 10 (23.26%) |  |\n| Sufficient, n (%) | 22 (25.88%) | 12 (28.57%) | 10 (23.26%) |  |\n| Good, n (%) | 16 (18.82%) | 10 (23.81%) | 6 (13.95%) |  |\n| Very good, n (%) | 10 (11.76%) | 1 (2.38%) | 9 (20.93%) |  |",
    "check": "table_cells",
    "cells_found": "40/40",
-   "origin": "sections"
-  },
-  {
-   "id": 13,
-   "kind": "passage",
-   "page": 6,
-   "text": "PIA group and 8.86 (SD: 1.28) in the doctor consultation group (p = 0.82). Similarly, the extent to which the information covered all necessary aspects of the CT examination was rated as 8.67 (SD: 1.83) for the PIA group and 8.81 (SD: 1.87) for the control group (p = 0.58), indicating that both methods were equally comprehensive.",
-   "table": null,
-   "bears_on": [],
-   "note": "Provides results for perceived clarity and coverage of necessary aspects (Likert scales).",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 14,
-   "kind": "passage",
-   "page": 6,
-   "text": "Patients’ overall feeling of being informed was also comparable, with the PIA group scoring 8.81 (SD: 1.40) and the control group scoring 8.93 (SD: 1.61; p = 0.35). Furthermore, satisfaction with the method of delivering information was high in both groups, with mean scores of 8.88 (SD: 1.43) for PIA versus 9.16 (SD: 1.43) for the control group (p = 0.14).",
-   "table": null,
-   "bears_on": [],
-   "note": "Provides results for overall feeling of being informed and satisfaction with the delivery method.",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 15,
-   "kind": "passage",
-   "page": 6,
-   "text": "While no significant differences were found in how well the information addressed patient concerns or worries (PIA: 8.14 (SD: 2.81) compared to 8.77 (SD: 2.43) in the control group; p = 0.13), patients when asked if they still had concerns or worries about the upcoming examination, the doctor consultation group reported slightly fewer concerns, with a mean score of 8.30 (SD: 2.63) compared to 6.46 (SD: 3.29) in the PIA group, which was statistically significant (p = 0.003)",
-   "table": null,
-   "bears_on": [],
-   "note": "Provides results regarding how well concerns were addressed and remaining worries.",
-   "check": "page",
-   "origin": "sections"
-  },
-  {
-   "id": 16,
-   "kind": "passage",
-   "page": 6,
-   "text": "Patients who received PIA prior to the standard pre-CT doctor consultation and informed consent demonstrated significantly shorter consultation times, with a median duration of 120 s (IQR: 100–140) compared to 195 s (IQR: 170–220) for those who underwent the doctor consultation alone (p = 0.04).",
-   "table": null,
-   "bears_on": [],
-   "note": "Provides the main outcome of consultation duration, illustrating time savings generated by AI pre-information.",
-   "check": "page",
    "origin": "sections"
   }
  ],
@@ -441,15 +499,15 @@
    "missing": ""
   }
  ],
- "n_items": 16,
+ "n_items": 15,
  "n_tables": 1,
- "n_failed": 0,
- "n_outside": 0,
+ "n_failed": 1,
+ "n_outside": 1,
  "n_abstract": 0,
  "usage": {
-  "input_tokens": 9877,
-  "output_tokens": 3911,
-  "thinking_tokens": 10880,
+  "input_tokens": 9862,
+  "output_tokens": 3820,
+  "thinking_tokens": 9368,
   "model_version": "gemini-3.1-pro-preview"
  }
 }

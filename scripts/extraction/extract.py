@@ -117,7 +117,6 @@ def extract_paper(rid, title, client, sdir, model=MODEL):
     tasks = ans.get("tasks") or []
     out = {"record_id": rid, "title": title, "status": "done", "model": model, "prompt_hash": S.prompt_hash(),
            "schema_hash": T.schema_hash(), "text_id": text_id, "extracted_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-           "meets_criteria": C.value_of(study.get("meets_criteria")),
            "n_tasks": len(tasks), "n_arms": sum(len(t.get("arms") or []) for t in tasks),
            "n_results": sum(len(t.get("results") or []) for t in tasks),
            "quotes_total": len(quotes), "quotes_failed": sum(q["check"] not in FOUND for q in quotes),
@@ -307,6 +306,26 @@ def _refs(rec, rename=None):
     return units, cells
 
 
+def canon_arm_ids(rec):
+    """A run that prefixed its arm ids with the task id ('T1-C', 'T2.T1') is brought to the
+    codebook's form ('C', 'T1'), rows' references included, so the runs' arms match when pooled."""
+    for t in rec.get("tasks") or []:
+        tid = str(C.value_of(t.get("task_id")) or "").strip()
+        pat = re.compile(r"^" + re.escape(tid) + r"[-._ ]+(?=\S)", re.I) if tid else None
+
+        def canon(x):
+            if not isinstance(x, str):
+                return x
+            y = pat.sub("", x.strip()) if pat else x.strip()
+            return y.upper() if re.fullmatch(r"[A-Za-z]\d*", y) else y
+        for a in t.get("arms") or []:
+            a["arm_id"] = canon(C.value_of(a.get("arm_id")))
+        for r in t.get("results") or []:
+            for f in ("arm", "vs_arm"):
+                r[f] = canon(C.value_of(r.get(f)))
+    return rec
+
+
 def pool_runs(runs, best):
     """One record from several judge runs, for the coder: every task, arm and row any run
     returned (matched across runs by id, rows by estimand with the fuzzy measure match), each
@@ -391,12 +410,12 @@ def extract_from_passages(rid, title, client, sdir, model=MODEL, min_agreement=0
     user = f"Title: {title}\n\n# Evidence items\n\n{items_text(p)}"
     runs = []
     for k in (1, 2):
-        runs.append(cached_call(cache, client, f"judge:{k}:{p['prompt_hash']}", S.passage_system_prompt(), user, S.PASSAGE_SCHEMA,
-                                model=model, max_tokens=MAX_OUT))
+        runs.append(canon_arm_ids(cached_call(cache, client, f"judge:{k}:{p['prompt_hash']}", S.passage_system_prompt(), user,
+                                              S.PASSAGE_SCHEMA, model=model, max_tokens=MAX_OUT)))
     scores, best, per_cell = run_agreement(runs)
     if min(scores) < min_agreement:
-        runs.append(cached_call(cache, client, f"judge:3:{p['prompt_hash']}", S.passage_system_prompt(), user, S.PASSAGE_SCHEMA,
-                                model=model, max_tokens=MAX_OUT))
+        runs.append(canon_arm_ids(cached_call(cache, client, f"judge:3:{p['prompt_hash']}", S.passage_system_prompt(), user,
+                                              S.PASSAGE_SCHEMA, model=model, max_tokens=MAX_OUT)))
         scores, best, per_cell = run_agreement(runs)
     ans, per_cell, alternatives, minority = pool_runs(runs, best)
     items_to_quotes(ans, p["items"])
@@ -419,7 +438,6 @@ def extract_from_passages(rid, title, client, sdir, model=MODEL, min_agreement=0
     out = {"record_id": rid, "title": title, "status": "done", "mode": "passages", "model": model,
            "prompt_hash": S.passage_prompt_hash(), "passage_hash": p["prompt_hash"], "schema_hash": T.schema_hash(),
            "text_id": None, "extracted_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-           "meets_criteria": C.value_of(study.get("meets_criteria")),
            "n_tasks": len(tasks), "n_arms": sum(len(t.get("arms") or []) for t in tasks),
            "n_results": sum(len(t.get("results") or []) for t in tasks),
            "quotes_total": len(quotes), "quotes_failed": sum(q["check"] not in FOUND for q in quotes),
@@ -442,7 +460,7 @@ def load_model(rid):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
-SUMMARY_COLS = ["record_id", "status", "meets_criteria", "n_tasks", "n_arms", "n_results", "quotes_total",
+SUMMARY_COLS = ["record_id", "status", "n_tasks", "n_arms", "n_results", "quotes_total",
                 "quotes_failed", "quotes_snapped", "issues_fail", "issues_warn", "low_confidence", "human_review",
                 "human_review_why", "title_match", "prompt_hash", "model", "extracted_at", "input_tokens",
                 "output_tokens", "thinking_tokens", "title"]
@@ -454,7 +472,7 @@ def write_summary():
         r = json.loads(p.read_text(encoding="utf-8"))
         u = r.get("usage") or {}
         rows.append({**{k: r.get(k, "") for k in SUMMARY_COLS if k not in ("input_tokens", "output_tokens", "thinking_tokens")},
-                     "human_review": int(bool(r.get("human_review"))), "meets_criteria": "" if r.get("meets_criteria") is None else int(bool(r["meets_criteria"])),
+                     "human_review": int(bool(r.get("human_review"))),
                      "input_tokens": u.get("input_tokens", ""), "output_tokens": u.get("output_tokens", ""),
                      "thinking_tokens": u.get("thinking_tokens", "")})
         full.append({k: v for k, v in r.items() if k not in ("record", "quotes")} | {"issues": r.get("issues")})

@@ -5,7 +5,7 @@
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema f2a6694980; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 0a020c494e; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -18,21 +18,6 @@
   },
   "paper": {
     "fields": [
-      {
-        "name": "meets_criteria",
-        "type": "boolean",
-        "label": "Meets the criteria",
-        "help": "true when the paper is a Work experiments study as the review defines it: people use a generative AI tool, a work outcome is measured per person, team or firm, and there is an experimental or quasi-experimental comparison; false excludes the paper here, with the reason in exclusion_reason",
-        "evidence": "value",
-        "confidence": "design"
-      },
-      {
-        "name": "exclusion_reason",
-        "type": "string",
-        "label": "Exclusion reason",
-        "help": "when meets_criteria is false: which criterion fails and why, one sentence; null otherwise",
-        "evidence": "none"
-      },
       {
         "name": "scale",
         "type": "enum",
@@ -242,16 +227,16 @@
       },
       {
         "name": "period_start",
-        "type": "integer",
+        "type": "string",
         "label": "Data period start",
-        "help": "first year of the data; null if not stated",
+        "help": "when the data begin, as precisely as the paper states it: '2023', '2023-03' or '2023-03-15' (the year of the experiment for a lab study); null if not stated",
         "evidence": "value"
       },
       {
         "name": "period_end",
-        "type": "integer",
+        "type": "string",
         "label": "Data period end",
-        "help": "last year of the data; null if not stated",
+        "help": "when the data end, in the same form; null if not stated",
         "evidence": "value"
       },
       {
@@ -310,7 +295,7 @@
         "name": "vendor_affiliated",
         "type": "enum",
         "label": "Vendor affiliated",
-        "help": "whether an author is affiliated with, or the study was funded or run by, the provider of the AI tool studied (the firm that makes or sells it)",
+        "help": "whether an author is affiliated with, or the study was funded or run by, the provider of the AI tool studied (the firm that makes or sells it); read from the title page and the funding note by the coder, which the model does not see. Left empty by the model: score blind from the four descriptions with the rubric",
         "options": [
           {
             "value": "yes",
@@ -325,14 +310,13 @@
             "label": "not stated"
           }
         ],
-        "evidence": "value",
-        "confidence": "design"
+        "evidence": "none"
       },
       {
         "name": "focus_topic",
         "type": "multi",
         "label": "Focus topic",
-        "help": "what the findings speak to",
+        "help": "what the findings speak to; the quote is where the paper states its question or reads its findings in these terms",
         "options": [
           {
             "value": "inequality",
@@ -352,13 +336,13 @@
           }
         ],
         "allow_other": true,
-        "evidence": "none"
+        "evidence": "value"
       },
       {
         "name": "focus_dimension",
         "type": "multi",
         "label": "Focus dimension",
-        "help": "whose perspective the findings take",
+        "help": "whose perspective the findings take: workers' supply of labour or firms' demand for it; quoted as focus_topic",
         "options": [
           {
             "value": "demand",
@@ -369,7 +353,7 @@
             "label": "supply"
           }
         ],
-        "evidence": "none"
+        "evidence": "value"
       },
       {
         "name": "same_study_as",
@@ -1811,10 +1795,8 @@
         {
           "id": "design",
           "label": "Study design",
-          "help": "Code the paper as a whole from the items on how the study was set up: whether it meets the criteria; its scale; the research design and the identification design of the main with-versus-without-AI comparison; whether the same people worked with and without the AI or different people did; the unit the estimates are computed on; the data sources; the years the data cover; the number of human subjects in the analytic sample; whether the study was preregistered, whether pay or grades depended on performance, and whether an author is affiliated with, or the study funded by, the provider of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the others noted in task_notes.",
+          "help": "Code the paper as a whole from the items on how the study was set up: its scale; the research design and the identification design of the main with-versus-without-AI comparison; whether the same people worked with and without the AI or different people did; the unit the estimates are computed on; the data sources; when the data begin and end, as precisely as stated; the number of human subjects in the analytic sample; whether the study was preregistered and whether pay or grades depended on performance; and, from the title page, whether an author is affiliated with, or the study funded by, the provider of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the others noted in task_notes.",
           "paper_fields": [
-            "meets_criteria",
-            "exclusion_reason",
             "scale",
             "research_design",
             "design_type",
