@@ -55,7 +55,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 9          # bumped with every change of the taxonomy schema or the preset
+PRESET_VERSION = 10         # bumped with every change of the taxonomy schema or the preset
 
 
 def _field(v):
@@ -441,7 +441,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
             if v.get("hidden"):
                 continue
             if v["filled"] in ("human", "code"):
-                out[v["field"]] = None
+                out[v["field"]] = [] if v["type"] == "table" else None
                 continue
             cell = t.get(v["field"])
             out[v["field"]] = _other(cell, v)

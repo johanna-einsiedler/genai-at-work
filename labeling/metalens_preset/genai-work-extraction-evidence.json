@@ -1,11 +1,11 @@
 {
   "format": 2,
   "id": "genai-work-extraction-evidence",
-  "version": 9,
+  "version": 10,
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments) — staged review",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 1175c6a06c; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 220e9575f9; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -417,184 +417,6 @@
         "type": "text",
         "label": "Summary",
         "help": "four to eight sentences stating the paper's main findings with their numbers, in plain language; written by the summary call, nothing that is not in the paper",
-        "evidence": "none"
-      },
-      {
-        "name": "outcomes",
-        "type": "table",
-        "label": "Outcomes",
-        "help": "one row per outcome measure the paper reports with a contrast between arms, listed by the coder from the evidence before the model's list is shown",
-        "columns": [
-          {
-            "name": "outcome_id",
-            "type": "string",
-            "label": "Id",
-            "help": "O1, O2 … in the paper's order",
-            "required": true
-          },
-          {
-            "name": "task",
-            "type": "string",
-            "label": "Task",
-            "help": "the task the outcome is measured on (T1 …)"
-          },
-          {
-            "name": "measure",
-            "type": "string",
-            "label": "Measure",
-            "help": "the outcome as the paper names it",
-            "required": true
-          },
-          {
-            "name": "measure_unit",
-            "type": "string",
-            "label": "Unit",
-            "help": "minutes, a 1-10 scale, percent, USD"
-          },
-          {
-            "name": "direction",
-            "type": "enum",
-            "label": "Better",
-            "help": "which side is better",
-            "options": [
-              {
-                "value": "up",
-                "label": "up"
-              },
-              {
-                "value": "down",
-                "label": "down"
-              },
-              {
-                "value": "neutral",
-                "label": "neutral"
-              }
-            ]
-          },
-          {
-            "name": "outcome_class",
-            "type": "enum",
-            "label": "Class",
-            "options": [
-              {
-                "value": "performance",
-                "label": "work performance",
-                "help": "the work produced or the task performed, measured by graders, instruments, timers, counts or an answer key: time, output volume, quality, accuracy, errors, completion, creativity or novelty rated by others"
-              },
-              {
-                "value": "behaviour",
-                "label": "behaviour",
-                "help": "what people did, observed: use or adoption of the AI, reliance on or acceptance of its suggestions, take-up of the assigned condition, time allocation across tasks, effort, help-seeking, collaboration"
-              },
-              {
-                "value": "subjective",
-                "label": "subjective report",
-                "help": "what people reported about themselves or the work: satisfaction, enjoyment, well-being, stress, perceived agency or autonomy, trust, confidence, self-assessed performance, beliefs, attitudes, intentions"
-              },
-              {
-                "value": "learning",
-                "label": "learning",
-                "help": "skill or knowledge measured afterwards without the AI: post-tests, retention tests, unaided performance after working with the tool"
-              },
-              {
-                "value": "labour_market",
-                "label": "labour market",
-                "help": "employment status, retention or attrition, earnings, hours, promotion, hiring"
-              }
-            ]
-          },
-          {
-            "name": "finding_type",
-            "type": "enum",
-            "label": "Finding type",
-            "options": [
-              {
-                "value": "productivity_time",
-                "label": "productivity_effect time",
-                "help": "Time gain vs a no-AI control, at task or worker level"
-              },
-              {
-                "value": "productivity_volume",
-                "label": "productivity_effect volume",
-                "help": "Output volume gain vs a no-AI control, at task or worker level"
-              },
-              {
-                "value": "productivity_quality",
-                "label": "productivity_effect quality",
-                "help": "Quality gain vs a no-AI control, at task or worker level"
-              },
-              {
-                "value": "employment_hiring",
-                "label": "employment - hiring"
-              },
-              {
-                "value": "wages_earnings",
-                "label": "wages - earnings"
-              },
-              {
-                "value": "labor_demand",
-                "label": "labor demand"
-              },
-              {
-                "value": "skill_split",
-                "label": "skill_split",
-                "help": "Lower- vs higher-skill effect"
-              },
-              {
-                "value": "task_shift",
-                "label": "task_shift",
-                "help": "Change in share/volume of a kind of work"
-              },
-              {
-                "value": "output_diversity",
-                "label": "output_diversity",
-                "help": "Collective output diversity across people or items"
-              },
-              {
-                "value": "performance_dispersion",
-                "label": "performance dispersion",
-                "help": "dispersion or inequality of performance across people"
-              },
-              {
-                "value": "adoption_usage",
-                "label": "adoption or usage",
-                "help": "adoption or usage of AI as the outcome"
-              },
-              {
-                "value": "secondary_outcome",
-                "label": "secondary outcome",
-                "help": "well-being, attitudes, beliefs, trust"
-              },
-              {
-                "value": "other",
-                "label": "other",
-                "help": "A result fitting none of the rest"
-              }
-            ]
-          },
-          {
-            "name": "measured_on",
-            "type": "enum",
-            "label": "Measured on",
-            "options": [
-              {
-                "value": "worker",
-                "label": "the worker",
-                "help": "the person doing the task: their time, throughput, errors, use of the tool, self-reports"
-              },
-              {
-                "value": "output",
-                "label": "the output",
-                "help": "the work product, graded by others or against a key"
-              },
-              {
-                "value": "recipient",
-                "label": "the recipient",
-                "help": "the person the work is for: a patient's comprehension of a consultation, a customer's satisfaction with the service"
-              }
-            ]
-          }
-        ],
         "evidence": "none"
       },
       {
@@ -1261,12 +1083,182 @@
         "confidence": "task"
       },
       {
-        "name": "graded_how",
-        "type": "string",
-        "label": "Graded how",
-        "help": "who or what evaluated the output and against what standard",
-        "evidence": "value",
-        "confidence": "task"
+        "name": "outcomes",
+        "type": "table",
+        "label": "Outcomes",
+        "help": "one row per outcome measure the paper reports for this task with a contrast between arms: what it is, how it was measured, its unit, which side is better, its classes — listed by the coder from the evidence before the model's list is shown",
+        "columns": [
+          {
+            "name": "outcome_id",
+            "type": "string",
+            "label": "Id",
+            "help": "O1, O2 … in the paper's order",
+            "required": true
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "label": "Measure",
+            "help": "the outcome as the paper names it",
+            "required": true
+          },
+          {
+            "name": "how_measured",
+            "type": "string",
+            "label": "How measured",
+            "help": "who or what produced the measure and against what standard: blinded professional graders on a 1-7 rubric, self-reported minutes, a timer"
+          },
+          {
+            "name": "measure_unit",
+            "type": "string",
+            "label": "Unit",
+            "help": "minutes, a 1-10 scale, percent, USD"
+          },
+          {
+            "name": "direction",
+            "type": "enum",
+            "label": "Better",
+            "help": "which side is better",
+            "options": [
+              {
+                "value": "up",
+                "label": "up"
+              },
+              {
+                "value": "down",
+                "label": "down"
+              },
+              {
+                "value": "neutral",
+                "label": "neutral"
+              }
+            ]
+          },
+          {
+            "name": "outcome_class",
+            "type": "enum",
+            "label": "Class",
+            "options": [
+              {
+                "value": "performance",
+                "label": "work performance",
+                "help": "the work produced or the task performed, measured by graders, instruments, timers, counts or an answer key: time, output volume, quality, accuracy, errors, completion, creativity or novelty rated by others"
+              },
+              {
+                "value": "behaviour",
+                "label": "behaviour",
+                "help": "what people did, observed: use or adoption of the AI, reliance on or acceptance of its suggestions, take-up of the assigned condition, time allocation across tasks, effort, help-seeking, collaboration"
+              },
+              {
+                "value": "subjective",
+                "label": "subjective report",
+                "help": "what people reported about themselves or the work: satisfaction, enjoyment, well-being, stress, perceived agency or autonomy, trust, confidence, self-assessed performance, beliefs, attitudes, intentions"
+              },
+              {
+                "value": "learning",
+                "label": "learning",
+                "help": "skill or knowledge measured afterwards without the AI: post-tests, retention tests, unaided performance after working with the tool"
+              },
+              {
+                "value": "labour_market",
+                "label": "labour market",
+                "help": "employment status, retention or attrition, earnings, hours, promotion, hiring"
+              }
+            ]
+          },
+          {
+            "name": "finding_type",
+            "type": "enum",
+            "label": "Finding type",
+            "options": [
+              {
+                "value": "productivity_time",
+                "label": "productivity_effect time",
+                "help": "Time gain vs a no-AI control, at task or worker level"
+              },
+              {
+                "value": "productivity_volume",
+                "label": "productivity_effect volume",
+                "help": "Output volume gain vs a no-AI control, at task or worker level"
+              },
+              {
+                "value": "productivity_quality",
+                "label": "productivity_effect quality",
+                "help": "Quality gain vs a no-AI control, at task or worker level"
+              },
+              {
+                "value": "employment_hiring",
+                "label": "employment - hiring"
+              },
+              {
+                "value": "wages_earnings",
+                "label": "wages - earnings"
+              },
+              {
+                "value": "labor_demand",
+                "label": "labor demand"
+              },
+              {
+                "value": "skill_split",
+                "label": "skill_split",
+                "help": "Lower- vs higher-skill effect"
+              },
+              {
+                "value": "task_shift",
+                "label": "task_shift",
+                "help": "Change in share/volume of a kind of work"
+              },
+              {
+                "value": "output_diversity",
+                "label": "output_diversity",
+                "help": "Collective output diversity across people or items"
+              },
+              {
+                "value": "performance_dispersion",
+                "label": "performance dispersion",
+                "help": "dispersion or inequality of performance across people"
+              },
+              {
+                "value": "adoption_usage",
+                "label": "adoption or usage",
+                "help": "adoption or usage of AI as the outcome"
+              },
+              {
+                "value": "secondary_outcome",
+                "label": "secondary outcome",
+                "help": "well-being, attitudes, beliefs, trust"
+              },
+              {
+                "value": "other",
+                "label": "other",
+                "help": "A result fitting none of the rest"
+              }
+            ]
+          },
+          {
+            "name": "measured_on",
+            "type": "enum",
+            "label": "Measured on",
+            "options": [
+              {
+                "value": "worker",
+                "label": "the worker",
+                "help": "the person doing the task: their time, throughput, errors, use of the tool, self-reports"
+              },
+              {
+                "value": "output",
+                "label": "the output",
+                "help": "the work product, graded by others or against a key"
+              },
+              {
+                "value": "recipient",
+                "label": "the recipient",
+                "help": "the person the work is for: a patient's comprehension of a consultation, a customer's satisfaction with the service"
+              }
+            ]
+          }
+        ],
+        "evidence": "none"
       },
       {
         "name": "task_notes",
@@ -2246,7 +2238,7 @@
           "iwa",
           "task_structure",
           "task_embodiment",
-          "graded_how",
+          "outcomes",
           "task_notes"
         ]
       },
@@ -2305,7 +2297,7 @@
         },
         {
           "id": "tasks",
-          "label": "Tasks and samples",
+          "label": "Tasks, samples and outcomes",
           "fields": [
             "task_id",
             "task_name",
@@ -2314,12 +2306,12 @@
             "iwa",
             "task_structure",
             "task_embodiment",
-            "graded_how",
             "k_score",
             "g_score",
             "i_score",
             "r_score",
-            "task_notes"
+            "task_notes",
+            "outcomes"
           ],
           "child": "arms",
           "child_fields": [
@@ -2357,13 +2349,6 @@
               "countries"
             ]
           }
-        },
-        {
-          "id": "outcomes",
-          "label": "Outcomes",
-          "paper_fields": [
-            "outcomes"
-          ]
         },
         {
           "id": "alignment",
@@ -2432,7 +2417,13 @@
             "id_field": "estimate",
             "verdict_column": "verdict",
             "accepted": "accepted",
-            "task_column": "task"
+            "task_column": "task",
+            "lookup": {
+              "table": "model_estimands",
+              "key_column": "estimand_id",
+              "take_column": "coder_outcome",
+              "into_field": "outcome"
+            }
           }
         },
         {

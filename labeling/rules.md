@@ -72,7 +72,8 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
 - **`task_name`** is a short, unique, descriptive name from the paper's own account
   ("drafting a legal memo", "resolving customer-support chats"), never the paper's label
   ("Task 1") alone; what participants did, when the name does not say it, goes in
-  `task_notes`. **`graded_how`** says who or what evaluated the output and against what
+  `task_notes`. The task's **`outcomes`** table lists every measure the paper reports for it with a
+  contrast between arms, and its `how_measured` column says who or what evaluated the output and against what
   standard.
 - **`task_label`** classifies the core activity, what the output is judged on, not the
   domain: writing a medical note is writing; diagnosing from an X-ray is classification;

@@ -169,8 +169,9 @@ ITEM_COLUMNS = [{"name": "n", "type": "integer", "label": "No.", "required": Tru
 # split extraction (scripts/extraction/split.py): `options_from` names the result field whose
 # codes a column takes
 OUTCOME_COLUMNS = [{"name": "outcome_id", "type": "string", "label": "Id", "required": True, "help": "O1, O2 … in the paper's order"},
-                   {"name": "task", "type": "string", "label": "Task", "help": "the task the outcome is measured on (T1 …)"},
                    {"name": "measure", "type": "string", "label": "Measure", "required": True, "help": "the outcome as the paper names it"},
+                   {"name": "how_measured", "type": "string", "label": "How measured",
+                    "help": "who or what produced the measure and against what standard: blinded professional graders on a 1-7 rubric, self-reported minutes, a timer"},
                    {"name": "measure_unit", "type": "string", "label": "Unit", "help": "minutes, a 1-10 scale, percent, USD"},
                    {"name": "direction", "type": "enum", "label": "Better", "options_from": "direction", "help": "which side is better"},
                    {"name": "outcome_class", "type": "enum", "label": "Class", "options_from": "outcome_class"},
@@ -283,9 +284,7 @@ VARIABLES = [
     V("summary", "study", "text", "Summary", "four to eight sentences stating the paper's main findings with "
       "their numbers, in plain language; written by the summary call, nothing that is not in the paper",
       ev="none", filled="summary"),
-    # ---- study: the split extraction's structure and alignment (coder's outcomes blind; the model's lists from the alignment stage on)
-    V("outcomes", "study", "table", "Outcomes", "one row per outcome measure the paper reports with a contrast between "
-      "arms, listed by the coder from the evidence before the model's list is shown", ev="none", filled="human", columns=OUTCOME_COLUMNS),
+    # ---- study: the split extraction's alignment (the model's lists, shown from the alignment stage on)
     V("model_estimands", "study", "table", "Model estimands", "what the model found the paper estimates: one row per task, "
       "arm against reference arm, outcome, subgroup and horizon, with the coder's match verdict", ev="row", filled="code",
       columns=ESTIMAND_COLUMNS),
@@ -321,8 +320,9 @@ VARIABLES = [
       "open_ended when the output is quality-rated", sheet="Task structure", conf="task"),
     V("task_embodiment", "task", "enum", "Embodiment", "whether the task needs physical presence",
       sheet="Task embodiment", conf="task"),
-    V("graded_how", "task", "string", "Graded how", "who or what evaluated the output and against what standard",
-      conf="task"),
+    V("outcomes", "task", "table", "Outcomes", "one row per outcome measure the paper reports for this task with a "
+      "contrast between arms: what it is, how it was measured, its unit, which side is better, its classes — listed by "
+      "the coder from the evidence before the model's list is shown", ev="none", filled="human", columns=OUTCOME_COLUMNS),
     V("knowledge_education", "task", "text", "Knowledge & education (evidence)", "what a person had to already "
       "know to do this at all: domain and level, scaffolding provided, what they still had to bring. Describe; "
       "do not score", conf="complexity", required=True, hidden=True),
@@ -556,9 +556,9 @@ STAGES = [
     {"id": "concepts", "label": "Study concepts", "level": "study",
      "fields": ["focus_topic", "focus_dimension"],
      "help": "Code what the findings speak to: the focus topics and the perspective they take (demand, supply)."},
-    {"id": "tasks", "label": "Tasks and samples", "level": "task",
+    {"id": "tasks", "label": "Tasks, samples and outcomes", "level": "task",
      "fields": ["task_id", "task_name", "task_label", "soc_major_group", "iwa", "task_structure", "task_embodiment",
-                "graded_how", "k_score", "g_score", "i_score", "r_score", "task_notes"],
+                "k_score", "g_score", "i_score", "r_score", "task_notes", "outcomes"],
      # the arms under each task: the sentences that establish a task say who did it, and a task is
      # distinct work by a distinct sample, so the task and its samples are coded together
      "child_level": "arm",
@@ -568,24 +568,23 @@ STAGES = [
      "copy_from_sibling": {"when": "is_baseline",
                            "fields": ["sample_population", "sample_population_type", "sample_expertise",
                                       "sample_representativeness", "countries"]},
-     "help": "Establish the tasks and, under each, its arms. A task is one distinct piece of work done by a distinct "
-             "sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two "
-             "tasks; one piece of work scored on several measures is one task). Create a task for each and code its "
-             "name, category, occupation and work activities, its structure and embodiment, how the output was "
-             "graded, and score the four complexity dimensions with the rubric, marking in the paper the sentences "
-             "the scores rest on. Then split the task's sample into its arms: one reference arm (is_baseline), the "
+     "help": "Establish the tasks and, under each, its arms and its outcomes. A task is one distinct piece of work done by a "
+             "distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are "
+             "two tasks; one piece of work scored on several measures is one task). Create a task for each and code its "
+             "name, category, occupation and work activities, its structure and embodiment, and score the four "
+             "complexity dimensions with the rubric, marking in the paper the sentences the scores rest on. Then split "
+             "the task's sample into its arms: one reference arm (is_baseline), the "
              "arm the others are compared with, and one treatment arm per AI condition, in the paper's order. Say "
              "what the reference arm is with control_type. Code each arm's sample: who the people are, their "
              "population type, expertise and representativeness, their countries and how many did the task in this "
              "arm. In a randomized split these are the same for every arm (copy them from the reference arm); in a "
              "comparison across populations (unassisted experts against assisted novices, adopters against "
              "non-adopters, two firms) each arm describes its own. Describe what the arm got. When the paper's tasks "
-             "share their arms, copy the arms from the first task to the others."},
-    {"id": "outcomes", "label": "Outcomes", "level": "study", "fields": ["outcomes"],
-     "help": "List every outcome measure the paper reports with a contrast between arms — work performance, time, "
-             "quality, behaviour, use of the tool, self-reports, learning, labour-market outcomes — one row each, from "
-             "the evidence: its id (O1, O2 …), the task it is measured on, the measure as the paper names it, its unit, "
-             "which side is better, and its classes. Do this before the next stage, which shows what the model listed."},
+             "share their arms, copy the arms from the first task to the others. Then list the task's outcomes: every "
+             "measure the paper reports for it with a contrast between arms — work performance, time, quality, "
+             "behaviour, use of the tool, self-reports, learning, labour-market outcomes — one row each: its id (O1, "
+             "O2 …), the measure as the paper names it, how it was measured, its unit, which side is better, and its "
+             "classes. Do this before the alignment stage, which shows what the model listed."},
     {"id": "alignment", "label": "Alignment", "level": "study", "fields": ["model_estimands"],
      "help": "The model's list of what the paper estimates: one row per task, arm against reference arm, outcome, "
              "subgroup and horizon, with the sentence it rests on (click the row's page tag). Mark each row: matched "
@@ -608,7 +607,8 @@ STAGES = [
                       "sd", "effect_reported", "effect_value", "effect_type", "effect_units", "se", "ci_low", "ci_high",
                       "p_value", "p_reported", "estimated", "is_main", "source", "estimate", "result_notes"],
      "accept_rows": {"from": "model_estimates", "child": "results", "id_column": "estimate_id", "id_field": "estimate",
-                     "verdict_column": "verdict", "accepted": "accepted", "task_column": "task"},
+                     "verdict_column": "verdict", "accepted": "accepted", "task_column": "task",
+                     "lookup": {"table": "model_estimands", "key_column": "estimand_id", "take_column": "coder_outcome", "into_field": "outcome"}},
      "help": "The model's estimates come first, one per estimand and specification with the cell they were read from: "
              "check each against the PDF (click its page tag); ＋ row accepts it as a result row under its task and marks "
              "it accepted; mark wrong, duplicate or not_an_estimate otherwise, with a note. Then add by hand any estimate "
@@ -628,7 +628,7 @@ STAGES = [
              "every statement with a number should rest on a row. Write in study_notes what a later reader must "
              "know about the paper as a whole; then verify or flag each task."},
 ]
-STAGE_LETTERS = "abcdefgh"
+STAGE_LETTERS = "abcdefg"
 
 
 def stage_parts(st):
@@ -810,8 +810,12 @@ def manuscript_rows():
     summary fields are described in the text."""
     out = []
     for v in variables():
+        if v["field"] == "outcomes":                           # the coder's outcome list is a variable; the model's tables are tooling
+            out.append((v["level"], v["label"], "one row per outcome measure: id, measure, how measured, unit, which side is better, class, finding type, measured on"))
+            continue
         if v["filled"] in ("human", "summary") or v["field"] in ("exclusion_reason", "study_notes", "task_notes",
-                                                                 "arm_notes", "result_notes", "source"):
+                                                                 "arm_notes", "result_notes", "source",
+                                                                 "model_estimands", "model_estimates", "estimate"):
             continue
         if v["options"]:
             content = "; ".join(o["label"] for o in v["options"] if o["code"] != "other")

@@ -487,9 +487,13 @@ def design_prompt():
 # ------------------------------------------------------------------ the prompt version
 
 def split_hash():
-    blob = json.dumps([EXHIBITS_PROMPT, EXHIBITS_SCHEMA, estimands_prompt(), ESTIMANDS_SCHEMA, estimates_prompt(), ESTIMATES_SCHEMA,
-                       design_prompt(), DESIGN_SCHEMA, MODEL, T.schema_hash()], sort_keys=True)
+    """The version of passes b, a and c (the design pass has its own: a codebook change re-runs it alone)."""
+    blob = json.dumps([EXHIBITS_PROMPT, EXHIBITS_SCHEMA, estimands_prompt(), ESTIMANDS_SCHEMA, estimates_prompt(), ESTIMATES_SCHEMA, MODEL], sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:10]
+
+
+def design_hash():
+    return hashlib.sha256(json.dumps([design_prompt(), DESIGN_SCHEMA, MODEL, T.schema_hash()], sort_keys=True).encode()).hexdigest()[:10]
 
 
 # ------------------------------------------------------------------ assembly
@@ -819,7 +823,7 @@ def run(rid, title, client, model=MODEL):
     print(f"  c estimates: {len(em.get('estimates') or [])} estimates ({sum(1 for x in em.get('estimates') or [] if x.get('role') == 'main')} main), "
           f"{len(em.get('unmatched_estimands') or [])} estimands unmatched, {len(em.get('orphan_numbers') or [])} orphan numbers {time.time() - t0:.0f}s", flush=True)
     # d: the design
-    de = cached_call(cache, client, "design:1", design_prompt(),
+    de = cached_call(cache, client, f"design:{design_hash()}", design_prompt(),
                      f"Title: {title}\n\n# The tasks and arms (from pass a; ids fixed)\n\n{tasks_arms_text(es)}\n\n# The paper\n\n{text}",
                      DESIGN_SCHEMA, model=model, max_tokens=MAX_OUT)
     print(f"  d design: {len(de.get('tasks') or [])} tasks filled {time.time() - t0:.0f}s", flush=True)
@@ -833,11 +837,11 @@ def run(rid, title, client, model=MODEL):
             c["_check"] = qcheck[path]
     issues = C.run_all(rec, quotes, pages)
     usage = {}
-    for k in ("exhibits:1", "estimands:1", "estimates:1", "design:1"):
+    for k in ("exhibits:1", "estimands:1", "estimates:1", f"design:{design_hash()}"):
         u = (cache.get(k) or {}).get("usage") or {}
         for kk in ("input_tokens", "output_tokens", "thinking_tokens"):
             usage[kk] = usage.get(kk, 0) + (u.get(kk) or 0)
-    meta = {"at": time.strftime("%Y-%m-%d %H:%M"), "model": model, "hash": h, "usage": usage,
+    meta = {"at": time.strftime("%Y-%m-%d %H:%M"), "model": model, "hash": f"{h}+{design_hash()}", "usage": usage,
             "cost": cost(usage.get("input_tokens", 0), usage.get("output_tokens", 0) + usage.get("thinking_tokens", 0), model)}
     out = OUT / rid
     out.mkdir(parents=True, exist_ok=True)

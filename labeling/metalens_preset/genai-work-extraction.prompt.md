@@ -1,6 +1,6 @@
 <!-- the extraction runs outside Metalens (scripts/extraction/extract.py); this is its prompt, for reading -->
 
-<!-- extraction prompt; hash 1c415901bd; taxonomy schema 4a692f48d2; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 2785d6c3c2; taxonomy schema 1175c6a06c; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -46,19 +46,33 @@ Fields: `task_id`, `task_name`, `task_label`, `soc_major_group`, `iwa`, `task_st
 
 Per arm: `arm_id`, `arm_label`, `is_baseline`, `control_type`, `sample_population`, `sample_population_type`, `sample_expertise`, `sample_representativeness`, `countries`, `n_arm`, `arm_description`, `arm_notes`
 
-### d. AI as treatment (arm)
+### d. Outcomes (study)
+
+List every outcome measure the paper reports with a contrast between arms — work performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market outcomes — one row each, from the evidence: its id (O1, O2 …), the task it is measured on, the measure as the paper names it, its unit, which side is better, and its classes. Do this before the next stage, which shows what the model listed.
+
+Fields: `outcomes`
+
+### e. Alignment (study)
+
+The model's list of what the paper estimates: one row per task, arm against reference arm, outcome, subgroup and horizon, with the sentence it rests on (click the row's page tag). Mark each row: matched when it is one of your outcomes (its id in coder_outcome); model_only_keep when the model found an outcome you missed and the paper does report it (add it to your outcomes); model_only_drop when the paper does not estimate it; unsure otherwise. An outcome of yours with no row here is one the model missed: note it in its outcomes row.
+
+Fields: `model_estimands`
+
+### f. AI as treatment (arm)
 
 For each treatment arm, code the AI: the exact system with its version and access route, the role it took in the work (open-ended assistance, review of the human's work, advice, human review of its output, AI-only), whether it was agentic, and how AI enters the study for this arm (given by the experimenters, an exposure index, adoption, observed usage). A no-AI reference arm takes none for the role and null for the rest; a reference arm that is another AI system or the AI alone is coded like a treatment arm.
 
 Fields: `ai_model`, `ai_role`, `is_agentic`, `ai_measure`
 
-### e. Results (result)
+### g. Results (study, then results under each)
 
-For each task and each of its arms, enter the result rows: one row per arm, outcome measure, subgroup and horizon, the reference arm's rows included. A reference-arm row carries n, mean and sd; a treatment row carries them when printed and the effect against vs_arm with its standard error, interval and p as printed. Name the measure and its unit, class the outcome by what was measured, say which side is better, what the row compares (contrast_type), which estimand it is (intent-to-treat, treatment-on-the-treated, per protocol), on whom it is measured, the observations behind the estimate when they differ from the people, what the standard errors are clustered on, and the table or figure it comes from. Every outcome measured with a with-versus-without-AI contrast is a row, whatever its kind; different specifications of one estimand are separate rows, and is_main marks the one the results section leads with.
+The model's estimates come first, one per estimand and specification with the cell they were read from: check each against the PDF (click its page tag); ＋ row accepts it as a result row under its task and marks it accepted; mark wrong, duplicate or not_an_estimate otherwise, with a note. Then add by hand any estimate the model missed. For each task and each of its arms the rows are: one row per arm, outcome measure, subgroup and horizon, the reference arm's rows included. A reference-arm row carries n, mean and sd; a treatment row carries them when printed and the effect against vs_arm with its standard error, interval and p as printed. Name the measure and its unit, class the outcome by what was measured, say which side is better, what the row compares (contrast_type), which estimand it is (intent-to-treat, treatment-on-the-treated, per protocol), on whom it is measured, the observations behind the estimate when they differ from the people, what the standard errors are clustered on, and the table or figure it comes from. Every outcome measured with a with-versus-without-AI contrast is a row, whatever its kind; different specifications of one estimand are separate rows, and is_main marks the one the results section leads with.
 
-Fields: `arm`, `vs_arm`, `measure`, `measure_unit`, `outcome_class`, `finding_type`, `direction`, `contrast_type`, `estimand_type`, `subgroup`, `horizon`, `measured_on`, `statistic`, `n`, `n_obs`, `cluster_level`, `mean`, `sd`, `effect_reported`, `effect_value`, `effect_type`, `effect_units`, `se`, `ci_low`, `ci_high`, `p_value`, `p_reported`, `estimated`, `is_main`, `source`, `result_notes`
+Fields: `model_estimates`
 
-### f. Summary and check (study)
+Per result: `arm`, `vs_arm`, `outcome`, `measure`, `measure_unit`, `outcome_class`, `finding_type`, `direction`, `contrast_type`, `estimand_type`, `subgroup`, `horizon`, `measured_on`, `statistic`, `n`, `n_obs`, `cluster_level`, `mean`, `sd`, `effect_reported`, `effect_value`, `effect_type`, `effect_units`, `se`, `ci_low`, `ci_high`, `p_value`, `p_reported`, `estimated`, `is_main`, `source`, `estimate`, `result_notes`
+
+### h. Summary and check (study)
 
 Read the summary and its evidence statements against the rows (in a blind import they are empty): every statement with a number should rest on a row. Write in study_notes what a later reader must know about the paper as a whole; then verify or flag each task.
 
@@ -157,6 +171,15 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
       Maybe we should exclude from our dataset atogether? use this list: https://www.predatoryjournals.org/the-list
 - **`summary`** — Summary (text; written by the summary call)  
   four to eight sentences stating the paper's main findings with their numbers, in plain language; written by the summary call, nothing that is not in the paper.
+- **`outcomes`** — Outcomes (table; filled by the coder, left empty by the model)  
+  one row per outcome measure the paper reports with a contrast between arms, listed by the coder from the evidence before the model's list is shown.
+    Columns: `outcome_id` (Id); `task` (Task); `measure` (Measure); `measure_unit` (Unit); `direction` (Better); `outcome_class` (Class); `finding_type` (Finding type); `measured_on` (Measured on)
+- **`model_estimands`** — Model estimands (table; covered by the row's quote; filled in code, not by the model)  
+  what the model found the paper estimates: one row per task, arm against reference arm, outcome, subgroup and horizon, with the coder's match verdict.
+    Columns: `estimand_id` (Id); `task` (Task); `arm` (Arm); `vs_arm` (vs); `outcome` (Outcome (the model's name)); `subgroup` (Subgroup); `horizon` (Horizon); `statement` (Statement); `exhibits` (Exhibits); `match` (Match); `coder_outcome` (Your outcome); `note` (Note)
+- **`model_estimates`** — Model estimates (table; covered by the row's quote; filled in code, not by the model)  
+  the model's estimates, one per estimand and specification with the cell they were read from; ＋ row accepts one as a result row.
+    Columns: `task` (Task); `estimate_id` (Id); `estimand_id` (Estimand); `role` (Role); `arm` (Arm); `vs_arm` (vs); `measure` (Measure); `measure_unit` (Unit); `subgroup` (Subgroup); `horizon` (Horizon); `n` (n); `n_obs` (n obs); `mean` (Mean); `sd` (SD); `effect_reported` (Effect (as printed)); `effect_value` (Effect); `effect_type` (Effect type); `effect_units` (Units); `se` (SE); `ci_low` (CI low); `ci_high` (CI high); `p_value` (p); `p_reported` (p printed); `cluster_level` (Clustered on); `source` (Source); `is_main` (Main); `verdict` (Verdict); `note` (Note)
 - **`evidence_statements`** — Evidence statements (table; covered by the row's quote; written by the summary call)  
   one row per finding of the summary: the finding in one sentence with the number as printed, backed by the quoted passage; result_ref names the result row it rests on as task_id/arm_id/measure, or is null for a finding with no row.
     Columns: `statement` (Statement); `result_ref` (Result row)
@@ -447,6 +470,10 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
   true for the paper's main specification of this measure: the estimate the results section leads with (the main table's full-sample row), not a robustness check, an alternative estimator or a secondary specification; at most one per estimand.
 - **`source`** — Source (text, one line)  
   'Table 2, column 3', 'Figure 1', 'p. 5 text'.
+- **`outcome`** — Outcome (text, one line; filled by the coder, left empty by the model)  
+  the id (O1 …) of the outcome in the coder's outcomes list.
+- **`estimate`** — Estimate (text, one line; filled in code, not by the model)  
+  the id of the model estimate this row was accepted from; empty for a row added by hand.
 - **`result_notes`** — Result notes (text)  
   derivations, which specification, caveats.
 
