@@ -569,9 +569,15 @@ def figure_quote(ex, src, est):
                     rend |= {r for r in C._renderings(v) if len(r) >= 2 and r not in ("0", "00")}
                 except Exception:
                     rend.add(str(v))
-        picked = [n for n in fg["numbers"] if (row and row in str(n.get("label") or "").lower())
-                  or any(r in str(n.get("value") or "") for r in rend)] or fg["numbers"]
-        return f"{fg['id']}: " + "; ".join(f"{n.get('label')}: {n.get('value')}" for n in picked[:8]), fg.get("page")
+        by_row = [n for n in fg["numbers"] if row and row in str(n.get("label") or "").lower()]
+        by_val = [n for n in fg["numbers"] if n not in by_row and any(r in str(n.get("value") or "") for r in rend)]
+        picked, out = [], f"{fg['id']}:"
+        for n in (by_row + by_val) or fg["numbers"]:               # the series first, then the entries that print its values,
+            entry = f" {n.get('label')}: {n.get('value')};"       # as many as the page check takes (twelve numbers)
+            if len(C.NUM_TOKEN.findall(out + entry)) > 12:
+                break
+            picked.append(n); out += entry
+        return out.rstrip(";"), fg.get("page")
     return None, None
 
 
