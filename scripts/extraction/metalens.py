@@ -99,7 +99,7 @@ def review_stages():
     paper fields, entry fields, or one child and its fields; stage d carries the copy rule."""
     out = []
     for st in T.STAGES:
-        d = {"id": st["id"], "label": st["label"], "help": st["help"]}
+        d = {"id": st["id"], "label": st["label"]}          # the instruction stays in the codebook and the prompt, not on the panel
         if st["level"] == "study":
             d["paper_fields"] = list(st["fields"])
         elif st["level"] == "task":

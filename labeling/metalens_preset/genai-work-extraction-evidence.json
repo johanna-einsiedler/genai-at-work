@@ -1790,7 +1790,6 @@
         {
           "id": "design",
           "label": "Study design",
-          "help": "Code the paper as a whole from the items on how the study was set up: its scale; the research design and the identification design of the main with-versus-without-AI comparison; whether the same people worked with and without the AI or different people did; the unit the estimates are computed on; the data sources; when the data begin and end, as precisely as stated; the number of human subjects in the analytic sample; whether the study was preregistered and whether pay or grades depended on performance; and, from the title page, whether an author is affiliated with, or the study funded by, the provider of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the others noted in task_notes.",
           "paper_fields": [
             "scale",
             "research_design",
@@ -1809,7 +1808,6 @@
         {
           "id": "concepts",
           "label": "Study concepts",
-          "help": "Code what the findings speak to: the focus topics and the perspective they take (demand, supply).",
           "paper_fields": [
             "focus_topic",
             "focus_dimension"
@@ -1818,7 +1816,6 @@
         {
           "id": "tasks",
           "label": "Tasks",
-          "help": "Establish the tasks: one per distinct piece of work done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work scored on several measures is one task). Create a task for each and code its name, category, occupation and work activities, its structure and embodiment, how the output was graded, and score the four complexity dimensions with the rubric, marking in the paper the sentences the scores rest on.",
           "fields": [
             "task_id",
             "task_name",
@@ -1842,7 +1839,6 @@
         {
           "id": "arms",
           "label": "Samples and arms",
-          "help": "For each task, split the sample into its arms: one reference arm (is_baseline), the arm the others are compared with, and one treatment arm per AI condition, in the paper's order. Say what the reference arm is with control_type. Code each arm's sample: who the people are, their population type, expertise and representativeness, their countries and how many did the task in this arm. In a randomized split these are the same for every arm (copy them from the reference arm); in a comparison across populations (unassisted experts against assisted novices, adopters against non-adopters, two firms) each arm describes its own. Describe what the arm got. When the paper's tasks share their arms, copy the arms from the first task to the others.",
           "child": "arms",
           "child_fields": [
             "arm_id",
@@ -1877,7 +1873,6 @@
         {
           "id": "ai",
           "label": "AI as treatment",
-          "help": "For each treatment arm, code the AI: the exact system with its version and access route, the role it took in the work (open-ended assistance, review of the human's work, advice, human review of its output, AI-only), whether it was agentic, and how AI enters the study for this arm (given by the experimenters, an exposure index, adoption, observed usage). A no-AI reference arm takes none for the role and null for the rest; a reference arm that is another AI system or the AI alone is coded like a treatment arm.",
           "child": "arms",
           "child_fields": [
             "ai_model",
@@ -1889,7 +1884,6 @@
         {
           "id": "results",
           "label": "Results",
-          "help": "For each task and each of its arms, enter the result rows: one row per arm, outcome measure, subgroup and horizon, the reference arm's rows included. A reference-arm row carries n, mean and sd; a treatment row carries them when printed and the effect against vs_arm with its standard error, interval and p as printed. Name the measure and its unit, class the outcome by what was measured, say which side is better, what the row compares (contrast_type), which estimand it is (intent-to-treat, treatment-on-the-treated, per protocol), on whom it is measured, the observations behind the estimate when they differ from the people, what the standard errors are clustered on, and the table or figure it comes from. Every outcome measured with a with-versus-without-AI contrast is a row, whatever its kind; different specifications of one estimand are separate rows, and is_main marks the one the results section leads with.",
           "child": "results",
           "child_fields": [
             "arm",
@@ -1928,7 +1922,6 @@
         {
           "id": "check",
           "label": "Summary and check",
-          "help": "Read the summary and its evidence statements against the rows (in a blind import they are empty): every statement with a number should rest on a row. Write in study_notes what a later reader must know about the paper as a whole; then verify or flag each task.",
           "paper_fields": [
             "peer_reviewed",
             "summary",
