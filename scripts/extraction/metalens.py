@@ -184,6 +184,7 @@ def write_preset():
     # per item, its text flagged verbatim so public copies cut it.
     ev = json.loads(json.dumps(spec))
     ev["id"] = f"{PRESET_ID}-evidence"
+    ev["meta"]["title"] = spec["meta"]["title"] + " — staged review"      # its own title: a coder's account keeps one copy per title
     ev["display"]["review"] = {"layout": "stages", "items": "evidence_items", "stages": review_stages()}
     (PRESET_DIR / f"{PRESET_ID}-evidence.json").write_text(json.dumps(ev, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (PRESET_DIR / f"{PRESET_ID}-evidence.prompt.md").write_text(note + prompt_md, encoding="utf-8")
