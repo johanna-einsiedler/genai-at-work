@@ -52,7 +52,7 @@ OUT_TODO = FULL / "calibration_todo.csv"
 DECISIONS = FULL / "calibration_decisions.csv"       # the authors' decisions on contested cells
 CACHE = FULL / "metalens" / "review_cache.jsonl"
 _LOCK = threading.Lock()
-PROMPT_VERSION = "r3"                     # part of the cache key: a changed prompt re-runs the pass
+PROMPT_VERSION = "r4"          # bumped with every change of the rules text: the model pass re-runs                     # part of the cache key: a changed prompt re-runs the pass
 PARKED = ("R7",)                          # rules under discussion: their flags are listed apart and not counted
 HEDGE = re.compile(r"\b(borderline|lean|unsure|not sure|uncertain|unclear|maybe|hard to say|difficult|\?)", re.I)
 SHORT = {"t1_ai_treatment": "AI treatment", "t1_work_outcome": "work outcome", "t1_per_person_team": "per person",
@@ -88,10 +88,12 @@ These take precedence over the criteria text where the two differ.
 - **R6 — several studies in one paper.** Each study is assessed on its own; the paper
   passes when at least one study meets all four criteria, and `t1_n` is the number of
   people in the smallest study that meets the criteria and the size threshold.
-- **R7 — outcomes measured on recipients.** When an outcome is observed per patient,
-  customer or encounter and the paper does not identify the workers it is attributed to
-  (a chatbot's or a doctor's consultation time per patient, with no physician identified),
-  the per-person criterion is not met.
+- **R7 — the unit that does the work.** The per-person criterion is met when the outcome
+  is reported per unit that does the work — a worker (possibly over time, as worker-weeks
+  or worker-chats), a team (including a repository or project whose contributors use the
+  AI) or a firm — and not when it is reported only per recipient (patient, customer,
+  encounter) or per community, occupation, market or country. The size rules of R3 apply
+  to the people behind the units.
 """
 
 TAGS = {

@@ -78,10 +78,12 @@ support agents resolve per hour is T1.
    giving first aid, athletes training) is not a work task. Whether people take up, adopt
    or act on the AI's output (revising a manuscript, delegating a decision) is behaviour,
    not performance, and does not meet this.
-3. **Measured per person, team or firm.** The outcome is observed for the individual
-   people, teams or firms doing the task or work, so that those using AI can be compared
-   with those who are not. **Not** met when the outcome exists only as an aggregate for
-   occupations, industries, markets or countries.
+3. **Measured per person, team or firm.** The outcome is reported per unit that does the
+   work — a worker (possibly over time, as worker-weeks or worker-chats), a team (including
+   a repository or project whose contributors use the AI) or a firm — so that those using
+   AI can be compared with those who are not. **Not** met when the outcome is reported only
+   per recipient (patient, customer, encounter) or per community, occupation, industry,
+   market or country.
 4. **An experimental or quasi-experimental design** with a comparison: RCT, lab or field
    experiment, randomized assignment, or a natural or quasi-experiment (see T1 above).
    Surveys, qualitative studies, case studies, reviews, meta-analyses, theory,
@@ -158,7 +160,7 @@ Simulations and forecasts with no data, and commentary, are excluded.
 | `E2_no_human_work` | AI evaluated on its own; no humans using it |
 | `E10_ai_as_method` | AI is the researchers' tool, not the treatment |
 | `E3_no_work_outcome` | outcome is not performance on a work task (learning outcomes, patient or consumer outcomes, attitudes only) |
-| `E16_not_per_person_or_team` | work outcome measured only for firms, occupations, industries or markets — route to T3 if it fits |
+| `E16_not_per_person_or_team` | work outcome reported only per recipient (patient, customer, encounter) or per community, occupation, industry, market or country — route to T3 if it fits |
 | `E4_no_empirics` | review, meta-analysis, theory, commentary, protocol without results |
 | `E13_no_comparison_design` | empirical but not experimental or quasi-experimental (survey, qualitative, descriptive) — route to T2/T3 if it fits |
 | `E14_no_measure` | T2 only: discusses exposure or automation without constructing or applying a measure |

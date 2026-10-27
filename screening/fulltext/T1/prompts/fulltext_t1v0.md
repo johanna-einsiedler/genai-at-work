@@ -1,4 +1,4 @@
-<!-- full-text prompt, criteria verbatim from t1v0; hash 764c771f51; delta 0.2, at most 3 readings, 5 judge runs -->
+<!-- full-text prompt, criteria verbatim from t1v1; hash d56a52e026; delta 0.2, at most 3 readings, 5 judge runs -->
 
 <!-- extractor:begin -->
 # Full-text screening — T1
@@ -62,10 +62,12 @@ support agents resolve per hour is T1.
    giving first aid, athletes training) is not a work task. Whether people take up, adopt
    or act on the AI's output (revising a manuscript, delegating a decision) is behaviour,
    not performance, and does not meet this.
-3. **Measured per person, team or firm.** The outcome is observed for the individual
-   people, teams or firms doing the task or work, so that those using AI can be compared
-   with those who are not. **Not** met when the outcome exists only as an aggregate for
-   occupations, industries, markets or countries.
+3. **Measured per person, team or firm.** The outcome is reported per unit that does the
+   work — a worker (possibly over time, as worker-weeks or worker-chats), a team (including
+   a repository or project whose contributors use the AI) or a firm — so that those using
+   AI can be compared with those who are not. **Not** met when the outcome is reported only
+   per recipient (patient, customer, encounter) or per community, occupation, industry,
+   market or country.
 4. **An experimental or quasi-experimental design** with a comparison: RCT, lab or field
    experiment, randomized assignment, or a natural or quasi-experiment (see T1 above).
    Surveys, qualitative studies, case studies, reviews, meta-analyses, theory,
@@ -177,10 +179,12 @@ support agents resolve per hour is T1.
    giving first aid, athletes training) is not a work task. Whether people take up, adopt
    or act on the AI's output (revising a manuscript, delegating a decision) is behaviour,
    not performance, and does not meet this.
-3. **Measured per person, team or firm.** The outcome is observed for the individual
-   people, teams or firms doing the task or work, so that those using AI can be compared
-   with those who are not. **Not** met when the outcome exists only as an aggregate for
-   occupations, industries, markets or countries.
+3. **Measured per person, team or firm.** The outcome is reported per unit that does the
+   work — a worker (possibly over time, as worker-weeks or worker-chats), a team (including
+   a repository or project whose contributors use the AI) or a firm — so that those using
+   AI can be compared with those who are not. **Not** met when the outcome is reported only
+   per recipient (patient, customer, encounter) or per community, occupation, industry,
+   market or country.
 4. **An experimental or quasi-experimental design** with a comparison: RCT, lab or field
    experiment, randomized assignment, or a natural or quasi-experiment (see T1 above).
    Surveys, qualitative studies, case studies, reviews, meta-analyses, theory,

@@ -66,9 +66,21 @@ def coder_by_overlap(d):
     return best if share >= 0.9 else None
 
 
+RANK = {"verified": 3, "flagged": 2}
+
+
+def _rank(rec):
+    """How far a record is along: verified, flagged, else the number of criteria answered."""
+    vals = rec.get("values") or {}
+    answered = sum(1 for k, v in vals.items() if not k.endswith("_reason") and v not in (None, "", [], {}))
+    return (RANK.get(rec.get("verification_status"), 0), answered)
+
+
 def read_exports(folder):
-    """{(coder, record_id): row} from the newest export per coder."""
-    by_coder = {}
+    """{(coder, record_id): row} over every export in the folder: a coder may have several
+    datasets (the calibration and its second part), and the same paper may sit in two of them,
+    so per (coder, paper) the record furthest along wins, the newer export on a tie."""
+    rows, ranks = {}, {}
     for f in sorted(Path(folder).glob("*.json"), key=lambda p: p.stat().st_mtime):
         try:
             d = json.loads(f.read_text())
@@ -85,16 +97,17 @@ def read_exports(folder):
                 print(f"   {f.name}: no coder in the dataset title or file name, and the papers match no coder's list; skipped", file=sys.stderr)
                 continue
             print(f"   {f.name}: dataset {d.get('title')!r} taken as {coder}'s (its papers are {coder}'s list)", file=sys.stderr)
-        by_coder[coder] = (f, d)                            # newest wins
-    rows = {}
-    for coder, (f, d) in by_coder.items():
         for p in d["papers"]:
             rid = Path(p.get("filename") or "").stem
             if not re.fullmatch(r"[0-9a-f]{12}", rid):
                 continue
             for rec in p.get("records") or []:
-                rows[(coder, rid)] = {"values": rec.get("values") or {}, "status": rec.get("verification_status"),
-                                      "export": f.name}
+                key, rk = (coder, rid), _rank(rec)
+                if key in rows and rk < ranks[key]:
+                    continue
+                ranks[key] = rk
+                rows[key] = {"values": rec.get("values") or {}, "status": rec.get("verification_status"),
+                             "export": f.name}
     return rows
 
 

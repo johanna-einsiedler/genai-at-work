@@ -66,7 +66,7 @@ from ..paths import FULLTEXT_T1 as FULLTEXT, PDFS, ROOT, TXT_DIR as TXT  # noqa:
 STORE = FULLTEXT / "llm"
 PROMPT_FILE = FULLTEXT / "prompts" / "fulltext_t1v0.md"
 MODEL = "gemini-3.1-pro-preview"
-SOURCE_PROMPT = "t1v0"           # the approved abstract prompt the criteria come from
+SOURCE_PROMPT = "t1v1"           # the abstract prompt version the criteria come from (t1v0 approved; t1v1 rewords criterion 3)
 CRITS = list(CRITERIA["T1"])     # t1_ai_treatment, t1_work_outcome, t1_per_person_team, t1_design
 DELTA = 0.2
 MAX_READINGS = 3

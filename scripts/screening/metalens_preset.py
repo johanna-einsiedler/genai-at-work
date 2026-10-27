@@ -56,9 +56,10 @@ HELP = {
                         "afterwards is a learning outcome); false for learning outcomes, patient or consumer "
                         "outcomes, attitudes alone"),
     "t1_per_person_team": ("Measured per person, team or firm",
-                           "the outcome is observed for the individual people, teams or firms doing the task "
-                           "or work; false when it exists only as an aggregate for occupations, industries, "
-                           "markets or countries"),
+                           "the outcome is reported per unit that does the work: a worker (possibly over time, as "
+                           "worker-weeks or worker-chats), a team (including a repository or project whose "
+                           "contributors use the AI) or a firm; false when it is reported only per recipient "
+                           "(patient, customer, encounter) or per community, occupation, industry, market or country"),
     "t1_design": ("Experimental or quasi-experimental design",
                   "RCT, lab or field experiment, randomized assignment, or a natural or quasi-experiment with "
                   "a comparison; a single group measured before and after using the AI counts; false for "
