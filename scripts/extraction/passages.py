@@ -115,8 +115,10 @@ def questions_text():
         if not any(vs for _, vs in parts):
             continue
         own = any(vs for lv, vs in parts if lv == st["level"])        # a stage of code-filled tables titles by its rows
-        lines.append(f"\n### {letter}. {st['label']} — {T.LEVEL_TITLE[st['level']] if own else T.LEVEL_TITLE[st['child_level']]}"
-                     + (f", then {T.LEVEL_TITLE[st['child_level']]} under each" if st.get("child_fields") and own else ""))
+        kids = [c["level"] for c in st.get("children") or []]
+        title = T.LEVEL_TITLE[st["level"]] if own else T.LEVEL_TITLE[kids[0]] if kids else T.LEVEL_TITLE[st["level"]]
+        lines.append(f"\n### {letter}. {st['label']} — {title}"
+                     + (", then " + " and ".join(T.LEVEL_TITLE[k] for k in kids) + " under each" if kids and own else ""))
         lines.append(" ".join(st["help"].split()))
         for lv, vs in parts:
             if lv != st["level"] and vs:

@@ -601,6 +601,11 @@ def assemble(es, em, de, ex=None):
         t["task_id"] = tid
         if not t.get("task_name"):
             t["task_name"] = ta.get("name")
+        used = {e.get("outcome_id") for e in es.get("estimands") or [] if e.get("task_id") == tid}
+        t["outcomes"] = [{"outcome_id": o["outcome_id"], "outcome_name": o.get("measure"), "how_measured": o.get("how_measured"),
+                          "outcome_unit": o.get("unit"), "outcome_direction": o.get("direction"), "outcome_type": o.get("outcome_class"),
+                          "outcome_finding": o.get("finding_type"), "outcome_measured_on": o.get("measured_on")}
+                         for o in es.get("outcomes") or [] if o["outcome_id"] in used]
         d_arms = {a.get("arm_id"): a for a in (td.get("arms") or [])}
         t["arms"] = []
         for aa in es.get("arms") or []:

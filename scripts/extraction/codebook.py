@@ -95,16 +95,17 @@ def stages_md():
     panels, the model's order and this text are one list (taxonomy.STAGES)."""
     out = ["## Stages\n",
            "The record is built in six stages, in the order a paper is read. Each stage names the fields of one "
-           "level (the tasks stage also the arms under each task) and opens with its instruction; the reader's "
+           "level (the task stages also the arms and outcomes under each task) and opens with its instruction; the reader's "
            "items that bear on the stage's fields are its evidence. The model fills the record in this order; a "
            "coder works through the stages in Metalens.\n"]
     for letter, st in zip(T.STAGE_LETTERS, T.STAGES):
-        kid = st.get("child_fields")
-        out.append(f"### {letter}. {st['label']} ({st['level']}{', then ' + st['child_level'] + 's under each' if kid else ''})\n")
+        kids = st.get("children") or []
+        under = ", then " + " and ".join(c["level"] + "s" for c in kids) + " under each" if kids else ""
+        out.append(f"### {letter}. {st['label']} ({st['level']}{under})\n")
         out.append(" ".join(st["help"].split()) + "\n")
         out.append("Fields: " + ", ".join(f"`{f}`" for f in st["fields"]) + "\n")
-        if kid:
-            out.append(f"Per {st['child_level']}: " + ", ".join(f"`{f}`" for f in kid) + "\n")
+        for c in kids:
+            out.append(f"Per {c['level']}: " + ", ".join(f"`{f}`" for f in c["fields"]) + "\n")
     return "\n".join(out)
 
 
@@ -184,7 +185,7 @@ def check():
             fields[("task", f["name"])] = f
         for ch in ent.get("children") or []:
             for f in ch.get("fields") or []:
-                fields[({"arms": "arm", "results": "result"}.get(ch["key"], ch["key"]), f["name"])] = f
+                fields[({"arms": "arm", "outcomes": "outcome", "results": "result"}.get(ch["key"], ch["key"]), f["name"])] = f
         for v in T.variables():
             f = fields.get((v["level"], v["field"]))
             if v.get("hidden"):

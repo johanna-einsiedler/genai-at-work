@@ -89,32 +89,30 @@ them; `▤ Fields` shows the generic cards instead):
 - **a. Study design** — scale, research and identification design, within/across person,
   unit of analysis, data sources, period, sample size, preregistration, performance
   incentives, vendor affiliation; and the focus topic and dimension;
-- **b. Tasks, samples and outcomes** — read the task evidence, press `＋ add Task` once per
-  distinct work × sample (the id is allotted), fill the labels, and score the four complexity
-  dimensions with `complexity_rubric.md` from the paper, marking in the PDF the sentences each
-  score rests on (the model's own descriptions of the four dimensions are not shown); then,
-  under each task, its arms (`＋`): the reference arm (`is_baseline`, with `control_type`) and
-  one treatment arm per AI condition, each with its sample ("same as reference" copies the
-  sample fields from the reference arm, "copy arms from task …" carries the arms to the other
-  tasks); then its outcomes (`＋ row`): every measure the paper reports for the task with a
-  contrast between arms — id, measure, how measured, unit, which side is better, classes —
-  before the model's list is shown;
-- **c. Alignment** — the model's estimands (task, arm against reference arm, outcome, subgroup,
-  horizon, with the sentence each rests on): mark each `matched` (and give your outcome's id in
-  `coder_outcome`), `model_only_keep` (an outcome you missed: add it), `model_only_drop` (the
-  paper does not estimate it) or `unsure`; an outcome of yours with no row here is one the
-  model missed;
-- **d. AI as treatment** — per treatment arm the model, its role, whether agentic, how AI
-  enters;
-- **e. Results** — the model's estimates come first, one per estimand and specification with the
-  cell they were read from: check each against the PDF (its page tag) and press `＋ row` to accept
-  it as a result row under its task (the row keeps the estimate's id and takes your outcome's id
-  from the alignment), or mark it `wrong`, `duplicate` or `not_an_estimate` with a note; then add by
-  hand any estimate the model missed: per task and arm one row per outcome measure, subgroup and
-  horizon, with n, observations, clustering, mean, SD, the effect with SE, interval and p as
-  printed, and the source;
-- **f. Summary and check** — the model's summary against the rows (empty in evidence mode),
-  study notes, then press "done with this paper" (the tasks are yours: nothing to verify or flag).
+- **b. Define the units** — from the evidence, names only: `＋ add Task` once per distinct
+  work × sample (the id is allotted); under each task its arms (`＋`: the reference arm,
+  `is_baseline`, then one per AI condition, each with what it got and the AI model and role)
+  and its outcomes (`＋`: every measure the paper reports for the task with a contrast
+  between arms, as the paper names it, with how it was measured); the ids C, T1 … and O1 …
+  are allotted;
+- **c. Label the units** — the same cards again with their classifications: the task's label,
+  occupation, work activities, structure, embodiment and the four complexity scores from
+  `complexity_rubric.md` (mark the sentences in the PDF; the model's own descriptions are
+  not shown); each arm's control type, sample fields, countries and size, whether agentic
+  and how AI enters ("same as reference" copies the sample fields from the reference arm);
+  each outcome's unit, better side and classes;
+- **d. Match** — your units listed over the model's estimands (task, arm against reference
+  arm, outcome, subgroup, horizon, the sentence behind each row's page tag): for each row
+  pick your task, arm and outcome from the selects and mark it `matched`, `model_only_keep`
+  (a unit you missed: add it in stage b), `model_only_drop` (the paper does not estimate it)
+  or `unsure`; your units no row points to are listed under the table as the model's misses;
+- **e. Verify the estimates** — the model's estimates grouped under their estimand and your
+  matched unit, each with the cell it was read from: check it against the PDF (its page tag)
+  and press `＋ row` to accept it as a result row under your task (the row keeps the estimate's
+  id and your outcome's id), or mark it `wrong`, `duplicate` or `not_an_estimate` with a note;
+  then add by hand any estimate the model missed;
+- **f. Summary and check** — the model's summary against the rows (empty in this mode),
+  study notes, then press "done with this paper" (the units are yours: nothing to verify or flag).
 
 Every stage opens with its instruction and the reader's items that bear on its fields
 (click an item to jump to its page; the cells it supports sit under it); the remaining items

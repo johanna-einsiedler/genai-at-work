@@ -217,7 +217,7 @@ def final_record(mrec, corr):
     m_tasks = {t.get("task_id"): t for t in mp["tasks"]}
     for ht in h.get("tasks") or []:
         base = dict(m_tasks.get(ht.get("task_id")) or {})
-        t = {**base, **{k: v for k, v in ht.items() if k not in ("arms", "results", "_proposed")}}
+        t = {**base, **{k: v for k, v in ht.items() if k not in ("arms", "outcomes", "results", "_proposed")}}
         if ht.get("_proposed"):
             t["_proposed"] = {**(base.get("_proposed") or {}), **ht["_proposed"]}
         m_arms = {a.get("arm_id"): a for a in base.get("arms") or []}

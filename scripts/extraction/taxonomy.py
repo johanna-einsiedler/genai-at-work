@@ -44,8 +44,9 @@ AMENDMENTS = TAX / "amendments.jsonl"
 SHEET_CSV = ROOT / "variable_taxonomy - taxonomy.csv"
 IWA_FILE = EXTRACTION / "onet_iwa.csv"
 
-LEVELS = ("study", "task", "arm", "result")
+LEVELS = ("study", "task", "arm", "outcome", "result")
 LEVEL_TITLE = {"study": "Study (once per paper)", "task": "Task (one per distinct task)",
+               "outcome": "Outcome (one per measure the task is scored on)",
                "arm": "Arm (one per condition of a task, the reference arm included)",
                "result": "Result (one row per arm, outcome measure, subgroup and horizon)"}
 BASE_VERSION = "v1"
@@ -168,15 +169,6 @@ ITEM_COLUMNS = [{"name": "n", "type": "integer", "label": "No.", "required": Tru
 # the coder's outcome list (blind), the model's estimand list and the model's estimates of a
 # split extraction (scripts/extraction/split.py): `options_from` names the result field whose
 # codes a column takes
-OUTCOME_COLUMNS = [{"name": "outcome_id", "type": "string", "label": "Id", "required": True, "help": "O1, O2 … in the paper's order"},
-                   {"name": "measure", "type": "string", "label": "Measure", "required": True, "help": "the outcome as the paper names it"},
-                   {"name": "how_measured", "type": "string", "label": "How measured",
-                    "help": "who or what produced the measure and against what standard: blinded professional graders on a 1-7 rubric, self-reported minutes, a timer"},
-                   {"name": "measure_unit", "type": "string", "label": "Unit", "help": "minutes, a 1-10 scale, percent, USD"},
-                   {"name": "direction", "type": "enum", "label": "Better", "options_from": "direction", "help": "which side is better"},
-                   {"name": "outcome_class", "type": "enum", "label": "Class", "options_from": "outcome_class"},
-                   {"name": "finding_type", "type": "enum", "label": "Finding type", "options_from": "finding_type"},
-                   {"name": "measured_on", "type": "enum", "label": "Measured on", "options_from": "measured_on"}]
 ESTIMAND_COLUMNS = [{"name": "estimand_id", "type": "string", "label": "Id"},
                     {"name": "task", "type": "string", "label": "Task"}, {"name": "arm", "type": "string", "label": "Arm"},
                     {"name": "vs_arm", "type": "string", "label": "vs"}, {"name": "outcome", "type": "string", "label": "Outcome (the model's name)"},
@@ -188,6 +180,8 @@ ESTIMAND_COLUMNS = [{"name": "estimand_id", "type": "string", "label": "Id"},
                         {"code": "model_only_drop", "label": "model only, drop", "definition": "the paper does not estimate this"},
                         {"code": "unsure", "label": "unsure", "definition": "say why in the note"}],
                      "help": "your verdict on the model's estimand"},
+                    {"name": "coder_task", "type": "string", "label": "Your task", "help": "the id of your task (T1 …) this estimand belongs to"},
+                    {"name": "coder_arm", "type": "string", "label": "Your arm", "help": "the id of your arm (T1 …) that is compared with the reference"},
                     {"name": "coder_outcome", "type": "string", "label": "Your outcome", "help": "the id of your outcome (O1 …) this estimand belongs to"},
                     {"name": "note", "type": "string", "label": "Note"}]
 ESTIMATE_COLUMNS = [{"name": "task", "type": "string", "label": "Task"}, {"name": "estimate_id", "type": "string", "label": "Id"},
@@ -320,9 +314,6 @@ VARIABLES = [
       "open_ended when the output is quality-rated", sheet="Task structure", conf="task"),
     V("task_embodiment", "task", "enum", "Embodiment", "whether the task needs physical presence",
       sheet="Task embodiment", conf="task"),
-    V("outcomes", "task", "table", "Outcomes", "one row per outcome measure the paper reports for this task with a "
-      "contrast between arms: what it is, how it was measured, its unit, which side is better, its classes — listed by "
-      "the coder from the evidence before the model's list is shown", ev="none", filled="human", columns=OUTCOME_COLUMNS),
     V("knowledge_education", "task", "text", "Knowledge & education (evidence)", "what a person had to already "
       "know to do this at all: domain and level, scaffolding provided, what they still had to bring. Describe; "
       "do not score", conf="complexity", required=True, hidden=True),
@@ -540,6 +531,35 @@ VARIABLES = [
 # is the instruction, one paragraph, shown to the coder at the top of the stage and given to the
 # model as the instruction for that part of the record.
 
+
+def _mirror(src, field, label=None, **over):
+    """An outcome-level copy of a result field's declaration: same options and definitions, the
+    coder's to fill (no quote of its own, no confidence group)."""
+    v = dict(next(x for x in VARIABLES if x["field"] == src and x["level"] == "result"))
+    v.update({"field": field, "level": "outcome", "filled": "human", "ev": "none", "conf": None, "qg": None,
+              "required": False, "hidden": False, "derive_from": None})
+    if label:
+        v["label"] = label
+    v.update(over)
+    return v
+
+
+# ---- outcome: the measures a task is scored on — defined (stage b) and labelled (stage c) by the coder
+OUTCOME_VARS = [
+    V("outcome_id", "outcome", "string", "Outcome id", "O1, O2 … in the paper's order", ev="row", filled="human", required=True),
+    V("outcome_name", "outcome", "string", "Measure", "the outcome as the paper names it: 'time taken', 'average grade'",
+      ev="row", filled="human", required=True),
+    V("how_measured", "outcome", "string", "How measured", "who or what produced the measure and against what standard: "
+      "blinded professional graders on a 1-7 rubric, self-reported minutes, a timer", ev="row", filled="human"),
+    _mirror("measure_unit", "outcome_unit", "Unit"),
+    _mirror("direction", "outcome_direction", "Better side"),
+    _mirror("outcome_class", "outcome_type", "Outcome class"),
+    _mirror("finding_type", "outcome_finding", "Finding type"),
+    _mirror("measured_on", "outcome_measured_on", "Measured on"),
+]
+_first_result = next(i for i, v in enumerate(VARIABLES) if v["level"] == "result")
+VARIABLES[_first_result:_first_result] = OUTCOME_VARS
+
 STAGES = [
     {"id": "design", "label": "Study design", "level": "study",
      "fields": ["scale", "research_design", "design_type", "experimental_design",
@@ -554,88 +574,78 @@ STAGES = [
              "of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the "
              "others noted in task_notes. Then code what the findings speak to: the focus topics and the perspective "
              "they take (demand, supply)."},
-    {"id": "tasks", "label": "Tasks, samples and outcomes", "level": "task",
-     "fields": ["task_id", "task_name", "task_label", "soc_major_group", "iwa", "task_structure", "task_embodiment",
-                "k_score", "g_score", "i_score", "r_score", "task_notes", "outcomes"],
-     # the arms under each task: the sentences that establish a task say who did it, and a task is
-     # distinct work by a distinct sample, so the task and its samples are coded together
-     "child_level": "arm",
-     "child_fields": ["arm_id", "arm_label", "is_baseline", "control_type", "sample_population", "sample_population_type",
-                      "sample_expertise", "sample_representativeness", "countries", "n_arm", "arm_description", "arm_notes"],
-     "auto_id": [{"field": "task_id", "next": "T{n}"}, {"field": "arm_id", "first": "C", "next": "T{n}"}],
-     "copy_from_sibling": {"when": "is_baseline",
+    {"id": "define", "label": "Define the units", "level": "task",
+     "fields": ["task_id", "task_name"],
+     "children": [{"level": "arm", "fields": ["arm_id", "arm_label", "is_baseline", "arm_description", "ai_model", "ai_role"]},
+                  {"level": "outcome", "fields": ["outcome_id", "outcome_name", "how_measured"]}],
+     "auto_id": [{"field": "task_id", "next": "T{n}"}, {"field": "arm_id", "first": "C", "next": "T{n}"},
+                 {"field": "outcome_id", "next": "O{n}"}],
+     "help": "Name what the paper did, from the evidence, and nothing more yet. One task per distinct piece of work "
+             "done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to "
+             "one sample are two tasks; one piece of work scored on several measures is one task; a pre-treatment "
+             "round, a later round or a follow-up survey is an occasion of the same task, not a task). Under each "
+             "task its arms — the reference arm first (is_baseline), the arm the others are compared with, then one "
+             "arm per AI condition in the paper's order — each with a label, what it got, and the AI model and its "
+             "role; and its outcomes — every measure the paper reports for the task with a contrast between arms, "
+             "work performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market "
+             "outcomes — each named as the paper names it, with how it was measured. The next stage labels them."},
+    {"id": "label", "label": "Label the units", "level": "task",
+     "fields": ["task_label", "soc_major_group", "iwa", "task_structure", "task_embodiment",
+                "k_score", "g_score", "i_score", "r_score", "task_notes"],
+     "children": [{"level": "arm", "fields": ["control_type", "sample_population", "sample_population_type", "sample_expertise",
+                                              "sample_representativeness", "countries", "n_arm", "is_agentic", "ai_measure", "arm_notes"]},
+                  {"level": "outcome", "fields": ["outcome_unit", "outcome_direction", "outcome_type", "outcome_finding", "outcome_measured_on"]}],
+     "copy_from_sibling": {"child": "arm", "when": "is_baseline",
                            "fields": ["sample_population", "sample_population_type", "sample_expertise",
                                       "sample_representativeness", "countries"]},
-     "help": "Establish the tasks and, under each, its arms and its outcomes. A task is one distinct piece of work done by a "
-             "distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are "
-             "two tasks; one piece of work scored on several measures is one task). Create a task for each and code its "
-             "name, category, occupation and work activities, its structure and embodiment, and score the four "
-             "complexity dimensions with the rubric, marking in the paper the sentences the scores rest on. Then split "
-             "the task's sample into its arms: one reference arm (is_baseline), the "
-             "arm the others are compared with, and one treatment arm per AI condition, in the paper's order. Say "
-             "what the reference arm is with control_type. Code each arm's sample: who the people are, their "
-             "population type, expertise and representativeness, their countries and how many did the task in this "
-             "arm. In a randomized split these are the same for every arm (copy them from the reference arm); in a "
-             "comparison across populations (unassisted experts against assisted novices, adopters against "
-             "non-adopters, two firms) each arm describes its own. Describe what the arm got. When the paper's tasks "
-             "share their arms, copy the arms from the first task to the others. Then list the task's outcomes: every "
-             "measure the paper reports for it with a contrast between arms — work performance, time, quality, "
-             "behaviour, use of the tool, self-reports, learning, labour-market outcomes — one row each: its id (O1, "
-             "O2 …), the measure as the paper names it, how it was measured, its unit, which side is better, and its "
-             "classes. Do this before the alignment stage, which shows what the model listed."},
-    {"id": "alignment", "label": "Alignment", "level": "study", "fields": ["model_estimands"],
-     "help": "The model's list of what the paper estimates: one row per task, arm against reference arm, outcome, "
-             "subgroup and horizon, with the sentence it rests on (click the row's page tag). Mark each row: matched "
-             "when it is one of your outcomes (its id in coder_outcome); model_only_keep when the model found an outcome "
-             "you missed and the paper does report it (add it to your outcomes); model_only_drop when the paper does not "
-             "estimate it; unsure otherwise. An outcome of yours with no row here is one the model missed: note it in "
-             "its outcomes row."},
-    {"id": "ai", "label": "AI as treatment", "level": "arm",
-     "fields": ["ai_model", "ai_role", "is_agentic", "ai_measure"],
-     "help": "For each treatment arm, code the AI: the exact system with its version and access route, the role it "
-             "took in the work (open-ended assistance, review of the human's work, advice, human review of its "
-             "output, AI-only), whether it was agentic, and how AI enters the study for this arm (given by the "
-             "experimenters, an exposure index, adoption, observed usage). A no-AI reference arm takes none for the "
-             "role and null for the rest; a reference arm that is another AI system or the AI alone is coded like a "
-             "treatment arm."},
-    {"id": "results", "label": "Results", "level": "study", "fields": ["model_estimates"],
-     "child_level": "result",
-     "child_fields": ["arm", "vs_arm", "outcome", "measure", "measure_unit", "outcome_class", "finding_type", "direction", "contrast_type",
-                      "estimand_type", "subgroup", "horizon", "measured_on", "statistic", "n", "n_obs", "cluster_level", "mean",
-                      "sd", "effect_reported", "effect_value", "effect_type", "effect_units", "se", "ci_low", "ci_high",
-                      "p_value", "p_reported", "estimated", "is_main", "source", "estimate", "result_notes"],
-     "accept_rows": {"from": "model_estimates", "child": "results", "id_column": "estimate_id", "id_field": "estimate",
-                     "verdict_column": "verdict", "accepted": "accepted", "task_column": "task",
-                     "lookup": {"table": "model_estimands", "key_column": "estimand_id", "take_column": "coder_outcome", "into_field": "outcome"}},
-     "help": "The model's estimates come first, one per estimand and specification with the cell they were read from: "
-             "check each against the PDF (click its page tag); ＋ row accepts it as a result row under its task and marks "
-             "it accepted; mark wrong, duplicate or not_an_estimate otherwise, with a note. Then add by hand any estimate "
-             "the model missed. For each task and each of its arms the rows are: one row per arm, outcome measure, subgroup "
-             "and horizon, the reference arm's rows included. A reference-arm row carries n, mean and sd; a "
-             "treatment row carries them when printed and the effect against vs_arm with its standard error, "
-             "interval and p as printed. Name the measure and its unit, class the outcome by what was measured, say "
-             "which side is better, what the row compares (contrast_type), which estimand it is (intent-to-treat, "
-             "treatment-on-the-treated, per protocol), on whom it is measured, the observations behind the estimate "
-             "when they differ from the people, what the standard errors are clustered on, and the table or figure "
-             "it comes from. Every outcome measured with a with-versus-without-AI contrast is a row, whatever its "
-             "kind; different specifications of one estimand are separate rows, and is_main marks the one the "
-             "results section leads with."},
+     "help": "Classify the units you defined. The task: its category, occupation and work activities, structure and "
+             "embodiment, and the four complexity scores from the rubric, marking in the paper the sentences the "
+             "scores rest on. Each arm: what the reference arm is (control_type, on the reference arm only), who its "
+             "people are, their population type, expertise and representativeness, their countries and how many did "
+             "the task in this arm (in a randomized split these are the same for every arm: copy them from the "
+             "reference arm; in a comparison across populations each arm describes its own), whether the AI was "
+             "agentic and how AI enters the study for the arm. Each outcome: its unit, which side is better, and its "
+             "classes."},
+    {"id": "match", "label": "Match", "level": "study", "fields": ["model_estimands"],
+     "match": {"table": "model_estimands",
+               "columns": {"coder_task": {"from": "task", "value": "task_id", "label": "task_name"},
+                           "coder_arm": {"from": "arm", "value": "arm_id", "label": "arm_label", "skip_when": "is_baseline"},
+                           "coder_outcome": {"from": "outcome", "value": "outcome_id", "label": "outcome_name"}}},
+     "help": "Your units are listed above the model's list of what the paper estimates: one row per task, arm "
+             "against reference arm, outcome, subgroup and horizon, with the sentence it rests on behind the row's "
+             "page tag. For each row pick the task, the arm and the outcome of yours it belongs to and mark it "
+             "matched; mark model_only_keep when the model found a unit you missed and the paper does report it "
+             "(add the unit in the define stage), model_only_drop when the paper does not estimate it, unsure "
+             "otherwise. Units of yours no row points to are listed under the table: the model's misses."},
+    {"id": "verify", "label": "Verify the estimates", "level": "study", "fields": ["model_estimates"],
+     "children": [{"level": "result",
+                   "fields": ["arm", "vs_arm", "outcome", "measure", "measure_unit", "outcome_class", "finding_type", "direction",
+                              "contrast_type", "estimand_type", "subgroup", "horizon", "measured_on", "statistic", "n", "n_obs",
+                              "cluster_level", "mean", "sd", "effect_reported", "effect_value", "effect_type", "effect_units", "se",
+                              "ci_low", "ci_high", "p_value", "p_reported", "estimated", "is_main", "source", "estimate", "result_notes"]}],
+     "accept_rows": {"from": "model_estimates", "child": "result", "id_column": "estimate_id", "id_field": "estimate",
+                     "verdict_column": "verdict", "accepted": "accepted", "task_column": "task", "group_by": "estimand_id",
+                     "lookup": [{"table": "model_estimands", "key_column": "estimand_id", "take_column": "coder_outcome", "into_field": "outcome"},
+                                {"table": "model_estimands", "key_column": "estimand_id", "take_column": "coder_task", "into_field": "$entry"}]},
+     "help": "The model's estimates, grouped under their estimand and the unit of yours it was matched to, one per "
+             "specification with the cell it was read from: check each against the PDF (its page tag) and press "
+             "＋ row to accept it as a result row under your task, with your outcome's id and the estimate's id kept; "
+             "mark wrong, duplicate or not_an_estimate otherwise, with a note. Then add by hand any estimate the "
+             "model missed: one row per arm, outcome measure, subgroup and horizon, the reference arm's rows "
+             "included, numbers as printed, is_main on the specification the results section leads with."},
     {"id": "check", "label": "Summary and check", "level": "study",
      "fields": ["peer_reviewed", "summary", "evidence_statements", "study_notes"],
      "help": "Read the summary and its evidence statements against the rows (in a blind import they are empty): "
              "every statement with a number should rest on a row. Write in study_notes what a later reader must "
-             "know about the paper as a whole; then verify or flag each task."},
+             "know about the paper as a whole; then press done with this paper."},
 ]
 STAGE_LETTERS = "abcdef"
 
 
 def stage_parts(st):
-    """The (level, fields) pairs a stage names: its own level and, on a stage that also carries
-    the rows of a lower level under each of its units (the arms under each task), that level."""
-    parts = [(st["level"], st["fields"])]
-    if st.get("child_fields"):
-        parts.append((st["child_level"], st["child_fields"]))
-    return parts
+    """The (level, fields) pairs a stage names: its own level, then each child level it carries
+    under each of its units (the arms and the outcomes under each task)."""
+    return [(st["level"], st["fields"])] + [(c["level"], c["fields"]) for c in st.get("children") or []]
 
 
 def stage_of(field):
@@ -653,7 +663,7 @@ def by_stage(stage_id):
 
 def check_stages():
     """Every variable except the items table in exactly one stage, at the stage's level; the
-    stage fields in the variable order. Returns the problems found."""
+    stage's rules name fields of the stage. Returns the problems found."""
     bad = []
     names = {(v["level"], v["field"]) for v in VARIABLES}
     seen = {}
@@ -665,14 +675,25 @@ def check_stages():
                 if f in seen:
                     bad.append(f"{f!r} is in stages {seen[f]} and {st['id']}")
                 seen[f] = st["id"]
-        rows = set(st.get("child_fields") or st["fields"])            # the fields of the stage's rows
+        kids = {c["level"]: set(c["fields"]) for c in st.get("children") or []}
         cfs = st.get("copy_from_sibling")
-        if cfs and (cfs["when"] not in rows or any(f not in rows for f in cfs["fields"])):
-            bad.append(f"stage {st['id']}: copy_from_sibling names fields outside the stage's rows")
+        if cfs and (cfs.get("child") not in kids or (cfs["child"], cfs["when"]) not in names
+                    or any(f not in kids[cfs["child"]] for f in cfs["fields"])):
+            bad.append(f"stage {st['id']}: copy_from_sibling must name a child level of the stage, a field of that level and fields the stage shows")
+        allf = set(st["fields"]) | {f for fs in kids.values() for f in fs}
         aids = st.get("auto_id") or []
         for aid in (aids if isinstance(aids, list) else [aids]):
-            if aid["field"] not in set(st["fields"]) | set(st.get("child_fields") or []) or "{n}" not in aid["next"]:
+            if aid["field"] not in allf or "{n}" not in aid["next"]:
                 bad.append(f"stage {st['id']}: auto_id must name a field of the stage and a pattern with {{n}}")
+        ar = st.get("accept_rows")
+        if ar and (ar["child"] not in kids or ar["from"] not in st["fields"]):
+            bad.append(f"stage {st['id']}: accept_rows must name a table of the stage and a child level it shows")
+        mt = st.get("match")
+        if mt and (mt["table"] not in st["fields"] or any(c["from"] not in LEVELS or (c["from"], c["value"]) not in names
+                                                          or (c["from"], c["label"]) not in names
+                                                          or ("skip_when" in c and (c["from"], c["skip_when"]) not in names)
+                                                          for c in mt["columns"].values())):
+            bad.append(f"stage {st['id']}: match must name a table of the stage and, per column, a level with its value and label fields")
     for v in VARIABLES:
         if v["field"] not in seen and v["field"] != "evidence_items" and not v.get("hidden"):
             bad.append(f"{v['field']!r} ({v['level']}) is in no stage")
@@ -808,10 +829,7 @@ def manuscript_rows():
     summary fields are described in the text."""
     out = []
     for v in variables():
-        if v["field"] == "outcomes":                           # the coder's outcome list is a variable; the model's tables are tooling
-            out.append((v["level"], v["label"], "one row per outcome measure: id, measure, how measured, unit, which side is better, class, finding type, measured on"))
-            continue
-        if v["filled"] in ("human", "summary") or v["field"] in ("exclusion_reason", "study_notes", "task_notes",
+        if v["filled"] in ("human", "summary") and v["level"] != "outcome" or v["field"] in ("exclusion_reason", "study_notes", "task_notes",
                                                                  "arm_notes", "result_notes", "source",
                                                                  "model_estimands", "model_estimates", "estimate"):
             continue

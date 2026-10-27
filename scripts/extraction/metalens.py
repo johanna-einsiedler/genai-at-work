@@ -55,7 +55,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 11         # bumped with every change of the taxonomy schema or the preset
+PRESET_VERSION = 12         # bumped with every change of the taxonomy schema or the preset
 
 
 def _field(v):
@@ -99,29 +99,34 @@ GROUP_HELP = {"design": "scale, research and identification design, data source,
               "arm": "the conditions of the task: what the reference arm is, who the arm's people are, the tool and its role, what the arm got",
               "results": "the result rows: measure, subgroup, horizon, the numbers and their quotes"}
 GROUP_SCOPE = {"design": "paper", "task": "entry", "complexity": "entry", "arm": "child", "results": "child"}
-CHILD_OF = {"arm": "arms", "result": "results"}
+CHILD_OF = {"arm": "arms", "outcome": "outcomes", "result": "results"}
 
 
 def review_stages():
     """display.review.stages for the Metalens stages layout, from taxonomy.STAGES: a stage names
-    paper fields, entry fields (with, on the tasks stage, the arms under each task), or one child
-    and its fields; the stage with the arms carries the copy rule and one auto id per level."""
+    paper fields or entry fields and, under each unit, the children it carries (arms, outcomes,
+    results); its rules (auto ids, the copy rule, accept_rows, match) name the children by key."""
     out = []
     for st in T.STAGES:
         d = {"id": st["id"], "label": st["label"]}          # the instruction stays in the codebook and the prompt, not on the panel
         if st["level"] == "study":
             d["paper_fields"] = list(st["fields"])
-            if st.get("child_fields"):                               # the model's table over each task's rows
-                d["child"], d["child_fields"] = CHILD_OF[st["child_level"]], list(st["child_fields"])
-        elif st["level"] == "task":
-            d["fields"] = list(st["fields"])
-            if st.get("child_fields"):
-                d["child"], d["child_fields"] = CHILD_OF[st["child_level"]], list(st["child_fields"])
         else:
-            d["child"], d["child_fields"] = CHILD_OF[st["level"]], list(st["fields"])
-        for k in ("auto_id", "copy_from_sibling", "accept_rows"):
-            if st.get(k):
-                d[k] = json.loads(json.dumps(st[k]))
+            d["fields"] = list(st["fields"])
+        kids = [{"key": CHILD_OF[c["level"]], "fields": list(c["fields"])} for c in st.get("children") or []]
+        if kids:
+            d["children"] = kids
+        if st.get("auto_id"):
+            d["auto_id"] = json.loads(json.dumps(st["auto_id"]))
+        if st.get("copy_from_sibling"):
+            cs = dict(st["copy_from_sibling"]); cs["child"] = CHILD_OF[cs["child"]]; d["copy_from_sibling"] = cs
+        if st.get("accept_rows"):
+            ar = json.loads(json.dumps(st["accept_rows"])); ar["child"] = CHILD_OF[ar["child"]]; d["accept_rows"] = ar
+        if st.get("match"):
+            mt = json.loads(json.dumps(st["match"]))
+            for col in mt["columns"].values():
+                col["from"] = "entry" if col["from"] == "task" else CHILD_OF[col["from"]]
+            d["match"] = mt
         out.append(d)
     return out
 
@@ -131,6 +136,7 @@ def build_spec():
     paper = [_field(v) for v in shown("study")]
     task = [_field(v) for v in shown("task")]
     arms = [_field(v) for v in shown("arm")]
+    outcomes = [_field(v) for v in shown("outcome")]
     results = [_field(v) for v in shown("result")]
     groups = [{"id": g, "label": g.capitalize(), "scope": GROUP_SCOPE[g], "help": GROUP_HELP[g]} for g in GROUP_HELP]
     task_fields = [v["field"] for v in T.by_level("task") if not v.get("hidden")]
@@ -158,6 +164,8 @@ def build_spec():
                     "children": [
                         {"key": "arms", "label": "Arm", "help": "one per condition of the task, the reference arm first",
                          "title": "{arm_id} · {arm_label}", "evidence": "row", "fields": arms},
+                        {"key": "outcomes", "label": "Outcome", "help": "one per measure the task is scored on, the coder's list",
+                         "title": "{outcome_id} · {outcome_name}", "evidence": "row", "fields": outcomes},
                         {"key": "results", "label": "Result", "help": "one row per arm × measure × subgroup × horizon; "
                          "reference-arm rows carry n, mean, sd only", "evidence": "row", "fields": results}]},
         "confidence": {"levels": ["high", "medium", "low"], "notes": True, "groups": groups},
@@ -165,6 +173,7 @@ def build_spec():
             "tabs": [
                 {"id": "results", "label": "Results", "fields": ["results"]},
                 {"id": "arms", "label": "Arms", "fields": ["arms"]},
+                {"id": "outcomes", "label": "Outcomes", "fields": ["outcomes"]},
                 {"id": "task", "label": "Task", "fields": [f for f in task_fields if f not in complexity_fields]},
                 {"id": "complexity", "label": "Complexity", "fields": complexity_fields}],
             "entries": "cards", "grid_rows": "results", "triage": "low_confidence_first", "paper_panel": "open",
@@ -290,7 +299,7 @@ def split_items(sp):
             add("passage", a.get("n_page"), a.get("n_quote"), f"arm {a['arm_id']}: n = {a.get('n')}", ["n_arm"])
     for o in es.get("outcomes") or []:
         if o.get("check") in FOUND:
-            add("passage", o.get("page"), o.get("quote"), f"outcome {o['outcome_id']}: {o['measure']}", ["outcomes"])
+            add("passage", o.get("page"), o.get("quote"), f"outcome {o['outcome_id']}: {o['measure']}", ["outcome_name"])
     for e2 in es.get("estimands") or []:
         if e2.get("check") in FOUND:
             add("passage", e2.get("page"), e2.get("quote"), f"{e2['estimand_id']}: {e2['statement']}", ["model_estimands"])
@@ -370,7 +379,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
             rows.append({"estimand_id": e2["estimand_id"], "task": e2["task_id"], "arm": e2["arm_id"], "vs_arm": e2["vs_arm_id"],
                          "outcome": (outs.get(e2["outcome_id"]) or {}).get("measure") or e2["outcome_id"], "subgroup": e2.get("subgroup"),
                          "horizon": e2.get("horizon"), "exhibits": ", ".join(e2.get("exhibits") or []) or None,
-                         "match": None, "coder_outcome": None, "note": None})
+                         "match": None, "coder_task": None, "coder_arm": None, "coder_outcome": None, "note": None})
             if e2.get("check") in FOUND:
                 ev(e2["quote"], e2["page"], f"paper_metadata.model_estimands[{k}]", "estimand")
         meta["model_estimands"] = rows

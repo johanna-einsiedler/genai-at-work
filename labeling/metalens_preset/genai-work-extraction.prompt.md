@@ -1,6 +1,6 @@
 <!-- the extraction runs outside Metalens (scripts/extraction/extract.py); this is its prompt, for reading -->
 
-<!-- extraction prompt; hash 2af20e0369; taxonomy schema 40cdd9660c; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash e7a97f57d1; taxonomy schema 6f824ccf9b; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -24,7 +24,7 @@ The extraction records, for every included paper, the study variables of the rev
 
 ## Stages
 
-The record is built in six stages, in the order a paper is read. Each stage names the fields of one level (the tasks stage also the arms under each task) and opens with its instruction; the reader's items that bear on the stage's fields are its evidence. The model fills the record in this order; a coder works through the stages in Metalens.
+The record is built in six stages, in the order a paper is read. Each stage names the fields of one level (the task stages also the arms and outcomes under each task) and opens with its instruction; the reader's items that bear on the stage's fields are its evidence. The model fills the record in this order; a coder works through the stages in Metalens.
 
 ### a. Study design (study)
 
@@ -32,29 +32,35 @@ Code the paper as a whole from the items on how the study was set up: its scale;
 
 Fields: `scale`, `research_design`, `design_type`, `experimental_design`, `unit_of_analysis`, `data_source`, `period_start`, `period_end`, `sample_size`, `preregistered`, `incentivized`, `vendor_affiliated`, `focus_topic`, `focus_dimension`
 
-### b. Tasks, samples and outcomes (task, then arms under each)
+### b. Define the units (task, then arms and outcomes under each)
 
-Establish the tasks and, under each, its arms and its outcomes. A task is one distinct piece of work done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work scored on several measures is one task). Create a task for each and code its name, category, occupation and work activities, its structure and embodiment, and score the four complexity dimensions with the rubric, marking in the paper the sentences the scores rest on. Then split the task's sample into its arms: one reference arm (is_baseline), the arm the others are compared with, and one treatment arm per AI condition, in the paper's order. Say what the reference arm is with control_type. Code each arm's sample: who the people are, their population type, expertise and representativeness, their countries and how many did the task in this arm. In a randomized split these are the same for every arm (copy them from the reference arm); in a comparison across populations (unassisted experts against assisted novices, adopters against non-adopters, two firms) each arm describes its own. Describe what the arm got. When the paper's tasks share their arms, copy the arms from the first task to the others. Then list the task's outcomes: every measure the paper reports for it with a contrast between arms — work performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market outcomes — one row each: its id (O1, O2 …), the measure as the paper names it, how it was measured, its unit, which side is better, and its classes. Do this before the alignment stage, which shows what the model listed.
+Name what the paper did, from the evidence, and nothing more yet. One task per distinct piece of work done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work scored on several measures is one task; a pre-treatment round, a later round or a follow-up survey is an occasion of the same task, not a task). Under each task its arms — the reference arm first (is_baseline), the arm the others are compared with, then one arm per AI condition in the paper's order — each with a label, what it got, and the AI model and its role; and its outcomes — every measure the paper reports for the task with a contrast between arms, work performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market outcomes — each named as the paper names it, with how it was measured. The next stage labels them.
 
-Fields: `task_id`, `task_name`, `task_label`, `soc_major_group`, `iwa`, `task_structure`, `task_embodiment`, `k_score`, `g_score`, `i_score`, `r_score`, `task_notes`, `outcomes`
+Fields: `task_id`, `task_name`
 
-Per arm: `arm_id`, `arm_label`, `is_baseline`, `control_type`, `sample_population`, `sample_population_type`, `sample_expertise`, `sample_representativeness`, `countries`, `n_arm`, `arm_description`, `arm_notes`
+Per arm: `arm_id`, `arm_label`, `is_baseline`, `arm_description`, `ai_model`, `ai_role`
 
-### c. Alignment (study)
+Per outcome: `outcome_id`, `outcome_name`, `how_measured`
 
-The model's list of what the paper estimates: one row per task, arm against reference arm, outcome, subgroup and horizon, with the sentence it rests on (click the row's page tag). Mark each row: matched when it is one of your outcomes (its id in coder_outcome); model_only_keep when the model found an outcome you missed and the paper does report it (add it to your outcomes); model_only_drop when the paper does not estimate it; unsure otherwise. An outcome of yours with no row here is one the model missed: note it in its outcomes row.
+### c. Label the units (task, then arms and outcomes under each)
+
+Classify the units you defined. The task: its category, occupation and work activities, structure and embodiment, and the four complexity scores from the rubric, marking in the paper the sentences the scores rest on. Each arm: what the reference arm is (control_type, on the reference arm only), who its people are, their population type, expertise and representativeness, their countries and how many did the task in this arm (in a randomized split these are the same for every arm: copy them from the reference arm; in a comparison across populations each arm describes its own), whether the AI was agentic and how AI enters the study for the arm. Each outcome: its unit, which side is better, and its classes.
+
+Fields: `task_label`, `soc_major_group`, `iwa`, `task_structure`, `task_embodiment`, `k_score`, `g_score`, `i_score`, `r_score`, `task_notes`
+
+Per arm: `control_type`, `sample_population`, `sample_population_type`, `sample_expertise`, `sample_representativeness`, `countries`, `n_arm`, `is_agentic`, `ai_measure`, `arm_notes`
+
+Per outcome: `outcome_unit`, `outcome_direction`, `outcome_type`, `outcome_finding`, `outcome_measured_on`
+
+### d. Match (study)
+
+Your units are listed above the model's list of what the paper estimates: one row per task, arm against reference arm, outcome, subgroup and horizon, with the sentence it rests on behind the row's page tag. For each row pick the task, the arm and the outcome of yours it belongs to and mark it matched; mark model_only_keep when the model found a unit you missed and the paper does report it (add the unit in the define stage), model_only_drop when the paper does not estimate it, unsure otherwise. Units of yours no row points to are listed under the table: the model's misses.
 
 Fields: `model_estimands`
 
-### d. AI as treatment (arm)
+### e. Verify the estimates (study, then results under each)
 
-For each treatment arm, code the AI: the exact system with its version and access route, the role it took in the work (open-ended assistance, review of the human's work, advice, human review of its output, AI-only), whether it was agentic, and how AI enters the study for this arm (given by the experimenters, an exposure index, adoption, observed usage). A no-AI reference arm takes none for the role and null for the rest; a reference arm that is another AI system or the AI alone is coded like a treatment arm.
-
-Fields: `ai_model`, `ai_role`, `is_agentic`, `ai_measure`
-
-### e. Results (study, then results under each)
-
-The model's estimates come first, one per estimand and specification with the cell they were read from: check each against the PDF (click its page tag); ＋ row accepts it as a result row under its task and marks it accepted; mark wrong, duplicate or not_an_estimate otherwise, with a note. Then add by hand any estimate the model missed. For each task and each of its arms the rows are: one row per arm, outcome measure, subgroup and horizon, the reference arm's rows included. A reference-arm row carries n, mean and sd; a treatment row carries them when printed and the effect against vs_arm with its standard error, interval and p as printed. Name the measure and its unit, class the outcome by what was measured, say which side is better, what the row compares (contrast_type), which estimand it is (intent-to-treat, treatment-on-the-treated, per protocol), on whom it is measured, the observations behind the estimate when they differ from the people, what the standard errors are clustered on, and the table or figure it comes from. Every outcome measured with a with-versus-without-AI contrast is a row, whatever its kind; different specifications of one estimand are separate rows, and is_main marks the one the results section leads with.
+The model's estimates, grouped under their estimand and the unit of yours it was matched to, one per specification with the cell it was read from: check each against the PDF (its page tag) and press ＋ row to accept it as a result row under your task, with your outcome's id and the estimate's id kept; mark wrong, duplicate or not_an_estimate otherwise, with a note. Then add by hand any estimate the model missed: one row per arm, outcome measure, subgroup and horizon, the reference arm's rows included, numbers as printed, is_main on the specification the results section leads with.
 
 Fields: `model_estimates`
 
@@ -62,7 +68,7 @@ Per result: `arm`, `vs_arm`, `outcome`, `measure`, `measure_unit`, `outcome_clas
 
 ### f. Summary and check (study)
 
-Read the summary and its evidence statements against the rows (in a blind import they are empty): every statement with a number should rest on a row. Write in study_notes what a later reader must know about the paper as a whole; then verify or flag each task.
+Read the summary and its evidence statements against the rows (in a blind import they are empty): every statement with a number should rest on a row. Write in study_notes what a later reader must know about the paper as a whole; then press done with this paper.
 
 Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
 
@@ -161,7 +167,7 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
   four to eight sentences stating the paper's main findings with their numbers, in plain language; written by the summary call, nothing that is not in the paper.
 - **`model_estimands`** — Model estimands (table; covered by the row's quote; filled in code, not by the model)  
   what the model found the paper estimates: one row per task, arm against reference arm, outcome, subgroup and horizon, with the coder's match verdict.
-    Columns: `estimand_id` (Id); `task` (Task); `arm` (Arm); `vs_arm` (vs); `outcome` (Outcome (the model's name)); `subgroup` (Subgroup); `horizon` (Horizon); `exhibits` (Exhibits); `match` (Match); `coder_outcome` (Your outcome); `note` (Note)
+    Columns: `estimand_id` (Id); `task` (Task); `arm` (Arm); `vs_arm` (vs); `outcome` (Outcome (the model's name)); `subgroup` (Subgroup); `horizon` (Horizon); `exhibits` (Exhibits); `match` (Match); `coder_task` (Your task); `coder_arm` (Your arm); `coder_outcome` (Your outcome); `note` (Note)
 - **`model_estimates`** — Model estimates (table; covered by the row's quote; filled in code, not by the model)  
   the model's estimates, one per estimand and specification with the cell they were read from; ＋ row accepts one as a result row.
     Columns: `task` (Task); `estimate_id` (Id); `estimand_id` (Estimand); `role` (Role); `arm` (Arm); `vs_arm` (vs); `measure` (Measure); `measure_unit` (Unit); `subgroup` (Subgroup); `horizon` (Horizon); `n` (n); `n_obs` (n obs); `mean` (Mean); `sd` (SD); `effect_reported` (Effect (as printed)); `effect_value` (Effect); `effect_type` (Effect type); `effect_units` (Units); `se` (SE); `ci_low` (CI low); `ci_high` (CI high); `p_value` (p); `p_reported` (p printed); `cluster_level` (Clustered on); `source` (Source); `is_main` (Main); `verdict` (Verdict); `note` (Note)
@@ -239,9 +245,6 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `remote` (remote - disembodied): task can be done with no need for physical presence, e.g. remotely via a computer (or phone)
     - `co_present` (Co-present): The task requires physical presence, mainly because it involves face-to-face interaction with people, but not manual work. E.g., teaching a class, conducting a patient consultation, in-store sales.
     - `physical`: The task requires bodily work or the handling of physical objects, materials or equipment.
-- **`outcomes`** — Outcomes (table; filled by the coder, left empty by the model)  
-  one row per outcome measure the paper reports for this task with a contrast between arms: what it is, how it was measured, its unit, which side is better, its classes — listed by the coder from the evidence before the model's list is shown.
-    Columns: `outcome_id` (Id); `measure` (Measure); `how_measured` (How measured); `measure_unit` (Unit); `direction` (Better); `outcome_class` (Class); `finding_type` (Finding type); `measured_on` (Measured on)
 - **`knowledge_education`** — Knowledge & education (evidence) (text; required; with its own quote; confidence group `complexity`; not shown to the coder)  
   what a person had to already know to do this at all: domain and level, scaffolding provided, what they still had to bring. Describe; do not score.
 - **`goal_path_specification`** — Goal & path (evidence) (text; required; with its own quote; confidence group `complexity`; not shown to the coder)  
@@ -339,6 +342,49 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `adoption`
     - `observed_usage`: e.g. though usage data logs
     - `experimental_access`: the study assigns or provides the AI tool (experiments)
+
+### Outcome (one per measure the task is scored on)
+
+- **`outcome_id`** — Outcome id (text, one line; required; covered by the row's quote; filled by the coder, left empty by the model)  
+  O1, O2 … in the paper's order.
+- **`outcome_name`** — Measure (text, one line; required; covered by the row's quote; filled by the coder, left empty by the model)  
+  the outcome as the paper names it: 'time taken', 'average grade'.
+- **`how_measured`** — How measured (text, one line; covered by the row's quote; filled by the coder, left empty by the model)  
+  who or what produced the measure and against what standard: blinded professional graders on a 1-7 rubric, self-reported minutes, a timer.
+- **`outcome_unit`** — Unit (text, one line; filled by the coder, left empty by the model)  
+  the unit or scale of the measure as printed: 'minutes', '1-7 scale', 'percent correct', 'USD', 'count'; null when the paper gives none.
+- **`outcome_direction`** — Better side (one category; filled by the coder, left empty by the model)  
+  up if higher values are better (quality, output); down if lower is better (time, errors); neutral for a quantity without a better side.
+    - `up`
+    - `down`
+    - `neutral`
+- **`outcome_type`** — Outcome class (one category; filled by the coder, left empty by the model)  
+  what kind of outcome the measure is, by what was measured and not by its name; every measured outcome with a with-versus-without-AI contrast is a row.
+    - `performance` (work performance): the work produced or the task performed, measured by graders, instruments, timers, counts or an answer key: time, output volume, quality, accuracy, errors, completion, creativity or novelty rated by others
+    - `behaviour`: what people did, observed: use or adoption of the AI, reliance on or acceptance of its suggestions, take-up of the assigned condition, time allocation across tasks, effort, help-seeking, collaboration
+    - `subjective` (subjective report): what people reported about themselves or the work: satisfaction, enjoyment, well-being, stress, perceived agency or autonomy, trust, confidence, self-assessed performance, beliefs, attitudes, intentions
+    - `learning`: skill or knowledge measured afterwards without the AI: post-tests, retention tests, unaided performance after working with the tool
+    - `labour_market`: employment status, retention or attrition, earnings, hours, promotion, hiring
+- **`outcome_finding`** — Finding type (one category; open: `other` + the paper's term allowed; filled by the coder, left empty by the model)  
+  the finer kind of outcome this row measures.
+    - `productivity_time` (productivity_effect time): Time gain vs a no-AI control, at task or worker level
+    - `productivity_volume` (productivity_effect volume): Output volume gain vs a no-AI control, at task or worker level
+    - `productivity_quality` (productivity_effect quality): Quality gain vs a no-AI control, at task or worker level
+    - `employment_hiring` (employment - hiring)
+    - `wages_earnings` (wages - earnings)
+    - `labor_demand`
+    - `skill_split`: Lower- vs higher-skill effect
+    - `task_shift`: Change in share/volume of a kind of work
+    - `output_diversity`: Collective output diversity across people or items
+    - `performance_dispersion`: dispersion or inequality of performance across people
+    - `adoption_usage` (adoption or usage): adoption or usage of AI as the outcome
+    - `secondary_outcome`: well-being, attitudes, beliefs, trust
+    - `other`: A result fitting none of the rest
+- **`outcome_measured_on`** — Measured on (one category; filled by the coder, left empty by the model)  
+  whom or what the measure is taken on.
+    - `worker` (the worker): the person doing the task: their time, throughput, errors, use of the tool, self-reports
+    - `output` (the output): the work product, graded by others or against a key
+    - `recipient` (the recipient): the person the work is for: a patient's comprehension of a consultation, a customer's satisfaction with the service
 
 ### Result (one row per arm, outcome measure, subgroup and horizon)
 
