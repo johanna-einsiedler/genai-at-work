@@ -159,12 +159,12 @@ def verify_exhibits(ex, pages, rpages):
     return ex
 
 
-def check_passage(obj, pages, rpages, qk="quote", pk="page"):
+def check_passage(obj, pages, rpages, qk="quote", pk="page", ck="check"):
     """The quote check of the screening judge on one object: found on its page, snapped to the
     paper's wording, found as table cells, or not found."""
     q, pg = obj.get(qk) or "", int(obj.get(pk) or 0)
     if not q:
-        obj["check"] = "empty"
+        obj[ck] = "empty"
         return obj
     st = check_quote(q, pg, pages)
     if st == "not_found":
@@ -175,7 +175,7 @@ def check_passage(obj, pages, rpages, qk="quote", pk="page"):
             tp = table_cells(q, pg, pages)
             if tp is not None:
                 obj[pk], st = tp, "table_cells"
-    obj["check"] = st
+    obj[ck] = st
     return obj
 
 
@@ -225,8 +225,9 @@ ESTIMANDS_SCHEMA = {"type": "object", "properties": {
     "arms": {"type": "array", "items": {"type": "object", "properties": _q({
         "arm_id": {"type": "string"}, "task_ids": {"type": "array", "items": {"type": "string"}},
         "label": {"type": "string"}, "is_reference": {"type": "boolean"}, "control_type": {"type": ["string", "null"]},
-        "treatment": {"type": "string"}, "sample": {"type": "string"}, "n": {"type": ["integer", "null"]}}),
-        "required": ["arm_id", "task_ids", "label", "is_reference", "control_type", "treatment", "sample", "n", "quote", "page"]}},
+        "treatment": {"type": "string"}, "sample": {"type": "string"}, "n": {"type": ["integer", "null"]},
+        "n_quote": {"type": ["string", "null"]}, "n_page": {"type": ["integer", "null"]}}),
+        "required": ["arm_id", "task_ids", "label", "is_reference", "control_type", "treatment", "sample", "n", "n_quote", "n_page", "quote", "page"]}},
     "outcomes": {"type": "array", "items": {"type": "object", "properties": _q({
         "outcome_id": {"type": "string"}, "measure": {"type": "string"}, "unit": {"type": ["string", "null"]},
         "direction": {"type": "string"}, "how_measured": {"type": "string"}, "finding_type": {"type": "string"},
@@ -257,21 +258,25 @@ the numbers to your list, so the list has to be complete.
 Units:
 - A **task** is one distinct piece of work done by one distinct sample: the same work given
   to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece
-  of work scored on several measures is one task. Ids T1, T2 … in the paper's order; `sample`
-  says who did it.
+  of work scored on several measures is one task. Measurement occasions are never tasks: a
+  pre-treatment round and a post-treatment round of the same kind of work by the same sample,
+  a later task of the same kind, a follow-up survey two weeks or two months on, are horizons of
+  the one task whose sample they measure; a paper with one kind of work and one sample has one
+  task. Ids T1, T2 … in the paper's order; `sample` says who did it.
 - An **arm** is a condition of a task: the reference arm first (the arm the others are
   compared with; `is_reference` true, `control_type` says what it is), then one treatment arm
   per AI condition, in the paper's order. Ids C for the reference arm, then T1, T2 …; an arm
   that serves several tasks lists them all in `task_ids`. Say what the arm got (`treatment`),
-  who was in it (`sample`) and how many (`n`, as printed; null when not stated).
+  who was in it (`sample`) and how many (`n`, as printed, with `n_quote` the sentence or
+  table row that prints that number and `n_page`; all three null when not stated).
 - An **outcome** is a measure the paper reports with a contrast between arms: work
   performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market
   outcomes — every one, with its unit, which side is better (`direction`), how it was measured
   and its classes.
 - An **estimand** is one task, one arm compared with one reference arm, one outcome, one
   subgroup ("full sample", or the split as the paper names it: "below-median initial grade")
-  and one horizon (null when there is one point of measurement, else as the paper names it:
-  "second task", "week 8"). List every combination the paper reports an estimate for —
+  and one horizon (null when there is one point of measurement, else the occasion as the
+  paper names it: "task 1 (pre-treatment)", "task 2 (post-treatment)", "2-week follow-up"). List every combination the paper reports an estimate for —
   every subgroup split and every horizon included — and nothing the paper does not estimate.
   `statement`: one sentence of the form "In <task>, <arm> versus <reference arm> on
   <outcome>[, for <subgroup>][, at <horizon>]". `exhibits`: the ids of the tables and figures
@@ -293,6 +298,8 @@ def verify_estimands(es, pages, rpages):
     for key in ("tasks", "arms", "outcomes", "estimands"):
         for o in es.get(key) or []:
             check_passage(o, pages, rpages)
+            if key == "arms" and o.get("n_quote"):
+                check_passage(o, pages, rpages, "n_quote", "n_page", "n_check")
     return es
 
 
@@ -339,10 +346,10 @@ ESTIMATES_SCHEMA = {"type": "object", "properties": {
         "n_ref": _INT, "mean_ref": _NUM, "sd_ref": _NUM, "n_treat": _INT, "mean_treat": _NUM, "sd_treat": _NUM, "n_obs": _INT,
         "effect_reported": _STR, "effect_value": _NUM, "effect_type": _STR, "effect_units": _STR,
         "se": _NUM, "ci_low": _NUM, "ci_high": _NUM, "p_value": _NUM, "p_reported": _STR, "statistic": _STR, "cluster_level": _STR,
-        "quote": {"type": "string"}, "page": {"type": "integer"}},
+        "quote": {"type": "string"}, "page": {"type": "integer"}, "text_quote": _STR, "text_page": _INT},
         "required": ["estimate_id", "estimand_id", "role", "why_role", "source", "specification", "n_ref", "mean_ref", "sd_ref",
                      "n_treat", "mean_treat", "sd_treat", "n_obs", "effect_reported", "effect_value", "effect_type", "effect_units",
-                     "se", "ci_low", "ci_high", "p_value", "p_reported", "statistic", "cluster_level", "quote", "page"]}},
+                     "se", "ci_low", "ci_high", "p_value", "p_reported", "statistic", "cluster_level", "quote", "page", "text_quote", "text_page"]}},
     "unmatched_estimands": {"type": "array", "items": {"type": "object", "properties": {
         "estimand_id": {"type": "string"}, "why": {"type": "string"}}, "required": ["estimand_id", "why"]}},
     "orphan_numbers": {"type": "array", "items": {"type": "object", "properties": {
@@ -366,6 +373,14 @@ alternative estimator, a different sample restriction, a different standard-erro
 or a different exhibit reporting the same quantity are each an estimate. Estimates of the
 same task, arm, reference arm, outcome, subgroup and horizon belong to the same estimand,
 whatever exhibit they come from.
+
+One estimate, wherever it is reported: an estimate printed in an exhibit and stated again in
+the text is ONE estimate — `source` names the exhibit, the numbers come from the exhibit, and
+`text_quote` holds the sentence that states it (with `text_page`); a value the sentence adds
+and the exhibit lacks (a p-value, a standard error) goes into the same estimate. Two
+estimates of one estimand differ in their specification, never only in where they are
+reported. An estimate the text alone reports has `source.exhibit` "text", `quote` the
+sentence and `text_quote` null.
 
 - `role`: `main` for the one estimate per estimand the authors lead with — the specification
   the results section, the introduction or the discussion states (usually the column of the
@@ -403,7 +418,25 @@ Codes for `effect_type`: """ + T.help_text("effect_type", "result") + "\n"
 def verify_estimates(em, pages, rpages):
     for e in em.get("estimates") or []:
         check_passage(e, pages, rpages)
+        if e.get("text_quote"):
+            check_passage(e, pages, rpages, "text_quote", "text_page", "text_check")
     return em
+
+
+def verify_parts(rec, quotes, pages, rpages):
+    """A row quote made of parts — an exhibit's numbers and the sentence that states them — is
+    found when each part is: its quote record then says `fragments`."""
+    by_path = {q["path"]: q for q in quotes}
+    for i, t in enumerate(rec.get("tasks") or []):
+        for j, r in enumerate(t.get("results") or []):
+            parts = r.get("_quote_parts") or []
+            if len(parts) < 2:
+                continue
+            ok = all(check_passage({"q": q, "p": pg}, pages, rpages, "q", "p")["check"] in FOUND for q, pg in parts if q)
+            for grp in ("stats", "effect"):
+                q = by_path.get(f"tasks[{i}].results[{j}].{grp}")
+                if q and ok and q["check"] not in FOUND:
+                    q["check"] = "fragments"
 
 
 # ------------------------------------------------------------------ pass d: design
@@ -519,15 +552,18 @@ def figure_quote(ex, src, est):
     for fg in ex.get("figures") or []:
         if (fg.get("id") or "").strip().lower() != want or not fg.get("numbers"):
             continue
-        rend = set()
-        for k in _EST_NUMS:
-            v = est.get(k)
-            if v is not None:
-                try:
-                    rend |= set(C._renderings(v))
-                except Exception:
-                    rend.add(str(v))
-        picked = [n for n in fg["numbers"] if any(r and r in str(n.get("value") or "") for r in rend)] or fg["numbers"]
+        row = ((src or {}).get("row") or "").strip().lower()           # the figure's series or annotation the estimate names
+        picked = [n for n in fg["numbers"] if row and row in str(n.get("label") or "").lower()]
+        if not picked:
+            rend = set()
+            for k in _EST_NUMS:
+                v = est.get(k)
+                if v is not None:
+                    try:
+                        rend |= {r for r in C._renderings(v) if len(r) >= 2 and r not in ("0", "00")}
+                    except Exception:
+                        rend.add(str(v))
+            picked = [n for n in fg["numbers"] if any(r in str(n.get("value") or "") for r in rend)] or fg["numbers"]
         return f"{fg['id']}: " + "; ".join(f"{n.get('label')}: {n.get('value')}" for n in picked[:6]), fg.get("page")
     return None, None
 
@@ -556,7 +592,7 @@ def assemble(es, em, de, ex=None):
             a = dict(d_arms.get(aa["arm_id"]) or _blank("arm"))
             a["arm_id"], a["arm_label"], a["is_baseline"] = aa["arm_id"], aa.get("label"), bool(aa.get("is_reference"))
             a["control_type"] = cell("arm", "control_type", aa.get("control_type") if aa.get("is_reference") else None, aa.get("quote"), aa.get("page"))
-            a["n_arm"] = cell("arm", "n_arm", aa.get("n"), aa.get("quote"), aa.get("page"))
+            a["n_arm"] = cell("arm", "n_arm", aa.get("n"), aa.get("n_quote") or aa.get("quote"), aa.get("n_page") or aa.get("page"))
             a["arm_description"] = cell("arm", "arm_description", aa.get("treatment"), aa.get("quote"), aa.get("page"))
             if not (a.get("sample_population") or {}).get("value"):
                 a["sample_population"] = cell("arm", "sample_population", aa.get("sample"), aa.get("quote"), aa.get("page"))
@@ -579,8 +615,9 @@ def assemble(es, em, de, ex=None):
             key = (e.get("vs_arm_id"), e.get("outcome_id"), e.get("subgroup"), e.get("horizon"))
             has_ref = any(est.get(k) is not None for k in ("n_ref", "mean_ref", "sd_ref"))
             fq, fpg = figure_quote(ex or {}, est.get("source"), est)   # a figure's numbers as the quote of what was read off it
-            if fq:
-                est = dict(est, quote=fq, page=fpg or est.get("page"))
+            exq, expg = (fq, fpg or est.get("page")) if fq else (est.get("quote"), est.get("page"))
+            parts = [(exq, expg)] + ([(est["text_quote"], est.get("text_page"))] if est.get("text_quote") else [])
+            est = dict(est, quote=" | ".join(q for q, _ in parts if q), page=expg, _parts=parts)
             if key not in ref_done and (role == "main" or has_ref):
                 ref_done.add(key)
                 q, pg = (est.get("quote"), est.get("page")) if has_ref else arm_quote.get(e.get("vs_arm_id"), (None, None))
@@ -590,18 +627,22 @@ def assemble(es, em, de, ex=None):
                             "effect_reported": None, "effect_value": None, "effect_type": cell("result", "effect_type", None), "effect_units": None,
                             "se": None, "ci_low": None, "ci_high": None, "p_value": None, "p_reported": None, "is_main": role == "main",
                             "result_notes": "reference arm" + ("" if has_ref else "; no reference statistics printed"),
-                            "stats_quote": q, "stats_page": pg, "effect_quote": None, "effect_page": None, "estimate_id": est.get("estimate_id"), "role": "reference"})
+                            "stats_quote": q, "stats_page": pg, "effect_quote": None, "effect_page": None, "estimate_id": est.get("estimate_id"), "role": "reference",
+                            "_quote_parts": est.get("_parts") if has_ref else []})
                 t["results"].append(ref)
+            p_value, p_reported = est.get("p_value"), est.get("p_reported")
+            if p_reported and re.search(r"[<>≤≥*]", str(p_reported)):            # printed as an inequality or stars: no number
+                p_value = None
             row = dict(base)
             row.update({"arm": e.get("arm_id"), "vs_arm": e.get("vs_arm_id"), "contrast_type": cell("result", "contrast_type", e.get("contrast_type")),
                         "estimand_type": e.get("estimand_type"), "n": est.get("n_treat"), "n_obs": est.get("n_obs"), "mean": est.get("mean_treat"),
                         "sd": est.get("sd_treat"), "effect_reported": est.get("effect_reported"), "effect_value": est.get("effect_value"),
                         "effect_type": cell("result", "effect_type", est.get("effect_type")), "effect_units": est.get("effect_units"),
-                        "se": est.get("se"), "ci_low": est.get("ci_low"), "ci_high": est.get("ci_high"), "p_value": est.get("p_value"),
-                        "p_reported": est.get("p_reported"), "is_main": role == "main",
+                        "se": est.get("se"), "ci_low": est.get("ci_low"), "ci_high": est.get("ci_high"), "p_value": p_value,
+                        "p_reported": p_reported, "is_main": role == "main",
                         "result_notes": f"{role}: {est.get('specification') or ''}".strip() + (f" — {est['why_role']}" if role == "main" and est.get("why_role") else ""),
                         "stats_quote": est.get("quote"), "stats_page": est.get("page"), "effect_quote": est.get("quote"), "effect_page": est.get("page"),
-                        "estimate_id": est.get("estimate_id"), "role": role})
+                        "estimate_id": est.get("estimate_id"), "role": role, "_quote_parts": est.get("_parts")})
             t["results"].append(row)
         t.setdefault("confidence", {"task": {"level": "medium", "notes": "from the estimand pass"}, "complexity": {"level": "low", "notes": "not scored"}})
         rec["tasks"].append(t)
@@ -642,9 +683,11 @@ def review_md(rid, title, ex, es, em, de, rec, quotes, issues, meta):
     out.append(_table(["id", "name", "description", "sample", "quote"],
                       [[t["task_id"], t["name"], t["description"], t["sample"], f"p. {t['page']} {_ok(t)} “{t['quote']}”"] for t in es["tasks"]]))
     out.append("\n### Arms\n")
-    out.append(_table(["id", "tasks", "reference", "control type", "label", "got", "sample", "n", "quote"],
+    out.append(_table(["id", "tasks", "reference", "control type", "label", "got", "sample", "n", "n printed in", "quote"],
                       [[a["arm_id"], ", ".join(a.get("task_ids") or []), "yes" if a.get("is_reference") else "", a.get("control_type") or "",
-                        a["label"], a["treatment"], a["sample"], a.get("n"), f"p. {a['page']} {_ok(a)} “{a['quote']}”"] for a in es["arms"]]))
+                        a["label"], a["treatment"], a["sample"], a.get("n"),
+                        f"p. {a.get('n_page')} {'✓' if a.get('n_check') in FOUND else '✗'} “{a['n_quote']}”" if a.get("n_quote") else "",
+                        f"p. {a['page']} {_ok(a)} “{a['quote']}”"] for a in es["arms"]]))
     out.append("\n### Outcomes\n")
     out.append(_table(["id", "measure", "unit", "better", "finding type", "class", "measured on", "how measured", "quote"],
                       [[o["outcome_id"], o["measure"], o.get("unit"), o.get("direction"), o.get("finding_type"), o.get("outcome_class"), o.get("measured_on"),
@@ -679,13 +722,14 @@ def review_md(rid, title, ex, es, em, de, rec, quotes, issues, meta):
             out.append("*No estimate mapped.*\n")
             continue
         out.append(_table(["id", "role", "source", "specification", "n ref", "mean ref", "sd ref", "n treat", "mean treat", "sd treat", "n obs",
-                           "effect (as printed)", "value", "type", "units", "se", "ci", "p", "p printed", "statistic", "clustered on", "quote"],
+                           "effect (as printed)", "value", "type", "units", "se", "ci", "p", "p printed", "statistic", "clustered on", "quote", "stated in the text"],
                           [[x["estimate_id"], x.get("role"), _source(x.get("source")), x.get("specification"), x.get("n_ref"), x.get("mean_ref"), x.get("sd_ref"),
                             x.get("n_treat"), x.get("mean_treat"), x.get("sd_treat"), x.get("n_obs"), x.get("effect_reported"), x.get("effect_value"),
                             x.get("effect_type"), x.get("effect_units"), x.get("se"),
                             f"[{x.get('ci_low')}, {x.get('ci_high')}]" if x.get("ci_low") is not None or x.get("ci_high") is not None else "",
                             x.get("p_value"), x.get("p_reported"), x.get("statistic"), x.get("cluster_level"),
-                            f"p. {x.get('page')} {_ok(x)} “{x.get('quote')}”"] for x in ests]) + "\n")
+                            f"p. {x.get('page')} {_ok(x)} “{x.get('quote')}”",
+                            f"p. {x.get('text_page')} {'✓' if x.get('text_check') in FOUND else '✗'} “{x['text_quote']}”" if x.get("text_quote") else ""] for x in ests]) + "\n")
         mains = [x for x in ests if x.get("role") == "main"]
         if mains and mains[0].get("why_role"):
             out.append(f"*Why {mains[0]['estimate_id']} is the main estimate:* {mains[0]['why_role']}\n")
@@ -769,6 +813,7 @@ def run(rid, title, client, model=MODEL):
     canon_ids(es, em, de)
     rec = assemble(es, em, de, ex)
     quotes = C.verify_quotes(rec, pages, rpages)
+    verify_parts(rec, quotes, pages, rpages)
     qcheck = {q["path"]: q["check"] for q in quotes}
     for path, v, c, _ in C.cells(rec):                       # mark the wrapped cells for the review
         if isinstance(c, dict) and c.get("quote") is not None and path in qcheck:

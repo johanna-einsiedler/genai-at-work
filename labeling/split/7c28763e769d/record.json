@@ -4,21 +4,21 @@
  "status": "done",
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "3209dc3874",
+ "prompt_hash": "077f376edb",
  "schema_hash": "4a692f48d2",
- "extracted_at": "2026-10-27 16:28",
+ "extracted_at": "2026-10-27 16:42",
  "abstract_withheld": true,
- "n_tasks": 3,
- "n_arms": 6,
- "n_results": 26,
- "quotes_total": 152,
+ "n_tasks": 1,
+ "n_arms": 2,
+ "n_results": 22,
+ "quotes_total": 79,
  "quotes_failed": 0,
- "issues_fail": 8,
+ "issues_fail": 3,
  "issues_warn": 1,
  "usage": {
-  "input_tokens": 83098,
-  "output_tokens": 27570,
-  "thinking_tokens": 40723
+  "input_tokens": 79835,
+  "output_tokens": 17102,
+  "thinking_tokens": 33815
  },
  "record": {
   "study": {
@@ -49,8 +49,8 @@
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "we recruited 453 experienced, college-educated professionals on the survey platform Prolific and assigned each to complete two occupation-specific, incentivized writing tasks",
-    "page": 1,
+    "quote": "At the individual worker level, as shown in Fig. 2",
+    "page": 2,
     "proposed": null,
     "_check": "page"
    },
@@ -98,7 +98,7 @@
      "productivity",
      "inequality"
     ],
-    "quote": "How does access to generative AI systems affect workers’ productivity in existing tasks? ... Do these systems differentially affect low- and high-ability workers?",
+    "quote": "raise the productivity of grant writers and marketers... inequalities between workers could either decrease if lower-ability workers are supported more by ChatGPT or increase",
     "page": 1,
     "proposed": null,
     "_check": "fragments"
@@ -107,25 +107,25 @@
     "value": [
      "supply"
     ],
-    "quote": "How does access to generative AI systems affect workers’ productivity in existing tasks? Do workers choose to use these systems?",
+    "quote": "affect workers’ productivity in existing tasks",
     "page": 1,
     "_check": "page"
    },
-   "study_notes": "Main design is between-subjects comparison on the second task, controlling for pre-treatment performance.",
+   "study_notes": "The participants were randomly split into treatment and control groups. The study essentially uses a difference-in-differences approach (a within-participant design comparing pre-treatment and post-treatment outcomes across the two assigned groups).",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear descriptions of RCT setup on Prolific."
+     "notes": "The research design, sample sizes, and identification strategy are clearly detailed in the first page."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Occupation-specific writing task (pre-treatment)",
+    "task_name": "Occupation-specific writing tasks",
     "task_label": {
      "value": "writing",
-     "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments",
+     "quote": "writing press releases, short reports, analysis plans, and delicate emails",
      "page": 1,
      "proposed": null,
      "_check": "page"
@@ -138,337 +138,83 @@
     },
     "iwa": [
      "4.A.3.b.6.I16",
+     "4.A.3.b.6.I07",
      "4.A.3.b.6.I15"
     ],
     "task_structure": {
      "value": "open_ended",
-     "quote": "Output quality was assessed by blinded experienced professionals working in the same occupations... graded outputs carefully on a scale of 1 to 7",
+     "quote": "Output quality was assessed by blinded experienced professionals... graded outputs carefully on a scale of 1 to 7",
      "page": 1,
      "_check": "table_cells"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "In a preregistered online experiment, we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
-     "page": 1,
-     "_check": "page"
-    },
-    "graded_how": {
-     "value": "Output quality was assessed by blinded experienced professionals working in the same occupations. Evaluators were asked to treat the output as if encountered in a work setting and were incentivized to grade outputs carefully on a scale of 1 to 7",
-     "quote": "Output quality was assessed by blinded experienced professionals working in the same occupations. Evaluators were asked to treat the output as if encountered in a work setting and were incentivized to grade outputs carefully on a scale of 1 to 7",
-     "page": 1,
-     "_check": "page"
-    },
-    "knowledge_education": {
-     "value": "Occupational expertise and domain knowledge of their respective fields (marketing, consulting, HR, data analysis, grant writing, management).",
-     "quote": "The occupations that we drew from were marketers, grant writers, consultants, data analysts, human resource professionals, and managers.",
-     "page": 1,
-     "_check": "page"
-    },
-    "goal_path_specification": {
-     "value": "Open-ended writing tasks tailored to the occupation.",
-     "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments designed to resemble real tasks performed in these occupations.",
-     "page": 1,
-     "_check": "page"
-    },
-    "interdependence": {
-     "value": "Standalone writing assignments lasting 20-30 minutes.",
-     "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments",
-     "page": 1,
-     "_check": "page"
-    },
-    "resources_context": {
-     "value": "Standard computer setups.",
-     "quote": "online experiment",
-     "page": 1,
-     "_check": "page"
-    },
-    "task_notes": "First task completed prior to treatment.",
-    "confidence": {
-     "task": {
-      "level": "high",
-      "notes": "Clear explanations of tasks."
-     },
-     "complexity": {
-      "level": "high",
-      "notes": "Detailed in descriptions."
-     }
-    },
-    "arms": [
-     {
-      "arm_id": "C",
-      "arm_label": "Control group (Overleaf)",
-      "is_baseline": true,
-      "control_type": {
-       "value": "placebo_tool",
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-       "page": 1,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_population": {
-       "value": "experienced, college-educated professionals on the survey platform Prolific",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
-       "page": 1,
-       "_check": "page"
-      },
-      "sample_population_type": {
-       "value": "crowdworkers_online_panel",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
-       "page": 1,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_expertise": {
-       "value": "expert",
-       "quote": "experienced, college-educated professionals",
-       "page": 1,
-       "_check": "page"
-      },
-      "sample_representativeness": {
-       "value": "non_representative_sample",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
-       "page": 1,
-       "_check": "page"
-      },
-      "countries": {
-       "value": [
-        "online, unspecified"
-       ],
-       "quote": "survey platform Prolific",
-       "page": 1,
-       "_check": "page"
-      },
-      "n_arm": {
-       "value": 235,
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-       "page": 1,
-       "_check": "page"
-      },
-      "arm_description": {
-       "value": "Instructed to register for the LaTeX editor Overleaf",
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-       "page": 1,
-       "_check": "page"
-      },
-      "arm_notes": "Control participants.",
-      "ai_model": {
-       "value": null,
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
-       "page": 1,
-       "_check": "page"
-      },
-      "ai_role": {
-       "value": "none",
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
-       "page": 1,
-       "proposed": null,
-       "_check": "page"
-      },
-      "is_agentic": {
-       "value": null,
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
-       "page": 1,
-       "_check": "page"
-      },
-      "ai_measure": {
-       "value": null,
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
-       "page": 1,
-       "_check": "page"
-      },
-      "confidence": {
-       "arm": {
-        "level": "high",
-        "notes": "Details are well articulated in text."
-       }
-      }
-     },
-     {
-      "arm_id": "T1",
-      "arm_label": "Treatment group (ChatGPT)",
-      "is_baseline": false,
-      "control_type": {
-       "value": null,
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-       "page": 1,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_population": {
-       "value": "experienced, college-educated professionals on the survey platform Prolific",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
-       "page": 1,
-       "_check": "page"
-      },
-      "sample_population_type": {
-       "value": "crowdworkers_online_panel",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
-       "page": 1,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_expertise": {
-       "value": "expert",
-       "quote": "experienced, college-educated professionals",
-       "page": 1,
-       "_check": "page"
-      },
-      "sample_representativeness": {
-       "value": "non_representative_sample",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
-       "page": 1,
-       "_check": "page"
-      },
-      "countries": {
-       "value": [
-        "online, unspecified"
-       ],
-       "quote": "survey platform Prolific",
-       "page": 1,
-       "_check": "page"
-      },
-      "n_arm": {
-       "value": 218,
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-       "page": 1,
-       "_check": "page"
-      },
-      "arm_description": {
-       "value": "Instructed to register for ChatGPT, received guidance, and permitted to use it on the second task",
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-       "page": 1,
-       "_check": "page"
-      },
-      "arm_notes": "Treatment participants.",
-      "ai_model": {
-       "value": "GPT-3.5 via ChatGPT",
-       "quote": "The experiment took place from 27 January to 21 February 2023 and involved GPT-3.5.",
-       "page": 1,
-       "_check": "page"
-      },
-      "ai_role": {
-       "value": "open_ended_assistance",
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-       "page": 1,
-       "proposed": null,
-       "_check": "page"
-      },
-      "is_agentic": {
-       "value": false,
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it",
-       "page": 1,
-       "_check": "page"
-      },
-      "ai_measure": {
-       "value": "experimental_access",
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-       "page": 1,
-       "_check": "page"
-      },
-      "confidence": {
-       "arm": {
-        "level": "high",
-        "notes": "Treatment explicitly stated."
-       }
-      }
-     }
-    ],
-    "results": []
-   },
-   {
-    "task_id": "T2",
-    "task_name": "Occupation-specific writing task (post-treatment)",
-    "task_label": {
-     "value": "writing",
-     "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments",
-     "page": 1,
-     "proposed": null,
-     "_check": "page"
-    },
-    "soc_major_group": {
-     "value": "not_applicable",
-     "quote": "The occupations that we drew from were marketers, grant writers, consultants, data analysts, human resource professionals, and managers.",
-     "page": 1,
-     "_check": "page"
-    },
-    "iwa": [
-     "4.A.3.b.6.I16",
-     "4.A.3.b.6.I15"
-    ],
-    "task_structure": {
-     "value": "open_ended",
-     "quote": "Output quality was assessed by blinded experienced professionals working in the same occupations... graded outputs carefully on a scale of 1 to 7",
-     "page": 1,
-     "_check": "table_cells"
-    },
-    "task_embodiment": {
-     "value": "remote",
-     "quote": "In a preregistered online experiment, we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
+     "quote": "online experiment, we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
      "page": 1,
      "_check": "page"
     },
     "graded_how": {
      "value": "Output quality was assessed by blinded experienced professionals working in the same occupations.",
-     "quote": "Output quality was assessed by blinded experienced professionals working in the same occupations. Evaluators were asked to treat the output as if encountered in a work setting and were incentivized to grade outputs carefully on a scale of 1 to 7",
+     "quote": "Output quality was assessed by blinded experienced professionals working in the same occupations.",
      "page": 1,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Occupational expertise and domain knowledge of their respective fields.",
-     "quote": "The occupations that we drew from were marketers, grant writers, consultants, data analysts, human resource professionals, and managers.",
+     "value": "Participants needed domain knowledge and experience within their respective fields (e.g. marketing, HR, consulting).",
+     "quote": "experienced, college-educated professionals",
      "page": 1,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Open-ended writing tasks tailored to the occupation.",
-     "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments",
+     "value": "Participants were given instructions to produce a specific text resembling real-world deliverables without step-by-step guidance on how to write it.",
+     "quote": "20- to 30-min assignments designed to resemble real tasks performed in these occupations",
      "page": 1,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Standalone writing assignments lasting 20-30 minutes.",
-     "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments",
+     "value": "The task involved writing coherent documents like emails or short reports in a single sitting.",
+     "quote": "writing press releases, short reports, analysis plans, and delicate emails",
      "page": 1,
      "_check": "page"
     },
     "resources_context": {
-     "value": "Access to standard computer tools and, for the treatment group, ChatGPT.",
-     "quote": "The treatment group was instructed to register for ChatGPT between the first and second task... and were told they were permitted to use it on the second task",
+     "value": "Participants worked on their computers in an online setting, with standard internet access and tools like ChatGPT or Overleaf assigned.",
+     "quote": "instructed to register for ChatGPT",
      "page": 1,
-     "_check": "fragments"
+     "_check": "page"
     },
-    "task_notes": "Second task completed post-treatment assignment.",
+    "task_notes": "A set of open-ended short writing tasks adapted for each respondent's profession.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear explanations of tasks."
+      "notes": "Clear descriptions for the occupational writing tasks and their nature."
      },
      "complexity": {
       "level": "high",
-      "notes": "Detailed in descriptions."
+      "notes": "Task structure and requirements are straightforwardly derived from the descriptions of the writing assignments."
      }
     },
     "arms": [
      {
       "arm_id": "C",
-      "arm_label": "Control group (Overleaf)",
+      "arm_label": "Overleaf control",
       "is_baseline": true,
       "control_type": {
        "value": "placebo_tool",
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
        "page": 1,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "experienced, college-educated professionals on the survey platform Prolific",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
+       "value": "experienced, college-educated professionals",
+       "quote": "experienced, college-educated professionals",
        "page": 1,
        "_check": "page"
       },
       "sample_population_type": {
-       "value": "crowdworkers_online_panel",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
+       "value": "professionals_in_domain",
+       "quote": "experienced, college-educated professionals",
        "page": 1,
        "proposed": null,
        "_check": "page"
@@ -481,7 +227,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
+       "quote": "recruited 453 experienced, college-educated professionals on the survey platform Prolific",
        "page": 1,
        "_check": "page"
       },
@@ -489,79 +235,75 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "survey platform Prolific",
+       "quote": "online experiment",
        "page": 1,
        "_check": "page"
       },
       "n_arm": {
        "value": 235,
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-       "page": 1,
-       "_check": "page"
+       "quote": "Table 1. Descriptive statistics... Occupation: HR professional | 235",
+       "page": 2,
+       "_check": "fragments"
       },
       "arm_description": {
-       "value": "Instructed to register for the LaTeX editor Overleaf",
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+       "value": "instructed to register for the LaTeX editor Overleaf",
+       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
        "page": 1,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "Fewer than 5% subsequently reported using Overleaf.",
       "ai_model": {
        "value": null,
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
+       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant",
        "page": 1,
-       "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
+       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant",
        "page": 1,
        "proposed": null,
-       "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-       "_check": "snapped"
+       "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
+       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant",
        "page": 1,
-       "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
+       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant",
        "page": 1,
-       "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly documented."
+        "notes": "The control conditions and participant demographics are very clearly described."
        }
       }
      },
      {
       "arm_id": "T1",
-      "arm_label": "Treatment group (ChatGPT)",
+      "arm_label": "ChatGPT treatment",
       "is_baseline": false,
       "control_type": {
        "value": null,
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
+       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task",
        "page": 1,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "experienced, college-educated professionals on the survey platform Prolific",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
+       "value": "experienced, college-educated professionals",
+       "quote": "experienced, college-educated professionals",
        "page": 1,
        "_check": "page"
       },
       "sample_population_type": {
-       "value": "crowdworkers_online_panel",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
+       "value": "professionals_in_domain",
+       "quote": "experienced, college-educated professionals",
        "page": 1,
        "proposed": null,
        "_check": "page"
@@ -574,7 +316,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
+       "quote": "recruited 453 experienced, college-educated professionals on the survey platform Prolific",
        "page": 1,
        "_check": "page"
       },
@@ -582,59 +324,59 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "survey platform Prolific",
+       "quote": "online experiment",
        "page": 1,
        "_check": "page"
       },
       "n_arm": {
        "value": 218,
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-       "page": 1,
-       "_check": "page"
+       "quote": "Table 1. Descriptive statistics... Occupation: HR professional | 218",
+       "page": 2,
+       "_check": "table_cells"
       },
       "arm_description": {
-       "value": "Instructed to register for ChatGPT, received guidance, and permitted to use it on the second task",
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
+       "value": "instructed to register for ChatGPT and permitted to use it",
+       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task",
        "page": 1,
        "_check": "page"
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "GPT-3.5 via ChatGPT",
+       "value": "GPT-3.5",
        "quote": "The experiment took place from 27 January to 21 February 2023 and involved GPT-3.5.",
        "page": 1,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
+       "quote": "were told they were permitted to use it on the second task if they found it useful.",
        "page": 1,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it",
+       "quote": "The treatment group was instructed to register for ChatGPT",
        "page": 1,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
+       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task",
        "page": 1,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment detailed."
+        "notes": "Treatment tool, access, and nature are very clearly outlined."
        }
       }
      }
     ],
     "results": [
      {
-      "measure": "Time taken on task",
+      "measure": "Time taken",
       "measure_unit": "minutes",
       "outcome_class": "performance",
       "finding_type": {
@@ -642,13 +384,13 @@
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "linear and convex incentive groups",
-      "horizon": null,
+      "subgroup": "linear and convex incentive schemes",
+      "horizon": "second task (post-treatment)",
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Fig. 1",
+      "source": "Fig. 1, row Time Taken",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -665,7 +407,7 @@
       "estimand_type": null,
       "n": null,
       "n_obs": null,
-      "mean": 27,
+      "mean": 27.0,
       "sd": null,
       "effect_reported": null,
       "effect_value": null,
@@ -681,15 +423,26 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "Fig. 1: Treatment Effect:: -0.75 SDs; 95% CI:: [-0.55, -0.95]; Control, Mean:: 27; Treatment, Mean:: 17",
-      "stats_page": 3,
+      "stats_quote": "intervention shifted both outcomes substantially. In the treatment group, time taken on the posttreatment task d r o p p e db y1 1m i n( 0 . 7 5S D s )r e l a t i v et ot h e control group, who took an average of 27 min (P < 0.001",
+      "stats_page": 2,
       "effect_quote": null,
       "effect_page": null,
       "estimate_id": "E1_main",
-      "role": "reference"
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Fig. 1: Treatment Effect (Time Taken): -0.75 SDs; 95% CI (Time Taken): [-0.55, -0.95]",
+        3
+       ],
+       [
+        "In the treatment group, time taken on the posttreatment task dropped by 11 min (0.75 SDs) relative to the control group, who took an average of 27 min (P < 0.001).",
+        2
+       ]
+      ],
+      "model_stats_quote": "Fig. 1: Treatment Effect (Time Taken): -0.75 SDs; 95% CI (Time Taken): [-0.55, -0.95] | In the treatment group, time taken on the posttreatment task dropped by 11 min (0.75 SDs) relative to the control group, who took an average of 27 min (P < 0.001)."
      },
      {
-      "measure": "Time taken on task",
+      "measure": "Time taken",
       "measure_unit": "minutes",
       "outcome_class": "performance",
       "finding_type": {
@@ -697,13 +450,13 @@
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "linear and convex incentive groups",
-      "horizon": null,
+      "subgroup": "linear and convex incentive schemes",
+      "horizon": "second task (post-treatment)",
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Fig. 1",
+      "source": "Fig. 1, row Time Taken",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -720,9 +473,9 @@
       "estimand_type": "itt",
       "n": null,
       "n_obs": null,
-      "mean": 17,
+      "mean": 17.0,
       "sd": null,
-      "effect_reported": "-0.75 SDs",
+      "effect_reported": "-0.75",
       "effect_value": -0.75,
       "effect_type": {
        "value": "standardized_difference",
@@ -733,73 +486,29 @@
       "ci_low": -0.95,
       "ci_high": -0.55,
       "p_value": null,
-      "p_reported": null,
+      "p_reported": "< 0.001",
       "is_main": true,
-      "result_notes": "main: Participant level regression of within-participant change on treatment dummy, occupation*task order FE, and incentive arm FE. — Main result highlighted in the central figure for this outcome.",
-      "stats_quote": "Fig. 1: Treatment Effect:: -0.75 SDs; 95% CI:: [-0.55, -0.95]; Control, Mean:: 27; Treatment, Mean:: 17",
-      "stats_page": 3,
-      "effect_quote": "Fig. 1: Treatment Effect:: -0.75 SDs; 95% CI:: [-0.55, -0.95]; Control, Mean:: 27; Treatment, Mean:: 17",
+      "result_notes": "main: Regression of within-participant change on treatment dummy, occupation*task order FE, and incentive arm FE — It is the primary result for time taken presented in Figure 1 and discussed in the text.",
+      "stats_quote": "intervention shifted both outcomes substantially. In the treatment group, time taken on the posttreatment task d r o p p e db y1 1m i n( 0 . 7 5S D s )r e l a t i v et ot h e control group, who took an average of 27 min (P < 0.001",
+      "stats_page": 2,
+      "effect_quote": "Fig. 1: Treatment Effect (Time Taken): -0.75 SDs; 95% CI (Time Taken): [-0.55, -0.95] | In the treatment group, time taken on the posttreatment task dropped by 11 min (0.75 SDs) relative to the control group, who took an average of 27 min (P < 0.001).",
       "effect_page": 3,
       "estimate_id": "E1_main",
-      "role": "main"
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Fig. 1: Treatment Effect (Time Taken): -0.75 SDs; 95% CI (Time Taken): [-0.55, -0.95]",
+        3
+       ],
+       [
+        "In the treatment group, time taken on the posttreatment task dropped by 11 min (0.75 SDs) relative to the control group, who took an average of 27 min (P < 0.001).",
+        2
+       ]
+      ],
+      "model_stats_quote": "Fig. 1: Treatment Effect (Time Taken): -0.75 SDs; 95% CI (Time Taken): [-0.55, -0.95] | In the treatment group, time taken on the posttreatment task dropped by 11 min (0.75 SDs) relative to the control group, who took an average of 27 min (P < 0.001)."
      },
      {
-      "measure": "Time taken on task",
-      "measure_unit": "minutes",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_time",
-       "proposed": null
-      },
-      "direction": "down",
-      "subgroup": "linear and convex incentive groups",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "estimand_id": "E1",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "supporting; mapped from text"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "ai_vs_no_ai",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "11 min",
-      "effect_value": -11,
-      "effect_type": {
-       "value": "mean_difference",
-       "proposed": null
-      },
-      "effect_units": "minutes",
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": "< 0.001",
-      "is_main": false,
-      "result_notes": "supporting: Difference in means or basic regression reported in text.",
-      "stats_quote": "In the treatment group, time taken on the posttreatment task d r o p p e d b y 1 1 m i n ( 0 . 7 5 S D s ) r e l a t i v e t o t h e control group, who took an average of 27 min (P < 0.001).",
-      "stats_page": 2,
-      "effect_quote": "In the treatment group, time taken on the posttreatment task d r o p p e d b y 1 1 m i n ( 0 . 7 5 S D s ) r e l a t i v e t o t h e control group, who took an average of 27 min (P < 0.001).",
-      "effect_page": 2,
-      "estimate_id": "E1_supp",
-      "role": "supporting"
-     },
-     {
-      "measure": "Average evaluator grade",
+      "measure": "Average grade",
       "measure_unit": "1 to 7 scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -807,14 +516,14 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "linear and convex incentive groups",
-      "horizon": null,
+      "subgroup": "linear and convex incentive schemes",
+      "horizon": "second task (post-treatment)",
       "measured_on": "output",
       "statistic": null,
-      "cluster_level": "participant level",
+      "cluster_level": "participant",
       "estimated": false,
-      "source": "Fig. 1",
-      "estimand_id": "E3",
+      "source": "Fig. 1, row Average Grades",
+      "estimand_id": "E2",
       "confidence": {
        "results": {
         "level": "medium",
@@ -846,15 +555,25 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "Fig. 1: Treatment Effect:: 0.41 SDs; 95% CI:: [0.23, 0.59]; Control: Mean: 3.802; Treatment: Mean: 4.53",
+      "stats_quote": "Fig. 1: Treatment Effect (Average Grades): 0.41 SDs; 95% CI (Average Grades): [0.23, 0.59] | Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001), with similar increases for overall grades and specific grades for writing quality, content quality, and originality.",
       "stats_page": 3,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E3_main",
-      "role": "reference"
+      "estimate_id": "E2_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Fig. 1: Treatment Effect (Average Grades): 0.41 SDs; 95% CI (Average Grades): [0.23, 0.59]",
+        3
+       ],
+       [
+        "Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001), with similar increases for overall grades and specific grades for writing quality, content quality, and originality.",
+        2
+       ]
+      ]
      },
      {
-      "measure": "Average evaluator grade",
+      "measure": "Average grade",
       "measure_unit": "1 to 7 scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -862,14 +581,14 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "linear and convex incentive groups",
-      "horizon": null,
+      "subgroup": "linear and convex incentive schemes",
+      "horizon": "second task (post-treatment)",
       "measured_on": "output",
       "statistic": null,
-      "cluster_level": "participant level",
+      "cluster_level": "participant",
       "estimated": false,
-      "source": "Fig. 1",
-      "estimand_id": "E3",
+      "source": "Fig. 1, row Average Grades",
+      "estimand_id": "E2",
       "confidence": {
        "results": {
         "level": "medium",
@@ -887,7 +606,7 @@
       "n_obs": null,
       "mean": 4.53,
       "sd": null,
-      "effect_reported": "0.41 SDs",
+      "effect_reported": "0.41",
       "effect_value": 0.41,
       "effect_type": {
        "value": "standardized_difference",
@@ -900,16 +619,26 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Participant-evaluator level regression with grader FE, clustered SEs at participant level. — Main result highlighted in the central figure for this outcome.",
-      "stats_quote": "Fig. 1: Treatment Effect:: 0.41 SDs; 95% CI:: [0.23, 0.59]; Control: Mean: 3.802; Treatment: Mean: 4.53",
+      "result_notes": "main: Participant-evaluator level regression of within-participant change on treatment dummy with grader FE, clustered at participant level — It is the primary result for average grades presented in Figure 1 and highlighted in the text.",
+      "stats_quote": "Fig. 1: Treatment Effect (Average Grades): 0.41 SDs; 95% CI (Average Grades): [0.23, 0.59] | Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001), with similar increases for overall grades and specific grades for writing quality, content quality, and originality.",
       "stats_page": 3,
-      "effect_quote": "Fig. 1: Treatment Effect:: 0.41 SDs; 95% CI:: [0.23, 0.59]; Control: Mean: 3.802; Treatment: Mean: 4.53",
+      "effect_quote": "Fig. 1: Treatment Effect (Average Grades): 0.41 SDs; 95% CI (Average Grades): [0.23, 0.59] | Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001), with similar increases for overall grades and specific grades for writing quality, content quality, and originality.",
       "effect_page": 3,
-      "estimate_id": "E3_main",
-      "role": "main"
+      "estimate_id": "E2_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Fig. 1: Treatment Effect (Average Grades): 0.41 SDs; 95% CI (Average Grades): [0.23, 0.59]",
+        3
+       ],
+       [
+        "Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001), with similar increases for overall grades and specific grades for writing quality, content quality, and originality.",
+        2
+       ]
+      ]
      },
      {
-      "measure": "Average evaluator grade",
+      "measure": "Average grade",
       "measure_unit": "1 to 7 scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -917,69 +646,14 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "linear and convex incentive groups",
-      "horizon": null,
+      "subgroup": "third incentive arm (fixed effort)",
+      "horizon": "second task (post-treatment)",
       "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
       "estimand_id": "E3",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "supporting; mapped from text"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "ai_vs_no_ai",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "0.45 SDs",
-      "effect_value": 0.45,
-      "effect_type": {
-       "value": "standardized_difference",
-       "proposed": null
-      },
-      "effect_units": "SDs",
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": "< 0.001",
-      "is_main": false,
-      "result_notes": "supporting: Not explicitly detailed, likely participant-level average.",
-      "stats_quote": "Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001)",
-      "stats_page": 2,
-      "effect_quote": "Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001)",
-      "effect_page": 2,
-      "estimate_id": "E3_supp",
-      "role": "supporting"
-     },
-     {
-      "measure": "Average evaluator grade",
-      "measure_unit": "1 to 7 scale",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_quality",
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "fixed time incentive group",
-      "horizon": null,
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "estimand_id": "E8",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1011,15 +685,16 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
       "stats_page": 1,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E8_main",
-      "role": "reference"
+      "estimate_id": "E3_main",
+      "role": "reference",
+      "_quote_parts": []
      },
      {
-      "measure": "Average evaluator grade",
+      "measure": "Average grade",
       "measure_unit": "1 to 7 scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -1027,14 +702,14 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "fixed time incentive group",
-      "horizon": null,
+      "subgroup": "third incentive arm (fixed effort)",
+      "horizon": "second task (post-treatment)",
       "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "estimand_id": "E8",
+      "estimand_id": "E3",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1052,7 +727,7 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "0.33 SDs",
+      "effect_reported": "0.33",
       "effect_value": 0.33,
       "effect_type": {
        "value": "standardized_difference",
@@ -1065,126 +740,22 @@
       "p_value": null,
       "p_reported": "not statistically significant",
       "is_main": true,
-      "result_notes": "main: Fixed effort incentive arm (15 mins). — Only estimate provided for the fixed time incentive arm.",
+      "result_notes": "main: Fixed-time incentive arm (holding effort fixed) — It is the only estimate provided for the third (fixed-effort) incentive arm.",
       "stats_quote": "In this arm, the treatment increased grades by a similar albeit not statistically significant 0.33 SDs ( 26).",
       "stats_page": 2,
       "effect_quote": "In this arm, the treatment increased grades by a similar albeit not statistically significant 0.33 SDs ( 26).",
       "effect_page": 2,
-      "estimate_id": "E8_main",
-      "role": "main"
+      "estimate_id": "E3_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "In this arm, the treatment increased grades by a similar albeit not statistically significant 0.33 SDs ( 26).",
+        2
+       ]
+      ]
      },
      {
-      "measure": "ChatGPT usage on the experimental task",
-      "measure_unit": "% of participants",
-      "outcome_class": "behaviour",
-      "finding_type": {
-       "value": "adoption_usage",
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "full sample",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "estimand_id": "E9",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "C",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-      "stats_page": 1,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "E9_main",
-      "role": "reference"
-     },
-     {
-      "measure": "ChatGPT usage on the experimental task",
-      "measure_unit": "% of participants",
-      "outcome_class": "behaviour",
-      "finding_type": {
-       "value": "adoption_usage",
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "full sample",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "estimand_id": "E9",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "ai_vs_no_ai",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "60-percentage point",
-      "effect_value": 60,
-      "effect_type": {
-       "value": "mean_difference",
-       "proposed": null
-      },
-      "effect_units": "percentage points",
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "main: Difference in self-reported and objective usage. — Only estimate provided for this estimand.",
-      "stats_quote": "meaning there was at least a 60-percentage point experimentally induced gap in usage between our treatment and control groups on the second task.",
-      "stats_page": 2,
-      "effect_quote": "meaning there was at least a 60-percentage point experimentally induced gap in usage between our treatment and control groups on the second task.",
-      "effect_page": 2,
-      "estimate_id": "E9_main",
-      "role": "main"
-     },
-     {
-      "measure": "Average evaluator grade",
+      "measure": "Average grade",
       "measure_unit": "1 to 7 scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -1192,14 +763,14 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "across initial grade distribution",
-      "horizon": null,
+      "subgroup": "across the initial grade distribution",
+      "horizon": "second task (post-treatment)",
       "measured_on": "output",
       "statistic": null,
-      "cluster_level": "participant level",
+      "cluster_level": "participant",
       "estimated": false,
-      "source": "Fig. 2",
-      "estimand_id": "E11",
+      "source": "Fig. 2, row Change in Slope",
+      "estimand_id": "E5",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1231,15 +802,16 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
       "stats_page": 1,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E11_main",
-      "role": "reference"
+      "estimate_id": "E5_main",
+      "role": "reference",
+      "_quote_parts": []
      },
      {
-      "measure": "Average evaluator grade",
+      "measure": "Average grade",
       "measure_unit": "1 to 7 scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -1247,14 +819,14 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "across initial grade distribution",
-      "horizon": null,
+      "subgroup": "across the initial grade distribution",
+      "horizon": "second task (post-treatment)",
       "measured_on": "output",
       "statistic": null,
-      "cluster_level": "participant level",
+      "cluster_level": "participant",
       "estimated": false,
-      "source": "Fig. 2",
-      "estimand_id": "E11",
+      "source": "Fig. 2, row Change in Slope",
+      "estimand_id": "E5",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1278,22 +850,31 @@
        "value": "interaction",
        "proposed": null
       },
-      "effect_units": "slope change",
+      "effect_units": null,
       "se": null,
       "ci_low": -0.405,
       "ci_high": -0.14,
       "p_value": null,
-      "p_reported": null,
+      "p_reported": "< 0.001",
       "is_main": true,
-      "result_notes": "main: Participant-evaluator level regression of task 2 grade on task 1 grade, treatment, interaction, grader FE. — Only formal estimate provided for the interaction effect.",
-      "stats_quote": "Control Slope: 0.414 Change in Slope: -0.272 95% CI on Change: [-0.14, -0.405",
-      "stats_page": 4,
-      "effect_quote": "Control Slope: 0.414 Change in Slope: -0.272 95% CI on Change: [-0.14, -0.405",
+      "result_notes": "main: Participant-evaluator level regression of task 2 grade on task 1 grade, treatment status, and interaction, with grader FE, clustered at participant — It is the primary estimate of heterogeneous effects on grades across the initial ability distribution.",
+      "stats_quote": "the evaluator constant. In the treatment group, initial inequalities were more than half-erased by the treatment: The correlation between first-task and second-task grades was only 0.14 ( P < 0.001 for the difference in slopes",
+      "stats_page": 2,
+      "effect_quote": "Fig. 2: Change in Slope: -0.272 | In the treatment group, initial inequalities were more than half-erased by the treatment: The correlation between first-task and second-task grades was only 0.14 ( P < 0.001 for the difference in slopes).",
       "effect_page": 4,
-      "estimate_id": "E11_main",
+      "estimate_id": "E5_main",
       "role": "main",
-      "model_stats_quote": "Fig. 2: Control Slope:: 0.414; Change in Slope:: -0.272; 95% CI on Change:: [-0.14, -0.405]",
-      "model_effect_quote": "Fig. 2: Control Slope:: 0.414; Change in Slope:: -0.272; 95% CI on Change:: [-0.14, -0.405]"
+      "_quote_parts": [
+       [
+        "Fig. 2: Change in Slope: -0.272",
+        4
+       ],
+       [
+        "In the treatment group, initial inequalities were more than half-erased by the treatment: The correlation between first-task and second-task grades was only 0.14 ( P < 0.001 for the difference in slopes).",
+        2
+       ]
+      ],
+      "model_stats_quote": "Fig. 2: Change in Slope: -0.272 | In the treatment group, initial inequalities were more than half-erased by the treatment: The correlation between first-task and second-task grades was only 0.14 ( P < 0.001 for the difference in slopes)."
      },
      {
       "measure": "Job satisfaction",
@@ -1305,13 +886,13 @@
       },
       "direction": "up",
       "subgroup": "full sample",
-      "horizon": null,
+      "horizon": "post-treatment",
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Fig. 3",
-      "estimand_id": "E12",
+      "source": "Fig. 3, row Job Satisfaction",
+      "estimand_id": "E6",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1343,12 +924,13 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
       "stats_page": 1,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E12_main",
-      "role": "reference"
+      "estimate_id": "E6_main",
+      "role": "reference",
+      "_quote_parts": []
      },
      {
       "measure": "Job satisfaction",
@@ -1360,13 +942,13 @@
       },
       "direction": "up",
       "subgroup": "full sample",
-      "horizon": null,
+      "horizon": "post-treatment",
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Fig. 3",
-      "estimand_id": "E12",
+      "source": "Fig. 3, row Job Satisfaction",
+      "estimand_id": "E6",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1384,7 +966,7 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "0.47 SDs",
+      "effect_reported": "0.47",
       "effect_value": 0.47,
       "effect_type": {
        "value": "standardized_difference",
@@ -1395,15 +977,25 @@
       "ci_low": 0.29,
       "ci_high": 0.65,
       "p_value": null,
-      "p_reported": null,
+      "p_reported": "< 0.001",
       "is_main": true,
-      "result_notes": "main: Regression of within-participant change on treatment dummy. — Main estimate from the central figure on subjective outcomes.",
-      "stats_quote": "Fig. 3: Treatment Effect:: 0.47 SDs; 95% CI:: [0.29, 0.65]; 95% CI:: [-0.01, 0.39]; diff:: 0.379 SDs; p-value:: 0.029",
+      "result_notes": "main: Regression of within-participant change on treatment dummy — Main estimate of treatment effect on job satisfaction.",
+      "stats_quote": "Fig. 3: Treatment Effect (Job Satisfaction): 0.47 SDs; 95% CI (Job Satisfaction): [0.29, 0.65] | As depicted in Fig. 3,participants enjoyed the tasks more by 0.47 SDs when given access to ChatGPT (P < 0.001).",
       "stats_page": 5,
-      "effect_quote": "Fig. 3: Treatment Effect:: 0.47 SDs; 95% CI:: [0.29, 0.65]; 95% CI:: [-0.01, 0.39]; diff:: 0.379 SDs; p-value:: 0.029",
+      "effect_quote": "Fig. 3: Treatment Effect (Job Satisfaction): 0.47 SDs; 95% CI (Job Satisfaction): [0.29, 0.65] | As depicted in Fig. 3,participants enjoyed the tasks more by 0.47 SDs when given access to ChatGPT (P < 0.001).",
       "effect_page": 5,
-      "estimate_id": "E12_main",
-      "role": "main"
+      "estimate_id": "E6_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Fig. 3: Treatment Effect (Job Satisfaction): 0.47 SDs; 95% CI (Job Satisfaction): [0.29, 0.65]",
+        5
+       ],
+       [
+        "As depicted in Fig. 3,participants enjoyed the tasks more by 0.47 SDs when given access to ChatGPT (P < 0.001).",
+        4
+       ]
+      ]
      },
      {
       "measure": "Self-efficacy",
@@ -1415,13 +1007,13 @@
       },
       "direction": "up",
       "subgroup": "full sample",
-      "horizon": null,
+      "horizon": "post-treatment",
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Fig. 3",
-      "estimand_id": "E13",
+      "source": "Fig. 3, row Self-Efficacy",
+      "estimand_id": "E7",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1453,12 +1045,13 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
       "stats_page": 1,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E13_main",
-      "role": "reference"
+      "estimate_id": "E7_main",
+      "role": "reference",
+      "_quote_parts": []
      },
      {
       "measure": "Self-efficacy",
@@ -1470,13 +1063,13 @@
       },
       "direction": "up",
       "subgroup": "full sample",
-      "horizon": null,
+      "horizon": "post-treatment",
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Fig. 3",
-      "estimand_id": "E13",
+      "source": "Fig. 3, row Self-Efficacy",
+      "estimand_id": "E7",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1494,7 +1087,7 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "0.19 SDs",
+      "effect_reported": "0.19",
       "effect_value": 0.19,
       "effect_type": {
        "value": "standardized_difference",
@@ -1507,13 +1100,19 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Regression of within-participant change on treatment dummy. — Main estimate from the central figure on subjective outcomes.",
-      "stats_quote": "Fig. 3: Treatment Effect:: 0.47 SDs; 95% CI:: [0.29, 0.65]; Treatment Effect:: 0.19 SDs; 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005",
+      "result_notes": "main: Regression of within-participant change on treatment dummy — Main estimate of treatment effect on self-efficacy.",
+      "stats_quote": "Fig. 3: Treatment Effect (Self-Efficacy): 0.19 SDs; 95% CI (Self-Efficacy): [-0.01, 0.39]",
       "stats_page": 5,
-      "effect_quote": "Fig. 3: Treatment Effect:: 0.47 SDs; 95% CI:: [0.29, 0.65]; Treatment Effect:: 0.19 SDs; 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005",
+      "effect_quote": "Fig. 3: Treatment Effect (Self-Efficacy): 0.19 SDs; 95% CI (Self-Efficacy): [-0.01, 0.39]",
       "effect_page": 5,
-      "estimate_id": "E13_main",
-      "role": "main"
+      "estimate_id": "E7_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Fig. 3: Treatment Effect (Self-Efficacy): 0.19 SDs; 95% CI (Self-Efficacy): [-0.01, 0.39]",
+        5
+       ]
+      ]
      },
      {
       "measure": "Worried about replacement",
@@ -1525,13 +1124,13 @@
       },
       "direction": "neutral",
       "subgroup": "full sample",
-      "horizon": null,
+      "horizon": "post-treatment",
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Fig. 3",
-      "estimand_id": "E14",
+      "source": "Fig. 3, row Worried About Replacement",
+      "estimand_id": "E8",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1563,12 +1162,13 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
       "stats_page": 1,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E14_main",
-      "role": "reference"
+      "estimate_id": "E8_main",
+      "role": "reference",
+      "_quote_parts": []
      },
      {
       "measure": "Worried about replacement",
@@ -1580,13 +1180,13 @@
       },
       "direction": "neutral",
       "subgroup": "full sample",
-      "horizon": null,
+      "horizon": "post-treatment",
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Fig. 3",
-      "estimand_id": "E14",
+      "source": "Fig. 3, row Worried About Replacement",
+      "estimand_id": "E8",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1604,10 +1204,10 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "0.266 SDs",
+      "effect_reported": "0.266",
       "effect_value": 0.266,
       "effect_type": {
-       "value": "mean_difference",
+       "value": "standardized_difference",
        "proposed": null
       },
       "effect_units": "SDs",
@@ -1615,15 +1215,25 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.005,
-      "p_reported": null,
+      "p_reported": "0.005",
       "is_main": true,
-      "result_notes": "main: Cross-sectional comparison of beliefs. — Main estimate from the central figure on subjective outcomes.",
-      "stats_quote": "Fig. 3: 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005; diff:: 0.379 SDs; p-value:: 0.000; p-value:: 0.029",
+      "result_notes": "main: Cross-sectional comparison between treatment and control — Main estimate of treatment effect on worry about replacement.",
+      "stats_quote": "Fig. 3: diff (Worried About Replacement): 0.266 SDs; p-value (Worried About Replacement): 0.005 | Treated participants’ concern for ( P < 0.01) and excitement about (P < 0.001) future effects of AI on their occupations rose...",
       "stats_page": 5,
-      "effect_quote": "Fig. 3: 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005; diff:: 0.379 SDs; p-value:: 0.000; p-value:: 0.029",
+      "effect_quote": "Fig. 3: diff (Worried About Replacement): 0.266 SDs; p-value (Worried About Replacement): 0.005 | Treated participants’ concern for ( P < 0.01) and excitement about (P < 0.001) future effects of AI on their occupations rose...",
       "effect_page": 5,
-      "estimate_id": "E14_main",
-      "role": "main"
+      "estimate_id": "E8_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Fig. 3: diff (Worried About Replacement): 0.266 SDs; p-value (Worried About Replacement): 0.005",
+        5
+       ],
+       [
+        "Treated participants’ concern for ( P < 0.01) and excitement about (P < 0.001) future effects of AI on their occupations rose...",
+        4
+       ]
+      ]
      },
      {
       "measure": "Excited about enhancement",
@@ -1635,13 +1245,13 @@
       },
       "direction": "up",
       "subgroup": "full sample",
-      "horizon": null,
+      "horizon": "post-treatment",
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Fig. 3",
-      "estimand_id": "E15",
+      "source": "Fig. 3, row Excited About Enhancement",
+      "estimand_id": "E9",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1673,12 +1283,13 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
       "stats_page": 1,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E15_main",
-      "role": "reference"
+      "estimate_id": "E9_main",
+      "role": "reference",
+      "_quote_parts": []
      },
      {
       "measure": "Excited about enhancement",
@@ -1690,13 +1301,13 @@
       },
       "direction": "up",
       "subgroup": "full sample",
-      "horizon": null,
+      "horizon": "post-treatment",
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Fig. 3",
-      "estimand_id": "E15",
+      "source": "Fig. 3, row Excited About Enhancement",
+      "estimand_id": "E9",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1714,10 +1325,10 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "0.379 SDs",
+      "effect_reported": "0.379",
       "effect_value": 0.379,
       "effect_type": {
-       "value": "mean_difference",
+       "value": "standardized_difference",
        "proposed": null
       },
       "effect_units": "SDs",
@@ -1725,15 +1336,25 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.0,
-      "p_reported": null,
+      "p_reported": "0.000",
       "is_main": true,
-      "result_notes": "main: Cross-sectional comparison of beliefs. — Main estimate from the central figure on subjective outcomes.",
-      "stats_quote": "Fig. 3: Treatment Effect:: 0.47 SDs; 95% CI:: [0.29, 0.65]; Treatment Effect:: 0.19 SDs; 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005",
+      "result_notes": "main: Cross-sectional comparison between treatment and control — Main estimate of treatment effect on excitement about enhancement.",
+      "stats_quote": "Fig. 3: diff (Excited About Enhancement): 0.379 SDs; p-value (Excited About Enhancement): 0.000 | ...and excitement about (P < 0.001) future effects of AI on their occupations rose...",
       "stats_page": 5,
-      "effect_quote": "Fig. 3: Treatment Effect:: 0.47 SDs; 95% CI:: [0.29, 0.65]; Treatment Effect:: 0.19 SDs; 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005",
+      "effect_quote": "Fig. 3: diff (Excited About Enhancement): 0.379 SDs; p-value (Excited About Enhancement): 0.000 | ...and excitement about (P < 0.001) future effects of AI on their occupations rose...",
       "effect_page": 5,
-      "estimate_id": "E15_main",
-      "role": "main"
+      "estimate_id": "E9_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Fig. 3: diff (Excited About Enhancement): 0.379 SDs; p-value (Excited About Enhancement): 0.000",
+        5
+       ],
+       [
+        "...and excitement about (P < 0.001) future effects of AI on their occupations rose...",
+        4
+       ]
+      ]
      },
      {
       "measure": "Overall optimism",
@@ -1745,13 +1366,13 @@
       },
       "direction": "up",
       "subgroup": "full sample",
-      "horizon": null,
+      "horizon": "post-treatment",
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Fig. 3",
-      "estimand_id": "E16",
+      "source": "Fig. 3, row Overall Optimism",
+      "estimand_id": "E10",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1783,12 +1404,13 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+      "stats_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
       "stats_page": 1,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E16_main",
-      "role": "reference"
+      "estimate_id": "E10_main",
+      "role": "reference",
+      "_quote_parts": []
      },
      {
       "measure": "Overall optimism",
@@ -1800,13 +1422,13 @@
       },
       "direction": "up",
       "subgroup": "full sample",
-      "horizon": null,
+      "horizon": "post-treatment",
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Fig. 3",
-      "estimand_id": "E16",
+      "source": "Fig. 3, row Overall Optimism",
+      "estimand_id": "E10",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1824,10 +1446,10 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "0.206 SDs",
+      "effect_reported": "0.206",
       "effect_value": 0.206,
       "effect_type": {
-       "value": "mean_difference",
+       "value": "standardized_difference",
        "proposed": null
       },
       "effect_units": "SDs",
@@ -1835,276 +1457,29 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.029,
-      "p_reported": null,
+      "p_reported": "0.029",
       "is_main": true,
-      "result_notes": "main: Cross-sectional comparison of beliefs. — Main estimate from the central figure on subjective outcomes.",
-      "stats_quote": "Fig. 3: 95% CI:: [0.29, 0.65]; 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005; p-value:: 0.000; diff:: 0.206 SDs",
+      "result_notes": "main: Cross-sectional comparison between treatment and control — Main estimate of treatment effect on overall optimism.",
+      "stats_quote": "Fig. 3: diff (Overall Optimism): 0.206 SDs; p-value (Overall Optimism): 0.029 | ...and their overall optimism increased by 0.2 SDs (P < 0.05).",
       "stats_page": 5,
-      "effect_quote": "Fig. 3: 95% CI:: [0.29, 0.65]; 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005; p-value:: 0.000; diff:: 0.206 SDs",
+      "effect_quote": "Fig. 3: diff (Overall Optimism): 0.206 SDs; p-value (Overall Optimism): 0.029 | ...and their overall optimism increased by 0.2 SDs (P < 0.05).",
       "effect_page": 5,
-      "estimate_id": "E16_main",
-      "role": "main"
-     }
-    ]
-   },
-   {
-    "task_id": "T3",
-    "task_name": "Follow-up surveys",
-    "task_label": {
-     "value": "other",
-     "quote": "To track this, we resurveyed participants 2 weeks and 2 months after their completion of the initial survey",
-     "page": 4,
-     "proposed": "survey",
-     "_check": "page"
-    },
-    "soc_major_group": {
-     "value": "not_applicable",
-     "quote": "To track this, we resurveyed participants 2 weeks and 2 months after their completion of the initial survey",
-     "page": 4,
-     "_check": "page"
-    },
-    "iwa": [],
-    "task_structure": {
-     "value": "open_ended",
-     "quote": "To track this, we resurveyed participants 2 weeks and 2 months after their completion of the initial survey",
-     "page": 4,
-     "_check": "page"
-    },
-    "task_embodiment": {
-     "value": "remote",
-     "quote": "resurveyed participants 2 weeks and 2 months after their completion of the initial survey",
-     "page": 4,
-     "_check": "page"
-    },
-    "graded_how": {
-     "value": null,
-     "quote": "To track this, we resurveyed participants 2 weeks and 2 months after their completion of the initial survey",
-     "page": 4,
-     "_check": "page"
-    },
-    "knowledge_education": {
-     "value": "None.",
-     "quote": "we resurveyed participants",
-     "page": 4,
-     "_check": "page"
-    },
-    "goal_path_specification": {
-     "value": "Answering survey questions.",
-     "quote": "we resurveyed participants",
-     "page": 4,
-     "_check": "page"
-    },
-    "interdependence": {
-     "value": "Standalone survey.",
-     "quote": "we resurveyed participants",
-     "page": 4,
-     "_check": "page"
-    },
-    "resources_context": {
-     "value": "None.",
-     "quote": "we resurveyed participants",
-     "page": 4,
-     "_check": "page"
-    },
-    "task_notes": "Not a work task, but outcome measurement.",
-    "confidence": {
-     "task": {
-      "level": "high",
-      "notes": "Clear setup."
-     },
-     "complexity": {
-      "level": "high",
-      "notes": "Not a work task."
-     }
-    },
-    "arms": [
-     {
-      "arm_id": "C",
-      "arm_label": "Control group (Overleaf)",
-      "is_baseline": true,
-      "control_type": {
-       "value": "placebo_tool",
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-       "page": 1,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_population": {
-       "value": "experienced, college-educated professionals on the survey platform Prolific",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
-       "page": 1,
-       "_check": "page"
-      },
-      "sample_population_type": {
-       "value": "crowdworkers_online_panel",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
-       "page": 1,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_expertise": {
-       "value": "expert",
-       "quote": "experienced, college-educated professionals",
-       "page": 1,
-       "_check": "page"
-      },
-      "sample_representativeness": {
-       "value": "non_representative_sample",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
-       "page": 1,
-       "_check": "page"
-      },
-      "countries": {
-       "value": [
-        "online, unspecified"
+      "estimate_id": "E10_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Fig. 3: diff (Overall Optimism): 0.206 SDs; p-value (Overall Optimism): 0.029",
+        5
        ],
-       "quote": "survey platform Prolific",
-       "page": 1,
-       "_check": "page"
-      },
-      "n_arm": {
-       "value": 235,
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-       "page": 1,
-       "_check": "page"
-      },
-      "arm_description": {
-       "value": "Instructed to register for the LaTeX editor Overleaf",
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-       "page": 1,
-       "_check": "page"
-      },
-      "arm_notes": null,
-      "ai_model": {
-       "value": null,
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-       "page": 1,
-       "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-       "_check": "snapped"
-      },
-      "ai_role": {
-       "value": "none",
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-       "page": 1,
-       "proposed": null,
-       "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-       "_check": "snapped"
-      },
-      "is_agentic": {
-       "value": null,
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-       "page": 1,
-       "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-       "_check": "snapped"
-      },
-      "ai_measure": {
-       "value": null,
-       "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-       "page": 1,
-       "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-       "_check": "snapped"
-      },
-      "confidence": {
-       "arm": {
-        "level": "high",
-        "notes": "Derived from sample tracking."
-       }
-      }
+       [
+        "...and their overall optimism increased by 0.2 SDs (P < 0.05).",
+        4
+       ]
+      ]
      },
      {
-      "arm_id": "T1",
-      "arm_label": "Treatment group (ChatGPT)",
-      "is_baseline": false,
-      "control_type": {
-       "value": null,
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-       "page": 1,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_population": {
-       "value": "experienced, college-educated professionals on the survey platform Prolific",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
-       "page": 1,
-       "_check": "page"
-      },
-      "sample_population_type": {
-       "value": "crowdworkers_online_panel",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
-       "page": 1,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_expertise": {
-       "value": "expert",
-       "quote": "experienced, college-educated professionals",
-       "page": 1,
-       "_check": "page"
-      },
-      "sample_representativeness": {
-       "value": "non_representative_sample",
-       "quote": "experienced, college-educated professionals on the survey platform Prolific",
-       "page": 1,
-       "_check": "page"
-      },
-      "countries": {
-       "value": [
-        "online, unspecified"
-       ],
-       "quote": "survey platform Prolific",
-       "page": 1,
-       "_check": "page"
-      },
-      "n_arm": {
-       "value": 218,
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-       "page": 1,
-       "_check": "page"
-      },
-      "arm_description": {
-       "value": "Instructed to register for ChatGPT, received guidance, and permitted to use it on the second task",
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-       "page": 1,
-       "_check": "page"
-      },
-      "arm_notes": null,
-      "ai_model": {
-       "value": "GPT-3.5 via ChatGPT",
-       "quote": "The experiment took place from 27 January to 21 February 2023 and involved GPT-3.5.",
-       "page": 1,
-       "_check": "page"
-      },
-      "ai_role": {
-       "value": "open_ended_assistance",
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-       "page": 1,
-       "proposed": null,
-       "_check": "page"
-      },
-      "is_agentic": {
-       "value": false,
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it",
-       "page": 1,
-       "_check": "page"
-      },
-      "ai_measure": {
-       "value": "experimental_access",
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it",
-       "page": 1,
-       "_check": "page"
-      },
-      "confidence": {
-       "arm": {
-        "level": "high",
-        "notes": "Derived from sample tracking."
-       }
-      }
-     }
-    ],
-    "results": [
-     {
-      "measure": "ChatGPT usage in real job",
-      "measure_unit": "% of participants",
+      "measure": "Usage of ChatGPT in actual job",
+      "measure_unit": "percentage",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "adoption_usage",
@@ -2118,7 +1493,7 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "estimand_id": "E17",
+      "estimand_id": "E16",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2134,7 +1509,7 @@
       "estimand_type": null,
       "n": null,
       "n_obs": null,
-      "mean": 18,
+      "mean": 18.0,
       "sd": null,
       "effect_reported": null,
       "effect_value": null,
@@ -2150,16 +1525,22 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "In the 2-week follow-up, 34% of former treat-ment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
+      "stats_quote": "In the 2-week follow-up, 34% of former treatment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
       "stats_page": 4,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E17_main",
-      "role": "reference"
+      "estimate_id": "E16_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "In the 2-week follow-up, 34% of former treatment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
+        4
+       ]
+      ]
      },
      {
-      "measure": "ChatGPT usage in real job",
-      "measure_unit": "% of participants",
+      "measure": "Usage of ChatGPT in actual job",
+      "measure_unit": "percentage",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "adoption_usage",
@@ -2173,7 +1554,7 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "estimand_id": "E17",
+      "estimand_id": "E16",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2189,7 +1570,7 @@
       "estimand_type": "itt",
       "n": null,
       "n_obs": null,
-      "mean": 34,
+      "mean": 34.0,
       "sd": null,
       "effect_reported": null,
       "effect_value": null,
@@ -2204,17 +1585,23 @@
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
-      "result_notes": "main: Difference in group means. — Only estimate provided for 2-week follow up usage.",
-      "stats_quote": "In the 2-week follow-up, 34% of former treat-ment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
+      "result_notes": "main: Comparison of usage rates between former treatment and control groups — Main estimate for actual job usage gap at 2-week follow-up.",
+      "stats_quote": "In the 2-week follow-up, 34% of former treatment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
       "stats_page": 4,
-      "effect_quote": "In the 2-week follow-up, 34% of former treat-ment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
+      "effect_quote": "In the 2-week follow-up, 34% of former treatment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
       "effect_page": 4,
-      "estimate_id": "E17_main",
-      "role": "main"
+      "estimate_id": "E16_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "In the 2-week follow-up, 34% of former treatment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
+        4
+       ]
+      ]
      },
      {
-      "measure": "ChatGPT usage in real job",
-      "measure_unit": "% of participants",
+      "measure": "Usage of ChatGPT in actual job",
+      "measure_unit": "percentage",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "adoption_usage",
@@ -2228,7 +1615,7 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "estimand_id": "E18",
+      "estimand_id": "E17",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2244,7 +1631,7 @@
       "estimand_type": null,
       "n": null,
       "n_obs": null,
-      "mean": 27,
+      "mean": 27.0,
       "sd": null,
       "effect_reported": null,
       "effect_value": null,
@@ -2260,16 +1647,22 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treat-ment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
+      "stats_quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treatment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
       "stats_page": 4,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E18_main",
-      "role": "reference"
+      "estimate_id": "E17_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treatment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
+        4
+       ]
+      ]
      },
      {
-      "measure": "ChatGPT usage in real job",
-      "measure_unit": "% of participants",
+      "measure": "Usage of ChatGPT in actual job",
+      "measure_unit": "percentage",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "adoption_usage",
@@ -2283,7 +1676,7 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "estimand_id": "E18",
+      "estimand_id": "E17",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2299,7 +1692,7 @@
       "estimand_type": "itt",
       "n": null,
       "n_obs": null,
-      "mean": 42,
+      "mean": 42.0,
       "sd": null,
       "effect_reported": null,
       "effect_value": null,
@@ -2314,13 +1707,19 @@
       "p_value": null,
       "p_reported": "< 0.01",
       "is_main": true,
-      "result_notes": "main: Difference in group means. — Only estimate provided for 2-month follow up usage.",
-      "stats_quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treat-ment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
+      "result_notes": "main: Comparison of usage rates between former treatment and control groups — Main estimate for actual job usage gap at 2-month follow-up.",
+      "stats_quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treatment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
       "stats_page": 4,
-      "effect_quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treat-ment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
+      "effect_quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treatment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
       "effect_page": 4,
-      "estimate_id": "E18_main",
-      "role": "main"
+      "estimate_id": "E17_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treatment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
+        4
+       ]
+      ]
      }
     ]
    }
@@ -2353,8 +1752,8 @@
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "we recruited 453 experienced, college-educated professionals on the survey platform Prolific and assigned each to complete two occupation-specific, incentivized writing tasks",
-   "page": 1,
+   "quote": "At the individual worker level, as shown in Fig. 2",
+   "page": 2,
    "check": "page"
   },
   {
@@ -2395,19 +1794,19 @@
   },
   {
    "path": "study.focus_topic",
-   "quote": "How does access to generative AI systems affect workers’ productivity in existing tasks? ... Do these systems differentially affect low- and high-ability workers?",
+   "quote": "raise the productivity of grant writers and marketers... inequalities between workers could either decrease if lower-ability workers are supported more by ChatGPT or increase",
    "page": 1,
    "check": "fragments"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "How does access to generative AI systems affect workers’ productivity in existing tasks? Do workers choose to use these systems?",
+   "quote": "affect workers’ productivity in existing tasks",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments",
+   "quote": "writing press releases, short reports, analysis plans, and delicate emails",
    "page": 1,
    "check": "page"
   },
@@ -2419,61 +1818,61 @@
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "Output quality was assessed by blinded experienced professionals working in the same occupations... graded outputs carefully on a scale of 1 to 7",
+   "quote": "Output quality was assessed by blinded experienced professionals... graded outputs carefully on a scale of 1 to 7",
    "page": 1,
    "check": "table_cells"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "In a preregistered online experiment, we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
+   "quote": "online experiment, we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].graded_how",
-   "quote": "Output quality was assessed by blinded experienced professionals working in the same occupations. Evaluators were asked to treat the output as if encountered in a work setting and were incentivized to grade outputs carefully on a scale of 1 to 7",
+   "quote": "Output quality was assessed by blinded experienced professionals working in the same occupations.",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "The occupations that we drew from were marketers, grant writers, consultants, data analysts, human resource professionals, and managers.",
+   "quote": "experienced, college-educated professionals",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments designed to resemble real tasks performed in these occupations.",
+   "quote": "20- to 30-min assignments designed to resemble real tasks performed in these occupations",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments",
+   "quote": "writing press releases, short reports, analysis plans, and delicate emails",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "online experiment",
+   "quote": "instructed to register for ChatGPT",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].control_type",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
+   "quote": "experienced, college-educated professionals",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
+   "quote": "experienced, college-educated professionals",
    "page": 1,
    "check": "page"
   },
@@ -2485,67 +1884,67 @@
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
+   "quote": "recruited 453 experienced, college-educated professionals on the survey platform Prolific",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "survey platform Prolific",
+   "quote": "online experiment",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].n_arm",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-   "page": 1,
-   "check": "page"
+   "quote": "Table 1. Descriptive statistics... Occupation: HR professional | 235",
+   "page": 2,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[0].arm_description",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_model",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].control_type",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
+   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
+   "quote": "experienced, college-educated professionals",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
+   "quote": "experienced, college-educated professionals",
    "page": 1,
    "check": "page"
   },
@@ -2557,25 +1956,25 @@
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
+   "quote": "recruited 453 experienced, college-educated professionals on the survey platform Prolific",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "survey platform Prolific",
+   "quote": "online experiment",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].n_arm",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-   "page": 1,
-   "check": "page"
+   "quote": "Table 1. Descriptive statistics... Occupation: HR professional | 218",
+   "page": 2,
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].arms[1].arm_description",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
+   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task",
    "page": 1,
    "check": "page"
   },
@@ -2587,723 +1986,248 @@
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
+   "quote": "were told they were permitted to use it on the second task if they found it useful.",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it",
+   "quote": "The treatment group was instructed to register for ChatGPT",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
+   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task",
    "page": 1,
    "check": "page"
   },
   {
-   "path": "tasks[1].task_label",
-   "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments",
-   "page": 1,
-   "check": "page"
+   "path": "tasks[0].results[0].stats",
+   "quote": "intervention shifted both outcomes substantially. In the treatment group, time taken on the posttreatment task d r o p p e db y1 1m i n( 0 . 7 5S D s )r e l a t i v et ot h e control group, who took an average of 27 min (P < 0.001",
+   "page": 2,
+   "check": "snapped",
+   "model_quote": "Fig. 1: Treatment Effect (Time Taken): -0.75 SDs; 95% CI (Time Taken): [-0.55, -0.95] | In the treatment group, time taken on the posttreatment task dropped by 11 min (0.75 SDs) relative to the control group, who took an average of 27 min (P < 0.001)."
   },
   {
-   "path": "tasks[1].soc_major_group",
-   "quote": "The occupations that we drew from were marketers, grant writers, consultants, data analysts, human resource professionals, and managers.",
-   "page": 1,
-   "check": "page"
+   "path": "tasks[0].results[1].stats",
+   "quote": "intervention shifted both outcomes substantially. In the treatment group, time taken on the posttreatment task d r o p p e db y1 1m i n( 0 . 7 5S D s )r e l a t i v et ot h e control group, who took an average of 27 min (P < 0.001",
+   "page": 2,
+   "check": "snapped",
+   "model_quote": "Fig. 1: Treatment Effect (Time Taken): -0.75 SDs; 95% CI (Time Taken): [-0.55, -0.95] | In the treatment group, time taken on the posttreatment task dropped by 11 min (0.75 SDs) relative to the control group, who took an average of 27 min (P < 0.001)."
   },
   {
-   "path": "tasks[1].task_structure",
-   "quote": "Output quality was assessed by blinded experienced professionals working in the same occupations... graded outputs carefully on a scale of 1 to 7",
-   "page": 1,
-   "check": "table_cells"
-  },
-  {
-   "path": "tasks[1].task_embodiment",
-   "quote": "In a preregistered online experiment, we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].graded_how",
-   "quote": "Output quality was assessed by blinded experienced professionals working in the same occupations. Evaluators were asked to treat the output as if encountered in a work setting and were incentivized to grade outputs carefully on a scale of 1 to 7",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].knowledge_education",
-   "quote": "The occupations that we drew from were marketers, grant writers, consultants, data analysts, human resource professionals, and managers.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].goal_path_specification",
-   "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].interdependence",
-   "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].resources_context",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task... and were told they were permitted to use it on the second task",
-   "page": 1,
+   "path": "tasks[0].results[1].effect",
+   "quote": "Fig. 1: Treatment Effect (Time Taken): -0.75 SDs; 95% CI (Time Taken): [-0.55, -0.95] | In the treatment group, time taken on the posttreatment task dropped by 11 min (0.75 SDs) relative to the control group, who took an average of 27 min (P < 0.001).",
+   "page": 3,
    "check": "fragments"
   },
   {
-   "path": "tasks[1].arms[0].control_type",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[0].sample_population",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[0].sample_population_type",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[0].sample_expertise",
-   "quote": "experienced, college-educated professionals",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[0].sample_representativeness",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[0].countries",
-   "quote": "survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[0].n_arm",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[0].arm_description",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[0].ai_model",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-   "page": 1,
-   "check": "snapped",
-   "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf"
-  },
-  {
-   "path": "tasks[1].arms[0].ai_role",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-   "page": 1,
-   "check": "snapped",
-   "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf"
-  },
-  {
-   "path": "tasks[1].arms[0].is_agentic",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-   "page": 1,
-   "check": "snapped",
-   "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf"
-  },
-  {
-   "path": "tasks[1].arms[0].ai_measure",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-   "page": 1,
-   "check": "snapped",
-   "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf"
-  },
-  {
-   "path": "tasks[1].arms[1].control_type",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].sample_population",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].sample_population_type",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].sample_expertise",
-   "quote": "experienced, college-educated professionals",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].sample_representativeness",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].countries",
-   "quote": "survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].n_arm",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].arm_description",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].ai_model",
-   "quote": "The experiment took place from 27 January to 21 February 2023 and involved GPT-3.5.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].ai_role",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].is_agentic",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].ai_measure",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].task_label",
-   "quote": "To track this, we resurveyed participants 2 weeks and 2 months after their completion of the initial survey",
-   "page": 4,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].soc_major_group",
-   "quote": "To track this, we resurveyed participants 2 weeks and 2 months after their completion of the initial survey",
-   "page": 4,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].task_structure",
-   "quote": "To track this, we resurveyed participants 2 weeks and 2 months after their completion of the initial survey",
-   "page": 4,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].task_embodiment",
-   "quote": "resurveyed participants 2 weeks and 2 months after their completion of the initial survey",
-   "page": 4,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].graded_how",
-   "quote": "To track this, we resurveyed participants 2 weeks and 2 months after their completion of the initial survey",
-   "page": 4,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].knowledge_education",
-   "quote": "we resurveyed participants",
-   "page": 4,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].goal_path_specification",
-   "quote": "we resurveyed participants",
-   "page": 4,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].interdependence",
-   "quote": "we resurveyed participants",
-   "page": 4,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].resources_context",
-   "quote": "we resurveyed participants",
-   "page": 4,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[0].control_type",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[0].sample_population",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[0].sample_population_type",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[0].sample_expertise",
-   "quote": "experienced, college-educated professionals",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[0].sample_representativeness",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[0].countries",
-   "quote": "survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[0].n_arm",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[0].arm_description",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[0].ai_model",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-   "page": 1,
-   "check": "snapped",
-   "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf"
-  },
-  {
-   "path": "tasks[2].arms[0].ai_role",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-   "page": 1,
-   "check": "snapped",
-   "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf"
-  },
-  {
-   "path": "tasks[2].arms[0].is_agentic",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-   "page": 1,
-   "check": "snapped",
-   "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf"
-  },
-  {
-   "path": "tasks[2].arms[0].ai_measure",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf",
-   "page": 1,
-   "check": "snapped",
-   "model_quote": "The control group was instead instructed to register for the LaTeX editor Overleaf"
-  },
-  {
-   "path": "tasks[2].arms[1].control_type",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[1].sample_population",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[1].sample_population_type",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[1].sample_expertise",
-   "quote": "experienced, college-educated professionals",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[1].sample_representativeness",
-   "quote": "experienced, college-educated professionals on the survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[1].countries",
-   "quote": "survey platform Prolific",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[1].n_arm",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[1].arm_description",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[1].ai_model",
-   "quote": "The experiment took place from 27 January to 21 February 2023 and involved GPT-3.5.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[1].ai_role",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[1].is_agentic",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[1].ai_measure",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].results[0].stats",
-   "quote": "Fig. 1: Treatment Effect:: -0.75 SDs; 95% CI:: [-0.55, -0.95]; Control, Mean:: 27; Treatment, Mean:: 17",
+   "path": "tasks[0].results[2].stats",
+   "quote": "Fig. 1: Treatment Effect (Average Grades): 0.41 SDs; 95% CI (Average Grades): [0.23, 0.59] | Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001), with similar increases for overall grades and specific grades for writing quality, content quality, and originality.",
    "page": 3,
-   "check": "table_cells"
+   "check": "fragments"
   },
   {
-   "path": "tasks[1].results[1].stats",
-   "quote": "Fig. 1: Treatment Effect:: -0.75 SDs; 95% CI:: [-0.55, -0.95]; Control, Mean:: 27; Treatment, Mean:: 17",
+   "path": "tasks[0].results[3].stats",
+   "quote": "Fig. 1: Treatment Effect (Average Grades): 0.41 SDs; 95% CI (Average Grades): [0.23, 0.59] | Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001), with similar increases for overall grades and specific grades for writing quality, content quality, and originality.",
    "page": 3,
-   "check": "table_cells"
+   "check": "fragments"
   },
   {
-   "path": "tasks[1].results[1].effect",
-   "quote": "Fig. 1: Treatment Effect:: -0.75 SDs; 95% CI:: [-0.55, -0.95]; Control, Mean:: 27; Treatment, Mean:: 17",
+   "path": "tasks[0].results[3].effect",
+   "quote": "Fig. 1: Treatment Effect (Average Grades): 0.41 SDs; 95% CI (Average Grades): [0.23, 0.59] | Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001), with similar increases for overall grades and specific grades for writing quality, content quality, and originality.",
    "page": 3,
-   "check": "table_cells"
+   "check": "fragments"
   },
   {
-   "path": "tasks[1].results[2].stats",
-   "quote": "In the treatment group, time taken on the posttreatment task d r o p p e d b y 1 1 m i n ( 0 . 7 5 S D s ) r e l a t i v e t o t h e control group, who took an average of 27 min (P < 0.001).",
-   "page": 2,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].results[2].effect",
-   "quote": "In the treatment group, time taken on the posttreatment task d r o p p e d b y 1 1 m i n ( 0 . 7 5 S D s ) r e l a t i v e t o t h e control group, who took an average of 27 min (P < 0.001).",
-   "page": 2,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].results[3].stats",
-   "quote": "Fig. 1: Treatment Effect:: 0.41 SDs; 95% CI:: [0.23, 0.59]; Control: Mean: 3.802; Treatment: Mean: 4.53",
-   "page": 3,
-   "check": "table_cells"
-  },
-  {
-   "path": "tasks[1].results[4].stats",
-   "quote": "Fig. 1: Treatment Effect:: 0.41 SDs; 95% CI:: [0.23, 0.59]; Control: Mean: 3.802; Treatment: Mean: 4.53",
-   "page": 3,
-   "check": "table_cells"
-  },
-  {
-   "path": "tasks[1].results[4].effect",
-   "quote": "Fig. 1: Treatment Effect:: 0.41 SDs; 95% CI:: [0.23, 0.59]; Control: Mean: 3.802; Treatment: Mean: 4.53",
-   "page": 3,
-   "check": "table_cells"
-  },
-  {
-   "path": "tasks[1].results[5].stats",
-   "quote": "Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001)",
-   "page": 2,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].results[5].effect",
-   "quote": "Average evaluator grades in the treatment group increased by 0.45 SDs ( P < 0.001)",
-   "page": 2,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].results[6].stats",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+   "path": "tasks[0].results[4].stats",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
    "page": 1,
    "check": "page"
   },
   {
-   "path": "tasks[1].results[7].stats",
+   "path": "tasks[0].results[5].stats",
    "quote": "In this arm, the treatment increased grades by a similar albeit not statistically significant 0.33 SDs ( 26).",
    "page": 2,
    "check": "page"
   },
   {
-   "path": "tasks[1].results[7].effect",
+   "path": "tasks[0].results[5].effect",
    "quote": "In this arm, the treatment increased grades by a similar albeit not statistically significant 0.33 SDs ( 26).",
    "page": 2,
    "check": "page"
   },
   {
-   "path": "tasks[1].results[8].stats",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+   "path": "tasks[0].results[6].stats",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
    "page": 1,
    "check": "page"
   },
   {
-   "path": "tasks[1].results[9].stats",
-   "quote": "meaning there was at least a 60-percentage point experimentally induced gap in usage between our treatment and control groups on the second task.",
+   "path": "tasks[0].results[7].stats",
+   "quote": "the evaluator constant. In the treatment group, initial inequalities were more than half-erased by the treatment: The correlation between first-task and second-task grades was only 0.14 ( P < 0.001 for the difference in slopes",
    "page": 2,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].results[9].effect",
-   "quote": "meaning there was at least a 60-percentage point experimentally induced gap in usage between our treatment and control groups on the second task.",
-   "page": 2,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].results[10].stats",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].results[11].stats",
-   "quote": "Control Slope: 0.414 Change in Slope: -0.272 95% CI on Change: [-0.14, -0.405",
-   "page": 4,
    "check": "snapped",
-   "model_quote": "Fig. 2: Control Slope:: 0.414; Change in Slope:: -0.272; 95% CI on Change:: [-0.14, -0.405]"
+   "model_quote": "Fig. 2: Change in Slope: -0.272 | In the treatment group, initial inequalities were more than half-erased by the treatment: The correlation between first-task and second-task grades was only 0.14 ( P < 0.001 for the difference in slopes)."
   },
   {
-   "path": "tasks[1].results[11].effect",
-   "quote": "Control Slope: 0.414 Change in Slope: -0.272 95% CI on Change: [-0.14, -0.405",
+   "path": "tasks[0].results[7].effect",
+   "quote": "Fig. 2: Change in Slope: -0.272 | In the treatment group, initial inequalities were more than half-erased by the treatment: The correlation between first-task and second-task grades was only 0.14 ( P < 0.001 for the difference in slopes).",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "Fig. 2: Control Slope:: 0.414; Change in Slope:: -0.272; 95% CI on Change:: [-0.14, -0.405]"
+   "check": "table_cells"
   },
   {
-   "path": "tasks[1].results[12].stats",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+   "path": "tasks[0].results[8].stats",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
    "page": 1,
    "check": "page"
   },
   {
-   "path": "tasks[1].results[13].stats",
-   "quote": "Fig. 3: Treatment Effect:: 0.47 SDs; 95% CI:: [0.29, 0.65]; 95% CI:: [-0.01, 0.39]; diff:: 0.379 SDs; p-value:: 0.029",
+   "path": "tasks[0].results[9].stats",
+   "quote": "Fig. 3: Treatment Effect (Job Satisfaction): 0.47 SDs; 95% CI (Job Satisfaction): [0.29, 0.65] | As depicted in Fig. 3,participants enjoyed the tasks more by 0.47 SDs when given access to ChatGPT (P < 0.001).",
    "page": 5,
-   "check": "table_cells"
+   "check": "fragments"
   },
   {
-   "path": "tasks[1].results[13].effect",
-   "quote": "Fig. 3: Treatment Effect:: 0.47 SDs; 95% CI:: [0.29, 0.65]; 95% CI:: [-0.01, 0.39]; diff:: 0.379 SDs; p-value:: 0.029",
+   "path": "tasks[0].results[9].effect",
+   "quote": "Fig. 3: Treatment Effect (Job Satisfaction): 0.47 SDs; 95% CI (Job Satisfaction): [0.29, 0.65] | As depicted in Fig. 3,participants enjoyed the tasks more by 0.47 SDs when given access to ChatGPT (P < 0.001).",
    "page": 5,
-   "check": "table_cells"
+   "check": "fragments"
   },
   {
-   "path": "tasks[1].results[14].stats",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+   "path": "tasks[0].results[10].stats",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
    "page": 1,
    "check": "page"
   },
   {
-   "path": "tasks[1].results[15].stats",
-   "quote": "Fig. 3: Treatment Effect:: 0.47 SDs; 95% CI:: [0.29, 0.65]; Treatment Effect:: 0.19 SDs; 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005",
+   "path": "tasks[0].results[11].stats",
+   "quote": "Fig. 3: Treatment Effect (Self-Efficacy): 0.19 SDs; 95% CI (Self-Efficacy): [-0.01, 0.39]",
    "page": 5,
    "check": "table_cells"
   },
   {
-   "path": "tasks[1].results[15].effect",
-   "quote": "Fig. 3: Treatment Effect:: 0.47 SDs; 95% CI:: [0.29, 0.65]; Treatment Effect:: 0.19 SDs; 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005",
+   "path": "tasks[0].results[11].effect",
+   "quote": "Fig. 3: Treatment Effect (Self-Efficacy): 0.19 SDs; 95% CI (Self-Efficacy): [-0.01, 0.39]",
    "page": 5,
    "check": "table_cells"
   },
   {
-   "path": "tasks[1].results[16].stats",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+   "path": "tasks[0].results[12].stats",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
    "page": 1,
    "check": "page"
   },
   {
-   "path": "tasks[1].results[17].stats",
-   "quote": "Fig. 3: 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005; diff:: 0.379 SDs; p-value:: 0.000; p-value:: 0.029",
+   "path": "tasks[0].results[13].stats",
+   "quote": "Fig. 3: diff (Worried About Replacement): 0.266 SDs; p-value (Worried About Replacement): 0.005 | Treated participants’ concern for ( P < 0.01) and excitement about (P < 0.001) future effects of AI on their occupations rose...",
    "page": 5,
-   "check": "table_cells"
+   "check": "fragments"
   },
   {
-   "path": "tasks[1].results[17].effect",
-   "quote": "Fig. 3: 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005; diff:: 0.379 SDs; p-value:: 0.000; p-value:: 0.029",
+   "path": "tasks[0].results[13].effect",
+   "quote": "Fig. 3: diff (Worried About Replacement): 0.266 SDs; p-value (Worried About Replacement): 0.005 | Treated participants’ concern for ( P < 0.01) and excitement about (P < 0.001) future effects of AI on their occupations rose...",
    "page": 5,
-   "check": "table_cells"
+   "check": "fragments"
   },
   {
-   "path": "tasks[1].results[18].stats",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+   "path": "tasks[0].results[14].stats",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
    "page": 1,
    "check": "page"
   },
   {
-   "path": "tasks[1].results[19].stats",
-   "quote": "Fig. 3: Treatment Effect:: 0.47 SDs; 95% CI:: [0.29, 0.65]; Treatment Effect:: 0.19 SDs; 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005",
+   "path": "tasks[0].results[15].stats",
+   "quote": "Fig. 3: diff (Excited About Enhancement): 0.379 SDs; p-value (Excited About Enhancement): 0.000 | ...and excitement about (P < 0.001) future effects of AI on their occupations rose...",
    "page": 5,
-   "check": "table_cells"
+   "check": "fragments"
   },
   {
-   "path": "tasks[1].results[19].effect",
-   "quote": "Fig. 3: Treatment Effect:: 0.47 SDs; 95% CI:: [0.29, 0.65]; Treatment Effect:: 0.19 SDs; 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005",
+   "path": "tasks[0].results[15].effect",
+   "quote": "Fig. 3: diff (Excited About Enhancement): 0.379 SDs; p-value (Excited About Enhancement): 0.000 | ...and excitement about (P < 0.001) future effects of AI on their occupations rose...",
    "page": 5,
-   "check": "table_cells"
+   "check": "fragments"
   },
   {
-   "path": "tasks[1].results[20].stats",
-   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of sign up constant between the two groups.",
+   "path": "tasks[0].results[16].stats",
+   "quote": "The control group was instead instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant between the two groups.",
    "page": 1,
    "check": "page"
   },
   {
-   "path": "tasks[1].results[21].stats",
-   "quote": "Fig. 3: 95% CI:: [0.29, 0.65]; 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005; p-value:: 0.000; diff:: 0.206 SDs",
+   "path": "tasks[0].results[17].stats",
+   "quote": "Fig. 3: diff (Overall Optimism): 0.206 SDs; p-value (Overall Optimism): 0.029 | ...and their overall optimism increased by 0.2 SDs (P < 0.05).",
    "page": 5,
    "check": "table_cells"
   },
   {
-   "path": "tasks[1].results[21].effect",
-   "quote": "Fig. 3: 95% CI:: [0.29, 0.65]; 95% CI:: [-0.01, 0.39]; diff:: 0.266 SDs; p-value:: 0.005; p-value:: 0.000; diff:: 0.206 SDs",
+   "path": "tasks[0].results[17].effect",
+   "quote": "Fig. 3: diff (Overall Optimism): 0.206 SDs; p-value (Overall Optimism): 0.029 | ...and their overall optimism increased by 0.2 SDs (P < 0.05).",
    "page": 5,
    "check": "table_cells"
   },
   {
-   "path": "tasks[2].results[0].stats",
-   "quote": "In the 2-week follow-up, 34% of former treat-ment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
+   "path": "tasks[0].results[18].stats",
+   "quote": "In the 2-week follow-up, 34% of former treatment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
    "page": 4,
    "check": "page"
   },
   {
-   "path": "tasks[2].results[1].stats",
-   "quote": "In the 2-week follow-up, 34% of former treat-ment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
+   "path": "tasks[0].results[19].stats",
+   "quote": "In the 2-week follow-up, 34% of former treatment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
    "page": 4,
    "check": "page"
   },
   {
-   "path": "tasks[2].results[1].effect",
-   "quote": "In the 2-week follow-up, 34% of former treat-ment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
+   "path": "tasks[0].results[19].effect",
+   "quote": "In the 2-week follow-up, 34% of former treatment group participants reported using ChatGPT in their job in the past week, compared with 18% of control group participants (P < 0.001).",
    "page": 4,
    "check": "page"
   },
   {
-   "path": "tasks[2].results[2].stats",
-   "quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treat-ment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
+   "path": "tasks[0].results[20].stats",
+   "quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treatment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
    "page": 4,
    "check": "page"
   },
   {
-   "path": "tasks[2].results[3].stats",
-   "quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treat-ment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
+   "path": "tasks[0].results[21].stats",
+   "quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treatment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
    "page": 4,
    "check": "page"
   },
   {
-   "path": "tasks[2].results[3].effect",
-   "quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treat-ment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
+   "path": "tasks[0].results[21].effect",
+   "quote": "This large gap in usage fully persisted into the 2-month follow-up, when 42% of the treatment group and 27% of control respondents reported using ChatGPT in their jobs in the past week (P < 0.01).",
    "page": 4,
    "check": "page"
   }
  ],
  "issues": [
   {
-   "path": "tasks[0].arms[0].n_arm",
+   "path": "tasks[0].results[1].stats:mean",
    "code": "number_not_in_quote",
    "severity": "fail",
-   "message": "n_arm = 235 does not appear in its quote"
+   "message": "mean = 17.0 does not appear in its quote"
   },
   {
-   "path": "tasks[0].arms[1].n_arm",
+   "path": "tasks[0].results[2].stats:mean",
    "code": "number_not_in_quote",
    "severity": "fail",
-   "message": "n_arm = 218 does not appear in its quote"
+   "message": "mean = 3.802 does not appear in its quote"
   },
   {
-   "path": "tasks[1].arms[0].n_arm",
+   "path": "tasks[0].results[3].stats:mean",
    "code": "number_not_in_quote",
    "severity": "fail",
-   "message": "n_arm = 235 does not appear in its quote"
+   "message": "mean = 4.53 does not appear in its quote"
   },
   {
-   "path": "tasks[1].arms[1].n_arm",
-   "code": "number_not_in_quote",
-   "severity": "fail",
-   "message": "n_arm = 218 does not appear in its quote"
-  },
-  {
-   "path": "tasks[2].arms[0].n_arm",
-   "code": "number_not_in_quote",
-   "severity": "fail",
-   "message": "n_arm = 235 does not appear in its quote"
-  },
-  {
-   "path": "tasks[2].arms[1].n_arm",
-   "code": "number_not_in_quote",
-   "severity": "fail",
-   "message": "n_arm = 218 does not appear in its quote"
-  },
-  {
-   "path": "tasks[1].results[2].effect:effect_value",
-   "code": "number_not_in_quote",
-   "severity": "fail",
-   "message": "effect_value = -11 does not appear in its quote"
-  },
-  {
-   "path": "tasks[1].results[19].effect:effect_value",
-   "code": "number_not_in_quote",
-   "severity": "fail",
-   "message": "effect_value = 0.379 does not appear in its quote"
-  },
-  {
-   "path": "tasks[1].results[21].effect:p_value",
+   "path": "tasks[0].results[7].effect:ci_low",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
-   "message": "p_value = 0.029 is on the cited page but not in the quote"
+   "message": "ci_low = -0.405 is on the cited page but not in the quote"
   }
  ]
 }
