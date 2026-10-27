@@ -61,7 +61,7 @@ def record_text(rec):
     lines = []
     study = rec.get("study") or {}
     lines.append(f"Study: n = {value_of(study.get('sample_size'))}; design {value_of(study.get('research_design'))} "
-                 f"({value_of(study.get('design_type'))}, {value_of(study.get('experimental_design'))})")
+                 f"({value_of(study.get('experimental_design'))})")
     for t in rec.get("tasks") or []:
         lines.append(f"\nTask {value_of(t.get('task_id'))}: {value_of(t.get('task_name'))} "
                      f"[{value_of(t.get('task_label'))}]")

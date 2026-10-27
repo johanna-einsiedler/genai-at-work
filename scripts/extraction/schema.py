@@ -196,7 +196,7 @@ the items alone. Return one JSON object with `study` and `tasks`, following the 
 def passage_system_prompt():
     return HEAD.replace("You read the full text of one paper", "You fill the record of one paper from the evidence items of a first reading") \
         .replace("The text was extracted from the PDF;\neach page starts with a line `=== PAGE n ===`, and n is the page number you cite. Read the\nwhole paper, tables and appendices included, before answering; the main results usually\nsit in tables, and the task instructions in an appendix.", "") \
-        + codebook_text() + PASSAGE_ANSWER + iwa_block()
+        + codebook_text() + PASSAGE_ANSWER
 
 
 def passage_prompt_hash():
@@ -289,7 +289,7 @@ def codebook_text():
 
 
 def system_prompt():
-    return HEAD + codebook_text() + ANSWER + iwa_block()
+    return HEAD + codebook_text() + ANSWER
 
 
 COMPLEXITY_HEAD = """# Task complexity scoring

@@ -34,28 +34,6 @@
       },
       "page": {
        "type": "integer"
-      }
-     },
-     "required": [
-      "value",
-      "quote",
-      "page"
-     ]
-    },
-    "design_type": {
-     "type": "object",
-     "properties": {
-      "value": {
-       "type": [
-        "string",
-        "null"
-       ]
-      },
-      "quote": {
-       "type": "string"
-      },
-      "page": {
-       "type": "integer"
       },
       "proposed": {
        "type": [
@@ -148,12 +126,12 @@
       "proposed"
      ]
     },
-    "period_start": {
+    "period_start_year": {
      "type": "object",
      "properties": {
       "value": {
        "type": [
-        "string",
+        "integer",
         "null"
        ]
       },
@@ -170,12 +148,18 @@
       "page"
      ]
     },
-    "period_end": {
+    "period_start_month": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "period_end_year": {
      "type": "object",
      "properties": {
       "value": {
        "type": [
-        "string",
+        "integer",
         "null"
        ]
       },
@@ -190,6 +174,12 @@
       "value",
       "quote",
       "page"
+     ]
+    },
+    "period_end_month": {
+     "type": [
+      "integer",
+      "null"
      ]
     },
     "sample_size": {
@@ -344,12 +334,13 @@
    "required": [
     "scale",
     "research_design",
-    "design_type",
     "experimental_design",
     "unit_of_analysis",
     "data_source",
-    "period_start",
-    "period_end",
+    "period_start_year",
+    "period_start_month",
+    "period_end_year",
+    "period_end_month",
     "sample_size",
     "preregistered",
     "incentivized",
@@ -420,12 +411,6 @@
        "quote",
        "page"
       ]
-     },
-     "iwa": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      }
      },
      "task_structure": {
       "type": "object",
@@ -1271,7 +1256,6 @@
      "task_name",
      "task_label",
      "soc_major_group",
-     "iwa",
      "task_structure",
      "task_embodiment",
      "knowledge_education",

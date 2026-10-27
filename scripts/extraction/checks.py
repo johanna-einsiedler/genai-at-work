@@ -228,7 +228,6 @@ CONTRAST_FOR = {"no_ai_concurrent": {"ai_vs_no_ai"}, "no_ai_prior": {"pre_vs_pos
 ROW_OWN_CONTRASTS = {"interaction", "association", "other", None}
 def structure(rec, iwa_ids=None):
     issues = []
-    iwa_ids = T.iwa_ids() if iwa_ids is None else iwa_ids
 
     def fail(path, code, msg):
         issues.append({"path": path, "code": code, "severity": "fail", "message": msg})
@@ -240,10 +239,14 @@ def structure(rec, iwa_ids=None):
     tasks = rec.get("tasks") or []
     if not any(t.get("results") for t in tasks):
         fail("tasks", "no_results", "no result row was extracted")
-    for f in ("period_start", "period_end"):
-        d = value_of(study.get(f))
-        if d is not None and not DATE_RE.match(normalize_date(d)):
-            warn(f"study.{f}", "bad_date", f"{f} {d!r} cannot be read as YYYY, YYYY-MM or YYYY-MM-DD")
+    for f in ("period_start_year", "period_end_year"):
+        y = _num(value_of(study.get(f)))
+        if y is not None and not 1990 <= y <= 2035:
+            warn(f"study.{f}", "bad_date", f"{f} {y!r} is not a year")
+    for f in ("period_start_month", "period_end_month"):
+        m = _num(value_of(study.get(f)))
+        if m is not None and not 1 <= m <= 12:
+            warn(f"study.{f}", "bad_date", f"{f} {m!r} is not a month (1-12)")
     sample_size = _num(value_of(study.get("sample_size")))
     task_ids = [value_of(t.get("task_id")) for t in tasks]
     if len(set(task_ids)) != len(task_ids):
@@ -278,12 +281,6 @@ def structure(rec, iwa_ids=None):
         if sample_size and sample_size > 0 and value_of(study.get("experimental_design")) == "across_person" \
                 and arms and all(n is not None for n in n_arms) and sum(n_arms) > sample_size * 1.02:
             fail(f"{at}.arms", "n_arm_exceeds_sample", f"sum of n_arm {sum(n_arms)} exceeds sample_size {sample_size}")
-        iwa = value_of(t.get("iwa")) or []
-        bad = [x for x in iwa if x not in iwa_ids]
-        if bad:
-            fail(f"{at}.iwa", "iwa_unknown", f"not O*NET IWA ids: {bad}")
-        if len(iwa) > 3:
-            warn(f"{at}.iwa", "iwa_too_many", f"{len(iwa)} IWAs, at most 3")
         by_arm = {value_of(a.get("arm_id")): a for a in arms}
         base_rows = {}
         mains = {}
@@ -410,11 +407,11 @@ def review_reasons(issues):
 # ------------------------------------------------------------------ selftest
 
 def _selftest():
-    rec = {"study": {"period_start": {"value": "spring 2023", "quote": "q", "page": 1},
+    rec = {"study": {"period_start_year": {"value": 2023, "quote": "q", "page": 1}, "period_start_month": 14,
                      "sample_size": {"value": 100, "quote": "100 participants", "page": 2},
                      "experimental_design": {"value": "across_person", "quote": "q", "page": 1},
                      "confidence": {"design": {"level": "low", "notes": "guess"}}},
-           "tasks": [{"task_id": "T1", "iwa": ["4.A.1.a.1.I01", "bogus"],
+           "tasks": [{"task_id": "T1",
                       "arms": [{"arm_id": "C", "is_baseline": True, "n_arm": {"value": 60, "quote": "60", "page": 1},
                                 "control_type": {"value": "no_ai_concurrent", "items": [], "proposed": None}},
                                {"arm_id": "T1", "is_baseline": False, "n_arm": {"value": 60, "quote": "60", "page": 1},
@@ -440,7 +437,7 @@ def _selftest():
     issues = numbers_in_quotes(rec) + structure(rec) + categories(rec) + confidence(rec)
     codes = sorted(i["code"] for i in issues)
     want = ["arm_unknown", "arm_sample_missing", "bad_date", "contrast_mismatch", "control_type_on_treatment", "duplicate_main",
-            "iwa_unknown", "low_confidence", "n_arm_exceeds_sample", "n_exceeds_arm", "n_obs_below_n", "no_baseline_row",
+            "low_confidence", "n_arm_exceeds_sample", "n_exceeds_arm", "n_obs_below_n", "no_baseline_row",
             "no_estimand_type", "number_not_in_quote", "other_without_term", "p_out_of_range", "sign_disagrees"]
     missing = [w for w in want if w not in codes]
     assert not missing, f"missing {missing}; got {codes}"

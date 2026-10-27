@@ -219,42 +219,44 @@ VARIABLES = [
     # ---- study: stage a, design
     V("scale", "study", "enum", "Scale", "the scale of the study, by the size of the human population studied",
       sheet="Scale", conf="design", required=True),
-    V("research_design", "study", "enum", "Research design", "the paper's identification strategy, in the "
-      "sheet's four classes; design_type gives the detail", sheet="Research design", conf="design",
-      required=True),
-    V("design_type", "study", "enum", "Design type", "the identification design of the paper's main "
-      "with-versus-without-AI comparison; when the paper's tasks differ in design, the main comparison's, "
-      "the others noted in task_notes",
+    V("research_design", "study", "enum", "Research design", "the setting and the identification design of the paper's "
+      "main with-versus-without-AI comparison; a paper whose tasks differ in design takes the main comparison's, the "
+      "others noted in task_notes",
       options=[
-          {"code": "randomized_between", "label": "randomized, between subjects",
-           "definition": "people (or teams, firms) randomly assigned to arms, each doing the task once"},
-          {"code": "randomized_within", "label": "randomized, within subjects",
-           "definition": "the same people do the task in several arms, in a randomized order or on randomized items"},
-          {"code": "pre_post_single_group", "label": "pre/post, one group",
+          {"code": "lab_rct", "label": "Lab RCT", "definition": "participants randomized in a laboratory or a controlled session"},
+          {"code": "online_rct", "label": "Online RCT", "definition": "participants recruited and randomized online: a survey platform, a web experiment"},
+          {"code": "field_rct", "label": "Field RCT", "definition": "randomization in a real workplace or market: workers, customers, firms"},
+          {"code": "pre_post_single_group", "label": "Pre/post, one group",
            "definition": "one group measured before and after getting the AI, no untreated comparison group"},
-          {"code": "staggered_rollout_did", "label": "staggered rollout / difference-in-differences",
+          {"code": "staggered_rollout_did", "label": "Staggered rollout / difference-in-differences",
            "definition": "units get the AI at different times and the comparison is treated versus not-yet-treated"},
-          {"code": "natural_experiment", "label": "natural experiment",
-           "definition": "access set by an event outside the study (a ban, an outage, a release date) and compared across it"},
-          {"code": "regression_discontinuity", "label": "regression discontinuity",
-           "definition": "access depends on a threshold and the comparison is made at it"},
-          {"code": "instrumental_variable", "label": "instrumental variable",
-           "definition": "use is instrumented by something that shifts it without affecting the outcome otherwise"},
-          {"code": "observational_comparison", "label": "observational comparison",
-           "definition": "users compared with non-users without an assignment mechanism, with or without controls"},
-          {"code": "none", "label": "none", "definition": "no with-versus-without-AI comparison in the paper"}],
-      conf="design", open_=True),
+          {"code": "natural_experiment", "label": "Natural experiment",
+           "definition": "access to the AI varies for reasons outside the study's control, and that variation is the comparison"},
+          {"code": "regression_discontinuity", "label": "Regression discontinuity", "definition": "access decided by a threshold on a running variable"},
+          {"code": "instrumental_variable", "label": "Instrumental variable",
+           "definition": "use of the AI instrumented by something that shifts access but not the outcome"},
+          {"code": "observational", "label": "Observational comparison",
+           "definition": "users compared with non-users, or before with after, without assignment or an instrument"},
+          {"code": "descriptive", "label": "Descriptive, no comparison", "definition": "a single arm described, no with-versus-without contrast"}],
+      conf="design", open_=True, required=True),
     V("experimental_design", "study", "enum", "Experimental design", "whether the same people did the work with "
-      "and without AI or different people did", sheet="experimental design",
+      "and without AI or different people did", options=[{"code": "within_person", "label": "Within person", "definition": "the same people do the task with and without the AI"},
+               {"code": "across_person", "label": "Across person", "definition": "different people in the arms"},
+               {"code": "not_applicable", "label": "Not applicable", "definition": "no with-versus-without contrast at the person level"}],
       extra=[("not_applicable", "not applicable", "no with-versus-without-AI comparison")],
       conf="design"),
     V("unit_of_analysis", "study", "enum", "Unit of analysis", "the unit the main estimates are computed on",
       sheet="Unit of analysis", conf="design", required=True, open_=True),
     V("data_source", "study", "multi", "Data source", "all that apply", sheet="Data Source", conf="design",
       open_=True),
-    V("period_start", "study", "string", "Data period start", "when the data begin, as precisely as the paper "
-      "states it: '2023', '2023-03' or '2023-03-15' (the year of the experiment for a lab study); null if not stated"),
-    V("period_end", "study", "string", "Data period end", "when the data end, in the same form; null if not stated"),
+    V("period_start_year", "study", "integer", "Data period start, year", "the year the data begin, as the paper states it",
+      conf="design"),
+    V("period_start_month", "study", "integer", "Data period start, month", "the month (1-12) the data begin, when the paper "
+      "gives it; null otherwise", ev="none"),
+    V("period_end_year", "study", "integer", "Data period end, year", "the year the data end, as the paper states it",
+      conf="design"),
+    V("period_end_month", "study", "integer", "Data period end, month", "the month (1-12) the data end, when the paper gives "
+      "it; null otherwise", ev="none"),
     V("sample_size", "study", "integer", "Sample size", "number of human subjects in the analytic sample across "
       "the paper's tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
       conf="design", required=True),
@@ -307,9 +309,6 @@ VARIABLES = [
     V("soc_major_group", "task", "enum", "SOC major group", "the occupation the task belongs to (the work, "
       "not the participants): a legal memo is Legal (23) whoever writes it; not_applicable when none fits",
       sheet="SOC major group (2 digit)", conf="task", derive_from=["task_name", "knowledge_education"]),
-    V("iwa", "task", "list", "O*NET work activities", "up to three Intermediate Work Activity ids from the "
-      "list given (4.A.2.b.2.I04 and the like), the activities the task consists of, most central first",
-      sheet="Intermediate Work Activities (IWA from O*NET)", ev="none", conf="task"),
     V("task_structure", "task", "enum", "Task structure", "closed when there is a verifiable right answer, "
       "open_ended when the output is quality-rated", sheet="Task structure", conf="task"),
     V("task_embodiment", "task", "enum", "Embodiment", "whether the task needs physical presence",
@@ -564,11 +563,11 @@ VARIABLES[_first_result:_first_result] = OUTCOME_VARS
 
 STAGES = [
     {"id": "design", "label": "Study design", "level": "study",
-     "fields": ["scale", "research_design", "design_type", "experimental_design",
-                "unit_of_analysis", "data_source", "period_start", "period_end", "sample_size", "preregistered",
-                "incentivized", "vendor_affiliated", "focus_topic", "focus_dimension"],
-     "help": "Code the paper as a whole from the items on how the study was set up: its scale; the research design "
-             "and the identification design of the main with-versus-without-AI comparison; whether the same people "
+     "fields": ["scale", "research_design", "experimental_design", "unit_of_analysis", "data_source",
+                "period_start_year", "period_start_month", "period_end_year", "period_end_month", "sample_size",
+                "preregistered", "incentivized", "vendor_affiliated", "focus_topic", "focus_dimension"],
+     "help": "Code the paper as a whole from the items on how the study was set up: its scale; the research design, "
+             "the setting and identification design of the main with-versus-without-AI comparison; whether the same people "
              "worked with and without the AI or different people did; the unit the estimates are computed on; the "
              "data sources; when the data begin and end, as precisely as stated; the number of human subjects in the "
              "analytic sample; whether the study was preregistered and whether pay or grades depended on performance; "
@@ -579,35 +578,39 @@ STAGES = [
     {"id": "define", "label": "Define the units", "level": "task",
      "fields": ["task_id", "task_name"],
      "children": [{"level": "arm", "fields": ["arm_id", "arm_label", "is_baseline", "compared_with", "arm_description", "ai_model", "ai_role"]},
-                  {"level": "outcome", "fields": ["outcome_id", "outcome_name", "how_measured"]}],
-     "auto_id": [{"field": "task_id", "next": "T{n}"}, {"field": "arm_id", "first": "C", "next": "T{n}"},
+                  {"level": "outcome", "fields": ["outcome_id", "outcome_name", "how_measured", "outcome_unit", "outcome_direction",
+                                                  "outcome_type", "outcome_finding", "outcome_measured_on"]}],
+     "auto_id": [{"field": "task_id", "next": "T{n}"},
+                 {"field": "arm_id", "first": "C", "next": "T{n}", "first_values": {"arm_label": "control", "is_baseline": True}},
                  {"field": "outcome_id", "next": "O{n}"}],
+     "link": [{"child": "arm", "field": "compared_with", "value": "arm_id", "label": "arm_label", "when": "is_baseline",
+               "skip_when": "is_baseline"}],
      "help": "Name what the paper did, from the evidence, and nothing more yet. One task per distinct piece of work "
              "done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to "
              "one sample are two tasks; one piece of work scored on several measures is one task; a pre-treatment "
              "round, a later round or a follow-up survey is an occasion of the same task, not a task). Under each "
              "task its arms — the reference arm first (is_baseline), the arm the others are compared with, then one "
              "arm per AI condition in the paper's order — each with a label, what it got, and the AI model and its "
-             "role; and its outcomes — every measure the paper reports for the task with a contrast between arms, "
-             "work performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market "
-             "outcomes — each named as the paper names it, with how it was measured. The next stage labels them."},
+             "role; a task with several reference arms names on each treatment arm the one it is compared with; and "
+             "its outcomes — every measure the paper reports for the task with a contrast between arms, work "
+             "performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market outcomes "
+             "— each named as the paper names it, with how it was measured, its unit, which side is better and its "
+             "classes. The next stage labels the task and the arms."},
     {"id": "label", "label": "Label the units", "level": "task",
-     "fields": ["task_label", "soc_major_group", "iwa", "task_structure", "task_embodiment",
+     "fields": ["task_label", "soc_major_group", "task_structure", "task_embodiment",
                 "k_score", "g_score", "i_score", "r_score", "task_notes"],
      "children": [{"level": "arm", "fields": ["control_type", "sample_population", "sample_population_type", "sample_expertise",
-                                              "sample_representativeness", "countries", "n_arm", "is_agentic", "ai_measure", "arm_notes"]},
-                  {"level": "outcome", "fields": ["outcome_unit", "outcome_direction", "outcome_type", "outcome_finding", "outcome_measured_on"]}],
+                                              "sample_representativeness", "countries", "n_arm", "is_agentic", "ai_measure", "arm_notes"]}],
      "copy_from_sibling": {"child": "arm", "when": "is_baseline",
                            "fields": ["sample_population", "sample_population_type", "sample_expertise",
                                       "sample_representativeness", "countries"]},
-     "help": "Classify the units you defined. The task: its category, occupation and work activities, structure and "
+     "help": "Classify the task and its arms. The task: its category, occupation, structure and "
              "embodiment, and the four complexity scores from the rubric, marking in the paper the sentences the "
              "scores rest on. Each arm: what the reference arm is (control_type, on the reference arm only), who its "
              "people are, their population type, expertise and representativeness, their countries and how many did "
              "the task in this arm (in a randomized split these are the same for every arm: copy them from the "
              "reference arm; in a comparison across populations each arm describes its own), whether the AI was "
-             "agentic and how AI enters the study for the arm. Each outcome: its unit, which side is better, and its "
-             "classes."},
+             "agentic and how AI enters the study for the arm."},
     {"id": "match", "label": "Match", "level": "study", "fields": ["model_estimands"],
      "match": {"table": "model_estimands",
                "columns": {"coder_task": {"from": "task", "value": "task_id", "label": "task_name"},
@@ -627,6 +630,7 @@ STAGES = [
                               "ci_low", "ci_high", "p_value", "p_reported", "estimated", "is_main", "source", "estimate", "result_notes"]}],
      "accept_rows": {"from": "model_estimates", "child": "result", "id_column": "estimate_id", "id_field": "estimate",
                      "verdict_column": "verdict", "accepted": "accepted", "task_column": "task", "group_by": "estimand_id",
+                     "skip_fields": ["measure", "measure_unit", "outcome_class", "finding_type", "direction", "measured_on"],
                      "lookup": [{"table": "model_estimands", "key_column": "estimand_id", "take_column": "coder_outcome", "into_field": "outcome"},
                                 {"table": "model_estimands", "key_column": "estimand_id", "take_column": "coder_task", "into_field": "$entry"}]},
      "help": "The model's estimates, grouped under their estimand and the unit of yours it was matched to, one per "
@@ -685,8 +689,11 @@ def check_stages():
         allf = set(st["fields"]) | {f for fs in kids.values() for f in fs}
         aids = st.get("auto_id") or []
         for aid in (aids if isinstance(aids, list) else [aids]):
-            if aid["field"] not in allf or "{n}" not in aid["next"]:
-                bad.append(f"stage {st['id']}: auto_id must name a field of the stage and a pattern with {{n}}")
+            if aid["field"] not in allf or "{n}" not in aid["next"] or any(k not in allf for k in aid.get("first_values") or {}):
+                bad.append(f"stage {st['id']}: auto_id must name a field of the stage, a pattern with {{n}}, and first_values of the stage")
+        for lk in st.get("link") or []:
+            if lk["child"] not in kids or any((lk["child"], lk[k]) not in names for k in ("field", "value", "label", "when", "skip_when") if lk.get(k)):
+                bad.append(f"stage {st['id']}: link must name a child level of the stage and fields of it")
         ar = st.get("accept_rows")
         if ar and (ar["child"] not in kids or ar["from"] not in st["fields"]):
             bad.append(f"stage {st['id']}: accept_rows must name a table of the stage and a child level it shows")
@@ -732,7 +739,12 @@ def _effective_options(v, base, amendments):
              "definition": a.get("definition") or "", "notes": a.get("notes") or "", "since": a.get("batch") or "?"}
         i = next((k for k, x in enumerate(opts) if x["code"] == "other"), len(opts))
         opts.insert(i, o)                     # new categories sit before `other`
-    # `other` last
+    # one entry per code (an `extra` the explicit options already carry), `other` last
+    seen, uniq = set(), []
+    for o in opts:
+        if o["code"] not in seen:
+            seen.add(o["code"]); uniq.append(o)
+    opts = uniq
     opts.sort(key=lambda o: o["code"] == "other")
     return opts
 

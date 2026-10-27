@@ -55,7 +55,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 13         # bumped with every change of the taxonomy schema or the preset
+PRESET_VERSION = 14         # bumped with every change of the taxonomy schema or the preset
 
 
 def _field(v):
@@ -66,7 +66,8 @@ def _field(v):
         opts = v["options"]
         if v["open"]:
             opts = [o for o in opts if o["code"] != "other"]       # the free term typed by the coder IS the other ("Other…")
-        f["options"] = [{"value": o["code"], "label": o["label"], **({"help": " ".join(o["definition"].split())} if o.get("definition") else {})}
+        nice = lambda o: o["label"] if o["label"] != o["code"] else o["code"].replace("_", " ").capitalize()   # a code shown as words
+        f["options"] = [{"value": o["code"], "label": nice(o), **({"help": " ".join(o["definition"].split())} if o.get("definition") else {})}
                         for o in opts]                                  # the definition shows as a tooltip
         if v["open"]:
             f["allow_other"] = True
@@ -77,7 +78,8 @@ def _field(v):
                  **{k: c[k] for k in ("help", "verbatim", "required") if c.get(k)}}
             opts = T.option_rows(c["options_from"], "result") if c.get("options_from") else c.get("options")
             if opts:                                                    # a column's codes, with their definitions as tooltips
-                d["options"] = [{"value": o["code"], "label": o["label"], **({"help": " ".join(o["definition"].split())} if o.get("definition") else {})}
+                d["options"] = [{"value": o["code"], "label": o["label"] if o["label"] != o["code"] else o["code"].replace("_", " ").capitalize(),
+                                 **({"help": " ".join(o["definition"].split())} if o.get("definition") else {})}
                                 if isinstance(o, dict) else o for o in opts]
             cols.append(d)
         f["columns"] = cols
@@ -122,6 +124,8 @@ def review_stages():
             cs = dict(st["copy_from_sibling"]); cs["child"] = CHILD_OF[cs["child"]]; d["copy_from_sibling"] = cs
         if st.get("accept_rows"):
             ar = json.loads(json.dumps(st["accept_rows"])); ar["child"] = CHILD_OF[ar["child"]]; d["accept_rows"] = ar
+        if st.get("link"):
+            d["link"] = [dict(lk, child=CHILD_OF[lk["child"]]) for lk in st["link"]]
         if st.get("match"):
             mt = json.loads(json.dumps(st["match"]))
             for col in mt["columns"].values():
@@ -421,8 +425,6 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
         if v["filled"] == "model":
             cell = study.get(v["field"])
             meta[v["field"]] = _other(cell, v)
-            if v["field"] in ("period_start", "period_end"):
-                meta[v["field"]] = normalize_date(meta[v["field"]])
             if v["ev"] == "value":
                 ev_cell(cell, f"paper_metadata.{v['field']}")
         elif v["filled"] == "code":

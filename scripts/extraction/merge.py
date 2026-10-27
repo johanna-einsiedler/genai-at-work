@@ -358,8 +358,6 @@ def main() -> int:
         n_mapped += apply_mapping(rec, mapping)
         e = pool.get(rid) or {}
         rec["study"]["peer_reviewed"] = peer_reviewed(e)
-        for f in ("period_start", "period_end"):
-            rec["study"][f] = C.normalize_date(rec["study"].get(f))
         add_effect_sizes(rec)
         issues = C.structure(rec) + C.categories(rec) + relabel_issues
         s = load_summary(rid) or {}
@@ -393,7 +391,7 @@ def main() -> int:
                 result_rows.append({"record_id": rid, "task_id": tid, "estimand": "|".join(str(x) for x in ekey(r)),
                                     **{k: v for k, v in r.items() if k not in HIDDEN}, **runs_cols(r), "proposed": r.get("_proposed"),
                                     "task_label": t.get("task_label"), "soc_major_group": t.get("soc_major_group"),
-                                    "design_type": st.get("design_type"), "experimental_design": st.get("experimental_design"),
+                                    "research_design": st.get("research_design"), "experimental_design": st.get("experimental_design"),
                                     "complex_model": c.get("complex"),
                                     "ai_role": arm.get("ai_role"), "ai_model": arm.get("ai_model"), "control_type": vs.get("control_type"),
                                     "sample_expertise": arm.get("sample_expertise"), "sample_population_type": arm.get("sample_population_type")})

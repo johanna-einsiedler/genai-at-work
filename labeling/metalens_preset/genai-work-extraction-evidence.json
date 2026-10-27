@@ -1,11 +1,11 @@
 {
   "format": 2,
   "id": "genai-work-extraction-evidence",
-  "version": 13,
+  "version": 14,
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments) — staged review",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema da49a0c48e; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 45645eefdf; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -47,82 +47,57 @@
         "name": "research_design",
         "type": "enum",
         "label": "Research design",
-        "help": "the paper's identification strategy, in the sheet's four classes; design_type gives the detail",
+        "help": "the setting and the identification design of the paper's main with-versus-without-AI comparison; a paper whose tasks differ in design takes the main comparison's, the others noted in task_notes",
         "options": [
           {
             "value": "lab_rct",
-            "label": "lab_rct",
-            "help": "Randomized controlled trial in a artificial lab environment."
+            "label": "Lab RCT",
+            "help": "participants randomized in a laboratory or a controlled session"
+          },
+          {
+            "value": "online_rct",
+            "label": "Online RCT",
+            "help": "participants recruited and randomized online: a survey platform, a web experiment"
           },
           {
             "value": "field_rct",
-            "label": "field_rct",
-            "help": "Randomized controlled trial in real-world setting."
-          },
-          {
-            "value": "quasi_exp",
-            "label": "quasi_exp",
-            "help": "IV design, diff-in-diff, regression discontinuity"
-          },
-          {
-            "value": "observational",
-            "label": "observational",
-            "help": "Correlational analysis without causal claims"
-          }
-        ],
-        "evidence": "value",
-        "confidence": "design"
-      },
-      {
-        "name": "design_type",
-        "type": "enum",
-        "label": "Design type",
-        "help": "the identification design of the paper's main with-versus-without-AI comparison; when the paper's tasks differ in design, the main comparison's, the others noted in task_notes",
-        "options": [
-          {
-            "value": "randomized_between",
-            "label": "randomized, between subjects",
-            "help": "people (or teams, firms) randomly assigned to arms, each doing the task once"
-          },
-          {
-            "value": "randomized_within",
-            "label": "randomized, within subjects",
-            "help": "the same people do the task in several arms, in a randomized order or on randomized items"
+            "label": "Field RCT",
+            "help": "randomization in a real workplace or market: workers, customers, firms"
           },
           {
             "value": "pre_post_single_group",
-            "label": "pre/post, one group",
+            "label": "Pre/post, one group",
             "help": "one group measured before and after getting the AI, no untreated comparison group"
           },
           {
             "value": "staggered_rollout_did",
-            "label": "staggered rollout / difference-in-differences",
+            "label": "Staggered rollout / difference-in-differences",
             "help": "units get the AI at different times and the comparison is treated versus not-yet-treated"
           },
           {
             "value": "natural_experiment",
-            "label": "natural experiment",
-            "help": "access set by an event outside the study (a ban, an outage, a release date) and compared across it"
+            "label": "Natural experiment",
+            "help": "access to the AI varies for reasons outside the study's control, and that variation is the comparison"
           },
           {
             "value": "regression_discontinuity",
-            "label": "regression discontinuity",
-            "help": "access depends on a threshold and the comparison is made at it"
+            "label": "Regression discontinuity",
+            "help": "access decided by a threshold on a running variable"
           },
           {
             "value": "instrumental_variable",
-            "label": "instrumental variable",
-            "help": "use is instrumented by something that shifts it without affecting the outcome otherwise"
+            "label": "Instrumental variable",
+            "help": "use of the AI instrumented by something that shifts access but not the outcome"
           },
           {
-            "value": "observational_comparison",
-            "label": "observational comparison",
-            "help": "users compared with non-users without an assignment mechanism, with or without controls"
+            "value": "observational",
+            "label": "Observational comparison",
+            "help": "users compared with non-users, or before with after, without assignment or an instrument"
           },
           {
-            "value": "none",
-            "label": "none",
-            "help": "no with-versus-without-AI comparison in the paper"
+            "value": "descriptive",
+            "label": "Descriptive, no comparison",
+            "help": "a single arm described, no with-versus-without contrast"
           }
         ],
         "allow_other": true,
@@ -137,18 +112,18 @@
         "options": [
           {
             "value": "within_person",
-            "label": "within person",
-            "help": "one person gets to do the same task with and without AI"
+            "label": "Within person",
+            "help": "the same people do the task with and without the AI"
           },
           {
             "value": "across_person",
-            "label": "across person",
-            "help": "two different samples one gets AI one doesn't"
+            "label": "Across person",
+            "help": "different people in the arms"
           },
           {
             "value": "not_applicable",
-            "label": "not applicable",
-            "help": "no with-versus-without-AI comparison"
+            "label": "Not applicable",
+            "help": "no with-versus-without contrast at the person level"
           }
         ],
         "evidence": "value",
@@ -162,19 +137,19 @@
         "options": [
           {
             "value": "individual",
-            "label": "individual"
+            "label": "Individual"
           },
           {
             "value": "team",
-            "label": "team"
+            "label": "Team"
           },
           {
             "value": "firm",
-            "label": "firm"
+            "label": "Firm"
           },
           {
             "value": "occupation",
-            "label": "occupation"
+            "label": "Occupation"
           },
           {
             "value": "region_or_country",
@@ -243,18 +218,34 @@
         "confidence": "design"
       },
       {
-        "name": "period_start",
-        "type": "string",
-        "label": "Data period start",
-        "help": "when the data begin, as precisely as the paper states it: '2023', '2023-03' or '2023-03-15' (the year of the experiment for a lab study); null if not stated",
-        "evidence": "value"
+        "name": "period_start_year",
+        "type": "integer",
+        "label": "Data period start, year",
+        "help": "the year the data begin, as the paper states it",
+        "evidence": "value",
+        "confidence": "design"
       },
       {
-        "name": "period_end",
-        "type": "string",
-        "label": "Data period end",
-        "help": "when the data end, in the same form; null if not stated",
-        "evidence": "value"
+        "name": "period_start_month",
+        "type": "integer",
+        "label": "Data period start, month",
+        "help": "the month (1-12) the data begin, when the paper gives it; null otherwise",
+        "evidence": "none"
+      },
+      {
+        "name": "period_end_year",
+        "type": "integer",
+        "label": "Data period end, year",
+        "help": "the year the data end, as the paper states it",
+        "evidence": "value",
+        "confidence": "design"
+      },
+      {
+        "name": "period_end_month",
+        "type": "integer",
+        "label": "Data period end, month",
+        "help": "the month (1-12) the data end, when the paper gives it; null otherwise",
+        "evidence": "none"
       },
       {
         "name": "sample_size",
@@ -272,11 +263,11 @@
         "options": [
           {
             "value": "yes",
-            "label": "yes"
+            "label": "Yes"
           },
           {
             "value": "no",
-            "label": "no"
+            "label": "No"
           },
           {
             "value": "not_stated",
@@ -295,11 +286,11 @@
         "options": [
           {
             "value": "yes",
-            "label": "yes"
+            "label": "Yes"
           },
           {
             "value": "no",
-            "label": "no"
+            "label": "No"
           },
           {
             "value": "not_stated",
@@ -318,11 +309,11 @@
         "options": [
           {
             "value": "yes",
-            "label": "yes"
+            "label": "Yes"
           },
           {
             "value": "no",
-            "label": "no"
+            "label": "No"
           },
           {
             "value": "not_stated",
@@ -340,22 +331,22 @@
         "options": [
           {
             "value": "inequality",
-            "label": "inequality",
+            "label": "Inequality",
             "help": "Findings are about inequality effects of AI."
           },
           {
             "value": "productivity",
-            "label": "productivity",
+            "label": "Productivity",
             "help": "Findings are about productivity effects of AI."
           },
           {
             "value": "substitute_complement",
-            "label": "substitute_complement",
+            "label": "Substitute complement",
             "help": "Findings relate to the substitutions of humans by AI and/or to AI and humans complementing each other."
           },
           {
             "value": "entry_level",
-            "label": "entry_level",
+            "label": "Entry level",
             "help": "Findings speak to the debate on AI affecting entry-level jobs."
           }
         ],
@@ -370,12 +361,12 @@
         "options": [
           {
             "value": "demand",
-            "label": "demand",
+            "label": "Demand",
             "help": "employer perspective"
           },
           {
             "value": "supply",
-            "label": "supply",
+            "label": "Supply",
             "help": "worker perspective"
           }
         ],
@@ -389,11 +380,11 @@
         "options": [
           {
             "value": "yes",
-            "label": "yes"
+            "label": "Yes"
           },
           {
             "value": "no",
-            "label": "no"
+            "label": "No"
           },
           {
             "value": "predatory_journal",
@@ -463,7 +454,7 @@
             "options": [
               {
                 "value": "matched",
-                "label": "matched",
+                "label": "Matched",
                 "help": "one of your outcomes: give its id in coder_outcome"
               },
               {
@@ -478,7 +469,7 @@
               },
               {
                 "value": "unsure",
-                "label": "unsure",
+                "label": "Unsure",
                 "help": "say why in the note"
               }
             ]
@@ -537,17 +528,17 @@
             "options": [
               {
                 "value": "main",
-                "label": "main",
+                "label": "Main",
                 "help": "the estimate the authors lead with for this estimand"
               },
               {
                 "value": "supporting",
-                "label": "supporting",
+                "label": "Supporting",
                 "help": "another specification presented alongside"
               },
               {
                 "value": "robustness",
-                "label": "robustness",
+                "label": "Robustness",
                 "help": "a check: appendix, alternative estimator, restriction"
               },
               {
@@ -557,7 +548,7 @@
               },
               {
                 "value": "orphan",
-                "label": "orphan",
+                "label": "Orphan",
                 "help": "a number in an exhibit the model could not place"
               }
             ]
@@ -681,17 +672,17 @@
             "options": [
               {
                 "value": "accepted",
-                "label": "accepted",
+                "label": "Accepted",
                 "help": "checked against the PDF and taken as a result row (＋ row)"
               },
               {
                 "value": "wrong",
-                "label": "wrong",
+                "label": "Wrong",
                 "help": "a number or its mapping is wrong: say what in the note"
               },
               {
                 "value": "duplicate",
-                "label": "duplicate",
+                "label": "Duplicate",
                 "help": "the same estimate as another row"
               },
               {
@@ -701,7 +692,7 @@
               },
               {
                 "value": "unsure",
-                "label": "unsure",
+                "label": "Unsure",
                 "help": "say why in the note"
               }
             ]
@@ -1023,14 +1014,6 @@
         "confidence": "task"
       },
       {
-        "name": "iwa",
-        "type": "list",
-        "label": "O*NET work activities",
-        "help": "up to three Intermediate Work Activity ids from the list given (4.A.2.b.2.I04 and the like), the activities the task consists of, most central first",
-        "evidence": "none",
-        "confidence": "task"
-      },
-      {
         "name": "task_structure",
         "type": "enum",
         "label": "Task structure",
@@ -1230,7 +1213,7 @@
               },
               {
                 "value": "none",
-                "label": "none",
+                "label": "None",
                 "help": "no comparison: a single arm, descriptive"
               }
             ],
@@ -1254,7 +1237,7 @@
             "options": [
               {
                 "value": "students",
-                "label": "students",
+                "label": "Students",
                 "help": "university or school students"
               },
               {
@@ -1418,7 +1401,7 @@
               },
               {
                 "value": "none",
-                "label": "none",
+                "label": "None",
                 "help": "the arm did not use AI (a no-AI reference arm)"
               }
             ],
@@ -1442,12 +1425,12 @@
             "options": [
               {
                 "value": "exposure",
-                "label": "exposure",
+                "label": "Exposure",
                 "help": "exposure index like Eloundu et al."
               },
               {
                 "value": "adoption",
-                "label": "adoption"
+                "label": "Adoption"
               },
               {
                 "value": "observed_usage",
@@ -1508,15 +1491,15 @@
             "options": [
               {
                 "value": "up",
-                "label": "up"
+                "label": "Up"
               },
               {
                 "value": "down",
-                "label": "down"
+                "label": "Down"
               },
               {
                 "value": "neutral",
-                "label": "neutral"
+                "label": "Neutral"
               }
             ],
             "evidence": "none"
@@ -1534,7 +1517,7 @@
               },
               {
                 "value": "behaviour",
-                "label": "behaviour",
+                "label": "Behaviour",
                 "help": "what people did, observed: use or adoption of the AI, reliance on or acceptance of its suggestions, take-up of the assigned condition, time allocation across tasks, effort, help-seeking, collaboration"
               },
               {
@@ -1544,7 +1527,7 @@
               },
               {
                 "value": "learning",
-                "label": "learning",
+                "label": "Learning",
                 "help": "skill or knowledge measured afterwards without the AI: post-tests, retention tests, unaided performance after working with the tool"
               },
               {
@@ -1590,17 +1573,17 @@
               },
               {
                 "value": "skill_split",
-                "label": "skill_split",
+                "label": "Skill split",
                 "help": "Lower- vs higher-skill effect"
               },
               {
                 "value": "task_shift",
-                "label": "task_shift",
+                "label": "Task shift",
                 "help": "Change in share/volume of a kind of work"
               },
               {
                 "value": "output_diversity",
-                "label": "output_diversity",
+                "label": "Output diversity",
                 "help": "Collective output diversity across people or items"
               },
               {
@@ -1696,7 +1679,7 @@
               },
               {
                 "value": "behaviour",
-                "label": "behaviour",
+                "label": "Behaviour",
                 "help": "what people did, observed: use or adoption of the AI, reliance on or acceptance of its suggestions, take-up of the assigned condition, time allocation across tasks, effort, help-seeking, collaboration"
               },
               {
@@ -1706,7 +1689,7 @@
               },
               {
                 "value": "learning",
-                "label": "learning",
+                "label": "Learning",
                 "help": "skill or knowledge measured afterwards without the AI: post-tests, retention tests, unaided performance after working with the tool"
               },
               {
@@ -1753,17 +1736,17 @@
               },
               {
                 "value": "skill_split",
-                "label": "skill_split",
+                "label": "Skill split",
                 "help": "Lower- vs higher-skill effect"
               },
               {
                 "value": "task_shift",
-                "label": "task_shift",
+                "label": "Task shift",
                 "help": "Change in share/volume of a kind of work"
               },
               {
                 "value": "output_diversity",
-                "label": "output_diversity",
+                "label": "Output diversity",
                 "help": "Collective output diversity across people or items"
               },
               {
@@ -1794,15 +1777,15 @@
             "options": [
               {
                 "value": "up",
-                "label": "up"
+                "label": "Up"
               },
               {
                 "value": "down",
-                "label": "down"
+                "label": "Down"
               },
               {
                 "value": "neutral",
-                "label": "neutral"
+                "label": "Neutral"
               }
             ],
             "evidence": "none"
@@ -1835,7 +1818,7 @@
               },
               {
                 "value": "dose",
-                "label": "dose",
+                "label": "Dose",
                 "help": "more versus less use or access to the same AI"
               },
               {
@@ -1850,12 +1833,12 @@
               },
               {
                 "value": "interaction",
-                "label": "interaction",
+                "label": "Interaction",
                 "help": "the difference between two subgroups' AI effects"
               },
               {
                 "value": "association",
-                "label": "association",
+                "label": "Association",
                 "help": "users against non-users without assignment"
               }
             ],
@@ -1939,27 +1922,27 @@
             "options": [
               {
                 "value": "mean",
-                "label": "mean"
+                "label": "Mean"
               },
               {
                 "value": "median",
-                "label": "median"
+                "label": "Median"
               },
               {
                 "value": "proportion",
-                "label": "proportion"
+                "label": "Proportion"
               },
               {
                 "value": "count",
-                "label": "count"
+                "label": "Count"
               },
               {
                 "value": "rate",
-                "label": "rate"
+                "label": "Rate"
               },
               {
                 "value": "other",
-                "label": "other"
+                "label": "Other"
               }
             ],
             "evidence": "row"
@@ -2031,7 +2014,7 @@
               },
               {
                 "value": "ratio",
-                "label": "ratio"
+                "label": "Ratio"
               },
               {
                 "value": "standardized_difference",
@@ -2047,15 +2030,15 @@
               },
               {
                 "value": "elasticity",
-                "label": "elasticity"
+                "label": "Elasticity"
               },
               {
                 "value": "interaction",
-                "label": "interaction"
+                "label": "Interaction"
               },
               {
                 "value": "simulated",
-                "label": "simulated"
+                "label": "Simulated"
               }
             ],
             "allow_other": true,
@@ -2220,7 +2203,6 @@
           "task_name",
           "task_label",
           "soc_major_group",
-          "iwa",
           "task_structure",
           "task_embodiment",
           "task_notes"
@@ -2259,12 +2241,13 @@
           "paper_fields": [
             "scale",
             "research_design",
-            "design_type",
             "experimental_design",
             "unit_of_analysis",
             "data_source",
-            "period_start",
-            "period_end",
+            "period_start_year",
+            "period_start_month",
+            "period_end_year",
+            "period_end_month",
             "sample_size",
             "preregistered",
             "incentivized",
@@ -2298,7 +2281,12 @@
               "fields": [
                 "outcome_id",
                 "outcome_name",
-                "how_measured"
+                "how_measured",
+                "outcome_unit",
+                "outcome_direction",
+                "outcome_type",
+                "outcome_finding",
+                "outcome_measured_on"
               ]
             }
           ],
@@ -2310,11 +2298,25 @@
             {
               "field": "arm_id",
               "first": "C",
-              "next": "T{n}"
+              "next": "T{n}",
+              "first_values": {
+                "arm_label": "control",
+                "is_baseline": true
+              }
             },
             {
               "field": "outcome_id",
               "next": "O{n}"
+            }
+          ],
+          "link": [
+            {
+              "child": "arms",
+              "field": "compared_with",
+              "value": "arm_id",
+              "label": "arm_label",
+              "when": "is_baseline",
+              "skip_when": "is_baseline"
             }
           ]
         },
@@ -2324,7 +2326,6 @@
           "fields": [
             "task_label",
             "soc_major_group",
-            "iwa",
             "task_structure",
             "task_embodiment",
             "k_score",
@@ -2347,16 +2348,6 @@
                 "is_agentic",
                 "ai_measure",
                 "arm_notes"
-              ]
-            },
-            {
-              "key": "outcomes",
-              "fields": [
-                "outcome_unit",
-                "outcome_direction",
-                "outcome_type",
-                "outcome_finding",
-                "outcome_measured_on"
               ]
             }
           ],
@@ -2455,6 +2446,14 @@
             "accepted": "accepted",
             "task_column": "task",
             "group_by": "estimand_id",
+            "skip_fields": [
+              "measure",
+              "measure_unit",
+              "outcome_class",
+              "finding_type",
+              "direction",
+              "measured_on"
+            ],
             "lookup": [
               {
                 "table": "model_estimands",

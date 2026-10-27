@@ -32,20 +32,22 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
 
 ## Study design
 
-- **`research_design`** is the sheet's coarse class (lab RCT, field RCT, quasi-experiment,
-  observational); **`design_type`** is the identification design of the paper's main
-  with-versus-without-AI comparison, and **`experimental_design`** says whether the same
-  people (`within_person`) or different people (`across_person`) did the work with and
-  without AI. All three are coded once per paper. A paper whose tasks differ in design
+- **`research_design`** is the setting and the identification design of the paper's main
+  with-versus-without-AI comparison in one field (lab, online or field RCT; pre/post with one
+  group; staggered rollout; natural experiment; regression discontinuity; instrumental
+  variable; observational comparison; descriptive), and **`experimental_design`** says whether
+  the same people (`within_person`) or different people (`across_person`) did the work with
+  and without AI. Both are coded once per paper. A paper whose tasks differ in design
   takes the design of its main comparison; the other designs are noted in the tasks'
   `task_notes`, and their result rows carry their own `contrast_type` and `estimand_type`.
 - **`unit_of_analysis`** is the unit the main estimates are computed on, usually the
   individual in an experiment.
 - **`sample_size`** is the number of human subjects in the analytic sample across the
   paper's tasks; `n_arm` and `n` give the arm- and row-level counts.
-- **`period_start`** and **`period_end`** are when the data begin and end, as precisely as
-  the paper states it: a year, a year and month, or a full date (`2023`, `2023-03`,
-  `2023-03-15`); the time of the experiment for a lab study.
+- **`period_start_year`**, **`period_start_month`**, **`period_end_year`** and
+  **`period_end_month`** are when the data begin and end, as precisely as the paper states
+  it: the year always, the month (1-12) when the paper gives it; the time of the experiment
+  for a lab study.
 - **`data_source`**: experimental_data = outcomes measured in the study's own experiment;
   job_postings = vacancy or posting data; worker_household_survey = a survey of workers or
   households; firm_survey = a survey of firms; public_admin_data = registers and statistics
@@ -82,9 +84,6 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
   occupation: students drafting a legal memo give Legal (23); crowdworkers writing marketing
   copy give Arts, Design, Entertainment, Sports, and Media (27); a laboratory task with no
   occupation (abstract puzzles, word games) gives `not_applicable`.
-- **`iwa`** lists up to three O*NET intermediate work activities, most central first, chosen
-  from the list given; an id outside the list is rejected in code. Choose from the activity
-  the output demands, as for the task label.
 - **The four complexity fields** (model only; not shown to coders) describe; they never
   score. Write what a person had to know, how a solver would find the route, how the parts
   of the work hang together and what feedback came during the work, and what had to be
@@ -101,7 +100,7 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
   there is one. **`control_type`** says what the reference arm is, and is set on the
   reference arm only:
   - `no_ai_concurrent`: a concurrent group or condition doing the task without the AI,
-    drawn from the same pool, randomized or assigned (`design_type` says which). In a
+    drawn from the same pool, randomized or assigned (`research_design` says which). In a
     within-person design it is the no-AI condition of the same people.
   - `no_ai_prior`: the same people or units before access: a pre-period, an own baseline,
     the not-yet-treated state of a staggered rollout.

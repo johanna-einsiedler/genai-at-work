@@ -481,7 +481,7 @@ asks for.
 def design_prompt():
     head = S.HEAD.replace("and you fill its record: the study variables, the tasks the\nparticipants performed, the arms of each task (the reference arm included) and one result\nrow per arm, outcome measure, subgroup and horizon.",
                           "and you fill the study, task and arm variables of its record — pass d of a split extraction;\nthe result rows are mapped from the paper's exhibits in another pass.")
-    return head + S.codebook_text() + DESIGN_ANSWER + S.iwa_block()
+    return head + S.codebook_text() + DESIGN_ANSWER
 
 
 # ------------------------------------------------------------------ the prompt version

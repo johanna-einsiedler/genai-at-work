@@ -96,7 +96,7 @@ them; `▤ Fields` shows the generic cards instead):
   between arms, as the paper names it, with how it was measured); the ids C, T1 … and O1 …
   are allotted;
 - **c. Label the units** — the same cards again with their classifications: the task's label,
-  occupation, work activities, structure, embodiment and the four complexity scores from
+  occupation, structure, embodiment and the four complexity scores from
   `complexity_rubric.md` (mark the sentences in the PDF; the model's own descriptions are
   not shown); each arm's control type, sample fields, countries and size, whether agentic
   and how AI enters ("same as reference" copies the sample fields from the reference arm);

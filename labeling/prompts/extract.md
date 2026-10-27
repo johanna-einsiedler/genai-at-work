@@ -1,4 +1,4 @@
-<!-- extraction prompt; hash 5c11a19af5; taxonomy schema da49a0c48e; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 1f96847d03; taxonomy schema 45645eefdf; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -26,29 +26,27 @@ The record is built in six stages, in the order a paper is read. Each stage name
 
 ### a. Study design (study)
 
-Code the paper as a whole from the items on how the study was set up: its scale; the research design and the identification design of the main with-versus-without-AI comparison; whether the same people worked with and without the AI or different people did; the unit the estimates are computed on; the data sources; when the data begin and end, as precisely as stated; the number of human subjects in the analytic sample; whether the study was preregistered and whether pay or grades depended on performance; and, from the title page, whether an author is affiliated with, or the study funded by, the provider of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the others noted in task_notes. Then code what the findings speak to: the focus topics and the perspective they take (demand, supply).
+Code the paper as a whole from the items on how the study was set up: its scale; the research design, the setting and identification design of the main with-versus-without-AI comparison; whether the same people worked with and without the AI or different people did; the unit the estimates are computed on; the data sources; when the data begin and end, as precisely as stated; the number of human subjects in the analytic sample; whether the study was preregistered and whether pay or grades depended on performance; and, from the title page, whether an author is affiliated with, or the study funded by, the provider of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the others noted in task_notes. Then code what the findings speak to: the focus topics and the perspective they take (demand, supply).
 
-Fields: `scale`, `research_design`, `design_type`, `experimental_design`, `unit_of_analysis`, `data_source`, `period_start`, `period_end`, `sample_size`, `preregistered`, `incentivized`, `vendor_affiliated`, `focus_topic`, `focus_dimension`
+Fields: `scale`, `research_design`, `experimental_design`, `unit_of_analysis`, `data_source`, `period_start_year`, `period_start_month`, `period_end_year`, `period_end_month`, `sample_size`, `preregistered`, `incentivized`, `vendor_affiliated`, `focus_topic`, `focus_dimension`
 
 ### b. Define the units (task, then arms and outcomes under each)
 
-Name what the paper did, from the evidence, and nothing more yet. One task per distinct piece of work done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work scored on several measures is one task; a pre-treatment round, a later round or a follow-up survey is an occasion of the same task, not a task). Under each task its arms — the reference arm first (is_baseline), the arm the others are compared with, then one arm per AI condition in the paper's order — each with a label, what it got, and the AI model and its role; and its outcomes — every measure the paper reports for the task with a contrast between arms, work performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market outcomes — each named as the paper names it, with how it was measured. The next stage labels them.
+Name what the paper did, from the evidence, and nothing more yet. One task per distinct piece of work done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work scored on several measures is one task; a pre-treatment round, a later round or a follow-up survey is an occasion of the same task, not a task). Under each task its arms — the reference arm first (is_baseline), the arm the others are compared with, then one arm per AI condition in the paper's order — each with a label, what it got, and the AI model and its role; a task with several reference arms names on each treatment arm the one it is compared with; and its outcomes — every measure the paper reports for the task with a contrast between arms, work performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market outcomes — each named as the paper names it, with how it was measured, its unit, which side is better and its classes. The next stage labels the task and the arms.
 
 Fields: `task_id`, `task_name`
 
 Per arm: `arm_id`, `arm_label`, `is_baseline`, `compared_with`, `arm_description`, `ai_model`, `ai_role`
 
-Per outcome: `outcome_id`, `outcome_name`, `how_measured`
+Per outcome: `outcome_id`, `outcome_name`, `how_measured`, `outcome_unit`, `outcome_direction`, `outcome_type`, `outcome_finding`, `outcome_measured_on`
 
-### c. Label the units (task, then arms and outcomes under each)
+### c. Label the units (task, then arms under each)
 
-Classify the units you defined. The task: its category, occupation and work activities, structure and embodiment, and the four complexity scores from the rubric, marking in the paper the sentences the scores rest on. Each arm: what the reference arm is (control_type, on the reference arm only), who its people are, their population type, expertise and representativeness, their countries and how many did the task in this arm (in a randomized split these are the same for every arm: copy them from the reference arm; in a comparison across populations each arm describes its own), whether the AI was agentic and how AI enters the study for the arm. Each outcome: its unit, which side is better, and its classes.
+Classify the task and its arms. The task: its category, occupation, structure and embodiment, and the four complexity scores from the rubric, marking in the paper the sentences the scores rest on. Each arm: what the reference arm is (control_type, on the reference arm only), who its people are, their population type, expertise and representativeness, their countries and how many did the task in this arm (in a randomized split these are the same for every arm: copy them from the reference arm; in a comparison across populations each arm describes its own), whether the AI was agentic and how AI enters the study for the arm.
 
-Fields: `task_label`, `soc_major_group`, `iwa`, `task_structure`, `task_embodiment`, `k_score`, `g_score`, `i_score`, `r_score`, `task_notes`
+Fields: `task_label`, `soc_major_group`, `task_structure`, `task_embodiment`, `k_score`, `g_score`, `i_score`, `r_score`, `task_notes`
 
 Per arm: `control_type`, `sample_population`, `sample_population_type`, `sample_expertise`, `sample_representativeness`, `countries`, `n_arm`, `is_agentic`, `ai_measure`, `arm_notes`
-
-Per outcome: `outcome_unit`, `outcome_direction`, `outcome_type`, `outcome_finding`, `outcome_measured_on`
 
 ### d. Match (study)
 
@@ -79,29 +77,24 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `micro`: A study at the scale of individuals (e.g. a lab experiment, n of humans in the hundreds)
     - `meso`: A study at the scale of organisations (e.g. firms, n of humans studied in the thousands)
     - `macro`: A study at the scale of countries or regions (e.g. a country or region, n of humans studied in the millions)
-- **`research_design`** — Research design (one category; required; with its own quote; confidence group `design`)  
-  the paper's identification strategy, in the sheet's four classes; design_type gives the detail.
-    - `lab_rct`: Randomized controlled trial in a artificial lab environment.
-    - `field_rct`: Randomized controlled trial in real-world setting.
-    - `quasi_exp`: IV design, diff-in-diff, regression discontinuity
-    - `observational`: Correlational analysis without causal claims
-- **`design_type`** — Design type (one category; with its own quote; open: `other` + the paper's term allowed; confidence group `design`)  
-  the identification design of the paper's main with-versus-without-AI comparison; when the paper's tasks differ in design, the main comparison's, the others noted in task_notes.
-    - `randomized_between` (randomized, between subjects): people (or teams, firms) randomly assigned to arms, each doing the task once
-    - `randomized_within` (randomized, within subjects): the same people do the task in several arms, in a randomized order or on randomized items
-    - `pre_post_single_group` (pre/post, one group): one group measured before and after getting the AI, no untreated comparison group
-    - `staggered_rollout_did` (staggered rollout / difference-in-differences): units get the AI at different times and the comparison is treated versus not-yet-treated
-    - `natural_experiment`: access set by an event outside the study (a ban, an outage, a release date) and compared across it
-    - `regression_discontinuity`: access depends on a threshold and the comparison is made at it
-    - `instrumental_variable`: use is instrumented by something that shifts it without affecting the outcome otherwise
-    - `observational_comparison`: users compared with non-users without an assignment mechanism, with or without controls
-    - `none`: no with-versus-without-AI comparison in the paper
+- **`research_design`** — Research design (one category; required; with its own quote; open: `other` + the paper's term allowed; confidence group `design`)  
+  the setting and the identification design of the paper's main with-versus-without-AI comparison; a paper whose tasks differ in design takes the main comparison's, the others noted in task_notes.
+    - `lab_rct`: participants randomized in a laboratory or a controlled session
+    - `online_rct`: participants recruited and randomized online: a survey platform, a web experiment
+    - `field_rct`: randomization in a real workplace or market: workers, customers, firms
+    - `pre_post_single_group` (Pre/post, one group): one group measured before and after getting the AI, no untreated comparison group
+    - `staggered_rollout_did` (Staggered rollout / difference-in-differences): units get the AI at different times and the comparison is treated versus not-yet-treated
+    - `natural_experiment`: access to the AI varies for reasons outside the study's control, and that variation is the comparison
+    - `regression_discontinuity`: access decided by a threshold on a running variable
+    - `instrumental_variable`: use of the AI instrumented by something that shifts access but not the outcome
+    - `observational` (Observational comparison): users compared with non-users, or before with after, without assignment or an instrument
+    - `descriptive` (Descriptive, no comparison): a single arm described, no with-versus-without contrast
     - `other`: none of the categories fits: give the paper's own term in `proposed`
 - **`experimental_design`** — Experimental design (one category; with its own quote; confidence group `design`)  
   whether the same people did the work with and without AI or different people did.
-    - `within_person`: one person gets to do the same task with and without AI
-    - `across_person`: two different samples one gets AI one doesn't
-    - `not_applicable`: no with-versus-without-AI comparison
+    - `within_person`: the same people do the task with and without the AI
+    - `across_person`: different people in the arms
+    - `not_applicable`: no with-versus-without contrast at the person level
 - **`unit_of_analysis`** — Unit of analysis (one category; required; with its own quote; open: `other` + the paper's term allowed; confidence group `design`)  
   the unit the main estimates are computed on.
     - `individual`
@@ -123,10 +116,14 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `online_platform_data`: e.g. Github
     - `online_freelancing_data`: e.g. Upwork, Fiverrr, MTurk
     - `other`: Any other data source
-- **`period_start`** — Data period start (text, one line; with its own quote)  
-  when the data begin, as precisely as the paper states it: '2023', '2023-03' or '2023-03-15' (the year of the experiment for a lab study); null if not stated.
-- **`period_end`** — Data period end (text, one line; with its own quote)  
-  when the data end, in the same form; null if not stated.
+- **`period_start_year`** — Data period start, year (integer; with its own quote; confidence group `design`)  
+  the year the data begin, as the paper states it.
+- **`period_start_month`** — Data period start, month (integer)  
+  the month (1-12) the data begin, when the paper gives it; null otherwise.
+- **`period_end_year`** — Data period end, year (integer; with its own quote; confidence group `design`)  
+  the year the data end, as the paper states it.
+- **`period_end_month`** — Data period end, month (integer)  
+  the month (1-12) the data end, when the paper gives it; null otherwise.
 - **`sample_size`** — Sample size (integer; required; with its own quote; confidence group `design`)  
   number of human subjects in the analytic sample across the paper's tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated.
 - **`preregistered`** — Preregistered (one category; with its own quote; confidence group `design`)  
@@ -231,8 +228,6 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `53` (Transportation and Material Moving (53))
     - `55` (Military Specific (55))
     - `not_applicable`: Anything not fitting above.
-- **`iwa`** — O*NET work activities (list; confidence group `task`)  
-  up to three Intermediate Work Activity ids from the list given (4.A.2.b.2.I04 and the like), the activities the task consists of, most central first.
 - **`task_structure`** — Task structure (one category; with its own quote; confidence group `task`)  
   closed when there is a verifiable right answer, open_ended when the output is quality-rated.
     - `closed`: scored by accuracy against a unambiguous solution
@@ -543,20 +538,22 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
 
 ## Study design
 
-- **`research_design`** is the sheet's coarse class (lab RCT, field RCT, quasi-experiment,
-  observational); **`design_type`** is the identification design of the paper's main
-  with-versus-without-AI comparison, and **`experimental_design`** says whether the same
-  people (`within_person`) or different people (`across_person`) did the work with and
-  without AI. All three are coded once per paper. A paper whose tasks differ in design
+- **`research_design`** is the setting and the identification design of the paper's main
+  with-versus-without-AI comparison in one field (lab, online or field RCT; pre/post with one
+  group; staggered rollout; natural experiment; regression discontinuity; instrumental
+  variable; observational comparison; descriptive), and **`experimental_design`** says whether
+  the same people (`within_person`) or different people (`across_person`) did the work with
+  and without AI. Both are coded once per paper. A paper whose tasks differ in design
   takes the design of its main comparison; the other designs are noted in the tasks'
   `task_notes`, and their result rows carry their own `contrast_type` and `estimand_type`.
 - **`unit_of_analysis`** is the unit the main estimates are computed on, usually the
   individual in an experiment.
 - **`sample_size`** is the number of human subjects in the analytic sample across the
   paper's tasks; `n_arm` and `n` give the arm- and row-level counts.
-- **`period_start`** and **`period_end`** are when the data begin and end, as precisely as
-  the paper states it: a year, a year and month, or a full date (`2023`, `2023-03`,
-  `2023-03-15`); the time of the experiment for a lab study.
+- **`period_start_year`**, **`period_start_month`**, **`period_end_year`** and
+  **`period_end_month`** are when the data begin and end, as precisely as the paper states
+  it: the year always, the month (1-12) when the paper gives it; the time of the experiment
+  for a lab study.
 - **`data_source`**: experimental_data = outcomes measured in the study's own experiment;
   job_postings = vacancy or posting data; worker_household_survey = a survey of workers or
   households; firm_survey = a survey of firms; public_admin_data = registers and statistics
@@ -593,9 +590,6 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
   occupation: students drafting a legal memo give Legal (23); crowdworkers writing marketing
   copy give Arts, Design, Entertainment, Sports, and Media (27); a laboratory task with no
   occupation (abstract puzzles, word games) gives `not_applicable`.
-- **`iwa`** lists up to three O*NET intermediate work activities, most central first, chosen
-  from the list given; an id outside the list is rejected in code. Choose from the activity
-  the output demands, as for the task label.
 - **The four complexity fields** (model only; not shown to coders) describe; they never
   score. Write what a person had to know, how a solver would find the route, how the parts
   of the work hang together and what feedback came during the work, and what had to be
@@ -612,7 +606,7 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
   there is one. **`control_type`** says what the reference arm is, and is set on the
   reference arm only:
   - `no_ai_concurrent`: a concurrent group or condition doing the task without the AI,
-    drawn from the same pool, randomized or assigned (`design_type` says which). In a
+    drawn from the same pool, randomized or assigned (`research_design` says which). In a
     within-person design it is the no-AI condition of the same people.
   - `no_ai_prior`: the same people or units before access: a pre-period, an own baseline,
     the not-yet-treated state of a staggered rollout.
@@ -799,343 +793,6 @@ Return one JSON object with `study` and `tasks`, following the schema you are gi
 - Use the paper's own numbers and words. Do not compute, convert or round. When the paper
   reports more rows than fit, keep every main estimate and every baseline row first, then
   the other specifications in the paper's order.
-
-## O*NET intermediate work activities (for `iwa`)
-
-Choose up to three ids from this list; the activity in brackets is the general work activity the id belongs to.
-
-- 4.A.1.a.1.I01 Study details of artistic productions. [Getting Information]
-- 4.A.1.a.1.I02 Read documents or materials to inform work processes. [Getting Information]
-- 4.A.1.a.1.I03 Investigate criminal or legal matters. [Getting Information]
-- 4.A.1.a.1.I04 Gather information from physical or electronic sources. [Getting Information]
-- 4.A.1.a.1.I05 Consult legal materials or public records. [Getting Information]
-- 4.A.1.a.1.I06 Gather data about operational or development activities. [Getting Information]
-- 4.A.1.a.1.I07 Obtain information about goods or services. [Getting Information]
-- 4.A.1.a.1.I08 Research issues related to earth sciences. [Getting Information]
-- 4.A.1.a.1.I09 Research organizational behavior, processes, or performance. [Getting Information]
-- 4.A.1.a.1.I10 Investigate the environmental impact of industrial or development activities. [Getting Information]
-- 4.A.1.a.1.I11 Gather information for news stories. [Getting Information]
-- 4.A.1.a.1.I12 Collect information about patients or clients. [Getting Information]
-- 4.A.1.a.1.I13 Research agricultural processes or practices. [Getting Information]
-- 4.A.1.a.1.I14 Collect data about consumer needs or opinions. [Getting Information]
-- 4.A.1.a.1.I15 Investigate individuals' background, behavior, or activities. [Getting Information]
-- 4.A.1.a.1.I16 Research biological or ecological phenomena. [Getting Information]
-- 4.A.1.a.1.I17 Obtain formal documentation or authorization. [Getting Information]
-- 4.A.1.a.1.I18 Research historical or social issues. [Getting Information]
-- 4.A.1.a.1.I19 Research healthcare issues. [Getting Information]
-- 4.A.1.a.1.I20 Research technology designs or applications. [Getting Information]
-- 4.A.1.a.1.I21 Investigate incidents or accidents. [Getting Information]
-- 4.A.1.a.1.I22 Investigate organizational or operational problems. [Getting Information]
-- 4.A.1.a.1.I23 Interview people to obtain information. [Getting Information]
-- 4.A.1.a.2.I01 Monitor equipment operation. [Monitoring Processes, Materials, or Surroundings]
-- 4.A.1.a.2.I02 Monitor operations to ensure adequate performance. [Monitoring Processes, Materials, or Surroundings]
-- 4.A.1.a.2.I03 Monitor financial data or activities. [Monitoring Processes, Materials, or Surroundings]
-- 4.A.1.a.2.I04 Monitor traffic conditions. [Monitoring Processes, Materials, or Surroundings]
-- 4.A.1.a.2.I05 Monitor health conditions of humans or animals. [Monitoring Processes, Materials, or Surroundings]
-- 4.A.1.a.2.I06 Monitor individual behavior or performance. [Monitoring Processes, Materials, or Surroundings]
-- 4.A.1.a.2.I07 Monitor safety or security of work areas, facilities, or properties. [Monitoring Processes, Materials, or Surroundings]
-- 4.A.1.a.2.I08 Monitor external affairs, trends, or events. [Monitoring Processes, Materials, or Surroundings]
-- 4.A.1.a.2.I09 Monitor environmental conditions. [Monitoring Processes, Materials, or Surroundings]
-- 4.A.1.a.2.I10 Monitor operation of computer or information technologies. [Monitoring Processes, Materials, or Surroundings]
-- 4.A.1.a.2.I11 Monitor operations to ensure compliance with regulations or standards. [Monitoring Processes, Materials, or Surroundings]
-- 4.A.1.b.1.I01 Mark materials or objects for identification. [Identifying Objects, Actions, and Events]
-- 4.A.1.b.1.I02 Identify business or organizational opportunities. [Identifying Objects, Actions, and Events]
-- 4.A.1.b.2.I01 Administer diagnostic tests to assess patient health. [Inspecting Equipment, Structures, or Materials]
-- 4.A.1.b.2.I02 Evaluate green technologies or processes. [Inspecting Equipment, Structures, or Materials]
-- 4.A.1.b.2.I03 Test characteristics of materials or products. [Inspecting Equipment, Structures, or Materials]
-- 4.A.1.b.2.I04 Inspect vehicles. [Inspecting Equipment, Structures, or Materials]
-- 4.A.1.b.2.I05 Inspect facilities or equipment. [Inspecting Equipment, Structures, or Materials]
-- 4.A.1.b.2.I06 Inspect completed work or finished products. [Inspecting Equipment, Structures, or Materials]
-- 4.A.1.b.2.I07 Inspect commercial, industrial, or production systems or equipment. [Inspecting Equipment, Structures, or Materials]
-- 4.A.1.b.2.I08 Test performance of computer or information systems. [Inspecting Equipment, Structures, or Materials]
-- 4.A.1.b.2.I09 Examine people or animals to assess health conditions or physical characteristics. [Inspecting Equipment, Structures, or Materials]
-- 4.A.1.b.2.I10 Inspect characteristics or conditions of materials or products. [Inspecting Equipment, Structures, or Materials]
-- 4.A.1.b.2.I11 Test sites or materials for environmental hazards. [Inspecting Equipment, Structures, or Materials]
-- 4.A.1.b.2.I12 Test performance of equipment or systems. [Inspecting Equipment, Structures, or Materials]
-- 4.A.1.b.3.I01 Measure physical characteristics of materials, products, or equipment. [Estimating the Quantifiable Characteristics of Products, Events, or Information]
-- 4.A.1.b.3.I02 Estimate project development or operational costs. [Estimating the Quantifiable Characteristics of Products, Events, or Information]
-- 4.A.1.b.3.I03 Calculate financial data. [Estimating the Quantifiable Characteristics of Products, Events, or Information]
-- 4.A.1.b.3.I04 Assess characteristics of land or property. [Estimating the Quantifiable Characteristics of Products, Events, or Information]
-- 4.A.1.b.3.I05 Take physical measurements of patients or clients. [Estimating the Quantifiable Characteristics of Products, Events, or Information]
-- 4.A.2.a.1.I01 Assess living, work, or social needs or status of individuals or communities. [Judging the Qualities of Objects, Services, or People]
-- 4.A.2.a.1.I02 Evaluate programs, practices, or processes. [Judging the Qualities of Objects, Services, or People]
-- 4.A.2.a.1.I03 Assess student capabilities, needs, or performance. [Judging the Qualities of Objects, Services, or People]
-- 4.A.2.a.1.I04 Evaluate personnel capabilities or performance. [Judging the Qualities of Objects, Services, or People]
-- 4.A.2.a.1.I05 Evaluate production inputs or outputs. [Judging the Qualities of Objects, Services, or People]
-- 4.A.2.a.1.I06 Evaluate patient or client condition or treatment options. [Judging the Qualities of Objects, Services, or People]
-- 4.A.2.a.1.I07 Evaluate the characteristics, usefulness, or performance of products or technologies. [Judging the Qualities of Objects, Services, or People]
-- 4.A.2.a.1.I08 Evaluate scholarly work. [Judging the Qualities of Objects, Services, or People]
-- 4.A.2.a.1.I09 Evaluate condition of financial assets, property, or other resources. [Judging the Qualities of Objects, Services, or People]
-- 4.A.2.a.1.I10 Evaluate project feasibility. [Judging the Qualities of Objects, Services, or People]
-- 4.A.2.a.2.I01 Evaluate the quality or accuracy of data. [Processing Information]
-- 4.A.2.a.2.I02 Sort materials or products. [Processing Information]
-- 4.A.2.a.2.I03 Compile records, documentation, or other data. [Processing Information]
-- 4.A.2.a.2.I04 Reconcile financial data. [Processing Information]
-- 4.A.2.a.2.I05 Verify personal information. [Processing Information]
-- 4.A.2.a.3.I01 Examine materials or documentation for accuracy or compliance. [Evaluating Information to Determine Compliance with Standards]
-- 4.A.2.a.3.I02 Assess compliance with environmental standards or regulations. [Evaluating Information to Determine Compliance with Standards]
-- 4.A.2.a.3.I03 Examine financial activities, operations, or systems. [Evaluating Information to Determine Compliance with Standards]
-- 4.A.2.a.3.I04 Follow standard healthcare safety procedures to protect patient and staff members. [Evaluating Information to Determine Compliance with Standards]
-- 4.A.2.a.4.I01 Analyze environmental or geospatial data. [Analyzing Data or Information]
-- 4.A.2.a.4.I02 Analyze market or industry conditions. [Analyzing Data or Information]
-- 4.A.2.a.4.I03 Analyze business or financial risks. [Analyzing Data or Information]
-- 4.A.2.a.4.I04 Analyze scientific or applied data using mathematical principles. [Analyzing Data or Information]
-- 4.A.2.a.4.I05 Evaluate designs, specifications, or other technical data. [Analyzing Data or Information]
-- 4.A.2.a.4.I06 Analyze health or medical data. [Analyzing Data or Information]
-- 4.A.2.a.4.I07 Analyze data to improve operations. [Analyzing Data or Information]
-- 4.A.2.a.4.I08 Research laws, precedents, or other legal data. [Analyzing Data or Information]
-- 4.A.2.a.4.I09 Assess characteristics or impacts of regulations or policies. [Analyzing Data or Information]
-- 4.A.2.a.4.I10 Analyze biological or chemical substances or related data. [Analyzing Data or Information]
-- 4.A.2.a.4.I11 Analyze business or financial data. [Analyzing Data or Information]
-- 4.A.2.a.4.I12 Analyze performance of systems or equipment. [Analyzing Data or Information]
-- 4.A.2.b.1.I01 Determine values or prices of goods or services. [Making Decisions and Solving Problems]
-- 4.A.2.b.1.I02 Diagnose system or equipment problems. [Making Decisions and Solving Problems]
-- 4.A.2.b.1.I03 Authorize business activities or transactions. [Making Decisions and Solving Problems]
-- 4.A.2.b.1.I04 Determine operational methods or procedures. [Making Decisions and Solving Problems]
-- 4.A.2.b.1.I05 Make legal decisions. [Making Decisions and Solving Problems]
-- 4.A.2.b.1.I06 Diagnose health conditions or disorders. [Making Decisions and Solving Problems]
-- 4.A.2.b.1.I07 Edit written materials or documents. [Making Decisions and Solving Problems]
-- 4.A.2.b.1.I08 Determine resource needs of projects or operations. [Making Decisions and Solving Problems]
-- 4.A.2.b.1.I09 Implement procedures or processes. [Making Decisions and Solving Problems]
-- 4.A.2.b.1.I10 Select materials or equipment for operations or projects. [Making Decisions and Solving Problems]
-- 4.A.2.b.1.I11 Alter audio or video recordings. [Making Decisions and Solving Problems]
-- 4.A.2.b.2.I01 Develop patient or client care or treatment plans. [Thinking Creatively]
-- 4.A.2.b.2.I02 Design computer or information systems or applications. [Thinking Creatively]
-- 4.A.2.b.2.I03 Develop business or marketing plans. [Thinking Creatively]
-- 4.A.2.b.2.I04 Develop recipes or menus. [Thinking Creatively]
-- 4.A.2.b.2.I05 Develop safety standards, policies, or procedures. [Thinking Creatively]
-- 4.A.2.b.2.I06 Design databases. [Thinking Creatively]
-- 4.A.2.b.2.I07 Develop technical specifications for products or operations. [Thinking Creatively]
-- 4.A.2.b.2.I08 Develop plans for managing or preserving natural resources. [Thinking Creatively]
-- 4.A.2.b.2.I09 Develop financial or business plans. [Thinking Creatively]
-- 4.A.2.b.2.I10 Develop health assessment methods or programs. [Thinking Creatively]
-- 4.A.2.b.2.I11 Design structures or facilities. [Thinking Creatively]
-- 4.A.2.b.2.I12 Develop marketing or promotional materials. [Thinking Creatively]
-- 4.A.2.b.2.I13 Design materials or devices. [Thinking Creatively]
-- 4.A.2.b.2.I14 Design industrial systems or equipment. [Thinking Creatively]
-- 4.A.2.b.2.I15 Develop educational programs, plans, or procedures. [Thinking Creatively]
-- 4.A.2.b.2.I16 Develop systems or practices to mitigate or resolve environmental problems. [Thinking Creatively]
-- 4.A.2.b.2.I17 Develop public or community health programs. [Thinking Creatively]
-- 4.A.2.b.2.I18 Create visual designs or displays. [Thinking Creatively]
-- 4.A.2.b.2.I19 Develop contingency or emergency response plans. [Thinking Creatively]
-- 4.A.2.b.2.I20 Develop sustainable organizational or business policies or practices. [Thinking Creatively]
-- 4.A.2.b.2.I21 Develop models of systems, processes, or products. [Thinking Creatively]
-- 4.A.2.b.2.I22 Develop news, entertainment, or artistic content. [Thinking Creatively]
-- 4.A.2.b.2.I23 Develop research plans or methodologies. [Thinking Creatively]
-- 4.A.2.b.2.I24 Design electrical or electronic systems or equipment. [Thinking Creatively]
-- 4.A.2.b.2.I25 Create artistic designs or performances. [Thinking Creatively]
-- 4.A.2.b.2.I26 Develop scientific or mathematical theories or models. [Thinking Creatively]
-- 4.A.2.b.2.I27 Develop organizational or program goals or objectives. [Thinking Creatively]
-- 4.A.2.b.3.I01 Maintain current knowledge in area of expertise. [Updating and Using Relevant Knowledge]
-- 4.A.2.b.4.I01 Develop organizational policies, systems, or processes. [Developing Objectives and Strategies]
-- 4.A.2.b.4.I02 Draft legislation or regulations. [Developing Objectives and Strategies]
-- 4.A.2.b.4.I03 Develop operational or technical procedures or standards. [Developing Objectives and Strategies]
-- 4.A.2.b.5.I01 Prepare schedules for services or facilities. [Scheduling Work and Activities]
-- 4.A.2.b.5.I02 Schedule operational activities. [Scheduling Work and Activities]
-- 4.A.2.b.5.I03 Schedule appointments. [Scheduling Work and Activities]
-- 4.A.2.b.6.I01 Plan events or programs. [Organizing, Planning, and Prioritizing Work]
-- 4.A.2.b.6.I02 Plan work activities. [Organizing, Planning, and Prioritizing Work]
-- 4.A.3.a.1.I01 Prepare mixtures or solutions. [Performing General Physical Activities]
-- 4.A.3.a.1.I02 Protect people or property from threats such as fires or flooding. [Performing General Physical Activities]
-- 4.A.3.a.1.I03 Clean tools, equipment, facilities, or work areas. [Performing General Physical Activities]
-- 4.A.3.a.1.I04 Set up protective structures or coverings near work areas. [Performing General Physical Activities]
-- 4.A.3.a.1.I05 Dispose of waste or debris. [Performing General Physical Activities]
-- 4.A.3.a.1.I06 Load products, materials, or equipment for transportation or further processing. [Performing General Physical Activities]
-- 4.A.3.a.1.I07 Perform general construction or extraction activities. [Performing General Physical Activities]
-- 4.A.3.a.1.I08 Clean workpieces, finished products, or other objects. [Performing General Physical Activities]
-- 4.A.3.a.1.I09 Clean medical equipment or facilities. [Performing General Physical Activities]
-- 4.A.3.a.1.I10 Move materials, equipment, or supplies. [Performing General Physical Activities]
-- 4.A.3.a.1.I11 Maintain safety or security. [Performing General Physical Activities]
-- 4.A.3.a.1.I12 Escort others. [Performing General Physical Activities]
-- 4.A.3.a.1.I13 Transport patients or clients. [Performing General Physical Activities]
-- 4.A.3.a.1.I14 Climb equipment or structures. [Performing General Physical Activities]
-- 4.A.3.a.1.I15 Provide food or beverage services. [Performing General Physical Activities]
-- 4.A.3.a.1.I16 Perform athletic activities for fitness, competition, or artistic purposes. [Performing General Physical Activities]
-- 4.A.3.a.1.I17 Perform agricultural activities. [Performing General Physical Activities]
-- 4.A.3.a.2.I01 Build structures. [Handling and Moving Objects]
-- 4.A.3.a.2.I02 Collect samples of products or materials. [Handling and Moving Objects]
-- 4.A.3.a.2.I03 Prepare foods or beverages. [Handling and Moving Objects]
-- 4.A.3.a.2.I04 Assemble equipment or components. [Handling and Moving Objects]
-- 4.A.3.a.2.I05 Sew garments or materials. [Handling and Moving Objects]
-- 4.A.3.a.2.I06 Position workpieces or materials on equipment. [Handling and Moving Objects]
-- 4.A.3.a.2.I07 Shape materials to create products. [Handling and Moving Objects]
-- 4.A.3.a.2.I08 Arrange displays or decorations. [Handling and Moving Objects]
-- 4.A.3.a.2.I09 Adjust equipment to ensure adequate performance. [Handling and Moving Objects]
-- 4.A.3.a.2.I10 Train animals. [Handling and Moving Objects]
-- 4.A.3.a.2.I11 Prepare medical equipment or work areas for use. [Handling and Moving Objects]
-- 4.A.3.a.2.I12 Cut materials. [Handling and Moving Objects]
-- 4.A.3.a.2.I13 Prepare industrial materials for processing or use. [Handling and Moving Objects]
-- 4.A.3.a.2.I14 Cut trees or other vegetation. [Handling and Moving Objects]
-- 4.A.3.a.2.I15 Smooth surfaces of objects or equipment. [Handling and Moving Objects]
-- 4.A.3.a.2.I16 Install energy or heating equipment. [Handling and Moving Objects]
-- 4.A.3.a.2.I17 Fabricate medical devices. [Handling and Moving Objects]
-- 4.A.3.a.2.I18 Direct vehicle traffic. [Handling and Moving Objects]
-- 4.A.3.a.2.I19 Disassemble equipment. [Handling and Moving Objects]
-- 4.A.3.a.2.I20 Install commercial or production equipment. [Handling and Moving Objects]
-- 4.A.3.a.2.I21 Apply hygienic or cosmetic agents to skin or hair. [Handling and Moving Objects]
-- 4.A.3.a.2.I22 Position tools or equipment. [Handling and Moving Objects]
-- 4.A.3.a.2.I23 Tend watercraft. [Handling and Moving Objects]
-- 4.A.3.a.2.I24 Adjust medical equipment to ensure adequate performance. [Handling and Moving Objects]
-- 4.A.3.a.2.I25 Engrave objects. [Handling and Moving Objects]
-- 4.A.3.a.2.I26 Embalm corpses. [Handling and Moving Objects]
-- 4.A.3.a.2.I27 Fabricate devices or components. [Handling and Moving Objects]
-- 4.A.3.a.2.I28 Create decorative objects or parts of objects. [Handling and Moving Objects]
-- 4.A.3.a.2.I29 Process animal carcasses. [Handling and Moving Objects]
-- 4.A.3.a.2.I30 Drill holes in earth or materials. [Handling and Moving Objects]
-- 4.A.3.a.2.I31 Groom or style hair. [Handling and Moving Objects]
-- 4.A.3.a.2.I32 Set up classrooms, facilities, educational materials, or equipment. [Handling and Moving Objects]
-- 4.A.3.a.2.I33 Apply protective solutions or coatings. [Handling and Moving Objects]
-- 4.A.3.a.2.I34 Connect components or supply lines to equipment or tools. [Handling and Moving Objects]
-- 4.A.3.a.2.I35 Join parts using soldering, welding, or brazing techniques. [Handling and Moving Objects]
-- 4.A.3.a.2.I36 Assemble products or work aids. [Handling and Moving Objects]
-- 4.A.3.a.2.I37 Stock supplies or products. [Handling and Moving Objects]
-- 4.A.3.a.2.I38 Collect environmental or biological samples. [Handling and Moving Objects]
-- 4.A.3.a.2.I39 Apply materials to fill gaps or imperfections. [Handling and Moving Objects]
-- 4.A.3.a.2.I40 Remove workpieces from production equipment. [Handling and Moving Objects]
-- 4.A.3.a.2.I41 Position materials or components for assembly. [Handling and Moving Objects]
-- 4.A.3.a.2.I42 Package objects. [Handling and Moving Objects]
-- 4.A.3.a.2.I43 Install plumbing or piping equipment or systems. [Handling and Moving Objects]
-- 4.A.3.a.2.I44 Hunt animals. [Handling and Moving Objects]
-- 4.A.3.a.2.I45 Apply decorative finishes. [Handling and Moving Objects]
-- 4.A.3.a.2.I46 Set up equipment. [Handling and Moving Objects]
-- 4.A.3.a.2.I47 Prepare specimens or materials for testing. [Handling and Moving Objects]
-- 4.A.3.a.3.I01 Operate office equipment. [Controlling Machines and Processes]
-- 4.A.3.a.3.I02 Operate pumping systems or equipment. [Controlling Machines and Processes]
-- 4.A.3.a.3.I03 Operate construction or excavation equipment. [Controlling Machines and Processes]
-- 4.A.3.a.3.I04 Operate medical equipment. [Controlling Machines and Processes]
-- 4.A.3.a.3.I05 Operate audiovisual or related equipment. [Controlling Machines and Processes]
-- 4.A.3.a.3.I06 Operate industrial processing or production equipment. [Controlling Machines and Processes]
-- 4.A.3.a.3.I07 Operate energy production or distribution equipment. [Controlling Machines and Processes]
-- 4.A.3.a.3.I08 Operate lifting or moving equipment. [Controlling Machines and Processes]
-- 4.A.3.a.3.I09 Operate laboratory or field equipment. [Controlling Machines and Processes]
-- 4.A.3.a.3.I10 Operate communications equipment or systems. [Controlling Machines and Processes]
-- 4.A.3.a.3.I11 Operate agricultural or forestry equipment. [Controlling Machines and Processes]
-- 4.A.3.a.3.I12 Operate cutting or grinding equipment. [Controlling Machines and Processes]
-- 4.A.3.a.4.I01 Operate transportation equipment or vehicles. [Operating Vehicles, Mechanized Devices, or Equipment]
-- 4.A.3.b.1.I01 Program computer systems or production equipment. [Working with Computers]
-- 4.A.3.b.1.I02 Implement security measures for computer or information systems. [Working with Computers]
-- 4.A.3.b.1.I03 Set up computer systems, networks, or other information systems. [Working with Computers]
-- 4.A.3.b.1.I04 Resolve computer problems. [Working with Computers]
-- 4.A.3.b.1.I05 Operate computer systems or computerized equipment. [Working with Computers]
-- 4.A.3.b.1.I06 Process digital or online data. [Working with Computers]
-- 4.A.3.b.4.I01 Maintain facilities or equipment. [Repairing and Maintaining Mechanical Equipment]
-- 4.A.3.b.4.I02 Maintain tools or equipment. [Repairing and Maintaining Mechanical Equipment]
-- 4.A.3.b.4.I03 Repair electrical or electronic equipment. [Repairing and Maintaining Mechanical Equipment]
-- 4.A.3.b.4.I04 Maintain electronic, computer, or other technical equipment. [Repairing and Maintaining Mechanical Equipment]
-- 4.A.3.b.4.I05 Repair workpieces or products. [Repairing and Maintaining Mechanical Equipment]
-- 4.A.3.b.4.I06 Repair tools or equipment. [Repairing and Maintaining Mechanical Equipment]
-- 4.A.3.b.4.I07 Repair vehicle components. [Repairing and Maintaining Mechanical Equipment]
-- 4.A.3.b.4.I08 Maintain vehicles in working condition. [Repairing and Maintaining Mechanical Equipment]
-- 4.A.3.b.4.I09 Maintain medical equipment or instruments. [Repairing and Maintaining Mechanical Equipment]
-- 4.A.3.b.6.I01 Prepare financial documents, reports, or budgets. [Documenting/Recording Information]
-- 4.A.3.b.6.I02 Record information about legal matters. [Documenting/Recording Information]
-- 4.A.3.b.6.I03 Present research or technical information. [Documenting/Recording Information]
-- 4.A.3.b.6.I04 Record information about environmental conditions. [Documenting/Recording Information]
-- 4.A.3.b.6.I05 Record images with photographic or audiovisual equipment. [Documenting/Recording Information]
-- 4.A.3.b.6.I06 Prepare health or medical documents. [Documenting/Recording Information]
-- 4.A.3.b.6.I07 Prepare proposals or grant applications. [Documenting/Recording Information]
-- 4.A.3.b.6.I08 Maintain operational records. [Documenting/Recording Information]
-- 4.A.3.b.6.I09 Document technical designs, procedures, or activities. [Documenting/Recording Information]
-- 4.A.3.b.6.I10 Maintain sales or financial records. [Documenting/Recording Information]
-- 4.A.3.b.6.I11 Maintain health or medical records. [Documenting/Recording Information]
-- 4.A.3.b.6.I12 Prepare informational or instructional materials. [Documenting/Recording Information]
-- 4.A.3.b.6.I13 Prepare documentation for contracts, applications, or permits. [Documenting/Recording Information]
-- 4.A.3.b.6.I14 Prepare legal or regulatory documents. [Documenting/Recording Information]
-- 4.A.3.b.6.I15 Prepare reports of operational or procedural activities. [Documenting/Recording Information]
-- 4.A.3.b.6.I16 Write material for artistic or commercial purposes. [Documenting/Recording Information]
-- 4.A.4.a.1.I01 Explain technical details of products or services. [Interpreting the Meaning of Information for Others]
-- 4.A.4.a.1.I02 Explain regulations, policies, or procedures. [Interpreting the Meaning of Information for Others]
-- 4.A.4.a.1.I03 Interpret language, cultural, or religious information for others. [Interpreting the Meaning of Information for Others]
-- 4.A.4.a.1.I04 Explain financial information. [Interpreting the Meaning of Information for Others]
-- 4.A.4.a.1.I05 Explain medical information to patients or family members. [Interpreting the Meaning of Information for Others]
-- 4.A.4.a.2.I01 Communicate environmental or sustainability information. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.2.I02 Assist scientists, scholars, or technical specialists with projects or research. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.2.I03 Communicate with others about operational plans or activities. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.2.I04 Coordinate with others to resolve problems. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.2.I05 Confer with healthcare or other professionals about patient care. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.2.I06 Communicate with others about business strategies. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.2.I07 Collaborate in the development of educational programs. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.2.I08 Notify others of emergencies or problems. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.2.I09 Communicate with others about specifications or project details. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.2.I10 Signal others to coordinate work activities. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.2.I11 Coordinate activities with clients, agencies, or organizations. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.2.I12 Discuss legal matters with clients, disputants, or legal professionals or staff. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.2.I13 Confer with clients to determine needs or order specifications. [Communicating with Supervisors, Peers, or Subordinates]
-- 4.A.4.a.3.I01 Present information in legal proceedings. [Communicating with People Outside the Organization]
-- 4.A.4.a.3.I02 Provide information or assistance to the public. [Communicating with People Outside the Organization]
-- 4.A.4.a.3.I03 Provide information to guests, clients, or customers. [Communicating with People Outside the Organization]
-- 4.A.4.a.4.I01 Develop professional relationships or networks. [Establishing and Maintaining Interpersonal Relationships]
-- 4.A.4.a.5.I01 Assist others to access additional services or resources. [Assisting and Caring for Others]
-- 4.A.4.a.5.I02 Administer therapeutic treatments. [Assisting and Caring for Others]
-- 4.A.4.a.5.I03 Administer basic health care or medical treatments. [Assisting and Caring for Others]
-- 4.A.4.a.5.I04 Care for plants or animals. [Assisting and Caring for Others]
-- 4.A.4.a.5.I05 Intervene in crisis situations or emergencies. [Assisting and Caring for Others]
-- 4.A.4.a.5.I06 Fit assistive devices to patients or clients. [Assisting and Caring for Others]
-- 4.A.4.a.5.I07 Administer emergency medical treatment. [Assisting and Caring for Others]
-- 4.A.4.a.5.I08 Assist individuals with paperwork. [Assisting and Caring for Others]
-- 4.A.4.a.5.I09 Assist individuals with special needs. [Assisting and Caring for Others]
-- 4.A.4.a.5.I10 Provide general assistance to others, such as customers, patrons, or motorists. [Assisting and Caring for Others]
-- 4.A.4.a.5.I11 Assist healthcare practitioners during medical procedures. [Assisting and Caring for Others]
-- 4.A.4.a.5.I12 Treat injuries, illnesses, or diseases. [Assisting and Caring for Others]
-- 4.A.4.a.6.I01 Advocate for individual or community needs. [Selling or Influencing Others]
-- 4.A.4.a.6.I02 Sell products or services. [Selling or Influencing Others]
-- 4.A.4.a.6.I03 Promote products, services, or programs. [Selling or Influencing Others]
-- 4.A.4.a.7.I01 Mediate disputes. [Resolving Conflicts and Negotiating with Others]
-- 4.A.4.a.7.I02 Negotiate contracts or agreements. [Resolving Conflicts and Negotiating with Others]
-- 4.A.4.a.7.I03 Resolve personnel or operational problems. [Resolving Conflicts and Negotiating with Others]
-- 4.A.4.a.8.I01 Present arts or entertainment performances. [Performing for or Working Directly with the Public]
-- 4.A.4.a.8.I02 Conduct amusement or gaming activities. [Performing for or Working Directly with the Public]
-- 4.A.4.a.8.I03 Respond to customer problems or inquiries. [Performing for or Working Directly with the Public]
-- 4.A.4.b.3.I01 Teach life skills. [Training and Teaching Others]
-- 4.A.4.b.3.I02 Teach academic or vocational subjects. [Training and Teaching Others]
-- 4.A.4.b.3.I03 Teach safety procedures or standards to others. [Training and Teaching Others]
-- 4.A.4.b.3.I04 Train others on operational or work procedures. [Training and Teaching Others]
-- 4.A.4.b.3.I05 Train others to use equipment or products. [Training and Teaching Others]
-- 4.A.4.b.3.I06 Train others on health or medical topics. [Training and Teaching Others]
-- 4.A.4.b.4.I01 Supervise personnel activities. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I02 Serve on organizational committees. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I03 Coordinate artistic or entertainment activities. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I04 Manage agricultural or forestry operations. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I05 Supervise activities in correctional facilities. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I06 Direct scientific or technical activities. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I07 Manage human resources activities. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I08 Manage control systems or activities. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I09 Manage budgets or finances. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I10 Direct construction or extraction activities. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I11 Coordinate group, community, or public activities. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I12 Direct organizational operations, activities, or procedures. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I13 Assign work to others. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I14 Coordinate regulatory compliance activities. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I15 Direct security or safety activities or operations. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.4.I16 Direct legal activities. [Guiding, Directing, and Motivating Subordinates]
-- 4.A.4.b.5.I01 Coach others. [Coaching and Developing Others]
-- 4.A.4.b.5.I02 Provide support or encouragement to others. [Coaching and Developing Others]
-- 4.A.4.b.6.I01 Advise patients or clients on medical issues. [Providing Consultation and Advice to Others]
-- 4.A.4.b.6.I02 Advise others on products or services. [Providing Consultation and Advice to Others]
-- 4.A.4.b.6.I03 Advise others on environmental sustainability or green practices. [Providing Consultation and Advice to Others]
-- 4.A.4.b.6.I04 Advise others on the design or use of technologies. [Providing Consultation and Advice to Others]
-- 4.A.4.b.6.I05 Advise others on business or operational matters. [Providing Consultation and Advice to Others]
-- 4.A.4.b.6.I06 Advise others on healthcare or wellness issues. [Providing Consultation and Advice to Others]
-- 4.A.4.b.6.I07 Advise others on educational or vocational matters. [Providing Consultation and Advice to Others]
-- 4.A.4.b.6.I08 Advise others on legal or regulatory matters. [Providing Consultation and Advice to Others]
-- 4.A.4.b.6.I09 Advise others on workplace health or safety issues. [Providing Consultation and Advice to Others]
-- 4.A.4.b.6.I10 Counsel others about personal matters. [Providing Consultation and Advice to Others]
-- 4.A.4.b.6.I11 Advise others on financial matters. [Providing Consultation and Advice to Others]
-- 4.A.4.c.1.I01 Perform administrative or clerical activities. [Performing Administrative Activities]
-- 4.A.4.c.1.I02 Perform court-related or other legal administrative activities. [Performing Administrative Activities]
-- 4.A.4.c.1.I03 Execute financial transactions. [Performing Administrative Activities]
-- 4.A.4.c.1.I04 Issue documentation. [Performing Administrative Activities]
-- 4.A.4.c.1.I05 Process shipments or mail. [Performing Administrative Activities]
-- 4.A.4.c.1.I06 Process forensic or legal evidence. [Performing Administrative Activities]
-- 4.A.4.c.2.I01 Perform recruiting or hiring activities. [Staffing Organizational Units]
-- 4.A.4.c.2.I02 Perform human resources activities. [Staffing Organizational Units]
-- 4.A.4.c.3.I01 Replenish inventories of materials, equipment, or products. [Monitoring and Controlling Resources]
-- 4.A.4.c.3.I02 Order medical tests or procedures. [Monitoring and Controlling Resources]
-- 4.A.4.c.3.I03 Distribute materials, supplies, or resources. [Monitoring and Controlling Resources]
-- 4.A.4.c.3.I04 Collect fares or payments. [Monitoring and Controlling Resources]
-- 4.A.4.c.3.I05 Purchase goods or services. [Monitoring and Controlling Resources]
-- 4.A.4.c.3.I06 Prescribe medical treatments or devices. [Monitoring and Controlling Resources]
-- 4.A.4.c.3.I07 Monitor resources or inventories. [Monitoring and Controlling Resources]
 
 <!-- extractor:end -->
 
