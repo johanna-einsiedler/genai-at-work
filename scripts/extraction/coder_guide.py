@@ -123,8 +123,14 @@ def guide_html(shots):
 <p class="lead">The data extraction of the review of generative AI at work, trial version (preset v14, October 2026). One paper takes about an hour the first time and less afterwards.</p>
 
 <h2>What you are doing</h2>
-<p>For each paper you build its record in six stages, in the order a paper is read: the study as a whole, the units it reports on (tasks, arms, outcomes), the labels of those units, and then the numbers. The model has read the paper already. Its reading is shown as evidence from the start, but what it concluded about the units and the numbers is shown only from stage D on, after you have made your own list. That is on purpose: the comparison between your list and the model's is how we measure what the model misses or invents.</p>
-<div class="rule">You never type a number from the paper. Every number comes from the model's table and is checked by code against the PDF; your job with the numbers is to confirm that each one sits under the right unit, to reject what is wrong, and to add by hand what the model missed.</div>
+<p>For each paper you build its record in the order a paper is read:</p>
+<ol>
+  <li>the study as a whole,</li>
+  <li>the units it reports on (tasks, arms, outcomes),</li>
+  <li>the labels of those units,</li>
+  <li>the numbers.</li>
+</ol>
+<p>The model has read the paper already. Its reading is shown as evidence from the start, but what it concluded about the units and the numbers is shown only from stage D on, after you have made your own list. That is on purpose: the comparison between your list and the model's is how we measure what the model misses or invents.</p>
 
 <h2>The screen</h2>
 {img("overview", "The workspace: the paper strip at the far left, the fields of the current stage in the left panel, the evidence of the stage in the upper right pane and the PDF below it.", True)}
@@ -136,15 +142,26 @@ def guide_html(shots):
   <li><b>The foot</b> of the left panel moves to the next stage (<kbd>]</kbd> and <kbd>[</kbd> do the same).</li>
 </ul>
 {img("right_column", "The right column: the stage's evidence over the PDF, the current item highlighted in both.")}
-<p>Every field label and every column label shows its definition when you hover over it, and so does every option of a select. A select with "Other…" takes the paper's own term when no category fits: choose "Other…" and type the term.</p>
-<p>Everything you type is saved at once, when you leave the cell. A cell with a dotted underline is editable. Lists such as countries are typed as items separated by commas. Each task card has a <b>↻ history</b> of your changes and a <b>🗑</b> to delete the task.</p>
 
 <h2 class="pb">A · Study design</h2>
 {img("design_fields", "Stage A: the study-level fields, coded once per paper.")}
-<p>Code the paper as a whole from the evidence of this stage: its scale; the research design (the setting and the identification design in one field: lab, online or field RCT, pre/post with one group, staggered rollout, natural experiment, regression discontinuity, instrumental variable, observational comparison, descriptive); whether the same people worked with and without the AI or different people did; the unit the estimates are computed on; the data sources; when the data begin and end (the year always, the month when the paper gives it); the number of human subjects in the analytic sample; whether the study was preregistered and whether pay or grades depended on performance; and, from the title page, whether an author is affiliated with, or the study funded by, the provider of the AI. Then the focus topics and the perspective the findings take.</p>
+<p>Code the paper as a whole from the evidence of this stage:</p>
+<ul>
+  <li>its scale;</li>
+  <li>the research design: the setting and the identification design in one field (lab, online or field RCT, pre/post with one group, staggered rollout, natural experiment, regression discontinuity, instrumental variable, observational comparison, descriptive);</li>
+  <li>whether the same people worked with and without the AI or different people did;</li>
+  <li>the unit the estimates are computed on;</li>
+  <li>the data sources;</li>
+  <li>when the data begin and end: the year always, the month when the paper gives it;</li>
+  <li>the number of human subjects in the analytic sample;</li>
+  <li>whether the study was preregistered, and whether pay or grades depended on performance;</li>
+  <li>from the title page, whether an author is affiliated with, or the study funded by, the provider of the AI;</li>
+  <li>the focus topics and the perspective the findings take.</li>
+</ul>
 <p>A paper whose tasks differ in design takes the design of its main comparison here; note the others in the task notes later.</p>
 
 <h2>B · Define the units</h2>
+<div class="rule">The unit of analysis is a combination of (1) a task (participants had to write an essay, say), (2) an arm or sample (the control group, the treatment group, possibly further treatment groups or different samples) and (3) an outcome (the time taken to complete the task, say). In this stage you list the tasks, the arms and the outcomes the paper reports; the units follow from them.</div>
 {img("define", "Stage B: the task card with its arms and its outcomes, names only. The evidence pane lists the sentences that establish them.", True)}
 <p>Name what the paper did, from the evidence, and nothing more yet. Press <b>＋ add Task</b> once per task; its id is allotted (T1, T2 …). Give the task a short, descriptive name from the paper's own account.</p>
 <div class="rule">A task is one distinct piece of work done by one distinct sample. The same work given to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work scored on several measures is one task. A pre-treatment round, a later round of the same work or a follow-up survey is an occasion of the same task, never a task of its own.</div>
