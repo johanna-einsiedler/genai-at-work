@@ -433,10 +433,18 @@ def verify_parts(rec, quotes, pages, rpages):
             if len(parts) < 2:
                 continue
             ok = all(check_passage({"q": q, "p": pg}, pages, rpages, "q", "p")["check"] in FOUND for q, pg in parts if q)
-            for grp in ("stats", "effect"):
+            combined = " | ".join(q for q, _ in parts if q)
+            for grp, (qk, pk) in S.QUOTE_GROUPS.items():
+                if r.get(qk) is None:
+                    continue
+                r[qk] = combined                                   # the generic check may have snapped it to one part
+                r.pop("model_" + qk, None)
                 q = by_path.get(f"tasks[{i}].results[{j}].{grp}")
-                if q and ok and q["check"] not in FOUND:
-                    q["check"] = "fragments"
+                if q:
+                    q["quote"] = combined
+                    if ok:
+                        q["check"] = "fragments"
+                        q.pop("model_quote", None)
 
 
 # ------------------------------------------------------------------ pass d: design
@@ -553,18 +561,17 @@ def figure_quote(ex, src, est):
         if (fg.get("id") or "").strip().lower() != want or not fg.get("numbers"):
             continue
         row = ((src or {}).get("row") or "").strip().lower()           # the figure's series or annotation the estimate names
-        picked = [n for n in fg["numbers"] if row and row in str(n.get("label") or "").lower()]
-        if not picked:
-            rend = set()
-            for k in _EST_NUMS:
-                v = est.get(k)
-                if v is not None:
-                    try:
-                        rend |= {r for r in C._renderings(v) if len(r) >= 2 and r not in ("0", "00")}
-                    except Exception:
-                        rend.add(str(v))
-            picked = [n for n in fg["numbers"] if any(r in str(n.get("value") or "") for r in rend)] or fg["numbers"]
-        return f"{fg['id']}: " + "; ".join(f"{n.get('label')}: {n.get('value')}" for n in picked[:6]), fg.get("page")
+        rend = set()
+        for k in _EST_NUMS:
+            v = est.get(k)
+            if v is not None:
+                try:
+                    rend |= {r for r in C._renderings(v) if len(r) >= 2 and r not in ("0", "00")}
+                except Exception:
+                    rend.add(str(v))
+        picked = [n for n in fg["numbers"] if (row and row in str(n.get("label") or "").lower())
+                  or any(r in str(n.get("value") or "") for r in rend)] or fg["numbers"]
+        return f"{fg['id']}: " + "; ".join(f"{n.get('label')}: {n.get('value')}" for n in picked[:8]), fg.get("page")
     return None, None
 
 

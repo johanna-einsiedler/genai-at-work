@@ -1,6 +1,6 @@
 # Split extraction, a trial — Experimental evidence on the productivity effects of generative artificial intelligence (7c28763e769d)
 
-Four passes run 2026-10-27 16:42 with gemini-3.1-pro-preview, prompt version 077f376edb; 79,835 input and 50,917 output tokens, about $0.77. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-10-27 16:43 with gemini-3.1-pro-preview, prompt version 077f376edb; 79,835 input and 50,917 output tokens, about $0.77. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -351,7 +351,7 @@ Numbers found on the page: 10/10.
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 22 result row(s) (11 reference-arm rows, 22 marked main). Quotes found: 79/79.
+1 task(s), 2 arm(s), 22 result row(s) (11 reference-arm rows, 22 marked main). Quotes found: 75/79.
 
 ### Result rows
 
@@ -380,9 +380,9 @@ Numbers found on the page: 10/10.
 | T1 | C |  | Usage of ChatGPT in actual job | full sample | 2-month follow-up | reference | ✓ |  | 27.0 |  |  |  |  | text |
 | T1 | T1 | C | Usage of ChatGPT in actual job | full sample | 2-month follow-up | main | ✓ |  | 42.0 |  |  |  | < 0.01 | text |
 
-### Checks: 3 failing, 1 warnings
+### Checks: 4 failing, 0 warnings
 
-- **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 17.0 does not appear in its quote
-- **fail** `tasks[0].results[2].stats:mean` number_not_in_quote: mean = 3.802 does not appear in its quote
-- **fail** `tasks[0].results[3].stats:mean` number_not_in_quote: mean = 4.53 does not appear in its quote
-- **warn** `tasks[0].results[7].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.405 is on the cited page but not in the quote
+- **fail** `tasks[0].results[9].stats` quote_not_found: quote not found in the PDF text (p. 5): "Fig. 3: Treatment Effect (Job Satisfaction): 0.47 SDs; 95% CI (Job Satisfaction): [0.29, 0.65]; Treatment Effect (Self-E"
+- **fail** `tasks[0].results[9].effect` quote_not_found: quote not found in the PDF text (p. 5): "Fig. 3: Treatment Effect (Job Satisfaction): 0.47 SDs; 95% CI (Job Satisfaction): [0.29, 0.65]; Treatment Effect (Self-E"
+- **fail** `tasks[0].results[11].stats` quote_not_found: quote not found in the PDF text (p. 5): "Fig. 3: Treatment Effect (Job Satisfaction): 0.47 SDs; 95% CI (Job Satisfaction): [0.29, 0.65]; Treatment Effect (Self-E"
+- **fail** `tasks[0].results[11].effect` quote_not_found: quote not found in the PDF text (p. 5): "Fig. 3: Treatment Effect (Job Satisfaction): 0.47 SDs; 95% CI (Job Satisfaction): [0.29, 0.65]; Treatment Effect (Self-E"
