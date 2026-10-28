@@ -51,8 +51,12 @@ from .sections import ABSTRACT, HEADING, classify  # noqa: E402
 
 OUT = T.EXTRACTION / "split"
 STORE = T.EXTRACTION / "llm"
-MAX_OUT = 48000
+MAX_OUT = 60000
 ROLES = ("main", "supporting", "robustness")
+SHORT_A = ("\n\nThe previous answer was too long to return. Answer again with the same units but shorter: quotes of at most 25 words, "
+           "descriptions of one short sentence, and only the estimands the paper reports a number for.")
+SHORT_C = ("\n\nThe previous answer was too long to return. Answer again with the main estimate of each estimand only (role main), "
+           "quotes of at most 25 words, and the orphan numbers summarised as one entry per exhibit.")
 
 
 # ------------------------------------------------------------------ the text
@@ -815,7 +819,7 @@ def run(rid, title, client, model=MODEL):
     # a: the estimands
     es = cached_call(cache, client, "estimands:1", estimands_prompt(),
                      f"Title: {title}\n\n# The tables and figures (headers and row labels only)\n\n{exhibit_headers(ex)}\n\n# The paper\n\n{text}",
-                     ESTIMANDS_SCHEMA, model=model, max_tokens=MAX_OUT)
+                     ESTIMANDS_SCHEMA, model=model, max_tokens=MAX_OUT, on_truncated=lambda u: u + SHORT_A)
     verify_estimands(es, pages, rpages)
     print(f"  a estimands: {len(es.get('tasks') or [])} tasks, {len(es.get('arms') or [])} arms, {len(es.get('outcomes') or [])} outcomes, "
           f"{len(es.get('estimands') or [])} estimands {time.time() - t0:.0f}s", flush=True)
@@ -823,7 +827,7 @@ def run(rid, title, client, model=MODEL):
     em = cached_call(cache, client, "estimates:1", estimates_prompt(),
                      f"Title: {title}\n\n# Pass a: what the paper estimates\n\n{estimands_text(es)}\n\n# Pass b: the exhibits as printed\n\n{exhibits_text(ex)}"
                      f"\n\n# The paper (for the role of each estimate only)\n\n{text}",
-                     ESTIMATES_SCHEMA, model=model, max_tokens=MAX_OUT)
+                     ESTIMATES_SCHEMA, model=model, max_tokens=MAX_OUT, on_truncated=lambda u: u + SHORT_C)
     verify_estimates(em, pages, rpages)
     print(f"  c estimates: {len(em.get('estimates') or [])} estimates ({sum(1 for x in em.get('estimates') or [] if x.get('role') == 'main')} main), "
           f"{len(em.get('unmatched_estimands') or [])} estimands unmatched, {len(em.get('orphan_numbers') or [])} orphan numbers {time.time() - t0:.0f}s", flush=True)
@@ -881,14 +885,17 @@ def main() -> int:
     if not a.yes and sys.stdin.isatty() and input("proceed? [y/N] ").strip().lower() != "y":
         return 1
     client = make_client()
+    failed = []
     for rid in a.rid:
         print(f"{rid} {tt.get(rid, '')[:80]}", flush=True)
         try:
             run(rid, tt.get(rid, ""), client, a.model)
         except Exception as e:
             print(f"  error: {str(e)[:300]}", flush=True)
-            return 1
-    return 0
+            failed.append(rid)                                   # the next paper still runs
+    if failed:
+        print(f"{len(failed)} paper(s) failed: {' '.join(failed)}")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

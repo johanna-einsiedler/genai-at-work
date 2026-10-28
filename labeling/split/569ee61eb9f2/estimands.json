@@ -1,0 +1,3327 @@
+{
+ "tasks": [
+  {
+   "quote": "The experiment at Microsoft started in the first week of September 2022, involving 1,746 developers primarily located in the United States.",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Microsoft Experiment",
+   "description": "RCT at Microsoft",
+   "sample": "software developers at Microsoft",
+   "check": "page"
+  },
+  {
+   "quote": "The Accenture experiment started in the last week of July 2023 and included a number of Accenture offices located in Southeast Asia.",
+   "page": 6,
+   "task_id": "T2",
+   "name": "Accenture Experiment",
+   "description": "RCT at Accenture",
+   "sample": "software developers at Accenture",
+   "check": "page"
+  },
+  {
+   "quote": "The Anonymous Company experiment started in October 2023. It involved 3,054 developers who were all eventually invited to use Copilot.",
+   "page": 6,
+   "task_id": "T3",
+   "name": "Anonymous Company Experiment",
+   "description": "Staggered rollout RCT at Anonymous Company",
+   "sample": "software developers at Anonymous Company",
+   "check": "page"
+  },
+  {
+   "quote": "another experiment conducted by Accenture in April 2023... subset to the 204 developers who were not let go for our analysis",
+   "page": 32,
+   "task_id": "T4",
+   "name": "First Accenture Experiment",
+   "description": "Abandoned RCT at Accenture subsetted to retained employees",
+   "sample": "retained software developers at Accenture",
+   "check": "fragments"
+  },
+  {
+   "quote": "To obtain a more precise estimate, we combine estimates across experiments in the final column, taking the precision-weighted average",
+   "page": 12,
+   "task_id": "T5",
+   "name": "Pooled Analysis",
+   "description": "Precision-weighted average across experiments",
+   "sample": "software developers across Microsoft, Accenture, and Anonymous Company",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Of these developers, 50.4% were randomly selected to receive access to GitHub Copilot.",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T5"
+   ],
+   "label": "Microsoft Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "email encouragement and access to GitHub Copilot",
+   "sample": "software developers at Microsoft",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T5"
+   ],
+   "label": "Microsoft Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "no access to Copilot initially",
+   "sample": "software developers at Microsoft",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Randomization occurred at the developer level, with 61.3% of the 320 developers assigned to the treatment group.",
+   "page": 6,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2",
+    "T5"
+   ],
+   "label": "Accenture Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "email encouragement, access to Copilot, and training",
+   "sample": "software developers at Accenture",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
+   "page": 6,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2",
+    "T5"
+   ],
+   "label": "Accenture Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "no access to Copilot initially",
+   "sample": "software developers at Accenture",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "all users gained access to the tool over two months, but access dates were randomized",
+   "page": 6,
+   "arm_id": "T4",
+   "task_ids": [
+    "T3",
+    "T5"
+   ],
+   "label": "Anonymous Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to Copilot",
+   "sample": "software developers at Anonymous Company",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023.",
+   "page": 6,
+   "arm_id": "T5",
+   "task_ids": [
+    "T3",
+    "T5"
+   ],
+   "label": "Anonymous Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "later staggered access to Copilot",
+   "sample": "software developers at Anonymous Company",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we proceed to analyze this experiment in this appendix by imputing that nobody in the Control group adopts Copilot until October ’23",
+   "page": 32,
+   "arm_id": "T6",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "First Accenture Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to Copilot",
+   "sample": "retained software developers at Accenture",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we lack adoption data for the control group until October ’23. Without this adoption data, any analysis is potentially biased.",
+   "page": 32,
+   "arm_id": "T7",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "First Accenture Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "no access to Copilot initially",
+   "sample": "retained software developers at Accenture",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+   "page": 12,
+   "arm_id": "T8",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Pooled Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to Copilot across all three experiments",
+   "sample": "treated developers across experiments",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+   "page": 12,
+   "arm_id": "T9",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Pooled Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "no access to Copilot initially across all three experiments",
+   "sample": "control developers across experiments",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "A main outcome of interest is the number of “pull requests”.",
+   "page": 6,
+   "outcome_id": "o1",
+   "measure": "Pull Requests",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "completed pull requests tracked through version control",
+   "finding_type": "productivity_volume",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Before submitting a pull request, a developer will work separately on her code, tracking smaller changes through “commits.”",
+   "page": 6,
+   "outcome_id": "o2",
+   "measure": "Commits",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "tracking smaller changes through commits",
+   "finding_type": "productivity_volume",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Periodically, the developer will “build” the code they are working on",
+   "page": 6,
+   "outcome_id": "o3",
+   "measure": "Builds",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "number of times code was compiled",
+   "finding_type": "productivity_volume",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Periodically, the developer will “build” the code they are working on, and we can observe whether it compiled successfully.",
+   "page": 6,
+   "outcome_id": "o4",
+   "measure": "Build Success Rate",
+   "unit": "rate",
+   "direction": "up",
+   "how_measured": "whether it compiled successfully",
+   "finding_type": "productivity_quality",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "we construct an approval rate—the fraction of reviewers who approved a given PR",
+   "page": 13,
+   "outcome_id": "o5",
+   "measure": "Approval Rate",
+   "unit": "rate",
+   "direction": "up",
+   "how_measured": "fraction of reviewers who approved a given PR",
+   "finding_type": "productivity_quality",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "as well as a binary indicator of whether the PR received at least one approval.",
+   "page": 13,
+   "outcome_id": "o6",
+   "measure": "Any Approver?",
+   "unit": "binary",
+   "direction": "up",
+   "how_measured": "binary indicator of whether the PR received at least one approval",
+   "finding_type": "productivity_quality",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "We also observe the total number of comments a PR receives",
+   "page": 13,
+   "outcome_id": "o7",
+   "measure": "# Comments Received",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "total number of comments a PR receives",
+   "finding_type": "productivity_quality",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "In addition, we track the number of merge conflicts, either per PR or per file",
+   "page": 13,
+   "outcome_id": "o8",
+   "measure": "# Conflicts",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "number of merge conflicts per PR",
+   "finding_type": "productivity_quality",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "In addition, we track the number of merge conflicts, either per PR or per file",
+   "page": 13,
+   "outcome_id": "o9",
+   "measure": "# Conflicts Per File",
+   "unit": "rate",
+   "direction": "down",
+   "how_measured": "number of merge conflicts per file",
+   "finding_type": "productivity_quality",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Finally, we measure the time elapsed between a PR’s initial submission and its eventual incorporation into the codebase.",
+   "page": 13,
+   "outcome_id": "o10",
+   "measure": "Hours To PR Completion",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "time elapsed between initial submission and incorporation",
+   "finding_type": "productivity_time",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e9",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Pull Requests",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e10",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Pull Requests",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e11",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Commits",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e12",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Commits",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e13",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Builds",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e14",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Builds",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e15",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Build Success Rate",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e16",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Build Success Rate",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e17",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "T5",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Anonymous, Treatment vs Control on Pull Requests",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e18",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "T5",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Anonymous, Treatment vs Control on Pull Requests",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e19",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Pull Requests",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e20",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Pull Requests",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e21",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Commits",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e22",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Commits",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e23",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Builds",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e24",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Builds",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e25",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Build Success Rate",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides difference-in-difference estimates (DiD) and weighted IV (W-IV) estimates of the effect of GitHub Copilot adoption on various productivity measures.",
+   "page": 12,
+   "estimand_id": "e26",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Build Success Rate",
+   "check": "page"
+  },
+  {
+   "quote": "This table investigates the effects of GitHub Copilot adoption on various measures of code quality.",
+   "page": 14,
+   "estimand_id": "e27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Approval Rate",
+   "check": "page"
+  },
+  {
+   "quote": "This table investigates the effects of GitHub Copilot adoption on various measures of code quality.",
+   "page": 14,
+   "estimand_id": "e28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Approval Rate",
+   "check": "page"
+  },
+  {
+   "quote": "This table investigates the effects of GitHub Copilot adoption on various measures of code quality.",
+   "page": 14,
+   "estimand_id": "e29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Any Approver?",
+   "check": "page"
+  },
+  {
+   "quote": "This table investigates the effects of GitHub Copilot adoption on various measures of code quality.",
+   "page": 14,
+   "estimand_id": "e30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Any Approver?",
+   "check": "page"
+  },
+  {
+   "quote": "This table investigates the effects of GitHub Copilot adoption on various measures of code quality.",
+   "page": 14,
+   "estimand_id": "e31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o7",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on # Comments Received",
+   "check": "page"
+  },
+  {
+   "quote": "This table investigates the effects of GitHub Copilot adoption on various measures of code quality.",
+   "page": 14,
+   "estimand_id": "e32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o7",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on # Comments Received",
+   "check": "page"
+  },
+  {
+   "quote": "This table investigates the effects of GitHub Copilot adoption on various measures of code quality.",
+   "page": 14,
+   "estimand_id": "e33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o8",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on # Conflicts",
+   "check": "page"
+  },
+  {
+   "quote": "This table investigates the effects of GitHub Copilot adoption on various measures of code quality.",
+   "page": 14,
+   "estimand_id": "e34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o8",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on # Conflicts",
+   "check": "page"
+  },
+  {
+   "quote": "This table investigates the effects of GitHub Copilot adoption on various measures of code quality.",
+   "page": 14,
+   "estimand_id": "e35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o9",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on # Conflicts Per File",
+   "check": "page"
+  },
+  {
+   "quote": "This table investigates the effects of GitHub Copilot adoption on various measures of code quality.",
+   "page": 14,
+   "estimand_id": "e36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o9",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on # Conflicts Per File",
+   "check": "page"
+  },
+  {
+   "quote": "This table investigates the effects of GitHub Copilot adoption on various measures of code quality.",
+   "page": 14,
+   "estimand_id": "e37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Hours To PR Completion",
+   "check": "page"
+  },
+  {
+   "quote": "This table investigates the effects of GitHub Copilot adoption on various measures of code quality.",
+   "page": 14,
+   "estimand_id": "e38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Hours To PR Completion",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e47",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Pull Requests at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e48",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Pull Requests at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e49",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Commits at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e50",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Commits at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e51",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Builds at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e52",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Builds at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e53",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Build Success Rate at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e54",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Accenture, Treatment vs Control on Build Success Rate at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e55",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Pull Requests at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e56",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Pull Requests at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e57",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Commits at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e58",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Commits at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e59",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Builds at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e60",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Builds at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e61",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Build Success Rate at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We investigate the ITT effects of assigning a developer to the treatment group in the Microsoft and Accenture experiments",
+   "page": 25,
+   "estimand_id": "e62",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": "Initial phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Build Success Rate at Initial phase",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e63",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Short Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Pull Requests at Short Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e64",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Short Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Pull Requests at Short Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e65",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Pull Requests at Long Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e66",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Pull Requests at Long Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e67",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Short Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Commits at Short Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e68",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Short Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Commits at Short Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e69",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Commits at Long Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e70",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Commits at Long Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e71",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Short Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Builds at Short Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e72",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Short Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Builds at Short Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e73",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Builds at Long Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e74",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Builds at Long Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e75",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": "Short Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Build Success Rate at Short Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e76",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": "Short Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Build Success Rate at Short Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e77",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Build Success Rate at Long Term",
+   "check": "page"
+  },
+  {
+   "quote": "We separate out treatment effects by whether a developer has adopted GitHub Copilot within the last three months",
+   "page": 27,
+   "estimand_id": "e78",
+   "task_id": "T5",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled, Treatment vs Control on Build Success Rate at Long Term",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides estimates of the effect of GitHub Copilot adoption on the number of Pull Requests, Commits, Builds, and Build Success Rates in the first Accenture experiment.",
+   "page": 33,
+   "estimand_id": "e79",
+   "task_id": "T4",
+   "arm_id": "T6",
+   "vs_arm_id": "T7",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In First Accenture, Treatment vs Control on Pull Requests",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides estimates of the effect of GitHub Copilot adoption on the number of Pull Requests, Commits, Builds, and Build Success Rates in the first Accenture experiment.",
+   "page": 33,
+   "estimand_id": "e80",
+   "task_id": "T4",
+   "arm_id": "T6",
+   "vs_arm_id": "T7",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In First Accenture, Treatment vs Control on Commits",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides estimates of the effect of GitHub Copilot adoption on the number of Pull Requests, Commits, Builds, and Build Success Rates in the first Accenture experiment.",
+   "page": 33,
+   "estimand_id": "e81",
+   "task_id": "T4",
+   "arm_id": "T6",
+   "vs_arm_id": "T7",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In First Accenture, Treatment vs Control on Builds",
+   "check": "page"
+  },
+  {
+   "quote": "This table provides estimates of the effect of GitHub Copilot adoption on the number of Pull Requests, Commits, Builds, and Build Success Rates in the first Accenture experiment.",
+   "page": 33,
+   "estimand_id": "e82",
+   "task_id": "T4",
+   "arm_id": "T6",
+   "vs_arm_id": "T7",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In First Accenture, Treatment vs Control on Build Success Rate",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e83",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Short Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Short Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e84",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Long Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e85",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Junior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Junior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e86",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Senior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e87",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Low Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Low Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e88",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e89",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Short Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Short Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Long Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e91",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Junior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Junior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e92",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Senior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e93",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Low Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Low Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e94",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e95",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Short Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Short Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e96",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Long Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e97",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Junior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Junior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e98",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Senior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e99",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Low Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Low Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e100",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e101",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Short Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Short Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e102",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Long Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e103",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Junior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Junior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e104",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Senior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e105",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Low Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Low Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 18,
+   "estimand_id": "e106",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e107",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Short Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Short Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e108",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Long Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e109",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Junior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Junior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e110",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Senior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e111",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Low Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Low Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e112",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e113",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Short Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Short Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e114",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Long Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e115",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Junior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Junior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e116",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Senior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e117",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Low Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Low Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e118",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e119",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Short Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Short Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e120",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Long Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e121",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Junior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Junior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e122",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Senior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e123",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Low Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Low Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e124",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e125",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Short Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Short Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e126",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Long Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e127",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Junior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Junior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e128",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Senior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e129",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Low Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Low Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides ITT estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 26,
+   "estimand_id": "e130",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e131",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Tenure Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Tenure Q1",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e132",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Tenure Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Tenure Q2",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e133",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Tenure Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Tenure Q3",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e134",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Tenure Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Tenure Q4",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e135",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Pre-Productivity Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Pre-Productivity Q1",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e136",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Pre-Productivity Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Pre-Productivity Q2",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e137",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Pre-Productivity Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Pre-Productivity Q3",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e138",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Pre-Productivity Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Pull Requests, for Pre-Productivity Q4",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e139",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Tenure Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Tenure Q1",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e140",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Tenure Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Tenure Q2",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e141",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Tenure Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Tenure Q3",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e142",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Tenure Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Tenure Q4",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e143",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Pre-Productivity Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Pre-Productivity Q1",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e144",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Pre-Productivity Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Pre-Productivity Q2",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e145",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Pre-Productivity Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Pre-Productivity Q3",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e146",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Pre-Productivity Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Commits, for Pre-Productivity Q4",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e147",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Tenure Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Tenure Q1",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e148",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Tenure Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Tenure Q2",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e149",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Tenure Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Tenure Q3",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e150",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Tenure Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Tenure Q4",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e151",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Pre-Productivity Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Pre-Productivity Q1",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e152",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Pre-Productivity Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Pre-Productivity Q2",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e153",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Pre-Productivity Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Pre-Productivity Q3",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e154",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Pre-Productivity Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Builds, for Pre-Productivity Q4",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e155",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Tenure Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Tenure Q1",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e156",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Tenure Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Tenure Q2",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e157",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Tenure Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Tenure Q3",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e158",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Tenure Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Tenure Q4",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e159",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Pre-Productivity Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Pre-Productivity Q1",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e160",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Pre-Productivity Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Pre-Productivity Q2",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e161",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Pre-Productivity Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Pre-Productivity Q3",
+   "check": "page"
+  },
+  {
+   "quote": "This figure provides weighted IV estimates of the effect of adopting Copilot on the total number of pull requests, commits, builds, and build success rate",
+   "page": 38,
+   "estimand_id": "e162",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Pre-Productivity Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft, Treatment vs Control on Build Success Rate, for Pre-Productivity Q4",
+   "check": "page"
+  }
+ ]
+}
