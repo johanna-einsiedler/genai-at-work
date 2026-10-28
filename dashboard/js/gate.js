@@ -4,7 +4,7 @@
 // casual visitors and search engines, nothing more. Set or remove the password with
 // scripts/dashboard/gate.py; an empty HASH switches the gate off.
 (function () {
-  const HASH = "e0b9af43855350a562cef9733f949c1751aa79ceddd4070c4bd6f0c8599d133b"; // sha256(SALT + password), hex — written by scripts/dashboard/gate.py
+  const HASH = "937b7aab297aa80327673194183a84e5611c9976851fa5c637a3feaa812a5693"; // sha256(SALT + password), hex — written by scripts/dashboard/gate.py
   const SALT = "genai-at-work/";
   if (!HASH) return;
   const KEY = "gate:" + HASH.slice(0, 12);
