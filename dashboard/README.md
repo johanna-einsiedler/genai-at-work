@@ -50,3 +50,14 @@ unzip it into `data/`, point `data/config.json` at the folder. No code changes.
 `.github/workflows/pages.yml` deploys `dashboard/` to GitHub Pages on every push to `main` that
 touches it. To be listed on metalens.tech/dashboards, register the page's URL on the dataset
 page once the dataset is public.
+
+## The password gate
+
+`js/gate.js` hides both pages behind a password while the pilot is not public. It is a
+curtain, not a lock: GitHub Pages serves every file (the release JSON included) whatever
+the viewer typed, so it keeps out casual visitors and search engines (both pages also carry
+`noindex`), nothing more. The password is checked against a SHA-256 hash in the file and
+remembered for the browser session.
+
+    python3 scripts/dashboard/gate.py 'the password'   # set or change it
+    python3 scripts/dashboard/gate.py --off            # open the page to everyone
