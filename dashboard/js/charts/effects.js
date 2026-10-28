@@ -1,5 +1,6 @@
 // effects.js — one dot per estimate, by outcome kind: a % panel and a standardised panel.
 import { svgIn, widthOf, hash01, legend, block, countLine, pctText, gText, describeEstimate, esc } from "./shared.js";
+import { pickHeadlines } from "../derive.js";
 
 const d3 = window.d3;
 
@@ -45,8 +46,12 @@ export function drawPanel(root, rows, panel, { yKey, yLabel, colour, tips, table
 }
 
 export function drawEffects(roots, model, { tips, tables, colour, classLabel, state }) {
-  const pick = (d) => d.role !== "reference" && !d.subgroupRow && (state.all || d.role === "main");
-  const rows = model.rows.filter(pick);
+  const base = model.rows.filter((d) => d.role !== "reference" && !d.subgroupRow);
+  let rows;
+  if (state.mode === "all") rows = base;
+  else if (state.mode === "main") rows = base.filter((d) => d.role === "main");
+  else { const h = new Set(pickHeadlines(base.filter((d) => d.role === "main" && (d.pct || d.g))).map((d) => d.i)); rows = base.filter((d) => h.has(d.i)); }
+  const what = state.mode === "one" ? "headline estimates (one per study and task)" : state.mode === "main" ? "main estimates" : "estimates";
   const pctRows = rows.filter((d) => d.pct), gRows = rows.filter((d) => d.g);
   const yKey = (d) => d.findingType || d.outcomeClass || "other";
   for (const [root, panel, rs, title, caption, axisTitle] of [
@@ -60,7 +65,7 @@ export function drawEffects(roots, model, { tips, tables, colour, classLabel, st
     items.push({ label: "not yet verified by a coder (hollow)", hollow: true, round: true });
     legend(root, items);
     const skipped = rows.length - rs.length;
-    countLine(root, `${rs.length} of ${rows.length} ${state.all ? "" : "main "}estimates on this scale${skipped ? `; ${skipped} are in other units and appear on the paper cards` : ""}.`);
+    countLine(root, `${rs.length} of ${rows.length} ${what} on this scale${skipped ? `; ${skipped} are in other units and appear on the paper cards` : ""}.`);
   }
   function classLabelTask(k) { return state.taskLabel ? state.taskLabel(k) : k; }
 }

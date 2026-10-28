@@ -5,6 +5,7 @@ import { loadAll, statusLine } from "./load.js";
 import { colourScale } from "./charts/shared.js";
 import { drawTimeline } from "./charts/timeline.js";
 import { drawEffects, drawSubgroups } from "./charts/effects.js";
+import { drawRadial } from "./charts/radial.js";
 import { drawMatrix, drawBars } from "./charts/coverage.js";
 
 const $ = (s) => document.querySelector(s);
@@ -13,7 +14,7 @@ async function main() {
   const ctx = await loadAll();
   const { release, meta, tables, studies, model, counts: c, labelOf } = ctx;
   const { cred, rel, ds, dsUrl } = statusLine(ctx);
-  const state = { all: false, taskLabel: (k) => labelOf(tables.entries, "task_label", k) };
+  const state = { mode: "one", all: false, taskLabel: (k) => labelOf(tables.entries, "task_label", k) };
   const colour = colourScale(model.rows.filter((d) => d.role !== "reference").map((d) => d.taskLabel || "other"));
   const classLabel = (k) => labelOf(tables.results, "finding_type", k);
 
@@ -31,12 +32,14 @@ async function main() {
   drawMatrix($("#matrix"), model, { tips: tipsOv, tables, labelOf });
   drawBars($("#bars"), model, { tips: tipsOv, tables, labelOf });
   const controls = $("#fx-controls");
-  controls.innerHTML = `<button class="seg on" data-all="0">main estimates</button><button class="seg" data-all="1">all estimates</button>`;
+  controls.innerHTML = `<button class="seg on" data-mode="one">one per study and task</button><button class="seg" data-mode="main">main estimates</button><button class="seg" data-mode="all">all estimates</button>`;
   const redraw = () => {
+    state.all = state.mode === "all";
+    drawRadial($("#fx-radial"), model, { tips: tipsFx, tables, colour, labelOf, state });
     drawEffects({ pct: $("#fx-pct"), g: $("#fx-g") }, model, { tips: tipsFx, tables, colour, classLabel, state });
     drawSubgroups($("#sub"), model, { tips: tipsSub, tables, colour, state });
   };
-  controls.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.all = b.dataset.all === "1"; controls.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); redraw(); }));
+  controls.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; controls.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); redraw(); }));
   redraw();
 
   const how = Object.entries(c.pctBy).map(([k, v]) => `${v} ${k}`).join(", ");
@@ -51,8 +54,8 @@ async function main() {
     </div>
     <h3>What is derived here</h3>
     <p>The release carries numbers as printed. This page derives two things for the figures. <b>Percent change</b> against the reference arm: ${esc(how) || "—"}; a percent change is derived only for outcomes on a ratio scale (counts, times, rates, shares), never for scores, rating scales, coefficients or logs. <b>Standardised difference</b>: ${esc(howG) || "—"}. For outcomes where lower is better (time, errors) the sign is flipped, so positive always means the AI arm did better; the tooltip states the printed value. ${c.nativeOnly} estimates in other units (regression coefficients, differences-in-differences, interactions, scores) are not plotted; they are in the <a href="papers.html">studies</a> as reported. Nothing is pooled across papers.</p>
-    <h3>One dot per estimate</h3>
-    <p>A paper with several tasks, treatment arms, outcomes or subgroups contributes one dot per estimand (task × arm × reference arm × outcome × subgroup × horizon), each against its own reference arm. No paper is weighted or summarised, so a paper that reports many outcomes shows many dots; the counts in each band say how many.</p>
+    <h3>One dot per estimate, or one per study and task</h3>
+    <p>A paper with several tasks, treatment arms, outcomes or subgroups contributes one dot per estimand (task × arm × reference arm × outcome × subgroup × horizon), each against its own reference arm; nothing is weighted or pooled. The default view keeps one <b>headline estimate per study and task</b>, chosen by a fixed rule among the main estimates for the full sample on a common scale: (a) the task's primary horizon, the one that the most outcome × arm pairs share; (b) the first treatment arm the paper defines; (c) the first outcome the paper defines, work performance before behaviour, subjective reports and learning; (d) the first estimate. The same rule, restricted to time outcomes, picks the headline dots of the time-saved chart. "Main estimates" shows every main estimate and "all estimates" adds the supporting and robustness ones.</p>
     <h3>Status</h3>
     <p>${esc(cred.label || "")}: ${fmt(cred.audited)} of ${fmt(cred.n_records)} records verified by a human. ${esc(rel.notes || "")}</p>
     <h3>Cite</h3>

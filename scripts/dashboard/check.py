@@ -67,6 +67,7 @@ def main() -> int:
     c = Counter()
     pct_by, g_by = Counter(), Counter()
     no_ev = []
+    plotted = set()
     for r in results:
         role = role_of(r)
         c[role] += 1
@@ -100,10 +101,18 @@ def main() -> int:
         if (pct or g) and not FULL.match(r["get"]("subgroup") or ""):
             c["subgroup"] += 1
         if pct or g:
+            plotted.add(r["i"])
             cols = ["effect_value"] if evl is not None else ["mean"]
             if not any(cells.get(str(r["i"]), {}).get(col) for col in cols):
                 no_ev.append((r["rec"][:8], r["i"], cols))
-    print(f"rows {len(results)}: reference {c['reference']}, main {c['main']}, supporting {c['supporting']}, robustness {c['robustness']}")
+    # the headline rule (js/derive.js pickHeadlines): one per study × task among the main, full-sample rows on a common scale
+    from collections import defaultdict
+    groups = defaultdict(list)
+    for r in results:
+        if role_of(r) == "main" and FULL.match(r["get"]("subgroup") or "") and r["i"] in plotted:
+            groups[(r["rec"], r["get"]("task_id"))].append(r)
+    heads = len(groups)
+    print(f"rows {len(results)}: reference {c['reference']}, main {c['main']}, supporting {c['supporting']}, robustness {c['robustness']}; headline (one per study × task) {heads}")
     print(f"percent panel {c['pct']}: " + ", ".join(f"{v} {k}" for k, v in pct_by.items()))
     print(f"standardised panel {c['g']}: " + ", ".join(f"{v} {k}" for k, v in g_by.items()))
     print(f"native only {c['nativeOnly']}; plotted subgroup estimates {c['subgroup']}")

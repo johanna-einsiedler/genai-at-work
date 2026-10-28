@@ -189,3 +189,30 @@ footer { padding: 40px 0 60px; font-size: 13px; color: var(--muted); border-top:
 .armhead { font-size: 13.5px; font-weight: 500; margin: 10px 0 4px; }
 .paper .tablewrap { margin-bottom: 4px; }
 .gini td.n { font-variant-numeric: tabular-nums; }
+
+/* ── the hero drawing and its motion ──────────────────────────────────── */
+.hero .eyebrow { margin-bottom: 18px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 400px); gap: 36px; align-items: center; }
+.hero-art { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.hero-art svg { width: 100%; height: auto; display: block; }
+.hero-art line, .hero-art path, .hero-art circle, .hero-art rect { stroke: var(--stroke); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+.hero-art .dash { stroke-dasharray: 6 4; }
+.hero-art .dashdot { stroke-dasharray: 12 4 2 4; opacity: .7; }
+.hero-art .dotted { stroke-dasharray: 1.5 3.5; }
+.hero-art .thin { opacity: .55; }
+.hero-art .ghost { stroke-dasharray: 4 3; opacity: .6; }
+.hero-art .studies rect { fill: var(--blue); }
+.hero-art .diamond { fill: var(--green); }
+.hero-art .ai rect { fill: var(--pink); }
+.hero-art .stack rect { fill: var(--blue); }
+.hero-art .core { fill: var(--ink); stroke: none; }
+.hero-art .ring { fill: var(--paper); }
+.hero-art .spin { transform-origin: 240px 180px; transform-box: view-box; animation: spin 120s linear infinite; }
+.hero-art .study rect { animation: slide 1.6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 0.18s + 0.2s); }
+.hero-art .diamond { animation: rise 1.2s ease-out both; animation-delay: 1.4s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slide { from { transform: translateX(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rise { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-art * { animation: none !important; } }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { max-width: 420px; } }
+.fig .wedge { stroke: var(--stroke); stroke-width: 0.6; fill-opacity: .9; }
