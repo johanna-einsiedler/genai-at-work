@@ -79,7 +79,7 @@ export function drawSubgroups(root, model, { tips, tables, colour, state }) {
   drawPanel(root, pctRows, "pct", { yKey, yLabel: (k) => k, colour, tips, tables, title: "By subgroup, in percent", caption: "Each band is one paper's split of its sample.", axisTitle: "% change vs the reference arm →" });
   drawPanel(root, gRows, "g", { yKey, yLabel: (k) => k, colour, tips, tables, title: "By subgroup, standardised", caption: "", axisTitle: "standardised difference (SD) →" });
   countLine(root, `${rows.length} subgroup estimates: ${pctRows.length} in percent, ${gRows.length} standardised${other.length ? `, ${other.length} in other units (in the studies)` : ""}.`);
-  drawSpread(root, [...pctRows, ...gRows], tips, tables);
+  // the spread of gains across subgroups (drawSpread, below) is switched off for now
 }
 
 // the spread of gains across a paper's subgroups: per paper × outcome × horizon × scale with two

@@ -18,8 +18,8 @@ the figure. The page fetches, so it needs an http server:
 3. Effects on performance in two panels — % change against the reference arm and standardised
    differences — one dot per estimate by outcome kind; main estimates large, the rest small,
    unverified rows hollow. Nothing is pooled across units or papers.
-4. Who benefits: the estimates reported for a part of the sample, and per paper × outcome × arm
-   the spread of gains across its subgroups (gap and an equal-weight Gini coefficient).
+4. Who benefits: the estimates reported for a part of the sample. (The spread of gains across
+   a paper's subgroups, `drawSpread` in effects.js, is switched off for now.)
 5. Methods and status, the citation from `release.json`.
 
 `papers.html`: every study listed under each task type it covers; per study its design (the
