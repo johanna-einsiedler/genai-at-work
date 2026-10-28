@@ -37,7 +37,7 @@ export function drawTimeline(root, model, { tables, labelOf, studies, tips }) {
     const cats = colour.keys.map((k) => (k === "other" ? "other" : k));
     const catOf = (k) => (colour.keys.includes(k) ? k : "other");
     const stacks = months.map((m) => { const c = cells.get(m) || new Map(); const seg = {}; for (const [k, ps] of c) seg[catOf(k)] = (seg[catOf(k)] || []).concat(ps); return { m, seg }; });
-    const W = Math.min(980, widthOf(body)), left = 36, right = 10, top = 10, bottom = 44, H = 260;
+    const W = Math.min(980, widthOf(body)), left = 36, right = 10, top = 10, bottom = 54, H = 270;
     const svg = svgIn(body, W, H, "papers over time");
     const x = d3.scaleBand().domain(months).range([left, W - right]).paddingInner(0.25);
     const ymax = Math.max(2, d3.max(stacks, (s) => d3.sum(Object.values(s.seg), (v) => v.length)) || 0);
@@ -48,7 +48,7 @@ export function drawTimeline(root, model, { tables, labelOf, studies, tips }) {
     const every = Math.max(1, Math.ceil(months.length / Math.max(6, W / 70)));
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`)
       .call(d3.axisBottom(x).tickValues(months.filter((m, i) => i % every === 0)).tickFormat(monthLabel).tickSize(3))
-      .selectAll("text").attr("transform", "rotate(-40)").attr("text-anchor", "end").attr("dx", "-4").attr("dy", "2");
+      .selectAll("text").attr("transform", "translate(0,8) rotate(-40)").attr("text-anchor", "end").attr("dx", "-4").attr("dy", "2");
     const segs = [];
     for (const s of stacks) { let y0 = 0; for (const k of cats) { const ps = s.seg[k]; if (!ps || !ps.length) continue; segs.push({ m: s.m, k, ps, y0, y1: y0 + ps.length }); y0 += ps.length; } }
     const marks = svg.append("g").selectAll("rect").data(segs).join("rect").attr("class", "mark")

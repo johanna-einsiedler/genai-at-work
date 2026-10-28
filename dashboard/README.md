@@ -17,7 +17,7 @@ the figure. The page fetches, so it needs an http server:
 2. What the evidence covers: tasks × AI role, who did the tasks, their expertise.
 3. Effects on performance in two panels — % change against the reference arm and standardised
    differences — one dot per estimate by outcome kind; main estimates large, the rest small,
-   unverified rows hollow. Nothing is pooled across units or papers.
+   unverified rows with a dashed outline. Nothing is pooled across units or papers.
 4. Who benefits: the estimates reported for a part of the sample. (The spread of gains across
    a paper's subgroups, `drawSpread` in effects.js, is switched off for now.)
 5. Methods and status, the citation from `release.json`.

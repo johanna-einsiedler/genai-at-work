@@ -49,7 +49,7 @@ async function main() {
       <div class="step"><div class="k">1</div><b>Search and screening.</b> Papers found across sources, screened on the abstract and the full text against four criteria (an AI treatment, a work outcome, per-person or per-team measurement, a comparison design).</div>
       <div class="step"><div class="k">2</div><b>Four-pass extraction.</b> A model transcribes every table, figure and text number as printed; lists the tasks, arms, outcomes and estimands; maps each estimand to the estimates the paper reports; and codes the study, task and arm variables. The abstract is withheld.</div>
       <div class="step"><div class="k">3</div><b>Checks.</b> Every quote is located in the PDF and every number is checked to be in its quote; failures are listed for review.</div>
-      <div class="step"><div class="k">4</div><b>Coders.</b> Two coders define the tasks, arms and outcomes from the evidence alone, match the model's estimands to them and accept or reject each estimate. Verified rows appear filled; unverified rows hollow.</div>
+      <div class="step"><div class="k">4</div><b>Coders.</b> Two coders define the tasks, arms and outcomes from the evidence alone, match the model's estimands to them and accept or reject each estimate. Unverified rows carry a dashed outline.</div>
       <div class="step"><div class="k">5</div><b>Release.</b> The dataset is frozen as a Metalens release (tables and the evidence behind each cell); this page reads that release and nothing else.</div>
     </div>
     <h3>What is derived here</h3>

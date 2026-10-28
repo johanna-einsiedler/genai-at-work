@@ -38,7 +38,7 @@ export function drawRadial(root, model, { tips, tables, colour, labelOf, state }
     .attr("d", (s, i) => arc({ innerRadius: R + 6, outerRadius: R + 11, startAngle: a0(i) + Math.PI / 2, endAngle: a1(i) + Math.PI / 2 })).attr("fill", (s) => colour.of(s[0])).attr("stroke", "var(--stroke)").attr("stroke-width", 0.6);
   if (wide) {
     const lab = svg.append("g").selectAll("text").data(sectors).join("text").attr("class", "label")
-      .attr("transform", (s, i) => { const m = (a0(i) + a1(i)) / 2, r = R + 22; return `translate(${cx + r * Math.cos(m)},${cy + r * Math.sin(m)})`; })
+      .attr("transform", (s, i) => { const m = (a0(i) + a1(i)) / 2, r = R + 36; return `translate(${cx + r * Math.cos(m)},${cy + r * Math.sin(m)})`; })
       .attr("text-anchor", (s, i) => { const c = Math.cos((a0(i) + a1(i)) / 2); return c > 0.15 ? "start" : c < -0.15 ? "end" : "middle"; })
       .attr("dy", (s, i) => (Math.sin((a0(i) + a1(i)) / 2) < -0.6 ? "-0.9em" : Math.sin((a0(i) + a1(i)) / 2) > 0.6 ? "1.4em" : "0.35em"));
     const wrap = (t) => { const w = t.split(" "), out = []; let line = ""; for (const x of w) { if ((line + " " + x).trim().length > 16 && line) { out.push(line); line = x; } else line = (line + " " + x).trim(); } if (line) out.push(line); return out; };
@@ -62,7 +62,7 @@ export function drawRadial(root, model, { tips, tables, colour, labelOf, state }
   c.append("tspan").attr("x", cx).text("Time saved");
   c.append("tspan").attr("x", cx).attr("dy", "1.2em").text("by task type");
   legend(body, sectors.map(([k, rs]) => ({ label: `${labelOf(tables.entries, "task_label", k)} (${rs.length})`, colour: colour.of(k), round: true }))
-    .concat([{ label: "headline estimate (large) · other time outcomes (small)", colour: "var(--grey)", round: true }, { label: "not yet verified (hollow)", hollow: true, round: true }]));
+    .concat([{ label: "headline estimate (large) · other time outcomes (small)", colour: "var(--grey)", round: true }, { label: "not yet verified (dashed outline)", hollow: true, round: true }]));
   countLine(body, `${rows.length} time estimates from ${new Set(rows.map((d) => d.study)).size} studies; ${head.size} headline estimates (one per study and task).`);
   const det = document.createElement("details"); det.className = "table";
   det.innerHTML = `<summary>The ${rows.length} estimates as a table</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Task type</th><th>Outcome</th><th>Time saved</th><th>As reported</th><th>Headline</th></tr></thead><tbody>`

@@ -62,7 +62,7 @@ export function drawEffects(roots, model, { tips, tables, colour, classLabel, st
     drawPanel(root, rs, panel, { yKey, yLabel: classLabel, colour, tips, tables, title, caption, axisTitle });
     const items = colour.keys.map((k) => ({ label: k === "other" ? `other (${colour.folded.map(classLabelTask).join(", ")})` : (classLabelTask(k) || k), colour: colour.of(k), round: true }));
     items.push({ label: "main estimate (large) · supporting or robustness (small)", colour: "var(--grey)", round: true });
-    items.push({ label: "not yet verified by a coder (hollow)", hollow: true, round: true });
+    items.push({ label: "not yet verified by a coder (dashed outline)", hollow: true, round: true });
     legend(root, items);
     const skipped = rows.length - rs.length;
     countLine(root, `${rs.length} of ${rows.length} ${what} on this scale${skipped ? `; ${skipped} are in other units and appear on the paper cards` : ""}.`);

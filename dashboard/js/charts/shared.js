@@ -5,7 +5,7 @@ export { esc, fmt, svgIn, widthOf, hash01 };
 
 // six pastel slots in fixed order; a seventh category folds into "other" (grey). Identity never
 // rests on colour alone: every mark has a legend entry, a tooltip and a table twin.
-export const SLOTS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
+export const SLOTS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--c7)", "var(--c8)", "var(--c9)"];
 export const OTHER = "var(--grey-deep)";
 
 export function colourScale(values) {
