@@ -30,6 +30,7 @@ staged review layout (display.review layout "stages", Metalens branch stages-lay
 import argparse
 import csv
 import json
+import os
 import shutil
 import sys
 import time
@@ -321,8 +322,11 @@ def split_items(sp):
     return items
 
 
-def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, split=None):
-    """blind: nothing of the model and no evidence; evidence_only: the reader's items (passages
+def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, split=None, parts=None):
+    """parts: the split folder (load_split) when `m` is a four-pass record imported ASSISTED — its
+    result rows quote several passages (`_quote_parts`), each becomes an evidence row with the
+    exhibit as its source, and the tasks' outcomes come along with their quotes.
+    blind: nothing of the model and no evidence; evidence_only: the reader's items (passages
     and tables) shown and highlighted, no label prefilled and no task; split: the four-pass
     extraction (scripts/extraction/split.py) — no task and no label either, the exhibits and the
     passes' sentences as the items, the model's estimands and estimates in their paper tables
@@ -479,6 +483,14 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
             row["confidence"] = _conf(a)
             _with_runs(row, a, "arm_notes")
             arms.append(row)
+        outcomes = []
+        if parts is not None:
+            oq = {o.get("outcome_id"): o for o in (parts.get("estimands") or {}).get("outcomes") or []}
+            for j, o in enumerate(t.get("outcomes") or []):
+                outcomes.append({v["field"]: o.get(v["field"]) for v in T.by_level("outcome")})
+                q = oq.get(o.get("outcome_id")) or {}
+                if q.get("check") in FOUND and q.get("quote"):
+                    ev(q["quote"], q.get("page"), f"{at}.outcomes[{j}]", "outcome")
         results = []
         for j, r in enumerate(t.get("results") or []):
             rat = f"{at}.results[{j}]"
@@ -486,21 +498,27 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
             for v in T.by_level("result"):
                 row[v["field"]] = _other(r.get(v["field"]), v)
             row_cited = False
+            qparts = [(q, pg) for q, pg in (r.get("_quote_parts") or []) if q] if parts is not None else []
             for grp, (qk, pk) in S.QUOTE_GROUPS.items():
                 ids = r.get(f"{grp}_items") or []
                 if not ids and not r.get(qk):
                     continue
                 backed = [v["field"] for v in T.by_level("result") if v["qg"] == grp and r.get(v["field"]) is not None]
                 fb = {"quote": r.get(qk), "page": r.get(pk)}
-                for fld in backed:
-                    ev_items(ids, f"{rat}.{fld}", fallback=fb)
-                if not row_cited:
-                    ev_items(ids, rat, fallback=fb)                 # the row's own evidence: its first group
-                    row_cited = True
+                for fld in backed + ([] if row_cited else [None]):   # None: the row's own evidence, its first group
+                    path = f"{rat}.{fld}" if fld else rat
+                    if qparts:                                       # a split record: one row per quoted passage
+                        for q, pg in qparts:
+                            ev(q, pg, path, r.get("source") or "estimate")
+                    else:
+                        ev_items(ids, path, fallback=fb)
+                row_cited = True
             row["confidence"] = _conf(r)
             _with_runs(row, r, "result_notes")
             results.append(row)
         out["arms"], out["results"] = arms, results
+        if parts is not None:
+            out["outcomes"] = outcomes
         tasks.append(out)
     return {"paper_metadata": meta, "tasks": tasks, "evidence": evidence, "source_pdf": f"{m['record_id']}.pdf"}
 
@@ -514,6 +532,8 @@ def read_imported():
 
 SPLIT_DIR = T.EXTRACTION / "split"
 IMPORT_SPLIT = T.EXTRACTION / "metalens" / "import_split"
+IMPORT_PILOT = T.EXTRACTION / "metalens" / "import_pilot"       # the split records ASSISTED, for the dashboard's release
+METALENS_SRC = os.environ.get("METALENS_SRC", "/Users/einsie0004/Documents/research/42_labelling_software/stages-layout")
 
 
 def load_split(rid):
@@ -525,11 +545,13 @@ def load_split(rid):
             "exhibits": json.loads((d / "exhibits.json").read_text(encoding="utf-8"))}
 
 
-def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_only=False, split=False):
+def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_only=False, split=False, assisted=False):
     """out_dir: write somewhere else (a trial set for the interface) without touching imported.csv;
-    split: the four-pass records of labeling/split/ instead of the judge's, into import_split/."""
+    split: the four-pass records of labeling/split/ instead of the judge's, into import_split/;
+    split + assisted: the same records with tasks, arms, outcomes and results prefilled, into
+    import_pilot/ (the dashboard's release is cut from that dataset)."""
     scratch = out_dir is not None
-    out_dir = Path(out_dir) if out_dir else (IMPORT_SPLIT if split else IMPORT)
+    out_dir = Path(out_dir) if out_dir else (IMPORT_PILOT if split and assisted else IMPORT_SPLIT if split else IMPORT)
     out_dir.mkdir(parents=True, exist_ok=True)
     done = {} if (scratch or split) else read_imported()
     pool = load_pool()
@@ -537,7 +559,7 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
                   else [p.stem for p in sorted(MODEL_DIR.glob("*.json"))])
     written, skipped, issues_total = [], [], 0
     try:
-        sys.path.insert(0, str(Path("/Users/einsie0004/Documents/research/42_labelling_software/prod_pipeline copy")))
+        sys.path.insert(0, METALENS_SRC)
         from paperlens import preset_spec as PS  # type: ignore
         spec = PS.normalize(json.loads(PRESET_FILE.read_text()))
     except Exception:
@@ -551,7 +573,8 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
         if not m or m.get("status") != "done":
             continue
         _, pages = load_text(rid)
-        obj = import_file(m, pool.get(rid) or {}, pages, load_summary(rid), blind=blind, evidence_only=evidence_only, split=sp)
+        obj = (import_file(m, pool.get(rid) or {}, pages, load_summary(rid), parts=sp) if split and assisted
+               else import_file(m, pool.get(rid) or {}, pages, load_summary(rid), blind=blind, evidence_only=evidence_only, split=sp))
         if PS and spec:
             problems = [x for x in PS.validate_result(obj, spec) if x.get("code") not in ("missing_confidence",)]
             issues_total += len(problems)
@@ -561,7 +584,7 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
         src = PDF / f"{rid}.pdf"
         if src.exists():
             shutil.copyfile(src, out_dir / f"{rid}.pdf")
-        done[rid] = {"record_id": rid, "mode": "split" if split else "blind" if blind else "evidence" if evidence_only else "assisted", "prompt_hash": m.get("prompt_hash"),
+        done[rid] = {"record_id": rid, "mode": "pilot" if split and assisted else "split" if split else "blind" if blind else "evidence" if evidence_only else "assisted", "prompt_hash": m.get("prompt_hash"),
                      "schema_hash": T.schema_hash(), "preset_version": PRESET_VERSION,
                      "written_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
         written.append(rid)
@@ -584,6 +607,7 @@ def main() -> int:
     ap.add_argument("--blind", action="store_true", help="nothing prefilled, no evidence")
     ap.add_argument("--evidence", action="store_true", help="the reader's passages and tables shown and highlighted, no label prefilled")
     ap.add_argument("--split", action="store_true", help="the four-pass records of labeling/split/: structure blind, the model's estimands and estimates in their stages")
+    ap.add_argument("--assisted-split", action="store_true", help="the four-pass records with everything prefilled (tasks, arms, outcomes, results and their quotes), into import_pilot/ for the dashboard's release")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--out", help="write the import files to this folder instead, without recording them (a trial)")
     a = ap.parse_args()
@@ -592,7 +616,7 @@ def main() -> int:
         n = len(spec["paper"]["fields"]) + len(spec["entries"]["fields"]) + sum(len(c["fields"]) for c in spec["entries"]["children"])
         print(f"preset {PRESET_ID} v{PRESET_VERSION} ({n} fields, schema {T.schema_hash()}) -> {PRESET_FILE.relative_to(ROOT)} and .prompt.md")
         try:
-            sys.path.insert(0, "/Users/einsie0004/Documents/research/42_labelling_software/prod_pipeline copy")
+            sys.path.insert(0, METALENS_SRC)
             from paperlens import preset_spec as PS  # type: ignore
             for name in (PRESET_FILE, PRESET_DIR / f"{PRESET_ID}-evidence.json"):
                 try:
@@ -611,9 +635,10 @@ def main() -> int:
         if a.validate:
             print("validation runs as part of --import; use --import --force on a scratch copy to re-check")
         if a.do_import:
-            written, skipped, issues = write_imports(ids, a.blind, a.force, a.out, a.evidence, a.split)
-            where = Path(a.out) if a.out else IMPORT_SPLIT if a.split else IMPORT
-            print(f"import files: {len(written)} written ({'split' if a.split else 'blind' if a.blind else 'evidence only' if a.evidence else 'assisted'}), {len(skipped)} already "
+            split = a.split or a.assisted_split
+            written, skipped, issues = write_imports(ids, a.blind, a.force, a.out, a.evidence, split, a.assisted_split)
+            where = Path(a.out) if a.out else IMPORT_PILOT if a.assisted_split else IMPORT_SPLIT if a.split else IMPORT
+            print(f"import files: {len(written)} written ({'split, assisted' if a.assisted_split else 'split' if a.split else 'blind' if a.blind else 'evidence only' if a.evidence else 'assisted'}), {len(skipped)} already "
                   f"imported (skipped; --force to rewrite), {issues} validator issues -> {where}/")
     return 0
 

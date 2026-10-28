@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Cut the dashboard's data: a Metalens RELEASE of the extracted records.
+
+    python3 -m scripts.dashboard.build [--force] [--ids FILE] [--url http://127.0.0.1:8775]
+
+Steps, against the local Metalens engine (every request is the owner there):
+  1. the split records, assisted, as import files  (scripts.extraction.metalens --import --assisted-split)
+  2. a dataset "dashboard pilot" under the current preset; each paper imported once (--force re-imports)
+  3. a release of that dataset (409 "nothing changed" → the latest one is reused)
+  4. the release downloaded as static files into dashboard/data/<slug>-vN/ and
+     dashboard/data/config.json pointed at it; dashboard/metalens.json (the manifest an external
+     dashboard publishes) written from release.json
+  5. the paper-level fields (research design, sample, period …), which a release does not carry,
+     as the sidecar dashboard/data/<slug>-vN/studies.json, value with quote and page
+  6. lib/d3.v7.min.js and lib/metalens-dash.js refreshed from the Metalens checkout
+
+When the coders' verified dataset on metalens.tech is released, this script is not needed:
+download that release ("⬇ files" on the dataset page) into dashboard/data/ and point config.json
+at the folder; the page derives everything at load.
+"""
+import argparse
+import io
+import json
+import shutil
+import sys
+import time
+import zipfile
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.dashboard"
+
+from ..extraction import metalens as M  # noqa: E402
+from ..extraction import taxonomy as T  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+DASH = ROOT / "dashboard"
+DATA = DASH / "data"
+TITLE = "dashboard pilot"
+DESCRIPTION = ("Work experiments on generative AI: tasks, arms, outcomes and every reported estimate of "
+               "the included papers, extracted in four passes and checked against the PDF; verification by the coders in progress.")
+KEYWORDS = ["generative AI", "work", "productivity", "experiments", "systematic review", "living review"]
+AUTHORS = "Johanna Einsiedler, Ole Teutloff"
+STUDY_FIELDS = ("scale", "research_design", "experimental_design", "unit_of_analysis", "data_source",
+                "period_start_year", "period_start_month", "period_end_year", "period_end_month", "sample_size",
+                "preregistered", "incentivized", "vendor_affiliated", "focus_topic", "focus_dimension", "study_notes")
+
+
+def client(url):
+    import httpx
+    return httpx.Client(base_url=url, timeout=httpx.Timeout(600.0, connect=10.0), headers={"X-Session-Id": "dashboard-build"})
+
+
+def ensure_dataset(c, schema_id):
+    for d in c.get("/api/datasets").json()["datasets"]:
+        if d["title"] == TITLE and d.get("schema_id") == schema_id:
+            return d["id"], "reused"
+    r = c.post("/api/datasets", json={"title": TITLE, "schema_id": schema_id, "visibility": "private"})
+    r.raise_for_status()
+    ds = r.json()["id"]
+    c.patch(f"/api/datasets/{ds}", json={"description": DESCRIPTION, "keywords": KEYWORDS})
+    return ds, "created"
+
+
+def import_papers(c, ds, schema_id, folder, ids, force):
+    have = {d.get("filename"): d.get("id") for d in c.get("/api/documents", params={"dataset": ds, "limit": 5000}).json()["documents"]}
+    done = skipped = 0
+    for rid in ids:
+        js, pdf = folder / f"{rid}.json", folder / f"{rid}.pdf"
+        if not js.exists() or not pdf.exists():
+            print(f"  ! {rid}: no import file or PDF — skipped")
+            continue
+        if pdf.name in have:
+            if not force:
+                skipped += 1
+                continue
+            c.delete(f"/api/documents/{have[pdf.name]}")
+        data = {"result": js.read_text(encoding="utf-8"), "schema_id": schema_id, "dataset_id": ds,
+                "produced_by": "gemini-3.1-pro-preview · four-pass extraction (scripts/extraction/split.py), unverified"}
+        r = c.post("/api/ingest-pdf", data=data, files={"pdf": (pdf.name, pdf.read_bytes(), "application/pdf")})
+        if r.status_code != 200:
+            print(f"  ✗ {rid}: {r.status_code} {r.text[:160]}")
+            continue
+        j = r.json()
+        done += 1
+        print(f"  ✓ {rid}: {j.get('n_records')} record(s), {j.get('n_highlights')} quote(s) located, {j.get('n_pages')} pages, {j.get('n_issues')} issues")
+    print(f"  {done} imported · {skipped} already there")
+
+
+def cut_release(c, ds):
+    r = c.post(f"/api/datasets/{ds}/releases", json={"notes": "pilot: the model's records, not yet verified", "doi": False, "publish": None})
+    if r.status_code == 200:
+        rel = r.json()
+        print(f"  release v{rel['number']} created ({(rel.get('credibility') or {}).get('label')})")
+        return rel["number"]
+    if r.status_code == 409:
+        rels = c.get(f"/api/datasets/{ds}/releases").json()
+        rows = rels.get("releases") or rels
+        n = max(x["number"] for x in rows)
+        print(f"  nothing changed since release v{n}; reusing it")
+        return n
+    raise SystemExit(f"release failed: {r.status_code} {r.text[:200]}")
+
+
+def download(c, ds, n):
+    r = c.get(f"/api/datasets/{ds}/releases/{n}/export")
+    r.raise_for_status()
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    top = sorted({p.split("/")[0] for p in z.namelist() if "/" in p})
+    folder = top[0] if len(top) == 1 else None
+    out = DATA / folder if folder else None
+    if out is None:                                           # flat zip: name the folder after the release
+        meta = json.loads(z.read("release.json"))
+        folder = f"{meta['dataset']['slug']}-v{meta['release']['number']}"
+        out = DATA / folder
+    if out.exists():
+        shutil.rmtree(out)
+    for name in z.namelist():
+        rel = name.split("/", 1)[1] if (folder and name.startswith(folder + "/")) else name
+        if not rel or name.endswith("/"):
+            continue
+        dest = out / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(z.read(name))
+    return out
+
+
+def studies_sidecar(folder, ids, out):
+    """The paper-level cells of each record (a release has no paper scope): {rid: {field: {value, quote, page}}}."""
+    rows = {}
+    for rid in ids:
+        js = folder / f"{rid}.json"
+        if not js.exists():
+            continue
+        d = json.loads(js.read_text(encoding="utf-8"))
+        meta = d["paper_metadata"]
+        quotes = {}
+        for e in d.get("evidence") or []:
+            f = e.get("field") or ""
+            if f.startswith("paper_metadata.") and f.count(".") == 1 and f[15:] not in quotes:
+                quotes[f[15:]] = {"quote": e.get("snippet"), "page": e.get("page")}
+        rows[rid] = {"title": meta.get("title"), "doi": meta.get("doi"), "year": meta.get("year"), "journal": meta.get("journal"),
+                     "authors": meta.get("authors") or [],
+                     "fields": {f: {"value": meta.get(f), **quotes.get(f, {})} for f in STUDY_FIELDS if f in meta}}
+    labels = {}
+    for f in STUDY_FIELDS:
+        v = T.field(f, "study") if hasattr(T, "field") else None
+        if v:
+            labels[f] = {"label": v.get("label") or f, "options": {o["code"]: o["label"] for o in (T.option_rows(f) or [])} if v.get("options") else {}}
+    (out / "studies.json").write_text(json.dumps({"note": "paper-level fields from the import files; outside the release",
+                                                  "labels": labels, "studies": rows}, indent=1, ensure_ascii=False), encoding="utf-8")
+    return len(rows)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--url", default="http://127.0.0.1:8775")
+    ap.add_argument("--ids", help="record ids, one per line (default: every split record)")
+    ap.add_argument("--force", action="store_true", help="rewrite the import files and re-import papers already in the dataset")
+    ap.add_argument("--no-import", action="store_true", help="skip steps 1 and 2 (cut and download only)")
+    a = ap.parse_args()
+    ids = [x for x in Path(a.ids).read_text().split() if x] if a.ids else [p.name for p in sorted(M.SPLIT_DIR.glob("*")) if (p / "record.json").exists()]
+    with client(a.url) as c:
+        if c.get("/healthz").status_code != 200:
+            raise SystemExit("the local Metalens engine is not running on " + a.url)
+        presets = c.get("/api/presets", params={"usage": "import"}).json()["presets"]
+        want = M.PRESET_ID + "-evidence@"                       # the staged preset the coders use (labeling/metalens_preset/*-evidence.json)
+        schema_id = next((p["schema_id"] for p in presets if p["schema_id"].startswith(want)), None)
+        if not schema_id:
+            raise SystemExit(f"the engine does not know the preset {M.PRESET_ID}")
+        print(f"preset {schema_id}")
+        if not a.no_import:
+            written, skipped, issues = M.write_imports(ids, force=True, split=True, assisted=True)
+            print(f"import files: {len(written)} written ({issues} validator issues) -> {M.IMPORT_PILOT.relative_to(ROOT)}/")
+        ds, how = ensure_dataset(c, schema_id)
+        print(f"dataset {how}: {a.url}/dataset?id={ds}")
+        if not a.no_import:
+            import_papers(c, ds, schema_id, M.IMPORT_PILOT, ids, a.force)
+        n = cut_release(c, ds)
+        out = download(c, ds, n)
+        meta = json.loads((out / "release.json").read_text(encoding="utf-8"))
+        units = {u["id"]: u.get("n_rows") for u in meta.get("units") or []}
+        print(f"  release files -> {out.relative_to(ROOT)}/  units {units}  credibility {(meta.get('credibility') or {}).get('label')}")
+        k = studies_sidecar(M.IMPORT_PILOT, ids, out)
+        print(f"  studies.json: {k} papers' study fields")
+    DATA.mkdir(parents=True, exist_ok=True)
+    cfg = {"release": out.name, "release_number": meta["release"]["number"], "dataset_id": ds, "dataset_url": f"{a.url}/dataset?id={ds}",
+           "dataset_public": False,                               # a local pilot: the page shows no dataset link
+           "content_sha": meta["release"].get("content_sha"), "built_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+           "n_papers": meta.get("n_papers"), "units": units}
+    (DATA / "config.json").write_text(json.dumps(cfg, indent=1), encoding="utf-8")
+    manifest = {"format": "metalens-dashboard", "dataset": meta["dataset"].get("slug"), "release": out.name,
+                "release_number": meta["release"]["number"], "content_sha": meta["release"].get("content_sha"),
+                "release_created_at": meta["release"].get("created_at"), "n_papers": meta.get("n_papers"),
+                "preview": "preview.png", "description": DESCRIPTION[:300], "authors": AUTHORS, "keywords": KEYWORDS[:8]}
+    (DASH / "metalens.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    src = Path(M.METALENS_SRC) / "paperlens" / "static"
+    for name, sub in (("d3.v7.min.js", "vendor"), ("metalens-dash.js", "devkit")):
+        if (src / sub / name).exists():
+            shutil.copyfile(src / sub / name, DASH / "lib" / name)
+    print(f"-> {DATA / 'config.json'}, {DASH / 'metalens.json'}, lib/ refreshed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,78 @@
+// shared.js — colours in fixed order, legends, formats and the describe() objects the tooltips show.
+import { esc, fmt, svgIn, widthOf, hash01 } from "../../lib/metalens-dash.js";
+import { labelFor } from "../derive.js";
+export { esc, fmt, svgIn, widthOf, hash01 };
+
+// six pastel slots in fixed order; a seventh category folds into "other" (grey). Identity never
+// rests on colour alone: every mark has a legend entry, a tooltip and a table twin.
+export const SLOTS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
+export const OTHER = "var(--grey-deep)";
+
+export function colourScale(values) {
+  const count = new Map();
+  for (const v of values) count.set(v, (count.get(v) || 0) + 1);
+  const order = [...count.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))).map((x) => x[0]);
+  const named = order.slice(0, SLOTS.length), map = new Map(named.map((k, i) => [k, SLOTS[i]]));
+  return { of: (v) => map.get(v) || OTHER, keys: order.length > SLOTS.length ? [...named, "other"] : named, folded: order.slice(SLOTS.length) };
+}
+
+export const pctText = (v) => (v == null ? "—" : `${v > 0 ? "+" : ""}${Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)}%`);
+export const gText = (v) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(2)}`);
+export const ciText = (lo, hi, f) => (lo == null || hi == null ? "" : ` [${f(lo)}, ${f(hi)}]`);
+
+export function legend(root, items) {
+  const el = document.createElement("div"); el.className = "legend";
+  el.innerHTML = items.map((it) => `<span><span class="sw${it.hollow ? " hollow" : ""}${it.round ? " round" : ""}" style="background:${it.colour || "transparent"}"></span>${esc(it.label)}</span>`).join("");
+  root.appendChild(el);
+  return el;
+}
+
+export function block(root, title, caption) {
+  const h = document.createElement("h3"); h.textContent = title; root.appendChild(h);
+  if (caption) { const p = document.createElement("p"); p.className = "caption"; p.textContent = caption; root.appendChild(p); }
+  const body = document.createElement("div"); body.className = "body"; root.appendChild(body);
+  return body;
+}
+
+export function countLine(root, text) {
+  const p = document.createElement("p"); p.className = "count"; p.textContent = text; root.appendChild(p); return p;
+}
+
+export function armLabel(a) {
+  if (!a) return "?";
+  const id = a.get("arm_id"), lab = a.get("arm_label");
+  return lab ? `${id} · ${lab}` : String(id);
+}
+
+// what the tooltip says about an estimate (one row of the model) in a given panel
+export function describeEstimate(d, panel, tables) {
+  const r = d.row, x = panel ? d[panel] : null;
+  const values = [];
+  if (panel === "pct") values.push({ label: "vs reference", text: pctText(x.v) + ciText(x.lo, x.hi, pctText) });
+  if (panel === "g") values.push({ label: "Hedges' g", text: gText(x.v) + ciText(x.lo, x.hi, gText) });
+  if (d.effReported) values.push({ label: "as reported", text: `${d.effReported}${d.effUnits ? " " + d.effUnits : ""}` });
+  else if (r.get("mean") != null) values.push({ label: "mean", text: `${fmt(r.get("mean"))}${d.unit ? " " + d.unit : ""}` });
+  if (d.p) values.push({ label: "p", text: d.p });
+  const cols = new Map();
+  const add = (names, labels) => names.forEach((n) => { if (!cols.has(n)) cols.set(n, { column: n, label: labels[n] || n, value: r.get(n) }); });
+  const L = { effect_value: "reported effect", ci_low: "CI low", ci_high: "CI high", mean: "mean", sd: "SD", n: "n", p_value: "p", effect_reported: "as printed" };
+  if (x) { add(x.cols, L); add(x.refCols || [], L); }
+  add(["effect_value", "mean", "n", "p_value"], L);
+  const rows = [{ unit: "results", row: d.i }];
+  if (d.ref) rows.push({ unit: "results", row: d.ref.i });
+  const where = r.get("source") ? ` · ${r.get("source")}` : "";
+  return {
+    title: `${d.study} · ${d.taskName || d.task}`,
+    subtitle: `${d.measure}${d.unit ? ` (${d.unit})` : ""} — ${armLabel(d.arm)} vs ${armLabel(d.vs)}${d.subgroup ? ` · ${d.subgroup}` : ""}${d.horizon ? ` · ${d.horizon}` : ""}`,
+    status: d.status, detail: `${d.role} estimate${where}`,
+    formula: x ? `${x.how}${x.flipped ? "; sign flipped so that positive = AI arm better (lower is better for this outcome)" : ""}` : undefined,
+    values, rows, columns: [...cols.values()],
+  };
+}
+
+// a describe() for a count of papers behind a mark: the first arms' quotes, the papers as a note
+export function describeCount(title, label, n, papers, rows, columns) {
+  return { title, values: [{ label, value: n }], rows, columns, note: papers.length ? `Papers: ${papers.join("; ")}` : undefined };
+}
+
+export const optionLabel = (table, column, value) => labelFor(table, column, value);

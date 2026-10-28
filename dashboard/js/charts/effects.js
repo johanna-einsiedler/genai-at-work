@@ -1,0 +1,77 @@
+// effects.js — one dot per estimate, by outcome kind: a % panel and a standardised panel.
+import { svgIn, widthOf, hash01, legend, block, countLine, pctText, gText, describeEstimate, esc } from "./shared.js";
+
+const d3 = window.d3;
+
+// draw one panel. rows: model rows that have d[panel]; yKey(d) groups them into bands.
+export function drawPanel(root, rows, panel, { yKey, yLabel, colour, tips, tables, title, caption, axisTitle }) {
+  const body = block(root, title, caption);
+  if (!rows.length) { body.innerHTML = `<p class="muted small">No estimates on this scale yet.</p>`; return; }
+  const groups = d3.groups(rows, yKey).sort((a, b) => b[1].length - a[1].length);
+  const W = Math.min(980, widthOf(body)), left = Math.min(230, Math.max(120, W * 0.24)), right = 16, top = 10, bottom = 36, band = 34;
+  const H = top + bottom + groups.length * band;
+  const svg = svgIn(body, W, H, `${title}: ${rows.length} estimates`);
+  const vals = rows.map((d) => d[panel].v);
+  const x = panel === "pct"
+    ? d3.scaleSymlog().constant(10).domain([Math.min(-50, d3.min(vals)), Math.max(100, d3.max(vals))]).range([left, W - right]).clamp(true)
+    : d3.scaleLinear().domain([Math.min(-1, d3.min(vals)), Math.max(1, d3.max(vals))]).nice().range([left, W - right]).clamp(true);
+  const y = d3.scaleBand().domain(groups.map((g) => g[0])).range([top, H - bottom]);
+  const ticks = panel === "pct" ? [-50, -20, 0, 20, 50, 100, 200, 400].filter((t) => t >= x.domain()[0] && t <= x.domain()[1]) : x.ticks(6);
+  svg.append("g").attr("class", "grid").selectAll("line").data(ticks).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top).attr("y2", H - bottom);
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`)
+    .call(d3.axisBottom(x).tickValues(ticks).tickFormat((t) => (panel === "pct" ? `${t > 0 ? "+" : ""}${t}%` : `${t > 0 ? "+" : ""}${t}`)).tickSize(4));
+  svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").text(axisTitle);
+  svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top).attr("y2", H - bottom);
+  svg.append("g").selectAll("line.sep").data(groups.slice(1)).join("line").attr("class", "grid").attr("x1", 0).attr("x2", W).attr("y1", (g) => y(g[0])).attr("y2", (g) => y(g[0]));
+  svg.append("g").selectAll("text.rowlabel").data(groups).join("text").attr("class", "rowlabel").attr("x", 6).attr("y", (g) => y(g[0]) + band / 2 + 4)
+    .text((g) => `${yLabel(g[0])} (${g[1].length})`).each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 14 && s.length > 6) { s = s.slice(0, -4); t.text(s + "…"); } });
+  // marks: main estimates first (larger), the rest smaller; a stable jitter inside the band
+  const jitter = (d) => (hash01(`${d.rec.id}|${d.row.get("estimate")}|${d.i}`) - 0.5) * (band - 14);
+  const sorted = [...rows].sort((a, b) => (a.role === "main") - (b.role === "main"));
+  const g = svg.append("g");
+  g.selectAll("line.ci").data(sorted.filter((d) => d.role === "main" && d[panel].lo != null && d[panel].hi != null)).join("line")
+    .attr("class", "ci").attr("x1", (d) => x(d[panel].lo)).attr("x2", (d) => x(d[panel].hi))
+    .attr("y1", (d) => y(yKey(d)) + band / 2 + jitter(d)).attr("y2", (d) => y(yKey(d)) + band / 2 + jitter(d));
+  const dots = g.selectAll("circle").data(sorted).join("circle")
+    .attr("class", (d) => `mark${d.status === "verified" ? "" : " unverified"}${d.role === "main" ? "" : " minor"}`)
+    .attr("cx", (d) => x(d[panel].v)).attr("cy", (d) => y(yKey(d)) + band / 2 + jitter(d))
+    .attr("r", (d) => (d.role === "main" ? 5.5 : 3.5)).attr("fill", (d) => colour.of(d.taskLabel));
+  tips.mark(dots, (d) => describeEstimate(d, panel, tables));
+  // table twin
+  const det = document.createElement("details"); det.className = "table";
+  det.innerHTML = `<summary>The ${rows.length} estimates as a table</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Outcome</th><th>Arms</th><th>${panel === "pct" ? "% vs reference" : "Hedges' g"}</th><th>As reported</th><th>p</th><th>Role</th><th>Status</th></tr></thead><tbody>` +
+    rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(d.measure)}${d.subgroup ? ` · ${esc(d.subgroup)}` : ""}</td><td>${esc(d.row.get("arm"))} vs ${esc(d.row.get("vs_arm"))}</td><td class="n">${panel === "pct" ? pctText(d[panel].v) : gText(d[panel].v)}</td><td class="n">${esc(d.effReported)} ${esc(d.effUnits)}</td><td class="n">${esc(d.p)}</td><td>${d.role}</td><td>${d.status}</td></tr>`).join("") + "</tbody></table></div>";
+  body.appendChild(det);
+}
+
+export function drawEffects(roots, model, { tips, tables, colour, classLabel, state }) {
+  const pick = (d) => d.role !== "reference" && !d.subgroupRow && (state.all || d.role === "main");
+  const rows = model.rows.filter(pick);
+  const pctRows = rows.filter((d) => d.pct), gRows = rows.filter((d) => d.g);
+  const yKey = (d) => d.findingType || d.outcomeClass || "other";
+  for (const [root, panel, rs, title, caption, axisTitle] of [
+    [roots.pct, "pct", pctRows, "Change against the reference arm, in percent", "Reported percent changes, mean differences divided by the reference arm's mean, and ratios. The axis is compressed beyond ±20%.", "% change vs the reference arm →"],
+    [roots.g, "g", gRows, "Standardised differences", "Reported standardised differences and Hedges' g where both arms' mean, SD and n are printed.", "standardised difference (SD) →"],
+  ]) {
+    root.innerHTML = "";
+    drawPanel(root, rs, panel, { yKey, yLabel: classLabel, colour, tips, tables, title, caption, axisTitle });
+    const items = colour.keys.map((k) => ({ label: k === "other" ? `other (${colour.folded.map(classLabelTask).join(", ")})` : (classLabelTask(k) || k), colour: colour.of(k), round: true }));
+    items.push({ label: "main estimate (large) · supporting or robustness (small)", colour: "var(--grey)", round: true });
+    items.push({ label: "not yet verified by a coder (hollow)", hollow: true, round: true });
+    legend(root, items);
+    const skipped = rows.length - rs.length;
+    countLine(root, `${rs.length} of ${rows.length} ${state.all ? "" : "main "}estimates on this scale${skipped ? `; ${skipped} are in other units and appear on the paper cards` : ""}.`);
+  }
+  function classLabelTask(k) { return state.taskLabel ? state.taskLabel(k) : k; }
+}
+
+export function drawSubgroups(root, model, { tips, tables, colour, state }) {
+  root.innerHTML = "";
+  const rows = model.rows.filter((d) => d.role !== "reference" && d.subgroupRow && (state.all || d.role === "main"));
+  if (!rows.length) { root.innerHTML = `<h3>Subgroup estimates</h3><p class="muted small">No subgroup estimates in this release yet.</p>`; return; }
+  const yKey = (d) => `${d.study} · ${d.subgroup}`;
+  const pctRows = rows.filter((d) => d.pct), gRows = rows.filter((d) => d.g), other = rows.filter((d) => !d.pct && !d.g);
+  drawPanel(root, pctRows, "pct", { yKey, yLabel: (k) => k, colour, tips, tables, title: "By subgroup, in percent", caption: "Each band is one paper's split of its sample.", axisTitle: "% change vs the reference arm →" });
+  drawPanel(root, gRows, "g", { yKey, yLabel: (k) => k, colour, tips, tables, title: "By subgroup, standardised", caption: "", axisTitle: "standardised difference (SD) →" });
+  countLine(root, `${rows.length} subgroup estimates: ${pctRows.length} in percent, ${gRows.length} standardised${other.length ? `, ${other.length} in other units (on the paper cards)` : ""}.`);
+}

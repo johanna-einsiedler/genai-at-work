@@ -1,0 +1,122 @@
+// derive.js — joins and derivations over a Metalens release of the extraction preset.
+//
+// The release has four units (entries = tasks, arms, outcomes, results); every row carries the
+// system columns (_study, _title, _doi, _year, _journal, _entry, _status), the task's columns and
+// its own. Arm fields are not on a result row, so results are joined to arms here; the reference
+// row of a contrast (same task, arm = vs_arm, outcome, subgroup, horizon, no vs_arm) is found here
+// too. Nothing is computed that the paper did not report, except the two normalisations below.
+
+export const Z = 1.959964;
+export const NOT_RATIO = /scale|likert|coefficient|\blog\b|\blog |standardi[sz]ed|\bsds?\b|index|z-?score|correlation|slope|grade|score|rating|points?\b/i;
+
+const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : (typeof v === "string" && v.trim() !== "" && Number.isFinite(+v) ? +v : null));
+const str = (v) => (v == null ? "" : String(v));
+export const code = (v) => str(Array.isArray(v) ? v[0] : v).replace(/^other:\s*/, "").trim();   // "other: term" → term
+
+// Hedges' g from two arms' mean, sd and n (J-corrected), as scripts/extraction/merge.py
+export function hedgesG(m1, m2, s1, s2, n1, n2) {
+  if ([m1, m2, s1, s2, n1, n2].some((x) => x == null) || n1 < 2 || n2 < 2) return null;
+  const df = n1 + n2 - 2, sp = Math.sqrt(((n1 - 1) * s1 * s1 + (n2 - 1) * s2 * s2) / df);
+  if (!(sp > 0)) return null;
+  const j = 1 - 3 / (4 * df - 1), g = j * (m1 - m2) / sp;
+  const se = Math.sqrt((n1 + n2) / (n1 * n2) + g * g / (2 * (n1 + n2)));
+  return { g, lo: g - Z * se, hi: g + Z * se, se };
+}
+
+// the role of a result row: a reference row has no vs_arm; the rest say so in result_notes
+export function roleOf(r) {
+  if (r.get("vs_arm") == null || r.get("vs_arm") === "") return "reference";
+  if (r.get("is_main") === true) return "main";
+  const m = /^(main|supporting|robustness)\b/i.exec(str(r.get("result_notes")));
+  return m ? m[1].toLowerCase() : "supporting";
+}
+
+const key = (rec, task, arm, outcome, subgroup, horizon) => [rec, task, arm, outcome, subgroup || "", horizon || ""].join("|");
+
+// a label for an option code from a column's options, else the code with underscores as spaces
+export function labelFor(table, column, value) {
+  const c = table && table.col(column), v = code(value);
+  const o = c && c.options && c.options.find((x) => x.value === v || x.code === v);
+  return o ? (o.label || v) : v.replace(/_/g, " ");
+}
+
+export function buildModel(release, tables, studies) {
+  const { results, arms, entries, outcomes } = tables;
+  const armBy = new Map(), refBy = new Map(), outcomeBy = new Map();
+  for (const a of arms.rows) armBy.set(`${a.rec.id}|${a.get("arm_id")}`, a);
+  for (const o of outcomes.rows) outcomeBy.set(`${o.rec.id}|${o.get("outcome_id")}`, o);
+  for (const r of results.rows) if (roleOf(r) === "reference")
+    refBy.set(key(r.rec.id, r.get("task_id"), r.get("arm"), r.get("outcome"), r.get("subgroup"), r.get("horizon")), r);
+
+  const rows = results.rows.map((r) => {
+    const role = roleOf(r);
+    const arm = armBy.get(`${r.rec.id}|${r.get("arm")}`), vs = armBy.get(`${r.rec.id}|${r.get("vs_arm")}`);
+    const ref = role === "reference" ? null : refBy.get(key(r.rec.id, r.get("task_id"), r.get("vs_arm"), r.get("outcome"), r.get("subgroup"), r.get("horizon"))) || null;
+    const direction = code(r.get("direction")), sign = direction === "down" ? -1 : 1;
+    const effType = code(r.get("effect_type")), ev = num(r.get("effect_value"));
+    const lo = num(r.get("ci_low")), hi = num(r.get("ci_high"));
+    const mean = num(r.get("mean")), sd = num(r.get("sd")), n = num(r.get("n"));
+    const refMean = ref ? num(ref.get("mean")) : null, refSd = ref ? num(ref.get("sd")) : null, refN = ref ? num(ref.get("n")) : null;
+    const d = { row: r, i: r.i, paper: r.paper, rec: r.rec, role, arm, vs, ref, direction, effType,
+      isMain: r.get("is_main") === true, status: r.get("_status") || "unverified",
+      study: r.get("_study"), title: r.get("_title"), task: r.get("task_id"), taskName: r.get("task_name"), taskLabel: code(r.get("task_label")),
+      outcomeClass: code(r.get("outcome_class")), findingType: code(r.get("finding_type")), measure: str(r.get("measure")), unit: str(r.get("measure_unit")),
+      subgroup: str(r.get("subgroup")), horizon: str(r.get("horizon")), effUnits: str(r.get("effect_units")), effReported: str(r.get("effect_reported")),
+      p: str(r.get("p_reported")) || (num(r.get("p_value")) != null ? String(r.get("p_value")) : ""),
+      pct: null, g: null, columns: [] };
+    if (role !== "reference") {
+      // % change vs the reference arm. A derived % needs a ratio scale: counts, times, rates and
+      // shares, not scores, scales, coefficients or logs — a reported percent change is always taken.
+      const ratioScale = refMean != null && refMean > 0 && !NOT_RATIO.test(d.unit) && !NOT_RATIO.test(d.measure);
+      if (effType === "percent_change" && ev != null) {
+        d.pct = { v: ev, lo, hi, how: "reported as a percent change", cols: ["effect_value", "ci_low", "ci_high"] };
+      } else if (effType === "mean_difference" && ev != null && ratioScale) {
+        const f = 100 / refMean;
+        d.pct = { v: ev * f, lo: lo == null ? null : lo * f, hi: hi == null ? null : hi * f, how: "mean difference ÷ the reference arm's mean", cols: ["effect_value", "ci_low", "ci_high"], refCols: ["mean"] };
+      } else if (effType === "ratio" && ev != null) {
+        d.pct = { v: (ev - 1) * 100, lo: lo == null ? null : (lo - 1) * 100, hi: hi == null ? null : (hi - 1) * 100, how: "ratio − 1", cols: ["effect_value", "ci_low", "ci_high"] };
+      } else if (mean != null && ratioScale && (effType === "" || effType === "mean_difference")) {
+        d.pct = { v: (mean - refMean) / refMean * 100, lo: null, hi: null, how: "the two arms' means", cols: ["mean"], refCols: ["mean"] };
+      }
+      // standardised
+      if (effType === "standardized_difference" && ev != null) {
+        d.g = { v: ev, lo, hi, how: "reported as a standardised difference", cols: ["effect_value", "ci_low", "ci_high"] };
+      } else {
+        const hg = hedgesG(mean, refMean, sd, refSd, n, refN);
+        if (hg) d.g = { v: hg.g, lo: hg.lo, hi: hg.hi, how: "Hedges' g from the two arms' mean, SD and n", cols: ["mean", "sd", "n"], refCols: ["mean", "sd", "n"] };
+      }
+      for (const k of ["pct", "g"]) if (d[k]) {
+        d[k].raw = d[k].v; d[k].v *= sign;
+        if (sign < 0) { const t = d[k].lo; d[k].lo = d[k].hi == null ? null : -d[k].hi; d[k].hi = t == null ? null : -t; }
+        d[k].v = d[k].v == null ? null : d[k].v; d[k].flipped = sign < 0;
+      }
+    }
+    return d;
+  });
+
+  // papers: one entry per record set (a paper = the rows' _title), with its tasks, arms and the sidecar study fields
+  const papers = new Map();
+  for (const e of entries.rows) {
+    const t = e.get("_title"); if (!papers.has(t)) papers.set(t, { title: t, study: e.get("_study"), doi: e.get("_doi"), year: e.get("_year"), journal: e.get("_journal"), paper: e.paper, tasks: [], arms: [], rows: [], recIds: new Set() });
+    const p = papers.get(t); p.tasks.push(e); p.recIds.add(e.rec.id);
+  }
+  for (const a of arms.rows) { const p = papers.get(a.get("_title")); if (p) p.arms.push(a); }
+  for (const d of rows) { const p = papers.get(d.title); if (p) p.rows.push(d); }
+  for (const p of papers.values()) {
+    const rid = (studies && studies.studies) ? Object.keys(studies.studies).find((k) => (studies.studies[k].title || "") === p.title) : null;
+    p.rid = rid; p.fields = rid ? studies.studies[rid].fields : {}; p.authors = rid ? (studies.studies[rid].authors || []) : [];
+  }
+  return { rows, papers: [...papers.values()].sort((a, b) => (a.year || 0) - (b.year || 0) || a.study.localeCompare(b.study)), armBy, outcomeBy };
+}
+
+export function counts(model) {
+  const c = { rows: model.rows.length, reference: 0, main: 0, supporting: 0, robustness: 0, pct: 0, g: 0, pctBy: {}, gBy: {}, nativeOnly: 0 };
+  for (const d of model.rows) {
+    c[d.role] = (c[d.role] || 0) + 1;
+    if (d.role === "reference") continue;
+    if (d.pct) { c.pct++; c.pctBy[d.pct.how] = (c.pctBy[d.pct.how] || 0) + 1; }
+    if (d.g) { c.g++; c.gBy[d.g.how] = (c.gBy[d.g.how] || 0) + 1; }
+    if (!d.pct && !d.g) c.nativeOnly++;
+  }
+  return c;
+}
