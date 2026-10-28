@@ -23,25 +23,27 @@
 </header>
 <nav class="topnav wrap" aria-label="On this page">
   <span class="brand">metalens · evidence</span>
-  <a href="#overview">Overview</a><a href="#covered">What is covered</a><a href="#effects">Effects</a><a href="#subgroups">Who benefits</a><a href="#papers">Papers</a><a href="#methods">Methods</a>
+  <a href="#overview">Overview</a><a href="#covered">What is covered</a><a href="#effects">Effects</a><a href="#subgroups">Who benefits</a><a href="papers.html">Studies</a><a href="#methods">Methods</a>
 </nav>
 <main>
   <section id="overview"><div class="wrap">
     <h2><span class="num">01</span>Overview</h2>
-    <p class="lead">What the release holds today. The counts grow as papers are added; the verification share grows as the coders work through the records.</p>
-    <div class="tiles" id="tiles"></div>
+    <p class="lead">What the release holds today, and when the papers appeared. The counts grow as papers are added; the verification share grows as the coders work through the records.</p>
+    <p class="meta" id="counts"></p>
+    <div class="card" id="timeline"></div>
+    <div id="ov-panel"></div>
   </div></section>
 
   <section id="covered"><div class="wrap">
     <h2><span class="num">02</span>What the evidence covers</h2>
-    <p class="lead">The tasks people did, the role the AI played, and how the studies were designed. Hover a mark for the papers behind it.</p>
+    <p class="lead">The tasks people did, the role the AI played, and who did the work. Hover a mark for the papers behind it. The studies themselves, with their designs and results per arm, are on <a href="papers.html">their own page</a>.</p>
     <div class="card" id="matrix"></div>
     <div class="grid2" id="bars"></div>
   </div></section>
 
   <section id="effects"><div class="wrap">
     <h2><span class="num">03</span>Effects on performance</h2>
-    <p class="lead">One dot per reported estimate of an AI arm against its reference arm, by the kind of outcome. Positive always means the AI arm did better. Percent changes and standardised differences stay in separate panels; estimates in other units are on the paper cards.</p>
+    <p class="lead">One dot per reported estimate of an AI arm against its reference arm, by the kind of outcome. Positive always means the AI arm did better. Percent changes and standardised differences stay in separate panels; estimates in other units are in the studies as reported.</p>
     <div class="controls" id="fx-controls"></div>
     <div class="card" id="fx-pct"></div>
     <div class="card" id="fx-g"></div>
@@ -50,20 +52,13 @@
 
   <section id="subgroups"><div class="wrap">
     <h2><span class="num">04</span>Who benefits</h2>
-    <p class="lead">Estimates reported for a part of the sample: by expertise, prior performance, occupation or another split the paper made.</p>
+    <p class="lead">Estimates reported for a part of the sample: by expertise, prior performance, occupation or another split the paper made. Where a paper reports the same outcome for several subgroups, the spread of their gains is summarised below the dots.</p>
     <div class="card" id="sub"></div>
     <div id="sub-panel"></div>
   </div></section>
 
-  <section id="papers"><div class="wrap">
-    <h2><span class="num">05</span>The papers</h2>
-    <p class="lead">Each paper with its design, its tasks and its main estimates as reported. Hover a number for the passage it was read from.</p>
-    <div id="cards"></div>
-    <div id="cards-panel"></div>
-  </div></section>
-
   <section id="methods"><div class="wrap">
-    <h2><span class="num">06</span>Methods and status</h2>
+    <h2><span class="num">05</span>Methods and status</h2>
     <div id="methods-body"></div>
   </div></section>
 </main>

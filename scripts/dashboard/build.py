@@ -33,6 +33,7 @@ if __package__ in (None, ""):
 
 from ..extraction import metalens as M  # noqa: E402
 from ..extraction import taxonomy as T  # noqa: E402
+from ..screening.common import load_pool  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DASH = ROOT / "dashboard"
@@ -64,7 +65,8 @@ def ensure_dataset(c, schema_id):
 
 
 def import_papers(c, ds, schema_id, folder, ids, force):
-    have = {d.get("filename"): d.get("id") for d in c.get("/api/documents", params={"dataset": ds, "limit": 5000}).json()["documents"]}
+    have = {d.get("filename"): d.get("document_id") or d.get("id") or d.get("doc_id")
+            for d in c.get("/api/documents", params={"dataset": ds, "limit": 5000}).json()["documents"]}
     done = skipped = 0
     for rid in ids:
         js, pdf = folder / f"{rid}.json", folder / f"{rid}.pdf"
@@ -75,7 +77,10 @@ def import_papers(c, ds, schema_id, folder, ids, force):
             if not force:
                 skipped += 1
                 continue
-            c.delete(f"/api/documents/{have[pdf.name]}")
+            r = c.delete(f"/api/documents/{have[pdf.name]}")
+            if r.status_code != 200:
+                print(f"  ✗ {rid}: could not remove the old copy ({r.status_code} {r.text[:120]})")
+                continue
         data = {"result": js.read_text(encoding="utf-8"), "schema_id": schema_id, "dataset_id": ds,
                 "produced_by": "gemini-3.1-pro-preview · four-pass extraction (scripts/extraction/split.py), unverified"}
         r = c.post("/api/ingest-pdf", data=data, files={"pdf": (pdf.name, pdf.read_bytes(), "application/pdf")})
@@ -129,19 +134,21 @@ def download(c, ds, n):
 def studies_sidecar(folder, ids, out):
     """The paper-level cells of each record (a release has no paper scope): {rid: {field: {value, quote, page}}}."""
     rows = {}
+    pool = load_pool()
     for rid in ids:
         js = folder / f"{rid}.json"
         if not js.exists():
             continue
         d = json.loads(js.read_text(encoding="utf-8"))
         meta = d["paper_metadata"]
+        date = (pool.get(rid) or {}).get("date") or ""                    # publication month, for the papers-over-time chart
         quotes = {}
         for e in d.get("evidence") or []:
             f = e.get("field") or ""
             if f.startswith("paper_metadata.") and f.count(".") == 1 and f[15:] not in quotes:
                 quotes[f[15:]] = {"quote": e.get("snippet"), "page": e.get("page")}
         rows[rid] = {"title": meta.get("title"), "doi": meta.get("doi"), "year": meta.get("year"), "journal": meta.get("journal"),
-                     "authors": meta.get("authors") or [],
+                     "authors": meta.get("authors") or [], "date": date[:10] or None,
                      "fields": {f: {"value": meta.get(f), **quotes.get(f, {})} for f in STUDY_FIELDS if f in meta}}
     labels = {}
     for f in STUDY_FIELDS:
@@ -182,7 +189,8 @@ def main() -> int:
         meta = json.loads((out / "release.json").read_text(encoding="utf-8"))
         units = {u["id"]: u.get("n_rows") for u in meta.get("units") or []}
         print(f"  release files -> {out.relative_to(ROOT)}/  units {units}  credibility {(meta.get('credibility') or {}).get('label')}")
-        k = studies_sidecar(M.IMPORT_PILOT, ids, out)
+        every = sorted(p.stem for p in M.IMPORT_PILOT.glob("*.json"))          # the sidecar covers every paper imported, not only this run's
+        k = studies_sidecar(M.IMPORT_PILOT, every, out)
         print(f"  studies.json: {k} papers' study fields")
     DATA.mkdir(parents=True, exist_ok=True)
     cfg = {"release": out.name, "release_number": meta["release"]["number"], "dataset_id": ds, "dataset_url": f"{a.url}/dataset?id={ds}",

@@ -73,5 +73,41 @@ export function drawSubgroups(root, model, { tips, tables, colour, state }) {
   const pctRows = rows.filter((d) => d.pct), gRows = rows.filter((d) => d.g), other = rows.filter((d) => !d.pct && !d.g);
   drawPanel(root, pctRows, "pct", { yKey, yLabel: (k) => k, colour, tips, tables, title: "By subgroup, in percent", caption: "Each band is one paper's split of its sample.", axisTitle: "% change vs the reference arm →" });
   drawPanel(root, gRows, "g", { yKey, yLabel: (k) => k, colour, tips, tables, title: "By subgroup, standardised", caption: "", axisTitle: "standardised difference (SD) →" });
-  countLine(root, `${rows.length} subgroup estimates: ${pctRows.length} in percent, ${gRows.length} standardised${other.length ? `, ${other.length} in other units (on the paper cards)` : ""}.`);
+  countLine(root, `${rows.length} subgroup estimates: ${pctRows.length} in percent, ${gRows.length} standardised${other.length ? `, ${other.length} in other units (in the studies)` : ""}.`);
+  drawSpread(root, [...pctRows, ...gRows], tips, tables);
+}
+
+// the spread of gains across a paper's subgroups: per paper × outcome × horizon × scale with two
+// or more subgroup estimates, the gains sorted, the gap between the largest and the smallest,
+// and a Gini coefficient over the gains (equal weights; 0 = every subgroup gains the same,
+// 1 = one subgroup takes all; undefined when some subgroups lose, since a Gini needs non-negative values)
+export function gini(values) {
+  const v = values.filter((x) => x != null);
+  if (v.length < 2 || v.some((x) => x < 0)) return null;
+  const mu = d3.mean(v); if (!(mu > 0)) return null;
+  let s = 0; for (const a of v) for (const b of v) s += Math.abs(a - b);
+  return s / (2 * v.length * v.length * mu);
+}
+
+function drawSpread(root, rows, tips, tables) {
+  const groups = d3.groups(rows, (d) => `${d.rec.id}|${d.measure}|${d.horizon}|${d.pct ? "pct" : "g"}|${d.row.get("arm")}`).filter((g) => new Set(g[1].map((d) => d.subgroup)).size >= 2);
+  const body = block(root, "The spread of gains across subgroups", "One line per paper, outcome and arm with two or more subgroup estimates on the same scale. The gap is the largest minus the smallest gain; the Gini coefficient weights every subgroup equally and is left empty when some subgroups lose.");
+  if (!groups.length) { body.innerHTML += `<p class="muted small">No paper reports the same outcome for two or more subgroups yet.</p>`; return; }
+  const lines = groups.map(([k, ds]) => {
+    const panel = ds[0].pct ? "pct" : "g", f = panel === "pct" ? pctText : gText;
+    const by = d3.rollups(ds, (v) => d3.mean(v, (d) => d[panel].v), (d) => d.subgroup).sort((a, b) => b[1] - a[1]);
+    const vals = by.map((x) => x[1]);
+    return { k, d: ds[0], panel, f, by, gap: d3.max(vals) - d3.min(vals), gini: gini(vals), n: ds.length };
+  }).sort((a, b) => (b.gini ?? -1) - (a.gini ?? -1) || b.gap - a.gap);
+  const wrap = document.createElement("div"); wrap.className = "tablewrap";
+  wrap.innerHTML = `<table class="gini"><thead><tr><th>Study · task</th><th>Outcome</th><th>Subgroups, largest gain first</th><th>Gap</th><th>Gini</th></tr></thead><tbody></tbody></table>`;
+  body.appendChild(wrap);
+  const tr = d3.select(wrap).select("tbody").selectAll("tr").data(lines).join("tr");
+  tr.html((l) => `<td>${esc(l.d.study)} · ${esc(l.d.taskName)}<div class="meta">${esc(l.d.row.get("arm"))} vs ${esc(l.d.row.get("vs_arm"))}${l.d.horizon ? ` · ${esc(l.d.horizon)}` : ""}</div></td>
+    <td>${esc(l.d.measure)}<div class="meta">${l.panel === "pct" ? "% vs reference" : "standardised"}</div></td>
+    <td>${l.by.map(([s, v]) => `${esc(s)} <b>${l.f(v)}</b>`).join(" · ")}</td>
+    <td class="n">${l.f(l.gap)}</td><td class="n">${l.gini == null ? "—" : l.gini.toFixed(2)}</td>`);
+  tips.mark(tr, (l) => ({ title: `${l.d.study} · ${l.d.measure}`, values: l.by.map(([s, v]) => ({ label: s, text: l.f(v) })),
+    formula: `Gini over the ${l.by.length} subgroup gains, equal weights${l.gini == null ? " (undefined: some subgroups lose)" : ""}`,
+    rows: groups.find((g) => g[0] === l.k)[1].slice(0, 3).map((d) => ({ unit: "results", row: d.i })), columns: [{ column: "effect_value", label: "reported effect", value: null }, { column: "mean", label: "mean", value: null }] }));
 }

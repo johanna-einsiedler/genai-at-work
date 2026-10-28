@@ -11,14 +11,20 @@ the figure. The page fetches, so it needs an http server:
 
 ## What it shows
 
-1. Overview tiles (papers, tasks, arms, outcomes, estimates, the verified share).
-2. What the evidence covers: tasks × AI role, research design, reference arms, samples.
+`index.html`
+1. Overview: the counts in one line and the papers over time, one bar per publication month,
+   segmented by task type, research design, AI role or sample.
+2. What the evidence covers: tasks × AI role, who did the tasks, their expertise.
 3. Effects on performance in two panels — % change against the reference arm and standardised
    differences — one dot per estimate by outcome kind; main estimates large, the rest small,
    unverified rows hollow. Nothing is pooled across units or papers.
-4. Who benefits: the estimates reported for a part of the sample.
-5. One card per paper with its design, tasks, arms and main estimates as reported.
-6. Methods and status, the citation from `release.json`.
+4. Who benefits: the estimates reported for a part of the sample, and per paper × outcome × arm
+   the spread of gains across its subgroups (gap and an equal-weight Gini coefficient).
+5. Methods and status, the citation from `release.json`.
+
+`papers.html`: every study listed under each task type it covers; per study its design (the
+paper-level fields from the sidecar), its tasks and arms, and the main estimates as reported,
+one table per treatment arm.
 
 `js/derive.js` holds the only derivations (percent change from a mean difference and the
 reference mean, Hedges' g from both arms' mean, SD and n, the sign flipped where lower is
