@@ -1,6 +1,6 @@
 # Split extraction, a trial — Experimental evidence on the productivity effects of generative artificial intelligence (7c28763e769d)
 
-Four passes run 2026-10-27 17:33 with gemini-3.1-pro-preview, prompt version e70d3eb723+c9a7d06d94; 81,398 input and 57,832 output tokens, about $0.86. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-10-28 01:35 with gemini-3.1-pro-preview, prompt version e70d3eb723+fefeff93b1; 71,851 input and 54,418 output tokens, about $0.80. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -280,19 +280,20 @@ Numbers found on the page: 10/10.
 | field | value |
 |---|---|
 | scale | "micro" (p. 1 ✓) |
-| research_design | "lab_rct" (p. 1 ✓) |
-| design_type | "randomized_between" (p. 1 ✓) |
-| experimental_design | "within_person" (p. 2 ✓) |
-| unit_of_analysis | "individual" (p. 1 ✓) |
-| data_source | ["experimental_data", "online_freelancing_data"] (p. 1 ✓) |
-| period_start | "2023-01-27" (p. 1 ✓) |
-| period_end | "2023-02-21" (p. 1 ✓) |
+| research_design | "online_rct" (p. 1 ✓) |
+| experimental_design | "across_person" (p. 1 ✓) |
+| unit_of_analysis | "individual" (p. 2 ✓) |
+| data_source | ["experimental_data"] (p. 1 ✓) |
+| period_start_year | 2023 (p. 1 ✓) |
+| period_start_month | 1 |
+| period_end_year | 2023 (p. 1 ✓) |
+| period_end_month | 2 |
 | sample_size | 453 (p. 1 ✓) |
 | preregistered | "yes" (p. 1 ✓) |
 | incentivized | "yes" (p. 1 ✓) |
 | focus_topic | ["productivity", "inequality"] (p. 1 ✓) |
 | focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | "The study employs a partly within-person design, meaning participants perform the tasks both before and after the treatment assignment, while also using a randomized between-group design (treatment vs control) for the second task." |
+| study_notes | null |
 
 ### Task T1
 
@@ -302,10 +303,9 @@ Numbers found on the page: 10/10.
 | task_name | "Occupation-specific writing tasks" |
 | task_label | "writing" (p. 1 ✓) |
 | soc_major_group | "not_applicable" (p. 1 ✓) |
-| iwa | ["4.A.3.b.6.I16", "4.A.3.b.6.I15"] |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "Participants performed writing tasks specifically tailored to match their reported professional occupation." |
+| task_notes | null |
 
 **Arm C**
 
@@ -316,13 +316,13 @@ Numbers found on the page: 10/10.
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 1 ✓) |
 | sample_population | "experienced, college-educated professionals" (p. 1 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
 | n_arm | 235 (p. 2 ✓) |
 | arm_description | "Instructed to register for the LaTeX editor Overleaf in an attempt to hold the time and hassle costs of signup constant" (p. 1 ✓) |
-| arm_notes | "The control group was given access to a placebo tool (Overleaf) that was not realistically helpful to perform the specific requested writing tasks." |
+| arm_notes | null |
 | ai_model | null (p. 1 ✓) |
 | ai_role | "none" (p. 1 ✓) |
 | is_agentic | null (p. 1 ✓) |
@@ -337,7 +337,7 @@ Numbers found on the page: 10/10.
 | is_baseline | false |
 | control_type | null (p. 1 ✓) |
 | sample_population | "experienced, college-educated professionals" (p. 1 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
@@ -351,7 +351,7 @@ Numbers found on the page: 10/10.
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 26 result row(s) (13 reference-arm rows, 26 marked main). Quotes found: 84/84.
+1 task(s), 2 arm(s), 26 result row(s) (13 reference-arm rows, 26 marked main). Quotes found: 83/83.
 
 ### Result rows
 
