@@ -60,9 +60,10 @@ def classify(name):
     return hit
 
 
-def cut(raw):
-    """(text to read, report, abstract). Keeps the page markers, the methods/results/appendix
-    sections and returns the abstract apart; drops the rest when the split is recognised."""
+def scan(raw):
+    """(lines, headings): the text's lines and the section headings recognised in them as
+    (line index, kind, text), a heading too close to the previous one dropped, tables and
+    figures after the references counted as the appendix."""
     lines = raw.splitlines()
     marks, seen_chars = [], 0
     for i, line in enumerate(lines):
@@ -96,6 +97,36 @@ def cut(raw):
             last_i = i
             if kind == "references":
                 after_refs = True
+    return lines, filtered
+
+
+def body_lines(raw):
+    """[(page, line)] of the paper's body for the deterministic checks: from the first recognised
+    heading (the title block and the abstract before it left out) to the references, the
+    references left out and an appendix after them kept. When no heading is recognised, the
+    first page is left out (the abstract sits there) and the rest kept."""
+    lines, filtered = scan(raw)
+    first = filtered[0][0] if filtered else None
+    refs = next((i for i, k, _ in filtered if k == "references"), None)
+    back = next((i for i, k, _ in filtered if k == "appendix" and refs is not None and i > refs), None)
+    out, page = [], 0
+    for i, line in enumerate(lines):
+        if line.startswith("=== PAGE "):
+            m = re.match(r"=== PAGE (\d+)", line)
+            page = int(m.group(1)) if m else page
+            continue
+        if (i < first) if first is not None else (page <= 1):
+            continue
+        if refs is not None and i >= refs and (back is None or i < back):
+            continue
+        out.append((page, line))
+    return out
+
+
+def cut(raw):
+    """(text to read, report, abstract). Keeps the page markers, the methods/results/appendix
+    sections and returns the abstract apart; drops the rest when the split is recognised."""
+    lines, filtered = scan(raw)
     kinds = {k for _, k, _ in filtered}
     abstract = ""
     first_heading = filtered[0][0] if filtered else len(lines)

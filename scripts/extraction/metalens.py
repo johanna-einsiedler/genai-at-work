@@ -56,7 +56,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 14         # bumped with every change of the taxonomy schema or the preset
+PRESET_VERSION = 15         # bumped with every change of the taxonomy schema or the preset
 
 
 def _field(v):
@@ -89,8 +89,6 @@ def _field(v):
         f["evidence"] = "row" if ev == "row" else "none"
     else:
         f["evidence"] = ev if ev in ("value", "row", "none") else "none"
-    if v["filled"] == "human" and v["field"].endswith("_score"):
-        f["help"] += ". Left empty by the model: score blind from the four descriptions with the rubric"
     if v["conf"]:
         f["confidence"] = v["conf"]
     return f
@@ -111,6 +109,8 @@ def review_stages():
     results); its rules (auto ids, the copy rule, accept_rows, match) name the children by key."""
     out = []
     for st in T.STAGES:
+        if st["id"] not in T.REVIEW_STAGES:                 # match, verify and check are parked for now (taxonomy.REVIEW_STAGES)
+            continue
         d = {"id": st["id"], "label": st["label"]}          # the instruction stays in the codebook and the prompt, not on the panel
         if st["level"] == "study":
             d["paper_fields"] = list(st["fields"])
@@ -127,6 +127,8 @@ def review_stages():
             ar = json.loads(json.dumps(st["accept_rows"])); ar["child"] = CHILD_OF[ar["child"]]; d["accept_rows"] = ar
         if st.get("link"):
             d["link"] = [dict(lk, child=CHILD_OF[lk["child"]]) for lk in st["link"]]
+        if st.get("inline"):
+            d["inline"] = [list(g) for g in st["inline"]]   # fields drawn on one line
         if st.get("match"):
             mt = json.loads(json.dumps(st["match"]))
             for col in mt["columns"].values():
@@ -170,7 +172,7 @@ def build_spec():
                         {"key": "arms", "label": "Arm", "help": "one per condition of the task, the reference arm first",
                          "title": "{arm_id} · {arm_label}", "evidence": "row", "fields": arms},
                         {"key": "outcomes", "label": "Outcome", "help": "one per measure the task is scored on, the coder's list",
-                         "title": "{outcome_id} · {outcome_name}", "evidence": "row", "fields": outcomes},
+                         "title": "{outcome_id} · {outcome_finding}", "evidence": "row", "fields": outcomes},
                         {"key": "results", "label": "Result", "help": "one row per arm × measure × subgroup × horizon; "
                          "reference-arm rows carry n, mean, sd only", "evidence": "row", "fields": results}]},
         "confidence": {"levels": ["high", "medium", "low"], "notes": True, "groups": groups},
@@ -304,7 +306,7 @@ def split_items(sp):
             add("passage", a.get("n_page"), a.get("n_quote"), f"arm {a['arm_id']}: n = {a.get('n')}", ["n_arm"])
     for o in es.get("outcomes") or []:
         if o.get("check") in FOUND:
-            add("passage", o.get("page"), o.get("quote"), f"outcome {o['outcome_id']}: {o['measure']}", ["outcome_name"])
+            add("passage", o.get("page"), o.get("quote"), f"outcome {o['outcome_id']}: {o['measure']}", ["outcome_name", "outcome_finding"])
     for e2 in es.get("estimands") or []:
         if e2.get("check") in FOUND:
             add("passage", e2.get("page"), e2.get("quote"), f"{e2['estimand_id']}: {e2['statement']}", ["model_estimands"])
@@ -319,6 +321,16 @@ def split_items(sp):
         cells_of(t, "task")
         for a in t.get("arms") or []:
             cells_of(a, "arm")
+    # the deterministic checks of the design stage: every body sentence stating a year (citation
+    # years aside) and every one mentioning preregistration, beside the model's quotes
+    from .sentences import design_checks
+    for page, text, note, fields in design_checks(sp["record"].get("record_id")):
+        add("passage", page, text, note, fields)
+    # the coder's stages for now (taxonomy.REVIEW_STAGES): only the items bearing on a shown field
+    shown = T.review_fields()
+    items = [it for it in items if set(it["bears_on"]) & shown]
+    for k, it in enumerate(items):
+        it["n"] = k + 1
     return items
 
 
@@ -371,7 +383,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
     study_groups = S.groups("study")
     task_groups = S.groups("task")
     if split:
-        note = {"level": "medium", "notes": "the structure is yours: tasks, arms and outcomes from the evidence; the model's estimands and estimates appear from the alignment stage on"}
+        note = {"level": "medium", "notes": "the structure is yours: tasks, arms and outcomes from the evidence"}
         for v in T.by_level("study"):
             meta[v["field"]] = [] if v["type"] == "table" else None
         meta["confidence"] = {g: dict(note) for g in study_groups}

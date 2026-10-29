@@ -115,6 +115,25 @@ def _code(var, dim, overrides):
     return overrides.get(dim.strip(), _slug(dim))
 
 
+# what the coder reads in place of the sheet's wording, per field: code -> (label, definition when the sheet has none)
+NICE = {
+    "finding_type": {
+        "productivity_time": ("Time taken", None),
+        "productivity_volume": ("Output volume", None),
+        "productivity_quality": ("Output quality", None),
+        "employment_hiring": ("Employment or hiring", "employment status, hiring, retention or attrition as the outcome"),
+        "wages_earnings": ("Wages or earnings", "pay, earnings or income as the outcome"),
+        "labor_demand": ("Labour demand", "demand for workers or for a kind of work: vacancies, postings, hours demanded"),
+        "skill_split": ("Skill split", None),
+        "task_shift": ("Task shift", None),
+        "output_diversity": ("Output diversity", None),
+        "performance_dispersion": ("Performance dispersion", None),
+        "adoption_usage": ("Adoption or usage of the AI", None),
+        "secondary_outcome": ("Secondary outcome", None),
+    },
+}
+
+
 def sheet_options(var, base=None):
     """The sheet's categories of one variable as option dicts."""
     base = base or read_base()
@@ -129,6 +148,28 @@ def sheet_options(var, base=None):
         out.append({"code": _code(var, dim, overrides), "label": label, "definition": definition,
                     "notes": notes, "since": BASE_VERSION})
     return out
+
+
+def rubric_options(field, base=None):
+    """The Yes / No options of a complexity score, each carrying the rubric's criterion."""
+    base = base or read_base()
+    desc = dict(SCORE).get(field, field)                       # the score's description field names the rubric row
+    definition = next((d for f, _, d, _ in complexity_rubric(base) if f == desc), "")
+    crit = {m.group(1).lower(): " ".join(m.group(2).split())
+            for m in re.finditer(r"^(Yes|No)\s*[—–-]\s*(.+?)(?=^(?:Yes|No)\s*[—–-]|\Z)", definition, re.M | re.S)}
+    return [{"code": "yes", "label": "Yes", "definition": crit.get("yes", ""), "notes": "", "since": BASE_VERSION},
+            {"code": "no", "label": "No", "definition": crit.get("no", ""), "notes": "", "since": BASE_VERSION}]
+
+
+def rubric_help(field, base=None):
+    """A complexity score's instruction: the dimension's question and the rubric's scoring notes
+    (its pointer to the model's description dropped: the coder scores from the paper)."""
+    base = base or read_base()
+    desc = dict(SCORE).get(field, field)
+    dim, notes = next(((d, n) for f, d, _, n in complexity_rubric(base) if f == desc), (field, ""))
+    notes = re.sub(r"^Score from the .*? field(?: of the extraction)?\.\s*", "", " ".join(notes.split()))
+    return (f"{dim}: is the task complex on this dimension? Yes or No by the rubric (the options carry the criteria); "
+            f"mark in the PDF the sentences the score rests on. {notes}").strip()
 
 
 def complexity_rubric(base=None):
@@ -329,14 +370,16 @@ VARIABLES = [
     V("task_notes", "task", "text", "Task notes", "what a coder must know about the task: what participants did "
       "when the name does not say it, how arms map to the paper's conditions, a design that differs from the "
       "study's design_type, in a reversed design the worker the AI replaces, discrepancies", ev="none"),
+    # the four scores: Yes / No by the rubric; their options and help come from the sheet's rubric rows
+    # (rubric_options, rubric_help), so the coder's tooltips state what constitutes yes and no
     V("k_score", "task", "enum", "Knowledge & education: complex?", "scored by the coder from the paper with "
-      "the rubric, marking the sentences relied on; left empty by the model", options=YES_NO, ev="none", filled="human"),
-    V("g_score", "task", "enum", "Goal & path: complex?", "see k_score", options=YES_NO, ev="none",
-      filled="human"),
-    V("i_score", "task", "enum", "Interdependence: complex?", "see k_score", options=YES_NO, ev="none",
-      filled="human"),
-    V("r_score", "task", "enum", "Resources & context: complex?", "see k_score", options=YES_NO, ev="none",
-      filled="human"),
+      "the rubric, marking the sentences relied on", options=YES_NO, ev="none", filled="human"),
+    V("g_score", "task", "enum", "Goal & path: complex?", "scored by the coder from the paper with the rubric",
+      options=YES_NO, ev="none", filled="human"),
+    V("i_score", "task", "enum", "Interdependence: complex?", "scored by the coder from the paper with the rubric",
+      options=YES_NO, ev="none", filled="human"),
+    V("r_score", "task", "enum", "Resources & context: complex?", "scored by the coder from the paper with the rubric",
+      options=YES_NO, ev="none", filled="human"),
     # ---- arm: stage d, samples and arms
     V("arm_id", "arm", "string", "Arm id", "C for the reference arm, T1, T2, ... for the treatment arms of "
       "this task, in the paper's order", ev="row", required=True),
@@ -538,7 +581,7 @@ def _mirror(src, field, label=None, **over):
     coder's to fill (no quote of its own, no confidence group)."""
     v = dict(next(x for x in VARIABLES if x["field"] == src and x["level"] == "result"))
     v.update({"field": field, "level": "outcome", "filled": "human", "ev": "none", "conf": None, "qg": None,
-              "required": False, "hidden": False, "derive_from": None})
+              "required": False, "hidden": False, "derive_from": None, "mirror_of": src})
     if label:
         v["label"] = label
     v.update(over)
@@ -566,6 +609,7 @@ STAGES = [
      "fields": ["scale", "research_design", "experimental_design", "unit_of_analysis", "data_source",
                 "period_start_year", "period_start_month", "period_end_year", "period_end_month", "sample_size",
                 "preregistered", "incentivized", "vendor_affiliated", "focus_topic", "focus_dimension"],
+     "inline": [["period_start_year", "period_start_month"], ["period_end_year", "period_end_month"]],   # one line each
      "help": "Code the paper as a whole from the items on how the study was set up: its scale; the research design, "
              "the setting and identification design of the main with-versus-without-AI comparison; whether the same people "
              "worked with and without the AI or different people did; the unit the estimates are computed on; the "
@@ -578,8 +622,7 @@ STAGES = [
     {"id": "define", "label": "Define the units", "level": "task",
      "fields": ["task_id", "task_name"],
      "children": [{"level": "arm", "fields": ["arm_id", "arm_label", "is_baseline", "compared_with", "arm_description", "ai_model", "ai_role"]},
-                  {"level": "outcome", "fields": ["outcome_id", "outcome_name", "how_measured", "outcome_unit", "outcome_direction",
-                                                  "outcome_type", "outcome_finding", "outcome_measured_on"]}],
+                  {"level": "outcome", "fields": ["outcome_id", "outcome_finding"]}],      # an outcome is its finding type, for now (PARKED)
      "auto_id": [{"field": "task_id", "next": "T{n}"},
                  {"field": "arm_id", "first": "C", "next": "T{n}", "first_values": {"arm_label": "control", "is_baseline": True}},
                  {"field": "outcome_id", "next": "O{n}"}],
@@ -594,8 +637,7 @@ STAGES = [
              "role; a task with several reference arms names on each treatment arm the one it is compared with; and "
              "its outcomes — every measure the paper reports for the task with a contrast between arms, work "
              "performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market outcomes "
-             "— each named as the paper names it, with how it was measured, its unit, which side is better and its "
-             "classes. The next stage labels the task and the arms."},
+             "— each, for now, as its finding type. The next stage labels the task and the arms."},
     {"id": "label", "label": "Label the units", "level": "task",
      "fields": ["task_label", "soc_major_group", "task_structure", "task_embodiment",
                 "k_score", "g_score", "i_score", "r_score", "task_notes"],
@@ -647,11 +689,24 @@ STAGES = [
 ]
 STAGE_LETTERS = "abcdef"
 
+# What the coder sees for now: the stages that build the structure (design, define, label). The
+# match, verify and check stages are parked until those have settled, and so are the outcome
+# fields beyond the finding type: they stay in the taxonomy, the preset and the codebook, listed
+# in no stage. The staged preset (metalens.py review_stages) and the split import's evidence
+# (split_items: only items bearing on a shown field) follow this list.
+REVIEW_STAGES = ("design", "define", "label")
+PARKED = {"outcome_name", "how_measured", "outcome_unit", "outcome_direction", "outcome_type", "outcome_measured_on"}
+
 
 def stage_parts(st):
     """The (level, fields) pairs a stage names: its own level, then each child level it carries
     under each of its units (the arms and the outcomes under each task)."""
     return [(st["level"], st["fields"])] + [(c["level"], c["fields"]) for c in st.get("children") or []]
+
+
+def review_fields():
+    """The fields of the stages the coder sees (REVIEW_STAGES), at every level."""
+    return {f for st in STAGES if st["id"] in REVIEW_STAGES for _, fs in stage_parts(st) for f in fs}
 
 
 def stage_of(field):
@@ -703,11 +758,18 @@ def check_stages():
                                                           or ("skip_when" in c and (c["from"], c["skip_when"]) not in names)
                                                           for c in mt["columns"].values())):
             bad.append(f"stage {st['id']}: match must name a table of the stage and, per column, a level with its value and label fields")
+        for grp in st.get("inline") or []:
+            if len(grp) < 2 or any(f not in allf for f in grp):
+                bad.append(f"stage {st['id']}: inline must list groups of two or more fields of the stage")
     for v in VARIABLES:
-        if v["field"] not in seen and v["field"] != "evidence_items" and not v.get("hidden"):
+        if v["field"] not in seen and v["field"] != "evidence_items" and not v.get("hidden") and v["field"] not in PARKED:
             bad.append(f"{v['field']!r} ({v['level']}) is in no stage")
         if v.get("hidden") and v["field"] in seen:
             bad.append(f"{v['field']!r} is hidden from the coder but listed in stage {seen[v['field']]}")
+        if v["field"] in PARKED and v["field"] in seen:
+            bad.append(f"{v['field']!r} is parked but listed in stage {seen[v['field']]}")
+    ids = {st["id"] for st in STAGES}
+    bad.extend(f"REVIEW_STAGES names no stage {s!r}" for s in REVIEW_STAGES if s not in ids)
     return bad
 
 
@@ -724,6 +786,8 @@ def load_amendments(path=AMENDMENTS):
 def _effective_options(v, base, amendments):
     if v["type"] not in ("enum", "multi"):
         return None
+    if v["field"] in dict(SCORE):
+        return rubric_options(v["field"], base)
     opts = list(sheet_options(v["sheet"], base)) if v["sheet"] else list(v["options"] or [])
     opts = [dict(o, since=o.get("since", BASE_VERSION)) for o in opts]
     for code, label, definition in v["extra"]:
@@ -746,6 +810,10 @@ def _effective_options(v, base, amendments):
             seen.add(o["code"]); uniq.append(o)
     opts = uniq
     opts.sort(key=lambda o: o["code"] == "other")
+    for o in opts:                                                  # the coder's wording (NICE), on the final codes
+        nice = NICE.get(v.get("mirror_of") or v["field"], {}).get(o["code"])
+        if nice:
+            o["label"], o["definition"] = nice[0], o["definition"] or nice[1] or ""
     return opts
 
 
@@ -759,6 +827,8 @@ def effective(base=None, amendments=None):
         w["options"] = _effective_options(v, base, amendments)
         if v["field"] == "iwa":
             w["help"] = v["help"]
+        if v["field"] in dict(SCORE):
+            w["help"] = rubric_help(v["field"], base)
         out.append(w)
     return out
 

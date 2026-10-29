@@ -1,7 +1,7 @@
 {
   "format": 2,
   "id": "genai-work-extraction",
-  "version": 14,
+  "version": 15,
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
@@ -1069,15 +1069,17 @@
         "name": "k_score",
         "type": "enum",
         "label": "Knowledge & education: complex?",
-        "help": "scored by the coder from the paper with the rubric, marking the sentences relied on; left empty by the model. Left empty by the model: score blind from the four descriptions with the rubric",
+        "help": "Knowledge and Education: is the task complex on this dimension? Yes or No by the rubric (the options carry the criteria); mark in the PDF the sentences the score rests on. If scaffolding substantially lowered the bar (worked examples, cheat-sheets, procedure-recall tools), score based on what participants actually had to bring after the scaffolding. Programming note: it is the depth of programming knowledge that matters, not the language name. Intro courses teach Python, Java, or C — but professional uses often require more than basics to use these languages effectively. Do not score a language as first-year simply because it appears in introductory curricula.",
         "options": [
           {
             "value": "yes",
-            "label": "Yes"
+            "label": "Yes",
+            "help": "the task requires second-year undergraduate knowledge or above. That is at least some degree of specialization within knowledge domain."
           },
           {
             "value": "no",
-            "label": "No"
+            "label": "No",
+            "help": "high-school or first-year undergraduate knowledge suffices, including basic undergraduate concepts."
           }
         ],
         "evidence": "none"
@@ -1086,15 +1088,17 @@
         "name": "g_score",
         "type": "enum",
         "label": "Goal & path: complex?",
-        "help": "see k_score. Left empty by the model: score blind from the four descriptions with the rubric",
+        "help": "Goal Definition and Path Specification: is the task complex on this dimension? Yes or No by the rubric (the options carry the criteria); mark in the PDF the sentences the score rests on. Subjective or holistic grading is evidence of openness but not sufficient on its own — a concrete problem with an easy-to-infer route, rated holistically (e.g. \"resolve this customer's issue,\" scored by CSAT), is still No. A clean outcome metric does not make a task closed if the route to it is hard to infer.",
         "options": [
           {
             "value": "yes",
-            "label": "Yes"
+            "label": "Yes",
+            "help": "the path to completion is hard to infer: it is not obvious how to proceed from the stated objective, OR there are many valid approaches / no single right answer, so it is easy to get lost or commit to a wrong route. Importantly, in getting lost there should be a mistake that makes the task fail. This includes tasks whose end-state and metric are perfectly clear but whose route is undiscovered and tasks where it is hard to identify what the objective even is. For example \"improve firm profit,\" \"get rich,\" \"win the game\", are all tasks whose route is hard to discover and the wrong path would cause a failure (e.g. company default or losing the game)."
           },
           {
             "value": "no",
-            "label": "No"
+            "label": "No",
+            "help": "how to proceed is easy to infer, even if the instruction does not spell it out: a determinate done-state with an obvious or readily-found route and little risk of getting lost (a defined deliverable against a key or rubric, a specific problem with a specified target)."
           }
         ],
         "evidence": "none"
@@ -1103,15 +1107,17 @@
         "name": "i_score",
         "type": "enum",
         "label": "Interdependence: complex?",
-        "help": "see k_score. Left empty by the model: score blind from the four descriptions with the rubric",
+        "help": "Task Interdependence: is the task complex on this dimension? Yes or No by the rubric (the options carry the criteria); mark in the PDF the sentences the score rests on. Three rules: - Trivial decomposition is not interdependence. \"You must do A before B\" holds almost everywhere and is not the target. Score Yes only when the parts are of different nature and an early error is genuinely hard to spot and costly to undo. - Easy, timely correction defeats coupling. Fast, reliable feedback (a counterpart who corrects you, a rerunnable test, visible intermediate results) → No. Slow, noisy, or confounded feedback (a market signal weeks later) does not count. - Programming tasks: distinguish compile-time from deployment feedback. Compilers/tests catch syntax and unit-level errors quickly, but multi-day/multi-week projects surface the relevant feedback at integration or deployment — slow and noisy. A 1-hour task with a rerunnable test suite → No; an ongoing project where errors surface at launch or in downstream systems → Yes. - Do not score from the grading structure. A conjunctive grade (\"pass all 12\") or a single holistic score is a measurement property, not task structure; ignore it.",
         "options": [
           {
             "value": "yes",
-            "label": "Yes"
+            "label": "Yes",
+            "help": "the task combines genuinely *different* kinds of subtask, AND an error in an early or upstream component is *hard to catch as the work proceeds* and *likely to propagate or be costly to fix* — often forcing a partial restart rather than a local patch. The heart of the dimension is that mistakes are hard to detect mid-task and expensive to unwind, not that recovery is strictly impossible."
           },
           {
             "value": "no",
-            "label": "No"
+            "label": "No",
+            "help": "the work is either (a) a stream of independent or repeated homogeneous units (one chat after another, paragraph after paragraph), where an error stays local; or (b) coupled but where errors are *easy to catch and cheap to fix as you go* — a counterpart redirects you, you rerun a test, you see intermediate output and revise before completion."
           }
         ],
         "evidence": "none"
@@ -1120,15 +1126,17 @@
         "name": "r_score",
         "type": "enum",
         "label": "Resources & context: complex?",
-        "help": "see k_score. Left empty by the model: score blind from the four descriptions with the rubric",
+        "help": "Resources and Context: is the task complex on this dimension? Yes or No by the rubric (the options carry the criteria); mark in the PDF the sentences the score rests on. Do not count the AI tool being studied as a resource — it is the treatment.",
         "options": [
           {
             "value": "yes",
-            "label": "Yes"
+            "label": "Yes",
+            "help": "the task requires substantial resources beyond what is handed to the participant: extensive materials to search or synthesise across a large context (e.g. a corpus of documents, multiple studies to browse, a large codebase, browsing the internet for at least an hour), specialist data sources or tools, or substantial context-specific knowledge — whether firm-specific (e.g. tacit knowledge), study-specific, procedural, or otherwise — that the participant must bring or that would need to be supplied to a model."
           },
           {
             "value": "no",
-            "label": "No"
+            "label": "No",
+            "help": "the task is self-contained: a few materials sitting directly in front of the participant suffice, and it draws only on general knowledge or basic everyday tacit knowledge."
           }
         ],
         "evidence": "none"
@@ -1452,7 +1460,7 @@
         "key": "outcomes",
         "label": "Outcome",
         "help": "one per measure the task is scored on, the coder's list",
-        "title": "{outcome_id} · {outcome_name}",
+        "title": "{outcome_id} · {outcome_finding}",
         "evidence": "row",
         "fields": [
           {
@@ -1546,30 +1554,33 @@
             "options": [
               {
                 "value": "productivity_time",
-                "label": "productivity_effect time",
+                "label": "Time taken",
                 "help": "Time gain vs a no-AI control, at task or worker level"
               },
               {
                 "value": "productivity_volume",
-                "label": "productivity_effect volume",
+                "label": "Output volume",
                 "help": "Output volume gain vs a no-AI control, at task or worker level"
               },
               {
                 "value": "productivity_quality",
-                "label": "productivity_effect quality",
+                "label": "Output quality",
                 "help": "Quality gain vs a no-AI control, at task or worker level"
               },
               {
                 "value": "employment_hiring",
-                "label": "employment - hiring"
+                "label": "Employment or hiring",
+                "help": "employment status, hiring, retention or attrition as the outcome"
               },
               {
                 "value": "wages_earnings",
-                "label": "wages - earnings"
+                "label": "Wages or earnings",
+                "help": "pay, earnings or income as the outcome"
               },
               {
                 "value": "labor_demand",
-                "label": "labor demand"
+                "label": "Labour demand",
+                "help": "demand for workers or for a kind of work: vacancies, postings, hours demanded"
               },
               {
                 "value": "skill_split",
@@ -1588,17 +1599,17 @@
               },
               {
                 "value": "performance_dispersion",
-                "label": "performance dispersion",
+                "label": "Performance dispersion",
                 "help": "dispersion or inequality of performance across people"
               },
               {
                 "value": "adoption_usage",
-                "label": "adoption or usage",
+                "label": "Adoption or usage of the AI",
                 "help": "adoption or usage of AI as the outcome"
               },
               {
                 "value": "secondary_outcome",
-                "label": "secondary outcome",
+                "label": "Secondary outcome",
                 "help": "well-being, attitudes, beliefs, trust"
               }
             ],
@@ -1709,30 +1720,33 @@
             "options": [
               {
                 "value": "productivity_time",
-                "label": "productivity_effect time",
+                "label": "Time taken",
                 "help": "Time gain vs a no-AI control, at task or worker level"
               },
               {
                 "value": "productivity_volume",
-                "label": "productivity_effect volume",
+                "label": "Output volume",
                 "help": "Output volume gain vs a no-AI control, at task or worker level"
               },
               {
                 "value": "productivity_quality",
-                "label": "productivity_effect quality",
+                "label": "Output quality",
                 "help": "Quality gain vs a no-AI control, at task or worker level"
               },
               {
                 "value": "employment_hiring",
-                "label": "employment - hiring"
+                "label": "Employment or hiring",
+                "help": "employment status, hiring, retention or attrition as the outcome"
               },
               {
                 "value": "wages_earnings",
-                "label": "wages - earnings"
+                "label": "Wages or earnings",
+                "help": "pay, earnings or income as the outcome"
               },
               {
                 "value": "labor_demand",
-                "label": "labor demand"
+                "label": "Labour demand",
+                "help": "demand for workers or for a kind of work: vacancies, postings, hours demanded"
               },
               {
                 "value": "skill_split",
@@ -1751,17 +1765,17 @@
               },
               {
                 "value": "performance_dispersion",
-                "label": "performance dispersion",
+                "label": "Performance dispersion",
                 "help": "dispersion or inequality of performance across people"
               },
               {
                 "value": "adoption_usage",
-                "label": "adoption or usage",
+                "label": "Adoption or usage of the AI",
                 "help": "adoption or usage of AI as the outcome"
               },
               {
                 "value": "secondary_outcome",
-                "label": "secondary outcome",
+                "label": "Secondary outcome",
                 "help": "well-being, attitudes, beliefs, trust"
               }
             ],
