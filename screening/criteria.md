@@ -107,22 +107,36 @@ A paper is T3 when it **estimates AI's association with a labour-market quantity
 1. **AI as the treatment or exposure**, in the broad sense: generative AI, or AI and
    machine learning more generally, including adoption of AI tools by firms or workers.
    Industrial robots or digital technology in general, without an AI measure, do not count.
+   Demand for AI skills or AI talent in job postings counts: AI is the implicit exposure.
+   **Not** met when AI is only the researchers' method and neither AI exposure nor
+   AI-related demand is the subject, when an AI system is built or evaluated on its own
+   (a matching system, an LLM scored against human assessors), or when the record is a
+   textbook, an index, a code or data deposit.
 2. **A labour-market outcome.** Employment, hiring, vacancies or job postings, wages or
    earnings, hours, separations or layoffs, entry-level or junior hiring, freelance demand,
    skill demand, occupational mobility, or the rate of AI adoption across firms or workers.
-   Outcomes about firm value, revenue or macroeconomic growth alone are not T3, and neither
-   are perceived or intended outcomes (perceptions of job security, willingness to stay,
-   willingness to pay) on their own.
+   Demand for AI skills or AI talent in job postings is skill demand. Outcomes about firm
+   value, revenue, profitability, operating performance or macroeconomic growth alone are
+   not T3, and neither are perceived or intended outcomes (perceptions of job security,
+   willingness to stay, willingness to pay, intentions to emigrate) on their own: a paper
+   whose only outcomes are perceptions or intentions fails this criterion; it meets it when
+   at least one named outcome is observed (adoption or usage of AI, turnover, retention,
+   hiring), even beside perceptions. Recruitment efficiency, quality of hires, hiring
+   practices and other HR processes are not labour-market outcomes; retention and
+   separations are.
 3. **Quantitative evidence from data** — administrative, payroll, platform, vacancy,
    survey, telemetry or census. Unlike T1, **no experimental design is required**: T3
    covers measurement, so descriptive and correlational work is in scope. Record the
-   design so it can be reported. An essay, white paper, framework or synthesis of
+   design so it can be reported. An essay, white paper, framework, review or synthesis of
    institutional reports that names no dataset and no analysis fails this criterion
-   (answer **false**, not unclear).
+   (answer **false**, not unclear), and so does a model calibrated to data without an
+   analysis of the data, or a forecast of employment from a model. Answer **unclear** when
+   the abstract presents the paper as a study but does not say what it rests on.
 4. **Mapped to work units.** Occupations, industries, firms, regions, platforms, or
-   workers in aggregate.
+   workers in aggregate; workers or practitioners surveyed in aggregate are a work unit.
 
-Simulations and forecasts with no data, and commentary, are excluded.
+Simulations and forecasts with no data, and commentary, are excluded. An abstract given in
+two languages is judged from its English part.
 
 ## Rules for uncertainty
 
