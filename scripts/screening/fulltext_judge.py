@@ -36,7 +36,7 @@ conformal, class-conditional), so this writes scores and the human-review flags 
 
 Every call is cached per paper under screening/fulltext/T1/llm/<hash>_<model>/<rid>.jsonl,
 keyed by the stage and its input, so an interrupted run resumes and a rerun with the
-same prompts costs nothing. Summary: screening/fulltext/T1/fulltext_scores.csv and .jsonl.
+same prompts costs nothing. Summary: screening/fulltext/<tier>/fulltext_scores.csv and .jsonl.
 """
 
 import argparse
@@ -631,7 +631,7 @@ def main() -> int:
     write_summary(results, store_dir)
     ok = [r for r in results if r.get("status") == "done"]
     print(f"done: {len(ok)} papers scored; human review flagged {sum(1 for r in ok if r['human_review'])}; "
-          f"errors {len(errors)} -> screening/fulltext/T1/fulltext_scores.csv")
+          f"errors {len(errors)} -> {(FULLTEXT / 'fulltext_scores.csv').relative_to(ROOT)}")
     for rid, e in errors[:10]:
         print(f"   {rid}: {e}", file=sys.stderr)
     return 0
