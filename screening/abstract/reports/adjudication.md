@@ -22,7 +22,7 @@
 | AI as the researchers' method, or a system evaluated on its own | 5 | 0 / 1 / 4 |
 | AI that is not generative (diagnostic AI, robots) | 4 | 0 / 0 / 4 |
 | Laypeople doing a non-work task | 4 | 1 / 0 / 3 |
-| T3: firm performance or HR process, not a labour-market outcome | 3 | 1 / 1 / 1 |
+| T3: firm performance or HR process, not a labour-market outcome | 3 | 0 / 1 / 2 |
 | AI-vs-AI comparison without a no-AI arm | 2 | 0 / 0 / 2 |
 | Pre-generative-AI data period | 2 | 1 / 1 / 0 |
 | Fits a tier other than the one that retrieved it | 2 | 0 / 0 / 2 |
@@ -30,8 +30,8 @@
 
 | split | resolved | with rationale | with a general rule |
 |---|---|---|---|
-| tune_seen | 121 | 31 | 0 |
-| tune_dev | 54 | 8 | 0 |
-| test | 177 | 26 | 1 |
+| tune_seen | 121 | 32 | 0 |
+| tune_dev | 54 | 9 | 0 |
+| test | 177 | 27 | 1 |
 
 1 general rules were written on dev or test records; they are kept in adjudication.csv but not shown to the agent.
