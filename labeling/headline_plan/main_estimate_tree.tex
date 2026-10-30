@@ -1,0 +1,63 @@
+% The main-estimate decision tree: one outcome x task unit at a time.
+% Compile with pdflatex; needs only tikz (positioning, arrows.meta).
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{positioning,arrows.meta,shapes.misc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize\sffamily, >=Latex, line width=0.5pt,
+  every node/.style={align=center},
+  q/.style={draw, rounded corners=3pt, fill=blue!6, inner sep=4pt, text width=3.3cm},
+  a/.style={draw, rounded corners=3pt, fill=green!8, inner sep=4pt, text width=3.3cm},
+  f/.style={draw, rounded corners=3pt, fill=orange!10, inner sep=4pt, text width=3.3cm},
+  lab/.style={font=\scriptsize\sffamily, fill=white, inner sep=1.5pt},
+  edge/.style={->}]
+
+% level 0
+\node[q] (unit) at (0,0) {\textbf{outcome $\times$ task unit}\\ (the measures of one outcome collapsed; arm pair fixed)};
+\node[q, below=0.6cm of unit] (q1) {how many claims in the abstract are about this unit?};
+
+% level 2
+\node[f] (none) at (-6.2,-4.0) {no headline claim: main = the specification the results section leads with; every row kept for pooling};
+\node[q] (q2) at (0,-4.0) {is the claim numeric?};
+\node[q] (q3) at (6.2,-4.0) {how many of them are numeric?};
+
+\draw[edge] (unit) -- (q1);
+\draw[edge] (q1) -- node[lab, pos=0.45] {none} (none);
+\draw[edge] (q1) -- node[lab] {one} (q2);
+\draw[edge] (q1) -- node[lab, pos=0.45] {several} (q3);
+
+% level 3
+\node[q] (printed) at (-3.1,-7.0) {is the number printed in a result cell as it stands?};
+\node[q] (restate) at (3.1,-7.0) {match the claim to the sentences of the introduction and the conclusion};
+\node[q] (most) at (9.3,-7.0) {which estimate do the introduction and conclusion mention most often?};
+
+\draw[edge] (q2) -- node[lab, pos=0.4] {yes} (printed);
+\draw[edge] (q2) -- node[lab, pos=0.4] {no} (restate);
+\draw[edge] (q3) -- node[lab, pos=0.35] {none} (restate);
+\draw[edge] (q3) -- node[lab, pos=0.35] {one: prefer it} (printed);
+\draw[edge] (q3) -- node[lab, pos=0.4] {several} (most);
+
+% level 4
+\node[a] (asis) at (-6.2,-10.0) {main = the measure $\times$ specification that prints it};
+\node[a] (derived) at (-1.6,-10.0) {main = the estimates in a formula that reproduces the number from printed cells, checked in code; the chain is evidence};
+\node[q] (onenum) at (3.1,-10.0) {does exactly one number remain?};
+\node[a] (mostone) at (7.7,-10.0) {main = the estimate mentioned most often};
+\node[f] (tie) at (11.3,-10.0) {tie: a pre-set tie-break (main-table column first, else lots)};
+
+\draw[edge] (printed) -- node[lab, pos=0.4] {yes} (asis);
+\draw[edge] (printed) -- node[lab, pos=0.4] {no} (derived);
+\draw[edge] (restate) -- (onenum);
+\draw[edge] (most) -- node[lab, pos=0.4] {one} (mostone);
+\draw[edge] (most) -- node[lab, pos=0.4] {tie} (tie);
+
+% level 5
+\node[a] (fromtext) at (1.0,-12.9) {main = the estimate that prints or derives that number (as above)};
+\node[f] (fallback) at (5.2,-12.9) {no number anywhere: the results section's lead specification, marked ``no headline''};
+\draw[edge] (onenum) -- node[lab, pos=0.4] {yes} (fromtext);
+\draw[edge] (onenum) -- node[lab, pos=0.4] {no, none or several} (fallback);
+
+% aggregate note
+\node[draw, dashed, rounded corners=3pt, fill=gray!6, inner sep=5pt, text width=6.6cm, align=left] at (-5.4,-13.1)
+  {\textbf{Aggregate measures.} When the number rests on a measure the authors built from several (a sum of rubric attributes, a quality score averaged over questions or graders), the aggregate is the main measure and its parts are linked to it as the chain; the parts never enter the same model as the aggregate.};
+\end{tikzpicture}
+\end{document}

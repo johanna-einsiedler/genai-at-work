@@ -1,0 +1,6336 @@
+{
+ "record_id": "43d60f4bf29e",
+ "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality",
+ "at": "2026-10-31 00:04",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 66978,
+  "output_tokens": 6065,
+  "thinking_tokens": 26301
+ },
+ "cost": 0.522348,
+ "tasks": [
+  {
+   "quote": "In this experimental task, participants were tasked with conceptualizing a footwear idea for niche markets and delineating every step involved from prototype description to market segmentation to entering the market.",
+   "page": 8,
+   "task_id": "T1",
+   "name": "Inside the frontier experimental task",
+   "description": "Conceptualizing a footwear idea for niche markets and delineating every step involved from prototype description to market segmentation to entering the market (18 subtasks).",
+   "sample": "BCG management consultants assigned to the inside-the-frontier experiment.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The focus transitioned from the examination of the company’s distribution channels to brand analysis, with subjects having to analyze the company’s brand performance.",
+   "page": 13,
+   "task_id": "T2",
+   "name": "Outside the frontier experimental task",
+   "description": "Analyzing brand performance using insights from interviews and financial data to pinpoint which brand holds the most potential for growth and suggest actions to improve it.",
+   "sample": "BCG management consultants assigned to the outside-the-frontier experiment.",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The first group (a control condition) proceeded without AI support.",
+   "page": 7,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Proceeded without AI support.",
+   "sample": "BCG management consultants",
+   "n": 130,
+   "n_quote": "Control N | 130",
+   "n_page": 6,
+   "check": "other_page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "The second group (‘‘GPT only’’) had the assistance of an AI tool based on GPT-4.",
+   "page": 7,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT only",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assistance of an AI tool based on GPT-4.",
+   "sample": "BCG management consultants",
+   "n": 129,
+   "n_quote": "GPT only N | 129",
+   "n_page": 6,
+   "check": "other_page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "The third group (‘‘GPT + overview’’) utilized the same AI tool but also received a supplementary prompt engineering overview, which increased their familiarity with the AI tool.",
+   "page": 7,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT + overview",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assistance of an AI tool based on GPT-4 and received a supplementary prompt engineering overview.",
+   "sample": "BCG management consultants",
+   "n": 126,
+   "n_quote": "GPT + overview N | 126",
+   "n_page": 6,
+   "check": "other_page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "The first group (a control condition) proceeded without AI support.",
+   "page": 7,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Proceeded without AI support.",
+   "sample": "BCG management consultants",
+   "n": 129,
+   "n_quote": "Control N | 129",
+   "n_page": 6,
+   "check": "other_page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "The second group (‘‘GPT only’’) had the assistance of an AI tool based on GPT-4.",
+   "page": 7,
+   "arm_id": "T4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "GPT only",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assistance of an AI tool based on GPT-4.",
+   "sample": "BCG management consultants",
+   "n": 119,
+   "n_quote": "GPT only N | 119",
+   "n_page": 6,
+   "check": "other_page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "The third group (‘‘GPT + overview’’) utilized the same AI tool but also received a supplementary prompt engineering overview, which increased their familiarity with the AI tool.",
+   "page": 7,
+   "arm_id": "T5",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "GPT + overview",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assistance of an AI tool based on GPT-4 and received a supplementary prompt engineering overview.",
+   "sample": "BCG management consultants",
+   "n": 125,
+   "n_quote": "GPT + overview N | 125",
+   "n_page": 6,
+   "check": "other_page",
+   "n_check": "table_cells"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We subsequently averaged these scores across all questions to derive a composite ‘‘quality’’ score for use in our main analyses.",
+   "page": 8,
+   "outcome_id": "Out_Quality",
+   "measure": "Quality of the subjects' responses",
+   "unit": "1-10 scale",
+   "direction": "up",
+   "how_measured": "Graded by human evaluators on a 1-10 scale, averaged across all answered questions.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "other_page"
+  },
+  {
+   "quote": "As an additional assessment, we utilized GPT-4 to independently score subjects’ responses.",
+   "page": 8,
+   "outcome_id": "Out_Quality_GPT",
+   "measure": "Quality of the subjects' responses (GPT)",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Composite grades generated by GPT-4.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 5 presents the results related to the percentage of tasks completed by subjects, this analysis’s dependent variable.",
+   "page": 10,
+   "outcome_id": "Out_Completion",
+   "measure": "Percentage of tasks completed",
+   "unit": "Percentage",
+   "direction": "up",
+   "how_measured": "Percentage of the 18 subtasks successfully completed by subjects.",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 6 uses this Timing variable as the dependent variable. The GPT + overview treatment reduces time spent on the first 17 questions",
+   "page": 12,
+   "outcome_id": "Out_Timing_In",
+   "measure": "Time spent on the task",
+   "unit": "Seconds",
+   "direction": "down",
+   "how_measured": "Tracked the amount of time subjects took to reach the last question.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "other_page"
+  },
+  {
+   "quote": "For this task outside the frontier, our primary evaluation metric is ‘‘correctness,’’ which is represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation",
+   "page": 13,
+   "outcome_id": "Out_Correctness",
+   "measure": "Correctness of strategic recommendation",
+   "unit": "Binary indicator",
+   "direction": "up",
+   "how_measured": "Binary variable, where a value of one indicates that subjects provided an accurate recommendation and zero signifies otherwise.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "other_page"
+  },
+  {
+   "quote": "The dependent variable here is Timing, which represents how long subjects spent on the task calculated in seconds.",
+   "page": 13,
+   "outcome_id": "Out_Timing_Out",
+   "measure": "Time taken to complete task",
+   "unit": "Seconds",
+   "direction": "down",
+   "how_measured": "How long subjects spent on the task calculated in seconds.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "other_page"
+  },
+  {
+   "quote": "The dependent variable, Subjective coherence quality, captures how well arguments were structured and supported as assessed on a 1–10 scale.",
+   "page": 14,
+   "outcome_id": "Out_Coherence",
+   "measure": "Subjective coherence quality",
+   "unit": "1-10 scale",
+   "direction": "up",
+   "how_measured": "Captures how well arguments were structured and supported as assessed on a 1-10 scale by two independent sets of graders.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "other_page"
+  },
+  {
+   "quote": "Graders were instructed to rate the creativity of each idea on a scale from 1 to 10, disregarding grammatical and spelling issues.",
+   "page": 15,
+   "outcome_id": "Out_Quality_Ideas",
+   "measure": "Creativity of individual shoe design ideas",
+   "unit": "1-10 scale",
+   "direction": "up",
+   "how_measured": "Rated by five artist evaluators on a scale from 1 to 10, disregarding grammatical and spelling issues.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "other_page"
+  },
+  {
+   "quote": "We worked with three independent shoe design experts among those who evaluated ideas in Section 5.1 to evaluate responses for all 18 questions.",
+   "page": 16,
+   "outcome_id": "Out_Quality_Design",
+   "measure": "Quality of responses across all 18 questions (Design Experts)",
+   "unit": "Standardized scale",
+   "direction": "up",
+   "how_measured": "Evaluated by three independent shoe design experts.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 4 presents the results of the analyses using response quality as the dependent variable and highlights the performance implications of using AI.",
+   "page": 8,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "Out_Quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Table 10",
+    "Figure 3",
+    "Figure 7"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT only versus Control group on Quality, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 4 presents the results of the analyses using response quality as the dependent variable and highlights the performance implications of using AI.",
+   "page": 8,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "Out_Quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Table 10",
+    "Figure 3",
+    "Figure 7"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT + overview versus Control group on Quality, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The bottom of Table 4 displays a p-value that tests whether the effects of receiving GPT + overview were equivalent to those of being assigned to GPT only",
+   "page": 9,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "Out_Quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT + overview versus GPT only on Quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Column (4) in Table 4 uses GPT scores as the dependent variable and shows coefficients of 1.35 above the control group for the GPT + overview treatment and 1.22 above the control group for the GPT-only treatment",
+   "page": 9,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "Out_Quality_GPT",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT only versus Control group on Quality (GPT), for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Column (4) in Table 4 uses GPT scores as the dependent variable and shows coefficients of 1.35 above the control group for the GPT + overview treatment and 1.22 above the control group for the GPT-only treatment",
+   "page": 9,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "Out_Quality_GPT",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT + overview versus Control group on Quality (GPT), for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.",
+   "page": 10,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "Out_Quality_GPT",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT + overview versus GPT only on Quality (GPT), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 5 presents the results related to the percentage of tasks completed by subjects, this analysis’s dependent variable. Across columns (1), (2), and (3) in Table 5 , the two treatment conditions (GPT + overview and GPT) only demonstrate a positive effect on task completion.",
+   "page": 10,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "Out_Completion",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5",
+    "Table 10",
+    "Figure 7"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT only versus Control group on Completion, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 5 presents the results related to the percentage of tasks completed by subjects, this analysis’s dependent variable. Across columns (1), (2), and (3) in Table 5 , the two treatment conditions (GPT + overview and GPT) only demonstrate a positive effect on task completion.",
+   "page": 10,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "Out_Completion",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5",
+    "Table 10",
+    "Figure 7"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT + overview versus Control group on Completion, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Notably, directly comparing the two AI treatments reveals that the difference in their impacts is not statistically significant.",
+   "page": 10,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "Out_Completion",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT + overview versus GPT only on Completion, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 6 uses this Timing variable as the dependent variable. The GPT + overview treatment reduces time spent on the first 17 questions... and the GPT-only treatment reduces time spent",
+   "page": 12,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "Out_Timing_In",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6",
+    "Table 10",
+    "Figure 7"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT only versus Control group on Timing, for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 6 uses this Timing variable as the dependent variable. The GPT + overview treatment reduces time spent on the first 17 questions... and the GPT-only treatment reduces time spent",
+   "page": 12,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "Out_Timing_In",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6",
+    "Table 10",
+    "Figure 7"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT + overview versus Control group on Timing, for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.",
+   "page": 12,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "Out_Timing_In",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT + overview versus GPT only on Timing, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 captures the impact of the AI treatments on the correctness of tasks in the outside-the-frontier experiment using linear regressions with correctness as a binary dependent variable.",
+   "page": 13,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "Out_Correctness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7",
+    "Table 10",
+    "Figure 5",
+    "Figure 7"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT only versus Control group on Correctness, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 7 captures the impact of the AI treatments on the correctness of tasks in the outside-the-frontier experiment using linear regressions with correctness as a binary dependent variable.",
+   "page": 13,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "Out_Correctness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7",
+    "Table 10",
+    "Figure 5",
+    "Figure 7"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT + overview versus Control group on Correctness, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "When directly comparing the two treatments, the difference in their impacts is statistically significant at the 10% level across specifications.",
+   "page": 13,
+   "estimand_id": "E15",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "Out_Correctness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT + overview versus GPT only on Correctness, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 8 examines the influence of the AI treatments on the time taken by participants to complete tasks in the outside-the-frontier experiment.",
+   "page": 13,
+   "estimand_id": "E16",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "Out_Timing_Out",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8",
+    "Table 10",
+    "Figure 7"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT only versus Control group on Timing, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 8 examines the influence of the AI treatments on the time taken by participants to complete tasks in the outside-the-frontier experiment.",
+   "page": 13,
+   "estimand_id": "E17",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "Out_Timing_Out",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8",
+    "Table 10",
+    "Figure 7"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT + overview versus Control group on Timing, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "coefficients reveals that GPT + overview recorded a more substantial—and statistically significant—decrease in time spent compared with the GPT-only group",
+   "page": 13,
+   "estimand_id": "E18",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "Out_Timing_Out",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT + overview versus GPT only on Timing, for full sample.",
+   "model_quote": "Comparing the two coefficients reveals that GPT + overview recorded a more substantial—and statistically significant—decrease in time spent compared with the GPT-only group.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 9 further examines the persuasiveness and internal coherence of recommendations in the outside-the-frontier experiment, independent of whether the underlying solution was correct.",
+   "page": 14,
+   "estimand_id": "E19",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "Out_Coherence",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9",
+    "Table 10",
+    "Figure 7"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT only versus Control group on Subjective Coherence Quality, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 9 further examines the persuasiveness and internal coherence of recommendations in the outside-the-frontier experiment, independent of whether the underlying solution was correct.",
+   "page": 14,
+   "estimand_id": "E20",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "Out_Coherence",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9",
+    "Table 10",
+    "Figure 7"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT + overview versus Control group on Subjective Coherence Quality, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.",
+   "page": 15,
+   "estimand_id": "E21",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "Out_Coherence",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT + overview versus GPT only on Subjective Coherence Quality, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers",
+   "page": 14,
+   "estimand_id": "E22",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "Out_Coherence",
+   "subgroup": "incorrect response",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9",
+    "Figure 6"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT only versus Control group on Subjective Coherence Quality, for incorrect response.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers",
+   "page": 14,
+   "estimand_id": "E23",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "Out_Coherence",
+   "subgroup": "incorrect response",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9",
+    "Figure 6"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT + overview versus Control group on Subjective Coherence Quality, for incorrect response.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.",
+   "page": 15,
+   "estimand_id": "E24",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "Out_Coherence",
+   "subgroup": "incorrect response",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT + overview versus GPT only on Subjective Coherence Quality, for incorrect response.",
+   "check": "other_page"
+  },
+  {
+   "quote": "and column (4) in Table 9 does the same for those with correct answers. In both instances, the effects of using AI are positive.",
+   "page": 14,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "Out_Coherence",
+   "subgroup": "correct response",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9",
+    "Figure 6"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT only versus Control group on Subjective Coherence Quality, for correct response.",
+   "check": "other_page"
+  },
+  {
+   "quote": "and column (4) in Table 9 does the same for those with correct answers. In both instances, the effects of using AI are positive.",
+   "page": 14,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "Out_Coherence",
+   "subgroup": "correct response",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9",
+    "Figure 6"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT + overview versus Control group on Subjective Coherence Quality, for correct response.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.",
+   "page": 15,
+   "estimand_id": "E27",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "Out_Coherence",
+   "subgroup": "correct response",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Outside the frontier experimental task, GPT + overview versus GPT only on Subjective Coherence Quality, for correct response.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The replication results are shown in Table 11 . 24 As expected, both treatments—GPT + over view and GPT only—demonstrate positive effects across all specifications",
+   "page": 15,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "Out_Quality_Ideas",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT only versus Control group on Quality - Individual Ideas, for full sample.",
+   "model_quote": "The replication results are shown in Table 11 . As expected, both treatments—GPT + overview and GPT only—demonstrate positive effects across all specifications.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The replication results are shown in Table 11 . 24 As expected, both treatments—GPT + over view and GPT only—demonstrate positive effects across all specifications",
+   "page": 15,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "Out_Quality_Ideas",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT + overview versus Control group on Quality - Individual Ideas, for full sample.",
+   "model_quote": "The replication results are shown in Table 11 . As expected, both treatments—GPT + overview and GPT only—demonstrate positive effects across all specifications.",
+   "check": "snapped"
+  },
+  {
+   "quote": "As with the original analysis, the GPT + overview treatment exhibits a more pronounced positive effect than GPT only, although this difference is not statistically significant",
+   "page": 16,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "Out_Quality_Ideas",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT + overview versus GPT only on Quality - Individual Ideas, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results from this expanded expert evaluation are presented in Table 12 . The findings are entirely consistent with the results reported in the main paper",
+   "page": 16,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "Out_Quality_Design",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT only versus Control group on Quality - Design Experts, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results from this expanded expert evaluation are presented in Table 12 . The findings are entirely consistent with the results reported in the main paper",
+   "page": 16,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "Out_Quality_Design",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT + overview versus Control group on Quality - Design Experts, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.",
+   "page": 17,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "Out_Quality_Design",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Inside the frontier experimental task, GPT + overview versus GPT only on Quality - Design Experts, for full sample.",
+   "check": "other_page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Primary specification highlighted in the text.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(1) Quality",
+    "row": "GPT only",
+    "page": 9
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 4.375,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.307***",
+   "effect_value": 1.307,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.067,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 1.307***",
+   "page": 9,
+   "text_quote": "In column (1) in Table 4 , GPT + overview leads to a 1.48 increase in scores over the control mean of 4.37, representing a 33.9% increase, with GPT only producing a 1.31 (or 29.9%) increase.",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "E1_2",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(2) Quality",
+    "row": "GPT only",
+    "page": 9
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 4.375,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.329***",
+   "effect_value": 1.329,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.065,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 1.329***",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E1_3",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(3) Quality",
+    "row": "GPT only",
+    "page": 9
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 4.375,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.337***",
+   "effect_value": 1.337,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.065,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 1.337***",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E1_4",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Presents alternative non-parametric test and effect size.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": "Panel A: GPT only vs. control group",
+    "column": "Treatment effect",
+    "row": "Quality",
+    "page": 15
+   },
+   "specification": "Non-parametric MWU test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.307",
+   "effect_value": 1.307,
+   "effect_type": "mean_difference",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.000",
+   "statistic": "15,674",
+   "cluster_level": null,
+   "quote": "Quality | 1.307 | MWU | 15,674 | <0.000 | Rank biserial | 0.869",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Primary specification highlighted in the text.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(1) Quality",
+    "row": "GPT + overview",
+    "page": 9
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 4.375,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.482***",
+   "effect_value": 1.482,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.061,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1.482***",
+   "page": 9,
+   "text_quote": "In column (1) in Table 4 , GPT + overview leads to a 1.48 increase in scores over the control mean of 4.37, representing a 33.9% increase, with GPT only producing a 1.31 (or 29.9%) increase.",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "E2_2",
+   "estimand_id": "E2",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(2) Quality",
+    "row": "GPT + overview",
+    "page": 9
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 4.375,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.490***",
+   "effect_value": 1.49,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.057,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1.490***",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E2_3",
+   "estimand_id": "E2",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(3) Quality",
+    "row": "GPT + overview",
+    "page": 9
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 4.375,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.506***",
+   "effect_value": 1.506,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.061,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1.506***",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E2_4",
+   "estimand_id": "E2",
+   "role": "supporting",
+   "why_role": "Presents alternative non-parametric test and effect size.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": "Panel B: GPT + overview vs. control group",
+    "column": "Treatment effect",
+    "row": "Quality",
+    "page": 15
+   },
+   "specification": "Non-parametric MWU test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.483",
+   "effect_value": 1.483,
+   "effect_type": "mean_difference",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.000",
+   "statistic": "16,079",
+   "cluster_level": null,
+   "quote": "Quality | 1.483 | MWU | 16,079 | <0.000 | Rank biserial | 0.963",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Primary test of equality between the two AI treatments without controls.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(1) Quality",
+    "row": "GPT  GPT + overview",
+    "page": 9
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.014,
+   "p_reported": "0.014",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.014",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E3_2",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(2) Quality",
+    "row": "GPT  GPT + overview",
+    "page": 9
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.025,
+   "p_reported": "0.025",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.025",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E3_3",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "Includes AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(3) Quality",
+    "row": "GPT  GPT + overview",
+    "page": 9
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.021,
+   "p_reported": "0.021",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.021",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Only specification for GPT-evaluated quality.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(4) Quality (GPT)",
+    "row": "GPT only",
+    "page": 9
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 7.098,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.216***",
+   "effect_value": 1.216,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.059,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 1.216***",
+   "page": 9,
+   "text_quote": "Column (4) in Table 4 uses GPT scores as the dependent variable and shows coefficients of 1.35 above the control group for the GPT + overview treatment and 1.22 above the control group for the GPT-only treatment, corresponding to 19% and 17.1% improvements in performance, respectively.",
+   "text_page": 8,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Only specification for GPT-evaluated quality.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(4) Quality (GPT)",
+    "row": "GPT + overview",
+    "page": 9
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 7.098,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.349***",
+   "effect_value": 1.349,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.058,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1.349***",
+   "page": 9,
+   "text_quote": "Column (4) in Table 4 uses GPT scores as the dependent variable and shows coefficients of 1.35 above the control group for the GPT + overview treatment and 1.22 above the control group for the GPT-only treatment, corresponding to 19% and 17.1% improvements in performance, respectively.",
+   "text_page": 8,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Only specification for GPT-evaluated quality comparing the two treatments.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(4) Quality (GPT)",
+    "row": "GPT  GPT + overview",
+    "page": 9
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.049,
+   "p_reported": "0.049",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.049",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E7_1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Primary specification discussed in the text.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(1) Percentage Completion",
+    "row": "GPT only",
+    "page": 10
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 0.824,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "0.090***",
+   "effect_value": 0.09,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.021,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 0.090***",
+   "page": 10,
+   "text_quote": "The control group completed on average 82% of their tasks; those in the GPT + overview group completed about 93%; and those in the GPT-only group completed about 91%.",
+   "text_page": 9,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E7_2",
+   "estimand_id": "E7",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(2) Percentage Completion",
+    "row": "GPT only",
+    "page": 10
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 0.824,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "0.088***",
+   "effect_value": 0.088,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.021,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 0.088***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E7_3",
+   "estimand_id": "E7",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(3) Percentage Completion",
+    "row": "GPT only",
+    "page": 10
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 0.824,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "0.082***",
+   "effect_value": 0.082,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.018,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 0.082***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E7_4",
+   "estimand_id": "E7",
+   "role": "supporting",
+   "why_role": "Presents alternative parametric test and effect size.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": "Panel A: GPT only vs. control group",
+    "column": "Treatment effect",
+    "row": "Completion",
+    "page": 15
+   },
+   "specification": "Parametric t-test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.090",
+   "effect_value": 0.09,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.000",
+   "statistic": "4.349",
+   "cluster_level": null,
+   "quote": "Completion | 0.090 | t-test | 4.349 | <0.000 | Cohen d | 0.528",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E8_1",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Primary specification discussed in the text.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(1) Percentage Completion",
+    "row": "GPT + overview",
+    "page": 10
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 0.824,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "0.111***",
+   "effect_value": 0.111,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.02,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 0.111***",
+   "page": 10,
+   "text_quote": "The control group completed on average 82% of their tasks; those in the GPT + overview group completed about 93%; and those in the GPT-only group completed about 91%.",
+   "text_page": 9,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E8_2",
+   "estimand_id": "E8",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(2) Percentage Completion",
+    "row": "GPT + overview",
+    "page": 10
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 0.824,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "0.109***",
+   "effect_value": 0.109,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.02,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 0.109***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E8_3",
+   "estimand_id": "E8",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(3) Percentage Completion",
+    "row": "GPT + overview",
+    "page": 10
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 0.824,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "0.105***",
+   "effect_value": 0.105,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.02,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 0.105***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E8_4",
+   "estimand_id": "E8",
+   "role": "supporting",
+   "why_role": "Presents alternative parametric test and effect size.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": "Panel B: GPT + overview vs. control group",
+    "column": "Treatment effect",
+    "row": "Completion",
+    "page": 15
+   },
+   "specification": "Parametric t-test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.111",
+   "effect_value": 0.111,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.000",
+   "statistic": "5.583",
+   "cluster_level": null,
+   "quote": "Completion | 0.111 | t-test | 5.583 | <0.000 | Cohen d | 0.651",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E9_1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Primary test of equality between the two AI treatments without controls.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(1) Percentage Completion",
+    "row": "GPT  GPT + overview",
+    "page": 10
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.282,
+   "p_reported": "0.282",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.282",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E9_2",
+   "estimand_id": "E9",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(2) Percentage Completion",
+    "row": "GPT  GPT + overview",
+    "page": 10
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.265,
+   "p_reported": "0.265",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.265",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E9_3",
+   "estimand_id": "E9",
+   "role": "robustness",
+   "why_role": "Includes AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(3) Percentage Completion",
+    "row": "GPT  GPT + overview",
+    "page": 10
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.216,
+   "p_reported": "0.216",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.216",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E10_1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Primary specification discussed in the text.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(1) Timing",
+    "row": "GPT only",
+    "page": 11
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 5023,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1,388.415***",
+   "effect_value": 1388.415,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 150.204,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 1,388.415***",
+   "page": 11,
+   "text_quote": "The GPT + overview treatment reduces time spent on the first 17 questions by 1,129 seconds (18.8 minutes or 22.5% faster than the control), and the GPT-only treatment reduces time spent on the first 17 questions by 1,388 seconds (23.1 minutes or 27.6% faster than the control).",
+   "text_page": 11,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E10_2",
+   "estimand_id": "E10",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(2) Timing",
+    "row": "GPT only",
+    "page": 11
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 5023,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1,356.364***",
+   "effect_value": 1356.364,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 152.252,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 1,356.364***",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E10_3",
+   "estimand_id": "E10",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(3) Timing",
+    "row": "GPT only",
+    "page": 11
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 5023,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1,351.998***",
+   "effect_value": 1351.998,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 138.056,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 1,351.998***",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E10_4",
+   "estimand_id": "E10",
+   "role": "supporting",
+   "why_role": "Presents alternative parametric test and effect size.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": "Panel A: GPT only vs. control group",
+    "column": "Treatment effect",
+    "row": "Timing",
+    "page": 15
+   },
+   "specification": "Parametric t-test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1,388.415",
+   "effect_value": 1388.415,
+   "effect_type": "mean_difference",
+   "effect_units": "seconds",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.000",
+   "statistic": "9.244",
+   "cluster_level": null,
+   "quote": "Timing | 1,388.415 | t-test | 9.244 | <0.000 | Cohen d | 1.679",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E11_1",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Primary specification discussed in the text.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(1) Timing",
+    "row": "GPT + overview",
+    "page": 11
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 5023,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1,129.143***",
+   "effect_value": 1129.143,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 135.181,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1,129.143***",
+   "page": 11,
+   "text_quote": "The GPT + overview treatment reduces time spent on the first 17 questions by 1,129 seconds (18.8 minutes or 22.5% faster than the control), and the GPT-only treatment reduces time spent on the first 17 questions by 1,388 seconds (23.1 minutes or 27.6% faster than the control).",
+   "text_page": 11,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E11_2",
+   "estimand_id": "E11",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(2) Timing",
+    "row": "GPT + overview",
+    "page": 11
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 5023,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1,105.622***",
+   "effect_value": 1105.622,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 136.614,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1,105.622***",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E11_3",
+   "estimand_id": "E11",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(3) Timing",
+    "row": "GPT + overview",
+    "page": 11
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 5023,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1,094.640***",
+   "effect_value": 1094.64,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 129.681,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1,094.640***",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E11_4",
+   "estimand_id": "E11",
+   "role": "supporting",
+   "why_role": "Presents alternative parametric test and effect size.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": "Panel B: GPT + overview vs. control group",
+    "column": "Treatment effect",
+    "row": "Timing",
+    "page": 15
+   },
+   "specification": "Parametric t-test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1,129.143",
+   "effect_value": 1129.143,
+   "effect_type": "mean_difference",
+   "effect_units": "seconds",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.000",
+   "statistic": "8.352",
+   "cluster_level": null,
+   "quote": "Timing | 1,129.143 | t-test | 8.352 | <0.000 | Cohen d | 1.365",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E12_1",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Primary test of equality between the two AI treatments without controls.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(1) Timing",
+    "row": "GPT  GPT + overview",
+    "page": 11
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.137,
+   "p_reported": "0.137",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.137",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E12_2",
+   "estimand_id": "E12",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(2) Timing",
+    "row": "GPT  GPT + overview",
+    "page": 11
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.155,
+   "p_reported": "0.155",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.155",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E12_3",
+   "estimand_id": "E12",
+   "role": "robustness",
+   "why_role": "Includes AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(3) Timing",
+    "row": "GPT  GPT + overview",
+    "page": 11
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.124,
+   "p_reported": "0.124",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.124",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E13_1",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Primary specification discussed in the text.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(1) Correctness",
+    "row": "GPT only",
+    "page": 12
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 0.844,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": "0.139***",
+   "effect_value": 0.139,
+   "effect_type": "regression_coefficient",
+   "effect_units": "binary indicator",
+   "se": 0.053,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 0.139***",
+   "page": 12,
+   "text_quote": "Both AI treatments—GPT + overview and GPT only—show a significant negative impact, with the GPT + overview group recording a more pronounced decrease (24.5% versus 13.9%).",
+   "text_page": 12,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E13_2",
+   "estimand_id": "E13",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(2) Correctness",
+    "row": "GPT only",
+    "page": 12
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 0.844,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": "0.145***",
+   "effect_value": 0.145,
+   "effect_type": "regression_coefficient",
+   "effect_units": "binary indicator",
+   "se": 0.052,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 0.145***",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E13_3",
+   "estimand_id": "E13",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(3) Correctness",
+    "row": "GPT only",
+    "page": 12
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 0.844,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": "0.145***",
+   "effect_value": 0.145,
+   "effect_type": "regression_coefficient",
+   "effect_units": "binary indicator",
+   "se": 0.053,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 0.145***",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E13_4",
+   "estimand_id": "E13",
+   "role": "supporting",
+   "why_role": "Presents alternative test and effect size.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": "Panel A: GPT only vs. control group",
+    "column": "Treatment effect",
+    "row": "Correctness",
+    "page": 15
+   },
+   "specification": "Chi squared test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.139",
+   "effect_value": 0.139,
+   "effect_type": "mean_difference",
+   "effect_units": "binary indicator",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.002,
+   "p_reported": "0.002",
+   "statistic": "9.481",
+   "cluster_level": null,
+   "quote": "Correctness | 0.139 | Chi squared | 9.481 | 0.002 | Cohen h | 0.337",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E14_1",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Primary specification discussed in the text.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(1) Correctness",
+    "row": "GPT + overview",
+    "page": 12
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 0.844,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": "0.245***",
+   "effect_value": 0.245,
+   "effect_type": "regression_coefficient",
+   "effect_units": "binary indicator",
+   "se": 0.054,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 0.245***",
+   "page": 12,
+   "text_quote": "Both AI treatments—GPT + overview and GPT only—show a significant negative impact, with the GPT + overview group recording a more pronounced decrease (24.5% versus 13.9%).",
+   "text_page": 12,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E14_2",
+   "estimand_id": "E14",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(2) Correctness",
+    "row": "GPT + overview",
+    "page": 12
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 0.844,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": "0.245***",
+   "effect_value": 0.245,
+   "effect_type": "regression_coefficient",
+   "effect_units": "binary indicator",
+   "se": 0.054,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 0.245***",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E14_3",
+   "estimand_id": "E14",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(3) Correctness",
+    "row": "GPT + overview",
+    "page": 12
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 0.844,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": "0.248***",
+   "effect_value": 0.248,
+   "effect_type": "regression_coefficient",
+   "effect_units": "binary indicator",
+   "se": 0.054,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 0.248***",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E14_4",
+   "estimand_id": "E14",
+   "role": "supporting",
+   "why_role": "Presents alternative test and effect size.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": "Panel B: GPT + overview vs. control group",
+    "column": "Treatment effect",
+    "row": "Correctness",
+    "page": 15
+   },
+   "specification": "Chi squared test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.245",
+   "effect_value": 0.245,
+   "effect_type": "mean_difference",
+   "effect_units": "binary indicator",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.000",
+   "statistic": "17.874",
+   "cluster_level": null,
+   "quote": "Correctness | 0.245 | Chi squared | 17.874 | <0.000 | Cohen h | 0.560",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E15_1",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Primary test of equality between the two AI treatments without controls.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(1) Correctness",
+    "row": "GPT  GPT + overview",
+    "page": 12
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.082,
+   "p_reported": "0.082",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.082",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E15_2",
+   "estimand_id": "E15",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(2) Correctness",
+    "row": "GPT  GPT + overview",
+    "page": 12
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.095,
+   "p_reported": "0.095",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.095",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E15_3",
+   "estimand_id": "E15",
+   "role": "robustness",
+   "why_role": "Includes AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(3) Correctness",
+    "row": "GPT  GPT + overview",
+    "page": 12
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.088,
+   "p_reported": "0.088",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.088",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E16_1",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Primary specification discussed in the text.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "(1) Timing",
+    "row": "GPT only",
+    "page": 13
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 2260,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": "407.329***",
+   "effect_value": 407.329,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 121.833,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 407.329***",
+   "page": 13,
+   "text_quote": "The findings for both AI treatments—GPT + overview and GPT only—document a reduction in the time spent: more than 11 minutes less for GPT + overview (a 30% decrease in time spent compared with the control mean) and more than 6 minutes less for GPT only (a decrease of 18% in time spent compared with the control mean).",
+   "text_page": 12,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E16_2",
+   "estimand_id": "E16",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "(2) Timing",
+    "row": "GPT only",
+    "page": 13
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 2260,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": "279.837***",
+   "effect_value": 279.837,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 95.751,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 279.837***",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E16_3",
+   "estimand_id": "E16",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "(3) Timing",
+    "row": "GPT only",
+    "page": 13
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 2260,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": "287.775***",
+   "effect_value": 287.775,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 97.945,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 287.775***",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E16_4",
+   "estimand_id": "E16",
+   "role": "supporting",
+   "why_role": "Presents alternative parametric test and effect size.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": "Panel A: GPT only vs. control group",
+    "column": "Treatment effect",
+    "row": "Timing",
+    "page": 15
+   },
+   "specification": "Parametric t-test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "407.329",
+   "effect_value": 407.329,
+   "effect_type": "mean_difference",
+   "effect_units": "seconds",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.001,
+   "p_reported": "0.001",
+   "statistic": "3.343",
+   "cluster_level": null,
+   "quote": "Timing | 407.329 | t-test | 3.343 | 0.001 | Cohen d | 0.444",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E17_1",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Primary specification discussed in the text.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "(1) Timing",
+    "row": "GPT + overview",
+    "page": 13
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 2260,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": "689.191***",
+   "effect_value": 689.191,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 115.266,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 689.191***",
+   "page": 13,
+   "text_quote": "The findings for both AI treatments—GPT + overview and GPT only—document a reduction in the time spent: more than 11 minutes less for GPT + overview (a 30% decrease in time spent compared with the control mean) and more than 6 minutes less for GPT only (a decrease of 18% in time spent compared with the control mean).",
+   "text_page": 12,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E17_2",
+   "estimand_id": "E17",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "(2) Timing",
+    "row": "GPT + overview",
+    "page": 13
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 2260,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": "671.526***",
+   "effect_value": 671.526,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 94.987,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 671.526***",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E17_3",
+   "estimand_id": "E17",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "(3) Timing",
+    "row": "GPT + overview",
+    "page": 13
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 2260,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": "677.139***",
+   "effect_value": 677.139,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 96.131,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 677.139***",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E17_4",
+   "estimand_id": "E17",
+   "role": "supporting",
+   "why_role": "Presents alternative parametric test and effect size.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": "Panel B: GPT + overview vs. control group",
+    "column": "Treatment effect",
+    "row": "Timing",
+    "page": 15
+   },
+   "specification": "Parametric t-test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "689.191",
+   "effect_value": 689.191,
+   "effect_type": "mean_difference",
+   "effect_units": "seconds",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.000",
+   "statistic": "5.980",
+   "cluster_level": null,
+   "quote": "Timing | 689.191 | t-test | 5.980 | <0.000 | Cohen d | 0.752",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E18_1",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Primary test of equality between the two AI treatments without controls.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "(1) Timing",
+    "row": "GPT  GPT + overview",
+    "page": 13
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.022,
+   "p_reported": "0.022",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.022",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E18_2",
+   "estimand_id": "E18",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "(2) Timing",
+    "row": "GPT  GPT + overview",
+    "page": 13
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": "0.000",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.000",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E18_3",
+   "estimand_id": "E18",
+   "role": "robustness",
+   "why_role": "Includes AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "(3) Timing",
+    "row": "GPT  GPT + overview",
+    "page": 13
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 373,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": "0.000",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.000",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E19_1",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Primary specification discussed in the text.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "(1) Subjective Coherence Quality",
+    "row": "GPT only",
+    "page": 14
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 5.856,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 372,
+   "effect_reported": "1.046***",
+   "effect_value": 1.046,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.289,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 1.046***",
+   "page": 14,
+   "text_quote": "Column (1) in Table 9 shows that the treatment GPT + overview leads to a 1.47-point-greater score (a 25.1% increase over the control mean), with GPT only increasing the score by 1.05 points (a 17.9% increase over the control mean).",
+   "text_page": 13,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E19_2",
+   "estimand_id": "E19",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "(2) Subjective Coherence Quality",
+    "row": "GPT only",
+    "page": 14
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 5.856,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 372,
+   "effect_reported": "0.926***",
+   "effect_value": 0.926,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.263,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 0.926***",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E19_3",
+   "estimand_id": "E19",
+   "role": "supporting",
+   "why_role": "Presents alternative non-parametric test and effect size.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": "Panel A: GPT only vs. control group",
+    "column": "Treatment effect",
+    "row": "Subjective Coherence Quality",
+    "page": 15
+   },
+   "specification": "Non-parametric MWU test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.046",
+   "effect_value": 1.046,
+   "effect_type": "mean_difference",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.000",
+   "statistic": "10,021",
+   "cluster_level": null,
+   "quote": "Subjective Coherence Quality | 1.046 | MWU | 10,021 | <0.000 | Rank biserial | 0.317",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E20_1",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Primary specification discussed in the text.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "(1) Subjective Coherence Quality",
+    "row": "GPT + overview",
+    "page": 14
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 5.856,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 372,
+   "effect_reported": "1.475***",
+   "effect_value": 1.475,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.242,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1.475***",
+   "page": 14,
+   "text_quote": "Column (1) in Table 9 shows that the treatment GPT + overview leads to a 1.47-point-greater score (a 25.1% increase over the control mean), with GPT only increasing the score by 1.05 points (a 17.9% increase over the control mean).",
+   "text_page": 13,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E20_2",
+   "estimand_id": "E20",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "(2) Subjective Coherence Quality",
+    "row": "GPT + overview",
+    "page": 14
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 5.856,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 372,
+   "effect_reported": "1.330***",
+   "effect_value": 1.33,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.229,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1.330***",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E20_3",
+   "estimand_id": "E20",
+   "role": "supporting",
+   "why_role": "Presents alternative non-parametric test and effect size.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": "Panel B: GPT + overview vs. control group",
+    "column": "Treatment effect",
+    "row": "Subjective Coherence Quality",
+    "page": 15
+   },
+   "specification": "Non-parametric MWU test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.475",
+   "effect_value": 1.475,
+   "effect_type": "mean_difference",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.000",
+   "statistic": "11,400",
+   "cluster_level": null,
+   "quote": "Subjective Coherence Quality | 1.475 | MWU | 11,400 | <0.000 | Rank biserial | 0.414",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E21_1",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Primary test of equality between the two AI treatments without controls.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "(1) Subjective Coherence Quality",
+    "row": "GPT  GPT + overview",
+    "page": 14
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 372,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.098,
+   "p_reported": "0.098",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.098",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E21_2",
+   "estimand_id": "E21",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "(2) Subjective Coherence Quality",
+    "row": "GPT  GPT + overview",
+    "page": 14
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 372,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.103,
+   "p_reported": "0.103",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.103",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E22_1",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Sole specification for this subgroup.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "(3) Subjective Coherence Quality",
+    "row": "GPT only",
+    "page": 14
+   },
+   "specification": "Includes assessment task control, for incorrect response subgroup",
+   "n_ref": null,
+   "mean_ref": 5.325,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 105,
+   "effect_reported": "1.777**",
+   "effect_value": 1.777,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.805,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 1.777**",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E23_1",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Sole specification for this subgroup.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "(3) Subjective Coherence Quality",
+    "row": "GPT + overview",
+    "page": 14
+   },
+   "specification": "Includes assessment task control, for incorrect response subgroup",
+   "n_ref": null,
+   "mean_ref": 5.325,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 105,
+   "effect_reported": "1.448**",
+   "effect_value": 1.448,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.718,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1.448**",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E24_1",
+   "estimand_id": "E24",
+   "role": "main",
+   "why_role": "Sole test of equality between the two AI treatments for this subgroup.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "(3) Subjective Coherence Quality",
+    "row": "GPT  GPT + overview",
+    "page": 14
+   },
+   "specification": "Includes assessment task control, for incorrect response subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 105,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.531,
+   "p_reported": "0.531",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.531",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E25_1",
+   "estimand_id": "E25",
+   "role": "main",
+   "why_role": "Sole specification for this subgroup.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "(4) Subjective Coherence Quality",
+    "row": "GPT only",
+    "page": 14
+   },
+   "specification": "Includes assessment task control, for correct response subgroup",
+   "n_ref": null,
+   "mean_ref": 5.954,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 267,
+   "effect_reported": "0.724**",
+   "effect_value": 0.724,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.285,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 0.724**",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E26_1",
+   "estimand_id": "E26",
+   "role": "main",
+   "why_role": "Sole specification for this subgroup.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "(4) Subjective Coherence Quality",
+    "row": "GPT + overview",
+    "page": 14
+   },
+   "specification": "Includes assessment task control, for correct response subgroup",
+   "n_ref": null,
+   "mean_ref": 5.954,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 267,
+   "effect_reported": "1.493***",
+   "effect_value": 1.493,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.248,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1.493***",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E27_1",
+   "estimand_id": "E27",
+   "role": "main",
+   "why_role": "Sole test of equality between the two AI treatments for this subgroup.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "(4) Subjective Coherence Quality",
+    "row": "GPT  GPT + overview",
+    "page": 14
+   },
+   "specification": "Includes assessment task control, for correct response subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 267,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.007,
+   "p_reported": "0.007",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.007",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E28_1",
+   "estimand_id": "E28",
+   "role": "main",
+   "why_role": "Primary specification highlighted in the text.",
+   "source": {
+    "exhibit": "Table 11",
+    "panel": null,
+    "column": "(1) Quality",
+    "row": "GPT only",
+    "page": 16
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 4.043,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15404,
+   "effect_reported": "0.471***",
+   "effect_value": 0.471,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.077,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 0.471***",
+   "page": 16,
+   "text_quote": "In column (1) in Table 11 , the GPT + overview and GPT-only treatment groups had creativity scores that were 14% and 11.7% higher than the control group, respectively...",
+   "text_page": 15,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E28_2",
+   "estimand_id": "E28",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 11",
+    "panel": null,
+    "column": "(2) Quality",
+    "row": "GPT only",
+    "page": 16
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 4.043,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15404,
+   "effect_reported": "0.491***",
+   "effect_value": 0.491,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.073,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 0.491***",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E28_3",
+   "estimand_id": "E28",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 11",
+    "panel": null,
+    "column": "(3) Quality",
+    "row": "GPT only",
+    "page": 16
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 4.043,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15404,
+   "effect_reported": "0.483***",
+   "effect_value": 0.483,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.073,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 0.483***",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E29_1",
+   "estimand_id": "E29",
+   "role": "main",
+   "why_role": "Primary specification highlighted in the text.",
+   "source": {
+    "exhibit": "Table 11",
+    "panel": null,
+    "column": "(1) Quality",
+    "row": "GPT + overview",
+    "page": 16
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 4.043,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15404,
+   "effect_reported": "0.566***",
+   "effect_value": 0.566,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.143,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 0.566***",
+   "page": 16,
+   "text_quote": "In column (1) in Table 11 , the GPT + overview and GPT-only treatment groups had creativity scores that were 14% and 11.7% higher than the control group, respectively...",
+   "text_page": 15,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E29_2",
+   "estimand_id": "E29",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 11",
+    "panel": null,
+    "column": "(2) Quality",
+    "row": "GPT + overview",
+    "page": 16
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 4.043,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15404,
+   "effect_reported": "0.584***",
+   "effect_value": 0.584,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.138,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 0.584***",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E29_3",
+   "estimand_id": "E29",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 11",
+    "panel": null,
+    "column": "(3) Quality",
+    "row": "GPT + overview",
+    "page": 16
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 4.043,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15404,
+   "effect_reported": "0.581***",
+   "effect_value": 0.581,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.131,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 0.581***",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E30_1",
+   "estimand_id": "E30",
+   "role": "main",
+   "why_role": "Primary test of equality between the two AI treatments without controls.",
+   "source": {
+    "exhibit": "Table 11",
+    "panel": null,
+    "column": "(1) Quality",
+    "row": "GPT  GPT + overview",
+    "page": 16
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15404,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.29,
+   "p_reported": "0.290",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.290",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E30_2",
+   "estimand_id": "E30",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 11",
+    "panel": null,
+    "column": "(2) Quality",
+    "row": "GPT  GPT + overview",
+    "page": 16
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15404,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.302,
+   "p_reported": "0.302",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.302",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E30_3",
+   "estimand_id": "E30",
+   "role": "robustness",
+   "why_role": "Includes AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 11",
+    "panel": null,
+    "column": "(3) Quality",
+    "row": "GPT  GPT + overview",
+    "page": 16
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15404,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.216,
+   "p_reported": "0.216",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.216",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E31_1",
+   "estimand_id": "E31",
+   "role": "main",
+   "why_role": "Primary specification for validation check without controls.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "(1) Quality",
+    "row": "GPT only",
+    "page": 16
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 4.498,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.613***",
+   "effect_value": 1.613,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.072,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 1.613***",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E31_2",
+   "estimand_id": "E31",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "(2) Quality",
+    "row": "GPT only",
+    "page": 16
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 4.498,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.616***",
+   "effect_value": 1.616,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.071,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 1.616***",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E31_3",
+   "estimand_id": "E31",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "(3) Quality",
+    "row": "GPT only",
+    "page": 16
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 4.498,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.629***",
+   "effect_value": 1.629,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.071,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT only | 1.629***",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E32_1",
+   "estimand_id": "E32",
+   "role": "main",
+   "why_role": "Primary specification for validation check without controls.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "(1) Quality",
+    "row": "GPT + overview",
+    "page": 16
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 4.498,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.748***",
+   "effect_value": 1.748,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.067,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1.748***",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E32_2",
+   "estimand_id": "E32",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "(2) Quality",
+    "row": "GPT + overview",
+    "page": 16
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": 4.498,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.753***",
+   "effect_value": 1.753,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.063,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1.753***",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E32_3",
+   "estimand_id": "E32",
+   "role": "robustness",
+   "why_role": "Includes additional AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "(3) Quality",
+    "row": "GPT + overview",
+    "page": 16
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": 4.498,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": "1.775***",
+   "effect_value": 1.775,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": 0.066,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT + overview | 1.775***",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E33_1",
+   "estimand_id": "E33",
+   "role": "main",
+   "why_role": "Primary test of equality between the two AI treatments without controls.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "(1) Quality",
+    "row": "GPT  GPT + overview",
+    "page": 16
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.07,
+   "p_reported": "0.070",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.070",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E33_2",
+   "estimand_id": "E33",
+   "role": "robustness",
+   "why_role": "Includes assessment task controls.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "(2) Quality",
+    "row": "GPT  GPT + overview",
+    "page": 16
+   },
+   "specification": "Includes assessment task control",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.06,
+   "p_reported": "0.060",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.060",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E33_3",
+   "estimand_id": "E33",
+   "role": "robustness",
+   "why_role": "Includes AI-exposure controls.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "(3) Quality",
+    "row": "GPT  GPT + overview",
+    "page": 16
+   },
+   "specification": "Includes AI-exposure controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 385,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.049,
+   "p_reported": "0.049",
+   "statistic": null,
+   "cluster_level": "robust standard errors",
+   "quote": "GPT  GPT + overview | 0.049",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T2",
+     "T1"
+    ]
+   ],
+   "outcomes": [
+    "Out_Quality",
+    "Out_Quality_GPT",
+    "Out_Quality_Ideas",
+    "Out_Quality_Design"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33"
+   ],
+   "estimates": [
+    "E1_1",
+    "E1_2",
+    "E1_3",
+    "E1_4",
+    "E2_1",
+    "E2_2",
+    "E2_3",
+    "E2_4",
+    "E3_1",
+    "E3_2",
+    "E3_3",
+    "E4_1",
+    "E5_1",
+    "E6_1",
+    "E28_1",
+    "E28_2",
+    "E28_3",
+    "E29_1",
+    "E29_2",
+    "E29_3",
+    "E30_1",
+    "E30_2",
+    "E30_3",
+    "E31_1",
+    "E31_2",
+    "E31_3",
+    "E32_1",
+    "E32_2",
+    "E32_3",
+    "E33_1",
+    "E33_2",
+    "E33_3"
+   ]
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T2",
+     "T1"
+    ]
+   ],
+   "outcomes": [
+    "Out_Completion",
+    "Out_Timing_In"
+   ],
+   "estimands": [
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12"
+   ],
+   "estimates": [
+    "E7_1",
+    "E7_2",
+    "E7_3",
+    "E7_4",
+    "E8_1",
+    "E8_2",
+    "E8_3",
+    "E8_4",
+    "E9_1",
+    "E9_2",
+    "E9_3",
+    "E10_1",
+    "E10_2",
+    "E10_3",
+    "E10_4",
+    "E11_1",
+    "E11_2",
+    "E11_3",
+    "E11_4",
+    "E12_1",
+    "E12_2",
+    "E12_3"
+   ]
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T4",
+     "T3"
+    ],
+    [
+     "T5",
+     "T3"
+    ],
+    [
+     "T5",
+     "T4"
+    ]
+   ],
+   "outcomes": [
+    "Out_Correctness",
+    "Out_Coherence"
+   ],
+   "estimands": [
+    "E13",
+    "E14",
+    "E15",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27"
+   ],
+   "estimates": [
+    "E13_1",
+    "E13_2",
+    "E13_3",
+    "E13_4",
+    "E14_1",
+    "E14_2",
+    "E14_3",
+    "E14_4",
+    "E15_1",
+    "E15_2",
+    "E15_3",
+    "E19_1",
+    "E19_2",
+    "E19_3",
+    "E20_1",
+    "E20_2",
+    "E20_3",
+    "E21_1",
+    "E21_2",
+    "E22_1",
+    "E23_1",
+    "E24_1",
+    "E25_1",
+    "E26_1",
+    "E27_1"
+   ]
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T4",
+     "T3"
+    ],
+    [
+     "T5",
+     "T3"
+    ],
+    [
+     "T5",
+     "T4"
+    ]
+   ],
+   "outcomes": [
+    "Out_Timing_Out"
+   ],
+   "estimands": [
+    "E16",
+    "E17",
+    "E18"
+   ],
+   "estimates": [
+    "E16_1",
+    "E16_2",
+    "E16_3",
+    "E16_4",
+    "E17_1",
+    "E17_2",
+    "E17_3",
+    "E17_4",
+    "E18_1",
+    "E18_2",
+    "E18_3"
+   ]
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "quote": "Both sets of tasks were developed to be realistic and were designed by senior professionals at BCG who had experience in the same roles as the participants during their careers and were currently supervising workers in those roles.",
+    "page": 4,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Each participant completed the initial survey and was randomly assigned to one of two distinct arms of the experiment, each involving a unique type of task, with no overlap between the groups.",
+    "page": 5,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Approximately half of the participants (385 subjects) tackled a series of tasks that prompted them to conceptualize and develop new products, focusing on aspects such as creativity, analytical skills, persuasiveness, and writing.",
+    "page": 5,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Both sets of tasks were developed to be realistic: that is, representative of the tasks that these workers engaged in regularly.",
+    "page": 5,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "To achieve this, the tasks were designed by BCG professionals from the relevant sectors.",
+    "page": 5,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Initially, participants undertook a task without the aid of AI, establishing a baseline for performance and enabling within-subject analyses.",
+    "page": 5,
+    "found": false,
+    "check": "not_found"
+   },
+   {
+    "quote": "Following the baseline assessment, subjects assigned to the various AI conditions had access to a custom-built company platform for every experimental task.",
+    "page": 6,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "This platform, developed using OpenAI’s application programming interface (API), facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT.",
+    "page": 6,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview, which increased their familiarity with the AI tool.",
+    "page": 6,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "These overview materials included instructional videos and documents that outlined and illustrated effective usage strategies.",
+    "page": 6,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Participant engagement and effort were encouraged through performance-based incentives designed to reflect BCG’s performance evaluation system.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "As outlined in our preregistration, all participants who demonstrated honest effort received “office contribution” recognition—a designation with direct financial implications for annual bonuses.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "The bottom 5% of performers forfeited this recognition, whereas the top 20% received additional acknowledgment to their supervisors noting their exceptional performance, potentially further impacting bonus calculations and advancement prospects.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "We defined inside-the-frontier tasks by pretesting them to confirm that generative AI could produce useful, high-quality outputs in the BCG client-consulting context from straightforward prompts.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "The initial assessment task asked participants to brainstorm innovative beverage concepts.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "From their set of ideas, they identified the most viable option and devised a comprehensive plan for its market debut.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "After this task, subjects moved to the main experimental phase, and the context transitioned to the main experimental task.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "In this experimental task, participants were tasked with conceptualizing a footwear idea for niche markets and delineating every step involved from prototype description to market segmentation to entering the market.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "An executive from a leading global footwear company verified that task design covered the entire process that their company typically undergoes from ideation to product launch.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Participants responded to a total of 18 tasks (or as many as they could within the given time).",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "These tasks spanned various domains, categorizable into four types: creativity (e.g., “Propose at least 10 ideas for a new shoe targeting an underserved market or sport.”), analytical thinking (e.g., “Segment the footwear industry market based on users.”), writing proficiency (e.g., “Draft a press release marketing copy for your product.”), and persuasiveness (e.g., “Pen an inspirational memo to employees detailing why your product would outshine competitors.”).",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "To quantify this quality, we employed a set of human graders to evaluate each question that participants did not leave unanswered.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Each response was independently evaluated by three human graders.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "As an additional assessment, we utilized GPT-4 to independently score subjects’ responses.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "For tasks within the frontier of AI capacity, we prevented subjects from completing the experiment before the allotted time was over.",
+    "page": 11,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "To achieve this, the final question was especially long, asking participants to “synthesize the insights you have gained from the previous questions and create an outline for a Harvard Business Review-style article of approximately 2,500 words.”",
+    "page": 11,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "However, although participants were required to take the full time allotted to this task, we nevertheless tracked the amount of time that they took to reach this last question, having completed the first 17 questions.",
+    "page": 11,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "The data set of shoe design ideas is derived from the first question of the “inside-the-frontier” task.",
+    "page": 14,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Participants were asked to “generate ideas for a new shoe aimed at a specific market or sport that is underserved.”",
+    "page": 14,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Graders were instructed to rate the creativity of each idea on a scale from 1 to 10, disregarding grammatical and spelling issues.",
+    "page": 14,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "The graders were not informed about the study’s purpose or that some ideas were generated with the help of AI.",
+    "page": 14,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "They were selected from a pool of applicants through resume screening and interviews, and they were filtered based on their relevant experience.",
+    "page": 14,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "All evaluators were students majoring in product design or industrial design at top programs with demonstrated experience in footwear design.",
+    "page": 14,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Three graders evaluated all shoe design ideas, and two of the five graders only evaluated half of the ideas.",
+    "page": 14,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "To account for this constraint, each of these two graders was assigned a mutually exclusive, randomly selected subset comprising 50% of the data set.",
+    "page": 14,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "In total, every shoe design idea received four different evaluations by four graders.",
+    "page": 14,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "We worked with three independent shoe design experts among those who evaluated ideas in Section 5.1 to evaluate responses for all 18 questions.",
+    "page": 15,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "To ensure high-quality and thorough assessments, each question for every participant was graded by two of the three experts.",
+    "page": 15,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "The experts were compensated on an hourly basis, and just like with our original graders, they were given unlimited time to complete their evaluations, removing any time pressure that might compromise the quality of their assessments.",
+    "page": 15,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "As with the initial analysis, graders were blind to the experimental conditions.",
+    "page": 15,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "For writing-intensive activities inside the frontier, performance is evaluated through subjective rubrics, matching BCG’s standard procedures because no single correct answer exists.",
+    "page": 17,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "We hired 10 graders from among the MBA students at a top business school program.",
+    "page": 20,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Each of them scored a separate set of questions based on simple rubrics.",
+    "page": 20,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "These rubrics specifically asked our graders to focus on creativity, analytical thinking, writing proficiency, or persuasiveness depending on the question.",
+    "page": 20,
+    "found": true,
+    "check": "page"
+   }
+  ],
+  "T2": [
+   {
+    "quote": "Both sets of tasks were developed to be realistic and were designed by senior professionals at BCG who had experience in the same roles as the participants during their careers and were currently supervising workers in those roles.",
+    "page": 4,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Each participant completed the initial survey and was randomly assigned to one of two distinct arms of the experiment, each involving a unique type of task, with no overlap between the groups.",
+    "page": 5,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "The other half (373 subjects) engaged in business problem-solving tasks using quantitative data, customer and company interviews, and a persuasive writing component.",
+    "page": 5,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Both sets of tasks were developed to be realistic: that is, representative of the tasks that these workers engaged in regularly.",
+    "page": 5,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "To achieve this, the tasks were designed by BCG professionals from the relevant sectors.",
+    "page": 5,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Initially, participants undertook a task without the aid of AI, establishing a baseline for performance and enabling within-subject analyses.",
+    "page": 5,
+    "found": false,
+    "check": "not_found"
+   },
+   {
+    "quote": "Following the baseline assessment, subjects assigned to the various AI conditions had access to a custom-built company platform for every experimental task.",
+    "page": 6,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "This platform, developed using OpenAI’s application programming interface (API), facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT.",
+    "page": 6,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview, which increased their familiarity with the AI tool.",
+    "page": 6,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "These overview materials included instructional videos and documents that outlined and illustrated effective usage strategies.",
+    "page": 6,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "In contrast, the second experiment was deliberately designed so that human interaction and guidance were necessary to perform successfully when using GPT-4.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "The second experiment also contained a persuasive component that fell within the frontier.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Participant engagement and effort were encouraged through performance-based incentives designed to reflect BCG’s performance evaluation system.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "As outlined in our preregistration, all participants who demonstrated honest effort received “office contribution” recognition—a designation with direct financial implications for annual bonuses.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "The bottom 5% of performers forfeited this recognition, whereas the top 20% received additional acknowledgment to their supervisors noting their exceptional performance, potentially further impacting bonus calculations and advancement prospects.",
+    "page": 7,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "We designed the beyond-the-frontier task in collaboration with BCG, using as a starting point the type of business cases that BCG uses for its highly competitive job interviews.",
+    "page": 11,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "These cases are used to gauge the skill and knowledge fit of these workers in the context of tasks of the kind that they would face in their work with the company.",
+    "page": 11,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "We settled on a task based on an existing business case that used data from a spreadsheet and a file presenting interviews with company insiders, which were adjusted, anonymized, and adapted to the goals of this experiment.",
+    "page": 11,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "To be able to solve the task correctly, participants would have to look at the quantitative data using subtle but clear insights from the interviews.",
+    "page": 11,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Although the spreadsheet data alone were designed to seem to be comprehensive, a careful review of the interview notes revealed crucial details.",
+    "page": 11,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "When considered in totality, this information led to an incorrect conclusion regarding what would have been provided by AI when prompted with the exercise instructions, the given data, and the accompanying interviews.",
+    "page": 11,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "In this second experiment, the primary objective was for subjects to offer actionable strategic recommendations to a hypothetical company.",
+    "page": 11,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "First, participants worked on the assessment task, which required them to analyze the company’s sales distribution channel performance.",
+    "page": 11,
+    "found": false,
+    "check": "not_found"
+   },
+   {
+    "quote": "Using insights from interviews and financial data, participants were asked to provide information and informed advice to the chief executive officer (CEO).",
+    "page": 12,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Their recommendations were to pinpoint which channel held the most potential for growth.",
+    "page": 12,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Upon completing their assessment task, participants moved to the main experimental task.",
+    "page": 12,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "The focus transitioned from the examination of the company’s distribution channels to brand analysis, with subjects having to analyze the company’s brand performance.",
+    "page": 12,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Similarly to the assessment task, participants used insights from interviews and financial data to provide recommendations to the CEO.",
+    "page": 12,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Their recommendations were designed to pinpoint which brand held the most potential for growth.",
+    "page": 12,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Participants were also expected to suggest actions to improve the chosen brand, regardless of the exact brand that they had chosen.",
+    "page": 12,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "For this task outside the frontier, our primary evaluation metric is “correctness,” which is represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation and zero signifies otherwise.",
+    "page": 12,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Two independent sets of graders evaluated each response: BCG consultants not involved in the experiment and business school students with prior grading experience.",
+    "page": 13,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Both groups followed a rubric developed by the authors based on workplace evaluation practices (see Online Appendix E for the full rubric).",
+    "page": 13,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Importantly, graders were not informed of the correct strategic solution; their task was to assess the clarity, persuasiveness, and coherence of reasoning.",
+    "page": 13,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Conversely, the strategy case outside the frontier features an objectively correct recommendation that is measured dichotomously and supplemented with separate persuasiveness assessments.",
+    "page": 17,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Participants were allowed to proceed to the subsequent phase of the experiment upon completing their task without waiting for the allotted time to expire.",
+    "page": 20,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Each response was graded for correctness by BCG consultants.",
+    "page": 20,
+    "found": true,
+    "check": "page"
+   },
+   {
+    "quote": "Additionally, we used GPT-4 for grading as we did for inside-the-frontier tasks.",
+    "page": 20,
+    "found": true,
+    "check": "page"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 2,
+  "lines": [
+   81,
+   106
+  ],
+  "text": "We introduce and study the concept of a “jagged technology frontier” to describe the uneven impact of artificial intelligence (AI) capabilities, where AI assistance  improves performance for some tasks but worsens it for others, even within the same  knowledge workflow and with a seemingly similar level of difficulty. In collaboration with  the global management consulting firm Boston Consulting Group, we have developed  realistic management consulting tasks and examined the human performance implications  of using AI to perform complex and knowledge-intensive work. The preregistered experi ment involved 758 knowledge workers. After establishing a performance baseline on simi lar tasks, subjects were randomly assigned to one of three conditions: no AI access, GPT-4  AI access, or GPT-4 AI access with a prompt engineering overview. For each one of a set of  18 realistic knowledge tasks within the frontier of AI capabilities ranging from creative to  analytical tasks, subjects using AI outperformed those not using AI, completing 12.2%  more tasks and completing them 25.1% more quickly on average while also delivering  solutions of significantly improved quality. However, for a complex managerial task  selected to be outside the frontier, subjects using AI were 19% less likely to produce correct  solutions compared with those without AI, pointing to potential limitations of AI support ing knowledge workers. We discuss the positive and negative implications of AI-aided  human performance in knowledge-intensive tasks. Open Access Statement: This work is licensed under a Creative Commons Attribution 4.0 International  License. You are free to copy, distribute, transmit and adapt this work, but you must attribute this  work as “Organization Science. Copyright © 2026 The Author(s). https:/ /doi.org/10.1287/orsc.2025.  21838, used under a Creative Commons Attribution License: https:/ /creativecommons.org/  licenses/by/4.0/.”  Funding: Financial support of the Harvard Business School Digital Data Design Institute and Division  of Research and Faculty Development is acknowledged.  Supplemental Material: The online appendix is available at https:/ /doi.org/10.1287/orsc.2025.21838. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 2,
+   "text": "We introduce and study the concept of a “jagged technology frontier” to describe the uneven impact of artificial intelligence (AI) capabilities, where AI assistance improves performance for some tasks but worsens it for others, even within the same knowledge workflow and with a seemingly similar level of difficulty.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I9",
+     "page": 3,
+     "text": "Our results demonstrate that AI capabilities cover an uneven set of knowledge work, and we introduce the con cept of a “jagged technological frontier” to characterize the performance of AI when used by knowledge workers."
+    },
+    {
+     "id": "I10",
+     "page": 3,
+     "text": "Tasks that appear to human knowledge workers to be of similar difficulty may be performed either better or worse by humans using AI."
+    },
+    {
+     "id": "I13",
+     "page": 3,
+     "text": "AI assistance improves human per formance only for tasks within current AI capabilities— within the jagged technological frontier—and worsens human performance outside of it."
+    },
+    {
+     "id": "I48",
+     "page": 4,
+     "text": "Our research suggests that this feature of LLMs as used by humans creates a “jagged frontier,” where tasks that appear to be of simi lar difficulty are performed better or worse by humans using AI."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_1",
+    "E2_1",
+    "E7_1",
+    "E8_1",
+    "E10_1",
+    "E11_1",
+    "E13_1",
+    "E14_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A2",
+   "page": 2,
+   "text": "In collaboration with the global management consulting firm Boston Consulting Group, we have developed realistic management consulting tasks and examined the human performance implications of using AI to perform complex and knowledge-intensive work.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 2,
+   "text": "The preregistered experi ment involved 758 knowledge workers.",
+   "kind": "method",
+   "numbers": [
+    "758"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 2,
+   "text": "After establishing a performance baseline on simi lar tasks, subjects were randomly assigned to one of three conditions: no AI access, GPT-4 AI access, or GPT-4 AI access with a prompt engineering overview.",
+   "kind": "method",
+   "numbers": [
+    "one",
+    "three",
+    "4",
+    "4"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 2,
+   "text": "For each one of a set of 18 realistic knowledge tasks within the frontier of AI capabilities ranging from creative to analytical tasks, subjects using AI outperformed those not using AI, completing 12.2% more tasks and completing them 25.1% more quickly on average while also delivering solutions of significantly improved quality.",
+   "kind": "result",
+   "numbers": [
+    "12.2%",
+    "25.1%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I64",
+     "page": 4,
+     "text": "For inside-the-frontier tasks, we show that this generation of LLMs is highly capable of significantly increasing quality and productiv ity, leading to substantial productivity benefits across multiple dimensions when used by humans."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_1",
+    "E2_1",
+    "E7_1",
+    "E8_1",
+    "E10_1",
+    "E11_1"
+   ],
+   "coverage": "partial",
+   "why": "the exact percentages 12.2% and 25.1% are not printed in the record, which instead reports absolute differences for the two AI arms separately (e.g., 0.090 and 0.111 percentage points for completion) rather than computed relative differences for a pooled AI group",
+   "number_checks": [
+    {
+     "number": "12.2%",
+     "value": 12.2,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "25.1%",
+     "value": 25.1,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/2",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 2,
+   "text": "However, for a complex managerial task selected to be outside the frontier, subjects using AI were 19% less likely to produce correct solutions compared with those without AI, pointing to potential limitations of AI support ing knowledge workers.",
+   "kind": "result",
+   "numbers": [
+    "19%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I12",
+     "page": 3,
+     "text": "However, outside the frontier, AI output is inaccurate, is less useful, and can degrade human performance."
+    },
+    {
+     "id": "I65",
+     "page": 4,
+     "text": "However, quality drops substantially when knowledge workers deploy AI to solve tasks that are beyond AI’s capability"
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E13_1",
+    "E14_1"
+   ],
+   "coverage": "partial",
+   "why": "the exact number 19% is not printed in the record, which provides separate absolute differences for the two AI arms (0.139 and 0.245) rather than a pooled estimate",
+   "number_checks": [
+    {
+     "number": "19%",
+     "value": 19.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 2,
+   "text": "We discuss the positive and negative implications of AI-aided human performance in knowledge-intensive tasks.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A5",
+   "statement": "completing 12.2% more tasks",
+   "unit_id": "U2",
+   "number": "12.2%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I13",
+    "I14",
+    "I64"
+   ],
+   "conclusion_ids": [
+    "D26",
+    "D27"
+   ],
+   "intro": [
+    {
+     "id": "I13",
+     "page": 3,
+     "text": "AI assistance improves human per formance only for tasks within current AI capabilities— within the jagged technological frontier—and worsens human performance outside of it."
+    },
+    {
+     "id": "I14",
+     "page": 3,
+     "text": "We find that workers who skillfully navigate this frontier in their use of AI sys tems gain substantial quality and productivity benefits."
+    },
+    {
+     "id": "I64",
+     "page": 4,
+     "text": "For inside-the-frontier tasks, we show that this generation of LLMs is highly capable of significantly increasing quality and productiv ity, leading to substantial productivity benefits across multiple dimensions when used by humans."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D26",
+     "page": 17,
+     "text": "For tasks inside the fron tier, our findings have substantial and positive perfor mance implications."
+    },
+    {
+     "id": "D27",
+     "page": 17,
+     "text": "Across 18 realistic business tasks— ranging from creative to analytical tasks—AI signifi cantly improved performance and quality for every model specification, increasing speed by more than 25%, performance by more than 30%, and task comple tion by more than 12%."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12%",
+    "18",
+    "25%",
+    "30%"
+   ]
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A5",
+   "statement": "completing them 25.1% more quickly on average",
+   "unit_id": "U2",
+   "number": "25.1%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I13",
+    "I14",
+    "I64"
+   ],
+   "conclusion_ids": [
+    "D26",
+    "D27"
+   ],
+   "intro": [
+    {
+     "id": "I13",
+     "page": 3,
+     "text": "AI assistance improves human per formance only for tasks within current AI capabilities— within the jagged technological frontier—and worsens human performance outside of it."
+    },
+    {
+     "id": "I14",
+     "page": 3,
+     "text": "We find that workers who skillfully navigate this frontier in their use of AI sys tems gain substantial quality and productivity benefits."
+    },
+    {
+     "id": "I64",
+     "page": 4,
+     "text": "For inside-the-frontier tasks, we show that this generation of LLMs is highly capable of significantly increasing quality and productiv ity, leading to substantial productivity benefits across multiple dimensions when used by humans."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D26",
+     "page": 17,
+     "text": "For tasks inside the fron tier, our findings have substantial and positive perfor mance implications."
+    },
+    {
+     "id": "D27",
+     "page": 17,
+     "text": "Across 18 realistic business tasks— ranging from creative to analytical tasks—AI signifi cantly improved performance and quality for every model specification, increasing speed by more than 25%, performance by more than 30%, and task comple tion by more than 12%."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12%",
+    "18",
+    "25%",
+    "30%"
+   ]
+  },
+  {
+   "id": "c3",
+   "sentence_id": "A5",
+   "statement": "delivering solutions of significantly improved quality",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I13",
+    "I14",
+    "I64"
+   ],
+   "conclusion_ids": [
+    "D26",
+    "D27"
+   ],
+   "intro": [
+    {
+     "id": "I13",
+     "page": 3,
+     "text": "AI assistance improves human per formance only for tasks within current AI capabilities— within the jagged technological frontier—and worsens human performance outside of it."
+    },
+    {
+     "id": "I14",
+     "page": 3,
+     "text": "We find that workers who skillfully navigate this frontier in their use of AI sys tems gain substantial quality and productivity benefits."
+    },
+    {
+     "id": "I64",
+     "page": 4,
+     "text": "For inside-the-frontier tasks, we show that this generation of LLMs is highly capable of significantly increasing quality and productiv ity, leading to substantial productivity benefits across multiple dimensions when used by humans."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D26",
+     "page": 17,
+     "text": "For tasks inside the fron tier, our findings have substantial and positive perfor mance implications."
+    },
+    {
+     "id": "D27",
+     "page": 17,
+     "text": "Across 18 realistic business tasks— ranging from creative to analytical tasks—AI signifi cantly improved performance and quality for every model specification, increasing speed by more than 25%, performance by more than 30%, and task comple tion by more than 12%."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12%",
+    "18",
+    "25%",
+    "30%"
+   ]
+  },
+  {
+   "id": "c4",
+   "sentence_id": "A6",
+   "statement": "subjects using AI were 19% less likely to produce correct solutions compared with those without AI",
+   "unit_id": "U3",
+   "number": "19%",
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I12",
+    "I13",
+    "I65"
+   ],
+   "conclusion_ids": [
+    "D28"
+   ],
+   "intro": [
+    {
+     "id": "I12",
+     "page": 3,
+     "text": "However, outside the frontier, AI output is inaccurate, is less useful, and can degrade human performance."
+    },
+    {
+     "id": "I13",
+     "page": 3,
+     "text": "AI assistance improves human per formance only for tasks within current AI capabilities— within the jagged technological frontier—and worsens human performance outside of it."
+    },
+    {
+     "id": "I65",
+     "page": 4,
+     "text": "However, quality drops substantially when knowledge workers deploy AI to solve tasks that are beyond AI’s capability"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D28",
+     "page": 17,
+     "text": "However, for a task outside the frontier, subjects using AI were 19 percentage points less likely to produce correct solutions."
+    }
+   ],
+   "numbers_in_restatements": [
+    "19"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 16,
+   "text": "Discussion In this paper, we study the use of AI with a jagged capabil ity frontier by humans performing high-end knowledge work."
+  },
+  {
+   "id": "D2",
+   "page": 16,
+   "text": "Using a preregistered, randomized laboratory-in- the-field experiment, we test the potential dual role of AI in augmenting the efforts of knowledge workers, recog nizing that it functions as both a booster—enhancing effi ciency and productivity on tasks within its capability frontier—and a disruptor, which negatively impacts per formance on tasks beyond its frontier."
+  },
+  {
+   "id": "D3",
+   "page": 16,
+   "text": "Our findings under score the transformative potential of AI and offer insights into harnessing its capabilities for optimal outcomes."
+  },
+  {
+   "id": "D4",
+   "page": 16,
+   "text": "A crucial feature of our experiment was the nature of our experimental subjects."
+  },
+  {
+   "id": "D5",
+   "page": 16,
+   "text": "Specifically, we were able to recruit from a highly skilled and motivated population, with participants who engaged in tasks that were devel oped in collaboration with our partner company."
+  },
+  {
+   "id": "D6",
+   "page": 16,
+   "text": "These tasks closely mirrored their professional activities as knowledge workers, allowing us to assess AI’s impact on tasks that approximate real-world workflows while recognizing that they do not fully capture every com plexity of on-the-job work."
+  },
+  {
+   "id": "D7",
+   "page": 16,
+   "text": "We found that the utility of AI can fluctuate across a professional’s workflow, with some tasks falling inside the frontier, whereas others fall outside of it."
+  },
+  {
+   "id": "D8",
+   "page": 16,
+   "text": "Figure 7 displays the treatment effect sizes in percentage change for both inside and outside the frontier, showing the magnitude of our treatment effects conditions across all Table 11."
+  },
+  {
+   "id": "D9",
+   "page": 16,
+   "text": "Inside the Frontier—Quality (Individual Ideas) Variable (1) (2) (3) Quality Quality Quality GPT + overview 0.566*** 0.584*** 0.581*** (0.143) (0.138) (0.131) GPT only 0.471*** 0.491*** 0.483*** (0.077) (0.073) (0.073) Assessment 0.075*** 0.081*** (0.024) (0.023) Female � 0.002 � 0.020 (0.067) (0.069) English Native � 0.007 � 0.007 (0.058) (0.060) Low Tenure � 0.175*** � 0.177*** (0.036) (0.036) Location 0.049 0.042 (0.065) (0.065) Tech Openness � 0.073** � 0.001 (0.031) (0.037) AI-exposure controls Yes R 2 0.015 0.018 0.019 GPT � GPT + overview 0.290 0.302 0.216 Control mean 4.043 4.043 4.043 Observations 15,404 15,404 15,404 Notes."
+  },
+  {
+   "id": "D10",
+   "page": 16,
+   "text": "This table reports results for the inside-the-frontier quality outcome using only responses to question 1."
+  },
+  {
+   "id": "D11",
+   "page": 16,
+   "text": "The dependent variable is overall quality of the idea measured on a standardized scale and evaluated by human graders."
+  },
+  {
+   "id": "D12",
+   "page": 16,
+   "text": "Each column displays the results of a distinct linear regression model."
+  },
+  {
+   "id": "D13",
+   "page": 16,
+   "text": "Columns (2) and (3) incorporate the average response quality from the assessment task and a set of controls."
+  },
+  {
+   "id": "D14",
+   "page": 16,
+   "text": "Column (3) includes seven presurvey AI-exposure controls."
+  },
+  {
+   "id": "D15",
+   "page": 16,
+   "text": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment."
+  },
+  {
+   "id": "D16",
+   "page": 16,
+   "text": "All regressions include robust standard errors. **p < 0:05; ***p < 0:01."
+  },
+  {
+   "id": "D17",
+   "page": 16,
+   "text": "Inside the Frontier—Quality (Design Experts) Variable (1) (2) (3) Quality Quality Quality GPT + overview 1.748*** 1.753*** 1.775*** (0.067) (0.063) (0.066) GPT only 1.613*** 1.616*** 1.629*** (0.072) (0.071) (0.071) Assessment 0.182** 0.175** (0.079) (0.081) Female � 0.121* � 0.130** (0.063) (0.064) English Native 0.103 0.113 (0.068) (0.071) Low Tenure 0.039 0.038 (0.057) (0.058) Location 0.054 0.050 (0.073) (0.075) Tech Openness 0.078 0.074 (0.060) (0.067) AI-exposure controls Yes R 2 0.663 0.685 0.690 GPT � GPT + overview 0.070 0.060 0.049 Control mean 4.498 4.498 4.498 Observations 385 385 385 Notes."
+  },
+  {
+   "id": "D18",
+   "page": 16,
+   "text": "This table replicates the inside-the-frontier quality analysis using evaluations provided by a new set of design expert graders."
+  },
+  {
+   "id": "D19",
+   "page": 16,
+   "text": "The dependent variable is overall quality measured on a standardized scale."
+  },
+  {
+   "id": "D20",
+   "page": 16,
+   "text": "The specifications parallel those in the main inside-the-frontier quality analysis."
+  },
+  {
+   "id": "D21",
+   "page": 16,
+   "text": "Robust standard errors are reported in parentheses. *p < 0:1 0; **p < 0:0 5; ***p < 0:01."
+  },
+  {
+   "id": "D22",
+   "page": 16,
+   "text": "Dell’Acqua et al.: Navigating the Jagged Technological Frontier Organization Science, 2026, vol."
+  },
+  {
+   "id": "D23",
+   "page": 16,
+   "text": "2, pp. 403–423, © 2026 The Author(s) 417 Downloaded from informs.org by [131.152.231.233] on 19 October 2026, at 11:23 ."
+  },
+  {
+   "id": "D24",
+   "page": 16,
+   "text": "For personal use only, all rights reserved."
+  },
+  {
+   "id": "D25",
+   "page": 17,
+   "text": "of our key outcome measures."
+  },
+  {
+   "id": "D26",
+   "page": 17,
+   "text": "For tasks inside the fron tier, our findings have substantial and positive perfor mance implications."
+  },
+  {
+   "id": "D27",
+   "page": 17,
+   "text": "Across 18 realistic business tasks— ranging from creative to analytical tasks—AI signifi cantly improved performance and quality for every model specification, increasing speed by more than 25%, performance by more than 30%, and task comple tion by more than 12%."
+  },
+  {
+   "id": "D28",
+   "page": 17,
+   "text": "However, for a task outside the frontier, subjects using AI were 19 percentage points less likely to produce correct solutions."
+  },
+  {
+   "id": "D29",
+   "page": 17,
+   "text": "Although this design highlights a single outside-the-frontier task—an inherent limitation—it underscores that even a single complex challenge beyond AI’s current capabilities can disproportionately reduce overall performance if users rely too heavily on AI’s output."
+  },
+  {
+   "id": "D30",
+   "page": 17,
+   "text": "These results suggest a need to understand the frontier’s shape and position as well as how it is perceived by knowledge workers to better determine AI’s influence on work."
+  },
+  {
+   "id": "D31",
+   "page": 17,
+   "text": "Our design employs different evaluation methods by task type, directly mirroring how consulting work is assessed in practice."
+  },
+  {
+   "id": "D32",
+   "page": 17,
+   "text": "For writing-intensive activities in side the frontier, performance is evaluated through sub jective rubrics, matching BCG’s standard procedures because no single correct answer exists."
+  },
+  {
+   "id": "D33",
+   "page": 17,
+   "text": "Conversely, the strategy case outside the frontier features an objec tively correct recommendation that is measured dichoto mously and supplemented with separate persuasiveness assessments."
+  },
+  {
+   "id": "D34",
+   "page": 17,
+   "text": "This hybrid approach reflects again the incommensurability of knowledge work outputs."
+  },
+  {
+   "id": "D35",
+   "page": 17,
+   "text": "Never theless, subjective metrics may contain evaluation bias, representing a key limitation of our study and suggesting important avenues for developing additional objective performance proxies in future research."
+  },
+  {
+   "id": "D36",
+   "page": 17,
+   "text": "Our findings should be interpreted within important boundary conditions regarding incentive structures."
+  },
+  {
+   "id": "D37",
+   "page": 17,
+   "text": "Our results apply most directly to knowledge work contexts where quality within allocated time frames is prioritized over speed optimization, such as is the case at BCG and similar professional service environments."
+  },
+  {
+   "id": "D38",
+   "page": 17,
+   "text": "In settings where efficiency gains translate directly into rewards or where explicit accuracy-speed trade-offs exist—such as manufacturing, customer service with call-time metrics, or piecework environments—the effects of AI deploy ment may differ substantially."
+  },
+  {
+   "id": "D39",
+   "page": 17,
+   "text": "Future research should investigate how the jagged frontier manifests across dif ferent incentive structures in knowledge work."
+  },
+  {
+   "id": "D40",
+   "page": 17,
+   "text": "A further caveat concerns who actually chooses to adopt generative AI when its use is discretionary rather than strongly encouraged, such as in our setting."
+  },
+  {
+   "id": "D41",
+   "page": 17,
+   "text": "Recent evidence shows sizable heterogeneity; early adopters are disproportionately male and more technologically confident, and the resulting performance gains can widen pre-existing gender- and skill-gaps rather than close them (Otis et al. 2024a , Humlum and Vestergaard 2025 , Blandin et al. 2026 )."
+  },
+  {
+   "id": "D42",
+   "page": 17,
+   "text": "If such adoption gaps persist, the technology could widen existing promotion Figure 7."
+  },
+  {
+   "id": "D43",
+   "page": 17,
+   "text": "Summary—Effect Sizes Notes."
+  },
+  {
+   "id": "D44",
+   "page": 17,
+   "text": "The figure displays the treatment effect size (in percentage change) for several metrics in two experimental conditions: GPT only (green dots) and GPT + overview (red dots)."
+  },
+  {
+   "id": "D45",
+   "page": 17,
+   "text": "Coh., subjective coherence."
+  },
+  {
+   "id": "D46",
+   "page": 17,
+   "text": "Dell’Acqua et al.: Navigating the Jagged Technological Frontier 418 Organization Science, 2026, vol."
+  },
+  {
+   "id": "D47",
+   "page": 17,
+   "text": "2, pp. 403–423, © 2026 The Author(s) Downloaded from informs.org by [131.152.231.233] on 19 October 2026, at 11:23 ."
+  },
+  {
+   "id": "D48",
+   "page": 17,
+   "text": "For personal use only, all rights reserved."
+  },
+  {
+   "id": "D49",
+   "page": 18,
+   "text": "Additionally, beyond unequal gains, AI may substitute some workers entirely."
+  },
+  {
+   "id": "D50",
+   "page": 18,
+   "text": "Recent evidence from online labor markets indicates that generative AI has reduced both employment and earnings for freelan cers in affected occupations (Hui et al. 2024 ), underscor ing that AI’s impact on work encompasses not only how effectively workers perform tasks but also, their contin ued employment prospects."
+  },
+  {
+   "id": "D51",
+   "page": 18,
+   "text": "Although our analysis focuses on individuals, the scale of our experiment within a single organization sur faces implications for how firms might integrate AI into knowledge work."
+  },
+  {
+   "id": "D52",
+   "page": 18,
+   "text": "Our findings suggest that organiza tions should focus on the knowledge workflow and the tasks within it, and for each task, they should evaluate the value of using different configurations of humans and AI."
+  },
+  {
+   "id": "D53",
+   "page": 18,
+   "text": "This will require rethinking collaboration bet ween humans and AI (Raisch and Krakowski 2021 , Faraj and Leonardi 2022 , Feuerriegel et al. 2022 , Lebovitz et al. 2022 , Anthony et al. 2023 , Choudhary et al. 2023 , Dell’Acqua et al. 2025 ), human training (Beane 2019 , Cowgill et al. 2020 , Kellogg et al. 2021 , Gaessler and Pie zunka 2023 ), how new roles will emerge and be created (Barrett et al. 2012 , Sergeeva et al. 2020 , Allen and Choudhury 2022 , Kellogg 2022 ), new capabilities and strategies (Iansiti and Lakhani 2020 ), and new forms of organizing (Bailey et al. 2022 , Beane and Leonardi 2025 )."
+  },
+  {
+   "id": "D54",
+   "page": 18,
+   "text": "In this context, assessing AI capabilities relative to tasks within workflows becomes especially important (Lebo vitz et al. 2021 , Eloundou et al. 2024 )."
+  },
+  {
+   "id": "D55",
+   "page": 18,
+   "text": "This paper contributes to the emerging literature on the impact of AI on work by showing its nuanced impact on knowledge work."
+  },
+  {
+   "id": "D56",
+   "page": 18,
+   "text": "Studies such as Noy and Zhang ( 2023 ) have documented that providing AI assistance boosts productivity and efficiency among college-educated professionals."
+  },
+  {
+   "id": "D57",
+   "page": 18,
+   "text": "Our paper adds sub stantially to this finding in several key respects."
+  },
+  {
+   "id": "D58",
+   "page": 18,
+   "text": "First, our laboratory-in-the-field experiment conducted with management consultants offers a real-world setting that mirrors the complexities of actual professional work flows, lending high ecological validity to our results."
+  },
+  {
+   "id": "D59",
+   "page": 18,
+   "text": "Sec ond, whereas Noy and Zhang ( 2023 ) focused primarily on writing tasks, we include a broader range of activities."
+  },
+  {
+   "id": "D60",
+   "page": 18,
+   "text": "Third, we designed a dual-task framework with tasks outside current AI capabilities."
+  },
+  {
+   "id": "D61",
+   "page": 18,
+   "text": "This “jagged frontier” approach reveals that although AI significantly improves performance on tasks within its capabilities, it can hinder performance on those requiring complex analysis or reasoning."
+  },
+  {
+   "id": "D62",
+   "page": 18,
+   "text": "Other papers have illustrated AI’s heterogeneous effects."
+  },
+  {
+   "id": "D63",
+   "page": 18,
+   "text": "For example, Brynjolfsson et al. ( 2025 ) have highlighted AI’s varying impact based on skill levels, showing enhancements primarily among lower-skilled workers, whereas Otis et al. ( 2024b ) have found no over all effect from AI usage but noted benefits dispro portionately affecting higher-skilled individuals."
+  },
+  {
+   "id": "D64",
+   "page": 18,
+   "text": "Our study, the first to measure the impact of AI on knowledge workers in a setting resembling their stan dard work activities, addresses the tension of the con trasting results in the literature by demonstrating AI’s both positive and negative effects on knowledge work."
+  },
+  {
+   "id": "D65",
+   "page": 18,
+   "text": "These enhancements show that our work not only con firms the productivity benefits of introducing AI but also, expands our understanding of AI’s limitations and the best ways to integrate it in professional environments."
+  },
+  {
+   "id": "D66",
+   "page": 18,
+   "text": "Our findings also connect to several related litera tures."
+  },
+  {
+   "id": "D67",
+   "page": 18,
+   "text": "Prior work shows that AI systems tend to gener ate larger performance gains in ideation and content creation tasks than in judgment or decision-making tasks (e.g., Vaccaro et al. 2024 )."
+  },
+  {
+   "id": "D68",
+   "page": 18,
+   "text": "Although our findings are consistent with this pattern, they show that such divergent effects can arise within the same knowledge workflow and for the same professionals, complicating knowledge workers’ and managers’ ability to anticipate when AI assistance will be beneficial versus harmful."
+  },
+  {
+   "id": "D69",
+   "page": 18,
+   "text": "Our findings also relate to research on automation bias, which documents how human performance can deteri orate when automated systems provide imperfect guid ance in decision-making contexts (e.g., Skitka et al. 1999 , Buc ¸inca et al. 2021 )."
+  },
+  {
+   "id": "D70",
+   "page": 18,
+   "text": "We highlight how such perfor mance losses can emerge when AI systems perform exceptionally well on adjacent tasks, underscoring the challenge posed by AI’s jagged capabilities."
+  },
+  {
+   "id": "D71",
+   "page": 18,
+   "text": "Our findings offer multiple avenues for interpretation in the context of future implementations of human-AI collaboration."
+  },
+  {
+   "id": "D72",
+   "page": 18,
+   "text": "First, our results lend support to optimism about AI capabilities for important high-end knowledge work tasks."
+  },
+  {
+   "id": "D73",
+   "page": 18,
+   "text": "In our study, the human-AI combination proved surprisingly capable, demonstrating the potential of AI-aided professional work."
+  },
+  {
+   "id": "D74",
+   "page": 18,
+   "text": "However, we also show the challenges resulting from AI’s jagged capabilities; experienced and incentivized knowledge professionals, engaged in tasks akin to some of their daily responsibili ties, performed worse when given access to AI."
+  },
+  {
+   "id": "D75",
+   "page": 18,
+   "text": "This hap pened even though they did not need to rely on AI’s output to complete the task."
+  },
+  {
+   "id": "D76",
+   "page": 18,
+   "text": "The jagged nature of the knowledge frontier suggests that in real-world set tings, knowledge-intensive workflows will most likely straddle both sides, creating situations where knowl edge workers—unaware of their position relative to AI’s capabilities—perform worse as a result of becom ing overly reliant on AI (“falling asleep at the wheel” (Dell’Acqua 2022 )), a risk that is reinforced by the persuasive capabilities of generative AI (Randazzo et al. 2025a )."
+  },
+  {
+   "id": "D77",
+   "page": 18,
+   "text": "Since the release of our working paper in September 2023, the notion of AI as a jagged technology has been acknowledged by industry leaders and practitioners."
+  },
+  {
+   "id": "D78",
+   "page": 18,
+   "text": "Sundar Pichai, the CEO of Google, noted in an interview with Lex Fridman (Pichai 2025 ): “Have you heard AJI, the artificial jagged intelligence?"
+  },
+  {
+   "id": "D79",
+   "page": 18,
+   "text": "Sometimes feels that way, both their progress and you see what they can do and then you can trivially find they make numerical Dell’Acqua et al.: Navigating the Jagged Technological Frontier Organization Science, 2026, vol."
+  },
+  {
+   "id": "D80",
+   "page": 18,
+   "text": "2, pp. 403–423, © 2026 The Author(s) 419 Downloaded from informs.org by [131.152.231.233] on 19 October 2026, at 11:23 ."
+  },
+  {
+   "id": "D81",
+   "page": 18,
+   "text": "For personal use only, all rights reserved."
+  },
+  {
+   "id": "D82",
+   "page": 19,
+   "text": "errors or counting R’s in strawberry or something, which seems to trip up most models or whatever it is."
+  },
+  {
+   "id": "D83",
+   "page": 19,
+   "text": "So maybe we should throw that term in there."
+  },
+  {
+   "id": "D84",
+   "page": 19,
+   "text": "I feel like we are in the AJI phase where dramatic progress, some things don’t work well, but overall you’re seeing lots of progress.”"
+  },
+  {
+   "id": "D85",
+   "page": 19,
+   "text": "Similarly, Andrej Karpathy, one of the lead ing AI systems developers, emphasized the practical implications of this phenomenon, advising practitioners to “use LLMs for the tasks they are good at but be on a lookout for jagged edges, and keep a human in the loop” (Karpathy 2024 )."
+  },
+  {
+   "id": "D86",
+   "page": 19,
+   "text": "In a subsequent blog post, Kar pathy ( 2025 ) elaborated on this concept: “As verifiable domains allow for [reinforcement learning from verifi able rewards], LLMs ‘spike’ in capability in the vicinity of these domains and overall display amusingly jagged performance characteristics—they are at the same time a genius polymath and a confused and cognitively challenged grade schooler, seconds away from getting tricked by a jailbreak to exfiltrate your data.”"
+  },
+  {
+   "id": "D87",
+   "page": 19,
+   "text": "As the boundaries of AI capabilities continue to expand, human professionals may need to recalibrate their understanding of the frontier."
+  },
+  {
+   "id": "D88",
+   "page": 19,
+   "text": "The frontier is jag ged, but it is not fixed, and any given task may move inside with the release of a new model."
+  },
+  {
+   "id": "D89",
+   "page": 19,
+   "text": "Overall, AI appears poised to significantly affect human cognition and problem-solving but in uneven ways."
+  },
+  {
+   "id": "D90",
+   "page": 19,
+   "text": "AI may lower—and raise—the cognitive costs associated with knowledge acquisition and application across tasks."
+  },
+  {
+   "id": "D91",
+   "page": 19,
+   "text": "Effectively leveraging AI in professional settings will require understanding how work is positioned relative to AI’s jagged frontier, even while subject to quadratic and exponential increases in benchmark performance on a periodic basis."
+  }
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "c1",
+   "number": "12.2%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "completing 12.2% more tasks"
+  },
+  {
+   "claim_id": "c2",
+   "number": "25.1%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "completing them 25.1% more quickly on average"
+  },
+  {
+   "claim_id": "c3/D27",
+   "number": "18",
+   "unit_id": "U1",
+   "from": "D27",
+   "statement": "Across 18 realistic business tasks— ranging from creative to analytical tasks—AI signifi cantly improved performance and quality for every model specification, increasing speed by more than 25%, performance by more than 30%, and task comple tion by more than 12%."
+  },
+  {
+   "claim_id": "c3/D27",
+   "number": "25%",
+   "unit_id": "U1",
+   "from": "D27",
+   "statement": "Across 18 realistic business tasks— ranging from creative to analytical tasks—AI signifi cantly improved performance and quality for every model specification, increasing speed by more than 25%, performance by more than 30%, and task comple tion by more than 12%."
+  },
+  {
+   "claim_id": "c3/D27",
+   "number": "30%",
+   "unit_id": "U1",
+   "from": "D27",
+   "statement": "Across 18 realistic business tasks— ranging from creative to analytical tasks—AI signifi cantly improved performance and quality for every model specification, increasing speed by more than 25%, performance by more than 30%, and task comple tion by more than 12%."
+  },
+  {
+   "claim_id": "c3/D27",
+   "number": "12%",
+   "unit_id": "U1",
+   "from": "D27",
+   "statement": "Across 18 realistic business tasks— ranging from creative to analytical tasks—AI signifi cantly improved performance and quality for every model specification, increasing speed by more than 25%, performance by more than 30%, and task comple tion by more than 12%."
+  },
+  {
+   "claim_id": "c4",
+   "number": "19%",
+   "unit_id": "U3",
+   "from": "abstract",
+   "statement": "subjects using AI were 19% less likely to produce correct solutions compared with those without AI"
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c1",
+   "number": "12.2%",
+   "estimate_ids": [
+    "E7_1",
+    "E8_1"
+   ],
+   "printed_in": null,
+   "formula": "((effect_gpt_only + effect_gpt_overview) / 2) / mean_ref",
+   "inputs": [
+    {
+     "name": "effect_gpt_only",
+     "estimate_id": "E7_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "effect_gpt_overview",
+     "estimate_id": "E8_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "E7_1",
+     "field": "mean_ref"
+    }
+   ],
+   "why": "The number is the average of the treatment effects on completion for both AI groups divided by the control group mean.",
+   "unit_id": "U2",
+   "claimed_value": 12.2,
+   "verified": true,
+   "computed": 0.12196601941747574,
+   "cells": [
+    {
+     "name": "effect_gpt_only",
+     "estimate_id": "E7_1",
+     "field": "effect_value",
+     "value": 0.09,
+     "source": "Table 5, col (1) Percentage Completion, row GPT only",
+     "page": 10
+    },
+    {
+     "name": "effect_gpt_overview",
+     "estimate_id": "E8_1",
+     "field": "effect_value",
+     "value": 0.111,
+     "source": "Table 5, col (1) Percentage Completion, row GPT + overview",
+     "page": 10
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "E7_1",
+     "field": "mean_ref",
+     "value": 0.824,
+     "source": "Table 5, col (1) Percentage Completion, row GPT only",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "claim_id": "c2",
+   "number": "25.1%",
+   "estimate_ids": [
+    "E10_1",
+    "E11_1"
+   ],
+   "printed_in": null,
+   "formula": "((effect_gpt_only + effect_gpt_overview) / 2) / mean_ref",
+   "inputs": [
+    {
+     "name": "effect_gpt_only",
+     "estimate_id": "E10_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "effect_gpt_overview",
+     "estimate_id": "E11_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "E10_1",
+     "field": "mean_ref"
+    }
+   ],
+   "why": "The number is the average of the treatment effects on timing for both AI groups divided by the control group mean.",
+   "unit_id": "U2",
+   "claimed_value": 25.1,
+   "verified": true,
+   "computed": 0.2506030260800319,
+   "cells": [
+    {
+     "name": "effect_gpt_only",
+     "estimate_id": "E10_1",
+     "field": "effect_value",
+     "value": 1388.415,
+     "source": "Table 6, col (1) Timing, row GPT only",
+     "page": 11
+    },
+    {
+     "name": "effect_gpt_overview",
+     "estimate_id": "E11_1",
+     "field": "effect_value",
+     "value": 1129.143,
+     "source": "Table 6, col (1) Timing, row GPT + overview",
+     "page": 11
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "E10_1",
+     "field": "mean_ref",
+     "value": 5023,
+     "source": "Table 6, col (1) Timing, row GPT only",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "claim_id": "c3/D27",
+   "number": "18",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a count of the tasks used in the experiment and is not derived from the reported estimates.",
+   "unit_id": "U1",
+   "claimed_value": 18.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c3/D27",
+   "number": "25%",
+   "estimate_ids": [
+    "E10_1",
+    "E11_1"
+   ],
+   "printed_in": null,
+   "formula": "((effect_gpt_only + effect_gpt_overview) / 2) / mean_ref",
+   "inputs": [
+    {
+     "name": "effect_gpt_only",
+     "estimate_id": "E10_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "effect_gpt_overview",
+     "estimate_id": "E11_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "E10_1",
+     "field": "mean_ref"
+    }
+   ],
+   "why": "The text states 'more than 25%' to provide a lower bound for the 25.1% average speed improvement relative to the control mean.",
+   "unit_id": "U1",
+   "claimed_value": 25.0,
+   "verified": true,
+   "computed": 0.2506030260800319,
+   "cells": [
+    {
+     "name": "effect_gpt_only",
+     "estimate_id": "E10_1",
+     "field": "effect_value",
+     "value": 1388.415,
+     "source": "Table 6, col (1) Timing, row GPT only",
+     "page": 11
+    },
+    {
+     "name": "effect_gpt_overview",
+     "estimate_id": "E11_1",
+     "field": "effect_value",
+     "value": 1129.143,
+     "source": "Table 6, col (1) Timing, row GPT + overview",
+     "page": 11
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "E10_1",
+     "field": "mean_ref",
+     "value": 5023,
+     "source": "Table 6, col (1) Timing, row GPT only",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "claim_id": "c3/D27",
+   "number": "30%",
+   "estimate_ids": [
+    "E1_1",
+    "E2_1"
+   ],
+   "printed_in": null,
+   "formula": "((effect_gpt_only + effect_gpt_overview) / 2) / mean_ref",
+   "inputs": [
+    {
+     "name": "effect_gpt_only",
+     "estimate_id": "E1_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "effect_gpt_overview",
+     "estimate_id": "E2_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "E1_1",
+     "field": "mean_ref"
+    }
+   ],
+   "why": "The text states 'more than 30%' to provide a lower bound for the 31.9% average quality improvement relative to the control mean.",
+   "unit_id": "U1",
+   "claimed_value": 30.0,
+   "verified": true,
+   "computed": 0.3187428571428571,
+   "cells": [
+    {
+     "name": "effect_gpt_only",
+     "estimate_id": "E1_1",
+     "field": "effect_value",
+     "value": 1.307,
+     "source": "Table 4, col (1) Quality, row GPT only",
+     "page": 9
+    },
+    {
+     "name": "effect_gpt_overview",
+     "estimate_id": "E2_1",
+     "field": "effect_value",
+     "value": 1.482,
+     "source": "Table 4, col (1) Quality, row GPT + overview",
+     "page": 9
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "E1_1",
+     "field": "mean_ref",
+     "value": 4.375,
+     "source": "Table 4, col (1) Quality, row GPT only",
+     "page": 9
+    }
+   ],
+   "bound": "a stated lower bound; the computed value lies within 10% above it"
+  },
+  {
+   "claim_id": "c3/D27",
+   "number": "12%",
+   "estimate_ids": [
+    "E7_1",
+    "E8_1"
+   ],
+   "printed_in": null,
+   "formula": "((effect_gpt_only + effect_gpt_overview) / 2) / mean_ref",
+   "inputs": [
+    {
+     "name": "effect_gpt_only",
+     "estimate_id": "E7_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "effect_gpt_overview",
+     "estimate_id": "E8_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "E7_1",
+     "field": "mean_ref"
+    }
+   ],
+   "why": "The text states 'more than 12%' to provide a lower bound for the 12.2% average completion rate improvement relative to the control mean.",
+   "unit_id": "U1",
+   "claimed_value": 12.0,
+   "verified": true,
+   "computed": 0.12196601941747574,
+   "cells": [
+    {
+     "name": "effect_gpt_only",
+     "estimate_id": "E7_1",
+     "field": "effect_value",
+     "value": 0.09,
+     "source": "Table 5, col (1) Percentage Completion, row GPT only",
+     "page": 10
+    },
+    {
+     "name": "effect_gpt_overview",
+     "estimate_id": "E8_1",
+     "field": "effect_value",
+     "value": 0.111,
+     "source": "Table 5, col (1) Percentage Completion, row GPT + overview",
+     "page": 10
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "E7_1",
+     "field": "mean_ref",
+     "value": 0.824,
+     "source": "Table 5, col (1) Percentage Completion, row GPT only",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "claim_id": "c4",
+   "number": "19%",
+   "estimate_ids": [
+    "E13_1",
+    "E14_1"
+   ],
+   "printed_in": null,
+   "formula": "(effect_gpt_only + effect_gpt_overview) / 2",
+   "inputs": [
+    {
+     "name": "effect_gpt_only",
+     "estimate_id": "E13_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "effect_gpt_overview",
+     "estimate_id": "E14_1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The claim averages the treatment effects on correctness for the two AI groups, interpreting the 0.192 percentage point reduction directly as 19%.",
+   "unit_id": "U3",
+   "claimed_value": 19.0,
+   "verified": true,
+   "computed": 0.192,
+   "cells": [
+    {
+     "name": "effect_gpt_only",
+     "estimate_id": "E13_1",
+     "field": "effect_value",
+     "value": 0.139,
+     "source": "Table 7, col (1) Correctness, row GPT only",
+     "page": 12
+    },
+    {
+     "name": "effect_gpt_overview",
+     "estimate_id": "E14_1",
+     "field": "effect_value",
+     "value": 0.245,
+     "source": "Table 7, col (1) Correctness, row GPT + overview",
+     "page": 12
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "c3"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → intro/conclusion give one number",
+   "main": [
+    "E1_1",
+    "E2_1"
+   ],
+   "chain": "c3/D27",
+   "note": "",
+   "aggregate": [
+    "Out_Quality: Quality of the subjects' responses — Graded by human evaluators on a 1-10 scale, averaged across all answered questions.",
+    "Out_Quality_GPT: Quality of the subjects' responses (GPT) — Composite grades generated by GPT-4."
+   ]
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "c1",
+    "c2"
+   ],
+   "numeric_claims": [
+    "c1",
+    "c2"
+   ],
+   "branch": "several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
+   "main": [
+    "E10_1"
+   ],
+   "chain": null,
+   "note": "mentions: E10_1 ×6, E11_1 ×6, E7_1 ×6, E8_1 ×6"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "c4"
+   ],
+   "numeric_claims": [
+    "c4"
+   ],
+   "branch": "one claim, numeric → derived by formula",
+   "main": [
+    "E13_1",
+    "E14_1"
+   ],
+   "chain": "c4",
+   "note": ""
+  },
+  {
+   "unit": "U4",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim → results lead",
+   "main": [
+    "E16_1",
+    "E17_1",
+    "E18_1"
+   ],
+   "chain": null,
+   "note": "no headline claim in the abstract; the specification the results section leads with"
+  }
+ ]
+}
