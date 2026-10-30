@@ -3,24 +3,25 @@
 
     python3 -m scripts.screening.export_t3_abstract_results
 
-A twin of export_t1_abstract_results.py. The folder holds five things and its compare.py reads
+A twin of export_t1_abstract_results.py. The folder holds six things and its compare.py reads
 only them:
-  labels.csv        every human-labelled abstract, one row each: `set` batch1 (100 records drawn
-                    with the first sample, settled in the joint adjudication) and batch2 (the 100
-                    of the October 2026 top-up, settled on the review page with the adjudicator's
-                    rule that unclear stands against false); both coders' labels (a_*, b_*; coders
-                    stop at the first false) and the reference ref_*, the gold label, with how it
-                    was settled. The fulltext_* columns carry the verdict of the records read in
-                    full (screening/fulltext/T3/fulltext_resolutions.csv, written by hand). The
-                    follow-up reading of screener exclusions (set audit_exclusion / audit_decoy)
-                    is appended once it exists.
+  abstracts.csv     every record the screener assesses: the records the T3 search retrieved
+                    (in_pool = 1) plus the labelled records a later pool rebuild dropped (in_pool = 0)
+  labels.csv        every human-labelled abstract, one row each: the labelled sample (`set`
+                    labelled: 200 records, each labelled by two of three coders, columns a_* and
+                    b_*, coders stopping at the first false; the reference ref_* is the gold label,
+                    settled in the joint adjudication session or on the review page with the
+                    adjudicator's rule that unclear stands against false, see settled_by).
+                    fulltext_meets_criteria (yes / no) and fulltext_criterion_failed are the verdict
+                    of the records read in full; they are typed into this file by hand and kept
+                    across exports. The follow-up reading of screener exclusions (`set`
+                    audit_exclusion / audit_decoy) is appended once it exists.
   llm_labels.csv    the screener's answers, one row per record and run (Gemini 3.1 Pro, prompt
-                    t3v1, 5 runs per abstract): the labelled set until the pool is screened;
-                    in_pool marks the records the T3 search retrieved
+                    t3v1, 5 runs per abstract): the labelled set until the pool is screened
   prompt_t3v1.md    the prompt as applied, verbatim
   compare.py        the comparison, written by hand
   tables/           its outputs for the manuscript
-Everything else (the abstracts, the batch-2 pages, exports and review files) is in archive/.
+Everything else (the coders' pages and exports, the review files) is in archive/.
 Nothing here is recomputed: the files are copies of screening/abstract/ data in one place.
 """
 
@@ -33,7 +34,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from ..paths import ABSTRACT_T3, FULLTEXT_T1, ROOT  # noqa: E402
+from ..paths import ABSTRACT_T3, ROOT  # noqa: E402
 from .common import CRITERIA, SCREEN, apply_stop_rule, load_pool, read_csv, tri, write_csv  # noqa: E402
 from .llm_screen import request_hash, schema_for  # noqa: E402
 from .prompts import load_prompt  # noqa: E402
@@ -42,20 +43,19 @@ OUT = ABSTRACT_T3
 PROMPT = "t3v1"
 STORE = SCREEN / "llm" / "b86fd498d3_gemini-3.1-pro-preview_low"     # prompt t3v1, Gemini 3.1 Pro, effort low
 ARCHIVE = ABSTRACT_T3 / "archive"
-BATCH2 = ARCHIVE / "batch2"                                            # the batch-2 pages, exports and review files
-RESOLUTIONS = FULLTEXT_T1.parent / "T3" / "fulltext_resolutions.csv"
+BATCH2 = ARCHIVE / "batch2"                                            # the second round's pages, exports and review files
 C = list(CRITERIA["T3"])
+FULLTEXT = ["fulltext_meets_criteria", "fulltext_criterion_failed"]     # typed by hand into labels.csv, kept across exports
 LABEL_COLS = (["record_id", "set", "title", "link", "tiers", "weight", "split", "coder_a", "coder_b"]
               + [f"a_{c}" for c in C] + ["a_notes"] + [f"b_{c}" for c in C] + ["b_notes"]
-              + [f"ref_{c}" for c in C] + ["ref_notes", "settled_by", "adjudication_category", "adjudication_rationale",
-                                          "fulltext_meets_criteria", "fulltext_criterion_failed", "fulltext_note", "fulltext_judged_on"])
+              + [f"ref_{c}" for c in C] + ["ref_notes", "settled_by", "adjudication_rationale"] + FULLTEXT)
 
 
 def link_of(e):
     return f"https://doi.org/{e['doi']}" if e.get("doi") else (e.get("url") or "")
 
 
-def batch2_labels():
+def second_round_labels():
     """{(coder, record_id): {criterion: value, notes}} from the newest export per coder, the stop rule applied."""
     out = {}
     for f in sorted(glob.glob(str(BATCH2 / "labelling" / "batch2" / "labels_*.json"))):     # sorted by name: the newest date wins
@@ -68,12 +68,31 @@ def batch2_labels():
     return out
 
 
+def kept_fulltext(path):
+    if not path.exists():
+        return {}
+    return {r["record_id"]: {k: r.get(k, "") for k in FULLTEXT} for r in read_csv(path) if any(r.get(k) for k in FULLTEXT)}
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     pool = load_pool()
     t3_pool = {rid: e for rid, e in pool.items() if "T3" in (e.get("retrieved_by") or [])}
     sample = {r["record_id"]: r for r in read_csv(SCREEN / "labels_sample.csv") if r["stratum"] == "T3"}
-    title = lambda rid: (pool.get(rid) or {}).get("title") or sample.get(rid, {}).get("title", "")
+    fulltext = kept_fulltext(OUT / "labels.csv")
+
+    # abstracts: the T3 pool, plus labelled records no longer in it
+    rows = []
+    for rid in list(t3_pool) + [r for r in sample if r not in t3_pool]:
+        e = pool.get(rid) or {}
+        s = sample.get(rid, {})
+        rows.append({"record_id": rid, "in_pool": int(rid in t3_pool), "title": e.get("title") or s.get("title", ""),
+                     "abstract": e.get("abstract") or "", "doi": e.get("doi") or "",
+                     "link": link_of(e) if e else s.get("link", ""), "venue": e.get("venue") or "",
+                     "year": (e.get("date") or "")[:4], "retrieved_by": "|".join(e.get("retrieved_by") or ["T3"]),
+                     "predatory_list": e.get("predatory_list") or ""})
+    write_csv(OUT / "abstracts.csv", rows, ["record_id", "in_pool", "title", "abstract", "doi", "link", "venue",
+                                            "year", "retrieved_by", "predatory_list"])
 
     # the screener's runs, whatever records the store holds (the labelled set, then the pool)
     runs = []
@@ -86,19 +105,15 @@ def main() -> int:
             a = r.get("answer")
             if not a or r.get("error"):
                 continue
-            runs.append({"record_id": rid, "in_pool": int(rid in t3_pool), "title": title(rid), "run": r["run"],
-                         **{c: a.get(c, "") for c in C}, "rationale": (a.get("rationale") or "").replace("\n", " "),
+            runs.append({"record_id": rid, "run": r["run"], **{c: a.get(c, "") for c in C},
+                         "rationale": (a.get("rationale") or "").replace("\n", " "),
                          "model": (r.get("usage") or {}).get("model_version", ""), "at": r.get("at", "")})
-    screened = {r["record_id"] for r in runs}
-    for rid in t3_pool:                                     # the pool records not screened yet: a row without a run, so the file lists the pool
-        if rid not in screened:
-            runs.append({"record_id": rid, "in_pool": 1, "title": title(rid), "run": "", **{c: "" for c in C}, "rationale": "", "model": "", "at": ""})
     runs.sort(key=lambda r: (r["record_id"], r["run"]))
-    write_csv(OUT / "llm_labels.csv", runs, ["record_id", "in_pool", "title", "run"] + C + ["rationale", "model", "at"])
+    write_csv(OUT / "llm_labels.csv", runs, ["record_id", "run"] + C + ["rationale", "model", "at"])
 
-    # both labelling batches: the coders, the reference, how it was settled, the full-text verdicts
+    # the labelled sample: the coders, the reference, how it was settled, the full-text verdicts
     long = {(r["labeler"], r["record_id"]): r for r in read_csv(SCREEN / "labels_long.csv")}
-    b2 = batch2_labels()
+    second = second_round_labels()
     asg = {r["record_id"]: r for r in read_csv(SCREEN / "labels_assignment.csv")}
     ref = {r["record_id"]: r for r in read_csv(SCREEN / "labels_reference.csv")}
     p2 = SCREEN / "labels_reference_batch2.csv"
@@ -106,33 +121,29 @@ def main() -> int:
     adj = {r["record_id"]: r for r in read_csv(SCREEN / "adjudication.csv")}
     p = BATCH2 / "t3_label_review_batch2_resolution.csv"
     res2 = {r["record_id"]: r for r in read_csv(p)} if p.exists() else {}
-    resolutions = {r["record_id"]: r for r in read_csv(RESOLUTIONS)} if RESOLUTIONS.exists() else {}
     out = []
-    for s in sorted(sample.values(), key=lambda r: ((r.get("batch") or "1"), r["record_id"])):
+    for s in sorted(sample.values(), key=lambda r: r["record_id"]):
         rid = s["record_id"]
-        batch = s.get("batch") or "1"
+        first = (s.get("batch") or "1") == "1"
         a, b = asg[rid]["coder_a"], asg[rid]["coder_b"]
         row = {k: "" for k in LABEL_COLS}
-        row.update({"record_id": rid, "set": f"batch{batch}", "title": s["title"], "link": s["link"], "tiers": s["tiers"],
+        row.update({"record_id": rid, "set": "labelled", "title": s["title"], "link": s["link"], "tiers": s["tiers"],
                     "weight": s["weight"], "split": s["split"], "coder_a": a, "coder_b": b})
         for tag, coder in (("a", a), ("b", b)):
-            lr = (b2.get((coder, rid)) if batch != "1" else long.get((coder, rid))) or {}
+            lr = (long.get((coder, rid)) if first else second.get((coder, rid))) or {}
             row.update({f"{tag}_{c}": lr.get(c, "") for c in C})
             row[f"{tag}_notes"] = (lr.get("notes") or "").replace("\n", " ")
         rr = ref.get(rid, {})
         row.update({f"ref_{c}": rr.get(c, "") for c in C})
         row["ref_notes"] = (rr.get("notes") or "").replace("\n", " ")
-        if batch == "1":
+        if first:
             ad = adj.get(rid, {})
             row.update({"settled_by": "joint adjudication" if ad.get("category") in ("verdict", "reason", "flagged") else "agreement",
-                        "adjudication_category": ad.get("category", ""),
                         "adjudication_rationale": (ad.get("rationale") or "").replace("\n", " ")})
         else:
             rs = res2.get(rid, {})
             row.update({"settled_by": rs.get("how", ""), "adjudication_rationale": (rs.get("note") or "").replace("\n", " ")})
-        res = resolutions.get(rid, {})
-        row.update({"fulltext_meets_criteria": res.get("meets_criteria", ""), "fulltext_criterion_failed": res.get("criterion_failed", ""),
-                    "fulltext_note": (res.get("note") or "").replace("\n", " "), "fulltext_judged_on": res.get("judged_on", "")})
+        row.update(fulltext.get(rid, {}))
         out.append(row)
     write_csv(OUT / "labels.csv", out, LABEL_COLS)
 
@@ -143,11 +154,8 @@ def main() -> int:
         f"{request_hash(pr['text'], schema_for(pr.get('tiers')))}; a copy of screening/abstract/prompts/{PROMPT}.md as applied -->\n\n" + pr["text"],
         encoding="utf-8")
 
-    bad = [rid for rid in resolutions if rid not in sample or resolutions[rid].get("meets_criteria") not in ("yes", "no")]
-    if bad:
-        print(f"! {RESOLUTIONS.relative_to(ROOT)}: records not in the labelled set or without a yes/no: {bad}")
-    print(f"{sum(1 for r in runs if r['run']):,} runs on {len(screened)} records (pool {len(t3_pool):,}), {len(out)} labelled records, "
-          f"{len(resolutions)} full-text resolutions, prompt {PROMPT} -> {OUT.relative_to(ROOT)}")
+    print(f"{len(rows):,} abstracts ({len(t3_pool):,} in the pool), {len(runs):,} runs on {len({r['record_id'] for r in runs})} records, "
+          f"{len(out)} labelled records, {len(fulltext)} full-text verdicts kept, prompt {PROMPT} -> {OUT.relative_to(ROOT)}")
     return 0
 
 

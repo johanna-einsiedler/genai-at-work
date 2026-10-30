@@ -5,8 +5,8 @@
     python3 compare.py --quiet    # files only
 
 A twin of screening/abstract/T1/compare.py. Reads only the files next to it (see README.md):
-labels.csv (both labelling rounds' coders and the reference, the full-text verdicts, later the
-follow-up reader) and llm_labels.csv (the screener's runs). The screener's decision per record is
+abstracts.csv (the pool), labels.csv (the labelled sample's coders and the reference, the
+full-text verdicts, later the follow-up reader) and llm_labels.csv (the screener's runs). The screener's decision per record is
 recomputed here from llm_labels.csv: a criterion is "true"
 or "false" only if all runs say so and "unclear" otherwise; a record is excluded when a
 criterion is false, kept for full text otherwise (included directly when every criterion is true).
@@ -183,7 +183,6 @@ def meets_criteria(ref, dec, resolutions):
 def initial_table(labels, dec, resolutions, summary):
     ref = {r["record_id"]: {c: r[f"ref_{c}"] for c in C} for r in labels}
     ids = [rid for rid in ref if labelled(ref[rid]) and rid in dec]
-    batches = Counter(r["set"].replace("batch", "") for r in labels if r["record_id"] in ids)
     body = ["\\multicolumn{5}{@{}l}{\\emph{Per criterion (cells the coders assessed)}} \\\\"]
     crit_rows = per_criterion_rows(ids, ref, dec)
     for name, n, agree, k, lost, ref_true in crit_rows:
@@ -204,7 +203,7 @@ def initial_table(labels, dec, resolutions, summary):
              f"\\quad specificity: share of the records the coders excluded that the screener excludes & {n_excl} & {ci(tn, n_excl)} & & \\\\",
              "\\multicolumn{5}{@{}l}{\\emph{Stability across the 5 runs}} \\\\",
              f"\\quad criterion cells answered identically in all runs & & {una:.2f} & & \\\\"]
-    summary.update({"n_labelled": len(ids), "batches": dict(batches), "n_coder_kept": n_kept, "lost": lost,
+    summary.update({"n_labelled": len(ids), "n_coder_kept": n_kept, "lost": lost,
                     "n_coder_excluded": n_excl, "criteria": crit_rows,
                     "meets": (n_meets - len(lost), n_meets), "unresolved": m["unresolved"], "not_meeting": m["not_meeting"],
                     "screener_kept_labelled": sum(kept_m.values()),
@@ -212,9 +211,8 @@ def initial_table(labels, dec, resolutions, summary):
                     "labelled_excluded_by_screener": sum(1 for r in ids if not kept_m[r]),
                     "labelled_excluded_relevant": len(lost), "same": same / len(ids), "unanimous": una,
                     "recall_ci": wilson(n_meets - len(lost), n_meets), "spec_ci": wilson(tn, n_excl)})
-    rounds = " and ".join(f"{n} records of batch {b}" for b, n in sorted(batches.items()))
     cap = (f"The Labour market effects screener (prompt {PROMPT}, Gemini 3.1 Pro, 5 runs per abstract, unanimity "
-           f"aggregation) against the reference labels of the two labelling rounds ({rounds}, each labelled by two "
+           f"aggregation) against the reference labels of the labelled sample ({len(ids)} records, each labelled by two "
            "coders). Per criterion: agreement and Cohen's $\\kappa$ over the cells the coders assessed (coders stop at "
            "the first false), and the number of reference \\emph{true} cells the screener answered \\emph{false} "
            "(a lost paper if it decides the record). Decision level: a record is kept for full text screening (all "
@@ -251,7 +249,7 @@ def followup_table(audit, dec, summary):
     summary.update({"audit_n": len(excl), "audit_kept": kept, "audit_kept_after": kept_after,
                     "decoy_n": len(decoy), "decoy_kept": kept_d, "corrected": corrected,
                     "same_reason": (same_reason, n_reason)})
-    cap = ("The follow-up reading by one author, after the labelling rounds: a random sample of the screener's "
+    cap = ("The follow-up reading by one author, after the labelled sample: a random sample of the screener's "
            "exclusions and, mixed in unmarked, screener keeps, so that the reader could not tell exclusions from "
            "includes. Per criterion: agreement and Cohen's $\\kappa$ with the screener over the cells the reader "
            "assessed. An exclusion the reader keeps from the abstract is read in full before it counts as a loss.")
@@ -261,7 +259,7 @@ def followup_table(audit, dec, summary):
 
 def recall_table(summary):
     meets_kept, n_meets = summary["meets"]
-    body = ["\\multicolumn{4}{@{}l}{\\emph{Labelled sample (both rounds)}} \\\\",
+    body = ["\\multicolumn{4}{@{}l}{\\emph{Labelled sample}} \\\\",
             f"\\quad records that meet the criteria when read in full that the screener keeps & {meets_kept}/{n_meets} & {ci(meets_kept, n_meets)} & \\\\"]
     rows = []
     if summary.get("pool_complete") and "audit_n" in summary:
@@ -316,9 +314,8 @@ def summary_table(s):
                  f"\\quad excluded by the screener & {n_excl_pool:,} & {n_excl_pool / s['n_pool']:.2f} \\\\",
                  f"\\quad kept for full text screening & {s['n_kept_pool']} & {s['n_kept_pool'] / s['n_pool']:.2f} \\\\",
                  "\\midrule"]
-    rounds = " and ".join(f"{n} of batch {b}" for b, n in sorted(s["batches"].items()))
     body += [" & estimate & 95\\% interval \\\\", "\\midrule",
-             sec(f"Labelling rounds: {s['n_labelled']} records ({rounds}), two coders each, adjudicated"),
+             sec(f"Labelled sample: {s['n_labelled']} records, two coders each, adjudicated"),
              f"\\quad same keep-or-exclude decision as the coders & {s['same']:.2f} & \\\\",
              *[f"\\quad agreement with the coders on \\emph{{{esc(name[0].lower() + name[1:])}}} (n = {n} cells) & {agree:.2f} & "
                f"[{wilson(round(agree * n), n)[1]:.2f}, {wilson(round(agree * n), n)[2]:.2f}] \\\\"
@@ -344,8 +341,8 @@ def summary_table(s):
                  f"\\quad recall, pooled with the labelled sample's exclusions & {r_pool[11]:.2f} & [{r_pool[12]:.2f}, {r_pool[13]:.2f}] \\\\"]
     cap = (f"The Labour market effects abstract screener (prompt {PROMPT}, Gemini 3.1 Pro, 5 runs per abstract, unanimity "
            "aggregation) in numbers. A record is kept for full text screening when every criterion is true or some "
-           "are unclear, and excluded when a criterion is false. The labels are the reference labels of two coders per "
-           "record, adjudicated; per criterion, agreement and Cohen's $\\kappa$ are over the cells the coders assessed. "
+           "are unclear, and excluded when a criterion is false. The labels are the adjudicated reference labels of the "
+           "labelled sample, two coders per record; per criterion, agreement and Cohen's $\\kappa$ are over the cells the coders assessed. "
            "A relevant record is one that meets the criteria when read in full (the coders' includes, and their unclear "
            "records that pass at full text). Intervals are 95\\% Wilson.")
     return longtable("@{}>{\\raggedright\\arraybackslash}p{10.5cm}rl@{}", cap, "tab:t3_summary",
@@ -355,7 +352,7 @@ def summary_table(s):
 def appendix(tables):
     intro = ("\\section{Abstract screening statistics: Labour market effects}\\label{app:t3_screening}\n"
              "Table~\\ref{tab:t3_summary} gathers the statistics of the Labour market effects abstract screener "
-             "against the human labels: the two labelling rounds, the follow-up reading of screener exclusions and "
+             "against the human labels: the labelled sample, the follow-up reading of screener exclusions and "
              "decoys, and the recall estimates these give. It is produced by \\texttt{compare.py} from the files in "
              "\\texttt{results/abstract\\_screening\\_T3}, where the per-criterion tables behind it are kept as well.\n")
     return intro + "\n\n".join(tables) + "\n"
@@ -364,7 +361,7 @@ def appendix(tables):
 def summary_md(s):
     ppv_k, ppv_n = s["ppv"]
     lines = ["# Labour market effects abstract screening: summary", "",
-             f"- labelled records: {s['n_labelled']} ({s['batches']}); coders kept {s['n_coder_kept']}; records that meet the criteria "
+             f"- labelled records: {s['n_labelled']}; coders kept {s['n_coder_kept']}; records that meet the criteria "
              f"when read in full {s['meets'][1]} (coder-unclear records read and not meeting: {len(s['not_meeting'])}; unresolved, left out: "
              f"{len(s['unresolved'])}); screener lost {len(s['lost'])} ({' '.join(s['lost'])}); "
              f"recall {s['recall_ci'][0]:.3f} [{s['recall_ci'][1]:.3f}, {s['recall_ci'][2]:.3f}]; "
@@ -387,15 +384,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
-    rows_all = read("llm_labels.csv")                      # one row per record and run; a pool record not screened yet has a row with no run
-    runs = [r for r in rows_all if r["run"]]
+    abstracts = read("abstracts.csv")
+    runs = read("llm_labels.csv")
     all_labels = read("labels.csv")
-    labels = [r for r in all_labels if r["set"].startswith("batch")]
+    labels = [r for r in all_labels if r["set"] == "labelled"]
     audit = [r for r in all_labels if r["set"].startswith("audit")]
     resolutions = [{"record_id": r["record_id"], "meets_criteria": r["fulltext_meets_criteria"]} for r in labels if r["fulltext_meets_criteria"]]
     dec = screener_decisions(runs)
-    in_pool = {r["record_id"] for r in rows_all if r["in_pool"] == "1"}
-    title = {r["record_id"]: r["title"] for r in rows_all}
+    in_pool = {r["record_id"] for r in abstracts if r["in_pool"] == "1"}
+    title = {r["record_id"]: r["title"] for r in abstracts}
     rows = [{**dec[rid], "in_pool": int(rid in in_pool), "title": title.get(rid, "")} for rid in sorted(dec)]
     TABLES.mkdir(exist_ok=True)
     with (TABLES / "llm_decisions.csv").open("w", newline="", encoding="utf-8") as f:

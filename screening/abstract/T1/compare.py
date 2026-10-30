@@ -4,9 +4,9 @@
     python3 compare.py            # writes llm_decisions.csv, tables/*.tex, tables/summary.md
     python3 compare.py --quiet    # files only
 
-Reads only the files next to it (see README.md): labels.csv (the human labels: the first round's
-two coders and the adjudicated reference, the follow-up reader's labels, the full-text verdicts)
-and llm_labels.csv (the screener's runs). The screener's decision per record is recomputed here
+Reads only the files next to it (see README.md): abstracts.csv (the pool), labels.csv (the human
+labels: the labelled sample's two coders and the adjudicated reference, the follow-up reader's
+labels, the full-text verdicts) and llm_labels.csv (the screener's runs). The screener's decision per record is recomputed here
 from llm_labels.csv: a criterion is "true" or "false" only if all runs say so and
 "unclear" otherwise; a record is excluded when a criterion is false, kept for full text
 otherwise (included directly when every criterion is true).
@@ -395,15 +395,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
-    rows_all = read("llm_labels.csv")                      # one row per record and run; a pool record not screened yet has a row with no run
-    runs = [r for r in rows_all if r["run"]]
+    abstracts = read("abstracts.csv")
+    runs = read("llm_labels.csv")
     labels = read("labels.csv")
-    batch1 = [r for r in labels if r["set"] == "batch1"]
+    batch1 = [r for r in labels if r["set"] == "labelled"]
     audit = [r for r in labels if r["set"].startswith("audit")]
     resolutions = [{"record_id": r["record_id"], "meets_criteria": r["fulltext_meets_criteria"]} for r in batch1 if r["fulltext_meets_criteria"]]
     dec = screener_decisions(runs)
-    in_pool = {r["record_id"] for r in rows_all if r["in_pool"] == "1"}
-    title = {r["record_id"]: r["title"] for r in rows_all}
+    in_pool = {r["record_id"] for r in abstracts if r["in_pool"] == "1"}
+    title = {r["record_id"]: r["title"] for r in abstracts}
     rows = [{**dec[rid], "in_pool": int(rid in in_pool), "title": title.get(rid, "")} for rid in sorted(dec)]
     TABLES.mkdir(exist_ok=True)
     with (TABLES / "llm_decisions.csv").open("w", newline="", encoding="utf-8") as f:
