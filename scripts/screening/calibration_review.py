@@ -292,9 +292,24 @@ def todo(by_coder, sample):
 
 # ------------------------------------------------------------------ the model pass
 
+def cache_key(coder, rid, v):
+    """The rule check's cache key: the prompt version, the coder, the paper and the labels as they stand."""
+    return hashlib.sha256(json.dumps([PROMPT_VERSION, coder, rid, labels_of(v), v.get("t1_n"), v.get("review_notes")], sort_keys=True).encode()).hexdigest()[:16]
+
+
+def load_cache():
+    """{key: line} of the rule-check cache, the latest line per key."""
+    cache = {}
+    if CACHE.exists():
+        for line in CACHE.open():
+            r = json.loads(line)
+            cache[r["key"]] = r
+    return cache
+
+
 def rule_check(client, cache, coder, rid, v, pool_e, m):
     lab = labels_of(v)
-    key = hashlib.sha256(json.dumps([PROMPT_VERSION, coder, rid, lab, v.get("t1_n"), v.get("review_notes")], sort_keys=True).encode()).hexdigest()[:16]
+    key = cache_key(coder, rid, v)
     if key in cache:
         return cache[key]["answer"]
     from ..extraction.llm import call
@@ -693,11 +708,7 @@ def main() -> int:
     if not a.no_model:
         from ..extraction.llm import client as make_client
         from concurrent.futures import ThreadPoolExecutor, as_completed
-        cache = {}
-        if CACHE.exists():
-            for line in CACHE.open():
-                r = json.loads(line)
-                cache[r["key"]] = r
+        cache = load_cache()
         client = make_client()
         work_items = [(coder, rid) for coder in CODERS for rid, g in by_coder.get(coder, {}).items() if labelled(labels_of(g["values"]))]
         print(f"rule check: {len(work_items)} labelled (coder, paper) pairs")
