@@ -90,6 +90,31 @@ def decisions_table():
             + "".join(rows) + "</tbody></table>")
 
 
+def attributes_table():
+    rows = []
+    for u in d["units"]:
+        at = u.get("attributes") or {}
+        lvl = f"{at.get('level') or '—'}" + (f" · {at['unit_size']}" if at.get("unit_size") else "")
+        q = f"<div class='mut'>p. {at.get('level_page')} {'✓' if at.get('level_check') in ('page', 'near_page', 'other_page', 'elsewhere', 'fragments') else '✗'} “{E(at['level_quote'][:160])}”</div>" if at.get("level_quote") else "<div class='mut'>implied; the study codes " + E(str(at.get('study_unit_of_analysis'))) + "</div>"
+        arms_html = "".join(
+            f"<div><code>{E(a['arm_id'])}</code> {E(a['label'])}" + (" <span class='chip'>reference</span>" if a.get("is_reference") else
+            f" — {E(str(a.get('ai_model')))} · {E(str(a.get('ai_role')))} · {'agentic' if a.get('is_agentic') else 'not agentic'} · <b>{E(str(a.get('ai_measure')))}</b>")
+            + f"<br><span class='mut'>{E(str(a.get('sample_population_type')))} · {E(str(a.get('sample_expertise')))} · n {E(str(a.get('n_arm')))}</span></div>" for a in at.get("arms") or [])
+        rows.append(f"<tr><td><b>{E(u['id'])}</b><br><span class='mut'>{E(FT.get(u['category'], u['category']))} · task {E(u['task'])}</span></td>"
+                    f"<td>{E(lvl)}{q}<div class='mut'>measured on: {E(', '.join(at.get('measured_on') or []))}" + (f" · clustered on: {E(', '.join(at['cluster_levels']))}" if at.get("cluster_levels") else "") + "</div></td>"
+                    f"<td>{E(', '.join(at.get('estimand_types') or []))}<br><span class='mut'>{E(', '.join(at.get('contrast_types') or []))}</span></td>"
+                    f"<td>{arms_html}</td></tr>")
+    return ("<table><thead><tr><th>unit</th><th>level of analysis</th><th>estimand · contrast</th><th>arms: AI model · role · agentic · how AI enters; population type · expertise · n</th></tr></thead><tbody>"
+            + "".join(rows) + "</tbody></table>")
+
+
+def appendix_section():
+    ap = d.get("appendix") or {}
+    head = ("The PDF carries an appendix." if ap.get("in_pdf") else "No appendix in the PDF") + (" The text refers to supplementary material " + str(len(ap.get("pointers") or [])) + " times." if ap.get("referenced") else " and the text refers to none.")
+    rows = "".join(f"<tr><td><code>{E(x['id'])}</code><br><span class='mut'>p. {x['page']}</span></td><td>{E(x['text'])}</td><td>{E(x.get('may_hold') or '')}</td><td>{', '.join(f'<code>{E(u)}</code>' for u in x.get('unit_ids') or []) or '<span class=mut>—</span>'}</td></tr>" for x in ap.get("pointers") or [])
+    return f"<p>{E(head)}</p>" + (f"<div class='wrap'><table><thead><tr><th>pointer</th><th>sentence</th><th>what it may hold</th><th>units it may inform</th></tr></thead><tbody>{rows}</tbody></table></div>" if rows else "")
+
+
 def chain_block(ch):
     cells = "".join(f"<tr><td><code>{E(c['name'])}</code></td><td><code>{E(c['estimate_id'])}</code>.{E(c['field'])}</td><td>{E(str(c['value']))}</td><td>{E(c.get('source') or '')}{(' · p. ' + str(c['page'])) if c.get('page') else ''}</td></tr>"
                     for c in ch.get("cells") or [])
@@ -190,18 +215,25 @@ img{{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#f
 <h2>2 · The decision per unit</h2>
 <div class="wrap">{decisions_table()}</div>
 
-<h2>3 · The abstract's claims and their chains</h2>
+<h2>3 · Each unit's level of analysis, estimand and arms</h2>
+<p class="mut">The level the outcome is analysed on with the unit's size where it is a team or a firm, the estimand and contrast types of its estimates, and per arm the AI model, its role, whether it was agentic and how AI enters the arm (experimental access, exposure, adoption or observed usage), with the arm's population type and expertise.</p>
+<div class="wrap">{attributes_table()}</div>
+
+<h2>4 · The abstract's claims and their chains</h2>
 <p class="mut">Each abstract sentence, its atomic claims, where the introduction and the discussion restate them, and for every number the cell that prints it or the formula that reproduces it from printed cells.</p>
 {claims_section()}
 
-<h2>4 · Claims from the discussion for units the abstract leaves out</h2>
+<h2>5 · Claims from the discussion for units the abstract leaves out</h2>
 {discussion_claims_section()}
 
-<h2>5 · Everything a reader needs to judge each task</h2>
+<h2>6 · Everything a reader needs to judge each task</h2>
 <p class="mut">Layer 1's second call: the passages a reader needs to judge the task on the four complexity dimensions and to know what was done, each located in the text layer by its first and last words and cut from there verbatim; the dimensions it informs are tagged.</p>
 {evidence_section()}
 
-<h2>6 · The decision tree</h2>
+<h2>7 · The appendix and what it may hold</h2>
+{appendix_section()}
+
+<h2>8 · The decision tree</h2>
 <img src="data:image/png;base64,{png}" alt="the main-estimate decision tree">
 <details><summary>TikZ source (standalone class; compiles with pdflatex)</summary><pre>{E(tex)}</pre></details>
 </main>

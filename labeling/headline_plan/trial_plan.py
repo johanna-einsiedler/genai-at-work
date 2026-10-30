@@ -151,6 +151,78 @@ for t in tev.get("tasks") or []:
     task_evidence[t["task_id"]] = rows
 print(f"body in {len(chunks)} chunks; task evidence: " + ", ".join(f"{k}: {len(v)} chunks, {sum(r['words'] for r in v)} words" for k, v in task_evidence.items()), flush=True)
 
+# ------------------------------------------------------------------ layer 1b: the units' attributes, the appendix
+de = json.loads((folder / "design.json").read_text())
+val = lambda x: x.get("value") if isinstance(x, dict) and "value" in x else x
+arm_attr = {}
+for t in de.get("tasks") or []:
+    for a in t.get("arms") or []:
+        arm_attr[a.get("arm_id")] = {k: val(a.get(k)) for k in ("ai_model", "ai_role", "is_agentic", "ai_measure", "sample_population_type", "sample_expertise", "sample_population", "n_arm")}
+study_unit = val((de.get("study") or {}).get("unit_of_analysis"))
+APPX = re.compile(r"\b(online\s+)?(appendix|appendices|supplement(ary|al)?(\s+materials?)?|supporting\s+information)\b", re.I)
+pointers = []
+for ch in chunks:
+    for sent in split_sentences(ch["text"]):
+        if APPX.search(sent) and MIN_LEN <= len(sent) <= 700:
+            pointers.append({"id": f"X{len(pointers) + 1}", "page": ch["page"], "text": sent})
+UNIT_ATTR_SCHEMA = {"type": "object", "properties": {
+    "units": {"type": "array", "items": {"type": "object", "properties": {
+        "unit_id": {"type": "string"}, "level": {"type": "string", "enum": ["individual", "team", "firm", "occupation", "region_or_country", "other"]},
+        "unit_size": {"type": ["string", "null"]}, "quote": {"type": ["string", "null"]}, "page": {"type": ["integer", "null"]}},
+        "required": ["unit_id", "level", "unit_size", "quote", "page"]}},
+    "pointers": {"type": "array", "items": {"type": "object", "properties": {
+        "pointer_id": {"type": "string"}, "unit_ids": {"type": "array", "items": {"type": "string"}}, "may_hold": {"type": "string"}},
+        "required": ["pointer_id", "unit_ids", "may_hold"]}}},
+    "required": ["units", "pointers"]}
+UNIT_ATTR_PROMPT = """# The level each unit is analysed at, and what the appendix may hold
+
+You are given the units of one paper's record (an outcome category of one task), the passages
+describing each task, the study's unit of analysis as coded, and the sentences of the paper
+that point to an appendix or supplementary material.
+
+1. For each unit: `level`, the unit the outcome is measured and analysed on — `individual`
+   (a person, possibly over time), `team` (a group doing the work together, a project, a
+   repository), `firm`, `occupation`, `region_or_country`, `other`; `unit_size` for a team or
+   a firm: its size or the range of sizes as the paper states it ("teams of 3 to 5", "firms
+   with 50 to 2,000 employees"), null when not stated or not a team or firm; `quote` the
+   sentence that establishes the level (and size), with its `page`; null when the paper only
+   implies it.
+2. For each pointer sentence: the ids of the units whose results, measures, tasks or samples
+   the appendix it points to may hold more about (empty when it concerns none, as for a
+   survey instrument or a proof), and `may_hold`: what it says is there, in a few words.
+"""
+ev_text = "\n\n".join(f"## task {tid}\n" + "\n".join(f"- (p. {r['page']}) {r['text']}" for r in rows[:14]) for tid, rows in task_evidence.items())
+units_text_u = "\n".join(
+    f"- {u['id']}: task {u['task']} ({tasks[u['task']]['name']}), {FT_LABEL.get(u['category'], u['category'])}; measures: "
+    + "; ".join(f"{o} {outs[o]['measure']}" for o in u["outcomes"]) + "; measured on: " + ", ".join(sorted({str(outs[o].get('measured_on')) for o in u['outcomes']}))
+    for u in units.values())
+user_u = (f"Title: {title}\n\n# The units\n\n{units_text_u}\n\n# The study's unit of analysis as coded: {study_unit}\n\n# The task passages\n\n{ev_text}"
+          + "\n\n# Sentences pointing to an appendix or supplementary material\n\n" + ("\n".join(f"{x['id']} (p. {x['page']}): {x['text']}" for x in pointers) or "(none)"))
+ua = call(f"unit_attr:{h8(UNIT_ATTR_PROMPT + user_u)}", UNIT_ATTR_PROMPT, user_u, UNIT_ATTR_SCHEMA)
+unit_level = {x["unit_id"]: x for x in ua.get("units") or []}
+for x in unit_level.values():
+    if x.get("quote"):
+        x["check"] = check_quote(x["quote"], x.get("page") or 0, pages)
+ptr_units = {x["pointer_id"]: x for x in ua.get("pointers") or []}
+for x in pointers:
+    x.update({"unit_ids": [u for u in (ptr_units.get(x["id"]) or {}).get("unit_ids") or [] if u in unit_by_id], "may_hold": (ptr_units.get(x["id"]) or {}).get("may_hold") or ""})
+refs_line = next((i for i, k, _ in heads if k == "references"), None)
+appendix = {"in_pdf": any(k == "appendix" and refs_line is not None and i > refs_line for i, k, _ in heads)
+            or any(re.match(r"^(Table|Figure|Fig\.?)\s*[A-Z]\d", x.get("id") or "") for x in (json.loads((folder / "exhibits.json").read_text()).get("tables") or [])),
+            "referenced": bool(pointers), "pointers": pointers}
+for u in units.values():
+    lv = unit_level.get(u["id"]) or {}
+    treat = sorted({a for a, b in u["arm_pairs"]} | {b for a, b in u["arm_pairs"]})
+    u["attributes"] = {"level": lv.get("level"), "unit_size": lv.get("unit_size"), "level_quote": lv.get("quote"), "level_page": lv.get("page"), "level_check": lv.get("check"),
+                       "study_unit_of_analysis": study_unit,
+                       "measured_on": sorted({str(outs[o].get("measured_on")) for o in u["outcomes"]}),
+                       "estimand_types": sorted({str(by_est[eid].get("estimand_type")) for eid in u["estimands"]}),
+                       "contrast_types": sorted({str(by_est[eid].get("contrast_type")) for eid in u["estimands"]}),
+                       "cluster_levels": sorted({str(ests[x].get("cluster_level")) for x in u["estimates"] if ests[x].get("cluster_level")}),
+                       "arms": [{"arm_id": a, "label": arms[a]["label"], "is_reference": bool(arms[a].get("is_reference")), **(arm_attr.get(a) or {})} for a in treat]}
+print(f"unit attributes: " + "; ".join(f"{u['id']} {u['attributes']['level']}" + (f" ({u['attributes']['unit_size']})" if u['attributes']['unit_size'] else "") for u in units.values())
+      + f" | appendix in the PDF: {appendix['in_pdf']}, pointers: {len(pointers)}", flush=True)
+
 # ------------------------------------------------------------------ layer 3b: atomic claims, the conclusion, the numbers
 c = cut(RID, pool_e.get("abstract") or "")
 disc_i = next((i for i, k, s in heads if k == "discussion"), None)
@@ -388,7 +460,7 @@ for u in units.values():
         """The restatement numbers the chain call could trace to THIS unit's estimates (printed or by formula)."""
         return [ch for ch in ch_list if (ch.get("printed_in") or ch.get("formula")) and ch.get("estimate_ids") and set(ch["estimate_ids"]) <= set(u["estimates"])]
 
-    def appendix(eid):
+    def in_appendix(eid):
         ex = ((ests.get(eid) or {}).get("source") or {}).get("exhibit") or ""
         return bool(re.search(r"\b(appendix|[A-Z]\d|supplement)", ex, re.I))
 
@@ -420,7 +492,7 @@ for u in units.values():
                 if ch["claim_id"] in {a["id"] for a in numeric}:
                     for x in ch["estimate_ids"]:
                         counts[x] += 1 + sum(len(a["intro"]) + len(a["conclusion"]) for a in numeric if a["id"] == ch["claim_id"])
-            best = sorted(counts.items(), key=lambda kv: (-kv[1], appendix(kv[0]), kv[0]))
+            best = sorted(counts.items(), key=lambda kv: (-kv[1], in_appendix(kv[0]), kv[0]))
             tie = len(best) > 1 and best[0][1] == best[1][1]
             d["branch"] = "several numeric claims → most mentioned" + (" → tie → tie-break: main-text table first, then the first estimate id" if tie else "")
             d["main"] = [best[0][0]] if best else mains
@@ -443,7 +515,7 @@ print("decisions: " + "; ".join(f"{d['unit']}: {d['branch']}" for d in decisions
 out = {"record_id": RID, "title": title, "at": time.strftime("%Y-%m-%d %H:%M"), "model": MODEL,
        "usage": dict(usage_total), "cost": cost(usage_total["input_tokens"], usage_total["output_tokens"] + usage_total["thinking_tokens"], MODEL),
        "tasks": es["tasks"], "arms": es["arms"], "outcomes": es["outcomes"], "estimands": es["estimands"], "estimates": em["estimates"],
-       "units": list(units.values()), "task_evidence": task_evidence,
+       "units": list(units.values()), "task_evidence": task_evidence, "appendix": appendix,
        "abstract": cl["abstract"], "abstract_sentences": cl["sentences"], "atomic_claims": atomic, "conclusion_sentences": concl, "uncovered_units": [u["id"] for u in uncovered],
        "numeric_claims": numeric_claims, "chains": chains, "decisions": decisions}
 OUTFILE.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
