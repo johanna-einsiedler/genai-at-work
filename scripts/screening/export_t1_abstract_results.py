@@ -8,7 +8,7 @@ The folder holds six things and its compare.py reads only them:
                     plus the labelled and audited records a later pool rebuild dropped (in_pool = 0)
   labels.csv        every human-labelled abstract, one row each: the labelled sample (`set`
                     labelled: both coders' labels, columns a_* and b_*, and the adjudicated
-                    reference ref_*, the gold label, with the adjudication rationale) and the
+                    reference ref_*, the gold label) and the
                     follow-up reading by one author (`set` audit_exclusion, a random 150 screener
                     exclusions, and audit_decoy, 30 screener keeps scored >= 0.9 at full text, mixed
                     in unmarked: the reader's labels after the blind consistency review are the gold
@@ -50,8 +50,7 @@ WAS = re.compile(r"was ai_treatment=(\S+) work_outcome=(\S+) per_person_team=(\S
 FULLTEXT = ["fulltext_meets_criteria", "fulltext_criterion_failed"]     # typed by hand into labels.csv, kept across exports
 LABEL_COLS = (["record_id", "set", "title", "link", "tiers", "weight", "split", "coder_a", "coder_b"]
               + [f"a_{c}" for c in C] + ["a_t1_n", "a_notes"] + [f"b_{c}" for c in C] + ["b_t1_n", "b_notes"]
-              + [f"ref_{c}" for c in C] + ["ref_t1_n", "ref_notes", "adjudication_category", "adjudication_theme",
-                                          "adjudication_rationale"]
+              + [f"ref_{c}" for c in C] + ["ref_t1_n", "ref_notes", "adjudication_category", "adjudication_theme"]
               + [f"original_{c}" for c in C] + ["corrected_after_review", "fulltext_score"] + FULLTEXT)
 
 
@@ -135,8 +134,7 @@ def main() -> int:
         row.update({f"ref_{c}": rr.get(c, "") for c in C})
         row.update({"ref_t1_n": rr.get("t1_n", ""), "ref_notes": (rr.get("notes") or "").replace("\n", " ")})
         ad = adj.get(rid, {})
-        row.update({"adjudication_category": ad.get("category", ""), "adjudication_theme": ad.get("theme", ""),
-                    "adjudication_rationale": (ad.get("rationale") or "").replace("\n", " ")})
+        row.update({"adjudication_category": ad.get("category", ""), "adjudication_theme": ad.get("theme", "")})
         row.update(fulltext.get(rid, {}))
         out.append(row)
     n_labelled = len(out)

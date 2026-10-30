@@ -48,7 +48,7 @@ C = list(CRITERIA["T3"])
 FULLTEXT = ["fulltext_meets_criteria", "fulltext_criterion_failed"]     # typed by hand into labels.csv, kept across exports
 LABEL_COLS = (["record_id", "set", "title", "link", "tiers", "weight", "split", "coder_a", "coder_b"]
               + [f"a_{c}" for c in C] + ["a_notes"] + [f"b_{c}" for c in C] + ["b_notes"]
-              + [f"ref_{c}" for c in C] + ["ref_notes", "settled_by", "adjudication_rationale"] + FULLTEXT)
+              + [f"ref_{c}" for c in C] + ["ref_notes", "settled_by"] + FULLTEXT)
 
 
 def link_of(e):
@@ -138,11 +138,9 @@ def main() -> int:
         row["ref_notes"] = (rr.get("notes") or "").replace("\n", " ")
         if first:
             ad = adj.get(rid, {})
-            row.update({"settled_by": "joint adjudication" if ad.get("category") in ("verdict", "reason", "flagged") else "agreement",
-                        "adjudication_rationale": (ad.get("rationale") or "").replace("\n", " ")})
+            row["settled_by"] = "joint adjudication" if ad.get("category") in ("verdict", "reason", "flagged") else "agreement"
         else:
-            rs = res2.get(rid, {})
-            row.update({"settled_by": rs.get("how", ""), "adjudication_rationale": (rs.get("note") or "").replace("\n", " ")})
+            row["settled_by"] = res2.get(rid, {}).get("how", "")
         row.update(fulltext.get(rid, {}))
         out.append(row)
     write_csv(OUT / "labels.csv", out, LABEL_COLS)
