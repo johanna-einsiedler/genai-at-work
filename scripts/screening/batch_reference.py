@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The reference labels of one labelling batch from the coders' exports and the adjudication.
 
-    python3 -m scripts.screening.batch_reference [--exports screening/abstract/T3/archive/batch2/labelling/batch2]
-                                                 [--review screening/abstract/T3/archive/batch2/t3_label_review_batch2.csv]
+    python3 -m scripts.screening.batch_reference [--exports archive/screening/abstract/T3/batch2/labelling/batch2]
+                                                 [--review archive/screening/abstract/T3/batch2/t3_label_review_batch2.csv]
 
 Per record of the batch (labels_sample.csv, the batch and stratum given), the two coders' cells
 are resolved into one row in the shape of labels_reference.csv:
@@ -35,7 +35,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from ..paths import ABSTRACT_T3  # noqa: E402
+from ..paths import ABSTRACT_T3, ARCHIVE  # noqa: E402
 from .common import ALL_CRITERIA, CRITERIA, SCREEN, read_csv, tri  # noqa: E402
 
 SYM = {"true": "t", "false": "f", "unclear": "u"}
@@ -80,8 +80,8 @@ def verdict(cells):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--exports", default=str(ABSTRACT_T3 / "archive" / "batch2" / "labelling" / "batch2"))
-    ap.add_argument("--review", default=str(ABSTRACT_T3 / "archive" / "batch2" / "t3_label_review_batch2.csv"))
+    ap.add_argument("--exports", default=str(ARCHIVE / "screening" / "abstract" / "T3" / "batch2" / "labelling" / "batch2"))
+    ap.add_argument("--review", default=str(ARCHIVE / "screening" / "abstract" / "T3" / "batch2" / "t3_label_review_batch2.csv"))
     ap.add_argument("--decisions", default=None, help="the page's CSV export (default: label_review_<tier>_<review stem>_decisions.csv beside the review file)")
     ap.add_argument("--tier", default="T3")
     ap.add_argument("--batch", default="2")

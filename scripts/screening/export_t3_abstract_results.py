@@ -11,7 +11,7 @@ only them:
                     labelled: 200 records, each labelled by two of three coders, columns a_* and
                     b_*, coders stopping at the first false; the reference ref_* is the gold label,
                     settled in the joint adjudication session or on the review page with the
-                    adjudicator's rule that unclear stands against false, see settled_by).
+                    adjudicator's rule that unclear stands against false; adjudication_category says whether the coders agreed or differed in verdict or reason).
                     fulltext_meets_criteria (yes / no) and fulltext_criterion_failed are the verdict
                     of the records read in full; they are typed into this file by hand and kept
                     across exports. The follow-up reading of screener exclusions (`set`
@@ -21,7 +21,7 @@ only them:
   prompt_t3v1.md    the prompt as applied, verbatim
   compare.py        the comparison, written by hand
   tables/           its outputs for the manuscript
-Everything else (the coders' pages and exports, the review files) is in archive/.
+Everything else (the coders' pages and exports, the review files) is in archive/screening/abstract/T3/ at the repository root.
 Nothing here is recomputed: the files are copies of screening/abstract/ data in one place.
 """
 
@@ -34,7 +34,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from ..paths import ABSTRACT_T3, ROOT  # noqa: E402
+from ..paths import ABSTRACT_T3, ARCHIVE as ARCHIVE_ROOT, ROOT  # noqa: E402
 from .common import CRITERIA, SCREEN, apply_stop_rule, load_pool, read_csv, tri, write_csv  # noqa: E402
 from .llm_screen import request_hash, schema_for  # noqa: E402
 from .prompts import load_prompt  # noqa: E402
@@ -42,13 +42,26 @@ from .prompts import load_prompt  # noqa: E402
 OUT = ABSTRACT_T3
 PROMPT = "t3v1"
 STORE = SCREEN / "llm" / "b86fd498d3_gemini-3.1-pro-preview_low"     # prompt t3v1, Gemini 3.1 Pro, effort low
-ARCHIVE = ABSTRACT_T3 / "archive"
+ARCHIVE = ARCHIVE_ROOT / "screening" / "abstract" / "T3"
 BATCH2 = ARCHIVE / "batch2"                                            # the second round's pages, exports and review files
 C = list(CRITERIA["T3"])
 FULLTEXT = ["fulltext_meets_criteria", "fulltext_criterion_failed"]     # typed by hand into labels.csv, kept across exports
 LABEL_COLS = (["record_id", "set", "title", "link", "tiers", "weight", "coder_a", "coder_b"]
               + [f"a_{c}" for c in C] + ["a_notes"] + [f"b_{c}" for c in C] + ["b_notes"]
-              + [f"ref_{c}" for c in C] + ["ref_notes", "settled_by"] + FULLTEXT)
+              + [f"ref_{c}" for c in C] + ["ref_notes", "adjudication_category", "fulltext_score"] + FULLTEXT)
+
+
+def verdict_of(cells):
+    vals = [cells.get(c, "") for c in C]
+    return "exclude" if "false" in vals else "include" if vals and all(v == "true" for v in vals) else "full_text"
+
+
+def category(a, b):
+    """adjudicate.py's category from two coders' cells: verdict (the verdicts differ), reason (same
+    verdict, different cells), agreed."""
+    if verdict_of(a) != verdict_of(b):
+        return "verdict"
+    return "reason" if any(a.get(c, "") != b.get(c, "") for c in C) else "agreed"
 
 
 def link_of(e):
@@ -119,8 +132,6 @@ def main() -> int:
     p2 = SCREEN / "labels_reference_batch2.csv"
     ref.update({r["record_id"]: r for r in read_csv(p2)} if p2.exists() else {})
     adj = {r["record_id"]: r for r in read_csv(SCREEN / "adjudication.csv")}
-    p = BATCH2 / "t3_label_review_batch2_resolution.csv"
-    res2 = {r["record_id"]: r for r in read_csv(p)} if p.exists() else {}
     out = []
     for s in sorted(sample.values(), key=lambda r: r["record_id"]):
         rid = s["record_id"]
@@ -136,11 +147,8 @@ def main() -> int:
         rr = ref.get(rid, {})
         row.update({f"ref_{c}": rr.get(c, "") for c in C})
         row["ref_notes"] = (rr.get("notes") or "").replace("\n", " ")
-        if first:
-            ad = adj.get(rid, {})
-            row["settled_by"] = "joint adjudication" if ad.get("category") in ("verdict", "reason", "flagged") else "agreement"
-        else:
-            row["settled_by"] = res2.get(rid, {}).get("how", "")
+        row["adjudication_category"] = adj[rid]["category"] if first and rid in adj else category(
+            {c: row[f"a_{c}"] for c in C}, {c: row[f"b_{c}"] for c in C})
         row.update(fulltext.get(rid, {}))
         out.append(row)
     write_csv(OUT / "labels.csv", out, LABEL_COLS)

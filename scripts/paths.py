@@ -30,6 +30,7 @@ CRITERIA = SCREENING / "criteria.md"
 ABSTRACT = Path(os.environ.get("SCREENING_DIR") or SCREENING / "abstract")   # the batch-1 sample, labels, prompts, runs
 ABSTRACT_T1 = ABSTRACT / "T1"             # the prepared Work experiments results (+ archive/)
 ABSTRACT_T3 = ABSTRACT / "T3"             # the labour-market batch
+ARCHIVE = ROOT / "archive"                # closed working material, under its original path (archive/screening/abstract/T1, …)
 FULLTEXT = SCREENING / "fulltext"
 FULLTEXT_T1 = Path(os.environ.get("FULLTEXT_DIR") or FULLTEXT / "T1")
 FULLTEXT_T3 = FULLTEXT / "T3"

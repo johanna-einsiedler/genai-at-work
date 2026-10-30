@@ -22,7 +22,7 @@ The folder holds six things and its compare.py reads only them:
   prompt_t1v0.md    the prompt as applied, verbatim
   compare.py        the comparison, written by hand
   tables/           its outputs for the manuscript
-Everything else (the audit sheets and pages, the earlier files) is in archive/.
+Everything else (the audit sheets and pages, the earlier files) is in archive/screening/abstract/T1/ at the repository root.
 Nothing here is recomputed: the files are copies of screening/abstract/ data in one place.
 """
 
@@ -34,7 +34,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from ..paths import ABSTRACT_T1, ABSTRACTS, ROOT  # noqa: E402
+from ..paths import ABSTRACT_T1, ABSTRACTS, ARCHIVE as ARCHIVE_ROOT, ROOT  # noqa: E402
 from .common import SCREEN, load_pool, read_csv, write_csv  # noqa: E402
 from .llm_screen import request_hash, schema_for  # noqa: E402
 from .prompts import load_prompt  # noqa: E402
@@ -42,14 +42,13 @@ from .prompts import load_prompt  # noqa: E402
 OUT = ABSTRACT_T1
 PROMPT = "t1v0"
 STORE = SCREEN / "llm" / "8c17a4b271_gemini-3.1-pro-preview_default"   # prompt t1v0, Gemini 3.1 Pro
-ARCHIVE = ABSTRACT_T1 / "archive"      # the audit sheets and pages, moved there when the stage closed
+ARCHIVE = ARCHIVE_ROOT / "screening" / "abstract" / "T1"      # the audit sheets and pages, moved there when the stage closed
 AUDIT_LABELS = ARCHIVE / "labelling_audit" / "exports" / "artifact" / "labels"
 C = ["t1_ai_treatment", "t1_work_outcome", "t1_per_person_team", "t1_design"]
 FULLTEXT = ["fulltext_meets_criteria", "fulltext_criterion_failed"]     # typed by hand into labels.csv, kept across exports
 LABEL_COLS = (["record_id", "set", "title", "link", "tiers", "weight", "coder_a", "coder_b"]
               + [f"a_{c}" for c in C] + ["a_t1_n", "a_notes"] + [f"b_{c}" for c in C] + ["b_t1_n", "b_notes"]
-              + [f"ref_{c}" for c in C] + ["ref_t1_n", "ref_notes", "adjudication_category", "adjudication_theme"]
-              + ["fulltext_score"] + FULLTEXT)
+              + [f"ref_{c}" for c in C] + ["ref_t1_n", "ref_notes", "adjudication_category", "fulltext_score"] + FULLTEXT)
 
 
 def link_of(e):
@@ -132,7 +131,7 @@ def main() -> int:
         row.update({f"ref_{c}": rr.get(c, "") for c in C})
         row.update({"ref_t1_n": rr.get("t1_n", ""), "ref_notes": (rr.get("notes") or "").replace("\n", " ")})
         ad = adj.get(rid, {})
-        row.update({"adjudication_category": ad.get("category", ""), "adjudication_theme": ad.get("theme", "")})
+        row["adjudication_category"] = ad.get("category", "")
         row.update(fulltext.get(rid, {}))
         out.append(row)
     n_labelled = len(out)
