@@ -43,6 +43,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import random
 import re
 import statistics
@@ -62,21 +63,30 @@ from .common import CRITERIA, SCREEN, read_csv  # noqa: E402
 from .llm_screen import gemini_client  # noqa: E402
 from .prompts import load_prompt  # noqa: E402
 
-from ..paths import FULLTEXT_T1 as FULLTEXT, PDFS, ROOT, TXT_DIR as TXT  # noqa: E402
+from ..paths import FULLTEXT as FULLTEXT_ROOT, PDFS, ROOT, TXT_DIR as TXT  # noqa: E402
+# The tier whose criteria are judged: T1 (Work experiments, the default) or T3 (Labour market
+# effects), chosen with FULLTEXT_TIER=T3 in the environment; everything below follows it — the
+# folder (FULLTEXT_DIR still overrides it), the criteria, their source prompt and the labels.
+TIER = os.environ.get("FULLTEXT_TIER", "T1")
+NAME = {"T1": "Work experiments", "T3": "Labour market effects"}[TIER]
+FULLTEXT = Path(os.environ.get("FULLTEXT_DIR") or FULLTEXT_ROOT / TIER)
 STORE = FULLTEXT / "llm"
-PROMPT_FILE = FULLTEXT / "prompts" / "fulltext_t1v0.md"
+PROMPT_FILE = FULLTEXT / "prompts" / f"fulltext_{TIER.lower()}v0.md"
 MODEL = "gemini-3.1-pro-preview"
-SOURCE_PROMPT = "t1v1"           # the abstract prompt version the criteria come from (t1v0 approved; t1v1 rewords criterion 3)
-CRITS = list(CRITERIA["T1"])     # t1_ai_treatment, t1_work_outcome, t1_per_person_team, t1_design
+SOURCE_PROMPT = {"T1": "t1v1", "T3": "t3v1"}[TIER]   # the abstract prompt version the criteria come from (t1v0 approved; t1v1 rewords criterion 3)
+CRITS = list(CRITERIA[TIER])     # T1: t1_ai_treatment, t1_work_outcome, t1_per_person_team, t1_design
+HAS_N = TIER == "T1"             # the sample size is recorded at full text for T1 only (T3 has no n rule)
 DELTA = 0.2
 MAX_READINGS = 3
 JUDGE_RUNS = 5
 MAX_CHARS = 600_000              # longer texts are cut (reported); none of the papers so far comes close
 NEAR = 0.9                       # similarity for a near match in the quote check
 
-LABEL = {"t1_ai_treatment": "1. AI as the treatment", "t1_work_outcome": "2. A work outcome",
-         "t1_per_person_team": "3. Measured per person, team or firm",
-         "t1_design": "4. An experimental or quasi-experimental design"}
+LABEL = {"T1": {"t1_ai_treatment": "1. AI as the treatment", "t1_work_outcome": "2. A work outcome",
+                "t1_per_person_team": "3. Measured per person, team or firm",
+                "t1_design": "4. An experimental or quasi-experimental design"},
+         "T3": {"t3_ai_treatment_exposure": "1. AI as the treatment or exposure", "t3_labour_outcome": "2. A labour-market outcome",
+                "t3_data": "3. Quantitative evidence from data", "t3_mapped_units": "4. Mapped to work units"}}[TIER]
 
 
 # ------------------------------------------------------------------ prompts
@@ -94,17 +104,27 @@ def criteria_text():
     text = text.replace("A paper is a T1 candidate when criteria 1–4 are met or unclear. Only the T1 criteria\n"
                         "are judged in this pass; the T2 and T3 criteria are screened separately.",
                         "A paper is a T1 study when criteria 1–4 are all met. Only the T1 criteria are judged here.")
+    text = text.replace("Only the T3\ncriteria are judged in this pass; the T1 criteria are screened separately.",
+                        "A paper is a T3 study when criteria 1–4 are all met. Only the T3 criteria are judged here.")
+    text = text.replace(" An abstract given in\ntwo languages is judged from its English part.", "")
     return text
 
 
-EXTRACT_HEAD = """# Full-text screening — T1
+EXTRACT_HEAD = f"""# Full-text screening — {TIER}
 
-You read the full text of one paper and judge it against the T1 criteria of a
+You read the full text of one paper and judge it against the {TIER} criteria of a
 systematic review. The criteria are those of the abstract stage, reproduced below; you
 now have the whole paper. The text was extracted from the PDF; each page starts with a
 line `=== PAGE n ===`, and n is the page number you cite.
 
 """
+
+N_RULES = """
+
+Also give **t1_n**: the analytic sample of human participants in the paper's main
+analysis, as an integer (-1 if the paper does not state it), with the quote and page
+that state it (an empty quote and page 0 when -1). A paper with several studies meets a
+criterion when at least one study does; report t1_n for the study that does."""
 
 EXTRACT_RULES = """
 
@@ -125,12 +145,7 @@ For each of the four criteria give:
 Every passage is a verbatim quote: copy the text exactly as it appears, one contiguous
 span of 10 to 60 words from a single page, with that page's number. Do not paraphrase,
 correct, translate or join passages with ellipses. Quote the methods, design, sample and
-results sections where you can, not only the abstract.
-
-Also give **t1_n**: the analytic sample of human participants in the paper's main
-analysis, as an integer (-1 if the paper does not state it), with the quote and page
-that state it (an empty quote and page 0 when -1). A paper with several studies meets a
-criterion when at least one study does; report t1_n for the study that does.
+results sections where you can, not only the abstract.""" + (N_RULES if HAS_N else "") + """
 
 Do not decide inclusion; it is derived in code from your probabilities.
 """
@@ -139,9 +154,9 @@ REREAD = """A first reading of this paper was inconclusive on: {crits}. Read the
 again and look in particular for passages that bear on these criteria, both passages
 that would show the criterion is met and passages that show it is not."""
 
-JUDGE_HEAD = """# Judging evidence — T1
+JUDGE_HEAD = f"""# Judging evidence — {TIER}
 
-You are given the T1 criteria of a systematic review and, for each criterion, passages
+You are given the {TIER} criteria of a systematic review and, for each criterion, passages
 quoted verbatim from one paper by a reader who searched it for evidence on that
 criterion. You do not see the paper and you are not told the reader's view. Judge only
 from the passages: for each criterion give your probability, from 0 to 1, that the
@@ -169,10 +184,10 @@ EXTRACT_SCHEMA = {"type": "object", "properties": {
         "p_met": {"type": "number"}, "supporting": _ev(), "questioning": _ev(),
         "reason": {"type": "string"}}, "required": ["p_met", "supporting", "questioning", "reason"]}
        for c in CRITS},
-    "t1_n": {"type": "object", "properties": {"value": {"type": "integer"}, "quote": {"type": "string"},
-                                              "page": {"type": "integer"}},
-             "required": ["value", "quote", "page"]}},
-    "required": CRITS + ["t1_n"]}
+    **({"t1_n": {"type": "object", "properties": {"value": {"type": "integer"}, "quote": {"type": "string"},
+                                                  "page": {"type": "integer"}},
+                 "required": ["value", "quote", "page"]}} if HAS_N else {})},
+    "required": CRITS + (["t1_n"] if HAS_N else [])}
 
 JUDGE_SCHEMA = {"type": "object", "properties": {
     c: {"type": "object", "properties": {"p_met": {"type": "number"}, "reason": {"type": "string"}},
@@ -478,7 +493,7 @@ def screen_paper(rid, title, client, store_dir):
     jmean = {c: round(statistics.mean(run[c] for run in runs), 3) for c in CRITS}
     xmean = {c: round(statistics.mean(clamp((r.get(c) or {}).get("p_met")) for r in readings), 3) for c in CRITS}
     failed = [q for q in quotes if q["check"] == "not_found"]
-    n_ans = readings[-1].get("t1_n") or {}
+    n_ans = (readings[-1].get("t1_n") or {}) if HAS_N else {}
     n_check = check_quote(n_ans.get("quote"), int(n_ans.get("page") or 0), pages) if n_ans.get("value", -1) >= 0 else "empty"
     reasons = []
     tm = title_match(title, raw)
@@ -499,7 +514,7 @@ def screen_paper(rid, title, client, store_dir):
 
 # ------------------------------------------------------------------ selection and run
 
-def kept_with_text(tiers=("T1",)):
+def kept_with_text(tiers=(TIER,)):
     dec = [json.loads(l) for l in (SCREEN / "decisions.jsonl").open()]
     status = {r["rid"]: r for r in read_csv(PDFS / "status.csv")} if (PDFS / "status.csv").exists() else {}
     out, scanned, no_pdf = [], [], []
@@ -548,7 +563,7 @@ def write_summary(results, store_dir):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--ids", help="file of record ids (default: every kept T1 record with usable text)")
+    ap.add_argument("--ids", help="file of record ids (default: every kept record of the tier with usable text)")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--write-prompt", action="store_true")
@@ -574,7 +589,7 @@ def main() -> int:
         recs += [by_id[rid] for rid in sorted(want - have) if rid in by_id and (TXT / f"{rid}.txt").exists()]
     if a.limit:
         recs = recs[:a.limit]
-    print(f"kept T1 records with usable text: {len(recs):,}; scanned (no text layer, to a human): "
+    print(f"kept {TIER} records with usable text: {len(recs):,}; scanned (no text layer, to a human): "
           f"{len(scanned)}; no PDF yet: {len(no_pdf)}")
     if a.summary:
         client = None

@@ -42,11 +42,11 @@ if __package__ in (None, ""):
 
 from ..textnorm import norm  # noqa: E402
 from .common import SCREEN, load_pool  # noqa: E402
-from .fulltext_judge import CRITS, FOUND, FULLTEXT, PROMPT_FILE, load_text, write_prompt_file  # noqa: E402
+from .fulltext_judge import CRITS, FOUND, FULLTEXT, HAS_N, NAME, PROMPT_FILE, TIER, load_text, write_prompt_file  # noqa: E402
 from .metalens_preset import HELP  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-PRESET_ID = "genai-work-fulltext-t1"
+PRESET_ID = f"genai-work-fulltext-{TIER.lower()}"      # the tier follows FULLTEXT_TIER (fulltext_judge)
 from ..paths import PDF_DIR as PDF  # noqa: E402
 PRESET_DIR = FULLTEXT / "metalens_preset"
 IMPORT = FULLTEXT / "metalens" / "import"
@@ -62,10 +62,10 @@ def build_spec():
                                "When the paper does not report what the criterion needs, choose false and say so in "
                                "the notes.",
                        "options": TRI, "evidence": "value", "confidence": c})
-    fields += [
+    fields += ([
         {"name": "t1_n", "type": "integer", "label": "Analytic sample (n)",
          "help": "human participants in the main analysis; -1 when the paper does not state it",
-         "evidence": "value", "confidence": "n"},
+         "evidence": "value", "confidence": "n"}] if HAS_N else []) + [
         {"name": "flagged_because", "type": "string", "label": "Flagged for review because",
          "help": "a quote the script could not find in the PDF text, or no convergence between reader and "
                  "judge; empty otherwise", "evidence": "none"},
@@ -73,15 +73,17 @@ def build_spec():
          "evidence": "none"},
     ]
     groups = [{"id": c, "label": HELP[c][0], "scope": "entry", "help": HELP[c][1]} for c in CRITS]
-    groups.append({"id": "n", "label": "Sample size", "scope": "entry",
-                   "help": "the analytic number of human participants"})
+    if HAS_N:
+        groups.append({"id": "n", "label": "Sample size", "scope": "entry",
+                       "help": "the analytic number of human participants"})
+    shown = (["t1_n"] if HAS_N else []) + ["review_notes"]
     return {
         "format": 2, "id": PRESET_ID, "version": 5,
         "meta": {
-            "title": "GenAI at work — Work experiments full-text review",
-            "tagline": "Check the model's reading of each paper against the four Work experiments criteria; every call "
+            "title": f"GenAI at work — {NAME} full-text review",
+            "tagline": f"Check the model's reading of each paper against the four {NAME} criteria; every call "
                        "comes with the quoted passages for and against.",
-            "description": "Human review of the full-text screening (Work experiments) of the systematic review of generative "
+            "description": f"Human review of the full-text screening ({NAME}) of the systematic review of generative "
                            "AI at work. The model's calls are prefilled; the reviewer sets each criterion to "
                            "their own judgement and records, when they change a call, whether the model "
                            "missed the deciding passage or quoted one that does not support its call. "
@@ -92,8 +94,8 @@ def build_spec():
         "prompt": {"text": PROMPT_FILE.read_text(encoding="utf-8"), "params": {}},
         "paper": {"fields": []},
         "entries": {"key": "screening", "label": "Screening",
-                    "help": "exactly one per paper: the four Work experiments criteria judged from the full text",
-                    "cardinality": "one", "title": "Work experiments full-text screening", "evidence": "none",
+                    "help": f"exactly one per paper: the four {NAME} criteria judged from the full text",
+                    "cardinality": "one", "title": f"{NAME} full-text screening", "evidence": "none",
                     "fields": fields, "children": []},
         "confidence": {"levels": ["high", "medium", "low"], "notes": True, "groups": groups},
         # the review draws one row per criterion (display.review, layout "criteria"): the call with the
@@ -102,11 +104,10 @@ def build_spec():
         "display": {"review": {"layout": "criteria", "blind": True,   # no call is prefilled: the coder's calls are the review
                                "criteria": [{"call": c} for c in CRITS],
                                "quotes": "mixed",                  # the quotes alone, unlabelled, in a fixed random order
-                               "fields": ["t1_n", "review_notes"]},
+                               "fields": shown},
                     "tabs": [
             {"id": "criteria", "label": "Criteria",
-             "fields": list(CRITS)
-                       + ["t1_n", "review_notes"]},
+             "fields": list(CRITS) + shown},
             {"id": "model", "label": "Model", "fields": ["flagged_because"]}],
             "entries": "cards", "grid_rows": "entries", "triage": "low_confidence_first", "paper_panel": "open"},
     }
@@ -152,17 +153,18 @@ def import_file(r, e):
             note = "Quote not found in the PDF text: " + " | ".join(
                 f"\"{q['quote'][:200]}\" (p. {q['page']})" for q in failed)
         conf[c] = {"level": level(p), "notes": note}
-    n_ok = r["t1_n"] >= 0 and r["t1_n_check"] in FOUND
-    conf["n"] = {"level": "high" if n_ok else "low",
-                 "notes": "" if n_ok else ("not stated" if r["t1_n"] < 0 else "the quote for n was not found in the PDF text")}
-    if r["t1_n"] >= 0 and r.get("t1_n_quote"):
-        evidence.append({"snippet": r["t1_n_quote"].strip(),
-                         "page": actual_page(r["t1_n_quote"], int(r.get("t1_n_page") or 0), pages),
-                         "source": "sample size", "field": "screening[0].t1_n"})
+    if HAS_N:
+        n_ok = r["t1_n"] >= 0 and r["t1_n_check"] in FOUND
+        conf["n"] = {"level": "high" if n_ok else "low",
+                     "notes": "" if n_ok else ("not stated" if r["t1_n"] < 0 else "the quote for n was not found in the PDF text")}
+        if r["t1_n"] >= 0 and r.get("t1_n_quote"):
+            evidence.append({"snippet": r["t1_n_quote"].strip(),
+                             "page": actual_page(r["t1_n_quote"], int(r.get("t1_n_page") or 0), pages),
+                             "source": "sample size", "field": "screening[0].t1_n"})
     # blind coding: no call is prefilled — the coder decides from the paper and the quotes; the model's
     # call is recoverable from the judge's probability (met when p >= 0.5) and the confidence notes
     entry = {**{c: None for c in CRITS},
-             "t1_n": r["t1_n"] if r["t1_n"] >= 0 else None,       # not stated: empty for the reviewer
+             **({"t1_n": r["t1_n"] if r["t1_n"] >= 0 else None} if HAS_N else {}),   # not stated: empty for the reviewer
              "flagged_because": r["human_review_why"],
              "review_notes": None, "confidence": conf}
     year = (e.get("date") or "")[:4]
@@ -186,8 +188,7 @@ def main() -> int:
     # only papers still kept by the abstract stage of the final pool
     kept = {json.loads(l)["record_id"] for l in (SCREEN / "decisions.jsonl").open()
             if json.loads(l).get("status") == "kept"}
-    want = (want & kept) if want else kept
-    want &= set(pool)
+    want = (want if want else kept) & set(pool)      # ids asked for explicitly are packaged whatever the abstract decision was
     IMPORT.mkdir(parents=True, exist_ok=True)
     n = 0
     for line in (FULLTEXT / "fulltext_scores.jsonl").open():
