@@ -21,7 +21,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.screening"
 
 from .calibration_collect import FULL, EXPORTS, read_exports  # noqa: E402
-from .calibration_review import CODERS, CRITS, SHORT, TAGS, CACHE, labels_of, labelled  # noqa: E402
+from .calibration_review import CODERS, CRITS, SHORT, TAGS, CACHE, answers_for, labels_of, labelled  # noqa: E402
 from .common import load_pool  # noqa: E402
 
 OUT = FULL / "calibration_flags.md"
@@ -131,8 +131,9 @@ def main() -> int:
                 continue
             major = "true" if len(v["true"]) > len(v["false"]) else "false"
             minor = "false" if major == "true" else "true"
+            ans = lambda x: answers_for(rows.get(x), c, f"split:{t}")
             out.append(f"- **{t}** on {SHORT.get(c, c)} — usually {major} ({len(v[major])} papers); {minor} on: "
-                       + "; ".join(f"`{x}` {title(x)[:50]}" for x in v[minor]) + f". Examples the usual way: " + ", ".join(f"`{x}`" for x in v[major][:4]))
+                       + "; ".join(f"`{x}` {title(x)[:50]}" + (f" (answered {ans(x)})" if ans(x) else "") for x in v[minor]) + f". Examples the usual way: " + ", ".join(f"`{x}`" for x in v[major][:4]))
         pairs = [f for f in flags if f["kind"] == "pair" and coder in f["coder"].split("+")]
         out.append(f"\n### (2b) Double-coded papers this coder disagrees on: {len(pairs)}\n")
         for f in pairs:

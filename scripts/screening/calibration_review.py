@@ -240,6 +240,22 @@ def apply_decisions(flags, by_coder, decisions):
     return out
 
 
+def answers_for(g, crit, section=None):
+    """The coder's review-page answers on one cell (calibration_collect.apply_responses), as text."""
+    rs = [r for r in (g or {}).get("answers") or [] if r["criterion"] == (crit or "note") and (section is None or r.get("section") == section)]
+    return "; ".join(f"{r['answer']}" + (" (label changed)" if r["answer"] == "agree" and crit in ((g or {}).get("agreed") or []) else "")
+                     + (f": “{r['note'].strip()[:240]}”" if r.get("note", "").strip() else "") for r in rs)
+
+
+def with_answers(flags, by_coder):
+    """A rule flag the coder answered on their review page carries the answer in its detail."""
+    out = []
+    for coder, rid, kind, flag, crit, detail in flags:
+        a = answers_for(by_coder.get(coder, {}).get(rid), crit, "violation") if kind == "rule" else ""
+        out.append((coder, rid, kind, flag, crit, detail + (f" — the coder answered {a}" if a else "")))
+    return out
+
+
 # ------------------------------------------------------------------ to do
 
 def todo(by_coder, sample):
@@ -611,6 +627,7 @@ def coder_page(coder, by_coder, rules, pool, models, flags, decisions):
                           + f": {esc(rc['reason'])}" + (f" <span class='mut'>[{esc(rc['rule'][:140])}]</span>" if rc.get("rule") else "") + "</div>" if rc else "")
                        + f"<div class='small mut' style='margin-top:4px'>You answered <b>{SHORT[crit]} = {val}</b> here"
                        + (f" and <b>{major}</b> on your other {len(examples)} papers in this situation." if major else ".") + " Is this one right?</div>"
+                       + (f"<div class='small flag'>your answer on the earlier page: {esc(answers_for(g, crit, f'split:{t}'))}</div>" if answers_for(g, crit, f"split:{t}") else "")
                        + response_box(coder, rid, crit, f"split:{t}", "split", val, other_value(val))
                        + f"<details open><summary>the model's reading</summary>{model_html(models.get(rid))}</details>"
                        + f"<details><summary>abstract</summary><div class='abs'>{esc(e.get('abstract') or '')}</div></details></div>")
@@ -708,6 +725,7 @@ def main() -> int:
             flags += threshold_flags(coder, rid, v, r)
     decisions = load_decisions()
     flags = apply_decisions(flags, by_coder, decisions)
+    flags = with_answers(flags, by_coder)
     flags = [(c, rid, ("parked" if k == "rule" and any(re.search(rf"\b{r}\b", d) for r in PARKED) else k), f, cr, d) for c, rid, k, f, cr, d in flags]
     if a.no_model:
         pass

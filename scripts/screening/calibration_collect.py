@@ -9,11 +9,17 @@ from the dataset title ("calibration coder1") or, failing that, from the file na
 paper's record id is its PDF's file name (<record_id>.pdf). A paper counts as reviewed once
 the coder pressed "verify" (or "flag") on it; the newest export of a coder wins.
 
+Two layers sit on top of the exports, applied in read_exports so that collect, review and
+flags all see them: the authors' decisions (calibration_decisions.csv) replace coder1's cells on
+the decided papers, and the coders' answers on their review pages (the exports folder's
+calibration_review_<coder>_<date>.json, exported from the page calibration_review writes) flip
+the cells they agreed to change; a disagree or discuss leaves the cell.
+
 Writes screening/fulltext/T1/calibration_labels.csv, one row per (paper, coder): the coder's value
 for each criterion next to the model's call, the overturn reasons, the sample size, notes,
-and the paper-level label (include when all four criteria are true, exclude otherwise;
-the coders answer true or false only). Prints progress per coder, how often the coders changed the
-model's call and why, and agreement on the double-coded papers.
+the paper-level label (include when all four criteria are true, exclude otherwise;
+the coders answer true or false only) and the coder's review-page answers. Prints progress per
+coder, how often the coders changed the model's call and why, and agreement on the double-coded papers.
 """
 
 import argparse
@@ -21,7 +27,7 @@ import csv
 import json
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 if __package__ in (None, ""):
@@ -34,6 +40,8 @@ EXPORTS = FULL / "metalens" / "exports"
 OUT = FULL / "calibration_labels.csv"
 DECISIONS = FULL / "calibration_decisions.csv"    # the authors' decisions on contested cells (record_id, criterion, value)
 DECIDED_AS = "coder1"                            # the coder whose cells the decisions replace (the authors code as coder1)
+RESPONSES = "calibration_review_*.json"          # the coders' answers from their review pages, dropped into the exports folder
+OTHER = {"true": "false", "false": "true"}
 CRITS = ["t1_ai_treatment", "t1_work_outcome", "t1_per_person_team", "t1_design"]
 
 
@@ -110,7 +118,7 @@ def read_exports(folder):
                 ranks[key] = rk
                 rows[key] = {"values": rec.get("values") or {}, "status": rec.get("verification_status"),
                              "export": f.name}
-    return apply_decisions(rows)
+    return apply_responses(apply_decisions(rows), folder)
 
 
 def apply_decisions(rows):
@@ -133,6 +141,80 @@ def apply_decisions(rows):
     print(f"   {DECIDED_AS}: the authors' decisions ({DECISIONS.name}) replace the coder's cells on decided papers; {n} cells changed",
           file=sys.stderr)
     return rows
+
+
+def read_responses(folder):
+    """{(coder, record_id, criterion, section): answer} over the coders' review-page exports
+    (calibration_review_<coder>_<date>.json: coder, exported_at, responses[{record_id, criterion,
+    section, flag, my_label, answer, note, at}]); answered boxes only, the latest answer winning."""
+    out = {}
+    for f in sorted(Path(folder).glob(RESPONSES)):
+        try:
+            d = json.loads(f.read_text())
+        except json.JSONDecodeError:
+            continue
+        for r in d.get("responses") or []:
+            if not r.get("answer"):
+                continue
+            key = (r.get("coder") or d.get("coder"), r["record_id"], r["criterion"], r.get("section") or "")
+            if key not in out or (r.get("at") or "") >= (out[key].get("at") or ""):
+                out[key] = {**r, "coder": key[0], "export": f.name}
+    return out
+
+
+def apply_responses(rows, folder):
+    """The coders' answers on their review pages. `agree` on a flagged criterion flips the cell
+    (true <-> false, what the page offered) when the export still holds the label the page showed;
+    `disagree` and `discuss` leave it; an agree and a disagree on the same cell cancel out. Answers
+    on the sample size or on a note change nothing. The flipped cells are listed under `agreed`,
+    every answer under `answers`."""
+    resp = read_responses(folder)
+    if not resp:
+        return rows
+    by_cell = defaultdict(list)
+    for (coder, rid, crit, _sec), r in sorted(resp.items()):
+        by_cell[(coder, rid, crit)].append(r)
+    n, skipped = 0, []
+    for (coder, rid, crit), rs in by_cell.items():
+        row = rows.get((coder, rid))
+        if row is None:
+            skipped.append(f"{coder} {rid}: answered, but the paper is in none of the coder's exports")
+            continue
+        row.setdefault("answers", []).extend(rs)
+        answers = {r["answer"] for r in rs}
+        if crit not in CRITS or "agree" not in answers:
+            continue
+        if "disagree" in answers:
+            skipped.append(f"{coder} {rid} {crit}: agree and disagree on the same cell; left as is")
+            continue
+        shown = {r.get("my_label") or "" for r in rs if r["answer"] == "agree"}
+        cur = row["values"].get(crit) or ""
+        if shown != {cur} or cur not in OTHER:
+            skipped.append(f"{coder} {rid} {crit}: the page showed {'/'.join(sorted(shown)) or 'nothing'}, the export has {cur or 'nothing'}; left as is")
+            continue
+        row["values"][crit] = OTHER[cur]
+        row.setdefault("agreed", []).append(crit)
+        n += 1
+    print(f"   the coders' review-page answers ({len(resp)} answered boxes in {len({r['export'] for r in resp.values()})} files): {n} cells flipped on agreement",
+          file=sys.stderr)
+    for s in skipped:
+        print(f"      {s}", file=sys.stderr)
+    return rows
+
+
+def answers_text(g):
+    """One cell for labels.csv: the coder's answers, `criterion: answer -> new value (note)`."""
+    out = []
+    for r in g.get("answers") or []:
+        s = f"{r['criterion']}: {r['answer']}"
+        if r["answer"] == "agree" and r["criterion"] in (g.get("agreed") or []):
+            s += f" -> {OTHER.get(r.get('my_label') or '', '')}"
+        if r.get("section", "").startswith("split:"):
+            s += f" [{r['section'][6:]}]"
+        if r.get("note"):
+            s += " (" + r["note"].replace("\n", " ").strip() + ")"
+        out.append(s)
+    return " | ".join(out)
 
 
 def kappa(a, b):
@@ -163,14 +245,14 @@ def main() -> int:
                "reviewed": int(g["status"] in ("verified", "flagged")), "label": paper_label(v),
                "model_label": paper_label(m) if m else "", "model_score": m.get("score", ""),
                "model_flagged": m.get("flagged", ""), "t1_n": v.get("t1_n") if v.get("t1_n") is not None else -1,
-               "notes": (v.get("review_notes") or "").replace("\n", " "), "export": g["export"]}
+               "notes": (v.get("review_notes") or "").replace("\n", " "), "review_answers": answers_text(g), "export": g["export"]}
         for c in CRITS:
             row[c] = v.get(c) or ""
             row[f"{c}_model"] = m.get(c, "")
             row[f"{c}_overturn"] = v.get(f"{c}_overturn") or "none"
         rows.append(row)
     cols = (["record_id", "coder", "role", "status", "reviewed", "label", "model_label", "model_score", "model_flagged"]
-            + [x for c in CRITS for x in (c, f"{c}_model", f"{c}_overturn")] + ["t1_n", "notes", "export"])
+            + [x for c in CRITS for x in (c, f"{c}_model", f"{c}_overturn")] + ["t1_n", "notes", "review_answers", "export"])
     with OUT.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
