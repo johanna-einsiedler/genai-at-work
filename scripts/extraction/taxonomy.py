@@ -642,15 +642,15 @@ STAGES = [
      "fields": ["task_label", "soc_major_group", "task_structure", "task_embodiment",
                 "k_score", "g_score", "i_score", "r_score", "task_notes"],
      "children": [{"level": "arm", "fields": ["control_type", "sample_population", "sample_population_type", "sample_expertise",
-                                              "sample_representativeness", "countries", "n_arm", "is_agentic", "ai_measure", "arm_notes"]}],
+                                              "sample_representativeness", "is_agentic", "ai_measure", "arm_notes"]}],   # countries, n_arm: PARKED
      "copy_from_sibling": {"child": "arm", "when": "is_baseline",
                            "fields": ["sample_population", "sample_population_type", "sample_expertise",
-                                      "sample_representativeness", "countries"]},
+                                      "sample_representativeness"]},
      "help": "Classify the task and its arms. The task: its category, occupation, structure and "
              "embodiment, and the four complexity scores from the rubric, marking in the paper the sentences the "
              "scores rest on. Each arm: what the reference arm is (control_type, on the reference arm only), who its "
-             "people are, their population type, expertise and representativeness, their countries and how many did "
-             "the task in this arm (in a randomized split these are the same for every arm: copy them from the "
+             "people are, their population type, expertise and representativeness (in a randomized split these are "
+             "the same for every arm: copy them from the "
              "reference arm; in a comparison across populations each arm describes its own), whether the AI was "
              "agentic and how AI enters the study for the arm."},
     {"id": "match", "label": "Match", "level": "study", "fields": ["model_estimands"],
@@ -695,7 +695,8 @@ STAGE_LETTERS = "abcdef"
 # in no stage. The staged preset (metalens.py review_stages) and the split import's evidence
 # (split_items: only items bearing on a shown field) follow this list.
 REVIEW_STAGES = ("design", "define", "label")
-PARKED = {"outcome_name", "how_measured", "outcome_unit", "outcome_direction", "outcome_type", "outcome_measured_on"}
+PARKED = {"outcome_name", "how_measured", "outcome_unit", "outcome_direction", "outcome_type", "outcome_measured_on",
+          "countries", "n_arm"}                      # the arm's countries and people: out of the label stage (30 Oct)
 
 
 def stage_parts(st):
