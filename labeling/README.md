@@ -32,6 +32,7 @@ amendments) and the hand-written `rules.md`.
 | `metalens/exports/` | the coders' dataset exports (tracked: these are the labels) |
 | `corrections/<rid>.<coder>.json` | the coder's record diffed against the model's (`pull.py`) |
 | `dataset/` | the canonical dataset (`merge.py`): study, tasks, arms, results (with g), cells, checks, statements, papers |
+| `split/<rid>/` | the four-pass trial (`split.py`): the passes (`exhibits`, `estimands`, `estimates`, `design`), the assembled `record.json`, `review.md`; and the abstract's claims against the record (`claims.py`): `claims.json`, `claims.md` |
 
 ## One batch, in order
 
@@ -60,6 +61,27 @@ A rerun of `extract` with the same prompt costs nothing (cache). A change to `ru
 sheet or the model changes the prompt hash: `--write-prompt` logs it, the store directory
 changes and every paper is re-extracted; `migrations.py --apply` carries the coders'
 corrections across a schema change and marks papers for re-review.
+
+## The four-pass trial and the abstract's claims
+
+`split.py` extracts a paper in four passes (the exhibits as printed; the tasks, arms,
+outcomes and estimands without numbers; the estimates mapped to the estimands with their cell
+addresses; the study, task and arm variables) and assembles the usual record, the abstract
+withheld throughout. `claims.py` runs afterwards on such a paper and reads the abstract for
+one purpose: to see what the record makes of its claims. The abstract's sentences (split in
+code) are classified (result, method, background, implication, other) with the numbers each
+states; every result sentence is matched to the introduction sentences that restate it (where
+the abstract gives no number, the introduction often does); then every result claim is mapped
+to the record's estimates with a coverage verdict — `exact` (a stated number is printed in a
+supporting estimate), `consistent`, `partial`, `none` (with why) — and every stated number is
+looked up in the mapped estimates' printed fields. Nothing of it flows back into the record.
+
+```
+python3 -m scripts.extraction.split --rid RID            # the four passes, about $1 a paper
+python3 -m scripts.extraction.claims --show RID          # the abstract and the introduction as cut, no call
+python3 -m scripts.extraction.claims --rid RID | --all   # two calls, about $0.10 a paper
+python3 -m scripts.extraction.claims --summary           # one line per paper, the claims the record does not back
+```
 
 ## Import modes
 
