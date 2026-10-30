@@ -46,7 +46,7 @@ ARCHIVE = ABSTRACT_T3 / "archive"
 BATCH2 = ARCHIVE / "batch2"                                            # the second round's pages, exports and review files
 C = list(CRITERIA["T3"])
 FULLTEXT = ["fulltext_meets_criteria", "fulltext_criterion_failed"]     # typed by hand into labels.csv, kept across exports
-LABEL_COLS = (["record_id", "set", "title", "link", "tiers", "weight", "split", "coder_a", "coder_b"]
+LABEL_COLS = (["record_id", "set", "title", "link", "tiers", "weight", "coder_a", "coder_b"]
               + [f"a_{c}" for c in C] + ["a_notes"] + [f"b_{c}" for c in C] + ["b_notes"]
               + [f"ref_{c}" for c in C] + ["ref_notes", "settled_by"] + FULLTEXT)
 
@@ -128,7 +128,7 @@ def main() -> int:
         a, b = asg[rid]["coder_a"], asg[rid]["coder_b"]
         row = {k: "" for k in LABEL_COLS}
         row.update({"record_id": rid, "set": "labelled", "title": s["title"], "link": s["link"], "tiers": s["tiers"],
-                    "weight": s["weight"], "split": s["split"], "coder_a": a, "coder_b": b})
+                    "weight": s["weight"], "coder_a": a, "coder_b": b})
         for tag, coder in (("a", a), ("b", b)):
             lr = (long.get((coder, rid)) if first else second.get((coder, rid))) or {}
             row.update({f"{tag}_{c}": lr.get(c, "") for c in C})

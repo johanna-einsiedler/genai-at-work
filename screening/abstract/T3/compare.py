@@ -245,9 +245,8 @@ def followup_table(audit, dec, summary):
         for name, n, agree, k, lost, ref_true in per_criterion_rows(decoy, reader, dec):
             body.append(f"\\quad {esc(name)} & {n} & {agree:.2f} & {k:.2f} & \\\\")
         body.append(f"\\quad kept by the reader & {len(decoy)} & {ci(kept_d, len(decoy))} & & \\\\")
-    corrected = sum(int(r.get("corrected_after_review") or 0) for r in audit)
     summary.update({"audit_n": len(excl), "audit_kept": kept, "audit_kept_after": kept_after,
-                    "decoy_n": len(decoy), "decoy_kept": kept_d, "corrected": corrected,
+                    "decoy_n": len(decoy), "decoy_kept": kept_d,
                     "same_reason": (same_reason, n_reason)})
     cap = ("The follow-up reading by one author, after the labelled sample: a random sample of the screener's "
            "exclusions and, mixed in unmarked, screener keeps, so that the reader could not tell exclusions from "

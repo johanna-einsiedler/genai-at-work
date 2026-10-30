@@ -242,15 +242,13 @@ def followup_table(audit, dec, summary):
         body.append(f"\\quad {esc(name)} & {n} & {agree:.2f} & {k:.2f} & \\\\")
     kept_d = sum(1 for r in decoy if verdict(reader[r]) != "exclude")
     body.append(f"\\quad kept by the reader & {len(decoy)} & {ci(kept_d, len(decoy))} & & \\\\")
-    corrected = sum(int(r.get("corrected_after_review") or 0) for r in audit)
     summary.update({"audit_n": len(excl), "audit_kept": kept, "audit_kept_after": kept_after,
-                    "decoy_n": len(decoy), "decoy_kept": kept_d, "corrected": corrected,
+                    "decoy_n": len(decoy), "decoy_kept": kept_d,
                     "same_reason": (same_reason, n_reason)})
     cap = ("The follow-up reading by one author, after the first round: a random sample of the screener's "
            "exclusions and, mixed in unmarked, screener keeps whose full text the model later scored highest, "
            "so that the reader could not tell exclusions from includes. Labels are those after a consistency "
-           f"review that was blind to the screener's decisions ({corrected} of {len(audit)} records changed; the "
-           "labels before it are in the data). Per criterion: agreement and Cohen's $\\kappa$ with the screener "
+           "review that was blind to the screener's decisions. Per criterion: agreement and Cohen's $\\kappa$ with the screener "
            "over the cells the reader assessed. The one exclusion the reader kept from the abstract was read in "
            "full and does not meet the criteria.")
     return longtable("@{}>{\\raggedright\\arraybackslash}p{7.2cm}rrrr@{}", cap, "tab:t1_followup",
@@ -318,7 +316,7 @@ def summary_table(s):
     n_cells = 4 * s["n_labelled"]
     meets_v, meets_i = rate(*s["meets"]); ppv_v, ppv_i = rate(ppv_k, ppv_n)
     same_v, same_i = rate(*s["same_reason"]); dec_v, dec_i = rate(s["decoy_kept"], s["decoy_n"])
-    corr_v, corr_i = rate(s["corrected"], s["audit_n"] + s["decoy_n"])
+
     body = [sec("Pool and screener decisions"),
             f"\\quad records in the Work experiments pool & {s['n_pool']:,} & \\\\",
             f"\\quad excluded by the screener & {n_excl_pool:,} & {n_excl_pool / s['n_pool']:.2f} \\\\",
@@ -338,7 +336,7 @@ def summary_table(s):
             sec(f"Follow-up reading by one author: {s['audit_n']} random exclusions and {s['decoy_n']} decoys"),
             f"\\quad exclusions excluded on the same criterion as the screener & {same_v} & {same_i} \\\\",
             f"\\quad decoys (screener keeps scored $\\geq 0.9$ at full text) kept by the reader & {dec_v} & {dec_i} \\\\",
-            f"\\quad labels changed in the consistency review & {corr_v} & {corr_i} \\\\",
+
             sec(f"Recall of the stage ({s['found']:.0f} relevant expected among the kept, {n_excl_pool:,} exclusions)"),
             f"\\quad elusion: relevant among the exclusions read, audit alone (n = {an}) & {ap_:.3f} & [{alo:.3f}, {ahi:.3f}] \\\\",
             f"\\quad elusion, pooled with the labelled sample's exclusions (n = {pn}) & {pp:.3f} & [{plo:.3f}, {phi:.3f}] \\\\",
@@ -382,8 +380,7 @@ def summary_md(s):
              f"{s['n_pool']} -> {s['found']:.0f} relevant expected among the kept",
              f"- follow-up: {s['audit_n']} exclusions read, kept from the abstract {len(s['audit_kept'])} "
              f"({' '.join(s['audit_kept'])}), kept after full text {len(s['audit_kept_after'])}; same exclusion criterion as the "
-             f"screener {s['same_reason'][0]}/{s['same_reason'][1]}; decoys kept {s['decoy_kept']}/{s['decoy_n']}; "
-             f"labels corrected in the blind review {s['corrected']}", ""]
+             f"screener {s['same_reason'][0]}/{s['same_reason'][1]}; decoys kept {s['decoy_kept']}/{s['decoy_n']}", ""]
     for label, k, n, p, lo, hi, up, m, mlo, mhi, mup, r, rlo, rhi, rup in s["recall_rows"]:
         lines.append(f"- {label}: {k}/{n}, elusion {p:.4f} [{lo:.4f}, {hi:.4f}] (one-sided upper {up:.4f}); "
                      f"misses {m:.0f} [{mlo:.0f}, {mhi:.0f}] (upper {mup:.0f}); recall {r:.3f} [{rlo:.3f}, {rhi:.3f}] "

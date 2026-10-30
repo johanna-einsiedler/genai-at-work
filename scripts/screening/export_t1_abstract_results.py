@@ -12,7 +12,7 @@ The folder holds six things and its compare.py reads only them:
                     follow-up reading by one author (`set` audit_exclusion, a random 150 screener
                     exclusions, and audit_decoy, 30 screener keeps scored >= 0.9 at full text, mixed
                     in unmarked: the reader's labels after the blind consistency review are the gold
-                    label ref_*, the labels before it are original_*). Coders stop at the first
+                    label ref_*; the labels before it are in archive/). Coders stop at the first
                     false, so later criteria are blank. fulltext_meets_criteria (yes / no) and
                     fulltext_criterion_failed are the verdict of the records read in full; they are
                     typed into this file by hand and kept across exports.
@@ -27,7 +27,6 @@ Nothing here is recomputed: the files are copies of screening/abstract/ data in 
 """
 
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -46,12 +45,11 @@ STORE = SCREEN / "llm" / "8c17a4b271_gemini-3.1-pro-preview_default"   # prompt 
 ARCHIVE = ABSTRACT_T1 / "archive"      # the audit sheets and pages, moved there when the stage closed
 AUDIT_LABELS = ARCHIVE / "labelling_audit" / "exports" / "artifact" / "labels"
 C = ["t1_ai_treatment", "t1_work_outcome", "t1_per_person_team", "t1_design"]
-WAS = re.compile(r"was ai_treatment=(\S+) work_outcome=(\S+) per_person_team=(\S+) design=(\S+)")
 FULLTEXT = ["fulltext_meets_criteria", "fulltext_criterion_failed"]     # typed by hand into labels.csv, kept across exports
-LABEL_COLS = (["record_id", "set", "title", "link", "tiers", "weight", "split", "coder_a", "coder_b"]
+LABEL_COLS = (["record_id", "set", "title", "link", "tiers", "weight", "coder_a", "coder_b"]
               + [f"a_{c}" for c in C] + ["a_t1_n", "a_notes"] + [f"b_{c}" for c in C] + ["b_t1_n", "b_notes"]
               + [f"ref_{c}" for c in C] + ["ref_t1_n", "ref_notes", "adjudication_category", "adjudication_theme"]
-              + [f"original_{c}" for c in C] + ["corrected_after_review", "fulltext_score"] + FULLTEXT)
+              + ["fulltext_score"] + FULLTEXT)
 
 
 def link_of(e):
@@ -125,7 +123,7 @@ def main() -> int:
         a, b = asg[rid]["coder_a"], asg[rid]["coder_b"]
         row = {k: "" for k in LABEL_COLS}
         row.update({"record_id": rid, "set": "labelled", "title": s["title"], "link": s["link"], "tiers": s["tiers"],
-                    "weight": s["weight"], "split": s["split"], "coder_a": a, "coder_b": b})
+                    "weight": s["weight"], "coder_a": a, "coder_b": b})
         for tag, coder in (("a", a), ("b", b)):
             lr = long.get((coder, rid), {})
             row.update({f"{tag}_{c}": lr.get(c, "") for c in C})
@@ -145,15 +143,12 @@ def main() -> int:
         if rid not in excl and rid not in decoys:
             continue
         e = pool.get(rid) or dropped.get(rid) or {}
-        m = WAS.search(d.get("notes") or "")
-        orig = {c: ("" if v == "-" else v) for c, v in zip(C, m.groups())} if m else {c: d.get(c) or "" for c in C}
         row = {k: "" for k in LABEL_COLS}
         row.update({"record_id": rid, "set": "audit_exclusion" if rid in excl else "audit_decoy",
                     "title": e.get("title") or title.get(rid, ""), "link": link_of(e), "tiers": "T1", "coder_a": "reader",
                     **{f"a_{c}": d.get(c) or "" for c in C}, "a_t1_n": d.get("t1_n", ""),
                     "a_notes": (d.get("notes") or "").replace("\n", " "),
                     **{f"ref_{c}": d.get(c) or "" for c in C}, "ref_t1_n": d.get("t1_n", ""),
-                    **{f"original_{c}": orig[c] for c in C}, "corrected_after_review": int(bool(m)),
                     "fulltext_score": decoys.get(rid, {}).get("ft_score", "")})
         row.update(fulltext.get(rid, {}))
         out.append(row)
