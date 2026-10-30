@@ -1,0 +1,58 @@
+{
+ "prompt_version": "t3v1",
+ "hash": "b86fd498d3",
+ "model": "gemini-3.1-pro-preview",
+ "effort": "low",
+ "tiers": [
+  "T3"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "t3_ai_treatment_exposure": {
+    "type": "string",
+    "enum": [
+     "true",
+     "false",
+     "unclear"
+    ]
+   },
+   "t3_labour_outcome": {
+    "type": "string",
+    "enum": [
+     "true",
+     "false",
+     "unclear"
+    ]
+   },
+   "t3_data": {
+    "type": "string",
+    "enum": [
+     "true",
+     "false",
+     "unclear"
+    ]
+   },
+   "t3_mapped_units": {
+    "type": "string",
+    "enum": [
+     "true",
+     "false",
+     "unclear"
+    ]
+   },
+   "rationale": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "t3_ai_treatment_exposure",
+   "t3_labour_outcome",
+   "t3_data",
+   "t3_mapped_units",
+   "rationale"
+  ],
+  "additionalProperties": false
+ },
+ "instruction": "Screen the record below against the criteria. Judge each criterion separately from the title and abstract only. Keep the rationale to one or two sentences."
+}
