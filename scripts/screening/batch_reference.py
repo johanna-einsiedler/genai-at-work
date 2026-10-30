@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The reference labels of one labelling batch from the coders' exports and the adjudication.
 
-    python3 -m scripts.screening.batch_reference [--exports screening/abstract/T3/labelling/batch2]
-                                                 [--review screening/abstract/T3/t3_label_review_batch2.csv]
+    python3 -m scripts.screening.batch_reference [--exports screening/abstract/T3/archive/batch2/labelling/batch2]
+                                                 [--review screening/abstract/T3/archive/batch2/t3_label_review_batch2.csv]
 
 Per record of the batch (labels_sample.csv, the batch and stratum given), the two coders' cells
 are resolved into one row in the shape of labels_reference.csv:
@@ -80,8 +80,8 @@ def verdict(cells):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--exports", default=str(ABSTRACT_T3 / "labelling" / "batch2"))
-    ap.add_argument("--review", default=str(ABSTRACT_T3 / "t3_label_review_batch2.csv"))
+    ap.add_argument("--exports", default=str(ABSTRACT_T3 / "archive" / "batch2" / "labelling" / "batch2"))
+    ap.add_argument("--review", default=str(ABSTRACT_T3 / "archive" / "batch2" / "t3_label_review_batch2.csv"))
     ap.add_argument("--decisions", default=None, help="the page's CSV export (default: label_review_<tier>_<review stem>_decisions.csv beside the review file)")
     ap.add_argument("--tier", default="T3")
     ap.add_argument("--batch", default="2")
@@ -141,7 +141,7 @@ def main() -> int:
                     "first_false": next((c for c, ch in zip(crits, cells) if ch == "f"), ""), "note": note})
         if r:
             r["decision"], r["decision_cells"], r["decision_note"] = choice or "accept (silence)", cells, note
-    out_ref = review.parent / f"labels_reference_batch{a.batch}.csv"
+    out_ref = SCREEN / f"labels_reference_batch{a.batch}.csv"        # beside labels_reference.csv: common.load_reference reads both
     out_res = review.parent / f"{review.stem}_resolution.csv"
     with out_ref.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(ref[0].keys())); w.writeheader(); w.writerows(sorted(ref, key=lambda r: r["record_id"]))

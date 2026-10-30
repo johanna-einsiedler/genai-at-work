@@ -260,10 +260,10 @@ def load_sample():
 def load_reference():
     """The reference labels keyed by record_id: labels_reference.csv (the first batch, from
     adjudicate.py) plus the reference of every later labelling batch
-    (screening/abstract/<tier>/labels_reference_batch<k>.csv, from batch_reference.py);
+    (screening/abstract/labels_reference_batch<k>.csv, from batch_reference.py);
     {} before any adjudication is done."""
     out = {}
-    for p in [SCREEN / "labels_reference.csv"] + sorted(SCREEN.glob("T*/labels_reference_batch*.csv")):
+    for p in [SCREEN / "labels_reference.csv"] + sorted(SCREEN.glob("labels_reference_batch*.csv")):
         if p.exists():
             out.update({r["record_id"]: r for r in read_csv(p)})
     return out

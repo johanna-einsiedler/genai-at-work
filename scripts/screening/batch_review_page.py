@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """An offline page for adjudicating one labelling batch from the coders' export files.
 
-    python3 -m scripts.screening.batch_review_page [--exports screening/abstract/T3/labelling/batch2]
-                                                   [--review screening/abstract/T3/t3_label_review_batch2.csv]
+    python3 -m scripts.screening.batch_review_page [--exports screening/abstract/T3/archive/batch2/labelling/batch2]
+                                                   [--review screening/abstract/T3/archive/batch2/t3_label_review_batch2.csv]
 
 Unlike label_review_page.py, which reads the collected label sheets and the adjudicated
 reference, this page reads the coders' JSON exports of one batch directly (the newest file per
@@ -51,8 +51,8 @@ def cells_of(rec, crits):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--exports", default=str(ABSTRACT_T3 / "labelling" / "batch2"))
-    ap.add_argument("--review", default=str(ABSTRACT_T3 / "t3_label_review_batch2.csv"))
+    ap.add_argument("--exports", default=str(ABSTRACT_T3 / "archive" / "batch2" / "labelling" / "batch2"))
+    ap.add_argument("--review", default=str(ABSTRACT_T3 / "archive" / "batch2" / "t3_label_review_batch2.csv"))
     ap.add_argument("--tier", default="T3")
     ap.add_argument("--out", default=None, help="default: <exports>/<review stem>.html")
     a = ap.parse_args()

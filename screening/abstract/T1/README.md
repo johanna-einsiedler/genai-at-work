@@ -9,14 +9,12 @@ from the working data in `screening/abstract/`; the comparison needs nothing out
 
 | File | What it holds |
 |---|---|
-| `abstracts.csv` | Every record the screener assessed: the 3,508 records of the Work experiments pool (`in_pool = 1`) and the 4 labelled records a later pool rebuild dropped (`in_pool = 0`). Title, abstract, DOI, link, venue, year, the tier searches that retrieved it, and the predatory-list flag. |
-| `llm_runs.csv` | The screener's answers, one row per record and run: Gemini 3.1 Pro, prompt `t1v0` (the criteria text as written, no guidance), 5 runs per abstract. Per run the four criteria (true / false / unclear), the sample size it read, and its one-sentence rationale. |
-| `llm_decisions.csv` | Written by `compare.py`: the per-record aggregate of the runs (a criterion is true or false only if all runs say so, unclear otherwise), the verdict (include / full_text / exclude), the criterion that excludes, and how many of the four criteria were answered identically in all runs. |
-| `labels_batch1_coders.csv` | The 200 Work experiments records of the first labelling round. Each was labelled by two of three coders (`coder_a`, `coder_b`, columns `a_*` and `b_*`), disagreements were settled in a joint session, and the agreed labels are the reference (`ref_*`) with the adjudication rationale. Coders stop at the first false, so later criteria are blank. Two records were not completed. |
-| `labels_audit_reader.csv` | The 180 records one author labelled afterwards: a random 150 of the screener's exclusions (`set = screener_exclusion`) and, mixed in unmarked, 30 screener keeps whose full text the model later scored at 0.9 or higher (`set = decoy_screener_keep`, `fulltext_score`). `reader_*` are the labels after a consistency review that was blind to the screener's decisions; `original_*` are the labels before it (`corrected_after_review = 1` where they differ) and `notes` says why. `fulltext_*` carries the verdict for the one exclusion the reader kept, which was then read in full. |
-| `fulltext_resolutions.csv` | Records whose abstract label was unclear and that were read in full, with the verdict: the three coder-kept records the screener excluded, the five coder-unclear records it kept, and the audit record. Used for the "meets the criteria" recall. |
-| `compare.py` | The comparison. Writes `llm_decisions.csv`, the tables below and `tables/summary.md`. |
-| `tables/` | `t1_initial.tex` (first round against the screener, per criterion and decision level), `t1_followup.tex` (the 180 follow-up records), `t1_recall.tex` (recall of the stage: labelled sample, audit, pooled), and `appendix_t1_screening.tex` (the three with an introduction, inserted into the manuscript's appendix by `scripts/search/paper_tables.py`). |
+| `labels.csv` | Every human-labelled abstract, one row each. `set = batch1`: the 200 Work experiments records of the first labelling round, each labelled by two of three coders (`coder_a`, `coder_b`, columns `a_*` and `b_*`); disagreements were settled in a joint session, and the agreed labels are the reference `ref_*`, the gold label, with the adjudication rationale. Coders stop at the first false, so later criteria are blank; two records were not completed. `set = audit_exclusion` and `audit_decoy`: the 180 records one author labelled afterwards, a random 150 of the screener's exclusions and, mixed in unmarked, 30 screener keeps whose full text the model later scored at 0.9 or higher (`fulltext_score`); `ref_*` (and `a_*`, `coder_a = reader`) are the labels after a consistency review that was blind to the screener's decisions, `original_*` the labels before it (`corrected_after_review = 1` where they differ). The `fulltext_*` columns carry the verdict of the records read in full: the three coder-kept records the screener excluded, the five coder-unclear records it kept, and the one audit record (the hand-written source is `screening/fulltext/T1/fulltext_resolutions.csv`). |
+| `llm_labels.csv` | The screener's answers, one row per record and run: Gemini 3.1 Pro, prompt `t1v0` (the criteria text as written, no guidance), 5 runs per abstract. Per run the four criteria (true / false / unclear), the sample size it read, and its one-sentence rationale. `in_pool = 1` marks the 3,508 records of the Work experiments pool; the 4 labelled records a later pool rebuild dropped carry 0. |
+| `prompt_t1v0.md` | The prompt as applied, verbatim, with its request hash. |
+| `compare.py` | The comparison. Writes `tables/`. |
+| `tables/` | `llm_decisions.csv` (the per-record aggregate of the runs and the verdict), `t1_initial.tex` (first round against the screener, per criterion and decision level), `t1_followup.tex` (the 180 follow-up records), `t1_recall.tex` (recall of the stage: labelled sample, audit, pooled), `t1_summary.tex` and `appendix_t1_screening.tex` (the one table the manuscript carries, inserted into its appendix by `scripts/search/paper_tables.py`), and `summary.md`. |
+| `archive/` | Everything else: the abstracts of every record screened, the earlier separate label and run files, the audit sheets and pages, the tuning loop's prompts and reports. |
 
 ## Decision rule
 
@@ -26,16 +24,19 @@ own labels, stopping at the first false.
 
 ## Recall
 
-The labelled sample gives recall directly (records the coders kept that the screener keeps).
-The audit estimates the relevant records left among the exclusions: the share of the 150
-random exclusions the reader keeps, applied to all exclusions, against the relevant records
-expected among the kept (the share of labelled screener keeps the coders also kept, applied to
-the pool). The pooled row adds the screener's exclusions in the labelled sample, which are a
-random sample of exclusions as well. Intervals are 95% Wilson; the one-sided 95% bounds are
-Clopper-Pearson.
+A relevant record is one that meets the criteria when read in full: the coders' includes count
+as meeting, coder-unclear kept records only when read in full and found to meet, and unclear
+records not yet read are left out and counted in the captions. The labelled sample gives recall
+directly. The audit estimates the relevant records left among the exclusions: the share of the
+150 random exclusions the reader keeps, after a full-text read, applied to all exclusions,
+against the relevant records expected among the kept (the share of labelled screener keeps the
+coders also kept, applied to the pool). The pooled row adds the screener's exclusions in the
+labelled sample, which are a random sample of exclusions as well, with the same definition of a
+relevant record. Intervals are 95% Wilson; the one-sided 95% bounds are Clopper-Pearson.
 
 ## Run
 
 ```
+python3 -m scripts.screening.export_t1_abstract_results   # refresh the files from the working data
 python3 compare.py
 ```

@@ -4,8 +4,10 @@
     python3 compare.py            # writes llm_decisions.csv, tables/*.tex, tables/summary.md
     python3 compare.py --quiet    # files only
 
-Reads only the files next to it (see README.md). The screener's decision per record is
-recomputed here from llm_runs.csv: a criterion is "true" or "false" only if all runs say so and
+Reads only the files next to it (see README.md): labels.csv (the human labels: the first round's
+two coders and the adjudicated reference, the follow-up reader's labels, the full-text verdicts)
+and llm_labels.csv (the screener's runs). The screener's decision per record is recomputed here
+from llm_labels.csv: a criterion is "true" or "false" only if all runs say so and
 "unclear" otherwise; a record is excluded when a criterion is false, kept for full text
 otherwise (included directly when every criterion is true).
 
@@ -221,9 +223,9 @@ def initial_table(batch1, dec, resolutions, summary):
 
 
 def followup_table(audit, dec, summary):
-    reader = {r["record_id"]: {c: r[f"reader_{c}"] for c in C} for r in audit}
-    excl = [r["record_id"] for r in audit if r["set"] == "screener_exclusion"]
-    decoy = [r["record_id"] for r in audit if r["set"] != "screener_exclusion"]
+    reader = {r["record_id"]: {c: r[f"ref_{c}"] for c in C} for r in audit}
+    excl = [r["record_id"] for r in audit if r["set"] == "audit_exclusion"]
+    decoy = [r["record_id"] for r in audit if r["set"] != "audit_exclusion"]
     body = [f"\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{Random screener exclusions ({len(excl)} records)}}}} \\\\"]
     for name, n, agree, k, lost, ref_true in per_criterion_rows(excl, reader, dec):
         body.append(f"\\quad {esc(name)} & {n} & {agree:.2f} & {k:.2f} & \\\\")
@@ -240,7 +242,7 @@ def followup_table(audit, dec, summary):
         body.append(f"\\quad {esc(name)} & {n} & {agree:.2f} & {k:.2f} & \\\\")
     kept_d = sum(1 for r in decoy if verdict(reader[r]) != "exclude")
     body.append(f"\\quad kept by the reader & {len(decoy)} & {ci(kept_d, len(decoy))} & & \\\\")
-    corrected = sum(int(r["corrected_after_review"]) for r in audit)
+    corrected = sum(int(r.get("corrected_after_review") or 0) for r in audit)
     summary.update({"audit_n": len(excl), "audit_kept": kept, "audit_kept_after": kept_after,
                     "decoy_n": len(decoy), "decoy_kept": kept_d, "corrected": corrected,
                     "same_reason": (same_reason, n_reason)})
@@ -393,16 +395,18 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
-    abstracts = read("abstracts.csv")
-    runs = read("llm_runs.csv")
-    batch1 = read("labels_batch1_coders.csv")
-    audit = read("labels_audit_reader.csv")
-    resolutions = read("fulltext_resolutions.csv") if (HERE / "fulltext_resolutions.csv").exists() else []
+    rows_all = read("llm_labels.csv")                      # one row per record and run; a pool record not screened yet has a row with no run
+    runs = [r for r in rows_all if r["run"]]
+    labels = read("labels.csv")
+    batch1 = [r for r in labels if r["set"] == "batch1"]
+    audit = [r for r in labels if r["set"].startswith("audit")]
+    resolutions = [{"record_id": r["record_id"], "meets_criteria": r["fulltext_meets_criteria"]} for r in batch1 if r["fulltext_meets_criteria"]]
     dec = screener_decisions(runs)
-    in_pool = {r["record_id"] for r in abstracts if r["in_pool"] == "1"}
-    title = {r["record_id"]: r["title"] for r in abstracts}
+    in_pool = {r["record_id"] for r in rows_all if r["in_pool"] == "1"}
+    title = {r["record_id"]: r["title"] for r in rows_all}
     rows = [{**dec[rid], "in_pool": int(rid in in_pool), "title": title.get(rid, "")} for rid in sorted(dec)]
-    with (HERE / "llm_decisions.csv").open("w", newline="", encoding="utf-8") as f:
+    TABLES.mkdir(exist_ok=True)
+    with (TABLES / "llm_decisions.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["record_id", "in_pool", "title", "runs"] + C
                            + ["verdict", "exclusion_criterion", "unanimous_cells"])
         w.writeheader()
@@ -424,7 +428,7 @@ def main() -> int:
     (TABLES / "summary.md").write_text(md)
     if not a.quiet:
         print(md)
-        print(f"-> llm_decisions.csv ({len(rows)} records), tables/t1_initial.tex, tables/t1_followup.tex, "
+        print(f"-> tables/llm_decisions.csv ({len(rows)} records), tables/t1_initial.tex, tables/t1_followup.tex, "
               f"tables/t1_recall.tex, tables/appendix_t1_screening.tex, tables/summary.md")
     return 0
 
