@@ -13,16 +13,19 @@
   edge/.style={->}]
 
 % level 0
-\node[q] (unit) at (0,0) {\textbf{outcome $\times$ task unit}\\ (the measures of one outcome collapsed; arm pair fixed)};
+\node[q] (unit) at (0,0) {\textbf{outcome $\times$ task unit}\\ (the measures of one outcome collapsed; which arms are compared sits on the estimate)};
 \node[q, below=0.6cm of unit] (q1) {how many claims in the abstract are about this unit?};
 
 % level 2
-\node[f] (none) at (-6.2,-4.0) {no headline claim: main = the specification the results section leads with; every row kept for pooling};
+\node[q] (none) at (-7.4,-4.0) {no claim in the abstract: is there one in the discussion or conclusion?};
 \node[q] (q2) at (0,-4.0) {is the claim numeric?};
 \node[q] (q3) at (6.2,-4.0) {how many of them are numeric?};
 
 \draw[edge] (unit) -- (q1);
 \draw[edge] (q1) -- node[lab, pos=0.45] {none} (none);
+\node[f] (lead) at (-10.2,-7.0) {no claim anywhere: main = the specification the results section leads with, marked ``no headline''; every row kept for pooling};
+\draw[edge] (none) -- node[lab, pos=0.4] {no} (lead);
+\draw[edge] (none.east) -- node[lab, pos=0.5] {yes: as the claim} (q2.west);
 \draw[edge] (q1) -- node[lab] {one} (q2);
 \draw[edge] (q1) -- node[lab, pos=0.45] {several} (q3);
 
@@ -38,8 +41,8 @@
 \draw[edge] (q3) -- node[lab, pos=0.4] {several} (most);
 
 % level 4
-\node[a] (asis) at (-6.2,-10.0) {main = the measure $\times$ specification that prints it};
-\node[a] (derived) at (-1.6,-10.0) {main = the estimates in a formula that reproduces the number from printed cells, checked in code; the chain is evidence};
+\node[a] (asis) at (-6.6,-10.0) {main = the measure $\times$ specification that prints it};
+\node[a] (derived) at (-1.6,-10.0) {main = the estimates in a formula that reproduces the number from printed cells, checked in code; the chain is evidence. An aggregate the authors built is one such estimate: its parts are linked, never pooled beside it};
 \node[q] (onenum) at (3.1,-10.0) {does exactly one number remain?};
 \node[a] (mostone) at (7.7,-10.0) {main = the estimate mentioned most often};
 \node[f] (tie) at (11.3,-10.0) {tie: a pre-set tie-break (main-table column first, else lots)};
@@ -56,8 +59,5 @@
 \draw[edge] (onenum) -- node[lab, pos=0.4] {yes} (fromtext);
 \draw[edge] (onenum) -- node[lab, pos=0.4] {no, none or several} (fallback);
 
-% aggregate note
-\node[draw, dashed, rounded corners=3pt, fill=gray!6, inner sep=5pt, text width=6.6cm, align=left] at (-5.4,-13.1)
-  {\textbf{Aggregate measures.} When the number rests on a measure the authors built from several (a sum of rubric attributes, a quality score averaged over questions or graders), the aggregate is the main measure and its parts are linked to it as the chain; the parts never enter the same model as the aggregate.};
 \end{tikzpicture}
 \end{document}

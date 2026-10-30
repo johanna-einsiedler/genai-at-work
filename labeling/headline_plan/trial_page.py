@@ -124,11 +124,31 @@ def claims_section():
 
 def evidence_section():
     out = []
+    DIM = {"knowledge_education": "knowledge", "goal_path_specification": "goal & path", "interdependence": "interdependence", "resources_context": "resources", "what_was_done": "what was done"}
     for tid, rows in d["task_evidence"].items():
         found = sum(1 for r in rows if r["found"])
-        items = "".join(f"<li class='{'' if r['found'] else 'miss'}'><span class='mut'>p. {r['page']}</span> {E(r['quote'])}{'' if r['found'] else ' <span class=chip>not found on the page</span>'}</li>" for r in rows)
-        out.append(f"<details><summary><b>{E(tid)}</b> {E(tasks.get(tid, {}).get('name', ''))} — {len(rows)} sentences, {found} found verbatim</summary><ul class='ev'>{items}</ul></details>")
+        items = "".join(f"<li class='{'' if r['found'] else 'miss'}'><span class='mut'>p. {r['page']} · {E(', '.join(DIM.get(x, x) for x in r.get('informs') or []))}</span><br>{E(r['text'])}{'' if r['found'] else ' <span class=chip>not located on the page</span>'}</li>" for r in rows)
+        out.append(f"<details open><summary><b>{E(tid)}</b> {E(tasks.get(tid, {}).get('name', ''))} — {len(rows)} passages, {found} located verbatim, {sum(r.get('words', 0) for r in rows)} words</summary><ul class='ev'>{items}</ul></details>")
     return "".join(out)
+
+
+def discussion_claims_section():
+    subs = [a for a in d["atomic_claims"] if a.get("source") == "discussion"]
+    if not subs:
+        return "<p class='mut'>The abstract covers every unit; the discussion was not needed.</p>" if not d.get("uncovered_units") else f"<p class='mut'>Units the abstract does not cover: {E(', '.join(d['uncovered_units']))}. The discussion states no finding about them either.</p>"
+    concl = {x["id"]: x for x in d["conclusion_sentences"]}
+    cards = []
+    for a in subs:
+        u = units.get(a.get("unit_id") or "")
+        sent = concl.get(a["sentence_id"], {})
+        restate = "".join(f"<li><code>{E(r['id'])}</code> <span class='mut'>p. {r['page']}</span> {E(r['text'])}</li>" for r in a.get("intro", []) + a.get("conclusion", []))
+        chs = [chains[k] for k in chains if k == a["id"] or k.startswith(a["id"] + "/")]
+        cards.append(f"<div class='card'><div><span class='mut'>{E(a['sentence_id'])} p. {sent.get('page', '')}:</span> “{E(sent.get('text', ''))}”</div>"
+                     f"<div><b>{E(a['id'])}</b> {E(a['statement'])} <span class='mut'>→ {E(u['id'] + ' · ' + FT.get(u['category'], u['category']) + ' · task ' + u['task']) if u else 'no unit'} · {E(a['direction'])}</span> "
+                     + (f"<span class='chip num'>number: {E(a['number'])}</span>" if a.get("number") else "<span class='chip'>no number</span>") + "</div>"
+                     + (f"<details><summary>restated elsewhere ({len(a.get('intro', [])) + len(a.get('conclusion', []))})</summary><ul>{restate}</ul></details>" if restate else "")
+                     + "".join(chain_block(ch) for ch in chs) + "</div>")
+    return f"<p class='mut'>Units the abstract does not cover: {E(', '.join(d.get('uncovered_units') or []))}. The discussion's claims about them:</p>" + "".join(cards)
 
 
 png = base64.b64encode(TREE_PNG.read_bytes()).decode()
@@ -160,7 +180,7 @@ img{{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#f
 </style>
 <main>
 <h1>Headline estimate trial</h1>
-<p class="lede">{E(d['title'])} ({E(d['record_id'])}). The plan applied once: the units from the four-pass record, every sentence describing each task, the abstract's claims split per unit and matched to the introduction and the discussion, each claimed number traced to a printed cell or a formula over printed cells checked in code, then the rule applied per unit. Run {E(d['at'])} with {E(d['model'])}, about ${d['cost']:.2f}.</p>
+<p class="lede">{E(d['title'])} ({E(d['record_id'])}). The plan applied once: the units from the four-pass record, the passages a reader needs to judge each task, the abstract's claims split per unit and matched to the introduction and the discussion, the discussion's own claims for units the abstract leaves out, each claimed number traced to a printed cell or a formula over printed cells checked in code, then the rule applied per unit. Run {E(d['at'])} with {E(d['model'])}, about ${d['cost']:.2f}.</p>
 <div class="band"><b>{len(d['units'])} units</b> from {len(d['tasks'])} tasks, {len(d['outcomes'])} measures and {len(d['estimands'])} estimands · <b>{len(d['atomic_claims'])} atomic claims</b> from {sum(1 for s in d['abstract_sentences'] if s['kind'] == 'result')} abstract sentences, {n_num} with a number · <b>{len(d['chains'])} number chains</b>, {n_ver} verified in code · units with a headline claim: {sum(1 for x in d['decisions'] if x['claims'])} of {len(d['units'])}</div>
 
 <h2>1 · The tripartite graph</h2>
@@ -170,15 +190,18 @@ img{{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#f
 <h2>2 · The decision per unit</h2>
 <div class="wrap">{decisions_table()}</div>
 
-<h2>3 · The claims and their chains</h2>
+<h2>3 · The abstract's claims and their chains</h2>
 <p class="mut">Each abstract sentence, its atomic claims, where the introduction and the discussion restate them, and for every number the cell that prints it or the formula that reproduces it from printed cells.</p>
 {claims_section()}
 
-<h2>4 · Everything the paper says about each task</h2>
-<p class="mut">Layer 1's second call: every sentence describing what the task involved, verbatim, checked against the page. For the complexity judgement later.</p>
+<h2>4 · Claims from the discussion for units the abstract leaves out</h2>
+{discussion_claims_section()}
+
+<h2>5 · Everything a reader needs to judge each task</h2>
+<p class="mut">Layer 1's second call: the passages a reader needs to judge the task on the four complexity dimensions and to know what was done, each located in the text layer by its first and last words and cut from there verbatim; the dimensions it informs are tagged.</p>
 {evidence_section()}
 
-<h2>5 · The decision tree</h2>
+<h2>6 · The decision tree</h2>
 <img src="data:image/png;base64,{png}" alt="the main-estimate decision tree">
 <details><summary>TikZ source (standalone class; compiles with pdflatex)</summary><pre>{E(tex)}</pre></details>
 </main>

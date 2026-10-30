@@ -92,33 +92,64 @@ for e in es["estimands"]:
 unit_of_estimate = {x: u["id"] for u in units.values() for x in u["estimates"]}
 unit_by_id = {u["id"]: u for u in units.values()}
 
+# the paper's body in numbered chunks: runs of consecutive sentences on one page, about CHUNK_WORDS words each
+CHUNK_WORDS = 90
+PAGE_RE = re.compile(r"=== PAGE (\d+)")
+_page, _by_page = 0, {}
+for _l in body.splitlines():
+    _m = PAGE_RE.match(_l)
+    if _m:
+        _page = int(_m.group(1)); continue
+    _by_page.setdefault(_page, []).append(_l)
+_kept = without_running_lines(_by_page)
+chunks = []
+for _p in sorted(_kept):
+    buf, n = [], 0
+    for sent in split_sentences(page_text(_kept[_p])):
+        if len(sent) < 12:
+            continue
+        buf.append(sent); n += len(sent.split())
+        if n >= CHUNK_WORDS:
+            chunks.append({"id": f"P{len(chunks) + 1}", "page": _p, "text": " ".join(buf), "words": n}); buf, n = [], 0
+    if buf:
+        chunks.append({"id": f"P{len(chunks) + 1}", "page": _p, "text": " ".join(buf), "words": n})
+chunk_by_id = {ch["id"]: ch for ch in chunks}
 TASK_EVIDENCE_SCHEMA = {"type": "object", "properties": {"tasks": {"type": "array", "items": {"type": "object", "properties": {
-    "task_id": {"type": "string"}, "sentences": {"type": "array", "items": {"type": "object", "properties": {
-        "quote": {"type": "string"}, "page": {"type": "integer"}}, "required": ["quote", "page"]}}},
-    "required": ["task_id", "sentences"]}}}, "required": ["tasks"]}
-TASK_EVIDENCE_PROMPT = """# Everything the paper says about what each task involved
+    "task_id": {"type": "string"}, "passages": {"type": "array", "items": {"type": "object", "properties": {
+        "chunk_id": {"type": "string"},
+        "informs": {"type": "array", "items": {"type": "string", "enum": ["knowledge_education", "goal_path_specification", "interdependence", "resources_context", "what_was_done"]}}},
+        "required": ["chunk_id", "informs"]}}},
+    "required": ["task_id", "passages"]}}}, "required": ["tasks"]}
+RUBRIC = (ROOT / "labeling" / "complexity_rubric.md").read_text(encoding="utf-8")
+TASK_EVIDENCE_PROMPT = """# Everything a reader needs to judge each task
 
-You are given one paper's full text (each page starts with `=== PAGE n ===`) and the list of
-its tasks, with ids. For every task, return EVERY sentence of the paper that describes what
-the task involved: what participants had to produce or decide, the materials and instructions,
-the steps, the time allowed, the domain knowledge needed, who else was involved, how the work
-was judged, and any example the authors give. Include sentences from the methods, the
-results, the appendix and the discussion alike; leave out sentences that only report numbers.
-Each sentence verbatim (no paraphrase, no ellipsis, one sentence per entry, 8 to 80 words),
-with its page. Be exhaustive rather than selective: a later reader judges the complexity of
-the task from these sentences alone.
-"""
+You are given one paper's text in numbered chunks (P1, P2 …, each a run of consecutive
+sentences on one page) and the list of its tasks, with ids. For every task, pick EVERY chunk
+a reader needs in order to judge the task on the four complexity dimensions of the rubric
+below, and to know what was done: what participants had to produce or decide, the materials
+and instructions, the steps, the time allowed, the knowledge it took, who else was involved,
+how the work was judged, the examples the authors give. Chunks may come from the methods,
+the results, the appendix or the discussion. Be exhaustive rather than selective: a reader
+will judge the task from the chunks you pick and nothing else, so a chunk that adds any
+detail about the task belongs in; leave out chunks that only report numbers, the literature
+or the authors' interpretation. For each chunk say which dimensions it informs
+(`what_was_done` for the plain description).
 
-tev = call(f"task_evidence:{h8(TASK_EVIDENCE_PROMPT + body[:200])}", TASK_EVIDENCE_PROMPT,
-           f"Title: {title}\n\n# The tasks\n\n{tasks_arms_text(es)}\n\n# The paper\n\n{body}", TASK_EVIDENCE_SCHEMA, max_tokens=30000)
+""" + RUBRIC
+chunks_text = "\n\n".join(f"{ch['id']} (p. {ch['page']}): {ch['text']}" for ch in chunks)
+tev = call(f"task_chunks:{h8(TASK_EVIDENCE_PROMPT + chunks_text)}", TASK_EVIDENCE_PROMPT,
+           f"Title: {title}\n\n# The tasks\n\n{tasks_arms_text(es)}\n\n# The paper, in chunks\n\n{chunks_text}", TASK_EVIDENCE_SCHEMA, max_tokens=20000)
 task_evidence = {}
 for t in tev.get("tasks") or []:
-    rows = []
-    for s in t.get("sentences") or []:
-        chk = check_quote(s["quote"], s["page"], pages)
-        rows.append({"quote": s["quote"], "page": s["page"], "found": chk in FOUND, "check": chk})
+    rows, seen = [], set()
+    for ps in sorted(t.get("passages") or [], key=lambda x: int(re.sub(r"\D", "", x["chunk_id"]) or 0)):
+        ch = chunk_by_id.get(ps["chunk_id"])
+        if not ch or ch["id"] in seen:
+            continue
+        seen.add(ch["id"])
+        rows.append({"chunk": ch["id"], "page": ch["page"], "text": ch["text"], "found": True, "informs": ps.get("informs") or [], "words": ch["words"]})
     task_evidence[t["task_id"]] = rows
-print(f"task evidence: " + ", ".join(f"{k}: {sum(r['found'] for r in v)}/{len(v)} sentences found" for k, v in task_evidence.items()), flush=True)
+print(f"body in {len(chunks)} chunks; task evidence: " + ", ".join(f"{k}: {len(v)} chunks, {sum(r['words'] for r in v)} words" for k, v in task_evidence.items()), flush=True)
 
 # ------------------------------------------------------------------ layer 3b: atomic claims, the conclusion, the numbers
 c = cut(RID, pool_e.get("abstract") or "")
@@ -173,10 +204,40 @@ user2 = (f"Title: {title}\n\n# The abstract's result sentences\n\n" + "\n".join(
          + "\n\n# The discussion / conclusion\n\n" + "\n".join(f"{s['id']} (p. {s['page']}): {s['text']}" for s in concl))
 atomic = call(f"atomic:{h8(ATOMIC_PROMPT + user2)}", ATOMIC_PROMPT, user2, ATOMIC_SCHEMA)["claims"]
 for a in atomic:
+    a["source"] = "abstract"
+covered = {a.get("unit_id") for a in atomic}
+uncovered = [u for u in units.values() if u["id"] not in covered]
+DISC_PROMPT = """# Claims in the discussion or conclusion about units the abstract does not cover
+
+You are given the numbered sentences of one paper's discussion or conclusion, the units of
+the paper's record the abstract says nothing about (outcome category x task, with the measures
+under each), and the numbered sentences of the introduction. For each of these units, find the
+sentences of the discussion or conclusion that state a finding about it, and give one atomic
+claim per finding: `sentence_id` the discussion sentence, `statement` the finding in the
+authors' words, `unit_id`, `number` as printed when the sentence gives one for this unit (else
+null), `direction` (`better`, `worse`, `null_effect`, `mixed`, `unclear`), the subgroup or
+horizon if any, `intro_ids` the introduction sentences that state the same finding, and
+`conclusion_ids` the other discussion sentences that repeat it. Ids d1, d2 … A unit no sentence
+speaks about gets no claim.
+"""
+disc_claims = []
+if uncovered and concl:
+    utext = "\n".join(
+        f"- {u['id']}: task {u['task']} ({tasks[u['task']]['name']}), {FT_LABEL.get(u['category'], u['category'])}; measures: "
+        + "; ".join(f"{o} {outs[o]['measure']}" for o in u["outcomes"]) for u in uncovered)
+    userd = (f"Title: {title}\n\n# The discussion / conclusion\n\n" + "\n".join(f"{s['id']} (p. {s['page']}): {s['text']}" for s in concl)
+             + f"\n\n# The units the abstract does not cover\n\n{utext}\n\n# The introduction\n\n" + "\n".join(f"{s['id']} (p. {s['page']}): {s['text']}" for s in c["intro_sentences"]))
+    disc_claims = call(f"disc:{h8(DISC_PROMPT + userd)}", DISC_PROMPT, userd, ATOMIC_SCHEMA)["claims"]
+    for a in disc_claims:
+        a["source"] = "discussion"
+        a["id"] = a["id"] if a["id"].startswith("d") else "d" + a["id"].lstrip("cC")
+    disc_claims = [a for a in disc_claims if a.get("unit_id") in {u["id"] for u in uncovered}]
+    atomic = atomic + disc_claims
+for a in atomic:
     a["intro"] = [intro[i] for i in a.get("intro_ids") or [] if i in intro]
     a["conclusion"] = [next(d for d in concl if d["id"] == i) for i in a.get("conclusion_ids") or [] if any(d["id"] == i for d in concl)]
     a["numbers_in_restatements"] = sorted({tok for s in a["intro"] + a["conclusion"] for tok, v, d in numbers_in(s["text"])})
-print(f"atomic claims: {len(atomic)} from {len(abstract_results)} sentences; with a number {sum(1 for a in atomic if a['number'])}; "
+print(f"atomic claims: {len(atomic) - len(disc_claims)} from {len(abstract_results)} abstract sentences, {len(disc_claims)} more from the discussion for {len(uncovered)} uncovered units; with a number {sum(1 for a in atomic if a['number'])}; "
       f"restated in the introduction {sum(1 for a in atomic if a['intro'])}, in the conclusion {sum(1 for a in atomic if a['conclusion'])}", flush=True)
 
 # ------------------------------------------------------------------ the number behind each claim: printed, or a formula over printed cells
@@ -223,7 +284,7 @@ for a in atomic:
     if not a.get("unit_id") or a["unit_id"] not in unit_by_id:
         continue
     if a.get("number"):
-        numeric_claims.append({"claim_id": a["id"], "number": a["number"], "unit_id": a["unit_id"], "from": "abstract", "statement": a["statement"]})
+        numeric_claims.append({"claim_id": a["id"], "number": a["number"], "unit_id": a["unit_id"], "from": a.get("source", "abstract"), "statement": a["statement"]})
     else:
         for s in a["intro"] + a["conclusion"]:
             for tok, v, d in numbers_in(s["text"]):
@@ -309,7 +370,11 @@ print(f"chains: {len(chains)}; printed {sum(1 for ch in chains if ch.get('printe
 # ------------------------------------------------------------------ the rule, per unit
 decisions = []
 for u in units.values():
-    cs = [a for a in atomic if a.get("unit_id") == u["id"]]
+    cs = [a for a in atomic if a.get("unit_id") == u["id"] and a.get("source") == "abstract"]
+    prefix = ""
+    if not cs:
+        cs = [a for a in atomic if a.get("unit_id") == u["id"] and a.get("source") == "discussion"]
+        prefix = "no abstract claim → the discussion's: " if cs else ""
     numeric = [a for a in cs if a.get("number")]
     chs = [ch for ch in chains if ch.get("unit_id") == u["id"]]
     mains = [x for x in u["estimates"] if ests[x].get("role") == "main"]
@@ -328,7 +393,7 @@ for u in units.values():
         return bool(re.search(r"\b(appendix|[A-Z]\d|supplement)", ex, re.I))
 
     if not cs:
-        d["branch"], d["main"], d["note"] = "no claim → results lead", mains, "no headline claim in the abstract; the specification the results section leads with"
+        d["branch"], d["main"], d["note"] = "no claim in the abstract or the discussion → results lead", mains, "no headline claim anywhere; the specification the results section leads with"
     elif len(cs) == 1:
         a = cs[0]
         if a.get("number"):
@@ -367,6 +432,8 @@ for u in units.values():
                 ch = pick(sub); d["branch"], d["main"], d["chain"] = "several claims, none numeric → one number in the restatements", ch["estimate_ids"], ch["claim_id"]
             else:
                 d["branch"], d["main"], d["note"] = "several claims, none numeric → " + ("no" if not nums else "several") + " numbers → results lead", mains, ", ".join(sorted(nums))
+    if prefix and d["branch"]:
+        d["branch"] = prefix + d["branch"]
     agg = [o for o in u["outcomes"] if re.search(r"composite|averag|sum of|aggregat|index|combined", (outs[o].get("how_measured") or "") + " " + (outs[o].get("measure") or ""), re.I)]
     if agg:
         d["aggregate"] = [f"{o}: {outs[o]['measure']} — {outs[o]['how_measured']}" for o in agg]
@@ -377,7 +444,7 @@ out = {"record_id": RID, "title": title, "at": time.strftime("%Y-%m-%d %H:%M"), 
        "usage": dict(usage_total), "cost": cost(usage_total["input_tokens"], usage_total["output_tokens"] + usage_total["thinking_tokens"], MODEL),
        "tasks": es["tasks"], "arms": es["arms"], "outcomes": es["outcomes"], "estimands": es["estimands"], "estimates": em["estimates"],
        "units": list(units.values()), "task_evidence": task_evidence,
-       "abstract": cl["abstract"], "abstract_sentences": cl["sentences"], "atomic_claims": atomic, "conclusion_sentences": concl,
+       "abstract": cl["abstract"], "abstract_sentences": cl["sentences"], "atomic_claims": atomic, "conclusion_sentences": concl, "uncovered_units": [u["id"] for u in uncovered],
        "numeric_claims": numeric_claims, "chains": chains, "decisions": decisions}
 OUTFILE.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
 print(f"${out['cost']:.2f} -> {OUTFILE}")
