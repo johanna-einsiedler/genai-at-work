@@ -98,6 +98,9 @@ def read_exports(folder):
             continue
         if "papers" not in d:
             continue
+        if re.search(r"adjudication", f"{d.get('title') or ''} {f.name}", re.I):
+            print(f"   {f.name}: an adjudication dataset, not a coder's labels; skipped", file=sys.stderr)
+            continue
         m = re.search(r"coder\s*([123])", f"{d.get('title') or ''} {f.name}", re.I)
         if m:
             coder = f"coder{m.group(1)}"

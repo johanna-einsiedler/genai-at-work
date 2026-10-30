@@ -68,7 +68,8 @@ PAPERS = OUT / "papers"
 MANIFEST_IN = FULL / "metalens" / "calibration" / "seed_manifest.json"
 MANIFEST_OUT = OUT / "seed_manifest.json"
 CSV_OUT = FULL / "calibration_adjudication.csv"
-DATASET = "calibration adjudication coder1"
+VERSION = 2                 # bumped with every change of the preset: the seeding script reuses a preset and a dataset by title
+DATASET = f"calibration adjudication v{VERSION} coder1"
 LABEL = {c: SHORT[c] for c in CRITS}
 MAX_SIMILAR = 25
 
@@ -78,9 +79,9 @@ MAX_SIMILAR = 25
 def build_preset():
     """The full-text review preset with the check under each criterion and the coders below."""
     spec = json.loads(PRESET_IN.read_text(encoding="utf-8"))
-    spec["id"], spec["version"] = PRESET_ID, 1
+    spec["id"], spec["version"] = PRESET_ID, VERSION
     spec["meta"].update({
-        "title": "GenAI at work — Work experiments full-text adjudication",
+        "title": f"GenAI at work — Work experiments full-text adjudication v{VERSION}",
         "tagline": "Settle the calibration papers that need a look: the coders' labels, possible rule violations and inconsistencies under every criterion, the passages in the PDF.",
         "description": "Adjudication of the full-text calibration (Work experiments) of the systematic review of generative AI at work: the papers "
                        "where two coders disagree, a coder labelled a similar paper the other way, or a label may break an agreed rule. "
