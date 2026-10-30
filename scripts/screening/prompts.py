@@ -132,8 +132,9 @@ def prompt_tiers(version):
     return list(TIERS)
 
 
-def load_prompt(version):
-    """{"version", "text", "fixed", "guidance", "output", "tiers"}; raises if fixed != criteria.md."""
+def load_prompt(version, check=True):
+    """{"version", "text", "fixed", "guidance", "output", "tiers"}; raises if fixed != criteria.md
+    (check=False reads a version as it was applied, for the record, whatever the criteria say now)."""
     p = PROMPTS / f"{version}.md"
     if not p.exists():
         raise SystemExit(f"no prompt version {version!r} under {PROMPTS}")
@@ -142,7 +143,7 @@ def load_prompt(version):
     if set(blocks) != {"fixed", "guidance", "output"}:
         raise SystemExit(f"{p.name}: expected fixed, guidance and output blocks")
     tiers = prompt_tiers(version)
-    if blocks["fixed"].strip() != fixed_text(tiers).strip():
+    if check and blocks["fixed"].strip() != fixed_text(tiers).strip():
         raise SystemExit(f"{p.name}: its fixed block differs from criteria.md — the criteria "
                          "changed after this prompt was written; start a new version")
     return {"version": version, "text": text, "tiers": tiers, **blocks}

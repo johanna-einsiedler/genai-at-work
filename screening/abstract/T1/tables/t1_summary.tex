@@ -1,5 +1,5 @@
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{10.5cm}rl@{}}
-\caption{The Work experiments abstract screener (prompt t1v0, Gemini 3.1 Pro, 5 runs per abstract, unanimity aggregation) in numbers. A record is kept for full text screening when every criterion is true or some are unclear, and excluded when a criterion is false. The first round's labels are the adjudicated labels of two coders per record; per criterion, agreement and Cohen's $\kappa$ are over the cells the coders assessed. The follow-up records are a random sample of the screener's exclusions and, mixed in unmarked, screener keeps whose full text the model later scored highest. Elusion is the share of the exclusions read that were found relevant; missed records and recall apply it to all exclusions against the relevant records expected among the kept (30 of 40 labelled keeps, applied to the pool). Intervals are 95\% Wilson; the last column is the one-sided 95\% Clopper-Pearson bound (an upper bound on elusion and misses, a lower bound on recall).}\label{tab:t1_summary}\\
+\caption{The Work experiments abstract screener (prompt t1v0, Gemini 3.1 Pro, 5 runs per abstract, unanimity aggregation) in numbers. A record is kept for full text screening when every criterion is true or some are unclear, and excluded when a criterion is false. The first round's labels are the adjudicated labels of two coders per record; per criterion, agreement and Cohen's $\kappa$ are over the cells the coders assessed. The follow-up records are a random sample of the screener's exclusions and, mixed in unmarked, screener keeps whose full text the model later scored highest. A relevant record is one that meets the criteria when read in full (the coders' includes, and their unclear records that pass at full text). Elusion is the share of the exclusions read that were found relevant; missed records and recall apply it to all exclusions against the relevant records expected among the kept (30 of 40 labelled keeps, applied to the pool). Intervals are 95\% Wilson; the last column is the one-sided 95\% Clopper-Pearson bound (an upper bound on elusion and misses, a lower bound on recall).}\label{tab:t1_summary}\\
 \toprule
  & records & share \\
 \midrule
@@ -21,8 +21,7 @@
 \quad agreement with the coders on \emph{a work outcome} (n = 148 cells) & 0.87 & [0.81, 0.92] \\
 \quad agreement with the coders on \emph{measured per person, team or firm} (n = 73 cells) & 0.79 & [0.69, 0.87] \\
 \quad agreement with the coders on \emph{experimental or quasi-experimental design} (n = 84 cells) & 0.83 & [0.74, 0.90] \\
-\quad recall: coder-kept records the screener keeps (n = 34) & 0.88 & [0.73, 0.95] \\
-\quad recall for the kept records that meet the criteria when read in full (n = 25) & 0.92 & [0.75, 0.98] \\
+\quad recall: records that meet the criteria when read in full that the screener keeps (n = 25) & 0.92 & [0.75, 0.98] \\
 \quad specificity: coder-excluded records the screener excludes (n = 164) & 0.94 & [0.89, 0.97] \\
 \quad precision: screener keeps the coders also kept (n = 40) & 0.75 & [0.60, 0.86] \\
 \quad criterion cells answered identically in all five runs (n = 792) & 0.90 & \\
@@ -32,8 +31,8 @@
 \quad labels changed in the consistency review & 0.10 & [0.06, 0.15] \\
 \multicolumn{3}{@{}l}{\emph{Recall of the stage (506 relevant expected among the kept, 2,730 exclusions)}} \\
 \quad elusion: relevant among the exclusions read, audit alone (n = 150) & 0.000 & [0.000, 0.025] \\
-\quad elusion, pooled with the labelled sample's exclusions (n = 308) & 0.013 & [0.005, 0.033] \\
+\quad elusion, pooled with the labelled sample's exclusions (n = 308) & 0.006 & [0.002, 0.023] \\
 \quad recall, audit alone & 1.00 & [0.88, 1.00] \\
-\quad recall, pooled with the labelled sample's exclusions & 0.93 & [0.85, 0.97] \\
+\quad recall, pooled with the labelled sample's exclusions & 0.97 & [0.89, 0.99] \\
 \bottomrule
 \end{longtable}

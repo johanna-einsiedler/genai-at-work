@@ -1,0 +1,24 @@
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{7.2cm}rrrr@{}}
+\caption{The Labour market effects screener (prompt t3v1, Gemini 3.1 Pro, 5 runs per abstract, unanimity aggregation) against the reference labels of the two labelling rounds (97 records of batch 1 and 100 records of batch 2, each labelled by two coders). Per criterion: agreement and Cohen's $\kappa$ over the cells the coders assessed (coders stop at the first false), and the number of reference \emph{true} cells the screener answered \emph{false} (a lost paper if it decides the record). Decision level: a record is kept for full text screening (all criteria true, or some unclear) or excluded (a criterion false). Recall is taken over the records that meet the criteria when read in full: the coders' includes, and their unclear records that pass at full text (24 unclear records the screener kept are not yet read and are left out). Ranges in brackets are 95\% Wilson intervals, and $n$ is the number of records each share is taken over.}\label{tab:t3_test}\\
+\toprule
+ & n & agreement & $\kappa$ & true $\to$ false \\
+\midrule
+\endfirsthead
+\toprule
+ & n & agreement & $\kappa$ & true $\to$ false \\
+\midrule
+\endhead
+\multicolumn{5}{@{}l}{\emph{Per criterion (cells the coders assessed)}} \\
+\quad AI as the treatment or exposure & 97 & 0.66 & 0.45 & 0/30 \\
+\quad A labour-market outcome & 123 & 0.71 & 0.48 & 3/26 \\
+\quad Quantitative evidence from data & 117 & 0.69 & 0.40 & 0/21 \\
+\quad Mapped to work units & 54 & 0.63 & 0.38 & 0/24 \\
+\multicolumn{5}{@{}l}{\emph{Decision level: keep for full text or exclude}} \\
+\quad same keep-or-exclude decision as the coders & 197 & 0.81 & & \\
+\quad records that meet the criteria when read in full that the screener excludes & 16 & & & 0 \\
+\quad recall: share of the records that meet the criteria when read in full that the screener keeps & 16 & 1.00 [0.81, 1.00] & & \\
+\quad specificity: share of the records the coders excluded that the screener excludes & 157 & 0.87 [0.81, 0.92] & & \\
+\multicolumn{5}{@{}l}{\emph{Stability across the 5 runs}} \\
+\quad criterion cells answered identically in all runs & & 0.82 & & \\
+\bottomrule
+\end{longtable}

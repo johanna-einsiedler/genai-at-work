@@ -157,7 +157,27 @@ def per_criterion_rows(records, human, model):
     return rows
 
 
-def initial_table(batch1, dec, summary):
+def meets_criteria(ref, dec, resolutions):
+    """The labelled records that meet the criteria, the recall's denominator: coder includes (every
+    criterion true) count as meeting without a full-text read; coder-unclear kept records only when
+    read in full and found to meet (fulltext_resolutions.csv); coder-unclear kept records with no
+    resolution are left out. `lost` are the meeting records the screener excludes."""
+    res = {r["record_id"]: r["meets_criteria"] for r in resolutions}
+    meets, unresolved, not_meeting = [], [], []
+    for rid in ref:
+        if not labelled(ref[rid]) or rid not in dec or verdict(ref[rid]) == "exclude":
+            continue
+        if verdict(ref[rid]) == "include" or res.get(rid) == "yes":
+            meets.append(rid)
+        elif rid not in res:
+            unresolved.append(rid)
+        else:
+            not_meeting.append(rid)
+    return {"meets": meets, "unresolved": unresolved, "not_meeting": not_meeting,
+            "lost": [r for r in meets if dec[r]["verdict"] == "exclude"]}
+
+
+def initial_table(batch1, dec, resolutions, summary):
     ref = {r["record_id"]: {c: r[f"ref_{c}"] for c in C} for r in batch1}
     ids = [rid for rid in ref if labelled(ref[rid]) and rid in dec]
     body = ["\\multicolumn{5}{@{}l}{\\emph{Per criterion (cells the coders assessed)}} \\\\"]
@@ -168,30 +188,34 @@ def initial_table(batch1, dec, summary):
     kept_m = {rid: dec[rid]["verdict"] != "exclude" for rid in ids}
     same = sum(kept_h[r] == kept_m[r] for r in ids)
     n_kept = sum(kept_h.values())
-    lost = [r for r in ids if kept_h[r] and not kept_m[r]]
+    m = meets_criteria(ref, dec, resolutions)
+    n_meets, lost = len(m["meets"]), m["lost"]
     n_excl = len(ids) - n_kept
     tn = sum(1 for r in ids if not kept_h[r] and not kept_m[r])
     una = sum(dec[r]["unanimous_cells"] for r in ids) / (4 * len(ids))
     body += ["\\multicolumn{5}{@{}l}{\\emph{Decision level: keep for full text or exclude}} \\\\",
              f"\\quad same keep-or-exclude decision as the coders & {len(ids)} & {same / len(ids):.2f} & & \\\\",
-             f"\\quad records the coders kept that the screener excludes & {n_kept} & & & {len(lost)} \\\\",
-             f"\\quad recall: share of the records the coders kept that the screener keeps & {n_kept} & {ci(n_kept - len(lost), n_kept)} & & \\\\",
+             f"\\quad records that meet the criteria when read in full that the screener excludes & {n_meets} & & & {len(lost)} \\\\",
+             f"\\quad recall: share of the records that meet the criteria when read in full that the screener keeps & {n_meets} & {ci(n_meets - len(lost), n_meets)} & & \\\\",
              f"\\quad specificity: share of the records the coders excluded that the screener excludes & {n_excl} & {ci(tn, n_excl)} & & \\\\",
              "\\multicolumn{5}{@{}l}{\\emph{Stability across the 5 runs}} \\\\",
              f"\\quad criterion cells answered identically in all runs & & {una:.2f} & & \\\\"]
     summary.update({"n_labelled": len(ids), "n_coder_kept": n_kept, "lost": lost, "n_coder_excluded": n_excl, "criteria": crit_rows,
+                    "meets": (n_meets - len(lost), n_meets), "unresolved": m["unresolved"], "not_meeting": m["not_meeting"],
                     "screener_kept_labelled": sum(kept_m.values()),
                     "ppv": (sum(kept_h[r] and kept_m[r] for r in ids), sum(kept_m.values())),
                     "labelled_excluded_by_screener": sum(1 for r in ids if not kept_m[r]),
-                    "labelled_excluded_coder_kept": len(lost), "same": same / len(ids), "unanimous": una,
-                    "recall_ci": wilson(n_kept - len(lost), n_kept), "spec_ci": wilson(tn, n_excl)})
+                    "labelled_excluded_relevant": len(lost), "same": same / len(ids), "unanimous": una,
+                    "recall_ci": wilson(n_meets - len(lost), n_meets), "spec_ci": wilson(tn, n_excl)})
     cap = ("The Work experiments screener (prompt t1v0, Gemini 3.1 Pro, 5 runs per abstract, unanimity aggregation) "
            f"against the adjudicated labels of the first labelling round ({len(ids)} records labelled by two coders "
            "each). Per criterion: agreement and Cohen's $\\kappa$ over the cells the coders assessed (coders stop at "
            "the first false), and the number of reference \\emph{true} cells the screener answered \\emph{false} "
            "(a lost paper if it decides the record). Decision level: a record is kept for full text screening (all "
-           "criteria true, or some unclear) or excluded (a criterion false); ranges in brackets are 95\\% Wilson "
-           "intervals, and $n$ is the number of records each share is taken over.")
+           "criteria true, or some unclear) or excluded (a criterion false). Recall is taken over the records that "
+           "meet the criteria when read in full: the coders' includes, and their unclear records that pass at full "
+           f"text ({len(m['unresolved'])} unclear records the screener kept are not yet read and are left out). "
+           "Ranges in brackets are 95\\% Wilson intervals, and $n$ is the number of records each share is taken over.")
     return longtable("@{}>{\\raggedright\\arraybackslash}p{7.2cm}rrrr@{}", cap, "tab:t1_test",
                      " & n & agreement & $\\kappa$ & true $\\to$ false", body)
 
@@ -237,24 +261,11 @@ def recall_table(batch1, audit, dec, resolutions, summary):
     n_excl_pool = n_pool - n_kept_pool
     ppv_k, ppv_n = summary["ppv"]
     found = ppv_k / ppv_n * n_kept_pool
-    # labelled sample
-    n_kept, lost = summary["n_coder_kept"], len(summary["lost"])
-    # meets-criteria recall: coder includes (all true) count as meeting; unclear coder-kept records
-    # count only if read in full; unresolved ones are left out
-    ref = {r["record_id"]: {c: r[f"ref_{c}"] for c in C} for r in batch1}
-    res = {r["record_id"]: r["meets_criteria"] for r in resolutions}
-    meets, unresolved = [], []
-    for rid in ref:
-        if not labelled(ref[rid]) or rid not in dec or verdict(ref[rid]) == "exclude":
-            continue
-        if verdict(ref[rid]) == "include" or res.get(rid) == "yes":
-            meets.append(rid)
-        elif rid not in res:
-            unresolved.append(rid)
-    meets_kept = sum(dec[r]["verdict"] != "exclude" for r in meets)
-    # audit
+    # labelled sample: recall over the records that meet the criteria when read in full (initial_table)
+    meets_kept, n_meets = summary["meets"]
+    # audit; the labelled sample's exclusions count a relevant record the same way, read in full
     a_n, a_k = summary["audit_n"], len(summary["audit_kept_after"])
-    l_n, l_k = summary["labelled_excluded_by_screener"], summary["labelled_excluded_coder_kept"]
+    l_n, l_k = summary["labelled_excluded_by_screener"], summary["labelled_excluded_relevant"]
     rows = []
     for label, k, n in (("audit of the exclusions", a_k, a_n),
                         ("audit and the labelled sample's exclusions, pooled", a_k + l_k, a_n + l_n)):
@@ -264,8 +275,7 @@ def recall_table(batch1, audit, dec, resolutions, summary):
                      found / (found + p * n_excl_pool), found / (found + hi * n_excl_pool),
                      found / (found + lo * n_excl_pool), found / (found + up * n_excl_pool)))
     body = ["\\multicolumn{4}{@{}l}{\\emph{Labelled sample (first round)}} \\\\",
-            f"\\quad records the coders kept that the screener keeps & {n_kept - lost}/{n_kept} & {ci(n_kept - lost, n_kept)} & \\\\",
-            f"\\quad of the kept records that meet the criteria when read in full & {meets_kept}/{len(meets)} & {ci(meets_kept, len(meets))} & \\\\",
+            f"\\quad records that meet the criteria when read in full that the screener keeps & {meets_kept}/{n_meets} & {ci(meets_kept, n_meets)} & \\\\",
             "\\multicolumn{4}{@{}l}{\\emph{Elusion: relevant records among the exclusions read}} \\\\"]
     for label, k, n, p, lo, hi, up, m, mlo, mhi, mup, r, rlo, rhi, rup in rows:
         body.append(f"\\quad {label} & {k}/{n} & {p:.3f} [{lo:.3f}, {hi:.3f}] & {up:.3f} \\\\")
@@ -274,10 +284,12 @@ def recall_table(batch1, audit, dec, resolutions, summary):
     for label, k, n, p, lo, hi, up, m, mlo, mhi, mup, r, rlo, rhi, rup in rows:
         body.append(f"\\quad missed records, {label} & {m:.0f} & [{mlo:.0f}, {mhi:.0f}] & {mup:.0f} \\\\")
         body.append(f"\\quad recall, {label} & {r:.2f} & [{rlo:.2f}, {rhi:.2f}] & {rup:.2f} \\\\")
-    summary.update({"found": found, "meets": (meets_kept, len(meets)), "unresolved": unresolved, "recall_rows": rows})
-    cap = ("Recall of the abstract stage for Work experiments. The labelled sample gives recall directly; the "
-           "elusion rows estimate the relevant records left among the exclusions from the exclusions read "
-           "(the audit alone, and pooled with the screener's exclusions in the labelled sample, which are a random "
+    summary.update({"found": found, "recall_rows": rows})
+    cap = ("Recall of the abstract stage for Work experiments. A relevant record is one that meets the criteria "
+           "when read in full: the coders' includes, and their unclear records that pass at full text (unclear "
+           f"records not yet read are left out: {len(summary['unresolved'])}). The labelled sample gives recall "
+           "directly; the elusion rows estimate the relevant records left among the exclusions from the exclusions "
+           "read (the audit alone, and pooled with the screener's exclusions in the labelled sample, which are a random "
            "sample of exclusions too). Ranges in brackets are 95\\% Wilson intervals; the last column is the "
            "one-sided 95\\% Clopper-Pearson bound (an upper bound on the elusion and on the misses, a lower bound on "
            "recall). The number of relevant records among the kept is the share of labelled keeps the coders also "
@@ -317,8 +329,7 @@ def summary_table(s):
             *[f"\\quad agreement with the coders on \\emph{{{esc(name if len(name) > 1 and name[1].isupper() else name[0].lower() + name[1:])}}} (n = {n} cells) & {agree:.2f} & "
               f"[{wilson(round(agree * n), n)[1]:.2f}, {wilson(round(agree * n), n)[2]:.2f}] \\\\"
               for name, n, agree, k, lost, ref_true in cr],
-            f"\\quad recall: coder-kept records the screener keeps (n = {s['n_coder_kept']}) & {s['recall_ci'][0]:.2f} & [{s['recall_ci'][1]:.2f}, {s['recall_ci'][2]:.2f}] \\\\",
-            f"\\quad recall for the kept records that meet the criteria when read in full (n = {s['meets'][1]}) & {meets_v} & {meets_i} \\\\",
+            f"\\quad recall: records that meet the criteria when read in full that the screener keeps (n = {s['meets'][1]}) & {meets_v} & {meets_i} \\\\",
             f"\\quad specificity: coder-excluded records the screener excludes (n = {s['n_coder_excluded']}) & {s['spec_ci'][0]:.2f} & [{s['spec_ci'][1]:.2f}, {s['spec_ci'][2]:.2f}] \\\\",
             f"\\quad precision: screener keeps the coders also kept (n = {ppv_n}) & {ppv_v} & {ppv_i} \\\\",
             f"\\quad criterion cells answered identically in all five runs (n = {n_cells}) & {s['unanimous']:.2f} & \\\\",
@@ -336,7 +347,9 @@ def summary_table(s):
            "are unclear, and excluded when a criterion is false. The first round's labels are the adjudicated "
            "labels of two coders per record; per criterion, agreement and Cohen's $\\kappa$ are over the cells the "
            "coders assessed. The follow-up records are a random sample of the screener's exclusions and, mixed in "
-           "unmarked, screener keeps whose full text the model later scored highest. Elusion is the share of the "
+           "unmarked, screener keeps whose full text the model later scored highest. A relevant record is one that "
+           "meets the criteria when read in full (the coders' includes, and their unclear records that pass at full "
+           "text). Elusion is the share of the "
            "exclusions read that were found relevant; missed records and recall apply it to all exclusions against "
            f"the relevant records expected among the kept ({ppv_k} of {ppv_n} labelled keeps, applied to the pool). "
            "Intervals are 95\\% Wilson; the last column is the one-sided 95\\% Clopper-Pearson bound (an upper "
@@ -357,12 +370,12 @@ def appendix(tables):
 def summary_md(s):
     ppv_k, ppv_n = s["ppv"]
     lines = ["# Work experiments abstract screening: summary", "",
-             f"- labelled records (first round): {s['n_labelled']}; coders kept {s['n_coder_kept']}, screener lost {len(s['lost'])} "
-             f"({' '.join(s['lost'])}); recall {s['recall_ci'][0]:.3f} [{s['recall_ci'][1]:.3f}, {s['recall_ci'][2]:.3f}]; "
+             f"- labelled records (first round): {s['n_labelled']}; coders kept {s['n_coder_kept']}; records that meet the criteria "
+             f"when read in full {s['meets'][1]} (coder-unclear records read and not meeting: {len(s['not_meeting'])}; unresolved, left out: "
+             f"{len(s['unresolved'])} {' '.join(s['unresolved'])}); screener lost {len(s['lost'])} ({' '.join(s['lost'])}); "
+             f"recall {s['recall_ci'][0]:.3f} [{s['recall_ci'][1]:.3f}, {s['recall_ci'][2]:.3f}]; "
              f"specificity {s['spec_ci'][0]:.3f} [{s['spec_ci'][1]:.3f}, {s['spec_ci'][2]:.3f}]; same decision {s['same']:.3f}; "
              f"unanimous cells {s['unanimous']:.3f}",
-             f"- of the coder-kept records that meet the criteria at full text: screener keeps {s['meets'][0]}/{s['meets'][1]} "
-             f"(unresolved unclear records left out: {len(s['unresolved'])})",
              f"- precision of the screener's keeps on the labelled sample: {ppv_k}/{ppv_n}; pool kept {s['n_kept_pool']} of "
              f"{s['n_pool']} -> {s['found']:.0f} relevant expected among the kept",
              f"- follow-up: {s['audit_n']} exclusions read, kept from the abstract {len(s['audit_kept'])} "
@@ -397,7 +410,7 @@ def main() -> int:
     summary = {"n_pool": len(in_pool), "n_kept_pool": sum(1 for r in rows if r["in_pool"] and r["verdict"] != "exclude"),
                "n_include_pool": sum(1 for r in rows if r["in_pool"] and r["verdict"] == "include"),
                "n_fulltext_pool": sum(1 for r in rows if r["in_pool"] and r["verdict"] == "full_text")}
-    t_initial = initial_table(batch1, dec, summary)
+    t_initial = initial_table(batch1, dec, resolutions, summary)
     t_follow = followup_table(audit, dec, summary)
     t_recall = recall_table(batch1, audit, dec, resolutions, summary)
     TABLES.mkdir(exist_ok=True)

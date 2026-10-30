@@ -404,6 +404,10 @@ def appendix(blocks):
     if stats.exists():                       # written by screening/abstract/T1/compare.py
         out.append("%==========================================================================\n"
                    + stats.read_text())
+    stats3 = ABSTRACT_T1.parent / "T3" / "tables" / "appendix_t3_screening.tex"
+    if stats3.exists():                      # written by screening/abstract/T3/compare.py once the pool is screened
+        out.append("%==========================================================================\n"
+                   + stats3.read_text())
     ext = LABELING / "tables" / "appendix_extraction.tex"
     if ext.exists():                         # written by labeling/compare.py
         out.append("%==========================================================================\n"
@@ -430,7 +434,7 @@ def prompt_appendix(version="t1v0"):
     sys.path.insert(0, str(ROOT))
     from scripts.screening.llm_screen import INSTRUCTION, request_hash, schema_for, user_message
     from scripts.screening.prompts import load_prompt
-    p = load_prompt(version)
+    p = load_prompt(version, check=False)      # the prompt as applied, whatever the criteria say today
     schema = schema_for(p.get("tiers"))
     msg = user_message({"title": "<title>", "abstract": "<abstract>"})
     return ("%==========================================================================\n"
