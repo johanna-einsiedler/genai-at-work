@@ -392,8 +392,25 @@ def quote_issues(quotes):
             for q in quotes if q["check"] not in FOUND_ALL]
 
 
+def measure_kinds(rec):
+    """A performance outcome's finding type follows from its measure kind; a kind on an outcome of
+    another class is spurious."""
+    issues = []
+    for ti, t in enumerate(rec.get("tasks") or []):
+        for ri, r in enumerate(t.get("results") or []):
+            kind, cls, ft = value_of(r.get("measure_kind")), value_of(r.get("outcome_class")), value_of(r.get("finding_type"))
+            at = f"tasks[{ti}].results[{ri}]"
+            if kind and cls != "performance":
+                issues.append({"path": f"{at}.measure_kind", "code": "kind_off_performance", "severity": "warn",
+                               "message": f"measure_kind {kind!r} on a {cls} outcome"})
+            elif kind in T.KIND_FINDING and ft != T.KIND_FINDING[kind]:
+                issues.append({"path": f"{at}.finding_type", "code": "kind_finding_mismatch", "severity": "warn",
+                               "message": f"finding_type {ft!r} does not follow from measure_kind {kind!r} ({T.KIND_FINDING[kind]})"})
+    return issues
+
+
 def run_all(rec, quotes, pages=None):
-    return quote_issues(quotes) + numbers_in_quotes(rec, pages) + structure(rec) + categories(rec) + confidence(rec)
+    return quote_issues(quotes) + numbers_in_quotes(rec, pages) + structure(rec) + categories(rec) + measure_kinds(rec) + confidence(rec)
 
 
 def review_reasons(issues):

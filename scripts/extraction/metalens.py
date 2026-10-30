@@ -56,7 +56,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 16         # bumped with every change of the taxonomy schema or the preset
+PRESET_VERSION = 17         # bumped with every change of the taxonomy schema or the preset
 
 
 def _field(v):

@@ -72,7 +72,7 @@ SHEET = {
     "finding type labels": ("finding_type", {"productivity_effect time": "productivity_time",
                                              "productivity_effect volume": "productivity_volume",
                                              "productivity_effect quality": "productivity_quality"},
-                            ("labor_market_effect",)),          # the umbrella; its three parts are kept
+                            ("labor_market_effect", "productivity_effect volume")),   # the umbrella; its three parts are kept; volume folded into time (30 Oct 2026)
     "Data Source": ("data_source", {}, ()),
     "AI measure": ("ai_measure", {}, ()),
     "Sample representativeness": ("sample_representativeness", {}, ()),
@@ -118,16 +118,15 @@ def _code(var, dim, overrides):
 # what the coder reads in place of the sheet's wording, per field: code -> (label, definition when the sheet has none)
 NICE = {
     "finding_type": {
-        "productivity_time": ("Time taken", None),
-        "productivity_volume": ("Output volume", None),
-        "productivity_quality": ("Output quality", None),
+        "productivity_time": ("Time taken", "time to complete a piece of work, or output per period: durations, counts per period, throughput, completion share"),
+        "productivity_quality": ("Output quality", "the quality of the work: ratings on a scale, pass or acceptance rates, error and revision counts"),
         "employment_hiring": ("Employment or hiring", "employment status, hiring, retention or attrition as the outcome"),
         "wages_earnings": ("Wages or earnings", "pay, earnings or income as the outcome"),
         "labor_demand": ("Labour demand", "demand for workers or for a kind of work: vacancies, postings, hours demanded"),
         "skill_split": ("Skill split", None),
         "task_shift": ("Task shift", None),
         "output_diversity": ("Output diversity", None),
-        "performance_dispersion": ("Performance dispersion", None),
+        "performance_dispersion": ("Performance dispersion", "the spread of performance across people: a slope by baseline skill, a variance, a correlation across tasks"),
         "adoption_usage": ("Adoption or usage of the AI", None),
         "secondary_outcome": ("Secondary outcome", None),
     },
@@ -180,6 +179,30 @@ def complexity_rubric(base=None):
 
 
 # ------------------------------------------------------------------ the variables
+
+# The measure kinds of a performance outcome (30 Oct 2026): what the measure counts, one level
+# below the finding type; each kind rolls up to one finding type (KIND_FINDING), so the finding
+# type of a performance outcome is derived, not judged twice.
+MEASURE_KINDS = [
+    ("duration", "duration per task or work item",
+     "time to complete a defined piece of work: minutes per task, handle time, hours to completion, time to reply", "productivity_time"),
+    ("output_count", "output count per period",
+     "pieces of work completed in a period: pull requests, commits, documents, emails replied to", "productivity_time"),
+    ("throughput", "throughput rate", "output per unit of time: resolutions per hour, chats per hour", "productivity_time"),
+    ("completion_share", "completion share or composite index",
+     "the share of a task completed, or a quality-over-time index", "productivity_time"),
+    ("rating", "rating on a scale",
+     "quality judged by graders, experts or a model on a scale: a 1 to 7 quality score, a 4.0 grade, creativity, coherence", "productivity_quality"),
+    ("pass_rate", "pass, acceptance or resolution rate",
+     "the share of work that meets a standard: correctness, build success, approval, resolution", "productivity_quality"),
+    ("error_count", "error and revision counts",
+     "defects or rework counted on the output: hallucinations, review comments, merge conflicts", "productivity_quality"),
+    ("dispersion", "dispersion between workers",
+     "a statistic of the spread of performance across people: a slope by baseline skill, a variance, a correlation of grades across tasks",
+     "performance_dispersion"),
+]
+KIND_FINDING = {code: finding for code, _, _, finding in MEASURE_KINDS}
+
 
 def V(field, level, type_, label, help_, *, sheet=None, options=None, extra=(), ev="value", conf=None,
       open_=False, required=False, filled="model", qg=None, columns=None, derive_from=None, hidden=False):
@@ -485,6 +508,12 @@ VARIABLES = [
              ("adoption_usage", "adoption or usage", "adoption or usage of AI as the outcome"),
              ("secondary_outcome", "secondary outcome", "well-being, attitudes, beliefs, trust")],
       ev="none", conf="results", open_=True, derive_from=["measure"]),
+    V("measure_kind", "result", "enum", "Measure kind", "for a performance outcome, what the measure counts: one level "
+      "below the finding type, which follows from it (durations, counts per period, throughput and completion shares are "
+      "time taken; ratings, pass rates and error counts are quality; a dispersion statistic is dispersion); null for an "
+      "outcome of another class",
+      options=[{"code": c, "label": l, "definition": d} for c, l, d, _ in MEASURE_KINDS],
+      ev="none", conf="results", open_=True, derive_from=["measure", "measure_unit"]),
     V("direction", "result", "enum", "Better side", "up if higher values are better (quality, output); down if "
       "lower is better (time, errors); neutral for a quantity without a better side",
       options=[{"code": "up", "label": "up"}, {"code": "down", "label": "down"}, {"code": "neutral", "label": "neutral"}],
@@ -599,6 +628,7 @@ OUTCOME_VARS = [
     _mirror("direction", "outcome_direction", "Better side"),
     _mirror("outcome_class", "outcome_type", "Outcome class"),
     _mirror("finding_type", "outcome_finding", "Finding type"),
+    _mirror("measure_kind", "outcome_measure_kind", "Measure kind"),
     _mirror("measured_on", "outcome_measured_on", "Measured on"),
 ]
 _first_result = next(i for i, v in enumerate(VARIABLES) if v["level"] == "result")
@@ -666,13 +696,13 @@ STAGES = [
              "otherwise. Units of yours no row points to are listed under the table: the model's misses."},
     {"id": "verify", "label": "Verify the estimates", "level": "study", "fields": ["model_estimates"],
      "children": [{"level": "result",
-                   "fields": ["arm", "vs_arm", "outcome", "measure", "measure_unit", "outcome_class", "finding_type", "direction",
+                   "fields": ["arm", "vs_arm", "outcome", "measure", "measure_unit", "outcome_class", "finding_type", "measure_kind", "direction",
                               "contrast_type", "estimand_type", "subgroup", "horizon", "measured_on", "statistic", "n", "n_obs",
                               "cluster_level", "mean", "sd", "effect_reported", "effect_value", "effect_type", "effect_units", "se",
                               "ci_low", "ci_high", "p_value", "p_reported", "estimated", "is_main", "source", "estimate", "result_notes"]}],
      "accept_rows": {"from": "model_estimates", "child": "result", "id_column": "estimate_id", "id_field": "estimate",
                      "verdict_column": "verdict", "accepted": "accepted", "task_column": "task", "group_by": "estimand_id",
-                     "skip_fields": ["measure", "measure_unit", "outcome_class", "finding_type", "direction", "measured_on"],
+                     "skip_fields": ["measure", "measure_unit", "outcome_class", "finding_type", "measure_kind", "direction", "measured_on"],
                      "lookup": [{"table": "model_estimands", "key_column": "estimand_id", "take_column": "coder_outcome", "into_field": "outcome"},
                                 {"table": "model_estimands", "key_column": "estimand_id", "take_column": "coder_task", "into_field": "$entry"}]},
      "help": "The model's estimates, grouped under their estimand and the unit of yours it was matched to, one per "
@@ -696,7 +726,7 @@ STAGE_LETTERS = "abcdef"
 # (split_items: only items bearing on a shown field) follow this list.
 REVIEW_STAGES = ("design", "define", "label")
 PARKED = {"outcome_name", "how_measured", "outcome_unit", "outcome_direction", "outcome_type", "outcome_measured_on",
-          "countries", "n_arm"}                      # the arm's countries and people: out of the label stage (30 Oct)
+          "outcome_measure_kind", "countries", "n_arm"}                      # the arm's countries and people: out of the label stage (30 Oct)
 
 
 def stage_parts(st):
@@ -814,7 +844,7 @@ def _effective_options(v, base, amendments):
     for o in opts:                                                  # the coder's wording (NICE), on the final codes
         nice = NICE.get(v.get("mirror_of") or v["field"], {}).get(o["code"])
         if nice:
-            o["label"], o["definition"] = nice[0], o["definition"] or nice[1] or ""
+            o["label"], o["definition"] = nice[0], nice[1] or o["definition"] or ""
     return opts
 
 

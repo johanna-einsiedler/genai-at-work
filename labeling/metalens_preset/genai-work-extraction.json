@@ -1,11 +1,11 @@
 {
   "format": 2,
   "id": "genai-work-extraction",
-  "version": 16,
+  "version": 17,
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 45645eefdf; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 2638ddcb03; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -1555,17 +1555,12 @@
               {
                 "value": "productivity_time",
                 "label": "Time taken",
-                "help": "Time gain vs a no-AI control, at task or worker level"
-              },
-              {
-                "value": "productivity_volume",
-                "label": "Output volume",
-                "help": "Output volume gain vs a no-AI control, at task or worker level"
+                "help": "time to complete a piece of work, or output per period: durations, counts per period, throughput, completion share"
               },
               {
                 "value": "productivity_quality",
                 "label": "Output quality",
-                "help": "Quality gain vs a no-AI control, at task or worker level"
+                "help": "the quality of the work: ratings on a scale, pass or acceptance rates, error and revision counts"
               },
               {
                 "value": "employment_hiring",
@@ -1600,7 +1595,7 @@
               {
                 "value": "performance_dispersion",
                 "label": "Performance dispersion",
-                "help": "dispersion or inequality of performance across people"
+                "help": "the spread of performance across people: a slope by baseline skill, a variance, a correlation across tasks"
               },
               {
                 "value": "adoption_usage",
@@ -1611,6 +1606,56 @@
                 "value": "secondary_outcome",
                 "label": "Secondary outcome",
                 "help": "well-being, attitudes, beliefs, trust"
+              }
+            ],
+            "allow_other": true,
+            "evidence": "none"
+          },
+          {
+            "name": "outcome_measure_kind",
+            "type": "enum",
+            "label": "Measure kind",
+            "help": "for a performance outcome, what the measure counts: one level below the finding type, which follows from it (durations, counts per period, throughput and completion shares are time taken; ratings, pass rates and error counts are quality; a dispersion statistic is dispersion); null for an outcome of another class",
+            "options": [
+              {
+                "value": "duration",
+                "label": "duration per task or work item",
+                "help": "time to complete a defined piece of work: minutes per task, handle time, hours to completion, time to reply"
+              },
+              {
+                "value": "output_count",
+                "label": "output count per period",
+                "help": "pieces of work completed in a period: pull requests, commits, documents, emails replied to"
+              },
+              {
+                "value": "throughput",
+                "label": "throughput rate",
+                "help": "output per unit of time: resolutions per hour, chats per hour"
+              },
+              {
+                "value": "completion_share",
+                "label": "completion share or composite index",
+                "help": "the share of a task completed, or a quality-over-time index"
+              },
+              {
+                "value": "rating",
+                "label": "rating on a scale",
+                "help": "quality judged by graders, experts or a model on a scale: a 1 to 7 quality score, a 4.0 grade, creativity, coherence"
+              },
+              {
+                "value": "pass_rate",
+                "label": "pass, acceptance or resolution rate",
+                "help": "the share of work that meets a standard: correctness, build success, approval, resolution"
+              },
+              {
+                "value": "error_count",
+                "label": "error and revision counts",
+                "help": "defects or rework counted on the output: hallucinations, review comments, merge conflicts"
+              },
+              {
+                "value": "dispersion",
+                "label": "dispersion between workers",
+                "help": "a statistic of the spread of performance across people: a slope by baseline skill, a variance, a correlation of grades across tasks"
               }
             ],
             "allow_other": true,
@@ -1721,17 +1766,12 @@
               {
                 "value": "productivity_time",
                 "label": "Time taken",
-                "help": "Time gain vs a no-AI control, at task or worker level"
-              },
-              {
-                "value": "productivity_volume",
-                "label": "Output volume",
-                "help": "Output volume gain vs a no-AI control, at task or worker level"
+                "help": "time to complete a piece of work, or output per period: durations, counts per period, throughput, completion share"
               },
               {
                 "value": "productivity_quality",
                 "label": "Output quality",
-                "help": "Quality gain vs a no-AI control, at task or worker level"
+                "help": "the quality of the work: ratings on a scale, pass or acceptance rates, error and revision counts"
               },
               {
                 "value": "employment_hiring",
@@ -1766,7 +1806,7 @@
               {
                 "value": "performance_dispersion",
                 "label": "Performance dispersion",
-                "help": "dispersion or inequality of performance across people"
+                "help": "the spread of performance across people: a slope by baseline skill, a variance, a correlation across tasks"
               },
               {
                 "value": "adoption_usage",
@@ -1777,6 +1817,57 @@
                 "value": "secondary_outcome",
                 "label": "Secondary outcome",
                 "help": "well-being, attitudes, beliefs, trust"
+              }
+            ],
+            "allow_other": true,
+            "evidence": "none",
+            "confidence": "results"
+          },
+          {
+            "name": "measure_kind",
+            "type": "enum",
+            "label": "Measure kind",
+            "help": "for a performance outcome, what the measure counts: one level below the finding type, which follows from it (durations, counts per period, throughput and completion shares are time taken; ratings, pass rates and error counts are quality; a dispersion statistic is dispersion); null for an outcome of another class",
+            "options": [
+              {
+                "value": "duration",
+                "label": "duration per task or work item",
+                "help": "time to complete a defined piece of work: minutes per task, handle time, hours to completion, time to reply"
+              },
+              {
+                "value": "output_count",
+                "label": "output count per period",
+                "help": "pieces of work completed in a period: pull requests, commits, documents, emails replied to"
+              },
+              {
+                "value": "throughput",
+                "label": "throughput rate",
+                "help": "output per unit of time: resolutions per hour, chats per hour"
+              },
+              {
+                "value": "completion_share",
+                "label": "completion share or composite index",
+                "help": "the share of a task completed, or a quality-over-time index"
+              },
+              {
+                "value": "rating",
+                "label": "rating on a scale",
+                "help": "quality judged by graders, experts or a model on a scale: a 1 to 7 quality score, a 4.0 grade, creativity, coherence"
+              },
+              {
+                "value": "pass_rate",
+                "label": "pass, acceptance or resolution rate",
+                "help": "the share of work that meets a standard: correctness, build success, approval, resolution"
+              },
+              {
+                "value": "error_count",
+                "label": "error and revision counts",
+                "help": "defects or rework counted on the output: hallucinations, review comments, merge conflicts"
+              },
+              {
+                "value": "dispersion",
+                "label": "dispersion between workers",
+                "help": "a statistic of the spread of performance across people: a slope by baseline skill, a variance, a correlation of grades across tasks"
               }
             ],
             "allow_other": true,

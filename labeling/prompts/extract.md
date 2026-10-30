@@ -1,4 +1,4 @@
-<!-- extraction prompt; hash 1f96847d03; taxonomy schema 45645eefdf; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 808c759652; taxonomy schema 2638ddcb03; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -32,21 +32,21 @@ Fields: `scale`, `research_design`, `experimental_design`, `unit_of_analysis`, `
 
 ### b. Define the units (task, then arms and outcomes under each)
 
-Name what the paper did, from the evidence, and nothing more yet. One task per distinct piece of work done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work scored on several measures is one task; a pre-treatment round, a later round or a follow-up survey is an occasion of the same task, not a task). Under each task its arms — the reference arm first (is_baseline), the arm the others are compared with, then one arm per AI condition in the paper's order — each with a label, what it got, and the AI model and its role; a task with several reference arms names on each treatment arm the one it is compared with; and its outcomes — every measure the paper reports for the task with a contrast between arms, work performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market outcomes — each named as the paper names it, with how it was measured, its unit, which side is better and its classes. The next stage labels the task and the arms.
+Name what the paper did, from the evidence, and nothing more yet. One task per distinct piece of work done by a distinct sample (the same work given to two samples is two tasks; two kinds of work given to one sample are two tasks; one piece of work scored on several measures is one task; a pre-treatment round, a later round or a follow-up survey is an occasion of the same task, not a task). Under each task its arms — the reference arm first (is_baseline), the arm the others are compared with, then one arm per AI condition in the paper's order — each with a label, what it got, and the AI model and its role; a task with several reference arms names on each treatment arm the one it is compared with; and its outcomes — every measure the paper reports for the task with a contrast between arms, work performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market outcomes — each, for now, as its finding type. The next stage labels the task and the arms.
 
 Fields: `task_id`, `task_name`
 
 Per arm: `arm_id`, `arm_label`, `is_baseline`, `compared_with`, `arm_description`, `ai_model`, `ai_role`
 
-Per outcome: `outcome_id`, `outcome_name`, `how_measured`, `outcome_unit`, `outcome_direction`, `outcome_type`, `outcome_finding`, `outcome_measured_on`
+Per outcome: `outcome_id`, `outcome_finding`
 
 ### c. Label the units (task, then arms under each)
 
-Classify the task and its arms. The task: its category, occupation, structure and embodiment, and the four complexity scores from the rubric, marking in the paper the sentences the scores rest on. Each arm: what the reference arm is (control_type, on the reference arm only), who its people are, their population type, expertise and representativeness, their countries and how many did the task in this arm (in a randomized split these are the same for every arm: copy them from the reference arm; in a comparison across populations each arm describes its own), whether the AI was agentic and how AI enters the study for the arm.
+Classify the task and its arms. The task: its category, occupation, structure and embodiment, and the four complexity scores from the rubric, marking in the paper the sentences the scores rest on. Each arm: what the reference arm is (control_type, on the reference arm only), who its people are, their population type, expertise and representativeness (in a randomized split these are the same for every arm: copy them from the reference arm; in a comparison across populations each arm describes its own), whether the AI was agentic and how AI enters the study for the arm.
 
 Fields: `task_label`, `soc_major_group`, `task_structure`, `task_embodiment`, `k_score`, `g_score`, `i_score`, `r_score`, `task_notes`
 
-Per arm: `control_type`, `sample_population`, `sample_population_type`, `sample_expertise`, `sample_representativeness`, `countries`, `n_arm`, `is_agentic`, `ai_measure`, `arm_notes`
+Per arm: `control_type`, `sample_population`, `sample_population_type`, `sample_expertise`, `sample_representativeness`, `is_agentic`, `ai_measure`, `arm_notes`
 
 ### d. Match (study)
 
@@ -60,7 +60,7 @@ The model's estimates, grouped under their estimand and the unit of yours it was
 
 Fields: `model_estimates`
 
-Per result: `arm`, `vs_arm`, `outcome`, `measure`, `measure_unit`, `outcome_class`, `finding_type`, `direction`, `contrast_type`, `estimand_type`, `subgroup`, `horizon`, `measured_on`, `statistic`, `n`, `n_obs`, `cluster_level`, `mean`, `sd`, `effect_reported`, `effect_value`, `effect_type`, `effect_units`, `se`, `ci_low`, `ci_high`, `p_value`, `p_reported`, `estimated`, `is_main`, `source`, `estimate`, `result_notes`
+Per result: `arm`, `vs_arm`, `outcome`, `measure`, `measure_unit`, `outcome_class`, `finding_type`, `measure_kind`, `direction`, `contrast_type`, `estimand_type`, `subgroup`, `horizon`, `measured_on`, `statistic`, `n`, `n_obs`, `cluster_level`, `mean`, `sd`, `effect_reported`, `effect_value`, `effect_type`, `effect_units`, `se`, `ci_low`, `ci_high`, `p_value`, `p_reported`, `estimated`, `is_main`, `source`, `estimate`, `result_notes`
 
 ### f. Summary and check (study)
 
@@ -249,21 +249,21 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
 - **`task_notes`** — Task notes (text)  
   what a coder must know about the task: what participants did when the name does not say it, how arms map to the paper's conditions, a design that differs from the study's design_type, in a reversed design the worker the AI replaces, discrepancies.
 - **`k_score`** — Knowledge & education: complex? (one category; filled by the coder, left empty by the model)  
-  scored by the coder from the paper with the rubric, marking the sentences relied on; left empty by the model.
-    - `yes`
-    - `no`
+  Knowledge and Education: is the task complex on this dimension? Yes or No by the rubric (the options carry the criteria); mark in the PDF the sentences the score rests on. If scaffolding substantially lowered the bar (worked examples, cheat-sheets, procedure-recall tools), score based on what participants actually had to bring after the scaffolding. Programming note: it is the depth of programming knowledge that matters, not the language name. Intro courses teach Python, Java, or C — but professional uses often require more than basics to use these languages effectively. Do not score a language as first-year simply because it appears in introductory curricula..
+    - `yes`: the task requires second-year undergraduate knowledge or above. That is at least some degree of specialization within knowledge domain.
+    - `no`: high-school or first-year undergraduate knowledge suffices, including basic undergraduate concepts.
 - **`g_score`** — Goal & path: complex? (one category; filled by the coder, left empty by the model)  
-  see k_score.
-    - `yes`
-    - `no`
+  Goal Definition and Path Specification: is the task complex on this dimension? Yes or No by the rubric (the options carry the criteria); mark in the PDF the sentences the score rests on. Subjective or holistic grading is evidence of openness but not sufficient on its own — a concrete problem with an easy-to-infer route, rated holistically (e.g. "resolve this customer's issue," scored by CSAT), is still No. A clean outcome metric does not make a task closed if the route to it is hard to infer..
+    - `yes`: the path to completion is hard to infer: it is not obvious how to proceed from the stated objective, OR there are many valid approaches / no single right answer, so it is easy to get lost or commit to a wrong route. Importantly, in getting lost there should be a mistake that makes the task fail. This includes tasks whose end-state and metric are perfectly clear but whose route is undiscovered and tasks where it is hard to identify what the objective even is. For example "improve firm profit," "get rich," "win the game", are all tasks whose route is hard to discover and the wrong path would cause a failure (e.g. company default or losing the game).
+    - `no`: how to proceed is easy to infer, even if the instruction does not spell it out: a determinate done-state with an obvious or readily-found route and little risk of getting lost (a defined deliverable against a key or rubric, a specific problem with a specified target).
 - **`i_score`** — Interdependence: complex? (one category; filled by the coder, left empty by the model)  
-  see k_score.
-    - `yes`
-    - `no`
+  Task Interdependence: is the task complex on this dimension? Yes or No by the rubric (the options carry the criteria); mark in the PDF the sentences the score rests on. Three rules: - Trivial decomposition is not interdependence. "You must do A before B" holds almost everywhere and is not the target. Score Yes only when the parts are of different nature and an early error is genuinely hard to spot and costly to undo. - Easy, timely correction defeats coupling. Fast, reliable feedback (a counterpart who corrects you, a rerunnable test, visible intermediate results) → No. Slow, noisy, or confounded feedback (a market signal weeks later) does not count. - Programming tasks: distinguish compile-time from deployment feedback. Compilers/tests catch syntax and unit-level errors quickly, but multi-day/multi-week projects surface the relevant feedback at integration or deployment — slow and noisy. A 1-hour task with a rerunnable test suite → No; an ongoing project where errors surface at launch or in downstream systems → Yes. - Do not score from the grading structure. A conjunctive grade ("pass all 12") or a single holistic score is a measurement property, not task structure; ignore it..
+    - `yes`: the task combines genuinely *different* kinds of subtask, AND an error in an early or upstream component is *hard to catch as the work proceeds* and *likely to propagate or be costly to fix* — often forcing a partial restart rather than a local patch. The heart of the dimension is that mistakes are hard to detect mid-task and expensive to unwind, not that recovery is strictly impossible.
+    - `no`: the work is either (a) a stream of independent or repeated homogeneous units (one chat after another, paragraph after paragraph), where an error stays local; or (b) coupled but where errors are *easy to catch and cheap to fix as you go* — a counterpart redirects you, you rerun a test, you see intermediate output and revise before completion.
 - **`r_score`** — Resources & context: complex? (one category; filled by the coder, left empty by the model)  
-  see k_score.
-    - `yes`
-    - `no`
+  Resources and Context: is the task complex on this dimension? Yes or No by the rubric (the options carry the criteria); mark in the PDF the sentences the score rests on. Do not count the AI tool being studied as a resource — it is the treatment..
+    - `yes`: the task requires substantial resources beyond what is handed to the participant: extensive materials to search or synthesise across a large context (e.g. a corpus of documents, multiple studies to browse, a large codebase, browsing the internet for at least an hour), specialist data sources or tools, or substantial context-specific knowledge — whether firm-specific (e.g. tacit knowledge), study-specific, procedural, or otherwise — that the participant must bring or that would need to be supplied to a model.
+    - `no`: the task is self-contained: a few materials sitting directly in front of the participant suffice, and it draws only on general knowledge or basic everyday tacit knowledge.
 
 ### Arm (one per condition of a task, the reference arm included)
 
@@ -362,19 +362,29 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `labour_market`: employment status, retention or attrition, earnings, hours, promotion, hiring
 - **`outcome_finding`** — Finding type (one category; open: `other` + the paper's term allowed; filled by the coder, left empty by the model)  
   the finer kind of outcome this row measures.
-    - `productivity_time` (productivity_effect time): Time gain vs a no-AI control, at task or worker level
-    - `productivity_volume` (productivity_effect volume): Output volume gain vs a no-AI control, at task or worker level
-    - `productivity_quality` (productivity_effect quality): Quality gain vs a no-AI control, at task or worker level
-    - `employment_hiring` (employment - hiring)
-    - `wages_earnings` (wages - earnings)
-    - `labor_demand`
+    - `productivity_time` (Time taken): time to complete a piece of work, or output per period: durations, counts per period, throughput, completion share
+    - `productivity_quality` (Output quality): the quality of the work: ratings on a scale, pass or acceptance rates, error and revision counts
+    - `employment_hiring` (Employment or hiring): employment status, hiring, retention or attrition as the outcome
+    - `wages_earnings` (Wages or earnings): pay, earnings or income as the outcome
+    - `labor_demand` (Labour demand): demand for workers or for a kind of work: vacancies, postings, hours demanded
     - `skill_split`: Lower- vs higher-skill effect
     - `task_shift`: Change in share/volume of a kind of work
     - `output_diversity`: Collective output diversity across people or items
-    - `performance_dispersion`: dispersion or inequality of performance across people
-    - `adoption_usage` (adoption or usage): adoption or usage of AI as the outcome
+    - `performance_dispersion`: the spread of performance across people: a slope by baseline skill, a variance, a correlation across tasks
+    - `adoption_usage` (Adoption or usage of the AI): adoption or usage of AI as the outcome
     - `secondary_outcome`: well-being, attitudes, beliefs, trust
     - `other`: A result fitting none of the rest
+- **`outcome_measure_kind`** — Measure kind (one category; open: `other` + the paper's term allowed; filled by the coder, left empty by the model)  
+  for a performance outcome, what the measure counts: one level below the finding type, which follows from it (durations, counts per period, throughput and completion shares are time taken; ratings, pass rates and error counts are quality; a dispersion statistic is dispersion); null for an outcome of another class.
+    - `duration` (duration per task or work item): time to complete a defined piece of work: minutes per task, handle time, hours to completion, time to reply
+    - `output_count` (output count per period): pieces of work completed in a period: pull requests, commits, documents, emails replied to
+    - `throughput` (throughput rate): output per unit of time: resolutions per hour, chats per hour
+    - `completion_share` (completion share or composite index): the share of a task completed, or a quality-over-time index
+    - `rating` (rating on a scale): quality judged by graders, experts or a model on a scale: a 1 to 7 quality score, a 4.0 grade, creativity, coherence
+    - `pass_rate` (pass, acceptance or resolution rate): the share of work that meets a standard: correctness, build success, approval, resolution
+    - `error_count` (error and revision counts): defects or rework counted on the output: hallucinations, review comments, merge conflicts
+    - `dispersion` (dispersion between workers): a statistic of the spread of performance across people: a slope by baseline skill, a variance, a correlation of grades across tasks
+    - `other`: none of the categories fits: give the paper's own term in `proposed`
 - **`outcome_measured_on`** — Measured on (one category; filled by the coder, left empty by the model)  
   whom or what the measure is taken on.
     - `worker` (the worker): the person doing the task: their time, throughput, errors, use of the tool, self-reports
@@ -400,19 +410,29 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `labour_market`: employment status, retention or attrition, earnings, hours, promotion, hiring
 - **`finding_type`** — Finding type (one category; open: `other` + the paper's term allowed; confidence group `results`)  
   the finer kind of outcome this row measures.
-    - `productivity_time` (productivity_effect time): Time gain vs a no-AI control, at task or worker level
-    - `productivity_volume` (productivity_effect volume): Output volume gain vs a no-AI control, at task or worker level
-    - `productivity_quality` (productivity_effect quality): Quality gain vs a no-AI control, at task or worker level
-    - `employment_hiring` (employment - hiring)
-    - `wages_earnings` (wages - earnings)
-    - `labor_demand`
+    - `productivity_time` (Time taken): time to complete a piece of work, or output per period: durations, counts per period, throughput, completion share
+    - `productivity_quality` (Output quality): the quality of the work: ratings on a scale, pass or acceptance rates, error and revision counts
+    - `employment_hiring` (Employment or hiring): employment status, hiring, retention or attrition as the outcome
+    - `wages_earnings` (Wages or earnings): pay, earnings or income as the outcome
+    - `labor_demand` (Labour demand): demand for workers or for a kind of work: vacancies, postings, hours demanded
     - `skill_split`: Lower- vs higher-skill effect
     - `task_shift`: Change in share/volume of a kind of work
     - `output_diversity`: Collective output diversity across people or items
-    - `performance_dispersion`: dispersion or inequality of performance across people
-    - `adoption_usage` (adoption or usage): adoption or usage of AI as the outcome
+    - `performance_dispersion`: the spread of performance across people: a slope by baseline skill, a variance, a correlation across tasks
+    - `adoption_usage` (Adoption or usage of the AI): adoption or usage of AI as the outcome
     - `secondary_outcome`: well-being, attitudes, beliefs, trust
     - `other`: A result fitting none of the rest
+- **`measure_kind`** — Measure kind (one category; open: `other` + the paper's term allowed; confidence group `results`)  
+  for a performance outcome, what the measure counts: one level below the finding type, which follows from it (durations, counts per period, throughput and completion shares are time taken; ratings, pass rates and error counts are quality; a dispersion statistic is dispersion); null for an outcome of another class.
+    - `duration` (duration per task or work item): time to complete a defined piece of work: minutes per task, handle time, hours to completion, time to reply
+    - `output_count` (output count per period): pieces of work completed in a period: pull requests, commits, documents, emails replied to
+    - `throughput` (throughput rate): output per unit of time: resolutions per hour, chats per hour
+    - `completion_share` (completion share or composite index): the share of a task completed, or a quality-over-time index
+    - `rating` (rating on a scale): quality judged by graders, experts or a model on a scale: a 1 to 7 quality score, a 4.0 grade, creativity, coherence
+    - `pass_rate` (pass, acceptance or resolution rate): the share of work that meets a standard: correctness, build success, approval, resolution
+    - `error_count` (error and revision counts): defects or rework counted on the output: hallucinations, review comments, merge conflicts
+    - `dispersion` (dispersion between workers): a statistic of the spread of performance across people: a slope by baseline skill, a variance, a correlation of grades across tasks
+    - `other`: none of the categories fits: give the paper's own term in `proposed`
 - **`direction`** — Better side (one category)  
   up if higher values are better (quality, output); down if lower is better (time, errors); neutral for a quantity without a better side.
     - `up`
@@ -680,6 +700,15 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
   the effect against `vs_arm` with its uncertainty. A sentence reporting two measures gives
   two rows; a table column per measure gives one row per arm; a figure gives a row only for
   a number the text or the figure states.
+- **A performance outcome's finding type follows from its measure kind.** Code what the
+  measure counts (`measure_kind`): a duration per task or work item, an output count per
+  period, a throughput rate or a completion share are time taken (`productivity_time`); a
+  rating on a scale, a pass, acceptance or resolution rate, or an error and revision count
+  are quality (`productivity_quality`); a statistic of the spread across people (a slope by
+  baseline, a variance, a correlation of grades across tasks) is dispersion
+  (`performance_dispersion`). Time on an activity that is not a defined piece of work
+  (hours in email, in meetings) is a work pattern, not time taken. Outcomes of the other
+  classes take no measure kind.
 - **Every outcome the paper measures with a with-versus-without-AI contrast is a row**,
   whatever its kind: the work's performance, what people did (use of the tool, reliance on
   its suggestions, take-up of the assigned condition, time allocation), what they reported

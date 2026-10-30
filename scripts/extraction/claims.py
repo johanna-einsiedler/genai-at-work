@@ -319,7 +319,7 @@ def record_text(es, em):
         by.setdefault(x.get("estimand_id"), []).append(x)
     out = ["## Tasks and arms", tasks_arms_text(es), "## Outcomes"]
     for o in es.get("outcomes") or []:
-        out.append(f"- {o['outcome_id']}: {o['measure']} [{o.get('unit')}], better = {o.get('direction')}")
+        out.append(f"- {o['outcome_id']}: {o['measure']} [{o.get('unit')}], better = {o.get('direction')}" + (f"; kind {o['measure_kind']}" if o.get("measure_kind") else ""))
     out.append("## Estimands and their estimates (numbers as printed)")
     for e in es.get("estimands") or []:
         out.append(f"### {e['estimand_id']}: {e['statement']} (subgroup: {e.get('subgroup')}; horizon: {e.get('horizon')})")

@@ -174,6 +174,15 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
   the effect against `vs_arm` with its uncertainty. A sentence reporting two measures gives
   two rows; a table column per measure gives one row per arm; a figure gives a row only for
   a number the text or the figure states.
+- **A performance outcome's finding type follows from its measure kind.** Code what the
+  measure counts (`measure_kind`): a duration per task or work item, an output count per
+  period, a throughput rate or a completion share are time taken (`productivity_time`); a
+  rating on a scale, a pass, acceptance or resolution rate, or an error and revision count
+  are quality (`productivity_quality`); a statistic of the spread across people (a slope by
+  baseline, a variance, a correlation of grades across tasks) is dispersion
+  (`performance_dispersion`). Time on an activity that is not a defined piece of work
+  (hours in email, in meetings) is a work pattern, not time taken. Outcomes of the other
+  classes take no measure kind.
 - **Every outcome the paper measures with a with-versus-without-AI contrast is a row**,
   whatever its kind: the work's performance, what people did (use of the tool, reliance on
   its suggestions, take-up of the assigned condition, time allocation), what they reported

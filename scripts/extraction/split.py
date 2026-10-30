@@ -235,8 +235,8 @@ ESTIMANDS_SCHEMA = {"type": "object", "properties": {
     "outcomes": {"type": "array", "items": {"type": "object", "properties": _q({
         "outcome_id": {"type": "string"}, "measure": {"type": "string"}, "unit": {"type": ["string", "null"]},
         "direction": {"type": "string"}, "how_measured": {"type": "string"}, "finding_type": {"type": "string"},
-        "outcome_class": {"type": "string"}, "measured_on": {"type": "string"}}),
-        "required": ["outcome_id", "measure", "unit", "direction", "how_measured", "finding_type", "outcome_class", "measured_on", "quote", "page"]}},
+        "measure_kind": {"type": ["string", "null"]}, "outcome_class": {"type": "string"}, "measured_on": {"type": "string"}}),
+        "required": ["outcome_id", "measure", "unit", "direction", "how_measured", "finding_type", "measure_kind", "outcome_class", "measured_on", "quote", "page"]}},
     "estimands": {"type": "array", "items": {"type": "object", "properties": _q({
         "estimand_id": {"type": "string"}, "task_id": {"type": "string"}, "arm_id": {"type": "string"},
         "vs_arm_id": {"type": "string"}, "outcome_id": {"type": "string"}, "subgroup": {"type": "string"},
@@ -251,6 +251,7 @@ def estimands_prompt():
     codes = "\n".join(f"- `{name}`{where}: {T.help_text(name, level)}" for name, level, where in [
         ("control_type", "arm", " (the reference arm; null on the others)"), ("contrast_type", "result", ""),
         ("estimand_type", "result", ""), ("direction", "result", ""), ("finding_type", "result", ""),
+        ("measure_kind", "result", " (a performance outcome only; null for the other classes)"),
         ("outcome_class", "result", ""), ("measured_on", "result", "")])
     return """# What the paper estimates — pass a
 
@@ -276,7 +277,10 @@ Units:
 - An **outcome** is a measure the paper reports with a contrast between arms: work
   performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market
   outcomes — every one, with its unit, which side is better (`direction`), how it was measured
-  and its classes.
+  and its classes. For a performance outcome give `measure_kind`, what the measure counts; its
+  `finding_type` follows from the kind (a duration, a count per period, a throughput or a
+  completion share is productivity_time; a rating, a pass rate or an error count is
+  productivity_quality; a dispersion statistic is performance_dispersion).
 - An **estimand** is one task, one arm compared with one reference arm, one outcome, one
   subgroup ("full sample", or the split as the paper names it: "below-median initial grade")
   and one horizon (null when there is one point of measurement, else the occasion as the
@@ -296,6 +300,20 @@ Codes, exactly as written (choose `other` only where the code list says so):
 
 The abstract is withheld; the list rests on what was done and found.
 """
+
+
+def derive_findings(es):
+    """A performance outcome's finding type follows from its measure kind (taxonomy.KIND_FINDING);
+    the model's own answer is kept in finding_type_model when it differed. A kind on an outcome
+    of another class is dropped."""
+    for o in es.get("outcomes") or []:
+        if o.get("outcome_class") != "performance":
+            o["measure_kind"] = None
+            continue
+        f = T.KIND_FINDING.get(o.get("measure_kind"))
+        if f and o.get("finding_type") != f:
+            o["finding_type_model"], o["finding_type"] = o.get("finding_type"), f
+    return es
 
 
 def verify_estimands(es, pages, rpages):
@@ -608,7 +626,8 @@ def assemble(es, em, de, ex=None):
         used = {e.get("outcome_id") for e in es.get("estimands") or [] if e.get("task_id") == tid}
         t["outcomes"] = [{"outcome_id": o["outcome_id"], "outcome_name": o.get("measure"), "how_measured": o.get("how_measured"),
                           "outcome_unit": o.get("unit"), "outcome_direction": o.get("direction"), "outcome_type": o.get("outcome_class"),
-                          "outcome_finding": o.get("finding_type"), "outcome_measured_on": o.get("measured_on")}
+                          "outcome_finding": o.get("finding_type"), "outcome_measure_kind": o.get("measure_kind"),
+                          "outcome_measured_on": o.get("measured_on")}
                          for o in es.get("outcomes") or [] if o["outcome_id"] in used]
         d_arms = {a.get("arm_id"): a for a in (td.get("arms") or [])}
         t["arms"] = []
@@ -634,7 +653,8 @@ def assemble(es, em, de, ex=None):
             o = outs.get(e.get("outcome_id")) or {}
             role = est.get("role") if est.get("role") in ROLES else "supporting"
             base = {"measure": o.get("measure"), "measure_unit": o.get("unit"), "outcome_class": o.get("outcome_class"),
-                    "finding_type": cell("result", "finding_type", o.get("finding_type")), "direction": o.get("direction"),
+                    "finding_type": cell("result", "finding_type", o.get("finding_type")), "measure_kind": cell("result", "measure_kind", o.get("measure_kind")),
+                    "direction": o.get("direction"),
                     "subgroup": e.get("subgroup") or "full sample", "horizon": e.get("horizon"), "measured_on": o.get("measured_on"),
                     "statistic": None, "cluster_level": est.get("cluster_level"), "estimated": False, "source": _source(est.get("source")),
                     "outcome": e.get("outcome_id"), "estimate": est.get("estimate_id"), "estimand_id": e["estimand_id"], "confidence": {"results": {"level": "medium", "notes": f"{role}; mapped from {(est.get('source') or {}).get('exhibit')}"}}}
@@ -715,9 +735,10 @@ def review_md(rid, title, ex, es, em, de, rec, quotes, issues, meta):
                         f"p. {a.get('n_page')} {'✓' if a.get('n_check') in FOUND else '✗'} “{a['n_quote']}”" if a.get("n_quote") else "",
                         f"p. {a['page']} {_ok(a)} “{a['quote']}”"] for a in es["arms"]]))
     out.append("\n### Outcomes\n")
-    out.append(_table(["id", "measure", "unit", "better", "finding type", "class", "measured on", "how measured", "quote"],
-                      [[o["outcome_id"], o["measure"], o.get("unit"), o.get("direction"), o.get("finding_type"), o.get("outcome_class"), o.get("measured_on"),
-                        o["how_measured"], f"p. {o['page']} {_ok(o)} “{o['quote']}”"] for o in es["outcomes"]]))
+    out.append(_table(["id", "measure", "unit", "better", "class", "kind", "finding type", "measured on", "how measured", "quote"],
+                      [[o["outcome_id"], o["measure"], o.get("unit"), o.get("direction"), o.get("outcome_class"), o.get("measure_kind") or "",
+                        (o.get("finding_type") or "") + (f" (from the kind; the model said {o['finding_type_model']})" if o.get("finding_type_model") else ""),
+                        o.get("measured_on"), o["how_measured"], f"p. {o['page']} {_ok(o)} “{o['quote']}”"] for o in es["outcomes"]]))
     out.append("\n### Estimands\n")
     out.append(_table(["id", "task", "arm vs ref", "outcome", "subgroup", "horizon", "contrast", "estimand type", "exhibits", "statement", "quote"],
                       [[e["estimand_id"], e["task_id"], f"{e['arm_id']} vs {e['vs_arm_id']}", e["outcome_id"], e["subgroup"], e.get("horizon") or "",
@@ -821,6 +842,7 @@ def run(rid, title, client, model=MODEL):
                      f"Title: {title}\n\n# The tables and figures (headers and row labels only)\n\n{exhibit_headers(ex)}\n\n# The paper\n\n{text}",
                      ESTIMANDS_SCHEMA, model=model, max_tokens=MAX_OUT, on_truncated=lambda u: u + SHORT_A)
     verify_estimands(es, pages, rpages)
+    derive_findings(es)
     print(f"  a estimands: {len(es.get('tasks') or [])} tasks, {len(es.get('arms') or [])} arms, {len(es.get('outcomes') or [])} outcomes, "
           f"{len(es.get('estimands') or [])} estimands {time.time() - t0:.0f}s", flush=True)
     # c: the estimates
