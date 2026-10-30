@@ -207,7 +207,8 @@ ptr_units = {x["pointer_id"]: x for x in ua.get("pointers") or []}
 for x in pointers:
     x.update({"unit_ids": [u for u in (ptr_units.get(x["id"]) or {}).get("unit_ids") or [] if u in unit_by_id], "may_hold": (ptr_units.get(x["id"]) or {}).get("may_hold") or ""})
 refs_line = next((i for i, k, _ in heads if k == "references"), None)
-appendix = {"in_pdf": any(k == "appendix" and refs_line is not None and i > refs_line for i, k, _ in heads)
+from scripts.extraction.claims import strong  # noqa: E402
+appendix = {"in_pdf": any(k == "appendix" and refs_line is not None and i > refs_line and strong(h) and re.search(r"appendix|supplement", h, re.I) for i, k, h in heads)
             or any(re.match(r"^(Table|Figure|Fig\.?)\s*[A-Z]\d", x.get("id") or "") for x in (json.loads((folder / "exhibits.json").read_text()).get("tables") or [])),
             "referenced": bool(pointers), "pointers": pointers}
 for u in units.values():
