@@ -4,8 +4,8 @@
  "version": 1,
  "meta": {
   "title": "GenAI at work — Work experiments full-text adjudication",
-  "tagline": "Settle each calibration paper: the coders' labels, the authors' decisions and the rule check under every criterion, the passages in the PDF.",
-  "description": "Adjudication of the full-text calibration (Work experiments) of the systematic review of generative AI at work. Each criterion shows the coders' final labels, the authors' decision where there is one, and a model's check of the labels against the criteria and the agreed rules; the call is prefilled where the coders agree and nothing stands against it. Inclusion is derived in code: all four criteria true, then the size rules.",
+  "tagline": "Settle the calibration papers that need a look: the coders' labels, possible rule violations and inconsistencies under every criterion, the passages in the PDF.",
+  "description": "Adjudication of the full-text calibration (Work experiments) of the systematic review of generative AI at work: the papers where two coders disagree, a coder labelled a similar paper the other way, or a label may break an agreed rule. Each criterion shows the coders' final labels and the authors' decision where there is one, then the possible rule violations (⚑) and the inconsistencies (≠); the call is prefilled where the coders agree and nothing stands against it. Inclusion is derived in code: all four criteria true, then the size rules.",
   "mode": "extraction",
   "hidden": false,
   "brands": [
@@ -45,14 +45,7 @@
     "type": "text",
     "label": "AI treatment: review",
     "evidence": "none",
-    "help": "the coders' final labels on this criterion, the authors' decision if any, and the rule check: a model's reading of the abstract and the quoted passages against the criteria and the rules agreed (R1 to R7), with the coder's answer where they were asked"
-   },
-   {
-    "name": "t1_ai_treatment_p",
-    "type": "number",
-    "label": "AI treatment: model probability",
-    "evidence": "none",
-    "help": "the full-text judge's probability that the criterion is met (its own reading of the paper, not the coders')"
+    "help": "the coders' final labels on this criterion and the authors' decision if any; then ⚑ each possible rule violation (a model's reading of the abstract and the quoted passages against the criteria and the rules agreed, R1 to R7, with the coder's answer where they were asked) and ≠ each inconsistency (another paper in the same situation that the same coder labelled the other way, with their note there)"
    },
    {
     "name": "t1_work_outcome",
@@ -72,14 +65,7 @@
     "type": "text",
     "label": "work outcome: review",
     "evidence": "none",
-    "help": "the coders' final labels on this criterion, the authors' decision if any, and the rule check: a model's reading of the abstract and the quoted passages against the criteria and the rules agreed (R1 to R7), with the coder's answer where they were asked"
-   },
-   {
-    "name": "t1_work_outcome_p",
-    "type": "number",
-    "label": "work outcome: model probability",
-    "evidence": "none",
-    "help": "the full-text judge's probability that the criterion is met (its own reading of the paper, not the coders')"
+    "help": "the coders' final labels on this criterion and the authors' decision if any; then ⚑ each possible rule violation (a model's reading of the abstract and the quoted passages against the criteria and the rules agreed, R1 to R7, with the coder's answer where they were asked) and ≠ each inconsistency (another paper in the same situation that the same coder labelled the other way, with their note there)"
    },
    {
     "name": "t1_per_person_team",
@@ -99,14 +85,7 @@
     "type": "text",
     "label": "per person: review",
     "evidence": "none",
-    "help": "the coders' final labels on this criterion, the authors' decision if any, and the rule check: a model's reading of the abstract and the quoted passages against the criteria and the rules agreed (R1 to R7), with the coder's answer where they were asked"
-   },
-   {
-    "name": "t1_per_person_team_p",
-    "type": "number",
-    "label": "per person: model probability",
-    "evidence": "none",
-    "help": "the full-text judge's probability that the criterion is met (its own reading of the paper, not the coders')"
+    "help": "the coders' final labels on this criterion and the authors' decision if any; then ⚑ each possible rule violation (a model's reading of the abstract and the quoted passages against the criteria and the rules agreed, R1 to R7, with the coder's answer where they were asked) and ≠ each inconsistency (another paper in the same situation that the same coder labelled the other way, with their note there)"
    },
    {
     "name": "t1_design",
@@ -126,14 +105,7 @@
     "type": "text",
     "label": "design: review",
     "evidence": "none",
-    "help": "the coders' final labels on this criterion, the authors' decision if any, and the rule check: a model's reading of the abstract and the quoted passages against the criteria and the rules agreed (R1 to R7), with the coder's answer where they were asked"
-   },
-   {
-    "name": "t1_design_p",
-    "type": "number",
-    "label": "design: model probability",
-    "evidence": "none",
-    "help": "the full-text judge's probability that the criterion is met (its own reading of the paper, not the coders')"
+    "help": "the coders' final labels on this criterion and the authors' decision if any; then ⚑ each possible rule violation (a model's reading of the abstract and the quoted passages against the criteria and the rules agreed, R1 to R7, with the coder's answer where they were asked) and ≠ each inconsistency (another paper in the same situation that the same coder labelled the other way, with their note there)"
    },
    {
     "name": "t1_n",
@@ -158,11 +130,11 @@
     "help": "the situations the paper presents, tagged by the rule check (pre_post: one group measured before and after the AI (R1); ai_vs_ai: every arm uses AI, in different forms (R2: counts); ai_vs_ai_training: AI alone versus the same AI plus training (R2: does not count); non_generative_ai: the tool is predictive, image-analysis, routing or scripted, not generative; ai_alone: AI evaluated on its own, no humans using it; ai_as_method: AI is only the researchers' method; learning_outcome: the AI is used for feedback or training and the outcome is measured afterwards, unaided; test_as_outcome: a scored test is the outcome (R4: counts when it measures the quality of the work); laypeople_task: a task laypeople do for themselves; students_work_task: students or online participants doing a task that stands in for work; subjective_only: only perceptions, attitudes, well-being or adoption are measured; recipient_outcome: the outcome is measured on the recipients of the work (patients, customers); team_unit: the outcome is observed per team (R3a); several_studies: the paper reports several studies (R6: assessed one by one); firm_unit: the outcome is observed per company (R3b); aggregate_unit: the outcome exists only for occupations, markets, forums or countries; survey_or_descriptive: survey, qualitative, descriptive or case study, no comparison; protocol_or_review: a protocol, review, meta-analysis or theory; labour_market_outcome: the outcome is a labour-market quantity (T3, not T1); language_learning: foreign-language learning); sort the grid by this column to see the papers in one situation together"
    },
    {
-    "name": "similar_cases",
+    "name": "inconsistencies",
     "type": "text",
-    "label": "Similar cases",
+    "label": "Inconsistencies",
     "evidence": "none",
-    "help": "the other calibration papers in the same situations, with the coders' final labels on the criterion the situation bears on"
+    "help": "per coder and criterion, the other calibration papers in the same situation that this coder labelled the other way, with their note there"
    },
    {
     "name": "review_notes",
@@ -228,22 +200,18 @@
    "criteria": [
     {
      "call": "t1_ai_treatment",
-     "probability": "t1_ai_treatment_p",
      "reasoning": "t1_ai_treatment_review"
     },
     {
      "call": "t1_work_outcome",
-     "probability": "t1_work_outcome_p",
      "reasoning": "t1_work_outcome_review"
     },
     {
      "call": "t1_per_person_team",
-     "probability": "t1_per_person_team_p",
      "reasoning": "t1_per_person_team_review"
     },
     {
      "call": "t1_design",
-     "probability": "t1_design_p",
      "reasoning": "t1_design_review"
     }
    ],
@@ -252,7 +220,7 @@
     "t1_n",
     "coders",
     "situations",
-    "similar_cases",
+    "inconsistencies",
     "review_notes"
    ]
   },
@@ -268,7 +236,7 @@
      "t1_n",
      "coders",
      "situations",
-     "similar_cases",
+     "inconsistencies",
      "review_notes"
     ]
    },
@@ -277,13 +245,9 @@
     "label": "Check",
     "fields": [
      "t1_ai_treatment_review",
-     "t1_ai_treatment_p",
      "t1_work_outcome_review",
-     "t1_work_outcome_p",
      "t1_per_person_team_review",
-     "t1_per_person_team_p",
      "t1_design_review",
-     "t1_design_p",
      "flagged_because"
     ]
    }
