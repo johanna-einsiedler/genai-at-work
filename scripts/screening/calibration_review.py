@@ -52,7 +52,7 @@ OUT_TODO = FULL / "calibration_todo.csv"
 DECISIONS = FULL / "calibration_decisions.csv"       # the authors' decisions on contested cells
 CACHE = FULL / "metalens" / "review_cache.jsonl"
 _LOCK = threading.Lock()
-PROMPT_VERSION = "r4"          # bumped with every change of the rules text: the model pass re-runs                     # part of the cache key: a changed prompt re-runs the pass
+PROMPT_VERSION = "r5"          # bumped with every change of the rules text: the model pass re-runs                     # part of the cache key: a changed prompt re-runs the pass
 PARKED = ("R7",)                          # rules under discussion: their flags are listed apart and not counted
 HEDGE = re.compile(r"\b(borderline|lean|unsure|not sure|uncertain|unclear|maybe|hard to say|difficult|\?)", re.I)
 SHORT = {"t1_ai_treatment": "AI treatment", "t1_work_outcome": "work outcome", "t1_per_person_team": "per person",
@@ -94,6 +94,16 @@ These take precedence over the criteria text where the two differ.
   AI) or a firm — and not when it is reported only per recipient (patient, customer,
   encounter) or per community, occupation, market or country. The size rules of R3 apply
   to the people behind the units.
+- **R8 — AI for learning versus AI at the task.** The work-outcome criterion needs the AI in
+  use while the measured output is produced. When the AI is used to learn or to practise (a
+  tutor, a learning aid, feedback on a finished attempt, a training period) and the outcome
+  is measured afterwards on unaided work — a later test, a post-test task done without the
+  AI, the next session, a transfer task — the outcome is a learning outcome and the
+  criterion is not met, whoever the participants are (students, teachers, doctors) and
+  whatever the task. It is met when the activity done with the AI is itself a work task and
+  that activity's output or time is what is measured (a doctor researching a disease with
+  the AI, students writing a business email with ChatGPT, a coder solving the problem with
+  the AI's hints); what the paper calls the setting does not matter.
 """
 
 TAGS = {
