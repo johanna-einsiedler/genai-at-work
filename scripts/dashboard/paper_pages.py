@@ -217,13 +217,30 @@ class Page:
             cards.append(self.claim_card(a, lead=f"<div><span class='mut'>{E(str(a.get('sentence_id')))} p. {sent.get('page', '')}:</span> “{E(sent.get('text', ''))}”</div>"))
         return f"<p class='mut'>Units the abstract does not cover: {E(', '.join(d.get('uncovered_units') or []))}. The discussion's claims about them:</p>" + "".join(cards)
 
+    def task_head(self, tid):
+        """The task as the paper describes it, its label and occupation, and its O*NET work activities."""
+        t = self.tasks.get(tid, {})
+        on = {x["task_id"]: x for x in (self.onet or {}).get("tasks") or []}.get(tid, {})
+        r = {x["task_id"]: x for x in self.rec.get("tasks") or []}.get(tid, {})
+        pills = f"<span class='pill blue'>{E(lab('task_label', val(r.get('task_label'))) or '')}</span>"
+        if val(r.get("soc_major_group")) not in (None, "", "not_applicable"):
+            pills += f" <span class='pill'>SOC {E(lab('soc_major_group', val(r.get('soc_major_group'))) or '')}</span>"
+        gw = "".join(f"<li><b>{E(g['gwa_title'])}</b> <span class='mut'>{E(g['gwa_id'])} — {E(g.get('why', ''))}</span></li>" for g in on.get("gwas") or [])
+        iw = "".join(f"<li>{E(i['iwa_title'].rstrip('.'))} <span class='mut'>{E(i['iwa_id'])} — {E(i.get('why', ''))}</span></li>" for i in on.get("iwas") or [])
+        onet = (f"<div class='onet'><div class='mut'>O*NET generalized work activities</div><ul>{gw}</ul><div class='mut'>intermediate work activities</div><ul>{iw}</ul></div>"
+                if gw or iw else "<div class='mut'>no O*NET activities yet</div>")
+        return (f"<h4 class='task'>{E(tid)} · {E(t.get('name') or '')} {pills}</h4><p>{E(t.get('description') or '')}</p>"
+                f"<div class='mut'>Who did it: {E(t.get('sample') or '')}</div>{onet}")
+
     def evidence_section(self):
         DIM = {"knowledge_education": "knowledge", "goal_path_specification": "goal & path", "interdependence": "interdependence", "resources_context": "resources", "what_was_done": "what was done"}
         out = []
-        for tid, rows in (self.d.get("task_evidence") or {}).items():
+        ev = self.d.get("task_evidence") or {}
+        for tid in self.tasks:
+            rows = ev.get(tid) or []
             found = sum(1 for r in rows if r.get("found"))
             items = "".join(f"<li class='{'' if r.get('found') else 'miss'}'><span class='mut'>p. {r.get('page')} · {E(', '.join(DIM.get(x, x) for x in r.get('informs') or []))}</span><br>{E(r['text'])}{'' if r.get('found') else ' <span class=chip>not located on the page</span>'}</li>" for r in rows)
-            out.append(f"<details><summary><b>{E(tid)}</b> {E(self.tasks.get(tid, {}).get('name', ''))} — {len(rows)} passages, {found} located verbatim, {sum(r.get('words', 0) for r in rows)} words</summary><ul class='ev'>{items}</ul></details>")
+            out.append(f"<div class='card'>{self.task_head(tid)}<details><summary>{len(rows)} passages a reader needs to judge the task, {found} located verbatim, {sum(r.get('words', 0) for r in rows)} words</summary><ul class='ev'>{items}</ul></details></div>")
         return "".join(out)
 
     def appendix_section(self):
@@ -273,7 +290,7 @@ class Page:
 .pp svg .lk{{fill:none;stroke:var(--line);stroke-width:1.2}}.pp svg .lk.ref{{stroke-dasharray:4 3}}.pp svg rect{{stroke:var(--stroke);stroke-width:.6}}.pp svg .nt{{fill:var(--task)}}.pp svg .nu{{fill:var(--unit)}}.pp svg .na{{fill:var(--arm)}}.pp svg .nr{{fill:var(--ref)}}
 .pp ul.ev{{padding-left:18px}}.pp ul.ev li{{margin:3px 0}}.pp li.miss{{color:var(--muted)}}.pp details{{margin:6px 0}}.pp summary{{cursor:pointer}}
 .pp .onet ul{{margin:2px 0 8px;padding-left:18px}}.pp img.tree{{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}}
-.pp .hero h1{{font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.15}}
+.pp .hero h1{{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.15;margin:4px 0 6px;max-width:64ch}}.pp .hero.small .wrap{{padding-block:22px 18px}}.pp .hero .lede{{font-size:1rem;margin:0}}
 .pp .band{{background:var(--band);border-radius:12px;padding:12px 16px;margin:14px 0}}.pp .facts{{margin:10px 0}}
 </style>
 </head>
@@ -291,13 +308,6 @@ class Page:
 </nav>
 <main>
 <div class="band"><b>{len(d['units'])} units</b> from {len(d['tasks'])} tasks, {len(d['outcomes'])} measures and {len(d['estimands'])} estimands · <b>{len(d['atomic_claims'])} atomic claims</b> from {sum(1 for s in d['abstract_sentences'] if s['kind'] == 'result')} abstract sentences, {n_num} with a number · <b>{n_ch} estimate numbers</b> traced, {n_ver} reproduced in code{f" ({n_other} other numbers in the claims are counts, names or scales)" if n_other else ""} · units with a headline claim: {sum(1 for x in d['decisions'] if x['claims'])} of {len(d['units'])} <span class="mut">· read by {E(d['model'])} on {E(d['at'][:10])}; every number below is the model's reading, not yet verified by a coder</span></div>
-
-<h2>The study</h2>
-{self.facts()}
-
-<h2>The tasks and their work activities</h2>
-<p class="mut">Each task as the paper describes it, its task label and occupation, and the O*NET work activities chosen in two steps: the generalized activity the core of the task falls under, then the intermediate activities under it that the participants actually did.</p>
-{self.tasks_section()}
 
 <h2>1 · The tripartite graph</h2>
 <p class="mut">Left the tasks, middle the units (an outcome category of one task; the measures of that outcome collapsed under it), right the arms the unit's estimands compare. Dashed links lead to a reference arm.</p>
@@ -318,7 +328,7 @@ class Page:
 {self.discussion_section()}
 
 <h2>6 · Everything a reader needs to judge each task</h2>
-<p class="mut">The passages a reader needs to judge the task on the four complexity dimensions and to know what was done, cut verbatim from the text; the dimensions each informs are tagged.</p>
+<p class="mut">Each task as the paper describes it, its label and occupation, the O*NET work activities chosen in two steps (the generalized activity the core of the task falls under, then the intermediate activities the participants actually did), and the passages a reader needs to judge the task on the four complexity dimensions, cut verbatim from the text with the dimensions each informs.</p>
 {self.evidence_section()}
 
 <h2>7 · The appendix and what it may hold</h2>
@@ -327,7 +337,17 @@ class Page:
 <h2>8 · The decision tree</h2>
 <p class="mut">The rule the decision per unit follows: a numeric claim that is printed or derived names the main estimate; a claim without a number is given one by the introduction or the discussion; a unit the abstract and the discussion leave out takes the lead estimate of the results.</p>
 <img class="tree" src="../img/main_estimate_tree.png" alt="the main-estimate decision tree">
+
+<h2>9 · The study</h2>
+{self.facts()}
+
+<h2>10 · The results as reported</h2>
+<p class="mut">From the current release: the study's tasks and arms, and its main estimates as reported, one table per treatment arm; a cell's tint is the sign of the effect once the better side is known, and hovering a cell shows the passage it was read from.</p>
+<article class="paper" id="results" data-rid="{E(d['record_id'])}"><p class="mut">loading the release…</p></article>
+<div id="panel"></div>
 </main>
+<script src="../lib/d3.v7.min.js"></script>
+<script type="module" src="../js/study-results.js"></script>
 </body>
 </html>
 """
