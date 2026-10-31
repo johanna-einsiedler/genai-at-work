@@ -22,9 +22,8 @@ the figure. The page fetches, so it needs an http server:
    a paper's subgroups, `drawSpread` in effects.js, is switched off for now.)
 5. Methods and status, the citation from `release.json`.
 
-`papers.html`: every study listed under each task type it covers; per study its design (the
-paper-level fields from the sidecar), its tasks and arms, and the main estimates as reported,
-one table per treatment arm.
+`papers.html`: the index of studies — every study listed under each task type it covers, then
+per study its design facts (the paper-level fields from the sidecar) and the link to its page.
 
 `papers/<rid>.html`: one page per study, built by `scripts/dashboard/paper_pages.py` from the
 headline-estimate trial (`labeling/headline_plan/trial_<rid>.json`), the split record and the
@@ -34,8 +33,10 @@ units and arms; the decision per unit (rule (i)–(iv)); each unit's level of an
 and arms; the abstract's claims with every number traced to a printed cell or a formula over
 printed cells checked in code; the discussion's claims for units the abstract leaves out; the
 passages a reader needs to judge each task; the appendix pointers; the decision tree
-(`img/main_estimate_tree.png`). `papers/pages.json` lists them; a study card on `papers.html`
-links to its page when one exists. Rebuild with
+(`img/main_estimate_tree.png`), and the study's tasks, arms and main estimates as reported from the
+release, one table per treatment arm with the quote tooltips (`js/study-results.js`, the renderer
+shared with the index in `js/study.js`). `papers/pages.json` lists the pages; the index links to
+them. Rebuild with
 
     python3 -m scripts.dashboard.paper_pages
 

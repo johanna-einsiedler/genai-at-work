@@ -5,13 +5,14 @@ import { buildModel, counts, labelFor, code } from "./derive.js";
 const FULL = /^(|full sample|all|overall|pooled|whole sample|entire sample|all participants|total)$/i;
 
 export async function loadAll() {
-  const cfg = await (await fetch("data/config.json", { cache: "no-cache" })).json();
-  const release = await loadRelease(`data/${cfg.release}`);
+  const DATA = new URL("../data/", import.meta.url);              // the same folder from index.html, papers.html and papers/<rid>.html
+  const cfg = await (await fetch(new URL("config.json", DATA), { cache: "no-cache" })).json();
+  const release = await loadRelease(new URL(cfg.release, DATA).href);
   const meta = release.meta;
   const tables = {};
   for (const u of meta.units) tables[u.id] = await release.table(u.id);
   let studies = null;
-  try { const r = await fetch(`data/${cfg.release}/studies.json`, { cache: "no-cache" }); if (r.ok) studies = await r.json(); } catch (e) { /* no sidecar */ }
+  try { const r = await fetch(new URL(`${cfg.release}/studies.json`, DATA), { cache: "no-cache" }); if (r.ok) studies = await r.json(); } catch (e) { /* no sidecar */ }
   const model = buildModel(release, tables, studies);
   for (const d of model.rows) d.subgroupRow = !FULL.test(d.subgroup.trim());
   for (const p of model.papers) { const s = studies && studies.studies && p.rid ? studies.studies[p.rid] : null; p.date = s && s.date ? s.date : null; }
