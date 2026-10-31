@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """Regenerate the search-terms table and the search-string appendix in the paper.
 
-    python3 -m scripts.search.paper_tables --tex overleaf/main.tex
+    python3 -m scripts.search.paper_tables --tex overleaf/main.tex            # Work experiments (T1)
+    python3 -m scripts.search.paper_tables --tex overleaf/T3.tex --tiers T3   # Labour market effects
 
 The paper's Table of terms and its appendix of full strings are generated from
 scripts/search/blocks.json, and its table of sources from the result files and
 the screening pool, so what the paper reports is what the code ran. Run this
 after any change to the terms or any new search run; it rewrites only those
-blocks (found by \\label{tab:terms}, \\label{tab:sources_<tier>} for each tier
-whose pool exists, \\label{tab:taxonomy} from the taxonomy module, and
-\\label{app:strings}) and leaves the prose alone.
+blocks (found by \\label{tab:terms}, \\label{tab:sources}, \\label{tab:agreement},
+\\label{tab:sources_<tier>} for each tier whose pool exists, \\label{tab:taxonomy}
+from the taxonomy module, and \\label{app:strings}) and leaves the prose alone.
+--tiers names the tiers the file reports: main.tex reports T1 (the default) and
+T3.tex, where the labels end in _T3 (tab:terms_T3, ...), reports T3. With one
+tier the tables drop their tier column and the agreement table its cross-tier row.
 """
 
 import argparse
@@ -50,23 +54,34 @@ def esc(s):
     return re.sub(r"([&%#_])", r"\\\1", s)
 
 
-def terms_table(blocks):
+def terms_table(blocks, tiers=None, label="tab:terms", strings="app:strings"):
+    """The terms by role, and by tier when more than one tier is shown."""
+    tiers = tiers or [t for _, t in TIERS]
+    shown = {NAME[t] for t in tiers} | {"both"}
     body, prev = [], None
     for role, tier, key in ROWS:
-        if key not in blocks["blocks"]:
+        if key not in blocks["blocks"] or tier not in shown:
             continue
         if prev and role.split(",")[0] != prev.split(",")[0]:
             body.append("\\midrule")
-        body.append(f"{role} & {tier} & \\terms{{{esc('; '.join(blocks['blocks'][key]['terms']))}}} \\\\[3pt]")
+        cell = f" & {tier}" if len(tiers) > 1 else ""
+        body.append(f"{role}{cell} & \\terms{{{esc('; '.join(blocks['blocks'][key]['terms']))}}} \\\\[3pt]")
         prev = role
-    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{3.2cm}"
-            ">{\\raggedright\\arraybackslash}p{2.5cm}>{\\raggedright\\arraybackslash}p{9.7cm}@{}}\n"
-            "\\caption{Search terms by role and tier. Within a row the terms are joined by OR; "
-            "a record must match every row of its tier's search. Matching is exact and "
-            "whole-word on title and abstract. The full search strings are given in "
-            "Appendix~\\ref{app:strings}.}\\label{tab:terms}\\\\\n"
-            "\\toprule\nRole & Tier & Terms \\\\\n\\midrule\n\\endfirsthead\n"
-            "\\toprule\nRole & Tier & Terms \\\\\n\\midrule\n\\endhead\n"
+    if len(tiers) > 1:
+        cols = ("@{}>{\\raggedright\\arraybackslash}p{3.2cm}>{\\raggedright\\arraybackslash}p{2.5cm}"
+                ">{\\raggedright\\arraybackslash}p{9.7cm}@{}")
+        caption = ("Search terms by role and tier. Within a row the terms are joined by OR; "
+                   "a record must match every row of its tier's search.")
+        head = "Role & Tier & Terms \\\\"
+    else:
+        cols = "@{}>{\\raggedright\\arraybackslash}p{3.2cm}>{\\raggedright\\arraybackslash}p{12.2cm}@{}"
+        caption = "Search terms by role. Within a row the terms are joined by OR; a record must match every row."
+        head = "Role & Terms \\\\"
+    return (f"\\begin{{longtable}}{{{cols}}}\n"
+            f"\\caption{{{caption} Matching is exact and whole-word on title and abstract. "
+            f"The full search strings are given in Appendix~\\ref{{{strings}}}.}}\\label{{{label}}}\\\\\n"
+            f"\\toprule\n{head}\n\\midrule\n\\endfirsthead\n"
+            f"\\toprule\n{head}\n\\midrule\n\\endhead\n"
             + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
 
 
@@ -227,13 +242,17 @@ def _tier_stats(tier):
             "flagged": sum(1 for p in pool if p.get("predatory_list")) + len(excluded)}
 
 
-def sources_table_both(blocks, label="tab:sources"):
-    """One table for both tiers: records per source and tier, and the records each source
-    returned without an abstract (summed over the tiers)."""
-    tiers = [t for _, t in TIERS]
+HEAD = {"T1": "Work\\\\ experiments", "T3": "Labour market\\\\ effects"}   # column heads, two lines
+
+
+def sources_table_both(blocks, label="tab:sources", tiers=None, terms="tab:terms"):
+    """Records per source, one column per tier shown, and the records each source returned
+    without an abstract (summed over the tiers shown)."""
+    tiers = tiers or [t for _, t in TIERS]
     body, total, no_ab, dates = [], {t: 0 for t in tiers}, 0, {t: [] for t in tiers}
+    ncol = len(tiers) + 3
     for group, rows in SOURCES:
-        body.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{group}}}}} \\\\")
+        body.append(f"\\multicolumn{{{ncol}}}{{@{{}}l}}{{\\emph{{{group}}}}} \\\\")
         for name, access, keys in rows:
             cells, na = [], 0
             for t in tiers:
@@ -251,7 +270,7 @@ def sources_table_both(blocks, label="tab:sources"):
                 total[t] += found
                 cells.append(_num(found))
             no_ab += na
-            body.append(f"\\quad {name} & {access} & {cells[0]} & {cells[1]} & {_num(na)} \\\\")
+            body.append(f"\\quad {name} & {access} & {' & '.join(cells)} & {_num(na)} \\\\")
     st = {t: _tier_stats(t) for t in tiers}
     tail = [("All sources, before de-duplication", [total[t] for t in tiers], _num(no_ab)),
             ("Unique records", [st[t]["unique"] for t in tiers], ""),
@@ -262,24 +281,33 @@ def sources_table_both(blocks, label="tab:sources"):
             ("Records for screening", [st[t]["screen"] for t in tiers], ""),
             ("\\quad of which in a journal on the predatory-journal list (flagged)",
              [st[t]["flagged"] for t in tiers], "")]
-    fz = frozen_entry("T1.primary", blocks)
+    fz = frozen_entry(f"{tiers[0]}.primary", blocks)
     window = f"{_long_date(fz['window'][0])} to {_long_date(fz['window'][1])}" if fz else "not yet frozen"
-    searched = "; ".join(f"{NAME[t]} searched {_date_range(min(dates[t]), max(dates[t]))}" for t in tiers)
-    head = ("Source & Access & \\multicolumn{1}{c}{\\begin{tabular}[b]{@{}c@{}}Work\\\\ experiments\\end{tabular}} & "
-            "\\multicolumn{1}{c}{\\begin{tabular}[b]{@{}c@{}}Labour market\\\\ effects\\end{tabular}} & "
-            "\\multicolumn{1}{c}{\\begin{tabular}[b]{@{}c@{}}No\\\\ abstract\\end{tabular}} \\\\")
+    col = lambda s: f"\\multicolumn{{1}}{{c}}{{\\begin{{tabular}}[b]{{@{{}}c@{{}}}}{s}\\end{{tabular}}}}"
+    if len(tiers) > 1:
+        searched = "; ".join(f"{NAME[t]} searched {_date_range(min(dates[t]), max(dates[t]))}" for t in tiers)
+        caption = (f"Sources searched and the records each returned, by tier (window {window}; {searched}). "
+                   f"The tier columns count records that match that tier's search terms of Table~\\ref{{{terms}}}. "
+                   "\\emph{No abstract} counts, over the tiers, the records the source returned without an abstract, ")
+        head = ("Source & Access & " + " & ".join(col(HEAD[t]) for t in tiers)
+                + " & " + col("No\\\\ abstract") + " \\\\")
+    else:
+        t = tiers[0]
+        caption = (f"Sources searched and the records each returned (window {window}; searched "
+                   f"{_date_range(min(dates[t]), max(dates[t]))}). \\emph{{Records}} match the search terms of "
+                   f"Table~\\ref{{{terms}}}. \\emph{{No abstract}} counts the records the source returned without "
+                   "an abstract, ")
+        head = "Source & Access & Records & " + col("No\\\\ abstract") + " \\\\"
+    caption += ("so the match is the source's own and is verified once the abstract is filled in. "
+                "\\emph{Full series}: every paper issued since 2022.")
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{3.2cm}"
-            ">{\\raggedright\\arraybackslash}p{4.1cm}rrr@{}}\n"
-            f"\\caption{{Sources searched and the records each returned, by tier (window {window}; {searched}). "
-            "The tier columns count records that match that tier's search terms of Table~\\ref{tab:terms}. "
-            "\\emph{No abstract} counts, over both tiers, the records the source returned without an "
-            "abstract, so the match is the source's own and is verified once the abstract is filled in. "
-            f"\\emph{{Full series}}: every paper issued since 2022.}}\\label{{{label}}}\\\\\n"
+            ">{\\raggedright\\arraybackslash}p{4.1cm}" + "r" * (len(tiers) + 1) + "@{}}\n"
+            f"\\caption{{{caption}}}\\label{{{label}}}\\\\\n"
             f"\\toprule\n{head}\n\\midrule\n\\endfirsthead\n"
             f"\\toprule\n{head}\n\\midrule\n\\endhead\n"
             + "\n".join(body) + "\n\\midrule\n"
-            + "\n".join(f"\\multicolumn{{2}}{{@{{}}>{{\\raggedright\\arraybackslash}}p{{7.3cm}}}}{{{lab}}} & {_num(v[0])} & {_num(v[1])} & {x} \\\\"
-                         for lab, v, x in tail)
+            + "\n".join(f"\\multicolumn{{2}}{{@{{}}>{{\\raggedright\\arraybackslash}}p{{7.3cm}}}}{{{lab}}} & "
+                        + " & ".join(_num(x) for x in v) + f" & {x} \\\\" for lab, v, x in tail)
             + "\n\\bottomrule\n\\end{longtable}")
 
 
@@ -320,21 +348,23 @@ def taxonomy_table():
             + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
 
 
-def agreement_table():
-    """Coder agreement before discussion, by tier and by coder pair, from the labelling files."""
+def agreement_table(tiers=None, label="tab:agreement"):
+    """Coder agreement before discussion, by tier and by coder pair, from the labelling files;
+    with one tier shown, over that tier's verdicts only."""
     sys.path.insert(0, str(ROOT))
     from scripts.screening.common import (CRITERIA, decide, kappa, read_csv, reference_agg,  # noqa
                                           tri)
     from scripts.screening.common import row_tiers as _row_tiers
-    TIERS = [t for _, t in globals()["TIERS"]]
-    row_tiers = lambda r: [t for t in _row_tiers(r) if t in TIERS]
+    ALL = [t for _, t in globals()["TIERS"]]
+    tiers = tiers or ALL
+    row_tiers = lambda r: [t for t in _row_tiers(r) if t in tiers]
     screen = ABSTRACT
     long = {(r["labeler"], r["record_id"]): r for r in read_csv(screen / "labels_long.csv")}
     asg = {r["record_id"]: r for r in read_csv(screen / "labels_assignment.csv")}
     sample = {r["record_id"]: r for r in read_csv(screen / "labels_sample.csv")}
     both = [rid for rid, a in asg.items() if all((c, rid) in long and int(long[(c, rid)]["complete"])
                                                  for c in (a["coder_a"], a["coder_b"]))
-            and rid in sample and sample[rid].get("stratum") in TIERS and row_tiers(sample[rid])]
+            and rid in sample and sample[rid].get("stratum") in ALL and row_tiers(sample[rid])]
     V = ("keep", "exclude")
 
     def verdicts(rid, t):                     # keep (include or full text) vs exclude
@@ -343,7 +373,7 @@ def agreement_table():
         return k(a["coder_a"]), k(a["coder_b"])
 
     rows = []
-    for t in TIERS:
+    for t in tiers:
         ids = [rid for rid in both if t in row_tiers(sample[rid])]
         vs = [verdicts(rid, t) for rid in ids]
         cells = [(tri(long[(asg[rid]["coder_a"], rid)][c]), tri(long[(asg[rid]["coder_b"], rid)][c]))
@@ -353,32 +383,37 @@ def agreement_table():
                      kappa([v[0] for v in vs], [v[1] for v in vs], classes=V),
                      len(cells), sum(x == y for x, y in cells) / len(cells),
                      kappa([c[0] for c in cells], [c[1] for c in cells])))
-    ea, eb = [], []
-    for rid in both:
-        a = asg[rid]; ts = row_tiers(sample[rid])
-        ea.append(all(v == "exclude" for v in decide(reference_agg(long[(a["coder_a"], rid)]), ts)["verdicts"].values()))
-        eb.append(all(v == "exclude" for v in decide(reference_agg(long[(a["coder_b"], rid)]), ts)["verdicts"].values()))
     pairs = []
     for pair in sorted({tuple(sorted((a["coder_a"], a["coder_b"]))) for a in asg.values()}):
         ids = [rid for rid in both if tuple(sorted((asg[rid]["coder_a"], asg[rid]["coder_b"]))) == pair]
         vs = [verdicts(rid, t) for rid in ids for t in row_tiers(sample[rid])]
         pairs.append((pair, len(ids), sum(x == y for x, y in vs) / len(vs),
                       kappa([v[0] for v in vs], [v[1] for v in vs], classes=V)))
-    body = ["\\multicolumn{7}{@{}l}{\\emph{By tier}} \\\\"]
+    body = ["\\multicolumn{7}{@{}l}{\\emph{By tier}} \\\\"] if len(tiers) > 1 else []
     for t, n, po, k2, nc, pc, kc in rows:
         body.append(f"\\quad {NAME[t]} & {n} & {po:.2f} & {k2:.2f} & {nc} & {pc:.2f} & {kc:.2f} \\\\")
-    po = sum(x == y for x, y in zip(ea, eb)) / len(both)
-    body.append(f"\\quad Record excluded from the review & {len(both)} & {po:.2f} & "
-                f"{kappa(ea, eb, classes=(True, False)):.2f} & & & \\\\")
-    body.append("\\multicolumn{7}{@{}l}{\\emph{By coder pair (all tiers of each record)}} \\\\")
+    if len(tiers) > 1:                        # excluded for every tier: a cross-tier verdict
+        ea, eb = [], []
+        for rid in both:
+            a = asg[rid]; ts = row_tiers(sample[rid])
+            ea.append(all(v == "exclude" for v in decide(reference_agg(long[(a["coder_a"], rid)]), ts)["verdicts"].values()))
+            eb.append(all(v == "exclude" for v in decide(reference_agg(long[(a["coder_b"], rid)]), ts)["verdicts"].values()))
+        po = sum(x == y for x, y in zip(ea, eb)) / len(both)
+        body.append(f"\\quad Record excluded from the review & {len(both)} & {po:.2f} & "
+                    f"{kappa(ea, eb, classes=(True, False)):.2f} & & & \\\\")
+        body.append("\\multicolumn{7}{@{}l}{\\emph{By coder pair (all tiers of each record)}} \\\\")
+        stop = "coders stop at the first false of a tier"
+    else:
+        body.append("\\multicolumn{7}{@{}l}{\\emph{By coder pair}} \\\\")
+        stop = "coders stop at the first false"
     for pair, n, pv, k3 in pairs:
         body.append(f"\\quad {' and '.join(pair)} & {n} & {pv:.2f} & {k3:.2f} & & & \\\\")
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{5.6cm}rrrrrr@{}}\n"
             "\\caption{Agreement between the two coders of each record before discussion. Decisions are each "
             "coder's own labels through the decision rule: a record is kept for full text screening (all criteria "
             "true, or some unclear) or excluded (a criterion false); $\\kappa$ is Cohen's kappa; criterion cells "
-            "are the criteria both coders assessed (coders stop at the first false of a tier).}"
-            "\\label{tab:agreement}\\\\\n"
+            f"are the criteria both coders assessed ({stop}).}}"
+            f"\\label{{{label}}}\\\\\n"
             "\\toprule\n"
             " & records & \\multicolumn{2}{c}{keep or exclude} & \\multicolumn{3}{c}{criterion cells} \\\\\n"
             "\\cmidrule(lr){3-4}\\cmidrule(lr){5-7}\n"
@@ -389,29 +424,35 @@ def agreement_table():
             + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
 
 
-def appendix(blocks):
-    out = ["\\section{Search strings}\\label{app:strings}\n"
+def appendix(blocks, tiers=None, label="app:strings", terms="tab:terms"):
+    tiers = tiers or [t for _, t in TIERS]
+    out = [f"\\section{{Search strings}}\\label{{{label}}}\n"
            "%==========================================================================\n\n"
-           "The strings below are the searches of Table~\\ref{tab:terms} as rendered for "
+           f"The strings below are the searches of Table~\\ref{{{terms}}} as rendered for "
            "OpenAlex; the\nother sources use the same terms in their own syntax. They are "
            "generated from the term\ndefinitions used by the search code, so the two cannot "
            "diverge.\n"]
-    for variant, label in TIERS:
+    for variant, t in TIERS:
+        if t not in tiers:
+            continue
         q = esc(render_openalex(variant_groups(variant, blocks))[0])
-        out.append(f"\\subsection*{{{NAME[label]}}}\n\n{{\\footnotesize\\ttfamily\\sloppy\\noindent {q}\\par}}\n")
-    out.append(prompt_appendix())
-    stats = ABSTRACT_T1 / "tables" / "appendix_t1_screening.tex"
-    if stats.exists():                       # written by screening/abstract/T1/compare.py
-        out.append("%==========================================================================\n"
-                   + stats.read_text())
-    stats3 = ABSTRACT_T1.parent / "T3" / "tables" / "appendix_t3_screening.tex"
-    if stats3.exists():                      # written by screening/abstract/T3/compare.py once the pool is screened
-        out.append("%==========================================================================\n"
-                   + stats3.read_text())
-    ext = LABELING / "tables" / "appendix_extraction.tex"
-    if ext.exists():                         # written by labeling/compare.py
-        out.append("%==========================================================================\n"
-                   + ext.read_text())
+        out.append(f"\\subsection*{{{NAME[t]}}}\n\n{{\\footnotesize\\ttfamily\\sloppy\\noindent {q}\\par}}\n")
+    if "T1" in tiers:
+        out.append(prompt_appendix())
+        stats = ABSTRACT_T1 / "tables" / "appendix_t1_screening.tex"
+        if stats.exists():                   # written by screening/abstract/T1/compare.py
+            out.append("%==========================================================================\n"
+                       + stats.read_text())
+    if "T3" in tiers:
+        stats3 = ABSTRACT_T1.parent / "T3" / "tables" / "appendix_t3_screening.tex"
+        if stats3.exists():                  # written by screening/abstract/T3/compare.py once the pool is screened
+            out.append("%==========================================================================\n"
+                       + stats3.read_text())
+    if "T1" in tiers:
+        ext = LABELING / "tables" / "appendix_extraction.tex"
+        if ext.exists():                     # written by labeling/compare.py
+            out.append("%==========================================================================\n"
+                       + ext.read_text())
     return "\n".join(out)
 
 
@@ -486,63 +527,61 @@ def keep_captions(before, after):
     return after
 
 
+def _swap(t, label, make):
+    """The longtable that carries \\label{label} replaced by make(); t unchanged when absent."""
+    tag = f"\\label{{{label}}}"
+    if tag not in t:
+        return t
+    lab = t.index(tag)
+    s = t.rindex("\\begin{longtable}", 0, lab)
+    e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
+    return t[:s] + make() + t[e:]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tex", required=True)
+    ap.add_argument("--tiers", nargs="+", choices=list(NAME), default=["T1"],
+                    help="the tiers the file reports (default T1, main.tex; T3 for T3.tex, "
+                         "whose labels end in _T3)")
     a = ap.parse_args()
     blocks = load_blocks()
+    tiers = [t for _, t in TIERS if t in a.tiers]
+    suffix = "" if "T1" in tiers else "_" + "".join(tiers)
+    L = lambda name: f"{name}{suffix}"
     p = Path(a.tex)
     t = p.read_text()
     t0 = t                                   # the manuscript as the authors left it
 
-    lab = t.index("\\label{tab:terms}")
-    s = t.rindex("\\begin{longtable}", 0, lab)
-    e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
-    t = t[:s] + terms_table(blocks) + t[e:]
+    t = _swap(t, L("tab:terms"), lambda: terms_table(blocks, tiers, L("tab:terms"), L("app:strings")))
+    t = _swap(t, L("tab:sources"), lambda: sources_table_both(blocks, L("tab:sources"), tiers, L("tab:terms")))
 
-    if "\\label{tab:sources}" in t:
-        lab = t.index("\\label{tab:sources}")
-        s = t.rindex("\\begin{longtable}", 0, lab)
-        e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
-        t = t[:s] + sources_table_both(blocks) + t[e:]
-
-    for variant, tier in TIERS:
-        label = f"\\label{{tab:sources_{tier}}}"
-        if label not in t:
+    for variant, tier in TIERS:              # per-tier tables with the "only here" column
+        label = f"tab:sources_{tier}"
+        if label == L("tab:sources") or f"\\label{{{label}}}" not in t:
             continue
         if not (POOL / f"{tier}_pool.jsonl").exists():
             print(f"no {tier} pool yet; leaving {label} as it is", file=sys.stderr)
             continue
-        lab = t.index(label)
-        s = t.rindex("\\begin{longtable}", 0, lab)
-        e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
-        t = t[:s] + sources_table(blocks, variant, f"tab:sources_{tier}") + t[e:]
+        t = _swap(t, label, lambda: sources_table(blocks, variant, label))
 
-    if "\\label{tab:pool_all}" in t:
-        lab = t.index("\\label{tab:pool_all}")
-        s = t.rindex("\\begin{longtable}", 0, lab)
-        e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
-        t = t[:s] + pool_table() + t[e:]
-    if "\\label{tab:taxonomy}" in t and TAXONOMY.exists():
-        lab = t.index("\\label{tab:taxonomy}")
-        s = t.rindex("\\begin{longtable}", 0, lab)
-        e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
-        t = t[:s] + taxonomy_table() + t[e:]
+    t = _swap(t, "tab:pool_all", pool_table)
+    if TAXONOMY.exists():
+        t = _swap(t, "tab:taxonomy", taxonomy_table)
+    if (ABSTRACT / "labels_long.csv").exists():
+        t = _swap(t, L("tab:agreement"), lambda: agreement_table(tiers, L("tab:agreement")))
 
-    if "\\label{tab:agreement}" in t and (ABSTRACT / "labels_long.csv").exists():
-        lab = t.index("\\label{tab:agreement}")
-        s = t.rindex("\\begin{longtable}", 0, lab)
-        e = t.index("\\end{longtable}", lab) + len("\\end{longtable}")
-        t = t[:s] + agreement_table() + t[e:]
-
-    s = t.index("\\section{Search strings}")
-    e = t.index("\\end{document}")
-    t = t[:s] + appendix(blocks) + "\n" + t[e:]
+    tag = f"\\label{{{L('app:strings')}}}"
+    if tag in t:                             # the appendix: from the strings section to the end
+        s = t.rindex("\\section{", 0, t.index(tag))
+        e = t.index("\\end{document}") if "\\end{document}" in t else len(t)
+        t = t[:s] + appendix(blocks, tiers, L("app:strings"), L("tab:terms")) + "\n" + t[e:]
 
     t = keep_captions(t0, t)
     p.write_text(t)
-    print(f"rewrote the terms table, the sources table, the agreement table and the appendix in {p}")
+    print(f"rewrote the terms table, the sources table, the agreement table and the appendix in {p} "
+          f"({', '.join(NAME[t] for t in tiers)})")
     return 0
 
 
