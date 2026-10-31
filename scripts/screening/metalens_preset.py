@@ -46,15 +46,19 @@ TRI = ["true", "false", "unclear"]
 HELP = {
     "t1_ai_treatment": ("AI as the treatment",
                         "people use, receive or work alongside a generative AI tool and the study estimates the "
-                        "effect of that; a multimodal LLM or chatbot counts, image-analysis software alone does not; "
-                        "false when every arm uses AI or the treatment is training in AI use, when AI is only the "
-                        "researchers' method, or when it is evaluated on its own"),
+                        "effect of that; a multimodal LLM or chatbot counts, image-analysis, prediction, scoring or "
+                        "feedback algorithms and other non-generative tools do not; the arms must contrast forms of AI use "
+                        "(AI against no AI, or one form of AI against another: two tools, with and without a feature, "
+                        "different roles); false when the arms differ only by training in the same AI, when AI is only "
+                        "the researchers' method, or when it is evaluated on its own"),
     "t1_work_outcome": ("A work outcome",
                         "performance on a work task (productivity, time, quality, accuracy, creativity, errors); "
                         "writing and translation count, foreign-language learning does not; the AI must be used "
                         "while the measured output is produced (a tutor, feedback tool or training measured "
-                        "afterwards is a learning outcome); false for learning outcomes, patient or consumer "
-                        "outcomes, attitudes alone"),
+                        "afterwards on unaided work is a learning outcome, whoever the participants are; the activity "
+                        "done with the AI being itself the work task counts); a worker's output measured only per "
+                        "recipient is a work outcome (criterion 3 fails instead); false for learning outcomes, patient "
+                        "or consumer outcomes, workload or strain, attitudes alone"),
     "t1_per_person_team": ("Measured per person, team or firm",
                            "the outcome is reported per unit that does the work: a worker (possibly over time, as "
                            "worker-weeks or worker-chats), a team (including a repository or project whose "

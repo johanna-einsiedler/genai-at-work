@@ -84,7 +84,7 @@ def fold_export(export, day, title, rows, decided):
                 continue
             val = str(val)
             old = decided.get((rid, crit))
-            if old and str(old["value"]) == val:
+            if old and (str(old["value"]) == val or old["decided_at"] >= day):     # decided since the export: the ledger wins
                 continue
             if shown and str(shown.get(crit) if shown.get(crit) not in (None, "") else "") == val:
                 continue
@@ -98,20 +98,22 @@ def fold_export(export, day, title, rows, decided):
     return new, reversals
 
 
-def gold_rows(base, decided, export):
+def gold_rows(base, decided, export, day):
     out = {}
     for rid, b in base.items():
         g = {"record_id": rid, "title": b["title"], "coders": b["coders"], "adjudicated": int(rid in export),
              "note": (export.get(rid) or {}).get("notes", "")}
         e = export.get(rid) or {}
+        verified = e.get("status") == "verified"
         for crit in CRITS:
             d = decided.get((rid, crit))
-            if e.get("status") == "verified" and e["values"].get(crit):
-                g[crit], g[f"{crit}_source"] = e["values"][crit], "adjudicated"
-            elif d and d["value"] in ("true", "false"):
+            e_val = e["values"].get(crit) if verified else ""
+            if d and d["value"] in ("true", "false") and (not e_val or d["decided_at"] >= day):   # a decision since the export wins
                 g[crit], g[f"{crit}_source"] = d["value"], "decided"
-                if not g["note"] and d.get("note"):
+                if d.get("note"):
                     g["note"] = d["note"]
+            elif e_val:
+                g[crit], g[f"{crit}_source"] = e_val, "adjudicated"
             elif d and d["value"] == "open":
                 g[crit], g[f"{crit}_source"] = "", "open"
             elif b[crit]:
@@ -120,7 +122,7 @@ def gold_rows(base, decided, export):
             else:
                 g[crit], g[f"{crit}_source"] = "", ""
         dn = decided.get((rid, "t1_n"))
-        n = e["values"]["t1_n"] if e.get("status") == "verified" and e["values"].get("t1_n") is not None else dn["value"] if dn else b["t1_n"]
+        n = dn["value"] if dn and (not verified or e["values"].get("t1_n") is None or dn["decided_at"] >= day) else e["values"]["t1_n"] if verified and e["values"].get("t1_n") is not None else b["t1_n"]
         g["t1_n"] = int(n) if str(n).lstrip("-").isdigit() else ""
         g["verdict"] = paper_label({c: g[c] for c in CRITS}).replace("unclear", "open")
         g["t1"] = ("yes" if g["t1_n"] != "" and g["t1_n"] >= THRESHOLD else "n unknown" if g["t1_n"] == "" else "no: n under the threshold") if g["verdict"] == "include" else g["verdict"]
@@ -167,7 +169,7 @@ def main() -> int:
         with DECISIONS.open("a", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["record_id", "criterion", "value", "by", "decided_at", "note"])
             w.writerows(new)
-    gold = gold_rows(base, decided, export)
+    gold = gold_rows(base, decided, export, day)
     cols = ["record_id", "title", "coders", "adjudicated", "verdict", "t1", "t1_n"] + [x for c in CRITS for x in (c, f"{c}_source")] + ["note"]
     with OUT_CSV.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)

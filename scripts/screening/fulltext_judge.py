@@ -73,7 +73,7 @@ FULLTEXT = Path(os.environ.get("FULLTEXT_DIR") or FULLTEXT_ROOT / TIER)
 STORE = FULLTEXT / "llm"
 PROMPT_FILE = FULLTEXT / "prompts" / f"fulltext_{TIER.lower()}v0.md"
 MODEL = "gemini-3.1-pro-preview"
-SOURCE_PROMPT = {"T1": "t1v1", "T3": "t3v1"}[TIER]   # the abstract prompt version the criteria come from (t1v0 approved; t1v1 rewords criterion 3)
+SOURCE_PROMPT = {"T1": "t1v2", "T3": "t3v1"}[TIER]   # the abstract prompt version the criteria come from (t1v0 approved; t1v1 reworded criterion 3; t1v2 folds the agreed rules in)
 CRITS = list(CRITERIA[TIER])     # T1: t1_ai_treatment, t1_work_outcome, t1_per_person_team, t1_design
 HAS_N = TIER == "T1"             # the sample size is recorded at full text for T1 only (T3 has no n rule)
 DELTA = 0.2
