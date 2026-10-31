@@ -8,7 +8,7 @@
   },
   "research_design": {
    "value": "field_rct",
-   "quote": "cross-industry field experiment to measure how access to an integrated generative AI tool, Microsoft 365 Copilot (hereafter, Copilot), changed work patterns.",
+   "quote": "Microsoft partnered with 66 large firms to run a cross-industry field experiment",
    "page": 1,
    "proposed": null,
    "_check": "page"
@@ -21,14 +21,15 @@
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "Using worker i by week t level data, our intent-to-treat (OLS) estimates come from",
+   "quote": "Using worker i by week t level data, our intent-to-treat (OLS) estimates come from:",
    "page": 7,
    "proposed": null,
    "_check": "page"
   },
   "data_source": {
    "value": [
-    "private_admin_data"
+    "private_admin_data",
+    "experimental_data"
    ],
    "quote": "We use telemetry data collected by Microsoft products to track workers’ behavior during the experiment",
    "page": 2,
@@ -37,14 +38,14 @@
   },
   "period_start_year": {
    "value": 2023,
-   "quote": "Between September 2023 and October 2024, Microsoft partnered with 66 large firms to run a cross-industry field experiment",
-   "page": 1,
+   "quote": "For all firms, our data sample begins on May 1, 2023, providing at least 4 months of data before any Copilot licenses were allocated.",
+   "page": 18,
    "_check": "page"
   },
-  "period_start_month": 9,
+  "period_start_month": 5,
   "period_end_year": {
    "value": 2024,
-   "quote": "Between September 2023 and October 2024, Microsoft partnered with 66 large firms to run a cross-industry field experiment",
+   "quote": "Between September 2023 and October 2024, Microsoft partnered with 66 large firms",
    "page": 1,
    "_check": "page"
   },
@@ -57,7 +58,7 @@
   },
   "preregistered": {
    "value": "not_stated",
-   "quote": "Between September 2023 and October 2024, Microsoft partnered with 66 large firms to run a cross-industry field experiment",
+   "quote": "Microsoft partnered with 66 large firms to run a cross-industry field experiment",
    "page": 1,
    "_check": "page"
   },
@@ -80,27 +81,27 @@
    "value": [
     "supply"
    ],
-   "quote": "In everyday settings, workers must first learn which parts of their job benefit from the use of new tools and then change their work habits.",
+   "quote": "present field evidence on the adoption of generative AI tools and their effects on the way knowledge workers do their jobs.",
    "page": 1,
    "_check": "page"
   },
-  "study_notes": "The study was conducted with 66 large firms where participating knowledge workers were randomly assigned Microsoft 365 Copilot licenses.",
+  "study_notes": "The study evaluates Microsoft 365 Copilot usage and its impacts on email, meeting, and document creation behaviors among 7,137 knowledge workers at 66 large firms using product telemetry data.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "The study design is clearly stated as a field RCT at 66 firms utilizing Microsoft telemetry data."
+    "notes": "The research design, sample size, unit of analysis, and dates are explicitly stated."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Routine knowledge work",
+   "task_name": "Daily knowledge work using Microsoft Office applications",
    "task_label": {
     "value": "other",
     "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
     "page": 1,
-    "proposed": "knowledge work",
+    "proposed": "daily knowledge work",
     "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation).",
     "_check": "snapped"
    },
@@ -124,31 +125,31 @@
     "_check": "snapped"
    },
    "knowledge_education": {
-    "value": "Workers were knowledge workers at large firms who already knew how to use Microsoft Office applications and were performing their regular job duties.",
+    "value": "Workers had to be familiar with their job responsibilities and the Microsoft Office applications they used daily.",
+    "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated",
+    "page": 1,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Goals and paths were defined by the workers' daily jobs, varying from handling specific emails to participating in meetings and writing documents.",
+    "quote": "In everyday settings, workers must first learn which parts of their job benefit from the use of new tools and then change their work habits.",
+    "page": 1,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Work involved both independent tasks (like reading emails) and collaboration with others through meetings and co-authored documents.",
+    "quote": "We identify close colleagues as the coworkers one interacts with most frequently through emails, meetings, and joint writing.",
+    "page": 12,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Workers had access to their standard Microsoft 365 applications, existing organizational documents, and their regular networks.",
     "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
     "page": 1,
     "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation).",
     "_check": "snapped"
    },
-   "goal_path_specification": {
-    "value": "Workers completed their normal daily tasks without any assigned goals or specified paths from the experimenters.",
-    "quote": "treated workers were not required to use the tools or deploy them for specific work tasks.",
-    "page": 3,
-    "_check": "page"
-   },
-   "interdependence": {
-    "value": "The work included both solitary tasks like managing emails and collaborative tasks like attending Teams meetings and editing shared documents.",
-    "quote": "Our primary outcome measures are related to time use (e.g. time spent in meetings or reading emails) and quantities of activities",
-    "page": 2,
-    "_check": "page"
-   },
-   "resources_context": {
-    "value": "Workers used standard enterprise software (Microsoft Office) and had access to their regular work emails, documents, and firm resources.",
-    "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated",
-    "page": 1,
-    "_check": "page"
-   },
-   "task_notes": "Workers performed their regular knowledge work using Microsoft Office applications.",
+   "task_notes": "The task represents the actual real-world daily work of professionals across 66 large firms, measured unobtrusively via Microsoft product telemetry.",
    "arms": [
     {
      "arm_id": "C",
@@ -156,33 +157,33 @@
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "controls continued working with their current technologies.",
+      "quote": "Each firm recruited at least 100 workers for random assignment to treatment and control groups... controls continued working with their current technologies.",
       "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "participating workers",
-      "quote": "The firms span a range of industries (see Figure A.1a). All are very large and most operate in multiple countries.",
-      "page": 3,
+      "value": "Workers randomly assigned to the control group.",
+      "quote": "controls continued working with their current technologies.",
+      "page": 1,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "As expected, the sample is dominated by knowledge workers who regularly do the kinds of emailing and word processing tasks for which Copilot was designed.",
+      "quote": "sample is dominated by knowledge workers who regularly do the kinds of emailing and word processing tasks",
       "page": 4,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "As expected, the sample is dominated by knowledge workers who regularly do the kinds of emailing and word processing tasks for which Copilot was designed.",
+      "quote": "sample is dominated by knowledge workers who regularly do the kinds of emailing and word processing tasks for which Copilot was designed.",
       "page": 4,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Firms opted into the study in response to only modest incentives and may be more proactive in adopting new technologies than the average firm.",
-      "page": 3,
+      "quote": "we caveat that participating workers may not be representative of the overall worker population at participating firms, or of knowledge workers more broadly.",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
@@ -196,11 +197,11 @@
      },
      "n_arm": {
       "value": 3453,
-      "quote": "Table B.2: Pre-Period Balance Test ... Number of workers 3453 3684",
-      "page": 24
+      "quote": "7,137 participating workers (3,684 treated) across 66 firms.",
+      "page": 3
      },
      "arm_description": {
-      "value": "controls continued working with their current technologies.",
+      "value": "Continued working with their current technologies without access to Microsoft 365 Copilot.",
       "quote": "controls continued working with their current technologies.",
       "page": 1
      },
@@ -233,13 +234,13 @@
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Control group is clearly defined."
+       "notes": "Clearly identified as a concurrent control group from the same RCT sample."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "Treated",
+     "arm_label": "Treatment (Copilot)",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -248,28 +249,28 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "participating workers",
-      "quote": "The firms span a range of industries (see Figure A.1a). All are very large and most operate in multiple countries.",
-      "page": 3,
+      "value": "Workers randomly assigned to receive Copilot licenses.",
+      "quote": "Treated workers received access to this new generative AI tool",
+      "page": 1,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "As expected, the sample is dominated by knowledge workers who regularly do the kinds of emailing and word processing tasks for which Copilot was designed.",
+      "quote": "sample is dominated by knowledge workers who regularly do the kinds of emailing and word processing tasks",
       "page": 4,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "As expected, the sample is dominated by knowledge workers who regularly do the kinds of emailing and word processing tasks for which Copilot was designed.",
+      "quote": "sample is dominated by knowledge workers who regularly do the kinds of emailing and word processing tasks for which Copilot was designed.",
       "page": 4,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Firms opted into the study in response to only modest incentives and may be more proactive in adopting new technologies than the average firm.",
-      "page": 3,
+      "quote": "we caveat that participating workers may not be representative of the overall worker population at participating firms, or of knowledge workers more broadly.",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
@@ -283,18 +284,18 @@
      },
      "n_arm": {
       "value": 3684,
-      "quote": "Appendix A includes more details on the 7,137 participating workers (3,684 treated) across 66 firms.",
+      "quote": "7,137 participating workers (3,684 treated) across 66 firms.",
       "page": 3
      },
      "arm_description": {
-      "value": "Treated workers received access to this new generative AI tool",
-      "quote": "Treated workers received access to this new generative AI tool",
+      "value": "Access to Microsoft 365 Copilot, an integrated generative AI tool.",
+      "quote": "Treated workers received access to this new generative AI tool while controls continued working with their current technologies.",
       "page": 1
      },
      "arm_notes": null,
      "ai_model": {
       "value": "Microsoft 365 Copilot",
-      "quote": "Microsoft 365 Copilot (hereafter, Copilot)",
+      "quote": "access to an integrated generative AI tool, Microsoft 365 Copilot (hereafter, Copilot)",
       "page": 1,
       "_check": "page"
      },
@@ -307,20 +308,20 @@
      },
      "is_agentic": {
       "value": false,
-      "quote": "Copilot integrated AI into applications the workers already used regularly in their jobs.",
-      "page": 2,
+      "quote": "The Word Copilot can draft text from prompts and answer questions about document content.",
+      "page": 4,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "The Copilot licenses were assigned at random among experiment-eligible workers",
-      "page": 3,
+      "quote": "Treated workers received access to this new generative AI tool",
+      "page": 1,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treated group clearly defined with randomized access to Copilot."
+       "notes": "Treatment access and features are explicitly described in the methodology."
       }
      }
     }
@@ -328,11 +329,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "The task is everyday knowledge work using standard digital tools."
+     "notes": "Task spans daily work routines across applications; clearly stated in abstract and introduction."
     },
     "complexity": {
-     "level": "high",
-     "notes": "Standard white-collar knowledge work."
+     "level": "medium",
+     "notes": "Complexity is derived from understanding general knowledge work routines rather than a single explicit lab task."
     }
    }
   }

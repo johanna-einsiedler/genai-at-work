@@ -26,6 +26,19 @@ the figure. The page fetches, so it needs an http server:
 paper-level fields from the sidecar), its tasks and arms, and the main estimates as reported,
 one table per treatment arm.
 
+`papers/<rid>.html`: one page per study, built by `scripts/dashboard/paper_pages.py` from the
+headline-estimate trial (`labeling/headline_plan/trial_<rid>.json`), the split record and the
+O*NET pass (`labeling/split/<rid>/onet.json`): the study's design facts; its tasks with their
+label, occupation and O*NET work activities; the tripartite graph of tasks, outcome-category
+units and arms; the decision per unit (rule (i)–(iv)); each unit's level of analysis, estimand
+and arms; the abstract's claims with every number traced to a printed cell or a formula over
+printed cells checked in code; the discussion's claims for units the abstract leaves out; the
+passages a reader needs to judge each task; the appendix pointers; the decision tree
+(`img/main_estimate_tree.png`). `papers/pages.json` lists them; a study card on `papers.html`
+links to its page when one exists. Rebuild with
+
+    python3 -m scripts.dashboard.paper_pages
+
 `js/derive.js` holds the only derivations (percent change from a mean difference and the
 reference mean, Hedges' g from both arms' mean, SD and n, the sign flipped where lower is
 better); `scripts/dashboard/check.py` recomputes them in Python and prints the counts.

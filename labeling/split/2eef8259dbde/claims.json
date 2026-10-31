@@ -2,15 +2,15 @@
  "record_id": "2eef8259dbde",
  "title": "Shifting Work Patterns with Generative AI",
  "status": "done",
- "at": "2026-10-30 21:26",
+ "at": "2026-10-31 03:06",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 23369,
-  "output_tokens": 522,
-  "thinking_tokens": 4765
+  "input_tokens": 16068,
+  "output_tokens": 551,
+  "thinking_tokens": 5639
  },
- "cost": 0.110182,
+ "cost": 0.106416,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -92,12 +92,11 @@
    "intro_has_number": true,
    "note": "The abstract mentions 80% of treated workers used the tool, but the introduction states over 90% used it at least once and usage stabilized at just under 40%.",
    "estimate_ids": [
-    "est_table2_o1",
-    "est_table2_o4",
-    "est_table2_o18"
+    "est_e_o1_t2_iv",
+    "est_e_o18_t2_ols"
    ],
    "coverage": "partial",
-   "why": "The record contains Intention-to-Treat estimates (a 1.37-hour reduction for email, and 0.25 to 0.33-hour reductions for out-of-hours time) rather than the Local Average Treatment Effect of 2 hours stated in the claim, and it lacks the 80% usage rate.",
+   "why": "The record prints the 2-hour reduction in email time (Outlook) and the 0.25-hour reduction in total out-of-hours time, but lacks the 80% usage rate among treated workers.",
    "number_checks": [
     {
      "number": "80%",
@@ -111,46 +110,46 @@
      "number": "two",
      "value": 2.0,
      "from": "abstract",
-     "found": "rounded",
-     "in": "est_table2_o1",
-     "field": "quote"
+     "found": "exact",
+     "in": "est_e_o1_t2_iv",
+     "field": "text_quote"
     },
     {
      "number": "2",
      "value": 2.0,
      "from": "I30",
-     "found": "rounded",
-     "in": "est_table2_o1",
-     "field": "quote"
+     "found": "exact",
+     "in": "est_e_o1_t2_iv",
+     "field": "text_quote"
     },
     {
      "number": "17%",
      "value": 17.0,
      "from": "I30",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_e_o1_t2_iv",
+     "field": "text_quote"
     },
     {
      "number": "0.25",
      "value": 0.25,
      "from": "I34",
      "found": "exact",
-     "in": "est_table2_o18",
+     "in": "est_e_o18_t2_ols",
      "field": "effect_reported"
     },
     {
      "number": "9%",
      "value": 9.0,
      "from": "I34",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_e_o18_t2_ols",
+     "field": "text_quote"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "3/6",
+   "numbers_found": "5/6",
    "flag": null
   },
   {
@@ -175,9 +174,12 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_table2_o6",
-    "est_table2_o9",
-    "est_table2_o16"
+    "est_e_o6_t2_ols",
+    "est_e_o6_t2_iv",
+    "est_e_o9_t2_ols",
+    "est_e_o9_t2_iv",
+    "est_e_o16_t2_ols",
+    "est_e_o16_t2_iv"
    ],
    "coverage": "consistent",
    "why": null,
@@ -431,89 +433,64 @@
   }
  ],
  "estimates_claimed": {
-  "est_table2_o1": [
+  "est_e_o1_t2_iv": [
    "A3"
   ],
-  "est_table2_o4": [
+  "est_e_o18_t2_ols": [
    "A3"
   ],
-  "est_table2_o18": [
-   "A3"
-  ],
-  "est_table2_o6": [
+  "est_e_o6_t2_ols": [
    "A4"
   ],
-  "est_table2_o9": [
+  "est_e_o6_t2_iv": [
    "A4"
   ],
-  "est_table2_o16": [
+  "est_e_o9_t2_ols": [
+   "A4"
+  ],
+  "est_e_o9_t2_iv": [
+   "A4"
+  ],
+  "est_e_o16_t2_ols": [
+   "A4"
+  ],
+  "est_e_o16_t2_iv": [
    "A4"
   ]
  },
  "main_unclaimed": [
-  "est_table2_o2",
-  "est_table2_o3",
-  "est_table2_o5",
-  "est_table2_o7",
-  "est_table2_o8",
-  "est_table2_o10",
-  "est_table2_o11",
-  "est_table2_o12",
-  "est_table2_o13",
-  "est_table2_o14",
-  "est_table2_o15",
-  "est_table2_o17",
-  "est_D1_o1",
-  "est_D1_o2",
-  "est_D1_o3",
-  "est_D1_o4",
-  "est_D1_o5",
-  "est_D1_o6",
-  "est_D1_o7",
-  "est_D1_o8",
-  "est_D1_o9",
-  "est_D1_o10",
-  "est_D1_o11",
-  "est_D1_o12",
-  "est_D1_o13",
-  "est_D1_o14",
-  "est_D1_o15",
-  "est_D1_o16",
-  "est_D1_o17",
-  "est_D1_o18",
-  "est_D2_o19",
-  "est_D2_o20",
-  "est_D2_o21",
-  "est_D2_o22",
-  "est_D2_o23",
-  "est_D2_o24",
-  "est_D2_o25",
-  "est_D2_o26",
-  "est_D2_o27",
-  "est_D5_o1",
-  "est_D5_o2",
-  "est_D5_o3",
-  "est_D5_o4",
-  "est_D5_o5",
-  "est_D5_o6",
-  "est_D5_o7",
-  "est_D5_o8",
-  "est_D5_o9",
-  "est_D5_o10",
-  "est_D5_o11",
-  "est_D5_o12",
-  "est_D5_o13",
-  "est_D5_o14",
-  "est_D5_o15",
-  "est_D5_o16",
-  "est_D5_o17",
-  "est_D5_o18",
-  "est_D4_EN_top",
-  "est_D4_EN_bot",
-  "est_D4_EN_diff",
-  "est_D4_NN_top",
-  "est_D4_NN_bot",
-  "est_D4_NN_diff"
+  "est_e_o1_t2_ols",
+  "est_e_o2_t2_ols",
+  "est_e_o3_t2_ols",
+  "est_e_o4_t2_ols",
+  "est_e_o5_t2_ols",
+  "est_e_o7_t2_ols",
+  "est_e_o8_t2_ols",
+  "est_e_o10_t2_ols",
+  "est_e_o11_t2_ols",
+  "est_e_o12_t2_ols",
+  "est_e_o13_t2_ols",
+  "est_e_o14_t2_ols",
+  "est_e_o15_t2_ols",
+  "est_e_o17_t2_ols",
+  "est_e_o1_t3_dir",
+  "est_e_o1_t3_team",
+  "est_e_o1_t3_int",
+  "est_e_o2_t3_dir",
+  "est_e_o2_t3_team",
+  "est_e_o2_t3_int",
+  "est_e_o3_t3_dir",
+  "est_e_o3_t3_team",
+  "est_e_o3_t3_int",
+  "est_e_o19_td2_ols",
+  "est_e_o20_td2_ols",
+  "est_e_o21_td2_ols",
+  "est_e_o22_td2_ols",
+  "est_e_o23_td2_ols",
+  "est_e_o24_td2_ols",
+  "est_e_o25_td2_ols",
+  "est_e_o26_td2_ols",
+  "est_e_o27_td2_ols"
  ],
  "counts": {
   "sentences": 4,
@@ -527,6 +504,6 @@
   "partial": 1,
   "none": 0,
   "numbers_stated": 6,
-  "numbers_found": 3
+  "numbers_found": 5
  }
 }

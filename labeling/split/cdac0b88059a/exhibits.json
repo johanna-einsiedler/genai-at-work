@@ -96,7 +96,7 @@
      "markdown": "| Variable | All | Never Treated | Treated, Pre | Treated, Post |\n|---|---|---|---|---|\n| Chats | 3,007,501 | 945,954 | 882,105 | 1,180,446 |\n| Agents | 5,179 | 3,523 | 1,341 | 1,636 |\n| Number of Teams | 133 | 111 | 80 | 81 |\n| Share US Agents | .11 | .15 | .081 | .072 |\n| Distinct Locations | 25 | 25 | 18 | 17 |\n| Average Chats per Month | 127 | 83 | 147 | 188 |\n| Average Handle Time (Min) | 41 | 43 | 43 | 35 |\n| St. Average Handle Time (Min) | 23 | 24 | 24 | 22 |\n| Resolution Rate | .82 | .78 | .82 | .84 |\n| Resolutions Per Hour | 2.1 | 1.7 | 2 | 2.5 |\n| Customer Satisfaction (NPS) | 79 | 78 | 80 | 80 |"
     }
    ],
-   "notes": "This table shows conversations, agent characteristics and issue resolution rates, customer satisfaction and average call duration. The sample in Column 1 consists of all agents in our sample. Column 2 includes control agents who were never given access to the AI model. Column 3 and 4 present pre-and-post AI model deployment summary statistics for treated agents who were given access to the AI model. All data come from the firm’s internal software systems.",
+   "notes": "Notes: This table shows conversations, agent characteristics and issue resolution rates, customer satisfaction and average call duration. The sample in Column 1 consists of all agents in our sample. Column 2 includes control agents who were never given access to the AI model. Column 3 and 4 present pre-and-post AI model deployment summary statistics for treated agents who were given access to the AI model. All data come from the firm’s internal software systems.",
    "cells_checked": 44,
    "cells_found": 44,
    "check": "table_cells"
@@ -139,18 +139,18 @@
       [
        "Ever Treated",
        "0.109*",
+       "",
+       "",
        "0.0572*",
-       "",
-       "",
        "",
        ""
       ],
       [
        "Ever Treated (SE)",
        "(0.0582)",
+       "",
+       "",
        "(0.0316)",
-       "",
-       "",
        "",
        ""
       ],
@@ -218,10 +218,10 @@
        ""
       ]
      ],
-     "markdown": "| VARIABLES | (1) Res./Hr | (2) Res./Hr | (3) Res./Hr | (4) Log(Res./Hr) | (5) Log(Res./Hr) | (6) Log(Res./Hr) |\n|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | 0.468*** | 0.371*** | 0.301*** | 0.221*** | 0.180*** | 0.138*** |\n| Post AI X Ever Treated (SE) | (0.0542) | (0.0520) | (0.0498) | (0.0211) | (0.0188) | (0.0199) |\n| Ever Treated | 0.109* | 0.0572* |  |  |  |  |\n| Ever Treated (SE) | (0.0582) | (0.0316) |  |  |  |  |\n| Observations | 13,225 | 12,328 | 12,328 | 12,776 | 11,904 | 11,904 |\n| R-squared | 0.250 | 0.563 | 0.575 | 0.260 | 0.571 | 0.592 |\n| Year Month FE | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES |\n| Agent FE | - | YES | YES | - | YES | YES |\n| Agent Tenure FE | - | - | YES | - | - | YES |\n| DV Mean | 2.121 | 2.174 | 2.174 |  |  |  |"
+     "markdown": "| VARIABLES | (1) Res./Hr | (2) Res./Hr | (3) Res./Hr | (4) Log(Res./Hr) | (5) Log(Res./Hr) | (6) Log(Res./Hr) |\n|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | 0.468*** | 0.371*** | 0.301*** | 0.221*** | 0.180*** | 0.138*** |\n| Post AI X Ever Treated (SE) | (0.0542) | (0.0520) | (0.0498) | (0.0211) | (0.0188) | (0.0199) |\n| Ever Treated | 0.109* |  |  | 0.0572* |  |  |\n| Ever Treated (SE) | (0.0582) |  |  | (0.0316) |  |  |\n| Observations | 13,225 | 12,328 | 12,328 | 12,776 | 11,904 | 11,904 |\n| R-squared | 0.250 | 0.563 | 0.575 | 0.260 | 0.571 | 0.592 |\n| Year Month FE | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES |\n| Agent FE | - | YES | YES | - | YES | YES |\n| Agent Tenure FE | - | - | YES | - | - | YES |\n| DV Mean | 2.121 | 2.174 | 2.174 |  |  |  |"
     }
    ],
-   "notes": "Robust standard errors in parentheses *** p<0.01, ** p<0.05, * p<0.10 Notes: This table presents the results of difference-in-difference regressions estimating the impact of AI model deployment on our main measure of productivity, resolutions per hour, the number of technical support problems resolved by an agent per hour (res/hour). Columns 1 and 4 include agent geographic location and year-by-month fixed effects. Columns 2 and 5 include agent-level fixed effects, and columns 3 and 6, our preferred specification, also control for agent tenure. All standard errors are clustered at the agent location level. All data come from the firm’s internal software systems.",
+   "notes": "Robust standard errors in parentheses *** pă0.01, ** pă0.05, * pă0.10 Notes: This table presents the results of difference-in-difference regressions estimating the impact of AI model deployment on our main measure of productivity, resolutions per hour, the number of technical support problems resolved by an agent per hour (res/hour). Columns 1 and 4 include agent geographic location and year-by-month fixed effects. Columns 2 and 5 include agent-level fixed effects, and columns 3 and 6, our preferred specification, also control for agent tenure. All standard errors are clustered at the agent location level. All data come from the firm’s internal software systems.",
    "cells_checked": 31,
    "cells_found": 31,
    "check": "table_cells"
@@ -348,7 +348,7 @@
      "markdown": "| VARIABLES | (1) AHT | (2) Calls/Hr | (3) Res. Rate | (4) NPS | (5) Log(AHT) | (6) Log(Calls/Hr) | (7) Log(Res. Rate) | (8) Log(NPS) |\n|---|---|---|---|---|---|---|---|---|\n| Post AI X Ever Treated | -3.750*** | 0.366*** | 0.0128* | -0.128 | -0.0851*** | 0.149*** | 0.00973* | -0.000406 |\n| Post AI X Ever Treated (SE) | (0.476) | (0.0363) | (0.00717) | (0.660) | (0.0110) | (0.0142) | (0.00529) | (0.00915) |\n| Observations | 21,885 | 21,885 | 12,328 | 12,578 | 21,885 | 21,885 | 11,904 | 12,188 |\n| R-squared | 0.590 | 0.564 | 0.369 | 0.525 | 0.622 | 0.610 | 0.394 | 0.565 |\n| Year Month FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Location FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Agent FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| Agent Tenure FE | YES | YES | YES | YES | YES | YES | YES | YES |\n| DV Mean | 40.65 | 2.557 | 0.821 | 79.58 |  |  |  |  |"
     }
    ],
-   "notes": "Robust standard errors in parentheses *** p<0.01, ** p<0.05, * p<0.10 Notes: This table presents the results of difference-in-difference regressions estimating the impact of AI model deployment on measures of productivity and agent performance. Post AI X Treated measures the impact of AI model deployment after deployment on treated agents for average handle time or average call duration, chats per hour, the number of chats an agent handles per hour, resolution rate, the share of technical support problems they can resolve and net promoter score (NPS), an estimate of customer satisfaction, and each metrics corresponding natural log equivalents. All specifications include agent fixed effects and chat year and month fixed effects, as well as controls for agent location and agent tenure. All standard errors are clustered at the agent location level. All data come from the firm’s internal software systems.",
+   "notes": "Robust standard errors in parentheses *** pă0.01, ** pă0.05, * pă0.10 Notes: This table presents the results of difference-in-difference regressions estimating the impact of AI model deployment on measures of productivity and agent performance. Post AI X Treated measures the impact of AI model deployment after deployment on treated agents for average handle time or average call duration, chats per hour, the number of chats an agent handles per hour, resolution rate, the share of technical support problems they can resolve and net promoter score (NPS), an estimate of customer satisfaction, and each metrics corresponding natural log equivalents. All specifications include agent fixed effects and chat year and month fixed effects, as well as controls for agent location and agent tenure. All standard errors are clustered at the agent location level. All data come from the firm’s internal software systems.",
    "cells_checked": 36,
    "cells_found": 36,
    "check": "table_cells"
@@ -415,7 +415,7 @@
      "markdown": "| VARIABLES | (1) Mean(Customer Sentiment) | (2) Mean(Agent Sentiment) |\n|---|---|---|\n| Post AI X Ever Treated | 0.177*** | 0.0198*** |\n| Post AI X Ever Treated (SE) | (0.0133) | (0.00315) |\n| Observations | 21,218 | 21,218 |\n| R-squared | 0.485 | 0.596 |\n| Year Month FE | YES | YES |\n| Location FE | YES | YES |\n| Agent FE | YES | YES |\n| Agent Tenure FE | YES | YES |\n| DV Mean | 0.141 | 0.896 |"
     }
    ],
-   "notes": "Robust standard errors in parentheses *** p<0.01, ** p<0.05, * p<0.10 Notes: This table presents the results of difference-in-difference regressions estimating the impact of AI model deployment on measures of conversation sentiment. All specifications include agent fixed effects and chat year and month fixed effects, as well as agent location and agent tenure, which account for differing likelihood of attrition by agent tenure. All standard errors are clustered at the agent location level. All data come from the firm’s internal software systems.",
+   "notes": "Robust standard errors in parentheses *** pă0.01, ** pă0.05, * pă0.10 Notes: This table presents the results of difference-in-difference regressions estimating the impact of AI model deployment on measures of conversation sentiment. All specifications include agent fixed effects and chat year and month fixed effects, as well as agent location and agent tenure, which account for differing likelihood of attrition by agent tenure. All standard errors are clustered at the agent location level. All data come from the firm’s internal software systems.",
    "cells_checked": 10,
    "cells_found": 10,
    "check": "table_cells"
@@ -474,7 +474,7 @@
      "markdown": "|  | Point Estimate | Standard Error | Lower Bound 95% Confidence Interval | Upper Bound 95% Confidence Interval |\n|---|---|---|---|---|\n| TWFE-OLS | 0.137 | 0.014 | 0.108 | 0.165 |\n| Borusyak-Jaravel-Spiess | 0.257 | 0.028 | 0.203 | 0.311 |\n| Callaway-Sant’Anna | 0.239 | 0.025 | 0.189 | 0.289 |\n| DeChaisemartin-D’Haultfoeuille | 0.116 | 0.021 | 0.075 | 0.156 |\n| Sun-Abraham | 0.237 | 0.037 | 0.165 | 0.308 |"
     }
    ],
-   "notes": "Notes: This table shows the impact of AI model deployment on the log of our main productivity outcome, resolutions per hour, using robust difference-in-differences estimators introduced in Borusyak et al. (2022), Callaway and Sant’Anna (2021), de Chaisemartin and D’Haultfœuille (2020) and Sun and Abraham (2021). All regressions include agent level, chat-year fixed effects and controls for agent tenure. The standard errors are clustered at the agent level.",
+   "notes": "Notes: This table shows the impact of AI model deployment on the log of our main productivity outcome, resolutions per hour, using robust difference-in-differences estimators introduced inBorusyak et al.(2022), Callaway and Sant’Anna(2021), de Chaisemartin and D’Haultfœuille(2020) andSun and Abraham(2021). All regressions include agent level, chat-year fixed effects and controls for agent tenure. The standard errors are clustered at the agent level.",
    "cells_checked": 20,
    "cells_found": 20,
    "check": "table_cells"
@@ -486,7 +486,7 @@
    "page": 36,
    "caption": "Sample AI Output",
    "numbers": [],
-   "note": "Shows sample suggestions of output generated by the AI model.",
+   "note": "Shows sample AI-generated conversational suggestions for agents in the customer service chat interface.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -495,7 +495,7 @@
    "page": 37,
    "caption": "Raw Productivity Distributions, by AI Treatment",
    "numbers": [],
-   "note": "Shows the distribution of various outcome measures.",
+   "note": "Shows density plots of raw productivity outcomes for pre-AI, post-AI, and never-AI agents.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -504,7 +504,7 @@
    "page": 38,
    "caption": "Event Studies, Resolutions Per Hour",
    "numbers": [],
-   "note": "Plots event study of AI model deployment on resolutions per hour.",
+   "note": "Plots event study regression coefficients tracking the change in resolutions per hour over months relative to AI deployment.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -513,7 +513,7 @@
    "page": 39,
    "caption": "Event Studies, Additional Outcomes",
    "numbers": [],
-   "note": "Plots event study on additional outcomes such as average handle time and chats per hour.",
+   "note": "Plots event study regression coefficients for average handle time, chats per hour, resolution rate, and customer satisfaction over time.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -522,7 +522,7 @@
    "page": 40,
    "caption": "Heterogeneity of AI Impact, by Skill and Tenure",
    "numbers": [],
-   "note": "Plots impacts on resolutions per hour for different groups of agents.",
+   "note": "Plots the differential impacts of AI deployment on resolutions per hour, segmented by agent skill quintiles and pre-AI tenure length.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -531,7 +531,7 @@
    "page": 41,
    "caption": "Heterogeneity of AI Impact by pre-AI Worker Skill and Controlling for Tenure, Additional Outcomes",
    "numbers": [],
-   "note": "Plots impacts on measures of productivity and performance by pre-deployment worker skill.",
+   "note": "Plots effects of AI deployment on various secondary outcomes by baseline agent skill level.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -540,7 +540,7 @@
    "page": 42,
    "caption": "Heterogeneity of AI Impact by pre-AI Worker Tenure Controlling for Skill, Additional Outcomes",
    "numbers": [],
-   "note": "Plots impacts on measures of productivity and performance by pre-AI worker tenure.",
+   "note": "Plots effects of AI deployment on various secondary outcomes by baseline agent tenure.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -549,7 +549,7 @@
    "page": 43,
    "caption": "Experience Curves by Deployment Cohort",
    "numbers": [],
-   "note": "Plots the relationship between productivity and job tenure.",
+   "note": "Shows how agent resolutions per hour evolve as a function of job tenure for different AI access cohorts.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -558,7 +558,7 @@
    "page": 44,
    "caption": "Heterogeneity of AI Impact, by AI Adherence",
    "numbers": [],
-   "note": "Plots the distribution of AI adherence and its impact on resolutions per hour.",
+   "note": "Shows the distribution of AI adherence and the heterogeneous effects of AI access depending on agent initial adherence to AI suggestions.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -567,7 +567,7 @@
    "page": 45,
    "caption": "AI Adherence over Time",
    "numbers": [],
-   "note": "Plots the share of AI suggestions followed by agents over time.",
+   "note": "Plots how agent adherence to AI suggestions evolves over months post-deployment, split by initial adherence, tenure, and skill.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -576,7 +576,7 @@
    "page": 46,
    "caption": "Productivity during AI System Outages",
    "numbers": [],
-   "note": "Plots event studies of the impact of AI-assistance on chat times during outages.",
+   "note": "Plots event studies showing the effect of AI on chat duration during normal operating periods and periods experiencing software outages.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -585,7 +585,7 @@
    "page": 47,
    "caption": "Productivity during AI system Outages, by Initial AI Adherence",
    "numbers": [],
-   "note": "Plots event studies for the impact of AI system rollout of chat duration during outages.",
+   "note": "Shows the effect of AI on chat duration during system outages, broken down by agents' initial rates of AI adherence.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -594,7 +594,7 @@
    "page": 48,
    "caption": "Within Agent Textual Analysis",
    "numbers": [],
-   "note": "Plots average textual similarity before and after AI deployment.",
+   "note": "Plots within-person conversational text similarity over time and compares the magnitude of textual change post-AI for low- versus high-skill agents.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -603,7 +603,7 @@
    "page": 49,
    "caption": "Text Similarity Between Low-Skill and High-Skill Workers, Pre and Post AI",
    "numbers": [],
-   "note": "Plots the average text similarity between the top and bottom quintile of agents.",
+   "note": "Plots the average cosine text similarity comparing high- and low-skill workers' conversations with and without AI access.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -612,7 +612,7 @@
    "page": 50,
    "caption": "Conversation Sentiment",
    "numbers": [],
-   "note": "Plots the impact of AI model deployment on conversational sentiment.",
+   "note": "Shows histograms and event study impacts for customer and agent conversational sentiment scores.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -621,7 +621,7 @@
    "page": 51,
    "caption": "Impact of AI on Chat Escalation",
    "numbers": [],
-   "note": "Reports the coefficients and 95% confidence intervals for the event study of AI model deployment on requests for manager assistance.",
+   "note": "Plots an event study of the change in the share of chats where customers request manager assistance following AI deployment.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -630,7 +630,7 @@
    "page": 52,
    "caption": "Impact of AI Model Deployment on Worker Attrition",
    "numbers": [],
-   "note": "Presents the results of the impact of AI model deployment on workers’ likelihood of attrition.",
+   "note": "Shows the estimated effects of AI access on worker attrition likelihood segmented by baseline agent tenure and agent skill.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -639,7 +639,7 @@
    "page": 58,
    "caption": "Sample AI Technical Suggestion",
    "numbers": [],
-   "note": "Shows a sample technical documentation suggestion made by the AI.",
+   "note": "Displays an example of the AI system recommending a link to internal technical documentation in the chat window.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -648,7 +648,7 @@
    "page": 59,
    "caption": "Deployment Timeline",
    "numbers": [],
-   "note": "Shows the share of agents deployed onto the AI system over the study period.",
+   "note": "Shows the cumulative share of agents onboarded to the AI system over the study period.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -657,7 +657,7 @@
    "page": 60,
    "caption": "Event Studies, Resolutions Per Hour",
    "numbers": [],
-   "note": "Presents the effect of AI model deployment on resolutions per hour using a variety of robust dynamic difference-in-differences estimators.",
+   "note": "Plots event study estimates of resolutions per hour using a variety of alternative dynamic difference-in-differences estimators.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -666,7 +666,7 @@
    "page": 61,
    "caption": "Experience Curves by Deployment Cohort, Additional Outcomes",
    "numbers": [],
-   "note": "Plots the experience curves of three groups of agents over their tenure against five measures of productivity and performance.",
+   "note": "Shows how secondary productivity outcomes evolve by job tenure across different cohorts that gained AI access at different times.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -675,7 +675,7 @@
    "page": 62,
    "caption": "Heterogeneity of AI Impact by Initial AI Adherence, Additional Outcomes",
    "numbers": [],
-   "note": "Plots the impact of AI model deployment on additional measures of performance by quintile of initial adherence.",
+   "note": "Plots effects of AI access on multiple secondary outcomes depending on the agent's initial AI adherence rate.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -684,7 +684,7 @@
    "page": 63,
    "caption": "Within-agent AI Adherence over Time",
    "numbers": [],
-   "note": "Plots the residualized percentage of AI suggestions followed by agents as a function of the number of months each agent has had access to the AI model.",
+   "note": "Plots residualized AI adherence percentages over time post-deployment, adjusting for agent fixed effects.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -693,7 +693,7 @@
    "page": 64,
    "caption": "Sample AI Outage",
    "numbers": [],
-   "note": "Plots the share of post-treatment chats with no AI suggestions during a period of a documented software outage.",
+   "note": "Graphs the share of post-treatment chats lacking AI suggestions during a specific documented software outage.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -702,7 +702,7 @@
    "page": 65,
    "caption": "Heterogeneity in Customer Sentiment",
    "numbers": [],
-   "note": "Plots the impact of AI model deployment on the mean sentiment per conversation by agent tenure and ex-ante productivity.",
+   "note": "Plots the impact of AI deployment on average customer sentiment, broken down by agent tenure and agent productivity.",
    "numbers_checked": 0,
    "numbers_found": 0
   },
@@ -711,7 +711,7 @@
    "page": 66,
    "caption": "Escalation, Heterogeneity by Worker Tenure and Skill",
    "numbers": [],
-   "note": "Shows the effects of AI on customer requests for manager assistance, by pre-AI agent skill and in by pre-AI agent tenure.",
+   "note": "Shows impacts on customer requests for manager assistance broken out by the agent's pre-AI skill and tenure.",
    "numbers_checked": 0,
    "numbers_found": 0
   }
@@ -720,230 +720,272 @@
   {
    "page": 3,
    "quote": "We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
-   "about": "Increase in agent productivity.",
+   "about": "Overall productivity increase from AI assistance",
    "check": "page"
   },
   {
    "page": 4,
    "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm that provides business process software.",
-   "about": "Sample size of agents.",
+   "about": "Study sample size and setting",
    "check": "page"
   },
   {
    "page": 4,
    "quote": "First, AI assistance increases worker productivity, resulting in a 14% increase in the number of chats that an agent successfully resolves per hour.",
-   "about": "Productivity impact.",
+   "about": "Productivity effect in terms of resolved chats per hour",
    "check": "page"
   },
   {
    "page": 4,
    "quote": "We find that less-skilled and less-experienced workers improve significantly across all productivity measures we consider, including a 34% increase in the number of issues they are able to resolve per hour.",
-   "about": "Productivity impact on less-skilled workers.",
+   "about": "Productivity effect on less-skilled and less-experienced workers",
    "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Access to the AI tool helps newer agents move more quickly down the experience curve: treated agents with two months of tenure perform just as well as untreated agents with more than six months of tenure.",
+   "about": "Impact of AI on new agent performance convergence",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Peng et al. (2023b) recruit software engineers for a specific coding task (writing an HTTP server in JavaScript) and show that those given access to GitHub Copilot complete this task twice as quickly.",
+   "about": "Prior evidence on AI assistance increasing coding speed",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "At the same time, turnover is high: industry estimates suggest that 60% of agents in contact centers leave each year, costing firms $10,000 to $20,000 dollars per agent (Buesing et al.,2020; Gretz and Jacobson,2018).",
+   "about": "Industry contact center turnover rates and costs",
+   "check": "elsewhere"
+  },
+  {
+   "page": 8,
+   "quote": "To address these workforce challenges, the average supervisor spends at least 20 hours per week coaching agents with lower performance (Berg et al.,2018).",
+   "about": "Time spent by supervisors coaching lower performing agents",
+   "check": "elsewhere"
+  },
+  {
+   "page": 9,
+   "quote": "Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.",
+   "about": "Average support session length",
+   "check": "elsewhere"
   },
   {
    "page": 11,
    "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.",
-   "about": "Initial pilot sample size.",
+   "about": "Details on initial randomized pilot deployment",
    "check": "elsewhere"
   },
   {
    "page": 13,
    "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents.",
-   "about": "Total sample size.",
+   "about": "Total dataset size of chats and agents",
    "check": "page"
   },
   {
    "page": 13,
    "quote": "Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
-   "about": "Post-AI period sample size.",
+   "about": "Sample size in the post-AI adoption period",
    "check": "page"
   },
   {
    "page": 13,
    "quote": "Most agents in our sample, 89%, are located outside of the United States, primarily in the Philippines.",
-   "about": "Demographics of sample.",
+   "about": "Geographic location of agents in the sample",
    "check": "page"
   },
   {
    "page": 14,
-   "quote": "Panel A of Figure 2 and Table 1 show that never-treated agents resolve an average of 1.7 chats per hour, whereas post-treatment agents resolve 2.5 chats per hour.",
-   "about": "Resolutions per hour.",
+   "quote": "Panel A of Figure 2 and Table1 show that never-treated agents resolve an average of 1.7 chats per hour, whereas post-treatment agents resolve 2.5 chats per hour.",
+   "about": "Baseline and post-treatment resolutions per hour",
    "check": "page"
   },
   {
    "page": 14,
    "quote": "Some of this difference may be due to differences in the initial section: treated agents have higher resolutions per hour prior to AI model deployment (2.0 chats) relative to never treated agents (1.7).",
-   "about": "Baseline productivity differences.",
+   "about": "Pre-treatment baseline resolutions per hour comparison",
    "check": "page"
   },
   {
-   "page": 16,
+   "page": 14,
    "quote": "In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.",
-   "about": "Effect on resolutions per hour.",
-   "check": "page"
+   "about": "Increase in resolutions per hour controlling for time and location",
+   "check": "elsewhere"
   },
   {
-   "page": 16,
+   "page": 14,
    "quote": "As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%.",
-   "about": "Effect on RPH with controls.",
-   "check": "page"
+   "about": "Increase in resolutions per hour controlling for agent and tenure fixed effects",
+   "check": "elsewhere"
   },
   {
-   "page": 16,
+   "page": 14,
    "quote": "Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).",
-   "about": "Effect on average chat duration.",
-   "check": "page"
+   "about": "Decrease in average chat handle time",
+   "check": "elsewhere"
   },
   {
-   "page": 16,
+   "page": 14,
    "quote": "Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
-   "about": "Effect on chats handled per hour.",
-   "check": "page"
+   "about": "Increase in chats handled per hour",
+   "check": "elsewhere"
   },
   {
-   "page": 16,
+   "page": 14,
    "quote": "Relative to a baseline mean of 2.6, this represents an increase of roughly 14%.",
-   "about": "Percentage effect on chats per hour.",
-   "check": "page"
+   "about": "Percentage increase in chats handled per hour relative to baseline",
+   "check": "elsewhere"
+  },
+  {
+   "page": 14,
+   "quote": "Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.",
+   "about": "Impact of AI on chat resolution rates",
+   "check": "elsewhere"
+  },
+  {
+   "page": 17,
+   "quote": "This effect is economically modest, given a high baseline resolution rate of 82%; we interpret this as evidence that improvements in chat handling do not come at the expense of problem solving on average.",
+   "about": "Baseline chat resolution rate contextualizing the impact",
+   "check": "table_cells"
+  },
+  {
+   "page": 15,
+   "quote": "In Panel A, we show that the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.",
+   "about": "Productivity gains for workers in the lowest skill quintile",
+   "check": "elsewhere"
   },
   {
    "page": 16,
-   "quote": "Column 3 of Table 3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.",
-   "about": "Effect on resolution rates.",
-   "check": "page"
+   "quote": "Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance).",
+   "about": "Productivity gains for the least experienced agents",
+   "check": "elsewhere"
   },
   {
    "page": 17,
-   "quote": "Finally, Column 4 finds no economically significant change in customer satisfaction, as measured by net promoter scores: the coefficient is -0.13 percentage points and the mean is 79.6%.",
-   "about": "Effect on customer satisfaction.",
-   "check": "page"
+   "quote": "We see that all agents begin with around 2.0 resolutions per hour.",
+   "about": "Initial productivity for new agents",
+   "check": "elsewhere"
   },
   {
    "page": 17,
-   "quote": "In Panel A, we show that the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.",
-   "about": "Productivity impact by skill level.",
-   "check": "page"
+   "quote": "Workers who are never treated (blue line) slowly improve their productivity with experience, reaching approximately 2.5 resolutions per hour 8 to 10 months later.",
+   "about": "Productivity improvement over time for never-treated agents",
+   "check": "elsewhere"
+  },
+  {
+   "page": 17,
+   "quote": "In contrast, workers who always have access to AI assistance (red line) increase their productivity to 2.5 resolutions per hour after only two months and continue to improve until they are resolving more than 3 chats per hour after five months of tenure.",
+   "about": "Productivity improvement curve for always-treated agents",
+   "check": "elsewhere"
+  },
+  {
+   "page": 17,
+   "quote": "We show that workers are selective about the recommendations they adopt, following the recommendations 35% on average.",
+   "about": "Average adherence rate to AI recommendations",
+   "check": "elsewhere"
   },
   {
    "page": 18,
-   "quote": "Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance).",
-   "about": "Impact on lowest-tenure workers.",
-   "check": "page"
+   "quote": "The average adherence rate is 38%, with an interquartile range of 23% to 50%: agents frequently ignore recommendations.",
+   "about": "Average AI adherence rate and its interquartile range",
+   "check": "elsewhere"
+  },
+  {
+   "page": 18,
+   "quote": "In fact, the share of recommendations followed is similar to the share of other publicly reported numbers for generative AI tools; a study of GitHub Copilot reports that individual developers use 27% to 46% of code recommendations (Zhao,2023).",
+   "about": "Comparative adherence rates from a GitHub Copilot study",
+   "check": "elsewhere"
+  },
+  {
+   "page": 18,
+   "quote": "We find a steady and monotonic increase in returns by agent adherence: among agents in the lowest quintile, we still see a 10% gain in productivity, but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.",
+   "about": "Productivity gains mapped by agent AI adherence levels",
+   "check": "elsewhere"
   },
   {
    "page": 19,
-   "quote": "We see that all agents begin with around 2.0 resolutions per hour.",
-   "about": "Starting resolution rate.",
-   "check": "page"
+   "quote": "Less initially compliant agents increase their compliance over time: those in the bottom tercile initially follow recommendations less than 20% of the time but, by month five, their compliance rates have increased by over 50%, to just over half of the time.",
+   "about": "Growth in compliance over time for initially non-compliant agents",
+   "check": "elsewhere"
   },
   {
    "page": 19,
-   "quote": "Workers who are never treated (blue line) slowly improve their productivity with experience, reaching approximately 2.5 resolutions per hour 8 to 10 months later.",
-   "about": "Improvement in non-treated workers.",
-   "check": "page"
-  },
-  {
-   "page": 19,
-   "quote": "In contrast, workers who always have access to AI assistance (red line) increase their productivity to 2.5 resolutions per hour after only two months and continue to improve until they are resolving more than 3 chats per hour after five months of tenure.",
-   "about": "Improvement in treated workers.",
-   "check": "page"
+   "quote": "More senior workers are initially less likely to follow AI recommendations: 30% for those with more than a year of tenure compared to 37% for those with less than three months of tenure.",
+   "about": "Initial differences in AI adherence across agent tenure lengths",
+   "check": "elsewhere"
   },
   {
    "page": 20,
-   "quote": "The average adherence rate is 38%, with an interquartile range of 23% to 50%: agents frequently ignore recommendations.",
-   "about": "Average adherence to AI suggestions.",
-   "check": "page"
+   "quote": "During non-outage periods, the share of chats without AI recommendations is typically 30-40%.",
+   "about": "Baseline rate of chats functioning without AI recommendations",
+   "check": "elsewhere"
   },
   {
    "page": 21,
-   "quote": "We find a steady and monotonic increase in returns by agent adherence: among agents in the lowest quintile, we still see a 10% gain in productivity, but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.",
-   "about": "Returns to productivity by adherence level.",
-   "check": "page"
+   "quote": "Consistent with our main results, we see an immediate decline in the duration of individual chats by approximately 10% to 15%.",
+   "about": "Reduction in chat duration from AI usage",
+   "check": "elsewhere"
   },
   {
    "page": 21,
-   "quote": "The most initially compliant agents continue to comply at the same rates (just above 50%).",
-   "about": "Adherence rate for initially compliant.",
-   "check": "page"
-  },
-  {
-   "page": 21,
-   "quote": "Less initially compliant agents increase their compliance over time: those in the bottom tercile initially follow recommendations less than 20% of the time but, by month five, their compliance rates have increased by over 50%, to just over half of the time.",
-   "about": "Change in adherence for less initially compliant.",
-   "check": "page"
-  },
-  {
-   "page": 21,
-   "quote": "More senior workers are initially less likely to follow AI recommendations: 30% for those with more than a year of tenure compared to 37% for those with less than three months of tenure.",
-   "about": "Adherence by worker tenure.",
-   "check": "page"
+   "quote": "We first note that our estimates are noisy and their magnitude appears larger than for non-outage periods (15% to 25% declines in chat duration).",
+   "about": "Estimated declines in chat duration during AI outage periods",
+   "check": "elsewhere"
   },
   {
    "page": 22,
-   "quote": "During non-outage periods, the share of chats without AI recommendations is typically 30-40%.",
-   "about": "Frequency of chats without recommendations.",
-   "check": "page"
+   "quote": "For context, the sentences “Can you help me with logging in?” and “Why is my login not working?” have a cosine similarity of0.68 in our model.",
+   "about": "Example showing the cosine similarity metric in the text model",
+   "check": "elsewhere"
   },
   {
    "page": 23,
-   "quote": "Consistent with our main results, we see an immediate decline in the duration of individual chats by approximately 10% to 15%.",
-   "about": "Decline in chat duration post-adoption.",
-   "check": "page"
-  },
-  {
-   "page": 23,
-   "quote": "We first note that our estimates are noisy and their magnitude appears larger than for non-outage periods (15% to 25% declines in chat duration).",
-   "about": "Chat duration decline during outages.",
-   "check": "page"
-  },
-  {
-   "page": 25,
    "quote": "Focusing on the blue dots, we see that the average textual similarity between high- and low-productivity workers is 0.55 among workers who do not have access to AI assistance.",
-   "about": "Baseline textual similarity across workers.",
-   "check": "page"
+   "about": "Baseline textual similarity between high- and low-productivity workers without AI",
+   "check": "elsewhere"
+  },
+  {
+   "page": 23,
+   "quote": "The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.",
+   "about": "Increase in cross-skill group textual similarity induced by AI",
+   "check": "elsewhere"
   },
   {
    "page": 25,
-   "quote": "The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.",
-   "about": "Change in textual similarity post-AI.",
-   "check": "page"
-  },
-  {
-   "page": 27,
    "quote": "On average, customer sentiments in our data are mildly positive and normally distributed around a mean of 0.14, except for a mass of very positive and very negative scores.",
-   "about": "Average customer sentiment.",
-   "check": "page"
+   "about": "Baseline mean for customer sentiment scores",
+   "check": "elsewhere"
   },
   {
-   "page": 27,
+   "page": 25,
    "quote": "Panel B shows the distribution of sentiments associated with agents: agents are unfailingly positive, with a mean sentiment score of 0.89.",
-   "about": "Average agent sentiment.",
-   "check": "page"
+   "about": "Baseline mean for agent sentiment scores",
+   "check": "elsewhere"
   },
   {
-   "page": 27,
-   "quote": "This effect is economically large: according to Column 1 of Table 4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.",
-   "about": "Effect on customer sentiment.",
-   "check": "page"
+   "page": 25,
+   "quote": "This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.",
+   "about": "Increase in average customer sentiment following AI access",
+   "check": "elsewhere"
   },
   {
-   "page": 27,
-   "quote": "Column 2 of Table 4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
-   "about": "Effect on agent sentiment.",
-   "check": "page"
+   "page": 25,
+   "quote": "Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
+   "about": "Increase in average agent sentiment following AI access",
+   "check": "elsewhere"
   },
   {
-   "page": 28,
+   "page": 26,
    "quote": "Relative to a baseline rate of approximately 6 percentage points, these coefficients suggest that AI assistance generates an almost 25% decline in customer requests to speak to a manager.",
-   "about": "Impact on customer escalation requests.",
-   "check": "page"
+   "about": "Effect of AI access on escalations via customer requests for managers",
+   "check": "elsewhere"
   },
   {
-   "page": 28,
+   "page": 26,
    "quote": "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.",
-   "about": "Impact on worker attrition.",
-   "check": "page"
+   "about": "Decline in attrition rates for newer agents following AI deployment",
+   "check": "elsewhere"
   }
  ]
 }

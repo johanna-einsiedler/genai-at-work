@@ -1,0 +1,359 @@
+#!/usr/bin/env python3
+"""One page per paper for the dashboard, from the headline-estimate trial's JSON, the split record
+and the O*NET pass: the study's design facts, its tasks with their work activities, the tripartite
+graph (tasks, outcome-category units, arms), the decision per unit, each unit's level of analysis
+and arms, the abstract's claims with their number chains, the discussion's claims for uncovered
+units, the passages a reader needs to judge each task, the appendix pointers and the decision tree.
+
+    python3 -m scripts.dashboard.paper_pages            # every labeling/headline_plan/trial_<rid>.json
+
+Writes dashboard/papers/<rid>.html, dashboard/papers/pages.json ({rid: "papers/<rid>.html"}, read by
+papers.html to link each study card) and dashboard/img/main_estimate_tree.png (copied once).
+"""
+import html
+import json
+import shutil
+import sys
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.extraction import taxonomy as T                       # noqa: E402
+from scripts.extraction.split import OUT as SPLIT                   # noqa: E402
+from scripts.screening.common import load_pool                      # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+PLAN = ROOT / "labeling" / "headline_plan"
+DASH = ROOT / "dashboard"
+PAGES = DASH / "papers"
+E = html.escape
+FT = {"productivity_time": "time taken", "productivity_quality": "output quality", "performance_dispersion": "dispersion", "adoption_usage": "adoption or usage",
+      "task_shift": "task shift", "output_diversity": "output diversity", "secondary_outcome": "secondary outcome", "skill_split": "skill split",
+      "employment_hiring": "employment", "wages_earnings": "earnings", "labor_demand": "labour demand", "other": "other"}
+LABEL = {v["field"]: v["label"] for v in T.VARIABLES}
+OPT = {v["field"]: {o["code"]: o["label"] for o in (v["options"] or [])} for v in T.variables()}
+FACTS = ["research_design", "experimental_design", "scale", "unit_of_analysis", "data_source", "sample_size", "preregistered", "incentivized", "vendor_affiliated", "peer_reviewed", "focus_topic", "focus_dimension"]
+
+
+def val(x):
+    return x.get("value") if isinstance(x, dict) else x
+
+
+def lab(field, v):
+    if v in (None, "", [], "None"):
+        return None
+    if isinstance(v, list):
+        return ", ".join(OPT.get(field, {}).get(str(x), str(x)) for x in v)
+    return OPT.get(field, {}).get(str(v), str(v))
+
+
+class Page:
+    def __init__(self, d, rec, onet, pool):
+        self.d, self.rec, self.onet, self.pool = d, rec, onet, pool
+        self.ests = {x["estimate_id"]: x for x in d["estimates"]}
+        self.outs = {o["outcome_id"]: o for o in d["outcomes"]}
+        self.tasks = {t["task_id"]: t for t in d["tasks"]}
+        self.arms = {a["arm_id"]: a for a in d["arms"]}
+        self.by_est = {e["estimand_id"]: e for e in d["estimands"]}
+        self.units = {u["id"]: u for u in d["units"]}
+        self.decisions = {x["unit"]: x for x in d["decisions"]}
+        self.chains = {c["claim_id"]: c for c in d["chains"]}
+
+    # ---- helpers
+    def src(self, x):
+        s = x.get("source") or {}
+        parts = [s.get("exhibit"), f"panel {s['panel']}" if s.get("panel") else None, f"col {s['column']}" if s.get("column") else None, f"row {s['row']}" if s.get("row") else None]
+        return ", ".join(p for p in parts if p) + (f", p. {s['page']}" if s.get("page") else "")
+
+    def est_line(self, eid):
+        x = self.ests.get(eid)
+        if not x:
+            return f"<code>{E(eid)}</code> (unknown)"
+        eff = x.get("effect_reported") or x.get("effect_value")
+        stat = f"{eff} {x.get('effect_units') or ''}".strip() if eff is not None else ", ".join(f"{k} {x[k]}" for k in ("mean_ref", "mean_treat", "n_ref", "n_treat") if x.get(k) is not None)
+        return (f"<code>{E(eid)}</code> <span class='role {E(x.get('role') or '')}'>{E(x.get('role') or '')}</span> {E(self.by_est.get(x['estimand_id'], {}).get('statement', ''))}"
+                f" <span class='mut'>— {E(stat)} · {E(x.get('specification') or '')} · {E(self.src(x))}</span>")
+
+    def unit_name(self, u):
+        return f"{u['id']} · {FT.get(u['category'], u['category'])} · task {u['task']}"
+
+    # ---- sections
+    def facts(self):
+        st = self.rec.get("study") or {}
+        rows = []
+        for f in FACTS:
+            v = lab(f, val(st.get(f)))
+            if v:
+                rows.append((LABEL.get(f, f), v))
+        ys = [val(st.get("period_start_year")), val(st.get("period_end_year"))]
+        if ys[0]:
+            rows.append(("Data period", f"{ys[0]}" + (f"–{ys[1]}" if ys[1] and ys[1] != ys[0] else "")))
+        return "<dl class='facts'>" + "".join(f"<div><dt>{E(k)}</dt><dd>{E(str(v))}</dd></div>" for k, v in rows) + "</dl>"
+
+    def tasks_section(self):
+        on = {t["task_id"]: t for t in (self.onet or {}).get("tasks") or []}
+        rt = {t["task_id"]: t for t in self.rec.get("tasks") or []}
+        out = []
+        for tid, t in self.tasks.items():
+            r, o = rt.get(tid, {}), on.get(tid, {})
+            pills = f"<span class='pill blue'>{E(lab('task_label', val(r.get('task_label'))) or '')}</span>"
+            if val(r.get("soc_major_group")) not in (None, "", "not_applicable"):
+                pills += f" <span class='pill'>SOC {E(lab('soc_major_group', val(r.get('soc_major_group'))) or '')}</span>"
+            gw = "".join(f"<li><b>{E(g['gwa_title'])}</b> <span class='mut'>{E(g['gwa_id'])} — {E(g.get('why', ''))}</span></li>" for g in o.get("gwas") or [])
+            iw = "".join(f"<li>{E(i['iwa_title'].rstrip('.'))} <span class='mut'>{E(i['iwa_id'])} — {E(i.get('why', ''))}</span></li>" for i in o.get("iwas") or [])
+            onet = (f"<div class='onet'><div class='mut'>O*NET generalized work activities</div><ul>{gw}</ul><div class='mut'>intermediate work activities</div><ul>{iw}</ul></div>"
+                    if gw or iw else "<div class='mut'>no O*NET activities yet</div>")
+            out.append(f"<div class='card'><h4 class='task'>{E(tid)} · {E(t.get('name') or '')} {pills}</h4><p>{E(t.get('description') or '')}</p>"
+                       f"<div class='mut'>Who did it: {E(t.get('sample') or '')}</div>{onet}</div>")
+        return "".join(out)
+
+    def graph_svg(self):
+        d, tasks, units, arms, outs = self.d, self.tasks, self.units, self.arms, self.outs
+        T_, U_, A_ = list(tasks), list(units), list(arms)
+        rowh, w = 34, 980
+        n = max(len(T_), len(U_), len(A_))
+        h = rowh * (n + 1) + 20
+        xs = {"t": 10, "u": 300, "a": 740}
+        ws = {"t": 230, "u": 400, "a": 230}
+        def ys(items):
+            return {k: 20 + i * ((h - 40) / max(len(items), 1)) for i, k in enumerate(items)}
+        yt, yu, ya = ys(T_), ys(U_), ys(A_)
+        out = [f"<svg viewBox='0 0 {w} {h}' width='100%' role='img' aria-label='tasks, outcome units and arms'>"]
+        for u in d["units"]:
+            y = yu[u["id"]] + 12
+            out.append(f"<path d='M{xs['t'] + ws['t']},{yt[u['task']] + 12} C {xs['t'] + ws['t'] + 40},{yt[u['task']] + 12} {xs['u'] - 40},{y} {xs['u']},{y}' class='lk'/>")
+            for aid in sorted({a for pair in u["arm_pairs"] for a in pair}):
+                if aid in ya:
+                    out.append(f"<path d='M{xs['u'] + ws['u']},{y} C {xs['u'] + ws['u'] + 40},{y} {xs['a'] - 40},{ya[aid] + 12} {xs['a']},{ya[aid] + 12}' class='lk {'ref' if arms[aid].get('is_reference') else ''}'/>")
+        for k, y in yt.items():
+            out.append(f"<rect x='{xs['t']}' y='{y}' width='{ws['t']}' height='26' rx='6' class='nt'/><text x='{xs['t'] + 8}' y='{y + 17}'>{E(k)} · {E(tasks[k]['name'][:30])}</text>")
+        for k, y in yu.items():
+            u = units[k]
+            meas = ", ".join(outs[o]["measure"][:22] for o in u["outcomes"])
+            out.append(f"<rect x='{xs['u']}' y='{y}' width='{ws['u']}' height='26' rx='6' class='nu'/>"
+                       f"<text x='{xs['u'] + 8}' y='{y + 17}'>{E(k)} · {E(FT.get(u['category'], u['category']))} <tspan class='mut'>{E(meas[:44])}</tspan></text>")
+        for k, y in ya.items():
+            a = arms[k]
+            out.append(f"<rect x='{xs['a']}' y='{y}' width='{ws['a']}' height='26' rx='6' class='{'nr' if a.get('is_reference') else 'na'}'/>"
+                       f"<text x='{xs['a'] + 8}' y='{y + 17}'>{E(k)} · {E(a['label'][:28])}</text>")
+        out.append(f"<text x='{xs['t']}' y='12' class='hd'>tasks</text><text x='{xs['u']}' y='12' class='hd'>outcome category × task (measures collapsed)</text><text x='{xs['a']}' y='12' class='hd'>arms (reference arms darker)</text>")
+        out.append("</svg>")
+        return "\n".join(out)
+
+    def decisions_table(self):
+        rows = []
+        for u in self.d["units"]:
+            x = self.decisions[u["id"]]
+            mains = "<br>".join(self.est_line(e) for e in (x["main"] or [])) or "<span class='mut'>none</span>"
+            ch = self.chains.get(x.get("chain") or "")
+            chip = ("<span class='chip ok'>number verified</span>" if ch and ch.get("verified") else "<span class='chip bad'>number not reproduced</span>" if ch else "")
+            agg = "<br>".join(f"<span class='chip agg'>aggregate</span> {E(a)}" for a in x.get("aggregate") or [])
+            rows.append(f"<tr><td><b>{E(u['id'])}</b><br><span class='mut'>{E(u['task'])} · {E(', '.join(a + ' vs ' + b for a, b in u['arm_pairs']))}</span></td>"
+                        f"<td>{E(FT.get(u['category'], u['category']))}<br><span class='mut'>{E('; '.join(self.outs[o]['measure'] for o in u['outcomes']))}</span></td>"
+                        f"<td>{', '.join(f'<code>{E(c)}</code>' for c in x['claims']) or '<span class=mut>—</span>'}</td>"
+                        f"<td>{E(x['branch'] or '')}{(' <span class=mut>' + E(x['note']) + '</span>') if x.get('note') else ''}{('<br>' + agg) if agg else ''}</td>"
+                        f"<td>{mains} {chip}</td></tr>")
+        return ("<table><thead><tr><th>unit</th><th>outcome category · measures</th><th>claims</th><th>branch of the rule</th><th>main estimate</th></tr></thead><tbody>"
+                + "".join(rows) + "</tbody></table>")
+
+    def attributes_table(self):
+        rows = []
+        for u in self.d["units"]:
+            at = u.get("attributes") or {}
+            lvl = f"{at.get('level') or '—'}" + (f" · {at['unit_size']}" if at.get("unit_size") else "")
+            q = (f"<div class='mut'>p. {at.get('level_page')} {'✓' if at.get('level_check') in ('page', 'near_page', 'other_page', 'elsewhere', 'fragments') else '✗'} “{E(at['level_quote'][:160])}”</div>"
+                 if at.get("level_quote") else "<div class='mut'>implied; the study codes " + E(str(at.get('study_unit_of_analysis'))) + "</div>")
+            arms_html = "".join(
+                f"<div><code>{E(a['arm_id'])}</code> {E(a['label'])}" + (" <span class='chip'>reference</span>" if a.get("is_reference") else
+                f" — {E(str(a.get('ai_model')))} · {E(str(a.get('ai_role')))} · {'agentic' if a.get('is_agentic') else 'not agentic'} · <b>{E(str(a.get('ai_measure')))}</b>")
+                + f"<br><span class='mut'>{E(str(a.get('sample_population_type')))} · {E(str(a.get('sample_expertise')))} · n {E(str(a.get('n_arm')))}</span></div>" for a in at.get("arms") or [])
+            rows.append(f"<tr><td><b>{E(u['id'])}</b><br><span class='mut'>{E(FT.get(u['category'], u['category']))} · task {E(u['task'])}</span></td>"
+                        f"<td>{E(lvl)}{q}<div class='mut'>measured on: {E(', '.join(at.get('measured_on') or []))}" + (f" · clustered on: {E(', '.join(at['cluster_levels']))}" if at.get("cluster_levels") else "") + "</div></td>"
+                        f"<td>{E(', '.join(at.get('estimand_types') or []))}<br><span class='mut'>{E(', '.join(at.get('contrast_types') or []))}</span></td>"
+                        f"<td>{arms_html}</td></tr>")
+        return ("<table><thead><tr><th>unit</th><th>level of analysis</th><th>estimand · contrast</th><th>arms: AI model · role · agentic · how AI enters; population type · expertise · n</th></tr></thead><tbody>"
+                + "".join(rows) + "</tbody></table>")
+
+    def chain_block(self, ch):
+        cells = "".join(f"<tr><td><code>{E(c['name'])}</code></td><td><code>{E(c['estimate_id'])}</code>.{E(c['field'])}</td><td>{E(str(c['value']))}</td><td>{E(c.get('source') or '')}{(' · p. ' + str(c['page'])) if c.get('page') else ''}</td></tr>"
+                        for c in ch.get("cells") or [])
+        head = (f"printed as it stands in <code>{E(ch['printed_in'])}</code>" if ch.get("printed_in") else
+                f"formula <code>{E(ch['formula'])}</code>" if ch.get("formula") else "no formula over printed values found")
+        comp = f" → computed {ch['computed']:.4g}" if isinstance(ch.get("computed"), (int, float)) else ""
+        chip = "<span class='chip ok'>verified in code</span>" if ch.get("verified") else "<span class='chip bad'>not reproduced</span>" if ch.get("verified") is False else ""
+        return (f"<div class='chain'><div><b>{E(ch['number'])}</b> ← {head}{comp} {chip}<div class='mut'>{E(ch.get('why') or '')}{(' · error: ' + E(ch['error'])) if ch.get('error') else ''}</div></div>"
+                + (f"<table class='cells'><thead><tr><th>input</th><th>cell</th><th>value</th><th>where printed</th></tr></thead><tbody>{cells}</tbody></table>" if cells else "")
+                + "<div class='mut'>rests on: " + ", ".join(f"<code>{E(e)}</code>" for e in ch.get("estimate_ids") or []) + "</div></div>")
+
+    def claim_card(self, a, lead=""):
+        u = self.units.get(a.get("unit_id") or "")
+        restate = "".join(f"<li><code>{E(r['id'])}</code> <span class='mut'>p. {r['page']}</span> {E(r['text'])}</li>" for r in a.get("intro", []) + a.get("conclusion", []))
+        chs = [self.chains[k] for k in self.chains if k == a["id"] or k.startswith(a["id"] + "/")]
+        return (f"<div class='card'>{lead}<div><b>{E(a['id'])}</b> {E(a['statement'])} <span class='mut'>→ {E(self.unit_name(u)) if u else 'no unit fits'}"
+                f" · {E(a.get('direction') or '')}{(' · ' + E(a['subgroup_or_horizon'])) if a.get('subgroup_or_horizon') else ''}</span> "
+                + (f"<span class='chip num'>number: {E(a['number'])}</span>" if a.get("number") else "<span class='chip'>no number</span>") + "</div>"
+                + (f"<details><summary>restated in the introduction and conclusion ({len(a.get('intro', [])) + len(a.get('conclusion', []))})</summary><ul>{restate}</ul></details>" if restate else "<div class='mut'>not restated in the introduction or the conclusion</div>")
+                + "".join(self.chain_block(ch) for ch in chs) + "</div>")
+
+    def claims_section(self):
+        out = []
+        for s in self.d["abstract_sentences"]:
+            if s["kind"] != "result":
+                continue
+            subs = [a for a in self.d["atomic_claims"] if a.get("sentence_id") == s["id"] and a.get("source") != "discussion"]
+            out.append(f"<div class='sent'><p><b>{E(s['id'])}</b> “{E(s['text'])}”</p>{''.join(self.claim_card(a) for a in subs)}</div>")
+        return "".join(out) or "<p class='mut'>The abstract states no result.</p>"
+
+    def discussion_section(self):
+        d = self.d
+        subs = [a for a in d["atomic_claims"] if a.get("source") == "discussion"]
+        if not subs:
+            return ("<p class='mut'>The abstract covers every unit; the discussion was not needed.</p>" if not d.get("uncovered_units")
+                    else f"<p class='mut'>Units the abstract does not cover: {E(', '.join(d['uncovered_units']))}. The discussion states no finding about them either.</p>")
+        concl = {x["id"]: x for x in d.get("conclusion_sentences") or []}
+        cards = []
+        for a in subs:
+            sent = concl.get(a.get("sentence_id"), {})
+            cards.append(self.claim_card(a, lead=f"<div><span class='mut'>{E(str(a.get('sentence_id')))} p. {sent.get('page', '')}:</span> “{E(sent.get('text', ''))}”</div>"))
+        return f"<p class='mut'>Units the abstract does not cover: {E(', '.join(d.get('uncovered_units') or []))}. The discussion's claims about them:</p>" + "".join(cards)
+
+    def evidence_section(self):
+        DIM = {"knowledge_education": "knowledge", "goal_path_specification": "goal & path", "interdependence": "interdependence", "resources_context": "resources", "what_was_done": "what was done"}
+        out = []
+        for tid, rows in (self.d.get("task_evidence") or {}).items():
+            found = sum(1 for r in rows if r.get("found"))
+            items = "".join(f"<li class='{'' if r.get('found') else 'miss'}'><span class='mut'>p. {r.get('page')} · {E(', '.join(DIM.get(x, x) for x in r.get('informs') or []))}</span><br>{E(r['text'])}{'' if r.get('found') else ' <span class=chip>not located on the page</span>'}</li>" for r in rows)
+            out.append(f"<details><summary><b>{E(tid)}</b> {E(self.tasks.get(tid, {}).get('name', ''))} — {len(rows)} passages, {found} located verbatim, {sum(r.get('words', 0) for r in rows)} words</summary><ul class='ev'>{items}</ul></details>")
+        return "".join(out)
+
+    def appendix_section(self):
+        ap = self.d.get("appendix") or {}
+        head = ("The PDF carries an appendix." if ap.get("in_pdf") else "No appendix in the PDF") + (" The text refers to supplementary material " + str(len(ap.get("pointers") or [])) + " times." if ap.get("referenced") else " and the text refers to none.")
+        rows = "".join(f"<tr><td><code>{E(x['id'])}</code><br><span class='mut'>p. {x['page']}</span></td><td>{E(x['text'])}</td><td>{E(x.get('may_hold') or '')}</td><td>{', '.join(f'<code>{E(u)}</code>' for u in x.get('unit_ids') or []) or '<span class=mut>—</span>'}</td></tr>" for x in ap.get("pointers") or [])
+        return f"<p>{E(head)}</p>" + (f"<div class='tablewrap'><table><thead><tr><th>pointer</th><th>sentence</th><th>what it may hold</th><th>units it may inform</th></tr></thead><tbody>{rows}</tbody></table></div>" if rows else "")
+
+    def render(self):
+        d, pool = self.d, self.pool
+        authors = pool.get("authors") or []
+        if isinstance(authors, str):
+            authors = [a.strip(" '\"") for a in authors.strip("[]").split(",") if a.strip()]
+        by = (f"{authors[0]} et al." if len(authors) > 3 else ", ".join(authors)) if authors else ""
+        doi = pool.get("doi") or ""
+        n_num = sum(1 for a in d["atomic_claims"] if a.get("number"))
+        n_ver = sum(1 for c in d["chains"] if c.get("verified"))
+        n_ch = sum(1 for c in d["chains"] if c.get("verified") is not None)        # numbers that name an estimate; counts, model names and figure numbers are left out
+        n_other = sum(1 for c in d["chains"] if c.get("verified") is None)
+        return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>{E(d['title'][:80])}</title>
+<meta name="description" content="The study's units, the abstract's claims traced to printed cells, and the evidence on each task.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/gate.js"></script>
+<style>
+:root{{--task:#c1e2ff;--unit:#f4e5c8;--arm:#c4e6dd;--ref:#9fd0c0;--ok:#1b6b3a;--bad:#a63d3d;--num:#6b4d00;--numbg:#fff2a8;--agg:#4f4484;--aggbg:#e5e3f1;--code:#f1f1f1}}
+.pp main{{max-width:1120px;margin:0 auto;padding-block:8px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+.pp h2{{font-family:var(--serif);font-weight:500;font-size:1.4rem;margin:40px 0 10px;border-bottom:1px solid var(--line);padding-bottom:4px;text-wrap:balance}}
+.pp h4.task{{font-family:var(--serif);font-weight:500;font-size:1.1rem;margin:0 0 6px}}
+.pp .mut{{color:var(--muted)}}.pp code{{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em;overflow-wrap:anywhere}}
+.pp table{{border-collapse:collapse;width:100%;font-size:14px}}.pp th,.pp td{{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}}.pp th{{color:var(--muted);font-weight:500}}
+.pp .tablewrap{{overflow-x:auto}}.pp .card{{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;min-width:0;overflow-wrap:anywhere}}
+.pp .sent{{margin:18px 0}}.pp .chain{{border-left:3px solid var(--line);padding:6px 10px;margin:8px 0;min-width:0}}.pp .cells{{display:block;overflow-x:auto;width:auto;margin:6px 0}}.pp .cells td,.pp .cells th{{padding:3px 8px}}
+.pp .chip{{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px;margin-left:4px}}.pp .chip.ok{{color:var(--ok);border-color:var(--ok)}}.pp .chip.bad{{color:var(--bad);border-color:var(--bad)}}
+.pp .chip.num{{color:var(--num);background:var(--numbg);border-color:transparent}}.pp .chip.agg{{color:var(--agg);background:var(--aggbg);border-color:transparent}}
+.pp .role{{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}}.pp .role.main{{color:var(--ok)}}
+.pp svg text{{font:12px var(--sans,Inter,system-ui,sans-serif);fill:var(--ink)}}.pp svg .hd{{fill:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase}}.pp svg .mut{{fill:var(--muted)}}
+.pp svg .lk{{fill:none;stroke:var(--line);stroke-width:1.2}}.pp svg .lk.ref{{stroke-dasharray:4 3}}.pp svg rect{{stroke:var(--stroke);stroke-width:.6}}.pp svg .nt{{fill:var(--task)}}.pp svg .nu{{fill:var(--unit)}}.pp svg .na{{fill:var(--arm)}}.pp svg .nr{{fill:var(--ref)}}
+.pp ul.ev{{padding-left:18px}}.pp ul.ev li{{margin:3px 0}}.pp li.miss{{color:var(--muted)}}.pp details{{margin:6px 0}}.pp summary{{cursor:pointer}}
+.pp .onet ul{{margin:2px 0 8px;padding-left:18px}}.pp img.tree{{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}}
+.pp .hero h1{{font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.15}}
+.pp .band{{background:var(--band);border-radius:12px;padding:12px 16px;margin:14px 0}}.pp .facts{{margin:10px 0}}
+</style>
+</head>
+<body class="pp">
+<header class="hero small">
+  <div class="wrap">
+    <div class="eyebrow">A living review · work experiments · one study</div>
+    <h1>{E(d['title'])}</h1>
+    <p class="lede">{E(by)}{(' · ' + E(pool.get('venue') or '')) if pool.get('venue') else ''}{(' · ' + str(pool.get('year'))) if pool.get('year') else ''}{(f' · <a href="https://doi.org/{E(doi)}" target="_blank" rel="noopener">doi:{E(doi)}</a>') if doi else ''}</p>
+  </div>
+</header>
+<nav class="topnav wrap" aria-label="Pages">
+  <span class="brand">metalens · evidence</span>
+  <a href="../index.html">Overview</a><a href="../index.html#effects">Effects</a><a href="../papers.html">Studies</a><a href="../papers.html#p-{E(d['record_id'])}">This study's results</a>
+</nav>
+<main>
+<div class="band"><b>{len(d['units'])} units</b> from {len(d['tasks'])} tasks, {len(d['outcomes'])} measures and {len(d['estimands'])} estimands · <b>{len(d['atomic_claims'])} atomic claims</b> from {sum(1 for s in d['abstract_sentences'] if s['kind'] == 'result')} abstract sentences, {n_num} with a number · <b>{n_ch} estimate numbers</b> traced, {n_ver} reproduced in code{f" ({n_other} other numbers in the claims are counts, names or scales)" if n_other else ""} · units with a headline claim: {sum(1 for x in d['decisions'] if x['claims'])} of {len(d['units'])} <span class="mut">· read by {E(d['model'])} on {E(d['at'][:10])}; every number below is the model's reading, not yet verified by a coder</span></div>
+
+<h2>The study</h2>
+{self.facts()}
+
+<h2>The tasks and their work activities</h2>
+<p class="mut">Each task as the paper describes it, its task label and occupation, and the O*NET work activities chosen in two steps: the generalized activity the core of the task falls under, then the intermediate activities under it that the participants actually did.</p>
+{self.tasks_section()}
+
+<h2>1 · The tripartite graph</h2>
+<p class="mut">Left the tasks, middle the units (an outcome category of one task; the measures of that outcome collapsed under it), right the arms the unit's estimands compare. Dashed links lead to a reference arm.</p>
+<div class="card">{self.graph_svg()}</div>
+
+<h2>2 · The decision per unit</h2>
+<div class="tablewrap">{self.decisions_table()}</div>
+
+<h2>3 · Each unit's level of analysis, estimand and arms</h2>
+<p class="mut">The level the outcome is analysed on with the unit's size where it is a team or a firm, the estimand and contrast types of its estimates, and per arm the AI model, its role, whether it was agentic and how AI enters the arm, with the arm's population type and expertise.</p>
+<div class="tablewrap">{self.attributes_table()}</div>
+
+<h2>4 · The abstract's claims and their chains</h2>
+<p class="mut">Each abstract sentence, its atomic claims, where the introduction and the discussion restate them, and for every number the cell that prints it or the formula that reproduces it from printed cells.</p>
+{self.claims_section()}
+
+<h2>5 · Claims from the discussion for units the abstract leaves out</h2>
+{self.discussion_section()}
+
+<h2>6 · Everything a reader needs to judge each task</h2>
+<p class="mut">The passages a reader needs to judge the task on the four complexity dimensions and to know what was done, cut verbatim from the text; the dimensions each informs are tagged.</p>
+{self.evidence_section()}
+
+<h2>7 · The appendix and what it may hold</h2>
+{self.appendix_section()}
+
+<h2>8 · The decision tree</h2>
+<p class="mut">The rule the decision per unit follows: a numeric claim that is printed or derived names the main estimate; a claim without a number is given one by the introduction or the discussion; a unit the abstract and the discussion leave out takes the lead estimate of the results.</p>
+<img class="tree" src="../img/main_estimate_tree.png" alt="the main-estimate decision tree">
+</main>
+</body>
+</html>
+"""
+
+
+def main() -> int:
+    PAGES.mkdir(parents=True, exist_ok=True)
+    (DASH / "img").mkdir(exist_ok=True)
+    shutil.copyfile(PLAN / "main_estimate_tree.png", DASH / "img" / "main_estimate_tree.png")
+    pool = load_pool()
+    pages = {}
+    for f in sorted(PLAN.glob("trial_*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        rid = d["record_id"]
+        rec = json.loads((SPLIT / rid / "record.json").read_text(encoding="utf-8"))
+        rec = rec.get("record", rec)
+        op = SPLIT / rid / "onet.json"
+        onet = json.loads(op.read_text(encoding="utf-8")) if op.exists() else {}
+        page = Page(d, rec, onet, pool.get(rid) or {}).render()
+        (PAGES / f"{rid}.html").write_text(page, encoding="utf-8")
+        pages[rid] = f"papers/{rid}.html"
+        print(f"  {rid} {d['title'][:60]} ({len(page) // 1024} KB)")
+    (PAGES / "pages.json").write_text(json.dumps(pages, indent=1), encoding="utf-8")
+    print(f"{len(pages)} pages -> {PAGES.relative_to(ROOT)}/ and pages.json")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

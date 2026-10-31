@@ -2,15 +2,15 @@
  "record_id": "95494097f36a",
  "title": "Lawyering in the Age of Artificial Intelligence",
  "status": "done",
- "at": "2026-10-30 21:31",
+ "at": "2026-10-31 03:07",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 12671,
-  "output_tokens": 975,
-  "thinking_tokens": 5725
+  "input_tokens": 12997,
+  "output_tokens": 918,
+  "thinking_tokens": 5791
  },
- "cost": 0.105742,
+ "cost": 0.106502,
  "abstract": {
   "source": "pool",
   "how": "pdf abstract cut short at line 62 (829 of 1571 characters)",
@@ -86,32 +86,32 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_complaint_grade",
-    "est_contract_grade",
-    "est_handbook_grade",
-    "est_memo_grade",
-    "est_complaint_time",
-    "est_contract_time",
-    "est_handbook_time",
-    "est_memo_time"
+    "complaint_grade_main",
+    "contract_grade_main",
+    "handbook_grade_main",
+    "memo_grade_main",
+    "complaint_time_supp",
+    "contract_time_supp",
+    "handbook_time_supp",
+    "memo_time_supp"
    ],
-   "coverage": "partial",
-   "why": "The record contains the exact grade improvements (+0.17, +0.24, +0.07, -0.07 on a 4.0 scale), but the time decreases stated as percentages (-24.1%, -32.1%, -21.1%, -11.8%) are computed quantities; the record prints the time decreases in minutes instead (-38.77, -22.40, -7.84, -28.75).",
+   "coverage": "exact",
+   "why": "0.17, 0.24, 0.07, and -0.07 points in grade main estimates; 24.1%, 32.1%, 21.1%, and 11.8% in time supporting estimates",
    "number_checks": [
     {
      "number": "4",
      "value": 4.0,
      "from": "I56",
      "found": "exact",
-     "in": "est_complaint_grade",
-     "field": "effect_units"
+     "in": "complaint_grade_main",
+     "field": "text_quote"
     },
     {
      "number": "0.17",
      "value": 0.17,
      "from": "I56",
      "found": "exact",
-     "in": "est_complaint_grade",
+     "in": "complaint_grade_main",
      "field": "effect_reported"
     },
     {
@@ -119,7 +119,7 @@
      "value": 0.24,
      "from": "I56",
      "found": "exact",
-     "in": "est_complaint_grade",
+     "in": "complaint_grade_main",
      "field": "text_quote"
     },
     {
@@ -127,7 +127,7 @@
      "value": 0.07,
      "from": "I56",
      "found": "exact",
-     "in": "est_complaint_grade",
+     "in": "complaint_grade_main",
      "field": "text_quote"
     },
     {
@@ -143,15 +143,15 @@
      "value": 24.1,
      "from": "I57",
      "found": "exact",
-     "in": "est_complaint_time",
-     "field": "quote"
+     "in": "complaint_time_supp",
+     "field": "effect_reported"
     },
     {
      "number": "-32.1%",
      "value": 32.1,
      "from": "I57",
      "found": "exact",
-     "in": "est_complaint_time",
+     "in": "complaint_time_supp",
      "field": "text_quote"
     },
     {
@@ -159,7 +159,7 @@
      "value": 21.1,
      "from": "I57",
      "found": "exact",
-     "in": "est_complaint_time",
+     "in": "complaint_time_supp",
      "field": "text_quote"
     },
     {
@@ -167,7 +167,7 @@
      "value": 11.8,
      "from": "I57",
      "found": "exact",
-     "in": "est_complaint_time",
+     "in": "complaint_time_supp",
      "field": "text_quote"
     }
    ],
@@ -193,10 +193,10 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_complaint_slope_grade",
-    "est_contract_slope_grade",
-    "est_handbook_slope_grade",
-    "est_memo_slope_grade"
+    "complaint_slope_grade_main",
+    "contract_slope_grade_main",
+    "handbook_slope_grade_main",
+    "memo_slope_grade_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -232,10 +232,10 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_complaint_slope_time",
-    "est_contract_slope_time",
-    "est_handbook_slope_time",
-    "est_memo_slope_time"
+    "complaint_slope_time_main",
+    "contract_slope_time_main",
+    "handbook_slope_time_main",
+    "memo_slope_time_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -277,7 +277,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record lacks outcomes measuring participant satisfaction in follow-up surveys or their ability to guess which tasks GPT-4 was most helpful for.",
+   "why": "The record does not contain outcomes for participant satisfaction or survey guesses about the AI's usefulness.",
    "number_checks": [
     {
      "number": "18",
@@ -1101,56 +1101,61 @@
   }
  ],
  "estimates_claimed": {
-  "est_complaint_grade": [
+  "complaint_grade_main": [
    "A3"
   ],
-  "est_contract_grade": [
+  "contract_grade_main": [
    "A3"
   ],
-  "est_handbook_grade": [
+  "handbook_grade_main": [
    "A3"
   ],
-  "est_memo_grade": [
+  "memo_grade_main": [
    "A3"
   ],
-  "est_complaint_time": [
+  "complaint_time_supp": [
    "A3"
   ],
-  "est_contract_time": [
+  "contract_time_supp": [
    "A3"
   ],
-  "est_handbook_time": [
+  "handbook_time_supp": [
    "A3"
   ],
-  "est_memo_time": [
+  "memo_time_supp": [
    "A3"
   ],
-  "est_complaint_slope_grade": [
+  "complaint_slope_grade_main": [
    "A4"
   ],
-  "est_contract_slope_grade": [
+  "contract_slope_grade_main": [
    "A4"
   ],
-  "est_handbook_slope_grade": [
+  "handbook_slope_grade_main": [
    "A4"
   ],
-  "est_memo_slope_grade": [
+  "memo_slope_grade_main": [
    "A4"
   ],
-  "est_complaint_slope_time": [
+  "complaint_slope_time_main": [
    "A5"
   ],
-  "est_contract_slope_time": [
+  "contract_slope_time_main": [
    "A5"
   ],
-  "est_handbook_slope_time": [
+  "handbook_slope_time_main": [
    "A5"
   ],
-  "est_memo_slope_time": [
+  "memo_slope_time_main": [
    "A5"
   ]
  },
- "main_unclaimed": [],
+ "main_unclaimed": [
+  "complaint_time_main",
+  "contract_time_main",
+  "handbook_time_main",
+  "memo_time_main"
+ ],
  "counts": {
   "sentences": 10,
   "results": 4,
@@ -1158,9 +1163,9 @@
   "without_number": 4,
   "intro_gives_number": 4,
   "restated": 4,
-  "exact": 0,
+  "exact": 1,
   "consistent": 2,
-  "partial": 1,
+  "partial": 0,
   "none": 1,
   "numbers_stated": 15,
   "numbers_found": 8

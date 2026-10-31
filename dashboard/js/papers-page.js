@@ -24,6 +24,9 @@ async function main() {
   $("#status").innerHTML = `<span class="badge ${esc(cred.tier || "")}">${esc(cred.label || "")}</span><span>release v${rel.number}${rel.created_at ? ` · ${esc(day(rel.created_at))}` : ""} · ${meta.n_papers} papers</span>`;
   const tips = createTips({ release, panel: "#panel" });
   const papers = model.papers.map((p, i) => ({ ...p, id: anchor(p, i) }));
+  // the per-paper pages (papers/<rid>.html, built by scripts/dashboard/paper_pages.py), when present
+  let pages = {};
+  try { const r = await fetch("papers/pages.json"); if (r.ok) pages = await r.json(); } catch (e) { /* none built */ }
   const sc = studies;
 
   // by task type: a study under every task label it covers
@@ -49,7 +52,7 @@ async function main() {
     const quoteOf = (k) => (p.fields && p.fields[k] && p.fields[k].quote ? ` title="${esc(`p. ${p.fields[k].page}: “${p.fields[k].quote}”`)}"` : "");
     const keyOf = { Design: "research_design", Assignment: "experimental_design", Scale: "scale", "Unit of analysis": "unit_of_analysis", Data: "data_source", "Sample size": "sample_size", Preregistered: "preregistered", Incentivised: "incentivized", "Vendor-affiliated": "vendor_affiliated", Focus: "focus_topic" };
     let html = `<h3>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
-      <div class="line">${esc(authors)} · ${esc(p.journal || "")}${p.year ? ` · ${p.year}` : ""}</div>
+      <div class="line">${esc(authors)} · ${esc(p.journal || "")}${p.year ? ` · ${p.year}` : ""}${pages[p.rid] ? ` · <a href="${esc(pages[p.rid])}">the paper's page: units, claims and their chains →</a>` : ""}</div>
       <dl class="facts">${facts.map(([k, v]) => `<div${quoteOf(keyOf[k])}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
     for (const t of p.tasks) {
       const arms = p.arms.filter((a) => a.rec.id === t.rec.id);
