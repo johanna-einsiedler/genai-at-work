@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """One page per paper for the dashboard, from the headline-estimate trial's JSON, the split record
-and the O*NET pass: the study's design facts, its tasks with their work activities, the tripartite
-graph (tasks, outcome-category units, arms), the decision per unit, each unit's level of analysis
-and arms, the abstract's claims with their number chains, the discussion's claims for uncovered
-units, the passages a reader needs to judge each task, the appendix pointers and the decision tree.
+and the O*NET pass: the study's design facts, its tasks with their work activities, the task overview
+(tasks, outcome-category units, arms), the main estimates with where each comes from and how a
+claimed number was calculated from it, each unit's level of analysis and arms, the abstract's
+claims with their number chains, the study's design facts and its results as reported by task.
 
     python3 -m scripts.dashboard.paper_pages            # every labeling/headline_plan/trial_<rid>.json
 
@@ -58,6 +58,7 @@ class Page:
         self.units = {u["id"]: u for u in d["units"]}
         self.decisions = {x["unit"]: x for x in d["decisions"]}
         self.chains = {c["claim_id"]: c for c in d["chains"]}
+        self.atomic = {a["id"]: a for a in d["atomic_claims"]}
 
     # ---- helpers
     def src(self, x):
@@ -121,10 +122,10 @@ class Page:
         out = [f"<svg viewBox='0 0 {w} {h}' width='100%' role='img' aria-label='tasks, outcome units and arms'>"]
         for u in d["units"]:
             y = yu[u["id"]] + 12
-            out.append(f"<path d='M{xs['t'] + ws['t']},{yt[u['task']] + 12} C {xs['t'] + ws['t'] + 40},{yt[u['task']] + 12} {xs['u'] - 40},{y} {xs['u']},{y}' class='lk'/>")
+            out.append(f"<line x1='{xs['t'] + ws['t']}' y1='{yt[u['task']] + 12}' x2='{xs['u']}' y2='{y}' class='lk'/>")
             for aid in sorted({a for pair in u["arm_pairs"] for a in pair}):
                 if aid in ya:
-                    out.append(f"<path d='M{xs['u'] + ws['u']},{y} C {xs['u'] + ws['u'] + 40},{y} {xs['a'] - 40},{ya[aid] + 12} {xs['a']},{ya[aid] + 12}' class='lk {'ref' if arms[aid].get('is_reference') else ''}'/>")
+                    out.append(f"<line x1='{xs['u'] + ws['u']}' y1='{y}' x2='{xs['a']}' y2='{ya[aid] + 12}' class='lk {'ref' if arms[aid].get('is_reference') else ''}'/>")
         for k, y in yt.items():
             out.append(f"<rect x='{xs['t']}' y='{y}' width='{ws['t']}' height='26' rx='6' class='nt'/><text x='{xs['t'] + 8}' y='{y + 17}'>{E(k)} · {E(tasks[k]['name'][:30])}</text>")
         for k, y in yu.items():
@@ -140,20 +141,66 @@ class Page:
         out.append("</svg>")
         return "\n".join(out)
 
-    def decisions_table(self):
+    def number_of(self, e):
+        if e.get("effect_reported"):
+            return str(e["effect_reported"])
+        if e.get("effect_value") not in (None, ""):
+            return f"{e['effect_value']} {e.get('effect_units') or ''}".strip()
+        if e.get("mean_treat") not in (None, "") and e.get("mean_ref") not in (None, ""):
+            return f"{e['mean_treat']} vs {e['mean_ref']}"
+        return "—"
+
+    def chain_line(self, ch, claim):
+        src = {"abstract": "the abstract", "discussion": "the discussion"}.get((claim or {}).get("source") or "abstract", "the text")
+        how = (f"printed as it stands in <code>{E(ch['printed_in'])}</code>" if ch.get("printed_in") else
+               f"formula <code>{E(ch['formula'])}</code>" if ch.get("formula") else "no printed cell or formula found")
+        comp = f" = {ch['computed']:.4g}" if isinstance(ch.get("computed"), (int, float)) else ""
+        verdict = ("<span class='chip ok'>reproduced</span>" if ch.get("verified") else
+                   f"<span class='chip bad'>claimed {E(ch['number'])}, the formula gives {ch['computed']:.3g}</span>" if ch.get("verified") is False and isinstance(ch.get("computed"), (int, float)) else "")
+        cells = "; ".join(f"{E(c['name'])} = {E(str(c['value']))} ({E(c.get('source') or '')}{(', p. ' + str(c['page'])) if c.get('page') else ''})" for c in ch.get("cells") or [])
+        return f"<li><b>{E(ch['number'])}</b> claimed in {src} ← {how}{comp} {verdict}{('<div class=mut>' + cells + '</div>') if cells else ''}</li>"
+
+    def hover(self, u, x, e, em):
+        sent = {sn["id"]: sn for sn in self.d["abstract_sentences"]}
+        concl = {sn["id"]: sn for sn in self.d.get("conclusion_sentences") or []}
+        where = E(self.src(e)) + (f" — “{E(str(e['quote'])[:240])}”" if e.get("quote") else "") + (f" <span class='mut'>(p. {e['page']})</span>" if e.get("page") else "")
+        chs = [ch for ch in self.d["chains"] if e["estimate_id"] in (ch.get("estimate_ids") or []) and ch.get("verified") is not None]
+        claims = [self.atomic.get(c) for c in (x.get("claims") or []) if self.atomic.get(c)]
+        if chs:
+            how = "<ul>" + "".join(self.chain_line(ch, self.atomic.get(ch["claim_id"].split("/")[0])) for ch in chs) + "</ul>"
+        else:
+            how = "<div>The number as printed; no claimed number is derived from it.</div>"
+        refs = []
+        for a in claims:
+            sn = sent.get(a.get("sentence_id")) or concl.get(a.get("sentence_id")) or {}
+            refs.append(f"<li><b>{E(a['id'])}</b> {E(a['statement'])}" + (f"<div class='mut'>{E(a.get('source') or 'abstract')}: “{E(sn.get('text', ''))}”</div>" if sn else "")
+                        + "".join(f"<div class='mut'>{E(r['id'])} p. {r['page']}: “{E(r['text'][:220])}”</div>" for r in (a.get("intro") or []) + (a.get("conclusion") or []))[:2000] + "</li>")
+        return (f"<div class='hv'><div class='hvh'>Where it comes from</div><div>{where}</div>"
+                f"<div class='hvh'>How it was calculated</div>{how}"
+                f"<div class='hvh'>Reference sentences</div>{('<ul>' + ''.join(refs) + '</ul>') if refs else '<div class=mut>no claim in the abstract or the discussion names this unit</div>'}"
+                f"<div class='mut'>chosen as the main estimate: {E(x.get('branch') or '')}</div></div>")
+
+    def main_estimates_table(self):
         rows = []
         for u in self.d["units"]:
             x = self.decisions[u["id"]]
-            mains = "<br>".join(self.est_line(e) for e in (x["main"] or [])) or "<span class='mut'>none</span>"
-            ch = self.chains.get(x.get("chain") or "")
-            chip = ("<span class='chip ok'>number verified</span>" if ch and ch.get("verified") else "<span class='chip bad'>number not reproduced</span>" if ch else "")
-            agg = "<br>".join(f"<span class='chip agg'>aggregate</span> {E(a)}" for a in x.get("aggregate") or [])
-            rows.append(f"<tr><td><b>{E(u['id'])}</b><br><span class='mut'>{E(u['task'])} · {E(', '.join(a + ' vs ' + b for a, b in u['arm_pairs']))}</span></td>"
-                        f"<td>{E(FT.get(u['category'], u['category']))}<br><span class='mut'>{E('; '.join(self.outs[o]['measure'] for o in u['outcomes']))}</span></td>"
-                        f"<td>{', '.join(f'<code>{E(c)}</code>' for c in x['claims']) or '<span class=mut>—</span>'}</td>"
-                        f"<td>{E(x['branch'] or '')}{(' <span class=mut>' + E(x['note']) + '</span>') if x.get('note') else ''}{('<br>' + agg) if agg else ''}</td>"
-                        f"<td>{mains} {chip}</td></tr>")
-        return ("<table><thead><tr><th>unit</th><th>outcome category · measures</th><th>claims</th><th>branch of the rule</th><th>main estimate</th></tr></thead><tbody>"
+            for eid in x.get("main") or []:
+                e = self.ests.get(eid)
+                if not e:
+                    continue
+                em = self.by_est.get(e["estimand_id"]) or {}
+                arm = self.arms.get(em.get("arm_id") or "", {}).get("label", em.get("arm_id") or "")
+                ref = self.arms.get(em.get("vs_arm_id") or "", {}).get("label", em.get("vs_arm_id") or "") if em.get("vs_arm_id") else "—"
+                o = self.outs.get(em.get("outcome_id") or "", {})
+                meas = o.get("measure", "") + (f" <span class='mut'>({E(o['unit'])})</span>" if o.get("unit") else "")
+                sub = " · ".join(v for v in (em.get("subgroup"), em.get("horizon")) if v)
+                p = e.get("p_reported") or (e.get("p_value") if e.get("p_value") not in (None, "", "None") else "")
+                rows.append(f"<tr class='est' tabindex='0'><td><b>{E(u['id'])}</b> {E(FT.get(u['category'], u['category']))}<div class='mut'>{E(self.tasks.get(u['task'], {}).get('name', u['task'])[:60])}</div></td>"
+                            f"<td>{E(o.get('measure', ''))}{(' <span class=mut>(' + E(o['unit']) + ')</span>') if o.get('unit') else ''}{('<div class=mut>' + E(sub) + '</div>') if sub else ''}</td>"
+                            f"<td>{E(arm)} <span class='mut'>vs</span> {E(ref)}</td>"
+                            f"<td class='num'><b>{E(self.number_of(e))}</b>{self.hover(u, x, e, em)}</td>"
+                            f"<td>{E(str(p) if p else '—')}</td><td><code>{E(eid)}</code></td></tr>")
+        return ("<table class='mains'><thead><tr><th>unit</th><th>measure</th><th>arms</th><th>main estimate</th><th>p</th><th>id</th></tr></thead><tbody>"
                 + "".join(rows) + "</tbody></table>")
 
     def attributes_table(self):
@@ -180,7 +227,8 @@ class Page:
         head = (f"printed as it stands in <code>{E(ch['printed_in'])}</code>" if ch.get("printed_in") else
                 f"formula <code>{E(ch['formula'])}</code>" if ch.get("formula") else "no formula over printed values found")
         comp = f" → computed {ch['computed']:.4g}" if isinstance(ch.get("computed"), (int, float)) else ""
-        chip = "<span class='chip ok'>verified in code</span>" if ch.get("verified") else "<span class='chip bad'>not reproduced</span>" if ch.get("verified") is False else ""
+        chip = ("<span class='chip ok'>reproduced in code</span>" if ch.get("verified") else
+                f"<span class='chip bad'>claimed {E(ch['number'])}, the formula gives {ch['computed']:.3g}</span>" if ch.get("verified") is False and isinstance(ch.get("computed"), (int, float)) else "")
         return (f"<div class='chain'><div><b>{E(ch['number'])}</b> ← {head}{comp} {chip}<div class='mut'>{E(ch.get('why') or '')}{(' · error: ' + E(ch['error'])) if ch.get('error') else ''}</div></div>"
                 + (f"<table class='cells'><thead><tr><th>input</th><th>cell</th><th>value</th><th>where printed</th></tr></thead><tbody>{cells}</tbody></table>" if cells else "")
                 + "<div class='mut'>rests on: " + ", ".join(f"<code>{E(e)}</code>" for e in ch.get("estimate_ids") or []) + "</div></div>")
@@ -291,7 +339,12 @@ class Page:
 .pp ul.ev{{padding-left:18px}}.pp ul.ev li{{margin:3px 0}}.pp li.miss{{color:var(--muted)}}.pp details{{margin:6px 0}}.pp summary{{cursor:pointer}}
 .pp .onet ul{{margin:2px 0 8px;padding-left:18px}}.pp img.tree{{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}}
 .pp .hero h1{{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.15;margin:4px 0 6px;max-width:64ch}}.pp .hero.small .wrap{{padding-block:22px 18px}}.pp .hero .lede{{font-size:1rem;margin:0}}
-.pp .band{{background:var(--band);border-radius:12px;padding:12px 16px;margin:14px 0}}.pp .facts{{margin:10px 0}}
+.pp .facts{{margin:10px 0}}
+.pp table.mains td{{vertical-align:top}}.pp td.num{{position:relative;cursor:help;white-space:nowrap}}
+.pp .hv{{display:none;position:absolute;right:0;top:100%;z-index:20;width:min(620px,88vw);background:var(--paper);border:1px solid var(--stroke);border-radius:10px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.14);font-size:13px;line-height:1.45;text-align:left;white-space:normal;overflow-wrap:anywhere}}
+.pp tr.est:hover .hv,.pp tr.est:focus-within .hv,.pp tr.est.open .hv{{display:block}}.pp .hvh{{font-weight:600;margin:8px 0 2px;color:var(--muted);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}}.pp .hvh:first-child{{margin-top:0}}
+.pp .hv ul{{margin:2px 0;padding-left:16px}}.pp .hv li{{margin:3px 0}}
+@media (max-width: 720px){{.pp table.mains{{display:block;overflow-x:auto;max-width:100%}}.pp .hv{{position:fixed;left:12px;right:12px;bottom:12px;top:auto;width:auto;max-height:60vh;overflow:auto}}}}
 </style>
 </head>
 <body class="pp">
@@ -307,14 +360,13 @@ class Page:
   <a href="../index.html">Overview</a><a href="../index.html#effects">Effects</a><a href="../papers.html">Studies</a><a href="../papers.html#p-{E(d['record_id'])}">This study's results</a>
 </nav>
 <main>
-<div class="band"><b>{len(d['units'])} units</b> from {len(d['tasks'])} tasks, {len(d['outcomes'])} measures and {len(d['estimands'])} estimands · <b>{len(d['atomic_claims'])} atomic claims</b> from {sum(1 for s in d['abstract_sentences'] if s['kind'] == 'result')} abstract sentences, {n_num} with a number · <b>{n_ch} estimate numbers</b> traced, {n_ver} reproduced in code{f" ({n_other} other numbers in the claims are counts, names or scales)" if n_other else ""} · units with a headline claim: {sum(1 for x in d['decisions'] if x['claims'])} of {len(d['units'])} <span class="mut">· read by {E(d['model'])} on {E(d['at'][:10])}; every number below is the model's reading, not yet verified by a coder</span></div>
-
-<h2>1 · The tripartite graph</h2>
+<h2>1 · Task overview</h2>
 <p class="mut">Left the tasks, middle the units (an outcome category of one task; the measures of that outcome collapsed under it), right the arms the unit's estimands compare. Dashed links lead to a reference arm.</p>
 <div class="card">{self.graph_svg()}</div>
 
-<h2>2 · The decision per unit</h2>
-<div class="tablewrap">{self.decisions_table()}</div>
+<h2>2 · Main estimates</h2>
+<p class="mut">One row per main estimate of each unit, the number as the paper reports it. Hover a number (or tap it) for where it comes from, how a claimed number was calculated from it, and the sentences that state it.</p>
+{self.main_estimates_table()}
 
 <h2>3 · Each unit's level of analysis, estimand and arms</h2>
 <p class="mut">The level the outcome is analysed on with the unit's size where it is a team or a firm, the estimand and contrast types of its estimates, and per arm the AI model, its role, whether it was agentic and how AI enters the arm, with the arm's population type and expertise.</p>
@@ -324,28 +376,15 @@ class Page:
 <p class="mut">Each abstract sentence, its atomic claims, where the introduction and the discussion restate them, and for every number the cell that prints it or the formula that reproduces it from printed cells.</p>
 {self.claims_section()}
 
-<h2>5 · Claims from the discussion for units the abstract leaves out</h2>
-{self.discussion_section()}
-
-<h2>6 · Everything a reader needs to judge each task</h2>
-<p class="mut">Each task as the paper describes it, its label and occupation, the O*NET work activities chosen in two steps (the generalized activity the core of the task falls under, then the intermediate activities the participants actually did), and the passages a reader needs to judge the task on the four complexity dimensions, cut verbatim from the text with the dimensions each informs.</p>
-{self.evidence_section()}
-
-<h2>7 · The appendix and what it may hold</h2>
-{self.appendix_section()}
-
-<h2>8 · The decision tree</h2>
-<p class="mut">The rule the decision per unit follows: a numeric claim that is printed or derived names the main estimate; a claim without a number is given one by the introduction or the discussion; a unit the abstract and the discussion leave out takes the lead estimate of the results.</p>
-<img class="tree" src="../img/main_estimate_tree.png" alt="the main-estimate decision tree">
-
-<h2>9 · The study</h2>
+<h2>5 · The study</h2>
 {self.facts()}
 
-<h2>10 · The results as reported</h2>
-<p class="mut">From the current release: the study's tasks and arms, and its main estimates as reported, one table per treatment arm; a cell's tint is the sign of the effect once the better side is known, and hovering a cell shows the passage it was read from.</p>
+<h2>6 · The results as reported, by task</h2>
+<p class="mut">From the current release: per task its arms and the main estimates as reported, one table per treatment arm; a cell's tint is the sign of the effect once the better side is known, and hovering a cell shows the passage it was read from.</p>
 <article class="paper" id="results" data-rid="{E(d['record_id'])}"><p class="mut">loading the release…</p></article>
 <div id="panel"></div>
 </main>
+<script>document.querySelectorAll("tr.est").forEach((tr) => tr.addEventListener("click", () => tr.classList.toggle("open")));</script>
 <script src="../lib/d3.v7.min.js"></script>
 <script type="module" src="../js/study-results.js"></script>
 </body>
@@ -355,8 +394,6 @@ class Page:
 
 def main() -> int:
     PAGES.mkdir(parents=True, exist_ok=True)
-    (DASH / "img").mkdir(exist_ok=True)
-    shutil.copyfile(PLAN / "main_estimate_tree.png", DASH / "img" / "main_estimate_tree.png")
     pool = load_pool()
     pages = {}
     for f in sorted(PLAN.glob("trial_*.json")):

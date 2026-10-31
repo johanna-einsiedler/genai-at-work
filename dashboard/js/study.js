@@ -42,7 +42,7 @@ export function studyHtml(p, ctx, { tables = true, pageLink = null, title = true
   for (const t of p.tasks) {
     const arms = p.arms.filter((a) => a.rec.id === t.rec.id);
     const ref = arms.find((a) => a.get("is_baseline") === true);
-    html += `<h4 class="task">${esc(t.get("task_name") || t.get("task_id"))} <span class="pill blue">${esc(labelOf(T.entries, "task_label", code(t.get("task_label"))))}</span>${code(t.get("soc_major_group")) && code(t.get("soc_major_group")) !== "not_applicable" ? ` <span class="pill">SOC ${esc(labelOf(T.entries, "soc_major_group", code(t.get("soc_major_group"))))}</span>` : ""}</h4>
+    html += `<div class="taskblock"><h4 class="task">${esc(t.get("task_id"))} · ${esc(t.get("task_name") || t.get("task_id"))} <span class="pill blue">${esc(labelOf(T.entries, "task_label", code(t.get("task_label"))))}</span>${code(t.get("soc_major_group")) && code(t.get("soc_major_group")) !== "not_applicable" ? ` <span class="pill">SOC ${esc(labelOf(T.entries, "soc_major_group", code(t.get("soc_major_group"))))}</span>` : ""}</h4>
       <div class="meta">${arms.map((a) => `${esc(armLabel(a))}${a.get("n_arm") != null ? ` (n ${fmt(a.get("n_arm"))})` : ""}${a.get("is_baseline") === true ? ` — reference: ${esc(labelOf(T.arms, "control_type", code(a.get("control_type"))))}` : ""}`).join(" · ")}</div>`;
     for (const a of arms.filter((x) => x.get("is_baseline") !== true)) {
       const rows = p.rows.filter((d) => d.role === "main" && d.rec.id === t.rec.id && d.row.get("arm") === a.get("arm_id"));
@@ -50,6 +50,7 @@ export function studyHtml(p, ctx, { tables = true, pageLink = null, title = true
       html += `<div class="armhead">${esc(armLabel(a))} vs ${esc(armLabel(p.arms.find((x) => x.rec.id === t.rec.id && x.get("arm_id") === rows[0].row.get("vs_arm")) || ref))} <span class="meta">${rows.length} main estimates</span></div>
         <div class="tablewrap"><table data-arm="${esc(a.get("arm_id"))}" data-task="${esc(t.rec.id)}"><thead><tr><th>Outcome</th><th>As reported</th><th>% vs ref.</th><th>g</th><th>p</th></tr></thead><tbody></tbody></table></div>`;
     }
+    html += `</div>`;
   }
   html += `<div class="tiers">Cell tint: <span class="sw" style="background:var(--better)"></span>AI arm better <span class="sw" style="background:var(--worse)"></span>AI arm worse <span class="sw" style="background:var(--null)"></span>no significant difference <span class="sw" style="background:var(--grey)"></span>not on that scale. Hover a cell for the passage it was read from.</div>
     ${f("study_notes") ? `<p class="note">${esc(f("study_notes"))}</p>` : ""}`;
