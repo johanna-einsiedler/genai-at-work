@@ -1,6 +1,7 @@
 // effects.js — one dot per estimate, by outcome kind: a % panel and a standardised panel.
 import { svgIn, widthOf, hash01, legend, block, countLine, pctText, gText, describeEstimate, esc } from "./shared.js";
 import { pickHeadlines } from "../derive.js";
+import { drawForest } from "./forest.js";
 
 const d3 = window.d3;
 
@@ -50,8 +51,8 @@ export function drawEffects(roots, model, { tips, tables, colour, classLabel, st
   let rows;
   if (state.mode === "all") rows = base;
   else if (state.mode === "main") rows = base.filter((d) => d.role === "main");
-  else { const h = new Set(pickHeadlines(base.filter((d) => d.role === "main" && (d.pct || d.g))).map((d) => d.i)); rows = base.filter((d) => h.has(d.i)); }
-  const what = state.mode === "one" ? "headline estimates (one per study and task)" : state.mode === "main" ? "main estimates" : "estimates";
+  else { const h = new Set(pickHeadlines(base.filter((d) => d.role === "main" && (d.pct || d.g)), state.mode === "unit").map((d) => d.i)); rows = base.filter((d) => h.has(d.i)); }
+  const what = state.mode === "one" ? "headline estimates (one per study and task)" : state.mode === "unit" ? "headline estimates (one per study, task and outcome)" : state.mode === "main" ? "main estimates" : "estimates";
   const pctRows = rows.filter((d) => d.pct), gRows = rows.filter((d) => d.g);
   const yKey = (d) => d.findingType || d.outcomeClass || "other";
   for (const [root, panel, rs, title, caption, axisTitle] of [
@@ -60,7 +61,9 @@ export function drawEffects(roots, model, { tips, tables, colour, classLabel, st
   ]) {
     if (!root) continue;                                                   // the standardised panel is off (1 Nov 2026): too few estimates carry one
     root.innerHTML = "";
-    drawPanel(root, rs, panel, { yKey, yLabel: classLabel, colour, tips, tables, title, caption, axisTitle });
+    if (panel === "pct" && (state.mode === "one" || state.mode === "unit") && rs.length <= 160)
+      drawForest(root, rs, { yKey, yLabel: classLabel, colour, tips, tables, title, caption: "One row per estimate, grouped by the kind of outcome and sorted by size; the line is the confidence interval where the paper reports one. " + caption, axisTitle });
+    else drawPanel(root, rs, panel, { yKey, yLabel: classLabel, colour, tips, tables, title, caption, axisTitle });
     const items = colour.keys.map((k) => ({ label: k === "other" ? `other (${colour.folded.map(classLabelTask).join(", ")})` : (classLabelTask(k) || k), colour: colour.of(k), round: true }));
     items.push({ label: "main estimate (large) · supporting or robustness (small)", colour: "var(--grey)", round: true });
     items.push({ label: "not yet verified by a coder (dashed outline)", hollow: true, round: true });

@@ -16,9 +16,9 @@ const d3 = window.d3;
 // and learning; (d) the first estimate id. Deterministic, and the same rule in scripts/dashboard/check.py.
 export const CLASS_RANK = { performance: 0, behaviour: 1, subjective: 2, learning: 3, labour_market: 4 };
 const nat = (a, b) => String(a ?? "").localeCompare(String(b ?? ""), undefined, { numeric: true });
-export function pickHeadlines(rows) {
+export function pickHeadlines(rows, byOutcome = false) {
   const out = [];
-  for (const [, rs] of d3.groups(rows, (d) => `${d.rec.id}|${d.task}`)) {
+  for (const [, rs] of d3.groups(rows, (d) => `${d.rec.id}|${d.task}${byOutcome ? `|${d.row.get("outcome")}` : ""}`)) {
     const hz = d3.rollups(rs, (v) => new Set(v.map((d) => `${d.row.get("outcome")}|${d.row.get("arm")}`)).size, (d) => d.horizon)
       .sort((a, b) => b[1] - a[1])[0][0];
     const cand = rs.filter((d) => d.horizon === hz).sort((a, b) => nat(a.row.get("arm"), b.row.get("arm"))

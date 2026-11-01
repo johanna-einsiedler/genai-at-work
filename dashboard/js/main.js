@@ -32,7 +32,7 @@ async function main() {
   drawMatrix($("#matrix"), model, { tips: tipsOv, tables, labelOf });
   drawBars($("#bars"), model, { tips: tipsOv, tables, labelOf });
   const controls = $("#fx-controls");
-  controls.innerHTML = `<button class="seg on" data-mode="one">one per study and task</button><button class="seg" data-mode="main">main estimates</button><button class="seg" data-mode="all">all estimates</button>`;
+  controls.innerHTML = `<button class="seg on" data-mode="one">one per study and task</button><button class="seg" data-mode="unit">one per study, task and outcome</button><button class="seg" data-mode="main">main estimates</button><button class="seg" data-mode="all">all estimates</button>`;
   const redraw = () => {
     state.all = state.mode === "all";
     drawRadial($("#fx-radial"), model, { tips: tipsFx, tables, colour, labelOf, state });

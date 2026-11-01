@@ -266,6 +266,12 @@ the sentence gives no number for this unit, even if it gives one for another), t
 (`better`, `worse`, `null_effect`, `mixed`, `unclear`), the subgroup or horizon it refers to
 if any, and the ids of the introduction and conclusion sentences that restate this claim
 (with their numbers where they give them). Ids C1, C2 … in the abstract's order.
+
+The `statement` is the atomic claim itself, in your words: what the sentence says about THAT
+unit, naming the outcome, the task and the direction, with the number if the sentence gives one
+for it ("time taken on the email task: lower with the AI", "answer quality on the comprehension
+task: higher, by 19%"). Never copy the sentence as the statement; when one sentence covers
+several units, each unit's statement is different and says only its own part.
 """
 units_text = "\n".join(
     f"- {u['id']}: task {u['task']} ({tasks[u['task']]['name']}), {FT_LABEL.get(u['category'], u['category'])}; arms compared: "

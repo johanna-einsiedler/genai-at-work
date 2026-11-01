@@ -31,6 +31,7 @@ export function drawTimeline(root, model, { tables, labelOf, studies, tips }) {
     body.innerHTML = "";
     const dim = dims[state.dim];
     const papers = model.papers.filter((p) => ym(p));
+    const yearOnly = papers.filter((p) => !(p.date && p.date.length >= 7)).length;
     const keys = [], per = papers.map((p) => { const ks = dim.of(p); keys.push(...ks); return { p, ks }; });
     const colour = colourScale(keys);
     const catOf = (k) => (colour.keys.includes(k) ? k : "other");
@@ -63,6 +64,6 @@ export function drawTimeline(root, model, { tables, labelOf, studies, tips }) {
       values: [{ label: dim.label, text: d.ks.map((k) => (colour.keys.includes(k) ? dim.name(k) : `${dim.name(k)} (other)`)).join(", ") }],
       rows: d.p.tasks.length && d.p.tasks[0].i != null ? [{ unit: "entries", row: d.p.tasks[0].i }] : [] }));
     legend(body, lanes.map((k) => ({ label: laneName(k), colour: colour.of(k), round: true })));
-    countLine(body, `${papers.length} papers by publication month, one dot per paper in each lane it belongs to${dim.note ? `; ${dim.note}` : ""}.`);
+    countLine(body, `${papers.length} papers by publication month${yearOnly ? ` (${yearOnly} dated by year only, placed in July)` : ""}, one dot per paper in each lane it belongs to${dim.note ? `; ${dim.note}` : ""}.`);
   }
 }

@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""The taxonomy page of the dashboard: how the extracted terms map to the higher-level categories.
+
+    python3 -m scripts.dashboard.taxonomy_page
+
+Three mappings, each from the current release (dashboard/data/<config.release>): (a) outcomes as the
+papers name them (outcome_name) to the outcome category (finding type) and the measure kind; (b) tasks
+as the papers describe them (task_name) to the task label of the taxonomy; (c) subgroup strings of the
+result rows to the subgroup categories of scripts/extraction/subgroups.py (labeling/taxonomy/subgroups.json).
+Writes dashboard/taxonomy.html, a static page with one table per mapping.
+"""
+import html
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+ROOT = Path(__file__).resolve().parents[2]
+DASH = ROOT / "dashboard"
+E = html.escape
+
+
+def table(path):
+    t = json.loads(path.read_text(encoding="utf-8"))
+    cols = [c["name"] for c in t["columns"]]
+    opts = {c["name"]: {o["value"]: o.get("label", o["value"]) for o in (c.get("options") or [])} for c in t["columns"]}
+    rows = [dict(zip(cols, r["v"])) for r in t["rows"]]
+    return rows, opts
+
+
+def lab(opts, col, v):
+    if v in (None, ""):
+        return "—"
+    s = str(v)
+    if s in opts.get(col, {}):
+        return opts[col][s]
+    return s.replace("other: ", "other: ").replace("_", " ")
+
+
+def cut(s, n):
+    return s if len(s) <= n else s[:n] + "…"
+
+
+def section(title, lead, head, rows):
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return (f"<h2>{E(title)}</h2><p class='lead'>{lead}</p><div class='tablewrap'><table><thead><tr>"
+            + "".join(f"<th>{E(h)}</th>" for h in head) + f"</tr></thead><tbody>{body}</tbody></table></div>")
+
+
+def main() -> int:
+    cfg = json.loads((DASH / "data" / "config.json").read_text())
+    rel = DASH / "data" / cfg["release"]
+    outs, oopt = table(rel / "tables" / "outcomes.json")
+    ents, eopt = table(rel / "tables" / "entries.json")
+    res, ropt = table(rel / "tables" / "results.json")
+    # (a) outcomes: outcome_name → finding type / measure kind, with the studies
+    a = defaultdict(lambda: {"studies": set(), "n": 0, "units": set()})
+    for r in outs:
+        k = (str(r.get("outcome_name") or "").strip().lower(), str(r.get("outcome_finding") or ""), str(r.get("outcome_type") or ""))
+        a[k]["studies"].add(r["_study"]); a[k]["n"] += 1
+        if r.get("outcome_unit"):
+            a[k]["units"].add(str(r["outcome_unit"]))
+    arows = sorted(a.items(), key=lambda kv: (kv[0][1], -len(kv[1]["studies"]), kv[0][0]))
+    sec_a = section("a · Outcomes as extracted → outcome categories",
+                    f"{len(a)} distinct outcome names across {len(outs)} outcome rows, each with the outcome category (finding type) and the measure kind the extraction assigned. Grouped by category.",
+                    ["outcome as named in the paper", "outcome category", "measure kind", "unit(s)", "studies", "rows"],
+                    [[E(k[0] or "—"), E(lab(oopt, "outcome_finding", k[1])), E(lab(oopt, "outcome_type", k[2])), E(", ".join(sorted(v["units"]))[:60]), E(cut("; ".join(sorted(v["studies"])), 120)), str(v["n"])] for k, v in arows])
+    # (b) tasks: task_name → task_label
+    b = defaultdict(list)
+    for r in ents:
+        b[str(r.get("task_label") or "")].append(r)
+    bl = sorted(b.items(), key=lambda kv: (kv[0].startswith("other"), -len(kv[1]), kv[0]))
+    brows = []
+    for k, rs in bl:
+        for r in sorted(rs, key=lambda r: r["_study"]):
+            brows.append([E(lab(eopt, "task_label", k)), E(str(r.get("task_name") or "")), E(str(r.get("_study") or "")), E(lab(eopt, "soc_major_group", r.get("soc_major_group")))])
+    sec_b = section("b · Tasks as extracted → task labels",
+                    f"{len(ents)} tasks under {len(b)} task labels. A label written as “other: …” is a term the taxonomy's list does not carry; the taxonomy update step folds such terms into the list or maps them.",
+                    ["task label", "task as named in the paper", "study", "occupation (SOC)"], brows)
+    # (c) subgroups: string → category
+    sp = ROOT / "labeling" / "taxonomy" / "subgroups.json"
+    sub = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+    cstud = defaultdict(set)
+    for r in res:
+        s = str(r.get("subgroup") or "").strip()
+        if s:
+            cstud[s].add(r["_study"])
+    crows = sorted(sub.items(), key=lambda kv: (kv[1]["category"] == "other", kv[1]["category"], kv[1].get("kind", ""), kv[0]))
+    sec_c = section("c · Subgroup strings → subgroup categories",
+                    f"{len(sub)} distinct subgroup strings of the result rows, mapped by one model call to {len({v['category'] for v in sub.values()})} categories (scripts/extraction/subgroups.py; a string that contrasts two levels is marked as a contrast). The mapping is a layer over the rows; nothing in the record changes.",
+                    ["subgroup string", "category", "kind", "why", "studies", "rows"],
+                    [[E(s), E(v["category"].replace("_", " ")), E(v.get("kind", "")), E(v.get("note", "")), E(cut("; ".join(sorted(cstud.get(s, set()))), 100)), str(v.get("rows", ""))] for s, v in crows])
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Taxonomies — Generative AI at Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/gate.js"></script>
+<style>.tax h2{{margin:36px 0 8px}} .tax table{{font-size:13px}} .tax td{{max-width:38ch}}</style>
+</head>
+<body class="tax">
+<header class="hero small">
+  <div class="wrap">
+    <div class="eyebrow">A living review · work experiments</div>
+    <h1>Taxonomies.</h1>
+    <p class="lede">How the terms the extraction took from the papers map to the categories the figures use: outcomes, tasks and subgroups. From release {E(cfg['release'])}.</p>
+  </div>
+</header>
+<nav class="topnav wrap" aria-label="Pages">
+  <span class="brand">metalens · evidence</span>
+  <a href="index.html">Home</a><a href="evidence.html">The evidence</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a href="methods.html">Methods</a>
+</nav>
+<main><section><div class="wrap">
+{sec_a}
+{sec_b}
+{sec_c}
+</div></section></main>
+<footer><div class="wrap">Part of <a href="https://metalens.tech">metalens</a>.</div></footer>
+</body>
+</html>
+"""
+    (DASH / "taxonomy.html").write_text(page, encoding="utf-8")
+    print(f"taxonomy.html: {len(a)} outcome names, {len(ents)} tasks under {len(b)} labels, {len(sub)} subgroup strings")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

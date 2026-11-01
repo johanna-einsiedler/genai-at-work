@@ -399,7 +399,7 @@ class Page:
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="../index.html">Home</a><a href="../evidence.html">The evidence</a><a href="../papers.html">Studies</a><a href="../about.html">About</a><a href="../methods.html">Methods</a><a href="../papers.html#p-{E(d['record_id'])}" class="sub">This study's results</a>
+  <a href="../index.html">Home</a><a href="../evidence.html">The evidence</a><a href="../papers.html">Studies</a><a href="../taxonomy.html">Taxonomies</a><a href="../about.html">About</a><a href="../methods.html">Methods</a><a href="../papers.html#p-{E(d['record_id'])}" class="sub">This study's results</a>
 </nav>
 <main>
 <h2>1 · Task overview</h2>
