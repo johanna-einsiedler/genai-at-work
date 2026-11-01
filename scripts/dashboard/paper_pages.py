@@ -109,35 +109,52 @@ class Page:
         return "".join(out)
 
     def graph_svg(self):
-        d, tasks, units, arms, outs = self.d, self.tasks, self.units, self.arms, self.outs
-        T_, U_, A_ = list(tasks), list(units), list(arms)
+        """Tasks on the left; the study's outcomes in the middle, one node per outcome category with its measures
+        under it (the outcome × task pairing is the links, not a node of its own); the arms on the right, reference
+        arms darker, the links to them dashed."""
+        d, tasks, arms, outs = self.d, self.tasks, self.arms, self.outs
+        cats, meas, tlinks, alinks = [], {}, set(), {}
+        for u in d["units"]:
+            c = u["category"]
+            if c not in cats:
+                cats.append(c)
+            meas.setdefault(c, [])
+            for o in u["outcomes"]:
+                m = (outs.get(o) or {}).get("measure", "")
+                if m and m not in meas[c]:
+                    meas[c].append(m)
+            tlinks.add((u["task"], c))
+            for pair in u["arm_pairs"]:
+                for aid in pair:
+                    alinks.setdefault(c, set()).add(aid)
+        T_, C_, A_ = list(tasks), cats, list(arms)
         rowh, w = 34, 980
-        n = max(len(T_), len(U_), len(A_))
+        n = max(len(T_), len(C_), len(A_))
         h = rowh * (n + 1) + 20
         xs = {"t": 10, "u": 300, "a": 740}
         ws = {"t": 230, "u": 400, "a": 230}
         def ys(items):
             return {k: 20 + i * ((h - 40) / max(len(items), 1)) for i, k in enumerate(items)}
-        yt, yu, ya = ys(T_), ys(U_), ys(A_)
-        out = [f"<svg viewBox='0 0 {w} {h}' width='100%' role='img' aria-label='tasks, outcome units and arms'>"]
-        for u in d["units"]:
-            y = yu[u["id"]] + 12
-            out.append(f"<line x1='{xs['t'] + ws['t']}' y1='{yt[u['task']] + 12}' x2='{xs['u']}' y2='{y}' class='lk'/>")
-            for aid in sorted({a for pair in u["arm_pairs"] for a in pair}):
-                if aid in ya:
-                    out.append(f"<line x1='{xs['u'] + ws['u']}' y1='{y}' x2='{xs['a']}' y2='{ya[aid] + 12}' class='lk {'ref' if arms[aid].get('is_reference') else ''}'/>")
+        yt, yc, ya = ys(T_), ys(C_), ys(A_)
+        out = [f"<svg viewBox='0 0 {w} {h}' width='100%' role='img' aria-label='tasks, outcomes and arms'>"]
+        for t, c in sorted(tlinks):
+            if t in yt and c in yc:
+                out.append(f"<line x1='{xs['t'] + ws['t']}' y1='{yt[t] + 12}' x2='{xs['u']}' y2='{yc[c] + 12}' class='lk'/>")
+        for c, aids in alinks.items():
+            for aid in sorted(aids):
+                if aid in ya and c in yc:
+                    out.append(f"<line x1='{xs['u'] + ws['u']}' y1='{yc[c] + 12}' x2='{xs['a']}' y2='{ya[aid] + 12}' class='lk {'ref' if arms[aid].get('is_reference') else ''}'/>")
         for k, y in yt.items():
             out.append(f"<rect x='{xs['t']}' y='{y}' width='{ws['t']}' height='26' rx='6' class='nt'/><text x='{xs['t'] + 8}' y='{y + 17}'>{E(k)} · {E(tasks[k]['name'][:30])}</text>")
-        for k, y in yu.items():
-            u = units[k]
-            meas = ", ".join(outs[o]["measure"][:22] for o in u["outcomes"])
+        for c, y in yc.items():
+            ms = ", ".join(meas[c])
             out.append(f"<rect x='{xs['u']}' y='{y}' width='{ws['u']}' height='26' rx='6' class='nu'/>"
-                       f"<text x='{xs['u'] + 8}' y='{y + 17}'>{E(k)} · {E(FT.get(u['category'], u['category']))} <tspan class='mut'>{E(meas[:44])}</tspan></text>")
+                       f"<text x='{xs['u'] + 8}' y='{y + 17}'>{E(FT.get(c, c))} <tspan class='mut'>{E(ms[:48])}{'…' if len(ms) > 48 else ''}</tspan></text>")
         for k, y in ya.items():
             a = arms[k]
             out.append(f"<rect x='{xs['a']}' y='{y}' width='{ws['a']}' height='26' rx='6' class='{'nr' if a.get('is_reference') else 'na'}'/>"
                        f"<text x='{xs['a'] + 8}' y='{y + 17}'>{E(k)} · {E(a['label'][:28])}</text>")
-        out.append(f"<text x='{xs['t']}' y='12' class='hd'>tasks</text><text x='{xs['u']}' y='12' class='hd'>outcome category × task (measures collapsed)</text><text x='{xs['a']}' y='12' class='hd'>arms (reference arms darker)</text>")
+        out.append(f"<text x='{xs['t']}' y='12' class='hd'>tasks</text><text x='{xs['u']}' y='12' class='hd'>outcomes (their measures collapsed)</text><text x='{xs['a']}' y='12' class='hd'>arms (reference arms darker)</text>")
         out.append("</svg>")
         return "\n".join(out)
 
@@ -243,13 +260,37 @@ class Page:
                 + (f"<details><summary>restated in the introduction and conclusion ({len(a.get('intro', [])) + len(a.get('conclusion', []))})</summary><ul>{restate}</ul></details>" if restate else "<div class='mut'>not restated in the introduction or the conclusion</div>")
                 + "".join(self.chain_block(ch) for ch in chs) + "</div>")
 
+    def claim_groups(self, atoms):
+        """Atomic claims with the same wording, grouped: the trial states one abstract sentence once per unit it covers."""
+        groups = []
+        for a in atoms:
+            g = next((g for g in groups if g[0]["statement"] == a["statement"]), None)
+            (g.append(a) if g else groups.append([a]))
+        return groups
+
+    def claim_group_card(self, atoms, lead=""):
+        if len(atoms) == 1:
+            return self.claim_card(atoms[0], lead)
+        a = atoms[0]
+        units = "".join(
+            f"<li><b>{E(x['id'])}</b> → {E(self.unit_name(self.units[x['unit_id']])) if x.get('unit_id') in self.units else 'no unit fits'}"
+            f" · {E(x.get('direction') or '')}{(' · ' + E(x['subgroup_or_horizon'])) if x.get('subgroup_or_horizon') else ''} "
+            + (f"<span class='chip num'>number: {E(x['number'])}</span>" if x.get("number") else "") + "</li>" for x in atoms)
+        restate = "".join(f"<li><code>{E(r['id'])}</code> <span class='mut'>p. {r['page']}</span> {E(r['text'])}</li>" for r in a.get("intro", []) + a.get("conclusion", []))
+        chs = [self.chains[k] for x in atoms for k in self.chains if k == x["id"] or k.startswith(x["id"] + "/")]
+        return (f"<div class='card'>{lead}<div><b>{E(atoms[0]['id'])}–{E(atoms[-1]['id'])}</b> {E(a['statement'])} "
+                + ("<span class='chip'>no number</span>" if not any(x.get("number") for x in atoms) else "") + "</div>"
+                f"<div class='mut'>one claim, made for {len(atoms)} units:</div><ul>{units}</ul>"
+                + (f"<details><summary>restated in the introduction and conclusion ({len(a.get('intro', [])) + len(a.get('conclusion', []))})</summary><ul>{restate}</ul></details>" if restate else "<div class='mut'>not restated in the introduction or the conclusion</div>")
+                + "".join(self.chain_block(ch) for ch in chs) + "</div>")
+
     def claims_section(self):
         out = []
         for s in self.d["abstract_sentences"]:
             if s["kind"] != "result":
                 continue
             subs = [a for a in self.d["atomic_claims"] if a.get("sentence_id") == s["id"] and a.get("source") != "discussion"]
-            out.append(f"<div class='sent'><p><b>{E(s['id'])}</b> “{E(s['text'])}”</p>{''.join(self.claim_card(a) for a in subs)}</div>")
+            out.append(f"<div class='sent'><p><b>{E(s['id'])}</b> “{E(s['text'])}”</p>{''.join(self.claim_group_card(g) for g in self.claim_groups(subs))}</div>")
         return "".join(out) or "<p class='mut'>The abstract states no result.</p>"
 
     def discussion_section(self):
@@ -260,9 +301,10 @@ class Page:
                     else f"<p class='mut'>Units the abstract does not cover: {E(', '.join(d['uncovered_units']))}. The discussion states no finding about them either.</p>")
         concl = {x["id"]: x for x in d.get("conclusion_sentences") or []}
         cards = []
-        for a in subs:
+        for g in self.claim_groups(subs):
+            a = g[0]
             sent = concl.get(a.get("sentence_id"), {})
-            cards.append(self.claim_card(a, lead=f"<div><span class='mut'>{E(str(a.get('sentence_id')))} p. {sent.get('page', '')}:</span> “{E(sent.get('text', ''))}”</div>"))
+            cards.append(self.claim_group_card(g, lead=f"<div><span class='mut'>{E(str(a.get('sentence_id')))} p. {sent.get('page', '')}:</span> “{E(sent.get('text', ''))}”</div>"))
         return f"<p class='mut'>Units the abstract does not cover: {E(', '.join(d.get('uncovered_units') or []))}. The discussion's claims about them:</p>" + "".join(cards)
 
     def task_head(self, tid):
@@ -357,11 +399,11 @@ class Page:
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="../index.html">Overview</a><a href="../index.html#effects">Effects</a><a href="../papers.html">Studies</a><a href="../papers.html#p-{E(d['record_id'])}">This study's results</a>
+  <a href="../index.html">Home</a><a href="../evidence.html">The evidence</a><a href="../papers.html">Studies</a><a href="../about.html">About</a><a href="../methods.html">Methods</a><a href="../papers.html#p-{E(d['record_id'])}" class="sub">This study's results</a>
 </nav>
 <main>
 <h2>1 · Task overview</h2>
-<p class="mut">Left the tasks, middle the units (an outcome category of one task; the measures of that outcome collapsed under it), right the arms the unit's estimands compare. Dashed links lead to a reference arm.</p>
+<p class="mut">Left the tasks, middle the study's outcomes (one node per outcome category, its measures under it), right the arms. A link from a task to an outcome means that outcome was measured on that task; the units in the tables below are those pairings. Dashed links lead to a reference arm.</p>
 <div class="card">{self.graph_svg()}</div>
 
 <h2>2 · Main estimates</h2>
@@ -373,7 +415,7 @@ class Page:
 <div class="tablewrap">{self.attributes_table()}</div>
 
 <h2>4 · The abstract's claims and their chains</h2>
-<p class="mut">Each abstract sentence, its atomic claims, where the introduction and the discussion restate them, and for every number the cell that prints it or the formula that reproduces it from printed cells.</p>
+<p class="mut">Each abstract sentence and the claims it makes, one card per claim with the units it is made for; where the introduction and the conclusion restate it; and for every number the cell that prints it or the formula that reproduces it from printed cells.</p>
 {self.claims_section()}
 
 <h2>5 · The study</h2>

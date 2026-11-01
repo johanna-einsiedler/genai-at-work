@@ -44,6 +44,15 @@ them. Rebuild with
 reference mean, Hedges' g from both arms' mean, SD and n, the sign flipped where lower is
 better); `scripts/dashboard/check.py` recomputes them in Python and prints the counts.
 
+## Pages (1 Nov 2026)
+
+`index.html` is the landing page: the status line and the time-saved chart (one headline estimate per
+study and task), with links on. `evidence.html` holds everything else over the release: papers over time
+(one lane per category, one dot per paper), what the evidence covers (free terms folded into "other"),
+the effects in percent (the standardised panel is switched off: too few estimates carry one) and the
+subgroups. `papers.html` lists the studies, `papers/<rid>.html` is one study, `about.html` and
+`methods.html` are static prose (minimal for now). Every page shares the navigation and the password curtain.
+
 ## Rebuilding the data
 
 While the coders' dataset is not yet released on metalens.tech, the release is cut from the

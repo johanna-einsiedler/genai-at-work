@@ -58,6 +58,7 @@ export function drawEffects(roots, model, { tips, tables, colour, classLabel, st
     [roots.pct, "pct", pctRows, "Change against the reference arm, in percent", "Reported percent changes, mean differences divided by the reference arm's mean, and ratios. The axis is compressed beyond ±20%.", "% change vs the reference arm →"],
     [roots.g, "g", gRows, "Standardised differences", "Reported standardised differences and Hedges' g where both arms' mean, SD and n are printed.", "standardised difference (SD) →"],
   ]) {
+    if (!root) continue;                                                   // the standardised panel is off (1 Nov 2026): too few estimates carry one
     root.innerHTML = "";
     drawPanel(root, rs, panel, { yKey, yLabel: classLabel, colour, tips, tables, title, caption, axisTitle });
     const items = colour.keys.map((k) => ({ label: k === "other" ? `other (${colour.folded.map(classLabelTask).join(", ")})` : (classLabelTask(k) || k), colour: colour.of(k), round: true }));
@@ -75,10 +76,9 @@ export function drawSubgroups(root, model, { tips, tables, colour, state }) {
   const rows = model.rows.filter((d) => d.role !== "reference" && d.subgroupRow && (state.all || d.role === "main"));
   if (!rows.length) { root.innerHTML = `<h3>Subgroup estimates</h3><p class="muted small">No subgroup estimates in this release yet.</p>`; return; }
   const yKey = (d) => `${d.study} · ${d.subgroup}`;
-  const pctRows = rows.filter((d) => d.pct), gRows = rows.filter((d) => d.g), other = rows.filter((d) => !d.pct && !d.g);
+  const pctRows = rows.filter((d) => d.pct);
   drawPanel(root, pctRows, "pct", { yKey, yLabel: (k) => k, colour, tips, tables, title: "By subgroup, in percent", caption: "Each band is one paper's split of its sample.", axisTitle: "% change vs the reference arm →" });
-  drawPanel(root, gRows, "g", { yKey, yLabel: (k) => k, colour, tips, tables, title: "By subgroup, standardised", caption: "", axisTitle: "standardised difference (SD) →" });
-  countLine(root, `${rows.length} subgroup estimates: ${pctRows.length} in percent, ${gRows.length} standardised${other.length ? `, ${other.length} in other units (in the studies)` : ""}.`);
+  countLine(root, `${rows.length} subgroup estimates: ${pctRows.length} in percent${rows.length - pctRows.length ? `, ${rows.length - pctRows.length} in other units (in the studies)` : ""}.`);
   // the spread of gains across subgroups (drawSpread, below) is switched off for now
 }
 

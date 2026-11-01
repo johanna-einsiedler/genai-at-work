@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Generative AI at Work — the evidence</title>
+<meta name="description" content="The experimental evidence on generative AI at work: tasks, arms, outcomes and every reported estimate of the included papers, each number traceable to the passage it came from.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/gate.js"></script>
+<script src="lib/d3.v7.min.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow">A living review · work experiments</div>
+      <h1>Generative AI at work: experimental evidence.</h1>
+      <p class="lede">What happens when people do their work with a generative AI tool? Every estimate the included experiments report, each traceable to the passage it was read from.</p>
+      <div class="status" id="status"><span class="badge">loading the release…</span></div>
+    </div>
+    <figure class="hero-art" aria-hidden="true">
+      <!-- studies as lines with an estimate each, a reading lens, the AI as a box, the pooled diamond: the review in one drawing -->
+      <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+        <g class="construction">
+          <line class="dashdot" x1="240" y1="10" x2="240" y2="350"/>
+          <line class="dashdot" x1="10" y1="180" x2="470" y2="180"/>
+          <circle class="dash spin" cx="240" cy="180" r="152"/>
+          <circle class="dotted" cx="240" cy="180" r="56"/>
+          <path class="thin" d="M 88 180 A 152 152 0 0 1 240 28"/>
+          <path class="thin" d="M 392 180 A 152 152 0 0 1 240 332"/>
+          <rect class="ghost" x="74" y="54" width="84" height="40"/>
+          <rect class="ghost" x="322" y="266" width="84" height="40"/>
+        </g>
+        <g class="studies">
+          <g class="study" style="--i:0"><line x1="156" y1="96" x2="334" y2="96"/><rect x="266" y="88" width="16" height="16"/></g>
+          <g class="study" style="--i:1"><line x1="176" y1="126" x2="300" y2="126"/><rect x="250" y="118" width="16" height="16"/></g>
+          <g class="study" style="--i:2"><line x1="210" y1="156" x2="348" y2="156"/><rect x="288" y="148" width="16" height="16"/></g>
+          <g class="study" style="--i:3"><line x1="192" y1="204" x2="318" y2="204"/><rect x="236" y="196" width="16" height="16"/></g>
+          <g class="study" style="--i:4"><line x1="164" y1="234" x2="330" y2="234"/><rect x="274" y="226" width="16" height="16"/></g>
+        </g>
+        <path class="diamond" d="M 272 268 l 26 14 l -26 14 l -26 -14 z"/>
+        <g class="ai"><rect x="380" y="42" width="70" height="46"/><line x1="380" y1="65" x2="450" y2="65"/><path class="dash" d="M 380 65 L 334 65 L 334 96"/></g>
+        <g class="stack"><rect x="34" y="248" width="70" height="60"/><line x1="34" y1="278" x2="104" y2="278"/><path class="dash" d="M 104 278 L 150 278 L 150 234"/></g>
+        <circle class="core" cx="240" cy="180" r="4"/>
+        <g class="worker"><circle class="ring" r="9"/><circle class="core" r="2.5"/><animateMotion dur="36s" repeatCount="indefinite" path="M 240 28 A 152 152 0 1 1 239.9 28"/></g>
+      </svg>
+    </figure>
+  </div>
+</header>
+<nav class="topnav wrap" aria-label="Pages">
+  <span class="brand">metalens · evidence</span>
+  <a href="index.html">Home</a><a href="evidence.html">The evidence</a><a href="papers.html">Studies</a><a href="about.html">About</a><a href="methods.html">Methods</a><a href="#overview" class="sub">Overview</a><a href="#covered" class="sub">Covered</a><a href="#effects" class="sub">Effects</a><a href="#subgroups" class="sub">Who benefits</a>
+</nav>
+<main>
+  <section id="overview"><div class="wrap">
+    <h2><span class="num">01</span>Overview</h2>
+    <p class="lead">Overview of the articles contained in the current release.</p>
+    <p class="meta" id="counts"></p>
+    <div class="card" id="timeline"></div>
+    <div id="ov-panel"></div>
+  </div></section>
+
+  <section id="covered"><div class="wrap">
+    <h2><span class="num">02</span>What the evidence covers</h2>
+    <p class="lead">The tasks people did, the role the AI played, and who did the work. Hover a mark for the papers behind it. The studies themselves, with their designs and results per arm, are on <a href="papers.html">their own page</a>.</p>
+    <div class="card" id="matrix"></div>
+    <div class="grid2" id="bars"></div>
+  </div></section>
+
+  <section id="effects"><div class="wrap">
+    <h2><span class="num">03</span>Effects on performance</h2>
+    <p class="lead">One dot per reported estimate of an AI arm against its reference arm, by the kind of outcome, as a percent change. Positive always means the AI arm did better. Estimates in other units are in the studies as reported.</p>
+    <div class="controls" id="fx-controls"></div>
+    <div class="card" id="fx-radial"></div>
+    <div class="card" id="fx-pct"></div>
+    <div id="fx-panel"></div>
+  </div></section>
+
+  <section id="subgroups"><div class="wrap">
+    <h2><span class="num">04</span>Who benefits</h2>
+    <p class="lead">Estimates reported for a part of the sample: by expertise, prior performance, occupation or another split the paper made.</p>
+    <div class="card" id="sub"></div>
+    <div id="sub-panel"></div>
+  </div></section>
+
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,38 +1,54 @@
 // coverage.js — what the evidence covers: a task × AI-role matrix and two small bar charts over the arms.
+// Free terms (a value the taxonomy's option list does not carry, written as "other: …") fold into one
+// "other" row or column; the tooltip names the terms behind it.
 import { svgIn, widthOf, block, legend, describeCount } from "./shared.js";
 import { code } from "../derive.js";
 
 const d3 = window.d3;
+const optionSet = (table, column) => new Set(((table && table.col(column) && table.col(column).options) || []).map((o) => o.value || o.code));
 
 export function drawMatrix(root, model, { tips, tables, labelOf }) {
   root.innerHTML = "";
-  const body = block(root, "Tasks and the role the AI played", "Dot size: the number of main estimates for arms with that AI role on tasks of that label. Hover for the papers.");
+  const body = block(root, "Tasks and the role the AI played", "Dot size: the number of main estimates for arms with that AI role on tasks of that label. Terms outside the taxonomy's lists are gathered under “other”. Hover for the papers.");
+  body.style.overflowX = "auto";
+  const taskOpts = optionSet(tables.entries, "task_label"), roleOpts = optionSet(tables.arms, "ai_role");
+  const fold = (v, opts) => (v && opts.has(v) ? v : "other");
   const cells = new Map();
   for (const d of model.rows) {
     if (d.role !== "main" || !d.arm) continue;
-    const role = code(d.arm.get("ai_role")) || "none", task = d.taskLabel || "other";
+    const roleRaw = code(d.arm.get("ai_role")) || "none", taskRaw = d.taskLabel || "other";
+    const role = fold(roleRaw, roleOpts), task = fold(taskRaw, taskOpts);
     const k = `${task}|${role}`;
-    if (!cells.has(k)) cells.set(k, { task, role, n: 0, papers: new Set(), arms: new Map() });
+    if (!cells.has(k)) cells.set(k, { task, role, n: 0, papers: new Set(), arms: new Map(), terms: new Set() });
     const c = cells.get(k); c.n++; c.papers.add(d.study); c.arms.set(`${d.rec.id}|${d.arm.get("arm_id")}`, d.arm);
+    if (task === "other" && taskRaw !== "other") c.terms.add(`task: ${taskRaw}`);
+    if (role === "other" && roleRaw !== "other") c.terms.add(`role: ${roleRaw}`);
   }
   const total = (f, v) => d3.sum([...cells.values()].filter((c) => c[f] === v), (c) => c.n);
-  const tasks = [...new Set([...cells.values()].map((c) => c.task))].sort((a, b) => total("task", b) - total("task", a));
-  const roles = [...new Set([...cells.values()].map((c) => c.role))].sort((a, b) => total("role", b) - total("role", a));
-  const W = Math.min(900, widthOf(body)), left = Math.min(220, W * 0.3), top = 64, cw = Math.min(170, Math.max(90, (W - left - 10) / Math.max(1, roles.length))), rh = 40;
+  const last = (a, b, f) => (a === "other") - (b === "other") || total(f, b) - total(f, a);     // "other" last, then by count
+  const tasks = [...new Set([...cells.values()].map((c) => c.task))].sort((a, b) => last(a, b, "task"));
+  const roles = [...new Set([...cells.values()].map((c) => c.role))].sort((a, b) => last(a, b, "role"));
+  const W = Math.min(900, widthOf(body)), left = Math.min(220, W * 0.3), top = 64, cw = Math.min(170, Math.max(84, (W - left - 10) / Math.max(1, roles.length))), rh = 40;
   const H = top + tasks.length * rh + 10;
-  const svg = svgIn(body, W, H, "tasks by AI role");
+  const svg = svgIn(body, Math.max(W, left + roles.length * cw + 10), H, "tasks by AI role");
   const x = (r) => left + roles.indexOf(r) * cw + cw / 2, y = (t) => top + tasks.indexOf(t) * rh + rh / 2;
   const rmax = Math.min(16, rh / 2 - 3), size = d3.scaleSqrt().domain([0, d3.max([...cells.values()], (c) => c.n) || 1]).range([3, rmax]);
+  const name = (table, column, v) => (v === "other" ? "other" : labelOf(table, column, v));
   svg.append("g").selectAll("line").data(tasks).join("line").attr("class", "grid").attr("x1", left - 4).attr("x2", W).attr("y1", (t) => y(t) + rh / 2).attr("y2", (t) => y(t) + rh / 2);
   const wrap = (s, max) => { const out = [], words = s.split(" "); let line = ""; for (const w of words) { if ((line + " " + w).trim().length > max && line) { out.push(line); line = w; } else line = (line + " " + w).trim(); } if (line) out.push(line); return out.slice(0, 3); };
   svg.append("g").selectAll("text").data(roles).join("text").attr("class", "label").attr("x", x).attr("y", top - 12).attr("text-anchor", "middle")
-    .each(function (r) { const t = d3.select(this), lines = wrap(labelOf(tables.arms, "ai_role", r), Math.max(10, cw / 7)); lines.forEach((l, i) => t.append("tspan").attr("x", x(r)).attr("dy", i === 0 ? `${-(lines.length - 1) * 1.15}em` : "1.15em").text(l)); });
-  svg.append("g").selectAll("text").data(tasks).join("text").attr("class", "rowlabel").attr("x", 6).attr("y", (t) => y(t) + 4).text((t) => labelOf(tables.entries, "task_label", t));
+    .each(function (r) { const t = d3.select(this), lines = wrap(name(tables.arms, "ai_role", r), Math.max(10, cw / 7)); lines.forEach((l, i) => t.append("tspan").attr("x", x(r)).attr("dy", i === 0 ? `${-(lines.length - 1) * 1.15}em` : "1.15em").text(l)); });
+  svg.append("g").selectAll("text").data(tasks).join("text").attr("class", "rowlabel").attr("x", 6).attr("y", (t) => y(t) + 4).text((t) => name(tables.entries, "task_label", t))
+    .each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 12 && s.length > 6) { s = s.slice(0, -4); t.text(s + "…"); } });
   const dots = svg.append("g").selectAll("circle").data([...cells.values()]).join("circle").attr("class", "mark")
     .attr("cx", (c) => x(c.role)).attr("cy", (c) => y(c.task)).attr("r", (c) => size(c.n)).attr("fill", "var(--c1)");
   svg.append("g").selectAll("text").data([...cells.values()].filter((c) => size(c.n) >= 9)).join("text").attr("class", "label").attr("x", (c) => x(c.role)).attr("y", (c) => y(c.task) + 4).attr("text-anchor", "middle").style("pointer-events", "none").text((c) => c.n);
-  tips.mark(dots, (c) => describeCount(`${labelOf(tables.entries, "task_label", c.task)} · ${labelOf(tables.arms, "ai_role", c.role)}`, "main estimates", c.n, [...c.papers],
-    [...c.arms.values()].slice(0, 3).map((a) => ({ unit: "arms", row: a.i })), [{ column: "ai_role", label: "AI role", value: c.role }, { column: "ai_model", label: "AI model", value: null }]));
+  tips.mark(dots, (c) => {
+    const d = describeCount(`${name(tables.entries, "task_label", c.task)} · ${name(tables.arms, "ai_role", c.role)}`, "main estimates", c.n, [...c.papers],
+      [...c.arms.values()].slice(0, 3).map((a) => ({ unit: "arms", row: a.i })), [{ column: "ai_role", label: "AI role", value: c.role }, { column: "ai_model", label: "AI model", value: null }]);
+    if (c.terms.size) d.note = `Terms: ${[...c.terms].join("; ")}. ${d.note || ""}`;
+    return d;
+  });
   legend(body, [{ label: "number of main estimates (area)", colour: "var(--c1)", round: true }]);
 }
 
