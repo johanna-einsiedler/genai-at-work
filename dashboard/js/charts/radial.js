@@ -6,16 +6,28 @@ import { pickHeadlines } from "../derive.js";
 const d3 = window.d3;
 const RINGS = [-20, 0, 20, 50, 100];
 
-export function drawRadial(root, model, { tips, tables, colour, labelOf, state }) {
+export function drawRadial(root, model, { tips, tables, colour, labelOf, state, onOutcome }) {
   root.innerHTML = "";
-  const every = model.rows.filter((d) => d.role !== "reference" && d.pct && d.findingType === "productivity_time");
+  const kinds = d3.rollups(model.rows.filter((d) => d.role === "main" && !d.subgroupRow && d.pct), (v) => v.length, (d) => d.findingType || "other").sort((a, b) => b[1] - a[1]);
+  if (!kinds.some((k) => k[0] === state.outcome)) state.outcome = kinds.length ? kinds[0][0] : "productivity_time";
+  const kind = state.outcome, isTime = kind === "productivity_time";
+  const kindLabel = labelOf(tables.results, "finding_type", kind);
+  const every = model.rows.filter((d) => d.role !== "reference" && d.pct && (d.findingType || "other") === kind);
   const all = every.filter((d) => d.role === "main" && !d.subgroupRow);
   const head = new Set(pickHeadlines(all).map((d) => d.i));
   const rows = state.mode === "main" ? all.filter((d) => head.has(d.i)) : state.mode === "estimates" ? all : every;
-  const body = block(root, "Time saved, by task type",
-    "Every main estimate of a time outcome, as the share of time saved against the reference arm (outer = more time saved; inside the dashed ring the AI arm took longer). "
-    + "The wedge is the sector's median over its headline estimates, one per study and task; the large dots are those headline estimates, the small ones the paper's other time outcomes.");
-  if (!rows.length) { body.innerHTML += `<p class="muted small">No time estimates on a common scale yet.</p>`; return; }
+  const body = block(root, isTime ? "Time saved, by task type" : `${kindLabel}, by task type`,
+    isTime ? "Every main estimate of a time outcome, as the share of time saved against the reference arm (outer = more time saved; inside the dashed ring the AI arm took longer). "
+      + "The wedge is the sector's median over its headline estimates, one per study and task; the large dots are those headline estimates, the small ones the paper's other time outcomes."
+      : `Every main estimate of a ${kindLabel.toLowerCase()} outcome, as the percent change against the reference arm in the better direction (outer = the AI arm did better; inside the dashed ring it did worse). `
+      + "The wedge is the sector's median over its headline estimates, one per study and task; the large dots are those headline estimates, the small ones the paper's other estimates of this kind.");
+  if (onOutcome) {
+    const ctl = document.createElement("div"); ctl.className = "controls";
+    ctl.innerHTML = kinds.map(([k, n]) => `<button class="seg${k === kind ? " on" : ""}" data-kind="${esc(k)}">${esc(labelOf(tables.results, "finding_type", k))} (${n})</button>`).join("");
+    ctl.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => onOutcome(b.dataset.kind)));
+    body.appendChild(ctl);
+  }
+  if (!rows.length) { body.innerHTML += `<p class="muted small">No estimates of this kind on a common scale under the current filter.</p>`; return; }
   const sectors = d3.groups(rows, (d) => d.taskLabel || "other").sort((a, b) => b[1].length - a[1].length);
   const W = Math.min(760, widthOf(body)), wide = W >= 560, cx = W / 2, cy = W / 2, R = W / 2 - (wide ? 150 : 28), r0 = Math.max(44, W * 0.09);
   const svg = svgIn(body, W, W, "time saved by task type");
@@ -60,13 +72,13 @@ export function drawRadial(root, model, { tips, tables, colour, labelOf, state }
   svg.append("g").selectAll("text").data(RINGS).join("text").attr("class", "axistitle").attr("x", cx + 4).attr("y", (t) => cy - scale(t) - 3).text((t) => `${t > 0 ? "+" : ""}${t}%`);
   // centre
   const c = svg.append("text").attr("class", "label").attr("x", cx).attr("y", cy - 6).attr("text-anchor", "middle").style("font-family", "var(--serif)").style("font-size", wide ? "17px" : "13px");
-  c.append("tspan").attr("x", cx).text("Time saved");
+  c.append("tspan").attr("x", cx).text(isTime ? "Time saved" : kindLabel);
   c.append("tspan").attr("x", cx).attr("dy", "1.2em").text("by task type");
   legend(body, sectors.map(([k, rs]) => ({ label: `${labelOf(tables.entries, "task_label", k)} (${rs.length})`, colour: colour.of(k), round: true }))
     .concat([{ label: "headline estimate (large) · other time outcomes (small)", colour: "var(--grey)", round: true }, { label: "not yet verified (dashed outline)", hollow: true, round: true }]));
-  countLine(body, `${rows.length} time estimates from ${new Set(rows.map((d) => d.study)).size} studies; ${head.size} headline estimates (one per study and task).`);
+  countLine(body, `${rows.length} ${isTime ? "time" : kindLabel.toLowerCase()} estimates from ${new Set(rows.map((d) => d.study)).size} studies; ${head.size} headline estimates (one per study and task).`);
   const det = document.createElement("details"); det.className = "table";
-  det.innerHTML = `<summary>The ${rows.length} estimates as a table</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Task type</th><th>Outcome</th><th>Time saved</th><th>As reported</th><th>Headline</th></tr></thead><tbody>`
+  det.innerHTML = `<summary>The ${rows.length} estimates as a table</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Task type</th><th>Outcome</th><th>${isTime ? "Time saved" : "Change, better direction"}</th><th>As reported</th><th>Headline</th></tr></thead><tbody>`
     + rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(labelOf(tables.entries, "task_label", d.taskLabel || "other"))}</td><td>${esc(d.measure)}${d.horizon ? ` · ${esc(d.horizon)}` : ""}</td><td class="n">${pctText(d.pct.v)}</td><td class="n">${esc(d.effReported)} ${esc(d.effUnits)}</td><td>${head.has(d.i) ? "yes" : ""}</td></tr>`).join("") + "</tbody></table></div>";
   body.appendChild(det);
 }

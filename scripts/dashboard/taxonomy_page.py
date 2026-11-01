@@ -92,6 +92,29 @@ def main() -> int:
                     f"{len(sub)} distinct subgroup strings of the result rows, mapped by one model call to {len({v['category'] for v in sub.values()})} categories (scripts/extraction/subgroups.py; a string that contrasts two levels is marked as a contrast). The mapping is a layer over the rows; nothing in the record changes.",
                     ["subgroup string", "category", "kind", "why", "studies", "rows"],
                     [[E(s), E(v["category"].replace("_", " ")), E(v.get("kind", "")), E(v.get("note", "")), E(cut("; ".join(sorted(cstud.get(s, set()))), 100)), str(v.get("rows", ""))] for s, v in crows])
+    # the hierarchies for the tree (js/taxonomy.js): root → category → term, with counts
+    def node(name, children=None, **kw):
+        d = {"name": name, **kw}
+        if children is not None:
+            d["children"] = children
+        return d
+    o_cat = defaultdict(list)
+    for k, v in arows:
+        o_cat[lab(oopt, "outcome_finding", k[1])].append(node(k[0] or "—", n=v["n"], studies=len(v["studies"]), detail=f"{lab(oopt, 'outcome_type', k[2])}; {', '.join(sorted(v['units']))[:40]}"))
+    t_cat = defaultdict(list)
+    for k, rs in bl:
+        for r in rs:
+            t_cat[lab(eopt, "task_label", k)].append(node(str(r.get("task_name") or "")[:70], n=1, studies=1, detail=str(r.get("_study") or "")))
+    s_cat = defaultdict(list)
+    for sname, v in crows:
+        s_cat[v["category"].replace("_", " ")].append(node(sname, n=int(v.get("rows") or 0), studies=len(cstud.get(sname, set())), detail=f"{v.get('kind', '')}: {v.get('note', '')}"))
+    tree = {"outcomes": node("outcomes", [node(c, sorted(ch, key=lambda x: -x["studies"]), n=sum(x["n"] for x in ch), studies=len({})) for c, ch in sorted(o_cat.items(), key=lambda kv: -len(kv[1]))]),
+            "tasks": node("tasks", [node(c, ch, n=len(ch)) for c, ch in sorted(t_cat.items(), key=lambda kv: (kv[0].startswith("other"), -len(kv[1])))]),
+            "subgroups": node("subgroups", [node(c, sorted(ch, key=lambda x: -x["n"]), n=sum(x["n"] for x in ch)) for c, ch in sorted(s_cat.items(), key=lambda kv: (kv[0] == "other", -len(kv[1])))])}
+    for t in tree.values():
+        for c in t["children"]:
+            c["studies"] = len({x["detail"] for x in c["children"]}) if t["name"] == "tasks" else sum(x["studies"] for x in c["children"])
+    (rel / "taxonomy.json").write_text(json.dumps(tree, ensure_ascii=False), encoding="utf-8")
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -105,7 +128,7 @@ def main() -> int:
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/gate.js"></script>
-<style>.tax h2{{margin:36px 0 8px}} .tax table{{font-size:13px}} .tax td{{max-width:38ch}}</style>
+<style>.tax h2{{margin:36px 0 8px}} .tax table{{font-size:13px}} .tax td{{max-width:38ch}} .tax details.table{{margin-top:18px}} .tax .node text{{font:12.5px var(--sans);fill:var(--ink)}} .tax .node.cat text{{font-weight:600;cursor:pointer}} .tax .link{{fill:none;stroke:var(--line);stroke-width:1.2}} .tax .node circle{{stroke:var(--stroke);stroke-width:1}}</style>
 </head>
 <body class="tax">
 <header class="hero small">
@@ -120,10 +143,17 @@ def main() -> int:
   <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a href="methods.html">Methods</a>
 </nav>
 <main><section><div class="wrap">
+<div class="controls" id="tax-controls"><button class="seg on" data-tax="outcomes">Outcomes</button><button class="seg" data-tax="tasks">Tasks</button><button class="seg" data-tax="subgroups">Subgroups</button></div>
+<p class="lead" id="tax-lead"></p>
+<div class="card" id="tree"></div>
+<details class="table"><summary>The three mappings as tables</summary>
 {sec_a}
 {sec_b}
 {sec_c}
+</details>
 </div></section></main>
+<script src="lib/d3.v7.min.js"></script>
+<script type="module" src="js/taxonomy.js"></script>
 <footer><div class="wrap">Part of <a href="https://metalens.tech">metalens</a>.</div></footer>
 </body>
 </html>

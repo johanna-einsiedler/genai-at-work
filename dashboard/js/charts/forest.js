@@ -40,7 +40,8 @@ export function drawForest(root, rows, { yKey, yLabel, colour, tips, tables, tit
   svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").text(axisTitle);
   svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top).attr("y2", H - bottom);
   svg.append("g").selectAll("text.head").data(heads).join("text").attr("class", "label").attr("x", 6).attr("y", (h) => h.y).style("font-weight", "600").text((h) => `${yLabel(h.k)} (${h.n})`);
-  svg.append("g").selectAll("line.sep").data(heads.slice(1)).join("line").attr("class", "grid").attr("x1", 0).attr("x2", W).attr("y1", (h) => h.y - gap + 6).attr("y2", (h) => h.y - gap + 6);
+  svg.append("g").selectAll("line.sep").data(heads.slice(1)).join("line").attr("class", "sep").attr("x1", 0).attr("x2", W).attr("y1", (h) => h.y - gap + 6).attr("y2", (h) => h.y - gap + 6)
+    .style("stroke", "var(--stroke)").style("stroke-width", 1);
   const labelOf = (d) => `${d.taskName || d.task} · ${d.measure}`;
   svg.append("g").selectAll("text.rowlabel").data(rows).join("text").attr("class", "rowlabel").attr("x", 10).attr("y", (d) => pos.get(d.i) + 4).text(labelOf)
     .each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 18 && s.length > 8) { s = s.slice(0, -4); t.text(s + "…"); } });

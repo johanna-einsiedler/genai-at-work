@@ -100,7 +100,7 @@ export function drawGini(root, model, { tips, tables, subgroups }) {
   root.innerHTML = "";
   const rows = model.rows.filter((d) => d.role !== "reference" && d.subgroupRow && d.pct && subKind(d, subgroups) !== "contrast");
   const groups = d3.groups(rows, (d) => `${d.rec.id}|${d.measure}|${d.horizon}|${d.row.get("arm")}|${subCat(d, subgroups)}`).filter((g) => new Set(g[1].map((d) => d.subgroup)).size >= 2);
-  const body = block(root, "How unequal the gains are across subgroups", "One row per paper, outcome and kind of split with two or more subgroup levels on the percent scale. The Gini coefficient over the levels' gains weights every level equally: 0 means every subgroup gains the same, 1 means one subgroup takes all. Rows where some subgroups lose have no Gini and show the gap between the largest and the smallest gain instead.");
+  const body = block(root, "How unequal the gains are across subgroups", "One row per paper, outcome and kind of split with two or more subgroup levels on the percent scale, grouped by the kind of split and banded by study (the study on hover). The Gini coefficient over the levels' gains weights every level equally: 0 means every subgroup gains the same, 1 means one subgroup takes all. Rows where some subgroups lose have no Gini and show the gap between the largest and the smallest gain instead.");
   if (!groups.length) { body.innerHTML += `<p class="muted small">No paper reports the same outcome for two or more subgroup levels under the current filter.</p>`; return; }
   const lines = groups.map(([k, ds]) => {
     const by = d3.rollups(ds, (v) => d3.mean(v, (d) => d.pct.v), (d) => d.subgroup).sort((a, b) => b[1] - a[1]);
@@ -109,18 +109,31 @@ export function drawGini(root, model, { tips, tables, subgroups }) {
   }).sort((a, b) => (b.gini ?? -1) - (a.gini ?? -1) || b.gap - a.gap);
   const withG = lines.filter((l) => l.gini != null), noG = lines.filter((l) => l.gini == null);
   if (withG.length) {
-    const W = Math.min(980, widthOf(body)), left = Math.min(330, Math.max(170, W * 0.38)), right = 16, top = 8, bottom = 34, rowH = 22;
-    const H = top + bottom + withG.length * rowH;
+    // grouped by the kind of split, within it study blocks (shaded bands), as the forest plot
+    const groups = d3.groups(withG, (l) => l.cat).sort((a, b) => b[1].length - a[1].length);
+    for (const g of groups) { const best = d3.rollup(g[1], (v) => d3.max(v, (l) => l.gini), (l) => l.d.study); g[1].sort((a, b) => (best.get(b.d.study) - best.get(a.d.study)) || a.d.study.localeCompare(b.d.study) || b.gini - a.gini); }
+    const W = Math.min(980, widthOf(body)), left = Math.min(330, Math.max(170, W * 0.38)), right = 16, top = 8, bottom = 34, rowH = 22, gap = 26;
+    const H = top + bottom + withG.length * rowH + groups.length * gap;
     const svg = svgIn(body, W, H, "Gini of subgroup gains");
     const x = d3.scaleLinear().domain([0, 1]).range([left, W - right]);
+    const pos = new Map(); let yy = top; const heads = [], bands = [];
+    for (const [k, ls] of groups) {
+      heads.push({ k, y: yy + gap - 8, n: ls.length }); yy += gap;
+      let study = null, alt = 0, y0 = yy;
+      for (const l of ls) { if (l.d.study !== study) { if (study !== null) bands.push({ study, y0, y1: yy, alt }); study = l.d.study; y0 = yy; alt ^= 1; } pos.set(l.k, yy + rowH / 2); yy += rowH; }
+      if (study !== null) bands.push({ study, y0, y1: yy, alt });
+    }
+    svg.append("g").selectAll("rect.band").data(bands.filter((b) => b.alt)).join("rect").attr("x", 0).attr("width", W).attr("y", (b) => b.y0).attr("height", (b) => b.y1 - b.y0).attr("fill", "var(--surface-2)").append("title").text((b) => b.study);
     svg.append("g").attr("class", "grid").selectAll("line").data([0, 0.25, 0.5, 0.75, 1]).join("line").attr("x1", x).attr("x2", x).attr("y1", top).attr("y2", H - bottom);
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`).call(d3.axisBottom(x).tickValues([0, 0.25, 0.5, 0.75, 1]).tickSize(4));
     svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").text("Gini over the subgroups' gains →");
-    const y = (i) => top + i * rowH + rowH / 2;
-    svg.append("g").selectAll("text").data(withG).join("text").attr("class", "rowlabel").attr("x", 10).attr("y", (l, i) => y(i) + 4)
-      .text((l) => `${l.d.study} · ${l.d.measure} · ${pretty(l.cat)}`).each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 18 && s.length > 8) { s = s.slice(0, -4); t.text(s + "…"); } });
-    svg.append("g").selectAll("line.stem").data(withG).join("line").attr("class", "ci").attr("x1", x(0)).attr("x2", (l) => x(l.gini)).attr("y1", (l, i) => y(i)).attr("y2", (l, i) => y(i));
-    const dots = svg.append("g").selectAll("circle").data(withG).join("circle").attr("class", (l) => `mark${l.d.status === "verified" ? "" : " unverified"}`).attr("cx", (l) => x(l.gini)).attr("cy", (l, i) => y(i)).attr("r", 5.5).attr("fill", "var(--c4)");
+    svg.append("g").selectAll("text.head").data(heads).join("text").attr("class", "label").attr("x", 6).attr("y", (h) => h.y).style("font-weight", "600").text((h) => `${pretty(h.k)} (${h.n})`);
+    svg.append("g").selectAll("line.sep").data(heads.slice(1)).join("line").attr("x1", 0).attr("x2", W).attr("y1", (h) => h.y - gap + 6).attr("y2", (h) => h.y - gap + 6).style("stroke", "var(--stroke)").style("stroke-width", 1);
+    svg.append("g").selectAll("text.rowlabel").data(withG).join("text").attr("class", "rowlabel").attr("x", 10).attr("y", (l) => pos.get(l.k) + 4)
+      .text((l) => `${l.d.taskName || l.d.task} · ${l.d.measure}`).each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 18 && s.length > 8) { s = s.slice(0, -4); t.text(s + "…"); } });
+    svg.append("g").selectAll("line.stem").data(withG).join("line").attr("class", "ci").attr("x1", x(0)).attr("x2", (l) => x(l.gini)).attr("y1", (l) => pos.get(l.k)).attr("y2", (l) => pos.get(l.k));
+    const dots = svg.append("g").selectAll("circle").data(withG).join("circle").attr("class", (l) => `mark${l.d.status === "verified" ? "" : " unverified"}`).attr("cx", (l) => x(l.gini)).attr("cy", (l) => pos.get(l.k)).attr("r", 5.5).attr("fill", "var(--c4)");
+    svg.append("g").selectAll("text.val").data(withG).join("text").attr("class", "axistitle").attr("x", W - right).attr("y", (l) => pos.get(l.k) + 4).attr("text-anchor", "end").style("pointer-events", "none").text((l) => l.gini.toFixed(2));
     tips.mark(dots, (l) => ({ title: `${l.d.study} · ${l.d.measure}`, subtitle: `${pretty(l.cat)}: ${l.by.length} subgroup levels`, values: l.by.map(([s, v]) => ({ label: s, text: pctText(v) })),
       formula: `Gini ${l.gini.toFixed(2)} over the ${l.by.length} levels' percent gains, equal weights`, rows: l.ds.slice(0, 3).map((d) => ({ unit: "results", row: d.i })), columns: [{ column: "effect_value", label: "reported effect", value: null }, { column: "mean", label: "mean", value: null }] }));
   }

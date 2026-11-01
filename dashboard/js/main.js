@@ -14,7 +14,7 @@ async function main() {
   const ctx = await loadAll();
   const { release, meta, tables, model, labelOf, subgroups } = ctx;
   const { cred, rel, ds, dsUrl } = statusLine(ctx);
-  const state = { mode: "main", filters: {}, taskLabel: (k) => labelOf(tables.entries, "task_label", k) };
+  const state = { mode: "main", outcome: "productivity_time", filters: {}, taskLabel: (k) => labelOf(tables.entries, "task_label", k) };
   const colour = colourScale(model.rows.filter((d) => d.role !== "reference").map((d) => d.taskLabel || "other"));
   const classLabel = (k) => labelOf(tables.results, "finding_type", k);
 
@@ -49,7 +49,7 @@ async function main() {
     const clr = chips.querySelector(".clear"); if (clr) clr.addEventListener("click", () => { state.filters = {}; redraw(); });
     drawMatrix($("#matrix"), v, { tips: tipsOv, tables, labelOf });
     drawBars($("#bars"), model, { tables, labelOf, state, view, onToggle: toggle });
-    drawRadial($("#fx-radial"), v, { tips: tipsFx, tables, colour, labelOf, state });
+    drawRadial($("#fx-radial"), v, { tips: tipsFx, tables, colour, labelOf, state, onOutcome: (k) => { state.outcome = k; redraw(); } });
     drawEffects({ pct: $("#fx-pct"), g: null }, v, { tips: tipsFx, tables, colour, classLabel, state });
     drawSubgroups($("#sub"), v, { tips: tipsSub, tables, colour, state, subgroups });
     drawGini($("#sub-gini"), v, { tips: tipsSub, tables, subgroups });
