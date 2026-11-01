@@ -55,11 +55,36 @@ def main() -> int:
     outs, oopt = table(rel / "tables" / "outcomes.json")
     ents, eopt = table(rel / "tables" / "entries.json")
     res, ropt = table(rel / "tables" / "results.json")
+    # the quote behind a cell (evidence.json: cells[unit][row][column] -> item indices), and the paper's record id (studies.json by title)
+    ev = json.loads((rel / "evidence.json").read_text(encoding="utf-8"))
+    items, cells = ev.get("items") or [], ev.get("cells") or {}
+    def quote_of(unit, i, cols):
+        c = (cells.get(unit) or {}).get(str(i)) or {}
+        for col in cols:
+            for k in (c.get(col) or {}).get("i") or []:
+                it = items[k] if k < len(items) else {}
+                txt = it.get("text") or it.get("quote") or it.get("snippet") or ""
+                if txt:
+                    return txt[:300], it.get("page")
+        return "", None
+    studies = json.loads((rel / "studies.json").read_text(encoding="utf-8")).get("studies") or {}
+    rid_of = {v.get("title"): k for k, v in studies.items()}
+    def ref(unit, i, r, cols):
+        q, pg = quote_of(unit, i, cols)
+        return {"rid": rid_of.get(r.get("_title")), "study": r.get("_study") or "", "quote": q, "page": pg}
+    def merge_refs(refs):
+        seen, out = set(), []
+        for x in refs:
+            if x["study"] in seen:
+                continue
+            seen.add(x["study"]); out.append(x)
+        return out[:12]
     # (a) outcomes: outcome_name → finding type / measure kind, with the studies
-    a = defaultdict(lambda: {"studies": set(), "n": 0, "units": set()})
-    for r in outs:
+    a = defaultdict(lambda: {"studies": set(), "n": 0, "units": set(), "refs": []})
+    for i, r in enumerate(outs):
         k = (str(r.get("outcome_name") or "").strip().lower(), str(r.get("outcome_finding") or ""), str(r.get("outcome_type") or ""))
         a[k]["studies"].add(r["_study"]); a[k]["n"] += 1
+        a[k]["refs"].append(ref("outcomes", i, r, ["outcome_name", "how_measured", "outcome_unit"]))
         if r.get("outcome_unit"):
             a[k]["units"].add(str(r["outcome_unit"]))
     arows = sorted(a.items(), key=lambda kv: (kv[0][1], -len(kv[1]["studies"]), kv[0][0]))
@@ -69,7 +94,8 @@ def main() -> int:
                     [[E(k[0] or "—"), E(lab(oopt, "outcome_finding", k[1])), E(lab(oopt, "outcome_type", k[2])), E(", ".join(sorted(v["units"]))[:60]), E(cut("; ".join(sorted(v["studies"])), 120)), str(v["n"])] for k, v in arows])
     # (b) tasks: task_name → task_label
     b = defaultdict(list)
-    for r in ents:
+    for i, r in enumerate(ents):
+        r["_ref"] = ref("entries", i, r, ["task_name", "task_label"])
         b[str(r.get("task_label") or "")].append(r)
     bl = sorted(b.items(), key=lambda kv: (kv[0].startswith("other"), -len(kv[1]), kv[0]))
     brows = []
@@ -82,11 +108,13 @@ def main() -> int:
     # (c) subgroups: string → category
     sp = ROOT / "labeling" / "taxonomy" / "subgroups.json"
     sub = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
-    cstud = defaultdict(set)
-    for r in res:
+    cstud, crefs = defaultdict(set), defaultdict(list)
+    for i, r in enumerate(res):
         s = str(r.get("subgroup") or "").strip()
         if s:
             cstud[s].add(r["_study"])
+            if len(crefs[s]) < 40:
+                crefs[s].append(ref("results", i, r, ["subgroup", "effect_value", "mean"]))
     crows = sorted(sub.items(), key=lambda kv: (kv[1]["category"] == "other", kv[1]["category"], kv[1].get("kind", ""), kv[0]))
     sec_c = section("c · Subgroup strings → subgroup categories",
                     f"{len(sub)} distinct subgroup strings of the result rows, mapped by one model call to {len({v['category'] for v in sub.values()})} categories (scripts/extraction/subgroups.py; a string that contrasts two levels is marked as a contrast). The mapping is a layer over the rows; nothing in the record changes.",
@@ -100,14 +128,14 @@ def main() -> int:
         return d
     o_cat = defaultdict(list)
     for k, v in arows:
-        o_cat[lab(oopt, "outcome_finding", k[1])].append(node(k[0] or "—", n=v["n"], studies=len(v["studies"]), detail=f"{lab(oopt, 'outcome_type', k[2])}; {', '.join(sorted(v['units']))[:40]}"))
+        o_cat[lab(oopt, "outcome_finding", k[1])].append(node(k[0] or "—", n=v["n"], studies=len(v["studies"]), detail=f"{lab(oopt, 'outcome_type', k[2])}; {', '.join(sorted(v['units']))[:40]}", refs=merge_refs(v["refs"])))
     t_cat = defaultdict(list)
     for k, rs in bl:
         for r in rs:
-            t_cat[lab(eopt, "task_label", k)].append(node(str(r.get("task_name") or "")[:70], n=1, studies=1, detail=str(r.get("_study") or "")))
+            t_cat[lab(eopt, "task_label", k)].append(node(str(r.get("task_name") or "")[:70], n=1, studies=1, detail=str(r.get("_study") or ""), refs=[r["_ref"]]))
     s_cat = defaultdict(list)
     for sname, v in crows:
-        s_cat[v["category"].replace("_", " ")].append(node(sname, n=int(v.get("rows") or 0), studies=len(cstud.get(sname, set())), detail=f"{v.get('kind', '')}: {v.get('note', '')}"))
+        s_cat[v["category"].replace("_", " ")].append(node(sname, n=int(v.get("rows") or 0), studies=len(cstud.get(sname, set())), detail=f"{v.get('kind', '')}: {v.get('note', '')}", refs=merge_refs(crefs.get(sname, []))))
     tree = {"outcomes": node("outcomes", [node(c, sorted(ch, key=lambda x: -x["studies"]), n=sum(x["n"] for x in ch), studies=len({})) for c, ch in sorted(o_cat.items(), key=lambda kv: -len(kv[1]))]),
             "tasks": node("tasks", [node(c, ch, n=len(ch)) for c, ch in sorted(t_cat.items(), key=lambda kv: (kv[0].startswith("other"), -len(kv[1])))]),
             "subgroups": node("subgroups", [node(c, sorted(ch, key=lambda x: -x["n"]), n=sum(x["n"] for x in ch)) for c, ch in sorted(s_cat.items(), key=lambda kv: (kv[0] == "other", -len(kv[1])))])}
@@ -128,7 +156,7 @@ def main() -> int:
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/gate.js"></script>
-<style>.tax h2{{margin:36px 0 8px}} .tax table{{font-size:13px}} .tax td{{max-width:38ch}} .tax details.table{{margin-top:18px}} .tax .node text{{font:12.5px var(--sans);fill:var(--ink)}} .tax .node.cat text{{font-weight:600;cursor:pointer}} .tax .link{{fill:none;stroke:var(--line);stroke-width:1.2}} .tax .node circle{{stroke:var(--stroke);stroke-width:1}}</style>
+<style>.tax h2{{margin:36px 0 8px}} .tax table{{font-size:13px}} .tax td{{max-width:38ch}} .tax details.table{{margin-top:18px}} .tax .node text{{font:12.5px var(--sans);fill:var(--ink)}} .tax .node.cat text{{font-weight:600;cursor:pointer}} .tax .link{{fill:none;stroke:var(--line);stroke-width:1.2}} .tax .node circle{{stroke:var(--stroke);stroke-width:1}} .tax .leaf-tip{{position:absolute;z-index:30;width:min(430px,86vw);background:var(--paper);border:1px solid var(--stroke);border-radius:10px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.14);font-size:13px}} .tax .leaf-tip ul{{margin:6px 0 0;padding-left:16px}} .tax .leaf-tip li{{margin:4px 0}} .tax .lt-name{{font-weight:600}} .tax .lt-detail{{color:var(--muted)}} .tax .lt-q{{color:var(--muted);font-style:italic}} .tax .lt-p{{font-style:normal}} .tax .lt-hint{{color:var(--muted);font-size:11.5px;margin-top:6px}}</style>
 </head>
 <body class="tax">
 <header class="hero small">

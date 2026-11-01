@@ -2,6 +2,7 @@
 // with the buttons; click a category to fold or unfold its terms. Data: data/<release>/taxonomy.json.
 const d3 = window.d3;
 const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const LEAD = {
   outcomes: "Outcome names as the papers give them (the leaves), under the outcome category the extraction assigned (the branches). The number is how many studies name that outcome.",
   tasks: "Tasks as the papers describe them, under the task label of the taxonomy. A label written “other: …” is a term the list does not carry.",
@@ -28,18 +29,33 @@ async function main() {
     const H = Math.max(260, leaves * rowH + 40);
     const layout = d3.tree().size([H - 30, W - 420]);
     layout(h);
+    root.style.position = "relative";
     const svg = d3.select(root).append("svg").attr("class", "fig").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("role", "img").attr("aria-label", `${state.tax} taxonomy`);
-    const g = svg.append("g").attr("transform", "translate(90,15)");
-    g.selectAll("path.link").data(h.links()).join("path").attr("class", "link")
+    const x0 = h.children && h.children.length ? h.children[0].y : 0;                         // the root is not drawn: categories start at the left
+    const g = svg.append("g").attr("transform", `translate(${16 - x0 + 160},15)`);
+    g.selectAll("path.link").data(h.links().filter((l) => l.source.depth >= 1)).join("path").attr("class", "link")
       .attr("d", d3.linkHorizontal().x((d) => d.y).y((d) => d.x));
-    const node = g.selectAll("g.node").data(h.descendants()).join("g")
+    const node = g.selectAll("g.node").data(h.descendants().filter((d) => d.depth >= 1)).join("g")
       .attr("class", (d) => `node${d.depth === 1 ? " cat" : ""}`).attr("transform", (d) => `translate(${d.y},${d.x})`);
     node.append("circle").attr("r", (d) => (d.depth === 0 ? 6 : d.depth === 1 ? 5 : 3.5))
       .attr("fill", (d) => (d.depth === 0 ? "var(--ink)" : d.depth === 1 ? (state.open.has(d.data.name) ? "var(--c1d)" : "var(--c1)") : "var(--c4)"));
     node.append("text").attr("dy", "0.32em").attr("x", (d) => (d.children || d.depth === 1 ? -10 : 9)).attr("text-anchor", (d) => (d.children || d.depth === 1 ? "end" : "start"))
       .text((d) => d.depth === 0 ? "" : d.depth === 1 ? `${d.data.name} (${d.data._n})` : `${d.data.name}${d.data.studies != null && state.tax !== "tasks" ? ` · ${d.data.studies}` : ""}`)
       .each(function (d) { if (d.depth === 2) { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > 330 && s.length > 8) { s = s.slice(0, -4); t.text(s + "…"); } } });
-    node.filter((d) => d.depth === 2).append("title").text((d) => `${d.data.name}\n${d.data.detail || ""}`);
+    // a leaf: hover shows the papers it was extracted from with the passage; a click pins the card with links to the paper pages
+    const tip = d3.select(root).selectAll("div.leaf-tip").data([0]).join("div").attr("class", "leaf-tip").style("display", "none");
+    let pinned = null;
+    const show = (ev, d, pin) => {
+      const refs = d.data.refs || [];
+      tip.style("display", "block").html(`<div class="lt-name">${esc(d.data.name)}</div><div class="lt-detail">${esc(d.data.detail || "")}</div>` + (refs.length ? "<ul>" + refs.map((r) => `<li>${r.rid ? `<a href="papers/${r.rid}.html">${esc(r.study)}</a>` : esc(r.study)}${r.quote ? `<div class="lt-q">“${esc(r.quote)}”${r.page ? ` <span class="lt-p">p. ${r.page}</span>` : ""}</div>` : ""}</li>`).join("") + "</ul>" : "<div class='lt-detail'>no passage recorded</div>") + (pin ? "" : `<div class="lt-hint">click to pin, then open a paper</div>`));
+      const bx = root.getBoundingClientRect(); const x = Math.min(ev.clientX - bx.left + 14, bx.width - 440), y = ev.clientY - bx.top + 12;
+      tip.style("left", `${Math.max(8, x)}px`).style("top", `${y}px`);
+    };
+    node.filter((d) => d.depth === 2).style("cursor", "pointer")
+      .on("mouseenter", (ev, d) => { if (!pinned) show(ev, d, false); })
+      .on("mouseleave", () => { if (!pinned) tip.style("display", "none"); })
+      .on("click", (ev, d) => { ev.stopPropagation(); if (pinned === d) { pinned = null; tip.style("display", "none"); } else { pinned = d; show(ev, d, true); } });
+    svg.on("click", () => { pinned = null; tip.style("display", "none"); });
     node.filter((d) => d.depth === 1).on("click", (ev, d) => { if (state.open.has(d.data.name)) state.open.delete(d.data.name); else state.open.add(d.data.name); draw(); });
     const p = document.createElement("p"); p.className = "count"; p.textContent = `${data.children.length} categories, ${d3.sum(data.children, (c) => c.children.length)} terms. Click a category to unfold its terms.`;
     root.appendChild(p);
