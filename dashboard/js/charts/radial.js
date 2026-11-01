@@ -8,9 +8,10 @@ const RINGS = [-20, 0, 20, 50, 100];
 
 export function drawRadial(root, model, { tips, tables, colour, labelOf, state }) {
   root.innerHTML = "";
-  const all = model.rows.filter((d) => d.role === "main" && !d.subgroupRow && d.pct && d.findingType === "productivity_time");
-  const head = new Set(pickHeadlines(all, state.mode === "unit").map((d) => d.i));
-  const rows = state.mode === "one" || state.mode === "unit" ? all.filter((d) => head.has(d.i)) : all;
+  const every = model.rows.filter((d) => d.role !== "reference" && d.pct && d.findingType === "productivity_time");
+  const all = every.filter((d) => d.role === "main" && !d.subgroupRow);
+  const head = new Set(pickHeadlines(all).map((d) => d.i));
+  const rows = state.mode === "main" ? all.filter((d) => head.has(d.i)) : state.mode === "estimates" ? all : every;
   const body = block(root, "Time saved, by task type",
     "Every main estimate of a time outcome, as the share of time saved against the reference arm (outer = more time saved; inside the dashed ring the AI arm took longer). "
     + "The wedge is the sector's median over its headline estimates, one per study and task; the large dots are those headline estimates, the small ones the paper's other time outcomes.");

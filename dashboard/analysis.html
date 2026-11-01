@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex, nofollow">
-<title>Generative AI at Work — the evidence</title>
+<title>Generative AI at Work — analysis</title>
 <meta name="description" content="The experimental evidence on generative AI at work: tasks, arms, outcomes and every reported estimate of the included papers, each number traceable to the passage it came from.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,7 @@
       <h1>Generative AI at work: experimental evidence.</h1>
       <p class="lede">What happens when people do their work with a generative AI tool? Every estimate the included experiments report, each traceable to the passage it was read from.</p>
       <div class="status" id="status"><span class="badge">loading the release…</span></div>
+      <p class="meta" id="counts"></p>
     </div>
     <figure class="hero-art" aria-hidden="true">
       <!-- studies as lines with an estimate each, a reading lens, the AI as a box, the pooled diamond: the review in one drawing -->
@@ -54,37 +55,33 @@
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="index.html">Home</a><a href="evidence.html">The evidence</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a href="methods.html">Methods</a>
+  <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a href="methods.html">Methods</a>
 </nav>
 <main>
-  <section id="overview"><div class="wrap">
-    <h2><span class="num">01</span>Overview</h2>
-    <p class="lead">Overview of the articles contained in the current release.</p>
-    <p class="meta" id="counts"></p>
-    <div class="card" id="timeline"></div>
-    <div id="ov-panel"></div>
-  </div></section>
 
   <section id="covered"><div class="wrap">
-    <h2><span class="num">02</span>What the evidence covers</h2>
-    <p class="lead">The tasks people did, the role the AI played, and who did the work. Hover a mark for the papers behind it. The studies themselves, with their designs and results per arm, are on <a href="papers.html">their own page</a>.</p>
+    <h2><span class="num">01</span>What the evidence covers</h2>
+    <p class="lead">The tasks people did, the role the AI played, and who did the work. Hover a mark for the papers behind it; click a bar to keep only those studies in every figure on this page. The studies themselves, with their designs and results per arm, are on <a href="papers.html">their own page</a>.</p>
+    <div id="filters" class="chips"></div>
     <div class="card" id="matrix"></div>
     <div class="grid2" id="bars"></div>
   </div></section>
 
   <section id="effects"><div class="wrap">
-    <h2><span class="num">03</span>Effects on performance</h2>
-    <p class="lead">One dot per reported estimate of an AI arm against its reference arm, by the kind of outcome, as a percent change. Positive always means the AI arm did better. Estimates in other units are in the studies as reported.</p>
+    <h2><span class="num">02</span>Effects on performance</h2>
+    <p class="lead">Estimates of an AI arm against its reference arm, as a percent change; positive always means the AI arm did better. The main estimate is one per study and task, picked by a fixed rule; “all estimates” adds the papers' other main specifications; the third view adds subgroup, supporting and robustness estimates. Estimates in other units are in the studies as reported.</p>
     <div class="controls" id="fx-controls"></div>
     <div class="card" id="fx-radial"></div>
     <div class="card" id="fx-pct"></div>
     <div id="fx-panel"></div>
+    <div class="card" id="fx-meta"></div>
   </div></section>
 
   <section id="subgroups"><div class="wrap">
-    <h2><span class="num">04</span>Who benefits</h2>
-    <p class="lead">Estimates reported for a part of the sample: by expertise, prior performance, occupation or another split the paper made.</p>
+    <h2><span class="num">03</span>Who benefits</h2>
+    <p class="lead">Estimates reported for a part of the sample, grouped by the kind of split the paper made (the subgroup taxonomy), and how unequal the gains are across a paper's subgroups.</p>
     <div class="card" id="sub"></div>
+    <div class="card" id="sub-gini"></div>
     <div id="sub-panel"></div>
   </div></section>
 

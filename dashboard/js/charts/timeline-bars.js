@@ -57,7 +57,7 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
     for (const s of stacks) { let y0 = 0; for (const k of cats) { const ps = s.seg[k]; if (!ps || !ps.length) continue; segs.push({ m: s.m, k, ps, y0, y1: y0 + ps.length }); y0 += ps.length; } }
     const marks = svg.append("g").selectAll("rect").data(segs).join("rect").attr("class", "mark")
       .attr("x", (d) => x(d.m)).attr("width", x.bandwidth()).attr("y", (d) => y(d.y1)).attr("height", (d) => Math.max(1, y(d.y0) - y(d.y1) - 1))
-      .attr("rx", 0).attr("fill", (d) => colour.of(d.k));
+      .attr("rx", 0).attr("fill", (d) => colour.of(d.k)).style("stroke", "none");   // the stylesheet strokes every .mark; the bars go without
     tips.mark(marks, (d) => ({ title: `${monthLabel(d.m)} · ${d.k === "other" ? "other" : dim.name(d.k)}`, values: [{ label: "papers", value: d.ps.length }],
       note: d.ps.map((p) => `${p.study}: ${p.title}`).join(" · ") }));
     countLine(body, `${papers.length} papers by publication month${yearOnly ? ` (${yearOnly} dated by year only, placed in July)` : ""}${dim.note ? `; ${dim.note}` : ""}.`);

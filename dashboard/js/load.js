@@ -13,6 +13,8 @@ export async function loadAll() {
   for (const u of meta.units) tables[u.id] = await release.table(u.id);
   let studies = null;
   try { const r = await fetch(new URL(`${cfg.release}/studies.json`, DATA), { cache: "no-cache" }); if (r.ok) studies = await r.json(); } catch (e) { /* no sidecar */ }
+  let subgroups = {};
+  try { const r = await fetch(new URL(`${cfg.release}/subgroups.json`, DATA), { cache: "no-cache" }); if (r.ok) subgroups = await r.json(); } catch (e) { /* no mapping yet */ }
   const model = buildModel(release, tables, studies);
   for (const d of model.rows) d.subgroupRow = !FULL.test(d.subgroup.trim());
   for (const p of model.papers) { const s = studies && studies.studies && p.rid ? studies.studies[p.rid] : null; p.date = s && s.date ? s.date : null; }
@@ -22,7 +24,7 @@ export async function loadAll() {
     const lab = sc && sc.labels && sc.labels[column] && sc.labels[column].options && sc.labels[column].options[code(value)];
     return pretty(lab || String(code(value)));
   };
-  return { cfg, release, meta, tables, studies, model, counts: counts(model), labelOf, pretty };
+  return { cfg, release, meta, tables, studies, subgroups, model, counts: counts(model), labelOf, pretty };
 }
 
 export function statusLine(ctx) {

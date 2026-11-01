@@ -192,6 +192,9 @@ def main() -> int:
         every = sorted(p.stem for p in M.IMPORT_PILOT.glob("*.json"))          # the sidecar covers every paper imported, not only this run's
         k = studies_sidecar(M.IMPORT_PILOT, every, out)
         print(f"  studies.json: {k} papers' study fields")
+        sub = ROOT / "labeling" / "taxonomy" / "subgroups.json"                 # the subgroup taxonomy (scripts/extraction/subgroups.py), read by the page
+        if sub.exists():
+            shutil.copyfile(sub, out / "subgroups.json")
     DATA.mkdir(parents=True, exist_ok=True)
     cfg = {"release": out.name, "release_number": meta["release"]["number"], "dataset_id": ds, "dataset_url": f"{a.url}/dataset?id={ds}",
            "dataset_public": False,                               # a local pilot: the page shows no dataset link

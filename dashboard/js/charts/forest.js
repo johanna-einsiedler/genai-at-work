@@ -9,7 +9,11 @@ export function drawForest(root, rows, { yKey, yLabel, colour, tips, tables, tit
   const body = block(root, title, caption);
   if (!rows.length) { body.innerHTML = `<p class="muted small">No estimates on this scale yet.</p>`; return; }
   const groups = d3.groups(rows, yKey).sort((a, b) => b[1].length - a[1].length);
-  for (const g of groups) g[1].sort((a, b) => b.pct.v - a.pct.v);
+  // within a kind of outcome the rows sit in study blocks, the studies ordered by their largest estimate
+  for (const g of groups) {
+    const best = d3.rollup(g[1], (v) => d3.max(v, (d) => d.pct.v), (d) => d.study);
+    g[1].sort((a, b) => (best.get(b.study) - best.get(a.study)) || a.study.localeCompare(b.study) || b.pct.v - a.pct.v);
+  }
   const W = Math.min(980, widthOf(body)), left = Math.min(330, Math.max(170, W * 0.36)), right = 16, top = 8, bottom = 36, rowH = 21, gap = 26;
   const H = top + bottom + rows.length * rowH + groups.length * gap;
   const svg = svgIn(body, W, H, `${title}: ${rows.length} estimates`);
@@ -18,8 +22,18 @@ export function drawForest(root, rows, { yKey, yLabel, colour, tips, tables, tit
   const ticks = [-50, -20, 0, 20, 50, 100, 200, 400].filter((t) => t >= x.domain()[0] && t <= x.domain()[1]);
   // row positions: a group header, then its rows
   const pos = new Map(); let yy = top;
-  const heads = [];
-  for (const [k, rs] of groups) { heads.push({ k, y: yy + gap - 8, n: rs.length }); yy += gap; for (const d of rs) { pos.set(d.i, yy + rowH / 2); yy += rowH; } }
+  const heads = [], bands = [];
+  for (const [k, rs] of groups) {
+    heads.push({ k, y: yy + gap - 8, n: rs.length }); yy += gap;
+    let study = null, alt = 0, y0 = yy;
+    for (const d of rs) {
+      if (d.study !== study) { if (study !== null) bands.push({ study, y0, y1: yy, alt }); study = d.study; y0 = yy; alt ^= 1; }
+      pos.set(d.i, yy + rowH / 2); yy += rowH;
+    }
+    if (study !== null) bands.push({ study, y0, y1: yy, alt });
+  }
+  svg.append("g").selectAll("rect.band").data(bands.filter((b) => b.alt)).join("rect").attr("class", "band").attr("x", 0).attr("width", W).attr("y", (b) => b.y0).attr("height", (b) => b.y1 - b.y0).attr("fill", "var(--surface-2)")
+    .append("title").text((b) => b.study);
   svg.append("g").attr("class", "grid").selectAll("line").data(ticks).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top).attr("y2", H - bottom);
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`)
     .call(d3.axisBottom(x).tickValues(ticks).tickFormat((t) => `${t > 0 ? "+" : ""}${t}%`).tickSize(4));
@@ -27,7 +41,7 @@ export function drawForest(root, rows, { yKey, yLabel, colour, tips, tables, tit
   svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top).attr("y2", H - bottom);
   svg.append("g").selectAll("text.head").data(heads).join("text").attr("class", "label").attr("x", 6).attr("y", (h) => h.y).style("font-weight", "600").text((h) => `${yLabel(h.k)} (${h.n})`);
   svg.append("g").selectAll("line.sep").data(heads.slice(1)).join("line").attr("class", "grid").attr("x1", 0).attr("x2", W).attr("y1", (h) => h.y - gap + 6).attr("y2", (h) => h.y - gap + 6);
-  const labelOf = (d) => `${d.study} · ${d.taskName || d.task} · ${d.measure}`;
+  const labelOf = (d) => `${d.taskName || d.task} · ${d.measure}`;
   svg.append("g").selectAll("text.rowlabel").data(rows).join("text").attr("class", "rowlabel").attr("x", 10).attr("y", (d) => pos.get(d.i) + 4).text(labelOf)
     .each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 18 && s.length > 8) { s = s.slice(0, -4); t.text(s + "…"); } });
   const g = svg.append("g");

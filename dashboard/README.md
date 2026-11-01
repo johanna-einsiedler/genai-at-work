@@ -47,11 +47,17 @@ better); `scripts/dashboard/check.py` recomputes them in Python and prints the c
 ## Pages (1 Nov 2026)
 
 `index.html` is the landing page: the status line and the time-saved chart (one headline estimate per
-study and task), with links on. `evidence.html` holds everything else over the release: papers over time
-(one lane per category, one dot per paper), what the evidence covers (free terms folded into "other"),
+study and task), with links on. `analysis.html` holds everything else over the release: what the evidence covers (free terms folded into "other"),
 the effects in percent (the standardised panel is switched off: too few estimates carry one) and the
 subgroups. `papers.html` lists the studies, `papers/<rid>.html` is one study, `about.html` and
 `methods.html` are static prose (minimal for now). Every page shares the navigation and the password curtain.
+
+## Pooled estimates
+
+`python3 -m scripts.analysis.meta` writes `data/<release>/meta.json`: a correlated-and-hierarchical effects
+model (REML) over the main full-sample estimates on the ratio scale that carry a variance, cluster-robust CR2
+standard errors with Satterthwaite df on the study, PET-PEESE, a one-per-study check; the analysis page
+renders it as a card (not filtered by the bars). `--selftest` checks the interval coverage on simulated data.
 
 ## Rebuilding the data
 

@@ -47,12 +47,14 @@ export function drawPanel(root, rows, panel, { yKey, yLabel, colour, tips, table
 }
 
 export function drawEffects(roots, model, { tips, tables, colour, classLabel, state }) {
-  const base = model.rows.filter((d) => d.role !== "reference" && !d.subgroupRow);
+  // main: one per study and task (the headline rule); estimates: every main specification for the full
+  // sample; all: those plus the subgroup, supporting and robustness estimates
+  const contrasts = model.rows.filter((d) => d.role !== "reference");
   let rows;
-  if (state.mode === "all") rows = base;
-  else if (state.mode === "main") rows = base.filter((d) => d.role === "main");
-  else { const h = new Set(pickHeadlines(base.filter((d) => d.role === "main" && (d.pct || d.g)), state.mode === "unit").map((d) => d.i)); rows = base.filter((d) => h.has(d.i)); }
-  const what = state.mode === "one" ? "headline estimates (one per study and task)" : state.mode === "unit" ? "headline estimates (one per study, task and outcome)" : state.mode === "main" ? "main estimates" : "estimates";
+  if (state.mode === "all") rows = contrasts;
+  else if (state.mode === "estimates") rows = contrasts.filter((d) => d.role === "main" && !d.subgroupRow);
+  else { const h = new Set(pickHeadlines(contrasts.filter((d) => d.role === "main" && !d.subgroupRow && (d.pct || d.g))).map((d) => d.i)); rows = contrasts.filter((d) => h.has(d.i)); }
+  const what = state.mode === "main" ? "main estimates (one per study and task)" : state.mode === "estimates" ? "estimates (the papers' main specifications)" : "estimates, subgroup, supporting and robustness ones included";
   const pctRows = rows.filter((d) => d.pct), gRows = rows.filter((d) => d.g);
   const yKey = (d) => d.findingType || d.outcomeClass || "other";
   for (const [root, panel, rs, title, caption, axisTitle] of [
@@ -61,11 +63,11 @@ export function drawEffects(roots, model, { tips, tables, colour, classLabel, st
   ]) {
     if (!root) continue;                                                   // the standardised panel is off (1 Nov 2026): too few estimates carry one
     root.innerHTML = "";
-    if (panel === "pct" && (state.mode === "one" || state.mode === "unit") && rs.length <= 160)
-      drawForest(root, rs, { yKey, yLabel: classLabel, colour, tips, tables, title, caption: "One row per estimate, grouped by the kind of outcome and sorted by size; the line is the confidence interval where the paper reports one. " + caption, axisTitle });
+    if (panel === "pct" && state.mode === "main" && rs.length <= 160)
+      drawForest(root, rs, { yKey, yLabel: classLabel, colour, tips, tables, title, caption: "One row per main estimate, grouped by the kind of outcome and, within it, by study (the shaded bands; the study's name on hover); the line is the confidence interval where the paper reports one. " + caption, axisTitle });
     else drawPanel(root, rs, panel, { yKey, yLabel: classLabel, colour, tips, tables, title, caption, axisTitle });
     const items = colour.keys.map((k) => ({ label: k === "other" ? `other (${colour.folded.map(classLabelTask).join(", ")})` : (classLabelTask(k) || k), colour: colour.of(k), round: true }));
-    items.push({ label: "main estimate (large) · supporting or robustness (small)", colour: "var(--grey)", round: true });
+    if (state.mode !== "main") items.push({ label: "the papers' main specification (large) · supporting, robustness or subgroup (small)", colour: "var(--grey)", round: true });
     items.push({ label: "not yet verified by a coder (dashed outline)", hollow: true, round: true });
     legend(root, items);
     const skipped = rows.length - rs.length;
@@ -74,15 +76,59 @@ export function drawEffects(roots, model, { tips, tables, colour, classLabel, st
   function classLabelTask(k) { return state.taskLabel ? state.taskLabel(k) : k; }
 }
 
-export function drawSubgroups(root, model, { tips, tables, colour, state }) {
+// the subgroup category of a result row, from the subgroup taxonomy (labeling/taxonomy/subgroups.json)
+const subCat = (d, subgroups) => { const m = subgroups && subgroups[d.subgroup.trim()]; return m ? m.category : "other"; };
+const subKind = (d, subgroups) => { const m = subgroups && subgroups[d.subgroup.trim()]; return m ? m.kind : "level"; };
+const pretty = (k) => String(k).replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+
+export function drawSubgroups(root, model, { tips, tables, colour, state, subgroups }) {
   root.innerHTML = "";
-  const rows = model.rows.filter((d) => d.role !== "reference" && d.subgroupRow && (state.all || d.role === "main"));
-  if (!rows.length) { root.innerHTML = `<h3>Subgroup estimates</h3><p class="muted small">No subgroup estimates in this release yet.</p>`; return; }
-  const yKey = (d) => `${d.study} · ${d.subgroup}`;
+  // one level of a split each ("Female", "Novices"); contrasts between levels ("Female vs Male") are left out here
+  const rows = model.rows.filter((d) => d.role !== "reference" && d.subgroupRow && (state.mode === "all" || d.role === "main") && subKind(d, subgroups) !== "contrast");
+  if (!rows.length) { root.innerHTML = `<h3>Subgroup estimates</h3><p class="muted small">No subgroup estimates under the current filter.</p>`; return; }
+  const yKey = (d) => subCat(d, subgroups);
   const pctRows = rows.filter((d) => d.pct);
-  drawPanel(root, pctRows, "pct", { yKey, yLabel: (k) => k, colour, tips, tables, title: "By subgroup, in percent", caption: "Each band is one paper's split of its sample.", axisTitle: "% change vs the reference arm →" });
+  drawPanel(root, pctRows, "pct", { yKey, yLabel: pretty, colour, tips, tables, title: "By kind of subgroup, in percent", caption: "Each band is a kind of split from the subgroup taxonomy (prior skill, education, gender, AI familiarity …); one dot per subgroup estimate, coloured by task type. Hover for the paper and the subgroup.", axisTitle: "% change vs the reference arm →" });
+  legend(root, colour.keys.map((k) => ({ label: k === "other" ? "other" : (state.taskLabel ? state.taskLabel(k) : k), colour: colour.of(k), round: true })));
   countLine(root, `${rows.length} subgroup estimates: ${pctRows.length} in percent${rows.length - pctRows.length ? `, ${rows.length - pctRows.length} in other units (in the studies)` : ""}.`);
-  // the spread of gains across subgroups (drawSpread, below) is switched off for now
+}
+
+// how unequal the gains are across a paper's subgroups: per paper × outcome × arm × horizon × kind of
+// split with two or more levels on the percent scale, a Gini coefficient over the levels' gains
+// (equal weights; 0 = every level gains the same, 1 = one level takes all; undefined when some lose)
+export function drawGini(root, model, { tips, tables, subgroups }) {
+  root.innerHTML = "";
+  const rows = model.rows.filter((d) => d.role !== "reference" && d.subgroupRow && d.pct && subKind(d, subgroups) !== "contrast");
+  const groups = d3.groups(rows, (d) => `${d.rec.id}|${d.measure}|${d.horizon}|${d.row.get("arm")}|${subCat(d, subgroups)}`).filter((g) => new Set(g[1].map((d) => d.subgroup)).size >= 2);
+  const body = block(root, "How unequal the gains are across subgroups", "One row per paper, outcome and kind of split with two or more subgroup levels on the percent scale. The Gini coefficient over the levels' gains weights every level equally: 0 means every subgroup gains the same, 1 means one subgroup takes all. Rows where some subgroups lose have no Gini and show the gap between the largest and the smallest gain instead.");
+  if (!groups.length) { body.innerHTML += `<p class="muted small">No paper reports the same outcome for two or more subgroup levels under the current filter.</p>`; return; }
+  const lines = groups.map(([k, ds]) => {
+    const by = d3.rollups(ds, (v) => d3.mean(v, (d) => d.pct.v), (d) => d.subgroup).sort((a, b) => b[1] - a[1]);
+    const vals = by.map((x) => x[1]);
+    return { k, d: ds[0], ds, by, cat: subCat(ds[0], subgroups), gap: d3.max(vals) - d3.min(vals), gini: gini(vals) };
+  }).sort((a, b) => (b.gini ?? -1) - (a.gini ?? -1) || b.gap - a.gap);
+  const withG = lines.filter((l) => l.gini != null), noG = lines.filter((l) => l.gini == null);
+  if (withG.length) {
+    const W = Math.min(980, widthOf(body)), left = Math.min(330, Math.max(170, W * 0.38)), right = 16, top = 8, bottom = 34, rowH = 22;
+    const H = top + bottom + withG.length * rowH;
+    const svg = svgIn(body, W, H, "Gini of subgroup gains");
+    const x = d3.scaleLinear().domain([0, 1]).range([left, W - right]);
+    svg.append("g").attr("class", "grid").selectAll("line").data([0, 0.25, 0.5, 0.75, 1]).join("line").attr("x1", x).attr("x2", x).attr("y1", top).attr("y2", H - bottom);
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`).call(d3.axisBottom(x).tickValues([0, 0.25, 0.5, 0.75, 1]).tickSize(4));
+    svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").text("Gini over the subgroups' gains →");
+    const y = (i) => top + i * rowH + rowH / 2;
+    svg.append("g").selectAll("text").data(withG).join("text").attr("class", "rowlabel").attr("x", 10).attr("y", (l, i) => y(i) + 4)
+      .text((l) => `${l.d.study} · ${l.d.measure} · ${pretty(l.cat)}`).each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 18 && s.length > 8) { s = s.slice(0, -4); t.text(s + "…"); } });
+    svg.append("g").selectAll("line.stem").data(withG).join("line").attr("class", "ci").attr("x1", x(0)).attr("x2", (l) => x(l.gini)).attr("y1", (l, i) => y(i)).attr("y2", (l, i) => y(i));
+    const dots = svg.append("g").selectAll("circle").data(withG).join("circle").attr("class", (l) => `mark${l.d.status === "verified" ? "" : " unverified"}`).attr("cx", (l) => x(l.gini)).attr("cy", (l, i) => y(i)).attr("r", 5.5).attr("fill", "var(--c4)");
+    tips.mark(dots, (l) => ({ title: `${l.d.study} · ${l.d.measure}`, subtitle: `${pretty(l.cat)}: ${l.by.length} subgroup levels`, values: l.by.map(([s, v]) => ({ label: s, text: pctText(v) })),
+      formula: `Gini ${l.gini.toFixed(2)} over the ${l.by.length} levels' percent gains, equal weights`, rows: l.ds.slice(0, 3).map((d) => ({ unit: "results", row: d.i })), columns: [{ column: "effect_value", label: "reported effect", value: null }, { column: "mean", label: "mean", value: null }] }));
+  }
+  const det = document.createElement("details"); det.className = "table";
+  det.innerHTML = `<summary>The ${lines.length} rows as a table${noG.length ? ` (${noG.length} without a Gini: some subgroups lose)` : ""}</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Outcome</th><th>Kind of split</th><th>Subgroups, largest gain first</th><th>Gap</th><th>Gini</th></tr></thead><tbody>`
+    + lines.map((l) => `<tr><td>${esc(l.d.study)}</td><td>${esc(l.d.measure)}${l.d.horizon ? ` · ${esc(l.d.horizon)}` : ""}</td><td>${esc(pretty(l.cat))}</td><td>${l.by.map(([s, v]) => `${esc(s)} <b>${pctText(v)}</b>`).join(" · ")}</td><td class="n">${pctText(l.gap)}</td><td class="n">${l.gini == null ? "—" : l.gini.toFixed(2)}</td></tr>`).join("") + "</tbody></table></div>";
+  body.appendChild(det);
+  countLine(body, `${withG.length} paper × outcome × split combinations with a Gini${noG.length ? `, ${noG.length} more where some subgroups lose` : ""}.`);
 }
 
 // the spread of gains across a paper's subgroups: per paper × outcome × horizon × scale with two
