@@ -159,7 +159,8 @@ def extract(rid, force):
         text, pages = page_text(pdf)
     except Exception as e:  # noqa: BLE001 — encrypted or broken PDFs are reported, not fatal
         return 0, 0, f"{type(e).__name__}: {e}"[:120]
-    txt.write_text(text, encoding="utf-8")
+    # a lone surrogate from a math font would stop the write: replace it, keep the page
+    txt.write_text(text.encode("utf-8", "replace").decode("utf-8"), encoding="utf-8")
     return pages, len(text), ""
 
 
