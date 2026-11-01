@@ -125,7 +125,7 @@ def main() -> int:
 <title>Taxonomies — Generative AI at Work</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/gate.js"></script>
 <style>.tax h2{{margin:36px 0 8px}} .tax table{{font-size:13px}} .tax td{{max-width:38ch}} .tax details.table{{margin-top:18px}} .tax .node text{{font:12.5px var(--sans);fill:var(--ink)}} .tax .node.cat text{{font-weight:600;cursor:pointer}} .tax .link{{fill:none;stroke:var(--line);stroke-width:1.2}} .tax .node circle{{stroke:var(--stroke);stroke-width:1}}</style>
