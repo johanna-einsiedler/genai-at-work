@@ -1,0 +1,337 @@
+{
+ "study": {
+  "scale": {
+   "value": "meso",
+   "quote": "A dataset spanning 244,401 commits from 10,520 individual users...",
+   "page": 59,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT over concerns of consent and privacy of personal data has provided just such an opportunity.",
+   "page": 28,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "comparing the outcome before with the one after treatment in both groups (control and treatment).",
+   "page": 29,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "our panel data includes many entities (users) observed over multiple time periods",
+   "page": 30,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "GitHub presented a suitable data basis for our research",
+   "page": 22,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2023,
+   "quote": "four-week period from 17/03/2023 to 14/04/2023",
+   "page": 59,
+   "_check": "page"
+  },
+  "period_start_month": 3,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "four-week period from 17/03/2023 to 14/04/2023",
+   "page": 59,
+   "_check": "page"
+  },
+  "period_end_month": 4,
+  "sample_size": {
+   "value": 10520,
+   "quote": "A dataset spanning 244,401 commits from 10,520 individual users",
+   "page": 59,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "A Work Project, presented as part of the requirements for the Award of a Master’s degree",
+   "page": 1,
+   "_check": "page"
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "A dataset spanning 244,401 commits from 10,520 individual users",
+   "page": 59,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": [
+    "productivity"
+   ],
+   "quote": "focuses on the dimensions of collaboration, code quality, and coding efficiency among developers.",
+   "page": 7,
+   "proposed": null,
+   "_check": "other_page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "focuses on the dimensions of collaboration, code quality, and coding efficiency among developers.",
+   "page": 7,
+   "_check": "other_page"
+  },
+  "study_notes": "The study uses the unexpected ban of ChatGPT in Italy as a natural experiment to measure its impact on GitHub developers' collaboration, code quality, and code efficiency. It employs a Difference-in-Differences design, with German developers serving as a control group that retained access to the tool.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "The study design and sample are clearly articulated as a natural experiment on GitHub."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "GitHub user activity before and during ChatGPT ban",
+   "task_label": {
+    "value": "programming",
+    "quote": "focuses on the dimensions of collaboration, code quality, and coding efficiency among developers.",
+    "page": 7,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "focuses on the dimensions of collaboration, code quality, and coding efficiency among developers.",
+    "page": 7,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "Part 23 collaboration and contribution to open-source projects",
+    "page": 23,
+    "model_quote": "fostering collaboration and contribution to open-source projects",
+    "_check": "snapped"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "GitHub is a collaborative software platform that serves as a hub, hence the name, for developers to work together, either by sharing code or managing version control",
+    "page": 23,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires software development and programming knowledge, specifically in Python.",
+    "quote": "The community-driven approach of GitHub is highlighted, encouraging sharing, learning, and collective problem-solving",
+    "page": 23,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Developers work on various open-source or organizational Python projects on GitHub, determining their own goals and paths for coding and collaboration.",
+    "quote": "Developers often fork repositories to experiment, test changes, or explore new features without affecting the original codebase, serving as a sandbox for personal the Wiki, such as page",
+    "page": 26,
+    "model_quote": "Developers often fork repositories to experiment, test changes, or explore new features without affecting the original codebase, serving as a sandbox for personal development.",
+    "_check": "snapped"
+   },
+   "interdependence": {
+    "value": "Highly interdependent work as developers collaborate, review pull requests, and manage issues across shared repositories.",
+    "quote": "It provides a centralized space where individuals and teams can host their code, track changes, and collaborate seamlessly",
+    "page": 23,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to GitHub, a Python repository context, and standard software development tools.",
+    "quote": "It provides a centralized space where individuals and teams can host their code, track changes, and collaborate seamlessly",
+    "page": 23,
+    "_check": "page"
+   },
+   "task_notes": "Observational study using GitHub Archive data filtered for Python repositories.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Control group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
+      "page": 28,
+      "proposed": "concurrent_group_with_ai"
+     },
+     "sample_population": {
+      "value": "German users",
+      "quote": "equal to 0 for the control group (German users)",
+      "page": 30,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Italian developers (Treatment group) with German ones (Control group)",
+      "page": 59,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "The software development community includes both individual developers and larger organizations.",
+      "page": 21,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "representative_sample",
+      "quote": "A dataset spanning 244,401 commits from 10,520 individual users",
+      "page": 59,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Germany"
+      ],
+      "quote": "Germany was selected to be the control group",
+      "page": 28,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group)",
+      "page": 59
+     },
+     "arm_description": {
+      "value": "German developers acting as a control group, maintaining unrestricted access to ChatGPT.",
+      "quote": "Germany was selected to be the control group... unaffected by the ban to which the effects in Italy can be compared to.",
+      "page": 28
+     },
+     "arm_notes": "Control group retained their standard ChatGPT access.",
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "unaffected by the ban to which the effects in Italy can be compared to.",
+      "page": 28,
+      "_check": "other_page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "ChatGPT's potential in code explanation, suggesting alternative problem-solving methods with code, and translating code between programming languages.",
+      "page": 19,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT is an AI language model that provides answers and assistance through a combination of supervised and reinforcement learning techniques.",
+      "page": 16,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "exposure",
+      "quote": "unaffected by the ban to which the effects in Italy can be compared to.",
+      "page": 28,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Control arm has AI, while the treatment arm lost AI access due to a nationwide ban."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Treatment group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "Italian developers (Treatment group)",
+      "page": 59,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Italian developers",
+      "quote": "Italian developers (Treatment group) with German ones",
+      "page": 59,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Italian developers (Treatment group) with German ones",
+      "page": 59,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "The software development community includes both individual developers and larger organizations.",
+      "page": 21,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "representative_sample",
+      "quote": "A dataset spanning 244,401 commits from 10,520 individual users",
+      "page": 59,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT",
+      "page": 28,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group)",
+      "page": 59
+     },
+     "arm_description": {
+      "value": "Italian developers who lost access to ChatGPT due to a nationwide ban.",
+      "quote": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT over concerns of consent and privacy of personal data",
+      "page": 28
+     },
+     "arm_notes": "Treated arm was affected by the AI ban, hence their access was restricted.",
+     "ai_model": {
+      "value": null,
+      "quote": "ChatGPT ban in Italy",
+      "page": 59,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "ChatGPT ban in Italy",
+      "page": 59,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "ChatGPT ban in Italy",
+      "page": 59,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "ChatGPT ban in Italy",
+      "page": 59,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Treatment is characterized by the sudden loss of AI access."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task structure and programming nature clearly laid out through GitHub context."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Typical open-source software development complexity parameters applied."
+    }
+   }
+  }
+ ]
+}

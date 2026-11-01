@@ -1,0 +1,539 @@
+{
+ "record_id": "0e925a5517f8",
+ "title": "AIDev: Studying AI Coding Agents on GitHub",
+ "status": "done",
+ "at": "2026-11-01 08:39",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 8123,
+  "output_tokens": 1200,
+  "thinking_tokens": 5793
+ },
+ "cost": 0.100162,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   10,
+   30
+  ],
+  "text": " AI coding agents such as GitHub Copilot and Claude Code are increasingly contributing pull requests (PRs) autonomously across large-scale software repositories. While prior research has primarily investigated the quality and acceptance of agent-generated artifacts, less is known about how sustained exposure to AI agents influences developers’ own practices. Drawing on automation complacency theory, we investigate whether agent adoption is associated with changes in coding effort, testing discipline, and code review behavior. We conduct a longitudinal study of 669 developers across 103 repositories using the AIDev dataset and analyze behavioral changes before and after agent adoption across 11 metrics. To distinguish agent-associated effects from broader ecosystem trends, we complement within-subject analyses with a difference-in-differences (DiD) design using 228 control developers from repositories without agent activity. We find one large agent-associated effect: a 76.8% increase in PR description length (r = 0.561), alongside consistent but smaller improvements in testing discipline across all three testing measures. Coding effort remains stable. Although review behavior changes noticeably – reviews become faster, less detailed, and more permissive – these patterns are also observed in control repositories and therefore appear to reflect broader ecosystem trends rather than agent adoption. Overall, we find no evidence that developers reduce productive effort when working with AI agents. Instead, developers increase documentation and testing activity, while apparent declines in review thoroughness are better explained by wider changes in software development practice. These findings not only clarify how developers adapt to AI coding agents but also demonstrate how comparative causal designs help distinguish agent-associated behavioral changes from broader ecosystem trends."
+ },
+ "intro": {
+  "lines": [
+   31,
+   86
+  ],
+  "pages": [
+   1,
+   2
+  ],
+  "how": "heading: 2 Related Work",
+  "chars": 4204
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "AI coding agents such as GitHub Copilot and Claude Code are increasingly contributing pull requests (PRs) autonomously across large-scale software repositories.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "While prior research has primarily investigated the quality and acceptance of agent-generated artifacts, less is known about how sustained exposure to AI agents influences developers’ own practices.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Drawing on automation complacency theory, we investigate whether agent adoption is associated with changes in coding effort, testing discipline, and code review behavior.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "We conduct a longitudinal study of 669 developers across 103 repositories using the AIDev dataset and analyze behavioral changes before and after agent adoption across 11 metrics.",
+   "kind": "method",
+   "numbers": [
+    "669",
+    "103",
+    "11"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "To distinguish agent-associated effects from broader ecosystem trends, we complement within-subject analyses with a difference-in-differences (DiD) design using 228 control developers from repositories without agent activity.",
+   "kind": "method",
+   "numbers": [
+    "228"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "We find one large agent-associated effect: a 76.8% increase in PR description length (r = 0.561), alongside consistent but smaller improvements in testing discipline across all three testing measures.",
+   "kind": "result",
+   "numbers": [
+    "76.8%",
+    "0.561"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I19",
+     "page": 2,
+     "text": "Agent adoption is associated with increased documentation effort and improved testing discipline, while changes in review behavior largely reflect broader ecosystem-wide trends rather than agent-associated effects."
+    },
+    {
+     "id": "I21",
+     "page": 2,
+     "text": "Empirically, they show that developers maintain coding effort while strengthening documentation and testing practices when working with AI agents."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_7_main",
+    "est_8_main",
+    "est_10_main",
+    "est_11_main",
+    "est_12_main",
+    "est_13_main",
+    "est_14_main",
+    "est_15_main"
+   ],
+   "coverage": "partial",
+   "why": "The record prints the correlation 0.561 in est_7_main, but does not print the 76.8% increase, which must be computed from the means in est_7_main.",
+   "number_checks": [
+    {
+     "number": "76.8%",
+     "value": 76.8,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_7_main",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.561",
+     "value": 0.561,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_7_main",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/2",
+   "flag": "every stated number printed, but not called exact"
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Coding effort remains stable.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I21",
+     "page": 2,
+     "text": "Empirically, they show that developers maintain coding effort while strengthening documentation and testing practices when working with AI agents."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_2_main",
+    "est_4_main",
+    "est_6_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Although review behavior changes noticeably – reviews become faster, less detailed, and more permissive – these patterns are also observed in control repositories and therefore appear to reflect broader ecosystem trends rather than agent adoption.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I19",
+     "page": 2,
+     "text": "Agent adoption is associated with increased documentation effort and improved testing discipline, while changes in review behavior largely reflect broader ecosystem-wide trends rather than agent-associated effects."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_16_main",
+    "est_17_main",
+    "est_18_main",
+    "est_19_main",
+    "est_20_main",
+    "est_21_main",
+    "est_22_main",
+    "est_23_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Overall, we find no evidence that developers reduce productive effort when working with AI agents.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "Our findings reveal selective behavioral adaptation rather than broad behavioral degradation."
+    },
+    {
+     "id": "I21",
+     "page": 2,
+     "text": "Empirically, they show that developers maintain coding effort while strengthening documentation and testing practices when working with AI agents."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_2_main",
+    "est_4_main",
+    "est_6_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Instead, developers increase documentation and testing activity, while apparent declines in review thoroughness are better explained by wider changes in software development practice.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I19",
+     "page": 2,
+     "text": "Agent adoption is associated with increased documentation effort and improved testing discipline, while changes in review behavior largely reflect broader ecosystem-wide trends rather than agent-associated effects."
+    },
+    {
+     "id": "I21",
+     "page": 2,
+     "text": "Empirically, they show that developers maintain coding effort while strengthening documentation and testing practices when working with AI agents."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_7_main",
+    "est_8_main",
+    "est_10_main",
+    "est_11_main",
+    "est_12_main",
+    "est_13_main",
+    "est_14_main",
+    "est_15_main",
+    "est_16_main",
+    "est_17_main",
+    "est_20_main",
+    "est_21_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A11",
+   "page": 1,
+   "text": "These findings not only clarify how developers adapt to AI coding agents but also demonstrate how comparative causal designs help distinguish agent-associated behavioral changes from broader ecosystem trends.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "2012 ACM Subject ClassificationSoftware and its engineering→Software creation and management; Computing methodologies→Artificial intelligence Keywords and phrasesAI Coding Agents, Automation Complacency, Developer Behavior, Pull Requests, Difference-in-Differences, Empirical Software Engineering, Longitudinal Study Digital Object Identifier10.4230/LIPIcs.ESEM.2026.67 Category Emerging Results, Vision & Reflection Track Paper Funding This research was fully funded by the Managed AI-powered Software Innovations (MAISA) project (Project No. 23B3C109YT10)."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "1 Introduction AI coding agents such as GitHub Copilot, Cursor, and Claude Code are increasingly becoming part of everyday software development workflows."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "Beyond generating code suggestions, these agents now act as semi-autonomous collaborators that submit pull requests (PRs), generate tests, and respond to developer feedback [11, 10]."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "Large-scale datasets such as AIDev report hundreds of thousands of agent-authored contributions across diverse repositories [11], suggesting that AI agents are no longer experimental tools but an emerging © Muhammad Hamza, Dominik Siemon, and Wardah Naeem Awan; licensed under Creative Commons License CC-BY 4.0 20th International Symposium on Empirical Software Engineering and Measurement (ESEM 2026)."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "Editors: Robert Feldt, Maria Paasivaara, Daniel Mendez, Stefan Wagner, and Marvin Muñoz Barón; Article No.67; pp.67:1–67:13 Leibniz International Proceedings in Informatics Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl Publishing, Germany"
+  },
+  {
+   "id": "I6",
+   "page": 2,
+   "text": "part of contemporary software engineering practice."
+  },
+  {
+   "id": "I7",
+   "page": 2,
+   "text": "As AI agents become increasingly integrated into development practice, an important question emerges: how does sustained collaboration with AI agents reshape developer behavior?"
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "Understanding this shift is important because software quality depends not only on generated artifacts, but also on how developers review, test, document, and maintain oversight during development."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "Prior research has primarily focused on the outputs of AI agents rather than their influence on developers themselves."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "Existing studies have examined PR acceptance patterns [16, 22], code quality [9, 20], and testing practices in agent-generated contributions [25, 8]."
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "Yet it remains unclear how sustained collaboration with AI agents influences developers’ own practices over time."
+  },
+  {
+   "id": "I12",
+   "page": 2,
+   "text": "This question is methodologically challenging because developers who adopt AI agents may already differ from non-adopters, while behavioral changes over time may also reflect broader shifts in software development practices rather than the effects of AI agents themselves."
+  },
+  {
+   "id": "I13",
+   "page": 2,
+   "text": "To understand this, we draw on automation complacency theory [14], which predicts reduced human monitoring and verification effort under reliable automation."
+  },
+  {
+   "id": "I14",
+   "page": 2,
+   "text": "In software engineering, this suggests that developers working alongside AI agents may change how they code, test, and review software over time."
+  },
+  {
+   "id": "I15",
+   "page": 2,
+   "text": "Accordingly, we investigate the following research question."
+  },
+  {
+   "id": "I16",
+   "page": 2,
+   "text": "RQ: How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?"
+  },
+  {
+   "id": "I17",
+   "page": 2,
+   "text": "To answer this question, we conduct a longitudinal study of 669 developers across 103 repositories using the AIDev dataset and complement within-subject analyses with a (DiD) design using 228 control developers from repositories without agent activity."
+  },
+  {
+   "id": "I18",
+   "page": 2,
+   "text": "Our findings reveal selective behavioral adaptation rather than broad behavioral degradation."
+  },
+  {
+   "id": "I19",
+   "page": 2,
+   "text": "Agent adoption is associated with increased documentation effort and improved testing discipline, while changes in review behavior largely reflect broader ecosystem-wide trends rather than agent-associated effects."
+  },
+  {
+   "id": "I20",
+   "page": 2,
+   "text": "These findings make two contributions."
+  },
+  {
+   "id": "I21",
+   "page": 2,
+   "text": "Empirically, they show that developers maintain coding effort while strengthening documentation and testing practices when working with AI agents."
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "Methodologically, they demonstrate that relying on within-subject analyses alone can misattribute broader ecosystem trends to AI-agent effects, highlighting the importance of comparative causal designs when studying AI-assisted software development."
+  }
+ ],
+ "estimates_claimed": {
+  "est_7_main": [
+   "A6",
+   "A10"
+  ],
+  "est_8_main": [
+   "A6",
+   "A10"
+  ],
+  "est_10_main": [
+   "A6",
+   "A10"
+  ],
+  "est_11_main": [
+   "A6",
+   "A10"
+  ],
+  "est_12_main": [
+   "A6",
+   "A10"
+  ],
+  "est_13_main": [
+   "A6",
+   "A10"
+  ],
+  "est_14_main": [
+   "A6",
+   "A10"
+  ],
+  "est_15_main": [
+   "A6",
+   "A10"
+  ],
+  "est_2_main": [
+   "A7",
+   "A9"
+  ],
+  "est_4_main": [
+   "A7",
+   "A9"
+  ],
+  "est_6_main": [
+   "A7",
+   "A9"
+  ],
+  "est_16_main": [
+   "A8",
+   "A10"
+  ],
+  "est_17_main": [
+   "A8",
+   "A10"
+  ],
+  "est_18_main": [
+   "A8"
+  ],
+  "est_19_main": [
+   "A8"
+  ],
+  "est_20_main": [
+   "A8",
+   "A10"
+  ],
+  "est_21_main": [
+   "A8",
+   "A10"
+  ],
+  "est_22_main": [
+   "A8"
+  ],
+  "est_23_main": [
+   "A8"
+  ]
+ },
+ "main_unclaimed": [
+  "est_1_main",
+  "est_3_main",
+  "est_5_main",
+  "est_9_main"
+ ],
+ "counts": {
+  "sentences": 11,
+  "results": 5,
+  "with_number": 1,
+  "without_number": 4,
+  "intro_gives_number": 0,
+  "restated": 5,
+  "exact": 0,
+  "consistent": 4,
+  "partial": 1,
+  "none": 0,
+  "numbers_stated": 2,
+  "numbers_found": 2
+ }
+}

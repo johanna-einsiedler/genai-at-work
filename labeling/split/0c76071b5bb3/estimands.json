@@ -1,0 +1,705 @@
+{
+ "tasks": [
+  {
+   "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm that provides business process software.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Customer support chats",
+   "description": "Answering technical support questions from US-based small business owners via online chat.",
+   "sample": "5,179 technical support agents at a Fortune 500 enterprise software company.",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "We split this sample into agent-month observations for agents who eventually receive access to the AI system before deployment (“Pre AI”), after deployment (“Post AI”), and for agent-months associated with agents who never receive access (“Never AI”).",
+   "page": 37,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to the AI conversational assistant.",
+   "sample": "Agents who never receive access to the AI system and pre-deployment periods for ever-treated agents.",
+   "n": 3523,
+   "n_quote": "Agents | 5,179 | 3,523 | 1,341 | 1,636",
+   "n_page": 53,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The tool we study is built on a recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI (OpenAI, 2023). It monitors customer chats and provides agents with real-time suggestions for how to respond.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-assisted",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to real-time AI suggestions for customer responses and technical documentation links.",
+   "sample": "Treated agents post-deployment.",
+   "n": 1636,
+   "n_quote": "Agents | 5,179 | 3,523 | 1,341 | 1,636",
+   "n_page": 53,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Our primary productivity measure is “resolutions per hour,” the number of customer issues the agent is able to successfully resolve per hour.",
+   "page": 37,
+   "outcome_id": "out_rph",
+   "measure": "Resolutions per hour",
+   "unit": "count per hour",
+   "direction": "up",
+   "how_measured": "calculated from software systems data as successful resolutions per hour",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "“average handle time,” the average length of time an agent takes to finish a chat",
+   "page": 37,
+   "outcome_id": "out_aht",
+   "measure": "Average handle time",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "tracked in software systems as average chat duration",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "“chats per hour,” the number of chats completed per hour incorporating multitasking",
+   "page": 37,
+   "outcome_id": "out_cph",
+   "measure": "Chats per hour",
+   "unit": "count per hour",
+   "direction": "up",
+   "how_measured": "tracked in software systems as number of completed chats per hour",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "“resolution rate,” the share of conversations that the agent is able to resolve successfully",
+   "page": 37,
+   "outcome_id": "out_rr",
+   "measure": "Resolution rate",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "tracked in software systems as percentage successfully resolved",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "“net promoter score” (NPS), which are calculated by randomly surveying customers after a chat",
+   "page": 37,
+   "outcome_id": "out_nps",
+   "measure": "Net promoter score",
+   "unit": "percentage points",
+   "direction": "up",
+   "how_measured": "calculated by randomly surveying customers after a chat",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "check": "page"
+  },
+  {
+   "quote": "Sentiment is measured using SiEBERT, a fine-tuned checkpoint of a RoBERTA, an English language transformer model.",
+   "page": 50,
+   "outcome_id": "out_cust_sent",
+   "measure": "Customer sentiment",
+   "unit": "index score",
+   "direction": "up",
+   "how_measured": "measured using an ML model on customer chat text",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "check": "page"
+  },
+  {
+   "quote": "Sentiment is measured using SiEBERT, a fine-tuned checkpoint of a RoBERTA, an English language transformer model.",
+   "page": 50,
+   "outcome_id": "out_agent_sent",
+   "measure": "Agent sentiment",
+   "unit": "index score",
+   "direction": "up",
+   "how_measured": "measured using an ML model on agent chat text",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "the share of an agent’s chats in which a customer requests to speak to a manager or supervisor",
+   "page": 27,
+   "outcome_id": "out_esc",
+   "measure": "Requests for manager assistance",
+   "unit": "share of chats",
+   "direction": "down",
+   "how_measured": "software systems tracking customer requests for escalation",
+   "finding_type": "productivity_quality",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "check": "page"
+  },
+  {
+   "quote": "This figure presents the results of the impact of AI model deployment on workers’ likelihood of attrition.",
+   "page": 52,
+   "outcome_id": "out_attr",
+   "measure": "Worker attrition",
+   "unit": "likelihood",
+   "direction": "down",
+   "how_measured": "HR data from software systems tracking agent retention",
+   "finding_type": "employment_hiring",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2 examines the impact of the deployment of the AI model on our primary measure of productivity, resolutions per hour, using a standard two-way fixed effects model.",
+   "page": 14,
+   "estimand_id": "e_rph_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rph",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Table A.1"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Resolutions per hour, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Table 3, we report additional results using our preferred specification with year-month, agent, and agent tenure fixed effects.",
+   "page": 14,
+   "estimand_id": "e_aht_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_aht",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Average handle time, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Table 3, we report additional results using our preferred specification with year-month, agent, and agent tenure fixed effects.",
+   "page": 14,
+   "estimand_id": "e_cph_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cph",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Chats per hour, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Table 3, we report additional results using our preferred specification with year-month, agent, and agent tenure fixed effects.",
+   "page": 14,
+   "estimand_id": "e_rr_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Resolution rate, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Table 3, we report additional results using our preferred specification with year-month, agent, and agent tenure fixed effects.",
+   "page": 14,
+   "estimand_id": "e_nps_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_nps",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Net promoter score, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Panel C, we see an immediate and persistent improvement in customer sentiment. This effect is economically large: according to Column 1 of Table 4, access to AI improves the mean customer sentiments",
+   "page": 25,
+   "estimand_id": "e_csent_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cust_sent",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Customer sentiment, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Column 2 of Table 4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
+   "page": 25,
+   "estimand_id": "e_asent_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_agent_sent",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Agent sentiment, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "These figures plot the coefficients and 95% confidence intervals from event study regressions of AI model deployment using the Sun and Abraham (2021) interaction weighted estimator.",
+   "page": 38,
+   "estimand_id": "e_rph_es",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rph",
+   "subgroup": "full sample",
+   "horizon": "Months to/from AI Deployment",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Figure A.3"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Resolutions per hour, for full sample, at Months to/from AI Deployment.",
+   "check": "page"
+  },
+  {
+   "quote": "Panel A plots the average handle time or the average duration of each technical support chat.",
+   "page": 39,
+   "estimand_id": "e_aht_es",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_aht",
+   "subgroup": "full sample",
+   "horizon": "Months to/from AI Deployment",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Average handle time, for full sample, at Months to/from AI Deployment.",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B plots the number of chats an agent completes per hour, incorporating multitasking.",
+   "page": 39,
+   "estimand_id": "e_cph_es",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cph",
+   "subgroup": "full sample",
+   "horizon": "Months to/from AI Deployment",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Chats per hour, for full sample, at Months to/from AI Deployment.",
+   "check": "page"
+  },
+  {
+   "quote": "Panel C plots the resolution rate, the share of chats successfully resolved",
+   "page": 39,
+   "estimand_id": "e_rr_es",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rr",
+   "subgroup": "full sample",
+   "horizon": "Months to/from AI Deployment",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Resolution rate, for full sample, at Months to/from AI Deployment.",
+   "check": "page"
+  },
+  {
+   "quote": "Panel D plots net promoter score, which is an average of surveyed customer satisfaction.",
+   "page": 39,
+   "estimand_id": "e_nps_es",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_nps",
+   "subgroup": "full sample",
+   "horizon": "Months to/from AI Deployment",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Net promoter score, for full sample, at Months to/from AI Deployment.",
+   "check": "page"
+  },
+  {
+   "quote": "Panel C plots the event study of AI model deployment on customer sentiment",
+   "page": 50,
+   "estimand_id": "e_csent_es",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cust_sent",
+   "subgroup": "full sample",
+   "horizon": "Months to/from AI Deployment",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 15"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Customer sentiment, for full sample, at Months to/from AI Deployment.",
+   "check": "page"
+  },
+  {
+   "quote": "Panel D plots the corresponding estimate for agent sentiment.",
+   "page": 50,
+   "estimand_id": "e_asent_es",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_agent_sent",
+   "subgroup": "full sample",
+   "horizon": "Months to/from AI Deployment",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 15"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Agent sentiment, for full sample, at Months to/from AI Deployment.",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure 16, consider the impact of access to AI-assistance on the frequency of chat escalation.",
+   "page": 27,
+   "estimand_id": "e_esc_es",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_esc",
+   "subgroup": "full sample",
+   "horizon": "Months to/from AI Deployment",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 16"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Requests for manager assistance, for full sample, at Months to/from AI Deployment.",
+   "check": "page"
+  },
+  {
+   "quote": "In Panel A of Figure 5, we consider how our estimated productivity effects differ by an agent’s pre-AI productivity.",
+   "page": 15,
+   "estimand_id": "e_rph_skill_q1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rph",
+   "subgroup": "Q1 (Lowest) skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Resolutions per hour, for Q1 (Lowest) skill.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Panel A of Figure 5, we consider how our estimated productivity effects differ by an agent’s pre-AI productivity.",
+   "page": 15,
+   "estimand_id": "e_rph_skill_q5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rph",
+   "subgroup": "Q5 (Highest) skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Resolutions per hour, for Q5 (Highest) skill.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Panel B of Figure 5, we see a clear, monotonic pattern in which the least experienced agents see the greatest gains in resolutions per hour.",
+   "page": 16,
+   "estimand_id": "e_rph_tenure_0",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rph",
+   "subgroup": "0 Mos. tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Resolutions per hour, for 0 Mos. tenure.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Panel B of Figure 5, we see a clear, monotonic pattern in which the least experienced agents see the greatest gains in resolutions per hour.",
+   "page": 16,
+   "estimand_id": "e_rph_tenure_12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rph",
+   "subgroup": ">12 Mos. tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Resolutions per hour, for >12 Mos. tenure.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Figure 6 we show that less-skilled agents consistently see the largest gains across our other outcomes.",
+   "page": 15,
+   "estimand_id": "e_aht_skill_q1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_aht",
+   "subgroup": "Q1 (Lowest) skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Average handle time, for Q1 (Lowest) skill.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Figure 6 we show that less-skilled agents consistently see the largest gains across our other outcomes.",
+   "page": 15,
+   "estimand_id": "e_aht_skill_q5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_aht",
+   "subgroup": "Q5 (Highest) skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Average handle time, for Q5 (Highest) skill.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Figure 7, we show the same patterns for other outcomes.",
+   "page": 16,
+   "estimand_id": "e_aht_tenure_0",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_aht",
+   "subgroup": "0 Mos. tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Average handle time, for 0 Mos. tenure.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Figure 7, we show the same patterns for other outcomes.",
+   "page": 16,
+   "estimand_id": "e_aht_tenure_12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_aht",
+   "subgroup": ">12 Mos. tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Average handle time, for >12 Mos. tenure.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Panel B of Figure 9 shows that returns to AI model deployment are higher when agents actually follow recommendations.",
+   "page": 18,
+   "estimand_id": "e_rph_adh_q1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rph",
+   "subgroup": "Q1 (Low) initial adherence",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Resolutions per hour, for Q1 (Low) initial adherence.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Panel B of Figure 9 shows that returns to AI model deployment are higher when agents actually follow recommendations.",
+   "page": 18,
+   "estimand_id": "e_rph_adh_q5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rph",
+   "subgroup": "Q5 (High) initial adherence",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Resolutions per hour, for Q5 (High) initial adherence.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure 17 plots the impact of AI access on attrition: Panel A considers how this varies by agent tenure while Panel B considers heterogeneity by agent skill.",
+   "page": 26,
+   "estimand_id": "e_attr_skill_q1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_attr",
+   "subgroup": "Q1 (Lowest) skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 17"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Worker attrition, for Q1 (Lowest) skill.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure 17 plots the impact of AI access on attrition: Panel A considers how this varies by agent tenure while Panel B considers heterogeneity by agent skill.",
+   "page": 26,
+   "estimand_id": "e_attr_skill_q5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_attr",
+   "subgroup": "Q5 (Highest) skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 17"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Worker attrition, for Q5 (Highest) skill.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure 17 plots the impact of AI access on attrition: Panel A considers how this varies by agent tenure while Panel B considers heterogeneity by agent skill.",
+   "page": 26,
+   "estimand_id": "e_attr_tenure_0",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_attr",
+   "subgroup": "0 Mos. tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 17"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Worker attrition, for 0 Mos. tenure.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure 17 plots the impact of AI access on attrition: Panel A considers how this varies by agent tenure while Panel B considers heterogeneity by agent skill.",
+   "page": 26,
+   "estimand_id": "e_attr_tenure_12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_attr",
+   "subgroup": ">12 Mos. tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 17"
+   ],
+   "statement": "In Customer support chats, AI-assisted versus Control on Worker attrition, for >12 Mos. tenure.",
+   "check": "elsewhere"
+  }
+ ]
+}

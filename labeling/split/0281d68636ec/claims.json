@@ -1,0 +1,492 @@
+{
+ "record_id": "0281d68636ec",
+ "title": "Bringing Everyone to the Table: An Experimental Study of LLM-Facilitated Group Decision Making",
+ "status": "done",
+ "at": "2026-11-01 08:38",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 6623,
+  "output_tokens": 1224,
+  "thinking_tokens": 4577
+ },
+ "cost": 0.082858,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   8,
+   42
+  ],
+  "text": "Group decision-making often suffers from uneven information sharing, hindering decision quality. While large language models (LLMs) have been widely studied as aids for individuals, their potential to support groups of users, potentially as facilitators, is relatively underexplored. We present a pre-registered randomized experiment with 1,475 participants assigned to 281 live groups completing a hidden profile task—selecting an optimal city for a hypothetical sporting event—under one of four facilitation conditions: no facilitation, a one-time message prompting information sharing, a human facilitator, or an LLM (GPT-4o) facilitator. We find that LLM facilitation increased information shared within a discussion by raising the minimum level of engagement with the task among group members, and that these gains came at limited cost in terms of participants’ attitudes towards the task, their group, or their facilitator. Whether by human or AI, there was no significant effect of facilitation on the final decision outcome, suggesting that even substantial but partial increases in information sharing were insufficient to overcome the hidden profile effect studied. To support the design and evaluation of LLM-mediated group decision-making systems, we release our data and our experimental platform, the Group-AI Interaction Laboratory (GRAIL), as an open-source tool. CCS Concepts:•Human-centered computing → Empirical studies in collaborative and social computing. Additional Key Words and Phrases: decision making, human-AI interaction, collective intelligence, experiments ACM Reference Format: Mohammed Alsobay, David M. Rothschild, Jake M. Hofman, and Daniel G. Goldstein. 2026. Bringing Everyone to the Table: An Experimental Study of LLM-Facilitated Group Decision Making .Proc. ACM Hum.-Comput. Interact.10, 6, Article CSCW059 (October 2026), 36 pages. https://doi.org/10.1145/3816907 1 Introduction From tribal councils to committee meetings, group decision-making is a cornerstone of human societal behavior across eras and cultures. Groups are assembled to make decisions in critical functions such as hiring [72], patient care [18], and crisis response [40], and factors moderating the performance of groups have been studied extensively [1, 23, 32, 36, 37, 46]. Although group-based tasks are ubiquitous in work environments, groups face challenges such as social loafing [ 38], groupthink [6], and polarization [26], as well as various biases in information sharing, discussion, and evaluation [50, 60, 67]. Many efforts have been made to measure group aptitude and to design interventions that improve group performance. One such class of interventions involves the use of algorithms to influence Authors’ Contact Information: Mohammed Alsobay, malsobay@microsoft.com, Microsoft Research, New York, NY, USA; David M. Rothschild, Microsoft Research, New York, NY, USA, davidmr@microsoft.com; Jake M. Hofman, Microsoft Research, New York, NY, USA, jmh@microsoft.com; Daniel G. Goldstein, Microsoft Research, New York, NY, USA, dgg@microsoft.com. This work is licensed under a Creative Commons Attribution 4.0 International License. ©2026 Copyright held by the owner/author(s)."
+ },
+ "intro": {
+  "lines": [
+   43,
+   101
+  ],
+  "pages": [
+   1,
+   3
+  ],
+  "how": "heading: 2 Related Work",
+  "chars": 4937
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Group decision-making often suffers from uneven information sharing, hindering decision quality.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "While large language models (LLMs) have been widely studied as aids for individuals, their potential to support groups of users, potentially as facilitators, is relatively underexplored.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We present a pre-registered randomized experiment with 1,475 participants assigned to 281 live groups completing a hidden profile task—selecting an optimal city for a hypothetical sporting event—under one of four facilitation conditions: no facilitation, a one-time message prompting information sharing, a human facilitator, or an LLM (GPT-4o) facilitator.",
+   "kind": "method",
+   "numbers": [
+    "1,475",
+    "281",
+    "one",
+    "four",
+    "one-time",
+    "4"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "We find that LLM facilitation increased information shared within a discussion by raising the minimum level of engagement with the task among group members, and that these gains came at limited cost in terms of participants’ attitudes towards the task, their group, or their facilitator.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I17",
+     "page": 2,
+     "text": "We find that LLM facilitation increased the volume and breadth of information shared, without negatively impacting self-reported attitudes of group cohesion and productivity."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_1",
+    "E7_1",
+    "E8_1",
+    "E9_1",
+    "E12_1",
+    "E25_1",
+    "E26_1",
+    "E27_1"
+   ],
+   "coverage": "partial",
+   "why": "The record includes estimates for the increase in information shared (volume and breadth) and minimum engagement, as well as some attitudes towards the facilitator, but it lacks estimates for participants' attitudes towards the task, group cohesion, and productivity.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Whether by human or AI, there was no significant effect of facilitation on the final decision outcome, suggesting that even substantial but partial increases in information sharing were insufficient to overcome the hidden profile effect studied.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "However, despite the increased information sharing, groups still made suboptimal decisions, emphasizing the strength of the biases at play and motivating research into algorithmic facilitation tools that are targeted at overcoming well-documented biases in group discussion and"
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E13_1"
+   ],
+   "coverage": "partial",
+   "why": "The record includes an estimate showing no significant effect of LLM facilitation on the optimal decision rate, but it lacks an estimate for the effect of human facilitation on the final decision outcome.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "To support the design and evaluation of LLM-mediated group decision-making systems, we release our data and our experimental platform, the Group-AI Interaction Laboratory (GRAIL), as an open-source tool.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "CCS Concepts:•Human-centered computing → Empirical studies in collaborative and social computing.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Additional Key Words and Phrases: decision making, human-AI interaction, collective intelligence, experiments ACM Reference Format: Mohammed Alsobay, David M. Rothschild, Jake M. Hofman, and Daniel G. Goldstein.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Bringing Everyone to the Table: An Experimental Study of LLM-Facilitated Group Decision Making .Proc.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "ACM Hum.-Comput.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A11",
+   "page": 1,
+   "text": "Interact.10, 6, Article CSCW059 (October 2026), 36 pages. https://doi.org/10.1145/3816907 1 Introduction From tribal councils to committee meetings, group decision-making is a cornerstone of human societal behavior across eras and cultures.",
+   "kind": "other",
+   "numbers": [
+    "10",
+    "6",
+    "059",
+    "2026",
+    "36",
+    "10.1145/3816907",
+    "1"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "This sentence mixes boilerplate publication metadata with the beginning of the introduction.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A12",
+   "page": 1,
+   "text": "Groups are assembled to make decisions in critical functions such as hiring [72], patient care [18], and crisis response [40], and factors moderating the performance of groups have been studied extensively [1, 23, 32, 36, 37, 46].",
+   "kind": "background",
+   "numbers": [
+    "72",
+    "18",
+    "40",
+    "1",
+    "23",
+    "32",
+    "36",
+    "37",
+    "46"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A13",
+   "page": 1,
+   "text": "Although group-based tasks are ubiquitous in work environments, groups face challenges such as social loafing [ 38], groupthink [6], and polarization [26], as well as various biases in information sharing, discussion, and evaluation [50, 60, 67].",
+   "kind": "background",
+   "numbers": [
+    "38",
+    "6",
+    "26",
+    "50",
+    "60",
+    "67"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A14",
+   "page": 1,
+   "text": "Many efforts have been made to measure group aptitude and to design interventions that improve group performance.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A15",
+   "page": 1,
+   "text": "One such class of interventions involves the use of algorithms to influence Authors’ Contact Information: Mohammed Alsobay, malsobay@microsoft.com, Microsoft Research, New York, NY, USA; David M. Rothschild, Microsoft Research, New York, NY, USA, davidmr@microsoft.com; Jake M. Hofman, Microsoft Research, New York, NY, USA, jmh@microsoft.com; Daniel G. Goldstein, Microsoft Research, New York, NY, USA, dgg@microsoft.com.",
+   "kind": "other",
+   "numbers": [
+    "One"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "This sentence mixes background text with the authors' contact information.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A16",
+   "page": 1,
+   "text": "This work is licensed under a Creative Commons Attribution 4.0 International License. ©2026 Copyright held by the owner/author(s).",
+   "kind": "other",
+   "numbers": [
+    "4.0",
+    "2026"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "ACM 2573-0142/2026/10-ARTCSCW059 https://doi.org/10.1145/3816907 arXiv:2508.08242v2 [cs.HC] 2 Jul 2026"
+  },
+  {
+   "id": "I2",
+   "page": 2,
+   "text": "collective behavior, ranging in sophistication from simple, noisy bots that improve coordination in networked groups [ 12], to graph neural networks that rewire human networks to promote cooperation [47]."
+  },
+  {
+   "id": "I3",
+   "page": 2,
+   "text": "With the launch of ChatGPT in November 2022, large language models (LLMs) have entered the public lexicon and become the focus of research exploring how these models can augment human abilities."
+  },
+  {
+   "id": "I4",
+   "page": 2,
+   "text": "While a broad body of literature has explored how LLMs can assist individualusers in a wide range of domains, including writing, programming, art, and education [33, 51, 53, 79], our current understanding of how these models can assistgroupsof people using them together is relatively nascent [11, 39, 44, 75]."
+  },
+  {
+   "id": "I5",
+   "page": 2,
+   "text": "Recent work has demonstrated the ability of LLMs to help groups achieve consensus [64, 73] and discuss divisive topics [5] through static interventions (i.e., summaries or suggestions delivered to group members)."
+  },
+  {
+   "id": "I6",
+   "page": 2,
+   "text": "In contrast to post hoc tools such as meeting summaries, integrating LLMs as active participants in discussions offers the opportunity to support groups and increase discussion quality in real-time, by increasing desirable outcomes such as intentionality [ 10] and inclusion [25]."
+  },
+  {
+   "id": "I7",
+   "page": 2,
+   "text": "More specifically, as meeting facilitators, LLMs may excel in aspects of facilitation that would be taxing for their human counterparts, particularly in managing discussions that proceed at a high volume and rapid pace and keeping track of who has and has not participated."
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "In this direction, recent work has addressed the design principles underlying such active LLM-based interventions [44] and empirically studied the effect of LLM-based interventions such as dissent on group decision-making and design processes [11, 39]."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "Together, these studies point to a growing design space of LLM facilitation strategies that vary in their timing, target, and interaction style, and in doing so, shape how groups coordinate and deliberate."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "In this work, we study the role of LLM-based facilitators in decision-making discussions in which critical information is asymmetrically distributed among group members, requiring effective information sharing to identify the optimal solution."
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "In such settings, groups often fail to surface and effectively integrate uniquely held information, due to a combination of factors including uneven participation, conversational dynamics, and biases in how information is attended to and interpreted."
+  },
+  {
+   "id": "I12",
+   "page": 2,
+   "text": "These dynamics can lead to suboptimal decisions, particularly when key information is known to only a subset of participants, or even a single individual."
+  },
+  {
+   "id": "I13",
+   "page": 2,
+   "text": "We introduce LLMs as facilitators to aid groups completing “hidden profile” tasks (HPTs) [67], a well-studied experimental paradigm of decision-making under asymmetric information."
+  },
+  {
+   "id": "I14",
+   "page": 2,
+   "text": "By enacting structural interventions that support participation and information synthesis, LLMs may be effective aids to groups facing such decisions."
+  },
+  {
+   "id": "I15",
+   "page": 2,
+   "text": "To further our understanding of LLM facilitation in this setting, we ask the following research questions (RQs): • RQ1:Relative to no facilitation, written guidance, and human facilitation, does LLM facilitation increase information sharing in group decision-making under asymmetric information? • RQ2:Beyond the volume of information shared, how does LLM facilitation affect the process of information aggregation, and the quality of the decision made? • RQ3:How do participants subjectively evaluate LLM-facilitated experiences of group decisionmaking?"
+  },
+  {
+   "id": "I16",
+   "page": 2,
+   "text": "To investigate these questions, we conducted a pre-registered randomized experiment (AsPredicted #192061) in which 281 groups of five decision makers completed a hidden profile task and were randomly assigned to complete the task either unassisted or with the help of a human facilitator or an LLM facilitator."
+  },
+  {
+   "id": "I17",
+   "page": 2,
+   "text": "We find that LLM facilitation increased the volume and breadth of information shared, without negatively impacting self-reported attitudes of group cohesion and productivity."
+  },
+  {
+   "id": "I18",
+   "page": 2,
+   "text": "However, despite the increased information sharing, groups still made suboptimal decisions, emphasizing the strength of the biases at play and motivating research into algorithmic facilitation tools that are targeted at overcoming well-documented biases in group discussion and"
+  },
+  {
+   "id": "I19",
+   "page": 3,
+   "text": "In support of future research, we also release the full experimental dataset and the Group-AI Interaction Laboratory (GRAIL), an open-source interface for studying group-AI interaction in conversational tasks."
+  }
+ ],
+ "estimates_claimed": {
+  "E1_1": [
+   "A4"
+  ],
+  "E7_1": [
+   "A4"
+  ],
+  "E8_1": [
+   "A4"
+  ],
+  "E9_1": [
+   "A4"
+  ],
+  "E12_1": [
+   "A4"
+  ],
+  "E25_1": [
+   "A4"
+  ],
+  "E26_1": [
+   "A4"
+  ],
+  "E27_1": [
+   "A4"
+  ],
+  "E13_1": [
+   "A5"
+  ]
+ },
+ "main_unclaimed": [
+  "E2_1",
+  "E3_1",
+  "E4_1",
+  "E5_1"
+ ],
+ "counts": {
+  "sentences": 16,
+  "results": 2,
+  "with_number": 0,
+  "without_number": 2,
+  "intro_gives_number": 0,
+  "restated": 2,
+  "exact": 0,
+  "consistent": 0,
+  "partial": 2,
+  "none": 0,
+  "numbers_stated": 0,
+  "numbers_found": 0
+ }
+}

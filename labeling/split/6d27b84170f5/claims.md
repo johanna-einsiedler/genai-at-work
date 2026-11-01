@@ -1,0 +1,34 @@
+# The abstract's claims — The impact of large language models on collaborative learning processes and outcomes in higher education for English translation (6d27b84170f5)
+
+Two calls run 2026-11-01 08:10 with gemini-3.1-pro-preview, prompt version de773e57b5; 5,458 input and 3,382 output tokens, about $0.05. The abstract as printed in the PDF (p. 2, label); the introduction pp. 2–5 (5,836 characters, ending at heading: 2 Literature Review), 31 sentences.
+
+6 sentences, 1 results: 0 with a number, 1 without (0 given one by the introduction); 1 restated in the introduction. Against the record: 0 exact, 1 consistent, 0 partial, 0 none; 0/0 stated numbers printed in the mapped estimates.
+
+## The abstract, sentence by sentence
+
+| id | kind | sentence | numbers stated | restated in the introduction | estimates | coverage | numbers printed? | why / flags |
+|---|---|---|---|---|---|---|---|---|
+| A1 | background | Collaborative learning is a key pedagogical approach in Chinese higher education for English translation, and this paradigm is currently being reshaped by the advent of Large Language Models (LLMs). |  |  |  |  |  |  |
+| A2 | background | While research on the use of LLMs by individual students grows, a significant gap remains in understanding how these models influence group dynamics when integrated into collaborative workflows. |  |  |  |  |  |  |
+| A3 | background | To address this gap, this study investigates the impact of an LLM, acting as a third collaborator, on the processes and outcomes of collaborative learning. |  |  |  |  |  |  |
+| A4 | method | A comparative experimental design is employed, with 372 Englishmajor undergraduate and graduate students in China randomly assigned to one of two conditions: a control group engaging in traditional human-human collaboration, and an experimental group integrating the LLM into a human human-AI collaborative triad. | 372, one, two |  |  |  |  |  |
+| A5 | method | A mixed-methods analysis of final translation quality, questionnaire data, and process recordings is conducted to compare the two conditions. | two |  |  |  |  |  |
+| A6 | result | The results reveal while no significant difference exists in the final translation quality between the groups, the humanhuman-AI group reports significantly higher perceived efficiency and task satisfaction. |  | I3 (p. 3): “The study concludes that, in collaborative learning, LLMs primarily function as process reshapers, restructuring cognitive workflows and enhancing subjective experience, rather than as content enhancers that directly improve output quality.” | est_1_a, est_2_a, est_3_a | consistent |  |  (note: Sentences I1-I4 appear to be a continuation of the abstract incorrectly grouped with the introduction, but I3 directly matches the findings on final translation quality and subjective experience in A6.) |
+
+## Main estimates no claim rests on
+
+- est_4_a: In Collaborative English translation, Experimental Group (H-H-AI) versus Control Group (H-H) on Cognitive Load, for full sample. — None (Table 3, row Cognitive Load)
+- est_5_a: In Collaborative English translation, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for Male. — None (Table 6, row Male)
+- est_6_a: In Collaborative English translation, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for Female. — None (Table 6, row Female)
+- est_7_a: In Collaborative English translation, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for Third-year undergraduate students. — None (Table 6, row Third-year undergraduate students)
+- est_8_a: In Collaborative English translation, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for Fourth-year undergraduate students. — None (Table 6, row Fourth-year undergraduate students)
+- est_9_a: In Collaborative English translation, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for First-year graduate. — None (Table 6, row First-year graduate)
+- est_10_a: In Collaborative English translation, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for Second-year graduate. — None (Table 6, row Second-year graduate)
+
+## Estimates by the claims that rest on them
+
+| estimate | role | estimand | effect as printed | claims |
+|---|---|---|---|---|
+| est_1_a | main | In Collaborative English translation, Experimental Group (H-H-AI) versus Control Group (H-H) on Final translation qualit |  | A6 |
+| est_2_a | main | In Collaborative English translation, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration  |  | A6 |
+| est_3_a | main | In Collaborative English translation, Experimental Group (H-H-AI) versus Control Group (H-H) on Task Satisfaction, for f |  | A6 |

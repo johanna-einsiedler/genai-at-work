@@ -1,0 +1,3578 @@
+{
+ "tasks": [
+  {
+   "quote": "In the first task, participants were presented with an email addressing a hypothetical workplace dispute and were asked to make any improvements they deemed appropriate.",
+   "page": 11,
+   "task_id": "T1",
+   "name": "Email task",
+   "description": "Improve email addressing a hypothetical workplace dispute",
+   "sample": "working-age UK residents with a ChatGPT account",
+   "check": "page"
+  },
+  {
+   "quote": "In the second task, respondents evaluated the persuasiveness of two texts of about 500 words, each presenting opposing views on the merits of a universal basic income.",
+   "page": 11,
+   "task_id": "T2",
+   "name": "Assessment task",
+   "description": "Evaluate persuasiveness of two texts presenting opposing views",
+   "sample": "working-age UK residents with a ChatGPT account",
+   "check": "page"
+  },
+  {
+   "quote": "In the final task we asked participants to answer three short questions about a complex text on the economic history of Ireland.",
+   "page": 11,
+   "task_id": "T3",
+   "name": "Comprehension task",
+   "description": "Answer questions about a complex text",
+   "sample": "working-age UK residents with a ChatGPT account",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The sample was split into a treatment group (N = 504) which was encouraged to use ChatGPT and a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
+   "page": 10,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "instructed to complete the survey without using ChatGPT",
+   "sample": "working-age UK residents with a ChatGPT account",
+   "n": 537,
+   "n_quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The sample was split into a treatment group (N = 504) which was encouraged to use ChatGPT and a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
+   "page": 10,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Treatment group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "encouraged to use ChatGPT",
+   "sample": "working-age UK residents with a ChatGPT account",
+   "n": 504,
+   "n_quote": "The sample was split into a treatment group (N = 504) which was encouraged to use ChatGPT",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "As a second measure of productivity, we recorded the time (in seconds) respondents spent on each of the tasks.",
+   "page": 12,
+   "outcome_id": "O1",
+   "measure": "time to complete the task",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "recorded the time (in seconds) respondents spent on each of the tasks",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "First, we evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
+   "page": 12,
+   "outcome_id": "O2",
+   "measure": "answer quality",
+   "unit": "points (1-5 scale)",
+   "direction": "up",
+   "how_measured": "evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "To test this hypothesis, in Table 2 we calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group.",
+   "page": 14,
+   "outcome_id": "O3",
+   "measure": "relative variability of grades",
+   "unit": "coefficient of variation",
+   "direction": "neutral",
+   "how_measured": "calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "weregressedproductivity Pi onself-reportedcompliancewiththetreatment instructions Ci, instrumented for with treatment assignmentTi",
+   "page": 12,
+   "outcome_id": "O4",
+   "measure": "compliance with treatment instructions (AI use)",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "self-reported compliance with the treatment instructions",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "model_quote": "we regress productivity Pi on self-reported compliance with the treatment instructions Ci, instrumented for with treatment assignment Ti.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Scores range from 0-100 and estimate the percentage of the document that 24Turnitin is a commercial",
+   "page": 52,
+   "outcome_id": "O5",
+   "measure": "Turnitin AI detection score",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "estimate the percentage of the document that is AI generated using Turnitin's AI detection tool",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "model_quote": "Scores range from 0-100 and estimate the percentage of the document that is AI generated.",
+   "check": "snapped"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The difference in time spent and grade achieved between treatment and control group is highly statistically significant",
+   "page": 12,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The difference in time spent and grade achieved between treatment and control group is highly statistically significant",
+   "page": 12,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present intention-to-treat (ITT) estimates (effect of treatment assignment on outcomes) in the supplementary materials",
+   "page": 12,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S19",
+    "Table S21",
+    "Table S22"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present intention-to-treat (ITT) estimates (effect of treatment assignment on outcomes) in the supplementary materials",
+   "page": 12,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S19",
+    "Table S21",
+    "Table S22"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The overall increase in performance in the treatment group is entirely driven by the compliers.",
+   "page": 51,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table S19"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The overall increase in performance in the treatment group is entirely driven by the compliers.",
+   "page": 51,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table S19"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Frequent AI user",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Frequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Frequent AI user",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Frequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Infrequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Infrequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S2"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Frequent vs Infrequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S2"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Frequent vs Infrequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Frequent vs Infrequent AI user",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Frequent vs Infrequent AI user",
+   "check": "page"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Female",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Female",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Male",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Male",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Male",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Male",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S3"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Female vs Male",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S3"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Female vs Male",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Female vs Male",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21",
+    "Table S13"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Female vs Male",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Under 40",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Under 40",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Under 40",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Under 40",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "40Plus",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for 40Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "40Plus",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for 40Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Under 40 vs 40Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S4"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Under 40 vs 40Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Under 40 vs 40Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S4"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Under 40 vs 40Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.",
+   "page": 20,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Under 50 vs 50Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.",
+   "page": 20,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Under 50 vs 50Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Under 50 vs 50Plus",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Under 50 vs 50Plus",
+   "check": "page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "No degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "No degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S5"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Degree vs No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S5"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Degree vs No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Degree vs No degree",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21",
+    "Table S13"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Degree vs No degree",
+   "check": "page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Non-professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S6"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Professional vs Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S6"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Professional vs Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In T1, T_AI versus C on O1, for Professional vs Non-professional",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S13"
+   ],
+   "statement": "In T1, T_AI versus C on O2, for Professional vs Non-professional",
+   "check": "page"
+  },
+  {
+   "quote": "The difference in time spent and grade achieved between treatment and control group is highly statistically significant",
+   "page": 12,
+   "estimand_id": "E49",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The difference in time spent and grade achieved between treatment and control group is highly statistically significant",
+   "page": 12,
+   "estimand_id": "E50",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present intention-to-treat (ITT) estimates (effect of treatment assignment on outcomes) in the supplementary materials",
+   "page": 12,
+   "estimand_id": "E51",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S19",
+    "Table S21",
+    "Table S22"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present intention-to-treat (ITT) estimates (effect of treatment assignment on outcomes) in the supplementary materials",
+   "page": 12,
+   "estimand_id": "E52",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S19",
+    "Table S21",
+    "Table S22"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The overall increase in performance in the treatment group is entirely driven by the compliers.",
+   "page": 51,
+   "estimand_id": "E53",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table S19"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The overall increase in performance in the treatment group is entirely driven by the compliers.",
+   "page": 51,
+   "estimand_id": "E54",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table S19"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E55",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Frequent AI user",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Frequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E56",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Frequent AI user",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Frequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E57",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Infrequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E58",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Infrequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E59",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S2"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Frequent vs Infrequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E60",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S2"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Frequent vs Infrequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E61",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Frequent vs Infrequent AI user",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E62",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Frequent vs Infrequent AI user",
+   "check": "page"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E63",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Female",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E64",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Female",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E65",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Male",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Male",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E66",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Male",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Male",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E67",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S3"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Female vs Male",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E68",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S3"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Female vs Male",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E69",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Female vs Male",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E70",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21",
+    "Table S14"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Female vs Male",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E71",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Under 40",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Under 40",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E72",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Under 40",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Under 40",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E73",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "40Plus",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for 40Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E74",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "40Plus",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for 40Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E75",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Under 40 vs 40Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S4"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Under 40 vs 40Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E76",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Under 40 vs 40Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S4"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Under 40 vs 40Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.",
+   "page": 20,
+   "estimand_id": "E77",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Under 50 vs 50Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.",
+   "page": 20,
+   "estimand_id": "E78",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Under 50 vs 50Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E79",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Under 50 vs 50Plus",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E80",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Under 50 vs 50Plus",
+   "check": "page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E81",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E82",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E83",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "No degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E84",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "No degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E85",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S5"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Degree vs No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E86",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S5"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Degree vs No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E87",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Degree vs No degree",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E88",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21",
+    "Table S14"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Degree vs No degree",
+   "check": "page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E89",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E90",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E91",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E92",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Non-professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E93",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S6"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Professional vs Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E94",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S6"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Professional vs Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E95",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In T2, T_AI versus C on O1, for Professional vs Non-professional",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E96",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S14"
+   ],
+   "statement": "In T2, T_AI versus C on O2, for Professional vs Non-professional",
+   "check": "page"
+  },
+  {
+   "quote": "The difference in time spent and grade achieved between treatment and control group is highly statistically significant",
+   "page": 12,
+   "estimand_id": "E97",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The difference in time spent and grade achieved between treatment and control group is highly statistically significant",
+   "page": 12,
+   "estimand_id": "E98",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present intention-to-treat (ITT) estimates (effect of treatment assignment on outcomes) in the supplementary materials",
+   "page": 12,
+   "estimand_id": "E99",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S19",
+    "Table S21",
+    "Table S22"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present intention-to-treat (ITT) estimates (effect of treatment assignment on outcomes) in the supplementary materials",
+   "page": 12,
+   "estimand_id": "E100",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S19",
+    "Table S21",
+    "Table S22"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The overall increase in performance in the treatment group is entirely driven by the compliers.",
+   "page": 51,
+   "estimand_id": "E101",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table S19"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The overall increase in performance in the treatment group is entirely driven by the compliers.",
+   "page": 51,
+   "estimand_id": "E102",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table S19"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E103",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Frequent AI user",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Frequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E104",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Frequent AI user",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Frequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E105",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Infrequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E106",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Infrequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E107",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S2"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Frequent vs Infrequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.",
+   "page": 15,
+   "estimand_id": "E108",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S2"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Frequent vs Infrequent AI user",
+   "check": "other_page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E109",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Frequent vs Infrequent AI user",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E110",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Frequent vs Infrequent AI user",
+   "check": "page"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E111",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Female",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E112",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Female",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E113",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Male",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Male",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E114",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Male",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Male",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E115",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S3"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Female vs Male",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men (OECD, 2018), we find remarkably similar treatment effects",
+   "page": 20,
+   "estimand_id": "E116",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S3"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Female vs Male",
+   "model_quote": "Despite the greater initial familiarity of men with ChatGPT and the well-established “gender digital divide” in favor of men, we find remarkably similar treatment effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E117",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Female vs Male",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E118",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21",
+    "Table S15"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Female vs Male",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E119",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Under 40",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Under 40",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E120",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Under 40",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Under 40",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E121",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "40Plus",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for 40Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E122",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "40Plus",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for 40Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E123",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Under 40 vs 40Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S4"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Under 40 vs 40Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B of Figures 6 and 7 shows that both age groups become significantly more productive on all three tasks when using ChatGPT.",
+   "page": 19,
+   "estimand_id": "E124",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Under 40 vs 40Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S4"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Under 40 vs 40Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.",
+   "page": 20,
+   "estimand_id": "E125",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Under 50 vs 50Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.",
+   "page": 20,
+   "estimand_id": "E126",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Under 50 vs 50Plus",
+   "check": "other_page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E127",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Under 50 vs 50Plus",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E128",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Under 50 vs 50Plus",
+   "check": "page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E129",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E130",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E131",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "No degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E132",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "No degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E133",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S5"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Degree vs No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "AI use improves scores and reduces completion times in both education groups by approximately the same amount",
+   "page": 20,
+   "estimand_id": "E134",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S5"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Degree vs No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E135",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Degree vs No degree",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E136",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21",
+    "Table S15"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Degree vs No degree",
+   "check": "page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E137",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E138",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E139",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E140",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Non-professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E141",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S6"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Professional vs Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment only leads to a statistically insignificant reduction in the performance differential",
+   "page": 20,
+   "estimand_id": "E142",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S6"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Professional vs Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E143",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In T3, T_AI versus C on O1, for Professional vs Non-professional",
+   "check": "page"
+  },
+  {
+   "quote": "ITT estimates for heterogeneous effects analyses",
+   "page": 69,
+   "estimand_id": "E144",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S15"
+   ],
+   "statement": "In T3, T_AI versus C on O2, for Professional vs Non-professional",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 34,
+   "estimand_id": "E145",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In T1, T_AI versus C on O4, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 34,
+   "estimand_id": "E146",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S2"
+   ],
+   "statement": "In T1, T_AI versus C on O4, for Frequent vs Infrequent AI user",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 35,
+   "estimand_id": "E147",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S3"
+   ],
+   "statement": "In T1, T_AI versus C on O4, for Female vs Male",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 36,
+   "estimand_id": "E148",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Under 40 vs 40Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S4"
+   ],
+   "statement": "In T1, T_AI versus C on O4, for Under 40 vs 40Plus",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 73,
+   "estimand_id": "E149",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In T1, T_AI versus C on O4, for Under 50 vs 50Plus",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 37,
+   "estimand_id": "E150",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S5"
+   ],
+   "statement": "In T1, T_AI versus C on O4, for Degree vs No degree",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 38,
+   "estimand_id": "E151",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S6"
+   ],
+   "statement": "In T1, T_AI versus C on O4, for Professional vs Non-professional",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 34,
+   "estimand_id": "E152",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In T2, T_AI versus C on O4, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 34,
+   "estimand_id": "E153",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S2"
+   ],
+   "statement": "In T2, T_AI versus C on O4, for Frequent vs Infrequent AI user",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 35,
+   "estimand_id": "E154",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S3"
+   ],
+   "statement": "In T2, T_AI versus C on O4, for Female vs Male",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 36,
+   "estimand_id": "E155",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Under 40 vs 40Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S4"
+   ],
+   "statement": "In T2, T_AI versus C on O4, for Under 40 vs 40Plus",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 73,
+   "estimand_id": "E156",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In T2, T_AI versus C on O4, for Under 50 vs 50Plus",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 37,
+   "estimand_id": "E157",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S5"
+   ],
+   "statement": "In T2, T_AI versus C on O4, for Degree vs No degree",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 38,
+   "estimand_id": "E158",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S6"
+   ],
+   "statement": "In T2, T_AI versus C on O4, for Professional vs Non-professional",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 34,
+   "estimand_id": "E159",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In T3, T_AI versus C on O4, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 34,
+   "estimand_id": "E160",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Frequent vs Infrequent AI user",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S2"
+   ],
+   "statement": "In T3, T_AI versus C on O4, for Frequent vs Infrequent AI user",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 35,
+   "estimand_id": "E161",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S3"
+   ],
+   "statement": "In T3, T_AI versus C on O4, for Female vs Male",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 36,
+   "estimand_id": "E162",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Under 40 vs 40Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S4"
+   ],
+   "statement": "In T3, T_AI versus C on O4, for Under 40 vs 40Plus",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 73,
+   "estimand_id": "E163",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Under 50 vs 50Plus",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In T3, T_AI versus C on O4, for Under 50 vs 50Plus",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 37,
+   "estimand_id": "E164",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S5"
+   ],
+   "statement": "In T3, T_AI versus C on O4, for Degree vs No degree",
+   "check": "page"
+  },
+  {
+   "quote": "The first stage is the effect of treatment assignment on reported AI use.",
+   "page": 38,
+   "estimand_id": "E165",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S6"
+   ],
+   "statement": "In T3, T_AI versus C on O4, for Professional vs Non-professional",
+   "check": "page"
+  },
+  {
+   "quote": "Compared to the control group, within-task variation in grades in the treatment group is lower but only marginally statistically significantly different for the email task",
+   "page": 13,
+   "estimand_id": "E166",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T_AI versus C on O3, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E167",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Professionals",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T1, T_AI versus C on O3, for Professionals",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E168",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Managers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T1, T_AI versus C on O3, for Managers",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E169",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Clerical & Service",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T1, T_AI versus C on O3, for Clerical & Service",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E170",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Manual",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T1, T_AI versus C on O3, for Manual",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E171",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Other occupation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T1, T_AI versus C on O3, for Other occupation",
+   "check": "other_page"
+  },
+  {
+   "quote": "Compared to the control group, within-task variation in grades in the treatment group is lower but only marginally statistically significantly different for the email task",
+   "page": 13,
+   "estimand_id": "E172",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T2, T_AI versus C on O3, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E173",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Professionals",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T2, T_AI versus C on O3, for Professionals",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E174",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Managers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T2, T_AI versus C on O3, for Managers",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E175",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Clerical & Service",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T2, T_AI versus C on O3, for Clerical & Service",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E176",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Manual",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T2, T_AI versus C on O3, for Manual",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E177",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Other occupation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T2, T_AI versus C on O3, for Other occupation",
+   "check": "other_page"
+  },
+  {
+   "quote": "Compared to the control group, within-task variation in grades in the treatment group is lower but only marginally statistically significantly different for the email task",
+   "page": 13,
+   "estimand_id": "E178",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T3, T_AI versus C on O3, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E179",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Professionals",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T3, T_AI versus C on O3, for Professionals",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E180",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Managers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T3, T_AI versus C on O3, for Managers",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E181",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Clerical & Service",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T3, T_AI versus C on O3, for Clerical & Service",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E182",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Manual",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T3, T_AI versus C on O3, for Manual",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "E183",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Other occupation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In T3, T_AI versus C on O3, for Other occupation",
+   "check": "other_page"
+  },
+  {
+   "quote": "As expected, the treatment group consistently received higher AI detection scores than the control group for all three tasks, as outlined in Table S17.",
+   "page": 53,
+   "estimand_id": "E184",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S17"
+   ],
+   "statement": "In T1, T_AI versus C on O5, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "As expected, the treatment group consistently received higher AI detection scores than the control group for all three tasks, as outlined in Table S17.",
+   "page": 53,
+   "estimand_id": "E185",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S17"
+   ],
+   "statement": "In T2, T_AI versus C on O5, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "As expected, the treatment group consistently received higher AI detection scores than the control group for all three tasks, as outlined in Table S17.",
+   "page": 53,
+   "estimand_id": "E186",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S17"
+   ],
+   "statement": "In T3, T_AI versus C on O5, for full sample",
+   "check": "page"
+  }
+ ]
+}
