@@ -1,0 +1,2462 @@
+{
+ "record_id": "f4bc4448815e",
+ "title": "Who performs better? Exploring the role of generative AI in creativity and brainstorming",
+ "at": "2026-11-01 18:40",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 44524,
+  "output_tokens": 1930,
+  "thinking_tokens": 9457
+ },
+ "cost": 0.225692,
+ "tasks": [
+  {
+   "quote": "Participants were asked to complete a 10-min context specific brainstorming task aimed at generating ideas to improve the university's Student Orientation, Advising, and Registration (SOAR) program.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Idea generation for SOAR program",
+   "description": "Participants completed a 10-minute brainstorming task to generate ideas to improve the university's Student Orientation, Advising, and Registration (SOAR) program.",
+   "sample": "212 undergraduate students",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the independent ideation condition, participants brainstormed alone.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Independent ideation",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Participants brainstormed alone.",
+   "sample": "Undergraduate students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In the AI-assisted condition, participants used Microsoft Co-pilot (Auto mode), a university-licensed generative AI system, to support their idea generation.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-assisted ideation",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants used Microsoft Co-pilot (Auto mode) as an assisting tool to ask questions and get suggestions for generating ideas.",
+   "sample": "Undergraduate students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The total number of unique ideas typed by participants in the Word document was taken as quantity of ideas.",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Quantity of ideas",
+   "unit": "ideas",
+   "direction": "up",
+   "how_measured": "The total number of unique ideas typed by participants.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Ideas were assessed on three dimensions: 1). originality, representing the novelty and uniqueness of the idea",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Originality of ideas",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "Rated by trained coders on a five-point scale for novelty and uniqueness.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "2). feasibility, referring to the ease of implementation of the idea;",
+   "page": 5,
+   "outcome_id": "O3",
+   "measure": "Feasibility of ideas",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "Rated by trained coders on a five-point scale for ease of implementation.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "3). fun, representing the perceived enjoyability of the idea.",
+   "page": 5,
+   "outcome_id": "O4",
+   "measure": "Fun of ideas",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "Rated by trained coders on a five-point scale for perceived enjoyability.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Idea flexibility was assessed by counting the number of distinct idea categories produced by each participant, reflecting the diversity of their idea pool.",
+   "page": 5,
+   "outcome_id": "O5",
+   "measure": "Flexibility of ideas",
+   "unit": "categories",
+   "direction": "up",
+   "how_measured": "Count of distinct idea categories produced by each participant.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Responses on these five items were averaged to present participants' impression management score during the individual idea generation phase",
+   "page": 5,
+   "outcome_id": "O6",
+   "measure": "Impression management",
+   "unit": "1-7 scale",
+   "direction": "up",
+   "how_measured": "Self-reported pre-interaction concerns on five items, averaged.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The main effect of ideation condition was significant, F(1, 208) = 4.14, η2 = .020, p = .043, indicating that participants who generated ideas independently produced significantly more ideas than those using AI assistance.",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Quantity of ideas, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "However, the main effect of anticipated teammate was not significant F(1, 208) = .010, η2 = .000, p = .919, nor was the interaction between the two factors, F(1, 208) = 1.53, η2 = .007, p = .217.",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Quantity of ideas, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The main effect of ideation condition on originality of ideas generated was significant, F(1, 208) = 16.78, η2 = .075, p < .001, indicating that participants who received AI assistance generated more original ideas than those who worked independently.",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Originality of ideas, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Additionally, the interaction between ideation condition and the anticipated teammate was significant, F(1, 208) = 7.61, η2 = .035, p = .006.",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Originality of ideas, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was a significant difference in originality for AI-assisted ideation with substantially higher originality (M = 3.49, SD = .59) compared to independent ideation (M = 2.99, SD = .47)",
+   "page": 6,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "anticipated human teammate",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Originality of ideas, for anticipated human teammate.",
+   "check": "page"
+  },
+  {
+   "quote": "However, when participants anticipated an AI teammate, there was no significant difference in levels of originality for those who received the AI assistance (M = 3.09, SD = .43) compared to those who worked independently",
+   "page": 6,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "anticipated AI teammate",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Originality of ideas, for anticipated AI teammate.",
+   "check": "page"
+  },
+  {
+   "quote": "The main effect of ideation condition on feasibility of ideas generated was not significant, F(1, 208) = 2.71, η2 = .013, p = .101.",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Feasibility of ideas, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "However, there was a significant interaction effect between the ideation condition and anticipated teammate, F(1, 208) = 10.80, η2 = .049, p = .001.",
+   "page": 6,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Feasibility of ideas, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was no significant difference in levels of feasibility for those who received the AI assistance (M = 3.51, SD = .66) compared to those who worked independently (M = 3.37, SD = .59)",
+   "page": 6,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "anticipated human teammate",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Feasibility of ideas, for anticipated human teammate.",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, when participants anticipated an AI teammate, AI-assisted ideation resulted in significantly lower feasibility (M = 3.10, SD = .70) compared to independent ideation (M = 3.54, SD = .49)",
+   "page": 6,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "anticipated AI teammate",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Feasibility of ideas, for anticipated AI teammate.",
+   "check": "page"
+  },
+  {
+   "quote": "The main effect of ideation condition on overall fun and enjoyableness of ideas generated was significant, F(1, 208) = 4.23, η2 = .020, p = .041, indicating that participants who received AI assistance generated ideas that are more fun than those worked independently.",
+   "page": 6,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Fun of ideas, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Moreover, a significant interaction emerged between ideation condition and anticipated teammate, F(1, 208) = 9.58, η2 = .044, p = .002.",
+   "page": 6,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Fun of ideas, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was a significant difference in idea enjoyableness for AI-assisted ideation which led to substantially higher score (M = 3.68, SD = .69) compared to independent ideation",
+   "page": 6,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "anticipated human teammate",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Fun of ideas, for anticipated human teammate.",
+   "check": "page"
+  },
+  {
+   "quote": "However, when participants anticipated an AI teammate, there was no significant difference in levels of fun for those who received the AI assistance (M = 3.01, SD = .59) compared to those who worked independently (M = 3.10, SD = .52)",
+   "page": 6,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "anticipated AI teammate",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Fun of ideas, for anticipated AI teammate.",
+   "check": "page"
+  },
+  {
+   "quote": "The main effect of ideation condition on the flexibility of ideas generated was significant, F(1, 208) = 5.05, η2 = .024, p = .026, indicating that participants who generated ideas independently produced greater variability in idea categories compared to those who received AI assistance.",
+   "page": 7,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Flexibility of ideas, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "However, the main effect of anticipated teammate F(1, 208) = .442, η2 = .002, p = .517, and the interaction between the two factors, F(1, 208) = .65, η2 = .003, p = .421, were not significant.",
+   "page": 7,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Flexibility of ideas, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The main effect of ideation condition on participants’ impression management was not significant, F(1, 208) = .413, η2 = .002, p = .521",
+   "page": 6,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Impression management, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "nor was the interaction between the two factors, F(1, 208) = .662, η2 = .003, p = .417.",
+   "page": 6,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Idea generation for SOAR program, AI-assisted ideation versus Independent ideation on Impression management, for full sample.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_1_1",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Descriptive statistics presented alongside the formal hypothesis test.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Independent Mean, AI-Assisted Mean",
+    "row": "Quantity",
+    "page": 9
+   },
+   "specification": "Raw means",
+   "n_ref": null,
+   "mean_ref": 13.24,
+   "sd_ref": 5.8,
+   "n_treat": null,
+   "mean_treat": 11.69,
+   "sd_treat": 7.0,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Quantity | 13.24* | 5.8 | 11.69* | 7.00 | 12.50 | 6.80 | 12.39 | 6.46",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_1_2",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "The authors use this ANOVA main effect as the formal test of the hypothesis.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "ANOVA main effect of ideation condition",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 212,
+   "effect_reported": null,
+   "effect_value": 0.02,
+   "effect_type": "other",
+   "effect_units": "η2",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.043,
+   "p_reported": null,
+   "statistic": "F (1, 208) = 4.14",
+   "cluster_level": null,
+   "quote": "The main effect of ideation condition was significant, F (1, 208) = 4.14, η 2 = .020, p = .043, indicating that participants who generated ideas independently produced significantly more ideas than those using AI assistance.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_3_1",
+   "estimand_id": "E3",
+   "role": "supporting",
+   "why_role": "Descriptive statistics presented alongside the formal hypothesis test.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Independent Mean, AI-Assisted Mean",
+    "row": "Quality – Originality",
+    "page": 9
+   },
+   "specification": "Raw means",
+   "n_ref": null,
+   "mean_ref": 2.99,
+   "sd_ref": 0.47,
+   "n_treat": null,
+   "mean_treat": 3.34,
+   "sd_treat": 0.56,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Quality – Originality | 2.99*** | .47 | 3.34*** | .56 | 3.24** | .59 | 3.04** | .45",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_3_2",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "The authors use this ANOVA main effect as the formal test of the hypothesis.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "ANOVA main effect of ideation condition",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 212,
+   "effect_reported": null,
+   "effect_value": 0.075,
+   "effect_type": "other",
+   "effect_units": "η2",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "F (1, 208) = 16.78",
+   "cluster_level": null,
+   "quote": "The main effect of ideation condition on originality of ideas generated was significant, F (1, 208) = 16.78, η 2 = .075, p < .001, indicating that participants who received AI assistance generated more original ideas than those who worked independently.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "This simple effect test is the sole explicit estimate provided for this subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Bonferroni-adjusted simple effects comparison",
+   "n_ref": null,
+   "mean_ref": 2.99,
+   "sd_ref": 0.47,
+   "n_treat": null,
+   "mean_treat": 3.49,
+   "sd_treat": 0.59,
+   "n_obs": 137,
+   "effect_reported": null,
+   "effect_value": 0.182,
+   "effect_type": "other",
+   "effect_units": "η2",
+   "se": null,
+   "ci_low": 0.32,
+   "ci_high": 0.68,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "F (1, 135) = 29.94",
+   "cluster_level": null,
+   "quote": "Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was a significant difference in originality for AI-assisted ideation with substantially higher originality (M = 3.49, SD = .59) compared to independent ideation (M = 2.99, SD = .47), F (1, 135) = 29.94, η 2 = .182; p < .001, 95% CI [.32, .68].",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "This simple effect test is the sole explicit estimate provided for this subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Bonferroni-adjusted simple effects comparison",
+   "n_ref": null,
+   "mean_ref": 2.99,
+   "sd_ref": 0.48,
+   "n_treat": null,
+   "mean_treat": 3.09,
+   "sd_treat": 0.43,
+   "n_obs": 75,
+   "effect_reported": null,
+   "effect_value": 0.012,
+   "effect_type": "other",
+   "effect_units": "η2",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.36,
+   "p_reported": null,
+   "statistic": "F (1, 73) = .87",
+   "cluster_level": null,
+   "quote": "However, when participants anticipated an AI teammate, there was no significant difference in levels of originality for those who received the AI assistance (M = 3.09, SD = .43) compared to those who worked independently (M = 2.99, SD = .48), F (1, 73) = .87, η 2 = .012; p = .36.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_7_1",
+   "estimand_id": "E7",
+   "role": "supporting",
+   "why_role": "Descriptive statistics presented alongside the formal hypothesis test.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Independent Mean, AI-Assisted Mean",
+    "row": "Quality – Feasibility",
+    "page": 9
+   },
+   "specification": "Raw means",
+   "n_ref": null,
+   "mean_ref": 3.43,
+   "sd_ref": 0.56,
+   "n_treat": null,
+   "mean_treat": 3.37,
+   "sd_treat": 0.7,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Quality – Feasibility | 3.43 | .56 | 3.37 | .70 | 3.44 | .63 | 3.32 | .64",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_7_2",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "The authors use this ANOVA main effect as the formal test of the hypothesis.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "ANOVA main effect of ideation condition",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 212,
+   "effect_reported": null,
+   "effect_value": 0.013,
+   "effect_type": "other",
+   "effect_units": "η2",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.101,
+   "p_reported": null,
+   "statistic": "F (1, 208) = 2.71",
+   "cluster_level": null,
+   "quote": "The main effect of ideation condition on feasibility of ideas generated was not significant, F (1, 208) = 2.71, η 2 = .013, p = .101.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_9_1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "This simple effect test is the sole explicit estimate provided for this subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Bonferroni-adjusted simple effects comparison",
+   "n_ref": null,
+   "mean_ref": 3.37,
+   "sd_ref": 0.59,
+   "n_treat": null,
+   "mean_treat": 3.51,
+   "sd_treat": 0.66,
+   "n_obs": 137,
+   "effect_reported": null,
+   "effect_value": 0.014,
+   "effect_type": "other",
+   "effect_units": "η2",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.176,
+   "p_reported": null,
+   "statistic": "F (1, 135) = 1.85",
+   "cluster_level": null,
+   "quote": "Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was no significant difference in levels of feasibility for those who received the AI assistance (M = 3.51, SD = .66) compared to those who worked independently (M = 3.37, SD = .59), F (1, 135) = 1.85, η 2 = .014; p = .176.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_10_1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "This simple effect test is the sole explicit estimate provided for this subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Bonferroni-adjusted simple effects comparison",
+   "n_ref": null,
+   "mean_ref": 3.54,
+   "sd_ref": 0.49,
+   "n_treat": null,
+   "mean_treat": 3.1,
+   "sd_treat": 0.7,
+   "n_obs": 75,
+   "effect_reported": null,
+   "effect_value": 0.12,
+   "effect_type": "other",
+   "effect_units": "η2",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.002,
+   "p_reported": null,
+   "statistic": "F (1, 73) = 9.94",
+   "cluster_level": null,
+   "quote": "In contrast, when participants anticipated an AI teammate, AI-assisted ideation resulted in significantly lower feasibility (M = 3.10, SD = .70) compared to independent ideation (M = 3.54, SD = .49), F (1, 73) = 9.94, η 2 = .120; p = .002, 95% CI [   .72,   .16].",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_11_1",
+   "estimand_id": "E11",
+   "role": "supporting",
+   "why_role": "Descriptive statistics presented alongside the formal hypothesis test.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Independent Mean, AI-Assisted Mean",
+    "row": "Quality – Fun",
+    "page": 9
+   },
+   "specification": "Raw means",
+   "n_ref": null,
+   "mean_ref": 3.18,
+   "sd_ref": 0.56,
+   "n_treat": null,
+   "mean_treat": 3.44,
+   "sd_treat": 0.73,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Quality – Fun | 3.18* | .56 | 3.44* | .73 | 3.45*** | .67 | 3.06*** | .56",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_11_2",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "The authors use this ANOVA main effect as the formal test of the hypothesis.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "ANOVA main effect of ideation condition",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 212,
+   "effect_reported": null,
+   "effect_value": 0.02,
+   "effect_type": "other",
+   "effect_units": "η2",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.041,
+   "p_reported": null,
+   "statistic": "F (1, 208) = 4.23",
+   "cluster_level": null,
+   "quote": "The main effect of ideation condition on overall fun and enjoyableness of ideas generated was significant, F (1, 208) = 4.23, η 2 = .020, p = .041, indicating that participants who received AI assistance generated ideas that are more fun than those worked independently.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_13_1",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "This simple effect test is the sole explicit estimate provided for this subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Bonferroni-adjusted simple effects comparison",
+   "n_ref": null,
+   "mean_ref": 3.23,
+   "sd_ref": 0.58,
+   "n_treat": null,
+   "mean_treat": 3.68,
+   "sd_treat": 0.69,
+   "n_obs": 137,
+   "effect_reported": null,
+   "effect_value": 0.113,
+   "effect_type": "other",
+   "effect_units": "η2",
+   "se": null,
+   "ci_low": 0.24,
+   "ci_high": 0.67,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "F (1, 135) = 17.25",
+   "cluster_level": null,
+   "quote": "Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was a significant difference in idea enjoyableness for AI-assisted ideation which led to substantially higher score (M = 3.68, SD = .69) compared to independent ideation (M = 3.23, SD = .58), F (1, 135) = 17.25, η 2 = .113; p < .001, 95% CI [.24, .67].",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_14_1",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "This simple effect test is the sole explicit estimate provided for this subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Bonferroni-adjusted simple effects comparison",
+   "n_ref": null,
+   "mean_ref": 3.1,
+   "sd_ref": 0.52,
+   "n_treat": null,
+   "mean_treat": 3.01,
+   "sd_treat": 0.59,
+   "n_obs": 75,
+   "effect_reported": null,
+   "effect_value": 0.007,
+   "effect_type": "other",
+   "effect_units": "η2",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.48,
+   "p_reported": null,
+   "statistic": "F (1, 73) = .50",
+   "cluster_level": null,
+   "quote": "However, when participants anticipated an AI teammate, there was no significant difference in levels of fun for those who received the AI assistance (M = 3.01, SD = .59) compared to those who worked independently (M = 3.10, SD = .52), F (1, 73) = .50, η 2 = .007; p = .48.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_15_1",
+   "estimand_id": "E15",
+   "role": "supporting",
+   "why_role": "Descriptive statistics presented alongside the formal hypothesis test.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Independent Mean, AI-Assisted Mean",
+    "row": "Flexibility",
+    "page": 9
+   },
+   "specification": "Raw means",
+   "n_ref": null,
+   "mean_ref": 6.66,
+   "sd_ref": 1.95,
+   "n_treat": null,
+   "mean_treat": 6.06,
+   "sd_treat": 2.22,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Flexibility | 6.66* | 1.95 | 6.06* | 2.22 | 6.29 | 2.17 | 6.48 | 2.00",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_15_2",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "The authors use this ANOVA main effect as the formal test of the hypothesis.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "ANOVA main effect of ideation condition",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 212,
+   "effect_reported": null,
+   "effect_value": 0.024,
+   "effect_type": "other",
+   "effect_units": "η2",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.026,
+   "p_reported": null,
+   "statistic": "F (1, 208) = 5.05",
+   "cluster_level": null,
+   "quote": "The main effect of ideation condition on the flexibility of ideas generated was significant, F (1, 208) = 5.05, η 2 = .024, p = .026, indicating that participants who generated ideas independently produced greater variability in idea categories compared to those who received AI assistance.",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_17_1",
+   "estimand_id": "E17",
+   "role": "supporting",
+   "why_role": "Descriptive statistics presented alongside the formal hypothesis test.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Independent Mean, AI-Assisted Mean",
+    "row": "Impression Management",
+    "page": 9
+   },
+   "specification": "Raw means",
+   "n_ref": null,
+   "mean_ref": 4.39,
+   "sd_ref": 1.26,
+   "n_treat": null,
+   "mean_treat": 4.3,
+   "sd_treat": 1.37,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Impression Management | 4.39 | 1.26 | 4.30 | 1.37 | 4.75*** | 1.09 | 3.61*** | 1.29",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_17_2",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "The authors use this ANOVA main effect as the formal test of the hypothesis.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "ANOVA main effect of ideation condition",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 212,
+   "effect_reported": null,
+   "effect_value": 0.002,
+   "effect_type": "other",
+   "effect_units": "η2",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.521,
+   "p_reported": null,
+   "statistic": "F (1, 208) = .413",
+   "cluster_level": null,
+   "quote": "The main effect of ideation condition on participants ’ impression management was not significant, F (1, 208) = .413, η 2 = .002, p = .521, nor was the interaction between the two factors, F (1, 208) = .662, η 2 = .003, p = .417.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1",
+    "E2"
+   ],
+   "estimates": [
+    "est_1_1",
+    "est_1_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The total number of unique ideas typed by partic ipants in the Word document was taken as quantity of ideas.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Independent ideation",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "not_applicable",
+      "sample_population": "undergraduate students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-assisted ideation",
+      "is_reference": false,
+      "ai_model": "Microsoft Co-pilot (Auto mode)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "not_applicable",
+      "sample_population": "undergraduate students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "estimands": [
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14"
+   ],
+   "estimates": [
+    "est_3_1",
+    "est_3_2",
+    "est_5_1",
+    "est_6_1",
+    "est_7_1",
+    "est_7_2",
+    "est_9_1",
+    "est_10_1",
+    "est_11_1",
+    "est_11_2",
+    "est_13_1",
+    "est_14_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Trained undergraduate coders, blind to condition, used a coding scheme to rate ideas.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Independent ideation",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "not_applicable",
+      "sample_population": "undergraduate students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-assisted ideation",
+      "is_reference": false,
+      "ai_model": "Microsoft Co-pilot (Auto mode)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "not_applicable",
+      "sample_population": "undergraduate students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "output_diversity",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O5"
+   ],
+   "estimands": [
+    "E15",
+    "E16"
+   ],
+   "estimates": [
+    "est_15_1",
+    "est_15_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Idea flexibility was assessed by counting the number of distinct idea categories produced by each participant, reflecting the diversity of their idea pool.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Independent ideation",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "not_applicable",
+      "sample_population": "undergraduate students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-assisted ideation",
+      "is_reference": false,
+      "ai_model": "Microsoft Co-pilot (Auto mode)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "not_applicable",
+      "sample_population": "undergraduate students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O6"
+   ],
+   "estimands": [
+    "E17",
+    "E18"
+   ],
+   "estimates": [
+    "est_17_1",
+    "est_17_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "After the completion of the brainstorming task, participants completed a post- study questionnaire that included a manipulation check of impression management and measurements regarding one's motivation to engage in the task.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Independent ideation",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "not_applicable",
+      "sample_population": "undergraduate students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-assisted ideation",
+      "is_reference": false,
+      "ai_model": "Microsoft Co-pilot (Auto mode)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "not_applicable",
+      "sample_population": "undergraduate students",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P42",
+    "page": 4,
+    "text": "Participation was voluntary, and students received one extra course credit for their participation. In addition, participants could receive a $20 gift card if they were in the top 25% of task performance. Study design Participants were asked to complete a 10-min context specific brainstorming task aimed at generating ideas to improve the university's Student Orientation, Advising, and Registration (SOAR) program. In the independent ideation condition, participants brainstormed alone. In the AI-assisted condition, participants used Microsoft Co-pilot (Auto mode), a university-licensed generative AI system, to support their idea gener ation. Microsoft Co-pilot was selected for two primary reasons.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P44",
+    "page": 5,
+    "text": "an individual account, which reduced shared-account use and mini mized the potential for cross-participant data contamination or AI self- learning effects that could arise from repeated interactions through a single account. Before beginning the task, participants received stan dardized instructions explaining that Co-Pilot should be treated as an assisting tool for asking specific questions or getting suggestions, rather than using AI-generated responses verbatim. Participants had to type out their ideas and could not use AI-generated responses verbatim. To manipulate the anticipated teammate, participants were informed about the nature of their future collaborator for a subsequent group brainstorming session.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P45",
+    "page": 5,
+    "text": "They were told that their future teammate would be either a human partner or an AI teammate. This design allows the study to further explore how anticipating collaboration with a human versus an AI partner influences individuals' initial stage of idea gener ation performance. Participants who anticipated a human teammate were paired randomly according to the sign-up schedule. When two participants arrived for the same session, they were paired with each other, and the presence of one another human served as a cue for their future teammate. Participants who arrived alone were assigned to the condition anticipating an AI teammate.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P46",
+    "page": 5,
+    "text": "Paired participants were strangers and did not know each other prior to the study. After the completion of the brainstorming task, participants completed a post- study questionnaire that included a manipulation check of impression management and measurements regarding one's motivation to engage in the task. Procedure Upon arrival, participants completed an informed consent form. The researcher provided an overview of the study's purpose and procedure and informed participants about the nature of their anticipated partner for the potential subsequent group brainstorming session. No deception was used. After obtaining informed consent, participants watched a brief 2-min video demonstrating traditional group brainstorming techniques developed by IDEO.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P47",
+    "page": 5,
+    "text": "The researcher then emphasized the four core rules of brainstorming, which are deferring judgment, encouraging wild ideas, needing the quantity of ideas, and building on each other's ideas ( Osborn, 1953 ), and provided a printed copy for reference throughout the session. A pilot test using an 8-min individual ideation session on the same task revealed that the duration was insufficient, particularly in the AI-assisted condition, as participants needed additional time to type and wait for the responses. Hence, the individual idea generation phase was extended to 10 min in the experiment.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P48",
+    "page": 5,
+    "text": "After the video, participants were then presented with the main brainstorming task: “ Student Orientation, Advising, and Registration (SOAR) is a specific program designed to transition incoming students as a new “ Badger\". You are a member of SOAR planning team! Recently, however, SOAR has received several complaints from students that SOAR is not fun, so your job is to improve or redesign this program to make it more engaging and helpful for future students. The goal is to ensure that the future Badgers have a smooth and enjoyable transition into their university life. ” Participants in the AI-assisted condition were instructed to use Microsoft Co-Pilot as an assisting tool by asking “ what ” and “ how ” questions to generate ideas.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "knowledge_education",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 123
+   },
+   {
+    "chunk": "P49",
+    "page": 5,
+    "text": "Each participant logged into their university-licensed Co-Pilot account, and researchers provided step-by- step instructions. The research team assured participants that all in teractions would remain confidential and that AI chat histories would be deleted immediately after data collection to ensure privacy. Measures Quantity of ideas. The total number of unique ideas typed by partic ipants in the Word document was taken as quantity of ideas. Quality of ideas. Trained undergraduate coders, blind to condition, used a coding scheme to rate ideas. Ideas were assessed on three di mensions: 1). originality, representing the novelty and uniqueness of the idea; 2). feasibility, referring to the ease of implementation of the idea; 3). fun, representing the perceived enjoyability of the idea.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 118
+   },
+   {
+    "chunk": "P52",
+    "page": 5,
+    "text": "Idea flexibility was assessed by counting the number of distinct idea categories produced by each participant, reflecting the diversity of their idea pool. The categorization scheme was developed collaboratively through an in-depth discussion involving the research team and trained coders. The team first generated preliminary notes on recurring idea types, then through discussion, refined these observations into a comprehensive set of thirteen mutually exclusive categories that captured the full range of responses without imposing overly narrow distinctions. For example, although activities such as going on a picnic, playing bingo, participating in icebreaker games, or hosting a flea market represent different specific suggestions, they were all classified under the broader category of social activities.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 113
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": true,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "head",
+  "page": 1,
+  "lines": [
+   19,
+   35
+  ],
+  "text": " Creativity is a fundamental human capacity, and while generative artificial intelligence (GenAI) is increasingly  used to support creative work, the extent to which it can improve human creativity remains unclear. Innovation  begins with the generation of creative ideas, and hybrid brainstorming (individual followed by team brain storming) remains one of the most widely adopted technique for fostering creative ideas. Understanding how  GenAI shapes individual idea generation is increasingly important, particularly when individuals anticipate  future collaboration with either a human or an AI teammate. This study examines how incorporating GenAI as an  assisting tool during individual brainstorming influences idea quantity, quality, and flexibility, and whether  these effects vary by anticipated collaboration partner. In a laboratory experiment ( N = 212), participants  brainstormed either independently or with AI assistance while anticipating a subsequent collaboration with a  human or an AI teammate. Results showed that individuals brainstorming independently generated a greater  number and flexibility of ideas, whereas those who used AI assistance produced ideas of higher quality. Among  AI-assisted participants, those anticipating a human teammate generated ideas that were more original and  enjoyable than those anticipating an AI collaborator. These findings indicate that GenAI can enhance idea quality  during individual brainstorming, but its benefits are shaped by social-motivational factors. Integrating GenAI  into creative processes may be most effective when AI complements, rather than substitutes for, active human  collaboration and engagement."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Creativity is a fundamental human capacity, and while generative artificial intelligence (GenAI) is increasingly used to support creative work, the extent to which it can improve human creativity remains unclear.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "Innovation begins with the generation of creative ideas, and hybrid brainstorming (individual followed by team brain storming) remains one of the most widely adopted technique for fostering creative ideas.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Understanding how GenAI shapes individual idea generation is increasingly important, particularly when individuals anticipate future collaboration with either a human or an AI teammate.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "This study examines how incorporating GenAI as an assisting tool during individual brainstorming influences idea quantity, quality, and flexibility, and whether these effects vary by anticipated collaboration partner.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "In a laboratory experiment ( N = 212), participants brainstormed either independently or with AI assistance while anticipating a subsequent collaboration with a human or an AI teammate.",
+   "kind": "method",
+   "numbers": [
+    "212"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Results showed that individuals brainstorming independently generated a greater number and flexibility of ideas, whereas those who used AI assistance produced ideas of higher quality.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_1_1",
+    "est_3_1",
+    "est_11_1",
+    "est_15_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Among AI-assisted participants, those anticipating a human teammate generated ideas that were more original and enjoyable than those anticipating an AI collaborator.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_5_1",
+    "est_6_1",
+    "est_13_1",
+    "est_14_1"
+   ],
+   "coverage": "partial",
+   "why": "The claim rests on a comparison between subgroups within the AI-assisted arm, which the record does not estimate as such, although it provides the means for these subgroups in their respective comparisons against the independent arm.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "These findings indicate that GenAI can enhance idea quality during individual brainstorming, but its benefits are shaped by social-motivational factors.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Integrating GenAI into creative processes may be most effective when AI complements, rather than substitutes for, active human collaboration and engagement.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A6",
+   "statement": "Individuals brainstorming independently generated a greater number of ideas compared to those who used AI assistance.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I94"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D14",
+    "D15",
+    "D17",
+    "D63"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I94",
+     "page": 3,
+     "text": "Individuals who received AI assistance will produce ideas of higher quantity and quality, but lower flexibility than in dividuals working alone."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "Specifically, we examined whether individuals who receive AI assistance would generate ideas of higher quantity, quality, but lower flexibility than those work ing independently, and whether individuals anticipating an AI team mate would produce ideas of lower quantity, quality, and flexibility than those anticipating a human teammate."
+    },
+    {
+     "id": "D14",
+     "page": 7,
+     "text": "Contrary to our hypothesis 1 , participants brainstorming indepen dently generated a significantly higher number of ideas."
+    },
+    {
+     "id": "D15",
+     "page": 7,
+     "text": "This finding on quantity of ideas suggests that even though AI may help individuals elaborate and polish ideas, the guidance it provides can constrain divergent thinking within a given timeframe by narrowing attention toward algorithmically suggested directions and fixating on a particular idea."
+    },
+    {
+     "id": "D17",
+     "page": 7,
+     "text": "While AI assistance appears to help participants generate ideas that are more original or enjoyable, independent brainstorming appears to better support the production of larger number of ideas and a wider range of idea cate gories."
+    },
+    {
+     "id": "D63",
+     "page": 8,
+     "text": "Conclusion In conclusion, this study demonstrates that incorporating AI during individual ideation stage can enhance the originality and enjoyableness of ideas but may simultaneously constrain flexibility and quantity."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A6",
+   "statement": "Individuals brainstorming independently generated greater flexibility of ideas compared to those who used AI assistance.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I94"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D5",
+    "D7",
+    "D11",
+    "D17",
+    "D63"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I94",
+     "page": 3,
+     "text": "Individuals who received AI assistance will produce ideas of higher quantity and quality, but lower flexibility than in dividuals working alone."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "Specifically, we examined whether individuals who receive AI assistance would generate ideas of higher quantity, quality, but lower flexibility than those work ing independently, and whether individuals anticipating an AI team mate would produce ideas of lower quantity, quality, and flexibility than those anticipating a human teammate."
+    },
+    {
+     "id": "D5",
+     "page": 7,
+     "text": "Participants who received AI assistance produced ideas that were significantly more original and enjoyable than those who worked independently, yet their ideas exhibited lower flexibility (in support of pre-registered Hypothesis 1 )."
+    },
+    {
+     "id": "D7",
+     "page": 7,
+     "text": "The fact that participants generated more flexibility or the categories of ideas when brainstorming independently than when using GenAI can be explained through the lens of the “ jagged frontier ” of AI performance."
+    },
+    {
+     "id": "D11",
+     "page": 7,
+     "text": "In contrast, independent ideation may have allowed participants to engage in less constrained associative thinking, resulting in greater flexibility across ideas."
+    },
+    {
+     "id": "D17",
+     "page": 7,
+     "text": "While AI assistance appears to help participants generate ideas that are more original or enjoyable, independent brainstorming appears to better support the production of larger number of ideas and a wider range of idea cate gories."
+    },
+    {
+     "id": "D63",
+     "page": 8,
+     "text": "Conclusion In conclusion, this study demonstrates that incorporating AI during individual ideation stage can enhance the originality and enjoyableness of ideas but may simultaneously constrain flexibility and quantity."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A6",
+   "statement": "Individuals who used AI assistance produced ideas of higher quality compared to those brainstorming independently.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I94"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D5",
+    "D17",
+    "D38",
+    "D63"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I94",
+     "page": 3,
+     "text": "Individuals who received AI assistance will produce ideas of higher quantity and quality, but lower flexibility than in dividuals working alone."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "Specifically, we examined whether individuals who receive AI assistance would generate ideas of higher quantity, quality, but lower flexibility than those work ing independently, and whether individuals anticipating an AI team mate would produce ideas of lower quantity, quality, and flexibility than those anticipating a human teammate."
+    },
+    {
+     "id": "D5",
+     "page": 7,
+     "text": "Participants who received AI assistance produced ideas that were significantly more original and enjoyable than those who worked independently, yet their ideas exhibited lower flexibility (in support of pre-registered Hypothesis 1 )."
+    },
+    {
+     "id": "D17",
+     "page": 7,
+     "text": "While AI assistance appears to help participants generate ideas that are more original or enjoyable, independent brainstorming appears to better support the production of larger number of ideas and a wider range of idea cate gories."
+    },
+    {
+     "id": "D38",
+     "page": 8,
+     "text": "Consistent with this interpretation, simple effect analyses showed that when participants anticipated a human teammate, AI- assisted ideation led to higher levels of originality and enjoyment compared to independent ideation."
+    },
+    {
+     "id": "D63",
+     "page": 8,
+     "text": "Conclusion In conclusion, this study demonstrates that incorporating AI during individual ideation stage can enhance the originality and enjoyableness of ideas but may simultaneously constrain flexibility and quantity."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1"
+   ]
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A7",
+   "statement": "Among AI-assisted participants, those anticipating a human teammate generated ideas that were more original and enjoyable than those anticipating an AI collaborator.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "AI-assisted participants anticipating a human teammate vs those anticipating an AI collaborator",
+   "intro_ids": [
+    "I113",
+    "I128"
+   ],
+   "conclusion_ids": [
+    "D24",
+    "D30",
+    "D34"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I113",
+     "page": 4,
+     "text": "Individuals anticipating a human teammate will pro duce ideas of higher quantity, quality, and flexibility compared to those anticipating an AI teammate."
+    },
+    {
+     "id": "I128",
+     "page": 4,
+     "text": "Idea quantity and quality will be highest when in dividuals receive AI assistance and anticipate a human teammate (AI- HHT), followed by no-AI assistance and anticipate a human teammate (HHT), followed by no-AI assistance with an anticipated AI teammate (HAT), and lowest when individuals receive AI assistance with an anticipated AI teammate (AI-HAT)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D24",
+     "page": 7,
+     "text": "As expected, anticipating a human teammate led participants to generate ideas that were signifi cantly more original and more enjoyable (in support of Hypothesis 2 )."
+    },
+    {
+     "id": "D30",
+     "page": 7,
+     "text": "Anticipating a human teammate appears to selectively enhance specific dimensions of crea tivity that are especially socially evaluative, such as originality and enjoyment, without broadly increasing effort to generate more ideas or expanding idea diversity."
+    },
+    {
+     "id": "D34",
+     "page": 7,
+     "text": "Participants who received AI assistance and anticipated working with a human partner produced ideas that were highest in originality and enjoyment compared to all other conditions."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D28",
+   "statement": "Our manipulation checks confirmed that participants had higher impression management concerns when they anticipated interacting with a human in the group brainstorming phase of the experiment.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D40"
+   ],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D40",
+     "page": 8,
+     "text": "As expected, participants who anticipated collaborating with a human partner re ported significantly higher impression management compared to those anticipating an AI teammate."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D40",
+   "statement": "As expected, participants who anticipated collaborating with a human partner reported significantly higher impression management compared to those anticipating an AI teammate.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D28"
+   ],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D28",
+     "page": 7,
+     "text": "Our manipulation checks confirmed that participants had higher impression management concerns when they anticipated inter acting with a human in the group brainstorming phase of the experi ment."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 7,
+   "text": "Discussion This study investigated how incorporating AI during individual ideation influences creativity and how these effects depend on the social context of different types of anticipated teammate."
+  },
+  {
+   "id": "D2",
+   "page": 7,
+   "text": "Specifically, we examined whether individuals who receive AI assistance would generate ideas of higher quantity, quality, but lower flexibility than those work ing independently, and whether individuals anticipating an AI team mate would produce ideas of lower quantity, quality, and flexibility than those anticipating a human teammate."
+  },
+  {
+   "id": "D3",
+   "page": 7,
+   "text": "Lastly, we tested the potential interaction effects between ideation condition and anticipated teammate."
+  },
+  {
+   "id": "D4",
+   "page": 7,
+   "text": "Influence of AI assistance Regarding the effects of receiving AI assistance during individual ideation, the results partially supported our hypothesis."
+  },
+  {
+   "id": "D5",
+   "page": 7,
+   "text": "Participants who received AI assistance produced ideas that were significantly more original and enjoyable than those who worked independently, yet their ideas exhibited lower flexibility (in support of pre-registered Hypothesis 1 )."
+  },
+  {
+   "id": "D6",
+   "page": 7,
+   "text": "This pattern aligns with prior works demonstrating AI's capacity to enhance cognitive stimulation and deepen individuals' exploration within a particular conceptual space, thereby improving the richness and refinement of ideas (see Dell ’ Acqua et al., 2023 ; Doshi & Hauser, 2024 )."
+  },
+  {
+   "id": "D7",
+   "page": 7,
+   "text": "The fact that participants generated more flexibility or the categories of ideas when brainstorming independently than when using GenAI can be explained through the lens of the “ jagged frontier ” of AI performance."
+  },
+  {
+   "id": "D8",
+   "page": 7,
+   "text": "The “ jagged frontiers ” metaphor characterizes the uneven landscape of AI capabilities across different tasks, suggesting that GenAI will perform better than humans if the tasks are within their learned patterns, but when tasks lie outside its programmed capacity, humans perform better without use of GenAI ( Dell ’ Acqua et al., 2023 ; Martines, 2023 )."
+  },
+  {
+   "id": "D9",
+   "page": 7,
+   "text": "Idea flexibility, which reflects one's ability to expand beyond the previous conceptual node or shifting to a different perspective, is precisely the type of outcome that lies outside of the frontier."
+  },
+  {
+   "id": "D10",
+   "page": 7,
+   "text": "When participants received assistance from GenAI, it has the tendency to draw results from the same conceptual domain, leading to an increased chance of anchored thinking and reducing the overall idea diversity."
+  },
+  {
+   "id": "D11",
+   "page": 7,
+   "text": "In contrast, independent ideation may have allowed participants to engage in less constrained associative thinking, resulting in greater flexibility across ideas."
+  },
+  {
+   "id": "D12",
+   "page": 7,
+   "text": "Our finding is aligned with previous findings that when making complex decisions or engaging in more nuances thinking that require the integration of diverse information and exploratory recombination, using GenAI often underperforms or even makes simple mistakes compared to working alone ( Dell ’ Acqua et al., 2023 ; Martines, 2023 )."
+  },
+  {
+   "id": "D13",
+   "page": 7,
+   "text": "This study provides evidence that humans have a cognitive advantage in brain storming when it comes to idea diversity, highlighting a potential lim itation of GenAI in supporting creative ideation."
+  },
+  {
+   "id": "D14",
+   "page": 7,
+   "text": "Contrary to our hypothesis 1 , participants brainstorming indepen dently generated a significantly higher number of ideas."
+  },
+  {
+   "id": "D15",
+   "page": 7,
+   "text": "This finding on quantity of ideas suggests that even though AI may help individuals elaborate and polish ideas, the guidance it provides can constrain divergent thinking within a given timeframe by narrowing attention toward algorithmically suggested directions and fixating on a particular idea."
+  },
+  {
+   "id": "D16",
+   "page": 7,
+   "text": "Taken together, these findings suggest a meaningful trade-off be tween breadth and depth in the ideation process."
+  },
+  {
+   "id": "D17",
+   "page": 7,
+   "text": "While AI assistance appears to help participants generate ideas that are more original or enjoyable, independent brainstorming appears to better support the production of larger number of ideas and a wider range of idea cate gories."
+  },
+  {
+   "id": "D18",
+   "page": 7,
+   "text": "Possibly, AI initially presented the participant with a few ideas, and in line with the Collective Effort Model, this may have provided a low norm of idea generation which participants followed ( Ahn et al., 2023 ; Brown, Collions & Schmidt, 1998)."
+  },
+  {
+   "id": "D19",
+   "page": 7,
+   "text": "This may have anchored participants ’ thinking within a narrower conceptual space and reduced their motivation to engage in broader divergent exploration."
+  },
+  {
+   "id": "D20",
+   "page": 7,
+   "text": "In addition, there may have been process loss involved in working with AI, as participants had to spend time reading, interpreting, and evaluating AI-generated suggestions rather than generating ideas continuously on their own."
+  },
+  {
+   "id": "D21",
+   "page": 7,
+   "text": "In creative tasks where free exploration is essential, this form of refinement may function as a cognitive constraint, limiting both the number and categories of ideas individuals are able to generate."
+  },
+  {
+   "id": "D22",
+   "page": 7,
+   "text": "This also suggests a potential three-stage model of brain storming that may be ideal: individuals first generate ideas indepen dently, then expand or refine them with AI assistance, before engaging in collaborative discussion with human teammate."
+  },
+  {
+   "id": "D23",
+   "page": 7,
+   "text": "Influence of anticipated teammate Additionally, our results partially supported the predictions regarding anticipated teammate type."
+  },
+  {
+   "id": "D24",
+   "page": 7,
+   "text": "As expected, anticipating a human teammate led participants to generate ideas that were signifi cantly more original and more enjoyable (in support of Hypothesis 2 )."
+  },
+  {
+   "id": "D25",
+   "page": 7,
+   "text": "However, idea quantity, feasibility, and flexibility did not differ across teammate conditions."
+  },
+  {
+   "id": "D26",
+   "page": 7,
+   "text": "The selective reduction in perceived novelty and enjoyableness of ideas when participants anticipated an AI rather than a human teammate may reflect social loafing, arising from the two factors of reduced social presence with its lower impression management con cerns and the perception that GenAI could serve as a sufficiently competent partner, in support of the Collective Effort Model ( Karau & Williams, 2001 ; Madhavan & Wiegmann, 2007 ; Prahl & van Swol, 2021 )."
+  },
+  {
+   "id": "D27",
+   "page": 7,
+   "text": "In contrast, knowing they would later share their ideas with a human partner likely increased participants ’ social awareness and motivated them to refine their ideas in ways that would create a favorable impression."
+  },
+  {
+   "id": "D28",
+   "page": 7,
+   "text": "Our manipulation checks confirmed that participants had higher impression management concerns when they anticipated inter acting with a human in the group brainstorming phase of the experi ment."
+  },
+  {
+   "id": "D29",
+   "page": 7,
+   "text": "Prior research shows that individuals tend to bring up their best ideas early in group settings because people seek to present themselves positively to teammates ( Ahn et al., 2023 )."
+  },
+  {
+   "id": "D30",
+   "page": 7,
+   "text": "Anticipating a human teammate appears to selectively enhance specific dimensions of crea tivity that are especially socially evaluative, such as originality and enjoyment, without broadly increasing effort to generate more ideas or expanding idea diversity."
+  },
+  {
+   "id": "D31",
+   "page": 7,
+   "text": "Possibly, participants did not anticipate as much social approbation from introducing feasible ideas."
+  },
+  {
+   "id": "D32",
+   "page": 7,
+   "text": "Participants may not be striving to present their human partner with a lot of ideas or diverse category of ideas, but rather more original and fun ideas than if their partner was AI."
+  },
+  {
+   "id": "D33",
+   "page": 7,
+   "text": "Interaction effects of AI assistance and anticipated teammate Most importantly, we observed a significant interaction between ideation condition and anticipated teammate."
+  },
+  {
+   "id": "D34",
+   "page": 7,
+   "text": "Participants who received AI assistance and anticipated working with a human partner produced ideas that were highest in originality and enjoyment compared to all other conditions."
+  },
+  {
+   "id": "D35",
+   "page": 7,
+   "text": "Together, these patterns highlight the powerful role of social motivational cues of anticipating a human collaborator, I.  Dai and L.M. van Swol Computers in Human Behavior: Artiϧcial Humans 8 (2026) 100302 7"
+  },
+  {
+   "id": "D36",
+   "page": 8,
+   "text": "prompting individuals to produce more original and enjoyable ideas they expect to share and discuss."
+  },
+  {
+   "id": "D37",
+   "page": 8,
+   "text": "At the same time, AI assistance en hances idea quality such as novelty and enjoyableness, but these benefits are most salient when individuals remain socially engaged and have higher impression management concerns due to an upcoming human partner."
+  },
+  {
+   "id": "D38",
+   "page": 8,
+   "text": "Consistent with this interpretation, simple effect analyses showed that when participants anticipated a human teammate, AI- assisted ideation led to higher levels of originality and enjoyment compared to independent ideation."
+  },
+  {
+   "id": "D39",
+   "page": 8,
+   "text": "To further understand the role of social-motivational factor, we examined participants’ impression management concerns."
+  },
+  {
+   "id": "D40",
+   "page": 8,
+   "text": "As expected, participants who anticipated collaborating with a human partner re ported significantly higher impression management compared to those anticipating an AI teammate."
+  },
+  {
+   "id": "D41",
+   "page": 8,
+   "text": "This pattern aligns with the Collective Effort Model, which posits that individuals exert greater effort when their individual contributions are identifiable and subject to observation or evaluation by others ( Karau & Williams, 2001 )."
+  },
+  {
+   "id": "D42",
+   "page": 8,
+   "text": "In other words, anticipating a human partner may have heightened concerns about self-presentation and evaluation, thereby increasing motivation during idea generation."
+  },
+  {
+   "id": "D43",
+   "page": 8,
+   "text": "Theoretical contributions and ethical concerns Overall, this study contributes to the human-AI collaboration by moving beyond the question of whether GenAI improves creative out comes; instead, it examines when and under what social-motivational conditions its benefit emerge."
+  },
+  {
+   "id": "D44",
+   "page": 8,
+   "text": "In particular, the theoretical gap addressed in the study is how GenAI shapes idea generation before collaboration begins, particularly when cognitive support from AI and social-motivational expectations about a future teammate operate at the same time."
+  },
+  {
+   "id": "D45",
+   "page": 8,
+   "text": "This study shows that the effects of GenAI are not uniform across creativity dimensions and are socially contingent."
+  },
+  {
+   "id": "D46",
+   "page": 8,
+   "text": "Our findings suggest that GenAI is most creatively beneficial when embedded within workflows that preserve human to human collaboration, rather than replacing it."
+  },
+  {
+   "id": "D47",
+   "page": 8,
+   "text": "The results highlight that GenAI may not fully motivate or expand creative thinking on its own; instead, its advantages are ampli fied only when paired with the social presence, accountability, and evaluative expectations associated with human teammates."
+  },
+  {
+   "id": "D48",
+   "page": 8,
+   "text": "Additionally, these findings also speak to emerging ethical concerns surrounding AI-assisted work."
+  },
+  {
+   "id": "D49",
+   "page": 8,
+   "text": "Scholars have argued that although automation in creative workflows has become a powerful tool to enhance efficiency and boost productivity, the question of who owns the rights to these creations remains complex ( Agboola, 2024 )."
+  },
+  {
+   "id": "D50",
+   "page": 8,
+   "text": "Moreover, machine learning systems, despite growing sophistication, remain con strained by issues such as bias, fairness, environmental sustainability, explainability, and the limits of data-driven pattern recognition partic ularly when tasks require nuanced, context-specific judgment rather than output alone ( Barbierato et al., 2025 )."
+  },
+  {
+   "id": "D51",
+   "page": 8,
+   "text": "From these perspectives, the present study highlights that GenAI is less effective in supporting forms of creativity that require broad divergent exploration and contextual knowledge."
+  },
+  {
+   "id": "D52",
+   "page": 8,
+   "text": "In other words, AI may assist the generation of more pol ished ideas, but that does not necessarily mean it can fully reproduce the more flexible and situationally grounded aspects of human creativity."
+  },
+  {
+   "id": "D53",
+   "page": 8,
+   "text": "For organizations, this implies that integrating AI into team pro cesses should be done in ways that complement rather than substitute the social dynamics that drive creative engagement."
+  },
+  {
+   "id": "D54",
+   "page": 8,
+   "text": "Designing AI- supported brainstorming sessions that maintain strong human collabo ration cues may have more innovative and socially meaningful outcomes."
+  },
+  {
+   "id": "D55",
+   "page": 8,
+   "text": "Limitations and future research However, there are several limitations that should be considered for the future research."
+  },
+  {
+   "id": "D56",
+   "page": 8,
+   "text": "First, although our theoretical framework drew on mechanisms such as social loafing and cognitive stimulation, we did not include direct measures of these constructs."
+  },
+  {
+   "id": "D57",
+   "page": 8,
+   "text": "As a result, our ability to empirically test their relative contribution is limited, so future research should incorporate validated measures to capture those more precisely."
+  },
+  {
+   "id": "D58",
+   "page": 8,
+   "text": "Second, future research would benefit from longitudinal approaches that examine how repeated or sustained use of GenAI influences in dividuals’ ability to engage in creative tasks over time."
+  },
+  {
+   "id": "D59",
+   "page": 8,
+   "text": "Additionally, the use of a student sample may limit the generalizability of the findings."
+  },
+  {
+   "id": "D60",
+   "page": 8,
+   "text": "Although participants were drawn from diverse academic backgrounds and engaged in a context-specific task designed to mimic real-world creative settings, their experiences may differ from those of in dividuals in organizational settings."
+  },
+  {
+   "id": "D61",
+   "page": 8,
+   "text": "In particular, workplace environ ment often involves more complex tasks, higher stakes, and stronger social-motivational pressure."
+  },
+  {
+   "id": "D62",
+   "page": 8,
+   "text": "Therefore, future studies should examine similar processes in applied settings, such as organizational or profes sional contexts, to better understand how GenAI shapes creativity when social-motivational concerns are more salient and consequential."
+  },
+  {
+   "id": "D63",
+   "page": 8,
+   "text": "Conclusion In conclusion, this study demonstrates that incorporating AI during individual ideation stage can enhance the originality and enjoyableness of ideas but may simultaneously constrain flexibility and quantity."
+  },
+  {
+   "id": "D64",
+   "page": 8,
+   "text": "As innovation still remains to be a fundamental human trait, our results note the advantage that humans have in exploring more categories of ideas, that could be especially important towards making creative con nections across categories and moving beyond the frontier of what is known."
+  },
+  {
+   "id": "D65",
+   "page": 8,
+   "text": "The findings further suggest that integrating AI tools into team processes may enhance innovation only when individuals will be actively engaged with human collaborators rather than only relying on AI."
+  },
+  {
+   "id": "D66",
+   "page": 8,
+   "text": "In essence, these results highlight that creativity in human-AI con texts is not only about how people use technology but also about how they situate it within social expectations."
+  },
+  {
+   "id": "D67",
+   "page": 8,
+   "text": "At a broader societal level, the findings demonstrate that AI integration should not replace human collaboration but rather complement it."
+  },
+  {
+   "id": "D68",
+   "page": 8,
+   "text": "CRediT authorship contribution statement Ika Dai: Writing – review & editing, Writing – original draft, Visu alization, Validation, Software, Methodology, Investigation, Funding acquisition, Formal analysis, Data curation, Conceptualization."
+  },
+  {
+   "id": "D69",
+   "page": 8,
+   "text": "Lyn M. van Swol: Writing – review & editing, Validation, Supervision, Re sources, Project administration, Methodology, Conceptualization."
+  }
+ ],
+ "uncovered_units": [
+  "U4"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "C1/D14",
+   "number": "1",
+   "unit_id": "U1",
+   "from": "D14",
+   "statement": "Contrary to our hypothesis 1 , participants brainstorming indepen dently generated a significantly higher number of ideas."
+  },
+  {
+   "claim_id": "C2/D5",
+   "number": "1",
+   "unit_id": "U3",
+   "from": "D5",
+   "statement": "Participants who received AI assistance produced ideas that were significantly more original and enjoyable than those who worked independently, yet their ideas exhibited lower flexibility (in support of pre-registered Hypothesis 1 )."
+  },
+  {
+   "claim_id": "C3/D5",
+   "number": "1",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Participants who received AI assistance produced ideas that were significantly more original and enjoyable than those who worked independently, yet their ideas exhibited lower flexibility (in support of pre-registered Hypothesis 1 )."
+  },
+  {
+   "claim_id": "C4/D24",
+   "number": "2",
+   "unit_id": "U2",
+   "from": "D24",
+   "statement": "As expected, anticipating a human teammate led participants to generate ideas that were signifi cantly more original and more enjoyable (in support of Hypothesis 2 )."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1/D14",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number designates a hypothesis, not a derived or measured quantity.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D5",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number designates a hypothesis, not a derived or measured quantity.",
+   "unit_id": "U3",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C3/D5",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number designates a hypothesis, not a derived or measured quantity.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4/D24",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number designates a hypothesis, not a derived or measured quantity.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_1_2"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C3",
+    "C4"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_3_2",
+    "est_5_1",
+    "est_6_1",
+    "est_7_2",
+    "est_9_1",
+    "est_10_1",
+    "est_11_2",
+    "est_13_1",
+    "est_14_1"
+   ],
+   "chain": null,
+   "note": ""
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "C2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_15_2"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "d1",
+    "d2"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_17_2"
+   ],
+   "chain": null,
+   "note": "",
+   "aggregate": [
+    "O6: Impression management — Self-reported pre-interaction concerns on five items, averaged."
+   ]
+  }
+ ]
+}

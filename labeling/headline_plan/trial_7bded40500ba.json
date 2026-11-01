@@ -1,0 +1,3411 @@
+{
+ "record_id": "7bded40500ba",
+ "title": "Longitudinal effects of ambient AI scribe use on documentation burden and financial productivity in primary care: A quasi-experimental study",
+ "at": "2026-11-01 18:13",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 68986,
+  "output_tokens": 3760,
+  "thinking_tokens": 13869
+ },
+ "cost": 0.34952,
+ "tasks": [
+  {
+   "quote": "Primary care provider (PCP) encounters of clinicians provisioned AI scribe access, occurring between January 5, 2024, and October 31, 2025, were included.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Patient encounter documentation",
+   "description": "Primary care clinicians documenting patient encounters in outpatient clinics during a 48-week period.",
+   "sample": "220 clinicians (attending physicians and advanced practice providers)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation)",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-period",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Standard electronic health record documentation without AI scribe access.",
+   "sample": "Primary care clinicians in the 24 weeks prior to AI scribe implementation.",
+   "n": 138252,
+   "n_quote": "Pre (N=138252)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs)) were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Post-period",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Provisioned access to an ambient AI scribe (Abridge Inc) integrated within the Epic EHR.",
+   "sample": "Primary care clinicians in the 24 weeks post AI scribe implementation.",
+   "n": 176593,
+   "n_quote": "Post (N=176593)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "table_cells"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Note writing time was measured as an estimate of the active actions performed on the note including keystrokes, mouse clicks, and mouse movements",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "Note writing time",
+   "unit": "mins",
+   "direction": "down",
+   "how_measured": "Measured as an estimate of the active actions performed on the note including keystrokes, mouse clicks, and mouse movements with pre-determined timeouts.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "“pajama time” (i.e., time spent on note writing from 530PM to 7AM)",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Pajama time",
+   "unit": "mins",
+   "direction": "down",
+   "how_measured": "Time spent on note writing from 530PM to 7AM.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "time outside of scheduled hours (i.e., note writing time outside of scheduled clinic hours, but during a normal workday, 730AM to 5PM)",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Time Outside of Scheduled Hours",
+   "unit": "mins",
+   "direction": "down",
+   "how_measured": "Note writing time outside of scheduled clinic hours, but during a normal workday, 730AM to 5PM.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "note length was number of characters associated with the finalized note",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Note length",
+   "unit": "characters",
+   "direction": "neutral",
+   "how_measured": "Number of characters associated with the finalized note.",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "notes signed within the first 24h after the scheduled encounter",
+   "page": 4,
+   "outcome_id": "O5",
+   "measure": "Note closed <24h",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "Notes signed within the first 24h after the scheduled encounter.",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "total work RVUs associated with an encounter as reported in the final billing data",
+   "page": 4,
+   "outcome_id": "O6",
+   "measure": "Total work Relative Value Units",
+   "unit": "wRVU",
+   "direction": "up",
+   "how_measured": "Total work RVUs associated with an encounter as reported in the final billing data.",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "At day zero, compared to the pre-period, there was evidence of an immediate 7% decrease on average in note writing time",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note writing time for the full sample at day 0.",
+   "check": "page"
+  },
+  {
+   "quote": "which continued decrease to 15% below expected time varying trends prior to the AI scribe introduction... by day 150.",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note writing time for the full sample at day 150.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Compared to the pre-period, there was no evidence of a change in pajama time at day zero",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on pajama time for the full sample at day 0.",
+   "check": "page"
+  },
+  {
+   "quote": "however, at day 150 we found evidence of a 18% decrease in pajama time",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on pajama time for the full sample at day 150.",
+   "check": "page"
+  },
+  {
+   "quote": "There was no evidence of a change in TOSH at day zero",
+   "page": 6,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on Time Outside of Scheduled Hours for the full sample at day 0.",
+   "check": "page"
+  },
+  {
+   "quote": "however, at day 150 we found evidence of a 13% decrease in TOSH",
+   "page": 6,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on Time Outside of Scheduled Hours for the full sample at day 150.",
+   "check": "page"
+  },
+  {
+   "quote": "There was evidence of increase in note length by 5%... at day zero;",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note length for the full sample at day 0.",
+   "check": "fragments"
+  },
+  {
+   "quote": "with no evidence of note length differences compared to the pre-period by day 150",
+   "page": 6,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note length for the full sample at day 150.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, at day zero, note closures within 24h were 31% higher",
+   "page": 6,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note closed <24h for the full sample at day 0.",
+   "check": "page"
+  },
+  {
+   "quote": "By day 150, there was no evidence of differences in note closures within 24h compared to the pre-period",
+   "page": 6,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note closed <24h for the full sample at day 150.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on wRVU for the full sample at day 0.",
+   "check": "page"
+  },
+  {
+   "quote": "Finally, there was evidence of a 2% increase total wRVU at day 150",
+   "page": 6,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on wRVU for the full sample at day 150.",
+   "check": "page"
+  },
+  {
+   "quote": "For example, there were no gains in wRVUs for APPs across the post-period.",
+   "page": 7,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "APPs",
+   "horizon": "across the post-period",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In clinical note writing, the post-period versus the pre-period on wRVU for APPs across the post-period.",
+   "check": "page"
+  },
+  {
+   "quote": "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150.",
+   "page": 7,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "physicians",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In clinical note writing, the post-period versus the pre-period on wRVU for physicians at day 150.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time... average TOSH... and pajama time... were marginally lower, compared to the pre-period.",
+   "page": 5,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "overall",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note writing time for the full sample overall.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time... average TOSH... and pajama time... were marginally lower, compared to the pre-period.",
+   "page": 5,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "overall",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on pajama time for the full sample overall.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time... average TOSH... and pajama time... were marginally lower, compared to the pre-period.",
+   "page": 5,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "overall",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on Time Outside of Scheduled Hours for the full sample overall.",
+   "check": "fragments"
+  },
+  {
+   "quote": "average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)], percentage of notes closed within the first 24 hours [84.2% vs. 84.3%], and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher.",
+   "page": 6,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "overall",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note length for the full sample overall.",
+   "check": "page"
+  },
+  {
+   "quote": "average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)], percentage of notes closed within the first 24 hours [84.2% vs. 84.3%], and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher.",
+   "page": 6,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "overall",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note closed <24h for the full sample overall.",
+   "check": "page"
+  },
+  {
+   "quote": "average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)], percentage of notes closed within the first 24 hours [84.2% vs. 84.3%], and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher.",
+   "page": 6,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "overall",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on wRVU for the full sample overall.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main incidence rate ratio estimate from the main results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "IRR at Day 0",
+    "row": "Note writing time (mins)",
+    "page": 13
+   },
+   "specification": "Bayesian non-linear interrupted time series model with a latent autoregressive term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.93, (0.88, 0.98)*",
+   "effect_value": 0.93,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.88,
+   "ci_high": 0.98,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note writing time (mins) | 0.93, (0.88, 0.98)* | 34.52, (10.64, 59.28) | 0.85, (0.82, 0.87)* | 68.08, (50.08, 87.6)",
+   "page": 13,
+   "text_quote": "At day zero, compared to the pre-period, there was evidence of an immediate 7% decrease on average in note writing time (IRR 0.93, 95%CI [0.89, 0.96])",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E1_2",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Predicted change in outcomes corresponding to the IRR.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Predicted Change at Day 0",
+    "row": "Note writing time (mins)",
+    "page": 13
+   },
+   "specification": "Difference in predicted outcomes between the modeled process and counterfactual draws",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "34.52, (10.64, 59.28)",
+   "effect_value": 34.52,
+   "effect_type": "other",
+   "effect_units": "mins",
+   "se": null,
+   "ci_low": 10.64,
+   "ci_high": 59.28,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note writing time (mins) | 0.93, (0.88, 0.98)* | 34.52, (10.64, 59.28) | 0.85, (0.82, 0.87)* | 68.08, (50.08, 87.6)",
+   "page": 13,
+   "text_quote": "This translated to approximately 34.5 minutes of note writing time savings per week at day 0 (34.52, 95%CI [10.64, 59.28])",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main incidence rate ratio estimate from the main results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "IRR at Day 150",
+    "row": "Note writing time (mins)",
+    "page": 13
+   },
+   "specification": "Bayesian non-linear interrupted time series model with a latent autoregressive term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.85, (0.82, 0.87)*",
+   "effect_value": 0.85,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.82,
+   "ci_high": 0.87,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note writing time (mins) | 0.93, (0.88, 0.98)* | 34.52, (10.64, 59.28) | 0.85, (0.82, 0.87)* | 68.08, (50.08, 87.6)",
+   "page": 13,
+   "text_quote": "which continued decrease to 15% below expected time varying trends prior to the AI scribe introduction (IRR 0.85, 95%CI [0.83, 0.87]) by day 150.",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E2_2",
+   "estimand_id": "E2",
+   "role": "supporting",
+   "why_role": "Predicted change in outcomes corresponding to the IRR.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Predicted Change at Day 150",
+    "row": "Note writing time (mins)",
+    "page": 13
+   },
+   "specification": "Difference in predicted outcomes between the modeled process and counterfactual draws",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "68.08, (50.08, 87.6)",
+   "effect_value": 68.08,
+   "effect_type": "other",
+   "effect_units": "mins",
+   "se": null,
+   "ci_low": 50.08,
+   "ci_high": 87.6,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note writing time (mins) | 0.93, (0.88, 0.98)* | 34.52, (10.64, 59.28) | 0.85, (0.82, 0.87)* | 68.08, (50.08, 87.6)",
+   "page": 13,
+   "text_quote": "and approximately 68 minutes of note writing time savings per week at day 150 (68.08, 95%CI [50.08, 87.6]).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main incidence rate ratio estimate from the main results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "IRR at Day 0",
+    "row": "Pajama time (mins)",
+    "page": 13
+   },
+   "specification": "Bayesian non-linear interrupted time series model with a latent autoregressive term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.96, (0.81, 1.14)",
+   "effect_value": 0.96,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.81,
+   "ci_high": 1.14,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Pajama time (mins) | 0.96, (0.81, 1.14) | 5.04, (-24.71, 40.33) | 0.82, (0.73, 0.91)* | 34.45, (6.01, 65.21)",
+   "page": 13,
+   "text_quote": "Compared to the pre-period, there was no evidence of a change in pajama time at day zero (0.96, 95%CI [0.81, 1.14])",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E3_2",
+   "estimand_id": "E3",
+   "role": "supporting",
+   "why_role": "Predicted change in outcomes corresponding to the IRR.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Predicted Change at Day 0",
+    "row": "Pajama time (mins)",
+    "page": 13
+   },
+   "specification": "Difference in predicted outcomes between the modeled process and counterfactual draws",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "5.04, (-24.71, 40.33)",
+   "effect_value": 5.04,
+   "effect_type": "other",
+   "effect_units": "mins",
+   "se": null,
+   "ci_low": -24.71,
+   "ci_high": 40.33,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Pajama time (mins) | 0.96, (0.81, 1.14) | 5.04, (-24.71, 40.33) | 0.82, (0.73, 0.91)* | 34.45, (6.01, 65.21)",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main incidence rate ratio estimate from the main results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "IRR at Day 150",
+    "row": "Pajama time (mins)",
+    "page": 13
+   },
+   "specification": "Bayesian non-linear interrupted time series model with a latent autoregressive term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.82, (0.73, 0.91)*",
+   "effect_value": 0.82,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.73,
+   "ci_high": 0.91,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Pajama time (mins) | 0.96, (0.81, 1.14) | 5.04, (-24.71, 40.33) | 0.82, (0.73, 0.91)* | 34.45, (6.01, 65.21)",
+   "page": 13,
+   "text_quote": "however, at day 150 we found evidence of a 18% decrease in pajama time (0.82, 95%CI [0.73, 0.91]).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E4_2",
+   "estimand_id": "E4",
+   "role": "supporting",
+   "why_role": "Predicted change in outcomes corresponding to the IRR.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Predicted Change at Day 150",
+    "row": "Pajama time (mins)",
+    "page": 13
+   },
+   "specification": "Difference in predicted outcomes between the modeled process and counterfactual draws",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "34.45, (6.01, 65.21)",
+   "effect_value": 34.45,
+   "effect_type": "other",
+   "effect_units": "mins",
+   "se": null,
+   "ci_low": 6.01,
+   "ci_high": 65.21,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Pajama time (mins) | 0.96, (0.81, 1.14) | 5.04, (-24.71, 40.33) | 0.82, (0.73, 0.91)* | 34.45, (6.01, 65.21)",
+   "page": 13,
+   "text_quote": "This translated to approximately 34.4 minutes of pajama time savings per week at day 150 (34.45, 95%CI [6.01, 65.21]).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main incidence rate ratio estimate from the main results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "IRR at Day 0",
+    "row": "Time Outside of Scheduled Hours (mins)",
+    "page": 13
+   },
+   "specification": "Bayesian non-linear interrupted time series model with a latent autoregressive term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.89, (0.73, 1.05)",
+   "effect_value": 0.89,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.73,
+   "ci_high": 1.05,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Time Outside of Scheduled Hours (mins) | 0.89, (0.73, 1.05) | 12.65, (-15.11, 43.47) | 0.87, (0.77, 0.99)* | 15.62, (-6.49, 39.11)",
+   "page": 13,
+   "text_quote": "There was no evidence of a change in TOSH at day zero (0.89, 95%CI [0.73, 1.05])",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E5_2",
+   "estimand_id": "E5",
+   "role": "supporting",
+   "why_role": "Predicted change in outcomes corresponding to the IRR.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Predicted Change at Day 0",
+    "row": "Time Outside of Scheduled Hours (mins)",
+    "page": 13
+   },
+   "specification": "Difference in predicted outcomes between the modeled process and counterfactual draws",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "12.65, (-15.11, 43.47)",
+   "effect_value": 12.65,
+   "effect_type": "other",
+   "effect_units": "mins",
+   "se": null,
+   "ci_low": -15.11,
+   "ci_high": 43.47,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Time Outside of Scheduled Hours (mins) | 0.89, (0.73, 1.05) | 12.65, (-15.11, 43.47) | 0.87, (0.77, 0.99)* | 15.62, (-6.49, 39.11)",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main incidence rate ratio estimate from the main results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "IRR at Day 150",
+    "row": "Time Outside of Scheduled Hours (mins)",
+    "page": 13
+   },
+   "specification": "Bayesian non-linear interrupted time series model with a latent autoregressive term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.87, (0.77, 0.99)*",
+   "effect_value": 0.87,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.77,
+   "ci_high": 0.99,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Time Outside of Scheduled Hours (mins) | 0.89, (0.73, 1.05) | 12.65, (-15.11, 43.47) | 0.87, (0.77, 0.99)* | 15.62, (-6.49, 39.11)",
+   "page": 13,
+   "text_quote": "however, at day 150 we found evidence of a 13% decrease in TOSH (0.87, 95%CI [0.77, 0.99]), compared to the pre-period.",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E6_2",
+   "estimand_id": "E6",
+   "role": "supporting",
+   "why_role": "Predicted change in outcomes corresponding to the IRR.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Predicted Change at Day 150",
+    "row": "Time Outside of Scheduled Hours (mins)",
+    "page": 13
+   },
+   "specification": "Difference in predicted outcomes between the modeled process and counterfactual draws",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "15.62, (-6.49, 39.11)",
+   "effect_value": 15.62,
+   "effect_type": "other",
+   "effect_units": "mins",
+   "se": null,
+   "ci_low": -6.49,
+   "ci_high": 39.11,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Time Outside of Scheduled Hours (mins) | 0.89, (0.73, 1.05) | 12.65, (-15.11, 43.47) | 0.87, (0.77, 0.99)* | 15.62, (-6.49, 39.11)",
+   "page": 13,
+   "text_quote": "This translated to approximately 15.6 minutes of TOSH savings per week at day 150 (15.62, 95%CI [-6.49, 39.11]).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E7_1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main incidence rate ratio estimate from the main results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "IRR at Day 0",
+    "row": "Note length (1000 Characters)",
+    "page": 13
+   },
+   "specification": "Bayesian non-linear interrupted time series model with a latent autoregressive term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.05, (1.0, 1.1)*",
+   "effect_value": 1.05,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 1.0,
+   "ci_high": 1.1,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note length (1000 Characters) | 1.05, (1.0, 1.1)* | 0.08, (-4.16, 4.51) | 1.02, (0.99, 1.05) | -0.05, (-4.36, 4.19)",
+   "page": 13,
+   "text_quote": "There was evidence of increase in note length by 5% (1.05, 95%CI [1.00, 1.10]) at day zero",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E7_2",
+   "estimand_id": "E7",
+   "role": "supporting",
+   "why_role": "Predicted change in outcomes corresponding to the IRR.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Predicted Change at Day 0",
+    "row": "Note length (1000 Characters)",
+    "page": 13
+   },
+   "specification": "Difference in predicted outcomes between the modeled process and counterfactual draws",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.08, (-4.16, 4.51)",
+   "effect_value": 0.08,
+   "effect_type": "other",
+   "effect_units": "1000 Characters",
+   "se": null,
+   "ci_low": -4.16,
+   "ci_high": 4.51,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note length (1000 Characters) | 1.05, (1.0, 1.1)* | 0.08, (-4.16, 4.51) | 1.02, (0.99, 1.05) | -0.05, (-4.36, 4.19)",
+   "page": 13,
+   "text_quote": "this translated to a predicted 80 character increase per week at day zero (0.08, 95%CI [-4.16, 4.51]) (per 1000 characters).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E8_1",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Main incidence rate ratio estimate from the main results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "IRR at Day 150",
+    "row": "Note length (1000 Characters)",
+    "page": 13
+   },
+   "specification": "Bayesian non-linear interrupted time series model with a latent autoregressive term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.02, (0.99, 1.05)",
+   "effect_value": 1.02,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.99,
+   "ci_high": 1.05,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note length (1000 Characters) | 1.05, (1.0, 1.1)* | 0.08, (-4.16, 4.51) | 1.02, (0.99, 1.05) | -0.05, (-4.36, 4.19)",
+   "page": 13,
+   "text_quote": "with no evidence of note length differences compared to the pre-period by day 150 (1.02, 95%CI [0.99, 1.05]).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E8_2",
+   "estimand_id": "E8",
+   "role": "supporting",
+   "why_role": "Predicted change in outcomes corresponding to the IRR.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Predicted Change at Day 150",
+    "row": "Note length (1000 Characters)",
+    "page": 13
+   },
+   "specification": "Difference in predicted outcomes between the modeled process and counterfactual draws",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.05, (-4.36, 4.19)",
+   "effect_value": -0.05,
+   "effect_type": "other",
+   "effect_units": "1000 Characters",
+   "se": null,
+   "ci_low": -4.36,
+   "ci_high": 4.19,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note length (1000 Characters) | 1.05, (1.0, 1.1)* | 0.08, (-4.16, 4.51) | 1.02, (0.99, 1.05) | -0.05, (-4.36, 4.19)",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E9_1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Main incidence rate ratio estimate from the main results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "IRR at Day 0",
+    "row": "Note closed <24h",
+    "page": 13
+   },
+   "specification": "Bayesian non-linear interrupted time series model with a latent autoregressive term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.31, (1.53, 1.13)*",
+   "effect_value": 1.31,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 1.53,
+   "ci_high": 1.13,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note closed <24h | 1.31, (1.53, 1.13)* | -2.86, (-12.14, 5) | 0.93, (1.02, 0.84) | 1.43, (-8.57, 10.73)",
+   "page": 13,
+   "text_quote": "Similarly, at day zero, note closures within 24h were 31% higher (1.31, 95%CI [1.13, 1.53]).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E9_2",
+   "estimand_id": "E9",
+   "role": "supporting",
+   "why_role": "Predicted change in outcomes corresponding to the IRR.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Predicted Change at Day 0",
+    "row": "Note closed <24h",
+    "page": 13
+   },
+   "specification": "Difference in predicted outcomes between the modeled process and counterfactual draws",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-2.86, (-12.14, 5)",
+   "effect_value": -2.86,
+   "effect_type": "other",
+   "effect_units": "note closures",
+   "se": null,
+   "ci_low": -12.14,
+   "ci_high": 5.0,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note closed <24h | 1.31, (1.53, 1.13)* | -2.86, (-12.14, 5) | 0.93, (1.02, 0.84) | 1.43, (-8.57, 10.73)",
+   "page": 13,
+   "text_quote": "This was equivalent to approximately 2.8 additional note closures per week at day zero (-2.86, 95%CI [-12.14, 5.0]).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E10_1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Main incidence rate ratio estimate from the main results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "IRR at Day 150",
+    "row": "Note closed <24h",
+    "page": 13
+   },
+   "specification": "Bayesian non-linear interrupted time series model with a latent autoregressive term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.93, (1.02, 0.84)",
+   "effect_value": 0.93,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 1.02,
+   "ci_high": 0.84,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note closed <24h | 1.31, (1.53, 1.13)* | -2.86, (-12.14, 5) | 0.93, (1.02, 0.84) | 1.43, (-8.57, 10.73)",
+   "page": 13,
+   "text_quote": "By day 150, there was no evidence of differences in note closures within 24h compared to the pre-period (0.93, 95%CI [0.84, 1.02]).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E10_2",
+   "estimand_id": "E10",
+   "role": "supporting",
+   "why_role": "Predicted change in outcomes corresponding to the IRR.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Predicted Change at Day 150",
+    "row": "Note closed <24h",
+    "page": 13
+   },
+   "specification": "Difference in predicted outcomes between the modeled process and counterfactual draws",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.43, (-8.57, 10.73)",
+   "effect_value": 1.43,
+   "effect_type": "other",
+   "effect_units": "note closures",
+   "se": null,
+   "ci_low": -8.57,
+   "ci_high": 10.73,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note closed <24h | 1.31, (1.53, 1.13)* | -2.86, (-12.14, 5) | 0.93, (1.02, 0.84) | 1.43, (-8.57, 10.73)",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E11_1",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Main incidence rate ratio estimate from the main results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "IRR at Day 0",
+    "row": "Total work Relative Value Units (wRVU)",
+    "page": 13
+   },
+   "specification": "Bayesian non-linear interrupted time series model with a latent autoregressive term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.02, (1.0, 1.04)*",
+   "effect_value": 1.02,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 1.0,
+   "ci_high": 1.04,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Total work Relative Value Units (wRVU) | 1.02, (1.0, 1.04)* | 3.24, (-46.98, 52.72) | 1.02, (1.01, 1.03)* | 4.4, (-44.52, 52.71)",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E11_2",
+   "estimand_id": "E11",
+   "role": "supporting",
+   "why_role": "Predicted change in outcomes corresponding to the IRR.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Predicted Change at Day 0",
+    "row": "Total work Relative Value Units (wRVU)",
+    "page": 13
+   },
+   "specification": "Difference in predicted outcomes between the modeled process and counterfactual draws",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "3.24, (-46.98, 52.72)",
+   "effect_value": 3.24,
+   "effect_type": "other",
+   "effect_units": "wRVU",
+   "se": null,
+   "ci_low": -46.98,
+   "ci_high": 52.72,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Total work Relative Value Units (wRVU) | 1.02, (1.0, 1.04)* | 3.24, (-46.98, 52.72) | 1.02, (1.01, 1.03)* | 4.4, (-44.52, 52.71)",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E12_1",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Main incidence rate ratio estimate from the main results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "IRR at Day 150",
+    "row": "Total work Relative Value Units (wRVU)",
+    "page": 13
+   },
+   "specification": "Bayesian non-linear interrupted time series model with a latent autoregressive term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.02, (1.01, 1.03)*",
+   "effect_value": 1.02,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 1.01,
+   "ci_high": 1.03,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Total work Relative Value Units (wRVU) | 1.02, (1.0, 1.04)* | 3.24, (-46.98, 52.72) | 1.02, (1.01, 1.03)* | 4.4, (-44.52, 52.71)",
+   "page": 13,
+   "text_quote": "Finally, there was evidence of a 2% increase total wRVU at day 150 (1.02, 95%CI [1.01, 1.03]).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E12_2",
+   "estimand_id": "E12",
+   "role": "supporting",
+   "why_role": "Predicted change in outcomes corresponding to the IRR.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Predicted Change at Day 150",
+    "row": "Total work Relative Value Units (wRVU)",
+    "page": 13
+   },
+   "specification": "Difference in predicted outcomes between the modeled process and counterfactual draws",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "4.4, (-44.52, 52.71)",
+   "effect_value": 4.4,
+   "effect_type": "other",
+   "effect_units": "wRVU",
+   "se": null,
+   "ci_low": -44.52,
+   "ci_high": 52.71,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Total work Relative Value Units (wRVU) | 1.02, (1.0, 1.04)* | 3.24, (-46.98, 52.72) | 1.02, (1.01, 1.03)* | 4.4, (-44.52, 52.71)",
+   "page": 13,
+   "text_quote": "This was equivalent to an additional 4.4 wRVUs per week (4.4, 95%CI [-44.52, 52.71]).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E14_1",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Estimates provided directly in the text discussing the physician subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Difference in RVUs over the post-period for physicians by day 150.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": 3.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150.",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E14_2",
+   "estimand_id": "E14",
+   "role": "supporting",
+   "why_role": "Translation of the subgroup percentage effect into predicted RVU increase.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Predicted increase of RVUs based on the subgroup effect.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": 6.0,
+   "effect_type": "other",
+   "effect_units": "RVUs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "This translates to a predicted increase of approximately 6 RVUs per physician... for the week starting day 150",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "fragments"
+  },
+  {
+   "estimate_id": "E15_1",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Main unadjusted overall estimate provided in the summary statistics.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "Outcomes",
+    "column": "Pre (N=138252) / Post (N=176593)",
+    "row": "Note writing time (Mins)",
+    "page": 12
+   },
+   "specification": "Unadjusted sample means and standard deviations",
+   "n_ref": 138252,
+   "mean_ref": 4.39,
+   "sd_ref": 3.78,
+   "n_treat": 176593,
+   "mean_treat": 3.83,
+   "sd_treat": 3.45,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "Mins",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note writing time (Mins) | 4.39 (3.78) | 3.83 (3.45)",
+   "page": 12,
+   "text_quote": "Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time [4.39 mins (SD=3.78) vs. 3.83 mins (SD=3.45)]... were marginally lower, compared to the pre-period.",
+   "text_page": 5,
+   "check": "page",
+   "text_check": "fragments"
+  },
+  {
+   "estimate_id": "E16_1",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Main unadjusted overall estimate provided in the summary statistics.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "Outcomes",
+    "column": "Pre (N=138252) / Post (N=176593)",
+    "row": "Pajama time (Mins)",
+    "page": 12
+   },
+   "specification": "Unadjusted sample means and standard deviations",
+   "n_ref": 138252,
+   "mean_ref": 1.71,
+   "sd_ref": 6.31,
+   "n_treat": 176593,
+   "mean_treat": 1.62,
+   "sd_treat": 6.23,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "Mins",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Pajama time (Mins) | 1.71 (6.31) | 1.62 (6.23)",
+   "page": 12,
+   "text_quote": "and pajama time [1.71 mins (SD=6.31) vs. 1.62 mins (SD=6.23)] were marginally lower",
+   "text_page": 5,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E17_1",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Main unadjusted overall estimate provided in the summary statistics.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "Outcomes",
+    "column": "Pre (N=138252) / Post (N=176593)",
+    "row": "Time Outside of Scheduled Hours (Mins)",
+    "page": 12
+   },
+   "specification": "Unadjusted sample means and standard deviations",
+   "n_ref": 138252,
+   "mean_ref": 1.23,
+   "sd_ref": 5.54,
+   "n_treat": 176593,
+   "mean_treat": 1.19,
+   "sd_treat": 5.79,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "Mins",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Time Outside of Scheduled Hours (Mins) | 1.23 (5.54) | 1.19 (5.79)",
+   "page": 12,
+   "text_quote": "average TOSH [1.23 mins (SD=5.54) vs. 1.19 mins (SD=5.79)]",
+   "text_page": 5,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E18_1",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Main unadjusted overall estimate provided in the summary statistics.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "Outcomes",
+    "column": "Pre (N=138252) / Post (N=176593)",
+    "row": "Note length (Characters)",
+    "page": 12
+   },
+   "specification": "Unadjusted sample means and standard deviations",
+   "n_ref": 138252,
+   "mean_ref": 8900.0,
+   "sd_ref": 8050.0,
+   "n_treat": 176593,
+   "mean_treat": 9140.0,
+   "sd_treat": 7480.0,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "Characters",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note length (Characters) | 8900 (8050) | 9140 (7480)",
+   "page": 12,
+   "text_quote": "average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)]",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E19_1",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Main unadjusted overall estimate provided in the summary statistics.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "Outcomes",
+    "column": "Pre (N=138252) / Post (N=176593)",
+    "row": "Note closed <24h",
+    "page": 12
+   },
+   "specification": "Unadjusted sample means and standard deviations",
+   "n_ref": 138252,
+   "mean_ref": 84.2,
+   "sd_ref": null,
+   "n_treat": 176593,
+   "mean_treat": 84.3,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Note closed <24h | 116423 (84.2%) | 148911 (84.3%)",
+   "page": 12,
+   "text_quote": "percentage of notes closed within the first 24 hours [84.2% vs. 84.3%]",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E20_1",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Main unadjusted overall estimate provided in the summary statistics.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "Outcomes",
+    "column": "Pre (N=138252) / Post (N=176593)",
+    "row": "Total work Relative Value Units",
+    "page": 12
+   },
+   "specification": "Unadjusted sample means and standard deviations",
+   "n_ref": 138252,
+   "mean_ref": 2.12,
+   "sd_ref": 0.881,
+   "n_treat": 176593,
+   "mean_treat": 2.16,
+   "sd_treat": 0.856,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "wRVU",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Total work Relative Value Units | 2.12 (0.881) | 2.16 (0.856)",
+   "page": 12,
+   "text_quote": "and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher.",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3",
+    "O5",
+    "O6"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E19",
+    "E20"
+   ],
+   "estimates": [
+    "E1_1",
+    "E1_2",
+    "E2_1",
+    "E2_2",
+    "E3_1",
+    "E3_2",
+    "E4_1",
+    "E4_2",
+    "E5_1",
+    "E5_2",
+    "E6_1",
+    "E6_2",
+    "E9_1",
+    "E9_2",
+    "E10_1",
+    "E10_2",
+    "E11_1",
+    "E11_2",
+    "E12_1",
+    "E12_2",
+    "E14_1",
+    "E14_2",
+    "E15_1",
+    "E16_1",
+    "E17_1",
+    "E19_1",
+    "E20_1"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "All data were captured at the patient-encounter level.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt",
+     "not_applicable"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Pre-period",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))",
+      "n_arm": 220
+     },
+     {
+      "arm_id": "T1",
+      "label": "Post-period",
+      "is_reference": false,
+      "ai_model": "Abridge",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))",
+      "n_arm": 220
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O4"
+   ],
+   "estimands": [
+    "E7",
+    "E8",
+    "E18"
+   ],
+   "estimates": [
+    "E7_1",
+    "E7_2",
+    "E8_1",
+    "E8_2",
+    "E18_1"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "All data were captured at the patient-encounter level.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "itt",
+     "not_applicable"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Pre-period",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))",
+      "n_arm": 220
+     },
+     {
+      "arm_id": "T1",
+      "label": "Post-period",
+      "is_reference": false,
+      "ai_model": "Abridge",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))",
+      "n_arm": 220
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P2",
+    "page": 3,
+    "text": "Introduction The burden of electronic health record (EHR) use has increased exponentially over the past decade.1,2 A primary contributor to this burden is the increased documentation requirements, owing to policy and payment requirements, increasing clinician workload, burnout, and work-life balance.3-5 Research has highlighted that every hour of patient-facing time was associated with ~2 hours of additional documentation, potentially detracting clinicians from direct patient interactions, affecting both patient care, and clinician satisfaction.6 Artificial Intelligence (AI)-based scribes (henceforth, “AI scribes”), have the potential to reduce clinician time spent on documentation, by generating the draft of a clinical note from the patient-clinician conversation.7 These tools have transformed clinical note generation and organization into a language-optimized, model-driven report, with the clinician playing the role of an editor.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 123
+   },
+   {
+    "chunk": "P6",
+    "page": 4,
+    "text": "Methods Study setting, design, and participants A longitudinal quasi-experimental study was carried out across outpatient clinics at a large midwestern healthcare system. Primary care clinicians (attending physicians and/or advanced practice providers (APPs)) were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR (Verona, WI) at different time points between June 19, 2024, and July 30, 2025. Primary care provider (PCP) encounters of clinicians provisioned AI scribe access, occurring between January 5, 2024, and October 31, 2025, were included. Clinicians included attending physicians (either MD or DO) or advanced practice providers (APP; NPs or PAs).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P7",
+    "page": 4,
+    "text": "Patient encounters were excluded if they contained indicators for non-primary care clinicians, non-PCP encounters, telemedicine encounters, and weekend encounters (see CONSORT Figure 1 for exclusions). We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks preimplementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access. In this design all clinicians were considered treated as of the day they were first provisioned access (“day zero”), under an intent-to-treat (ITT) framework, while accounting for typical day-to-day variability in clinician work patterns.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P8",
+    "page": 4,
+    "text": "The study protocol was approved by the Institutional Review Board of the Washington University School of Medicine (IRB#202511025). Data Data were retrieved from Epic EHR’s User Action Log Lite tables in the Clarity database. These tables record pre-specified clinician activities (e.g., note writing, review, orders), time spent on these activities, and along with the associated patient encounters details. For each included patient encounter, we retrieved encounter ID, encounter type (face-to-face, telemedicine, phone), encounter clinician, scheduled appointment hours, whether an AI scribe was used or not (i.e., in the post-period), time spent on note writing activities both during and after the scheduled encounter, note characteristics including length of the note and note closure time, and wRVUs associated with the encounter.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P9",
+    "page": 4,
+    "text": "In addition, we also captured to the sex and age of both the clinician and patient associated with an encounter. All data were captured at the patient-encounter level. Outcomes and covariates There were six outcomes of interest (see Appendix Table 1). Note writing time was measured as an estimate of the active actions performed on the note including keystrokes, mouse clicks, and mouse movements (e.g., scrolling) with pre-determined timeouts when no activity is detected. Other outcomes included: time outside of scheduled hours (i.e., note writing time outside of scheduled clinic hours, but during a normal workday, 730AM to 5PM); “pajama time” (i.e., time spent on note writing from 530PM to 7AM); note length was number of characters associated with the finalized note; notes signed within the first 24h after the scheduled encounter; and total work RVUs associated with an encounter as reported in the final billing data.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 147
+   },
+   {
+    "chunk": "P25",
+    "page": 7,
+    "text": "For example, a major advantage of using an AI scribe is that a note is generated based on the active patient-clinician conversation; as a result, a clinician does not require mnemonics or personal notes to recall the details when completing the note. This reduces the cognitive load associated with the editing of the note, as the ambient transcript reminds the clinician of the encounter details. We found that the early post-AI scribe period (first 30 days) was associated with ~31% higher note closures within the first 24 hours. After day 90, there was no evidence for note closure within 24h compared to the pre-period (Figure 2).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P41",
+    "page": 12,
+    "text": "Tables and Figures Table 1. Summary of clinicians, encounters and outcomes Pre Post (N=138252) (N=176593) Clinician specialty Clinicians, Encounters Clinicians, Encounters Family Medicine 109, 73359 112, 96017 Internal Medicine 72, 57576 75, 72428 Obstetrics and Gynecology 22, 298 21, 328 Pediatrics 6, 7019 6, 7820 Clinician credentials Clinicians, Encounters Clinicians, Encounters APP 86, 31618 90, 42459 MD/DO 123, 106634 124, 134134 Abridge Scribe Usage (%) NA 66.7% Outcomes Mean (SD) Mean (SD) Note writing time (Mins) 4.39 (3.78) 3.83 (3.45) Pajama time (Mins) 1.71 (6.31) 1.62 (6.23) Time Outside of Scheduled Hours (Mins) 1.23 (5.54) 1.19 (5.79) Note length (Characters) 8900 (8050) 9140 (7480) Note closed <24h 116423 (84.2%) 148911 (84.3%) Total work Relative Value Units 2.12 (0.881) 2.16 (0.856)",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 120
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 4,
+    "text": "Outcomes and covariates There were six outcomes of interest (see Appendix Table 1).",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "outcomes of interest"
+   },
+   {
+    "id": "X2",
+    "page": 5,
+    "text": "Details of the model including model specification, likelihood, prior parameterization, model diagnostic assessment, and spline knot specification, are provided in the Supplementary material (Section B).",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "model details"
+   },
+   {
+    "id": "X3",
+    "page": 5,
+    "text": "In sensitivity analyses, we also added secular components that adjust for clinician age group at baseline (<36, 36-55, >55) and sex, and for clinician role (physician vs. APP), and we conducted stratified analyses by clinician role (Supplementary Material Section E).",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "sensitivity and stratified analyses"
+   },
+   {
+    "id": "X4",
+    "page": 6,
+    "text": "Time series for each of the outcomes over the 48-week period are shown in (Supplementary Material (Section C) and were aggregated at the day-level, along with a time zero marker separating the pre- and post-AI scribe periods.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "time series of outcomes"
+   },
+   {
+    "id": "X5",
+    "page": 6,
+    "text": "Additional IRRs and predicted changes at day 30, 60, 90, and 120 are provided in Supplementary material (Section D).",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "additional IRRs and predicted changes"
+   },
+   {
+    "id": "X6",
+    "page": 6,
+    "text": "Additional details of the sensitivity analysis by age, sex and clinician type (physician vs. APP) are provided in Supplementary material (Section E).",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "sensitivity analysis details"
+   },
+   {
+    "id": "X7",
+    "page": 7,
+    "text": "Although the post-period RVUs were minimal (2% or a predicted 4.4 additional RVUs per week) by day 150, there were considerable differences between physicians and APPs (Supplement, Section E).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "RVU differences by clinician type"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "label",
+  "page": 2,
+  "lines": [
+   33,
+   56
+  ],
+  "text": " Background: Ambient Artificial intelligence (AI) scribes have the potential to reduce  documentation burden. Previous studies have mostly relied on aggregated, vendor-provided (e.g.,  Epic’s Signal) measures, potentially obfuscating the true effect of AI scribes on documentation  burden and financial productivity.   Method: We conducted a longitudinal, quasi-experimental study with an interrupted time series  design to investigate the effect of an AI scribe on outcomes related to note writing time, time  outside of scheduled hours (TOSH), pajama time (530PM to 7AM), note length, note closure  within 24hours, and work Relative Value Units (wRVU). For each primary care clinician  (attending physician or advanced practice provider) provisioned AI scribe access between Jan 5,  2024–Oct 31, 2025, date of access was considered as day zero; outcome measures were  calculated per patient encounter for 150 days prior (pre-period) and after (post-period) day zero.  Results: 220 primary care clinicians (Mean age=43.7, 70.9% females; 56.4% physicians) who  worked in 36 clinics, conducting 314,845 patient encounters, were included. All outcomes  changed from day zero through day 150. At 150 days after AI scribe initiation, compared to the  pre-period, there was a 15% decrease in note writing time (Incidence Rate Ratio, IRR=0.85,  95%CI [0.82, 0.87]), 18% decrease in pajama time (0.82, 95%CI [0.73, 0.91]), 13% decrease in  TOSH (0.87, 95%CI [0.77, 0.99]) and 2% increase in total wRVU (1.02, 95%CI [1.01, 1.03]). At  day zero, there was a 5% increase in note length (1.05, 95%CI [1.00, 1.10]) and a 31% increase  in note closures within 24h (1.31, 95%CI [1.13, 1.53]). However, there was no evidence for  changes from the pre-period in either note length or note closure within 24h by day 150.   Conclusions: Longitudinal analysis based on encounter-level measurements showed  considerable gains in documentation time (note writing, TOSH, pajama time) and marginal  increase in financial productivity over time.  "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 2,
+   "text": "Background: Ambient Artificial intelligence (AI) scribes have the potential to reduce documentation burden.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 2,
+   "text": "Previous studies have mostly relied on aggregated, vendor-provided (e.g., Epic’s Signal) measures, potentially obfuscating the true effect of AI scribes on documentation burden and financial productivity.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 2,
+   "text": "Method: We conducted a longitudinal, quasi-experimental study with an interrupted time series design to investigate the effect of an AI scribe on outcomes related to note writing time, time outside of scheduled hours (TOSH), pajama time (530PM to 7AM), note length, note closure within 24hours, and work Relative Value Units (wRVU).",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 2,
+   "text": "For each primary care clinician (attending physician or advanced practice provider) provisioned AI scribe access between Jan 5, 2024–Oct 31, 2025, date of access was considered as day zero; outcome measures were calculated per patient encounter for 150 days prior (pre-period) and after (post-period) day zero.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 2,
+   "text": "Results: 220 primary care clinicians (Mean age=43.7, 70.9% females; 56.4% physicians) who worked in 36 clinics, conducting 314,845 patient encounters, were included.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 2,
+   "text": "All outcomes changed from day zero through day 150.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_1",
+    "E2_1",
+    "E3_1",
+    "E4_1",
+    "E5_1",
+    "E6_1",
+    "E7_1",
+    "E8_1",
+    "E9_1",
+    "E10_1",
+    "E11_1",
+    "E12_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 2,
+   "text": "At 150 days after AI scribe initiation, compared to the pre-period, there was a 15% decrease in note writing time (Incidence Rate Ratio, IRR=0.85, 95%CI [0.82, 0.87]), 18% decrease in pajama time (0.82, 95%CI [0.73, 0.91]), 13% decrease in TOSH (0.87, 95%CI [0.77, 0.99]) and 2% increase in total wRVU (1.02, 95%CI [1.01, 1.03]).",
+   "kind": "result",
+   "numbers": [
+    "15%",
+    "0.85",
+    "0.82",
+    "0.87",
+    "18%",
+    "0.82",
+    "0.73",
+    "0.91",
+    "13%",
+    "0.87",
+    "0.77",
+    "0.99",
+    "2%",
+    "1.02",
+    "1.01",
+    "1.03"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E2_1",
+    "E4_1",
+    "E6_1",
+    "E12_1"
+   ],
+   "coverage": "exact",
+   "why": "IRRs of 0.85, 0.82, 0.87, and 1.02 matched exactly in E2_1, E4_1, E6_1, and E12_1",
+   "number_checks": [
+    {
+     "number": "15%",
+     "value": 15.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E2_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.85",
+     "value": 0.85,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E2_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.82",
+     "value": 0.82,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E2_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.87",
+     "value": 0.87,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E2_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "18%",
+     "value": 18.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E4_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.73",
+     "value": 0.73,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E4_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.91",
+     "value": 0.91,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E4_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "13%",
+     "value": 13.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E6_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.77",
+     "value": 0.77,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E6_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.99",
+     "value": 0.99,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E6_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "2%",
+     "value": 2.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E12_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "1.02",
+     "value": 1.02,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E12_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "1.01",
+     "value": 1.01,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E12_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "1.03",
+     "value": 1.03,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E12_1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "14/14",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 2,
+   "text": "At day zero, there was a 5% increase in note length (1.05, 95%CI [1.00, 1.10]) and a 31% increase in note closures within 24h (1.31, 95%CI [1.13, 1.53]).",
+   "kind": "result",
+   "numbers": [
+    "5%",
+    "1.05",
+    "1.00",
+    "1.10",
+    "31%",
+    "1.31",
+    "1.13",
+    "1.53"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E7_1",
+    "E9_1"
+   ],
+   "coverage": "exact",
+   "why": "IRRs of 1.05 and 1.31 matched exactly in E7_1 and E9_1",
+   "number_checks": [
+    {
+     "number": "5%",
+     "value": 5.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E7_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "1.05",
+     "value": 1.05,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E7_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "1.00",
+     "value": 1.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E7_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "1.10",
+     "value": 1.1,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E7_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "31%",
+     "value": 31.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E9_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "1.31",
+     "value": 1.31,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E9_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "1.13",
+     "value": 1.13,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E9_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "1.53",
+     "value": 1.53,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E9_1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "8/8",
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 2,
+   "text": "However, there was no evidence for changes from the pre-period in either note length or note closure within 24h by day 150.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E8_1",
+    "E10_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 2,
+   "text": "Conclusions: Longitudinal analysis based on encounter-level measurements showed considerable gains in documentation time (note writing, TOSH, pajama time) and marginal increase in financial productivity over time.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Classified as a result because it summarizes the findings with their interpretation.",
+   "estimate_ids": [
+    "E2_1",
+    "E4_1",
+    "E6_1",
+    "E12_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A6",
+   "statement": "All outcomes changed from day zero through day 150.",
+   "unit_id": null,
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": "from day zero through day 150",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D3",
+    "D4"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 7,
+     "text": "During the AI scribe period, there were changes from day zero to day 150 for all considered outcomes, highlighting the nuances regarding the adoption and use of novel AI tools."
+    },
+    {
+     "id": "D4",
+     "page": 7,
+     "text": "However, changes in outcomes were gradual, but persistent – sometimes changing directions (e.g., note closure <24h and note length) – underscoring the gradual process of adaptation of AI tools in clinical settings, as clinicians situate the tools within their workflows."
+    }
+   ],
+   "numbers_in_restatements": [
+    "150",
+    "24"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A7",
+   "statement": "At 150 days after AI scribe initiation, compared to the pre-period, there was a 15% decrease in note writing time (Incidence Rate Ratio, IRR=0.85, 95%CI [0.82, 0.87]), 18% decrease in pajama time (0.82, 95%CI [0.73, 0.91]), 13% decrease in TOSH (0.87, 95%CI [0.77, 0.99]) and 2% increase in total wRVU (1.02, 95%CI [1.01, 1.03]).",
+   "unit_id": "U1",
+   "number": "15%",
+   "direction": "better",
+   "subgroup_or_horizon": "At 150 days",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D1",
+    "D2",
+    "D10",
+    "D12",
+    "D27"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 7,
+     "text": "Discussion Using a longitudinal, quasi-experimental study, we found that the use of an AI scribe decreased note writing time by 15% (>60 minutes per week of predicted time savings) and pajama time by 18% (>30 minutes per week) by day 150."
+    },
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "The gain on the clinician productivity was marginal (2% increase per week) by day 150."
+    },
+    {
+     "id": "D10",
+     "page": 7,
+     "text": "Although the post-period RVUs were minimal (2% or a predicted 4.4 additional RVUs per week) by day 150, there were considerable differences between physicians and APPs (Supplement, Section E)."
+    },
+    {
+     "id": "D12",
+     "page": 7,
+     "text": "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150."
+    },
+    {
+     "id": "D27",
+     "page": 8,
+     "text": "In contrast, for pajama time there was no evidence of a difference in pajama time till approximately day 90, after which, there was a downward trend, with evidence of time savings by day 150."
+    }
+   ],
+   "numbers_in_restatements": [
+    "15%",
+    "150",
+    "150,",
+    "18%",
+    "2%",
+    "3%",
+    "30",
+    "4.4",
+    "60",
+    "90,"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A8",
+   "statement": "At day zero, there was a 5% increase in note length (1.05, 95%CI [1.00, 1.10]).",
+   "unit_id": "U2",
+   "number": "5%",
+   "direction": "mixed",
+   "subgroup_or_horizon": "At day zero",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D26"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D26",
+     "page": 8,
+     "text": "This was also observed in our study immediately after AI scribe implementation (day zero); however, as can be seen in Figure 2, over time, there was a declining trend in the note length, with no evidence of differences in note length by day 150, compared to the pre-period."
+    }
+   ],
+   "numbers_in_restatements": [
+    "150,",
+    "2,"
+   ]
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A8",
+   "statement": "At day zero, there was a 31% increase in note closures within 24h (1.31, 95%CI [1.13, 1.53]).",
+   "unit_id": "U1",
+   "number": "31%",
+   "direction": "better",
+   "subgroup_or_horizon": "At day zero",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D18"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D18",
+     "page": 7,
+     "text": "We found that the early post-AI scribe period (first 30 days) was associated with ~31% higher note closures within the first 24 hours."
+    }
+   ],
+   "numbers_in_restatements": [
+    "24",
+    "30",
+    "31%"
+   ]
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A9",
+   "statement": "However, there was no evidence for changes from the pre-period in note length by day 150.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": "by day 150",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D26"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D26",
+     "page": 8,
+     "text": "This was also observed in our study immediately after AI scribe implementation (day zero); however, as can be seen in Figure 2, over time, there was a declining trend in the note length, with no evidence of differences in note length by day 150, compared to the pre-period."
+    }
+   ],
+   "numbers_in_restatements": [
+    "150,",
+    "2,"
+   ]
+  },
+  {
+   "id": "C6",
+   "sentence_id": "A9",
+   "statement": "However, there was no evidence for changes from the pre-period in note closure within 24h by day 150.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": "by day 150",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D19"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D19",
+     "page": 7,
+     "text": "After day 90, there was no evidence for note closure within 24h compared to the pre-period (Figure 2)."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2",
+    "24",
+    "90,"
+   ]
+  },
+  {
+   "id": "C7",
+   "sentence_id": "A10",
+   "statement": "Conclusions: Longitudinal analysis based on encounter-level measurements showed considerable gains in documentation time (note writing, TOSH, pajama time) and marginal increase in financial productivity over time.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "over time",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D1",
+    "D2"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 7,
+     "text": "Discussion Using a longitudinal, quasi-experimental study, we found that the use of an AI scribe decreased note writing time by 15% (>60 minutes per week of predicted time savings) and pajama time by 18% (>30 minutes per week) by day 150."
+    },
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "The gain on the clinician productivity was marginal (2% increase per week) by day 150."
+    }
+   ],
+   "numbers_in_restatements": [
+    "15%",
+    "150",
+    "18%",
+    "2%",
+    "30",
+    "60"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 7,
+   "text": "Discussion Using a longitudinal, quasi-experimental study, we found that the use of an AI scribe decreased note writing time by 15% (>60 minutes per week of predicted time savings) and pajama time by 18% (>30 minutes per week) by day 150."
+  },
+  {
+   "id": "D2",
+   "page": 7,
+   "text": "The gain on the clinician productivity was marginal (2% increase per week) by day 150."
+  },
+  {
+   "id": "D3",
+   "page": 7,
+   "text": "During the AI scribe period, there were changes from day zero to day 150 for all considered outcomes, highlighting the nuances regarding the adoption and use of novel AI tools."
+  },
+  {
+   "id": "D4",
+   "page": 7,
+   "text": "However, changes in outcomes were gradual, but persistent – sometimes changing directions (e.g., note closure <24h and note length) – underscoring the gradual process of adaptation of AI tools in clinical settings, as clinicians situate the tools within their workflows."
+  },
+  {
+   "id": "D5",
+   "page": 7,
+   "text": "Besides the two published RCTs, 13,20 to the best of our knowledge, this is one of the first studies offering a longitudinal perspective on AI scribe usage."
+  },
+  {
+   "id": "D6",
+   "page": 7,
+   "text": "In terms of the outcomes, several interesting patterns emerged."
+  },
+  {
+   "id": "D7",
+   "page": 7,
+   "text": "At day zero, there was a predicted time savings of approximately half-hour per week, and by day 150, the savings were over an hour per week."
+  },
+  {
+   "id": "D8",
+   "page": 7,
+   "text": "Afshar et al, in their recent RCT, reported that the savings in time was approximately 22 minutes per clinician-day, but the method of measurement or the source of the data was unclear."
+  },
+  {
+   "id": "D9",
+   "page": 7,
+   "text": "20 Our metric of note writing time was based on a measure related to active note writing actions (i.e., with recorded keystrokes and mouse movement activity), and is likely a considerable underestimate of time savings."
+  },
+  {
+   "id": "D10",
+   "page": 7,
+   "text": "Although the post-period RVUs were minimal (2% or a predicted 4.4 additional RVUs per week) by day 150, there were considerable differences between physicians and APPs (Supplement, Section E)."
+  },
+  {
+   "id": "D11",
+   "page": 7,
+   "text": "For example, there were no gains in wRVUs for APPs across the postperiod."
+  },
+  {
+   "id": "D12",
+   "page": 7,
+   "text": "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150."
+  },
+  {
+   "id": "D13",
+   "page": 7,
+   "text": "This translates to a predicted increase of approximately 6 RVUs per physician or a $194 increase per physician increase in reimbursement for the week starting day 150, using the 2025 Medicare Physician Fee schedule."
+  },
+  {
+   "id": "D14",
+   "page": 7,
+   "text": "Our physician financial productivity metrics were higher that the findings from a recent study that reported ~1.8 more RVUs per week among physicians using an AI scribe."
+  },
+  {
+   "id": "D15",
+   "page": 7,
+   "text": "29 It is expected that ambient scribe technology may lead to increased billing and risk-adjustment intensity, potentially prompting a re-calibration from the payer side.30,31 The longitudinal measurements also helped uncover nuanced findings highlighting the interplay between adaptation of AI scribe use, aligned with the potential benefits of the AI scribe."
+  },
+  {
+   "id": "D16",
+   "page": 7,
+   "text": "For example, a major advantage of using an AI scribe is that a note is generated based on the active patient-clinician conversation; as a result, a clinician does not require mnemonics or personal notes to recall the details when completing the note."
+  },
+  {
+   "id": "D17",
+   "page": 7,
+   "text": "This reduces the cognitive load associated with the editing of the note, as the ambient transcript reminds the clinician of the encounter details."
+  },
+  {
+   "id": "D18",
+   "page": 7,
+   "text": "We found that the early post-AI scribe period (first 30 days) was associated with ~31% higher note closures within the first 24 hours."
+  },
+  {
+   "id": "D19",
+   "page": 7,
+   "text": "After day 90, there was no evidence for note closure within 24h compared to the pre-period (Figure 2)."
+  },
+  {
+   "id": "D20",
+   "page": 7,
+   "text": "This highlights the potential adaptation clinicians made with the AI scribe, recognizing that they did not have to recall––a cognitively challenging task––the details of an encounter when editing a note, instead relying on the completed transcript for recall, which helps in postponing the completion of the note."
+  },
+  {
+   "id": "D21",
+   "page": 7,
+   "text": "Similar adaptations in clinician behaviors were also observed in note length and pajama time."
+  },
+  {
+   "id": "D22",
+   "page": 7,
+   "text": "As has been reported elsewhere, there have been observed increases in note length 7,9 and no All rights reserved."
+  },
+  {
+   "id": "D23",
+   "page": 7,
+   "text": "No reuse allowed without permission. (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity."
+  },
+  {
+   "id": "D24",
+   "page": 7,
+   "text": "The copyright holder for this preprintthis version posted January 14, 2026. ; https://doi.org/10.64898/2026.01.12.26343538doi: medRxiv preprint"
+  },
+  {
+   "id": "D25",
+   "page": 8,
+   "text": "changes in work outside of work (or pajama time)13,32 after AI scribe implementation."
+  },
+  {
+   "id": "D26",
+   "page": 8,
+   "text": "This was also observed in our study immediately after AI scribe implementation (day zero); however, as can be seen in Figure 2, over time, there was a declining trend in the note length, with no evidence of differences in note length by day 150, compared to the pre-period."
+  },
+  {
+   "id": "D27",
+   "page": 8,
+   "text": "In contrast, for pajama time there was no evidence of a difference in pajama time till approximately day 90, after which, there was a downward trend, with evidence of time savings by day 150."
+  },
+  {
+   "id": "D28",
+   "page": 8,
+   "text": "From a methodological standpoint, there were several innovative aspects."
+  },
+  {
+   "id": "D29",
+   "page": 8,
+   "text": "First, as opposed to almost all prior work that has relied on aggregated, clinician-level metrics provided by vendor platforms (e.g., Epic’s Signal), we utilized a patient encounter-level framework."
+  },
+  {
+   "id": "D30",
+   "page": 8,
+   "text": "This allowed for the incorporation of important variables (e.g., wRVU, encounter type) for developing homogenous samples."
+  },
+  {
+   "id": "D31",
+   "page": 8,
+   "text": "Second, as is evident across the findings, clinicians evolve in their AI scribe use over time."
+  },
+  {
+   "id": "D32",
+   "page": 8,
+   "text": "Using single-point measurements (e.g., 1-month before/after) would not capture the true impact of tool adaptations."
+  },
+  {
+   "id": "D33",
+   "page": 8,
+   "text": "The current approach allows for characterizing a time-varying effects reflecting AI scribe adaptation over time."
+  },
+  {
+   "id": "D34",
+   "page": 8,
+   "text": "This was also implemented in a robust, causal inference framework that accounts for serial variability that estimates the treatment effect conservatively through a parsimony enforcing prior."
+  },
+  {
+   "id": "D35",
+   "page": 8,
+   "text": "Finally, our encounter-level approach allowed in including all clinicians (physicians, APPs) with AI scribe access to the AI scribe over the study period."
+  },
+  {
+   "id": "D36",
+   "page": 8,
+   "text": "This study has several limitations."
+  },
+  {
+   "id": "D37",
+   "page": 8,
+   "text": "The study was conducted in primary care settings from 36 separate clinics that were part of the same health system."
+  },
+  {
+   "id": "D38",
+   "page": 8,
+   "text": "Note length was based on the number of characters only and did not consider smart text or smart phrases (e.g., Epic EHR’s text shortcuts)."
+  },
+  {
+   "id": "D39",
+   "page": 8,
+   "text": "It is possible that clinicians used more of these in the pre-period given the templated structure of outpatient notes."
+  },
+  {
+   "id": "D40",
+   "page": 8,
+   "text": "We used an ITT analysis framework, although there were differences in AI scribe usage in the post-period at the clinician level; the primary assumption was that clinician choice of the AI scribe during an encounter based on some rational choices."
+  },
+  {
+   "id": "D41",
+   "page": 8,
+   "text": "An in-depth study on how scribe tool availability and use in specific types of encounters and clinician and patient characteristics may highlight additional benefits of these tools."
+  },
+  {
+   "id": "D42",
+   "page": 8,
+   "text": "We used an interrupted time series approach to recover causal effects; the underlying assumption that typical serial variability will follow a consistent pattern across the study period appears reasonable, but a physical randomization approach on observations at the encounter level with longitudinal followup would be a superior design."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C2",
+   "number": "15%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "At 150 days after AI scribe initiation, compared to the pre-period, there was a 15% decrease in note writing time (Incidence Rate Ratio, IRR=0.85, 95%CI [0.82, 0.87]), 18% decrease in pajama time (0.82, 95%CI [0.73, 0.91]), 13% decrease in TOSH (0.87, 95%CI [0.77, 0.99]) and 2% increase in total wRVU (1.02, 95%CI [1.01, 1.03])."
+  },
+  {
+   "claim_id": "C3",
+   "number": "5%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "At day zero, there was a 5% increase in note length (1.05, 95%CI [1.00, 1.10])."
+  },
+  {
+   "claim_id": "C4",
+   "number": "31%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "At day zero, there was a 31% increase in note closures within 24h (1.31, 95%CI [1.13, 1.53])."
+  },
+  {
+   "claim_id": "C5/D26",
+   "number": "2,",
+   "unit_id": "U2",
+   "from": "D26",
+   "statement": "This was also observed in our study immediately after AI scribe implementation (day zero); however, as can be seen in Figure 2, over time, there was a declining trend in the note length, with no evidence of differences in note length by day 150, compared to the pre-period."
+  },
+  {
+   "claim_id": "C5/D26",
+   "number": "150,",
+   "unit_id": "U2",
+   "from": "D26",
+   "statement": "This was also observed in our study immediately after AI scribe implementation (day zero); however, as can be seen in Figure 2, over time, there was a declining trend in the note length, with no evidence of differences in note length by day 150, compared to the pre-period."
+  },
+  {
+   "claim_id": "C6/D19",
+   "number": "90,",
+   "unit_id": "U1",
+   "from": "D19",
+   "statement": "After day 90, there was no evidence for note closure within 24h compared to the pre-period (Figure 2)."
+  },
+  {
+   "claim_id": "C6/D19",
+   "number": "24",
+   "unit_id": "U1",
+   "from": "D19",
+   "statement": "After day 90, there was no evidence for note closure within 24h compared to the pre-period (Figure 2)."
+  },
+  {
+   "claim_id": "C6/D19",
+   "number": "2",
+   "unit_id": "U1",
+   "from": "D19",
+   "statement": "After day 90, there was no evidence for note closure within 24h compared to the pre-period (Figure 2)."
+  },
+  {
+   "claim_id": "C7/D1",
+   "number": "15%",
+   "unit_id": "U1",
+   "from": "D1",
+   "statement": "Discussion Using a longitudinal, quasi-experimental study, we found that the use of an AI scribe decreased note writing time by 15% (>60 minutes per week of predicted time savings) and pajama time by 18% (>30 minutes per week) by day 150."
+  },
+  {
+   "claim_id": "C7/D1",
+   "number": "60",
+   "unit_id": "U1",
+   "from": "D1",
+   "statement": "Discussion Using a longitudinal, quasi-experimental study, we found that the use of an AI scribe decreased note writing time by 15% (>60 minutes per week of predicted time savings) and pajama time by 18% (>30 minutes per week) by day 150."
+  },
+  {
+   "claim_id": "C7/D1",
+   "number": "18%",
+   "unit_id": "U1",
+   "from": "D1",
+   "statement": "Discussion Using a longitudinal, quasi-experimental study, we found that the use of an AI scribe decreased note writing time by 15% (>60 minutes per week of predicted time savings) and pajama time by 18% (>30 minutes per week) by day 150."
+  },
+  {
+   "claim_id": "C7/D1",
+   "number": "30",
+   "unit_id": "U1",
+   "from": "D1",
+   "statement": "Discussion Using a longitudinal, quasi-experimental study, we found that the use of an AI scribe decreased note writing time by 15% (>60 minutes per week of predicted time savings) and pajama time by 18% (>30 minutes per week) by day 150."
+  },
+  {
+   "claim_id": "C7/D1",
+   "number": "150",
+   "unit_id": "U1",
+   "from": "D1",
+   "statement": "Discussion Using a longitudinal, quasi-experimental study, we found that the use of an AI scribe decreased note writing time by 15% (>60 minutes per week of predicted time savings) and pajama time by 18% (>30 minutes per week) by day 150."
+  },
+  {
+   "claim_id": "C7/D2",
+   "number": "2%",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "The gain on the clinician productivity was marginal (2% increase per week) by day 150."
+  },
+  {
+   "claim_id": "C7/D2",
+   "number": "150",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "The gain on the clinician productivity was marginal (2% increase per week) by day 150."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C2",
+   "number": "15%",
+   "estimate_ids": [
+    "E2_1"
+   ],
+   "printed_in": null,
+   "formula": "(1 - effect) * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E2_1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 15% decrease corresponds to the incidence rate ratio of 0.85 for note writing time at day 150.",
+   "unit_id": "U1",
+   "claimed_value": 15.0,
+   "verified": true,
+   "computed": 15.000000000000002,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E2_1",
+     "field": "effect_value",
+     "value": 0.85,
+     "source": "Table 2, col IRR at Day 150, row Note writing time (mins)",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "C3",
+   "number": "5%",
+   "estimate_ids": [
+    "E7_1"
+   ],
+   "printed_in": null,
+   "formula": "(effect - 1) * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E7_1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 5% increase corresponds to the incidence rate ratio of 1.05 for note length at day 0.",
+   "unit_id": "U2",
+   "claimed_value": 5.0,
+   "verified": true,
+   "computed": 5.000000000000004,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E7_1",
+     "field": "effect_value",
+     "value": 1.05,
+     "source": "Table 2, col IRR at Day 0, row Note length (1000 Characters)",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "C4",
+   "number": "31%",
+   "estimate_ids": [
+    "E9_1"
+   ],
+   "printed_in": null,
+   "formula": "(effect - 1) * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E9_1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 31% increase corresponds to the incidence rate ratio of 1.31 for note closures within 24h at day 0.",
+   "unit_id": "U1",
+   "claimed_value": 31.0,
+   "verified": true,
+   "computed": 31.000000000000007,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E9_1",
+     "field": "effect_value",
+     "value": 1.31,
+     "source": "Table 2, col IRR at Day 0, row Note closed <24h",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "C5/D26",
+   "number": "2,",
+   "estimate_ids": [
+    "E7_1",
+    "E8_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 2 is a reference to Figure 2, not a statistical estimate.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C5/D26",
+   "number": "150,",
+   "estimate_ids": [
+    "E8_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 150 refers to the follow-up horizon (day 150), rather than a printed estimate value.",
+   "unit_id": "U2",
+   "claimed_value": 150.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C6/D19",
+   "number": "90,",
+   "estimate_ids": [
+    "E10_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 90 refers to the day horizon point, which is not an estimated effect.",
+   "unit_id": "U1",
+   "claimed_value": 90.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C6/D19",
+   "number": "24",
+   "estimate_ids": [
+    "E10_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 24 is part of the outcome's definition ('closures within 24h'), not an estimated value.",
+   "unit_id": "U1",
+   "claimed_value": 24.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C6/D19",
+   "number": "2",
+   "estimate_ids": [
+    "E10_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 2 refers to the figure number, not a statistical estimate.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C7/D1",
+   "number": "15%",
+   "estimate_ids": [
+    "E2_1"
+   ],
+   "printed_in": null,
+   "formula": "(1 - effect) * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E2_1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 15% decrease represents the modeled 0.85 incidence rate ratio for note writing time.",
+   "unit_id": "U1",
+   "claimed_value": 15.0,
+   "verified": true,
+   "computed": 15.000000000000002,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E2_1",
+     "field": "effect_value",
+     "value": 0.85,
+     "source": "Table 2, col IRR at Day 150, row Note writing time (mins)",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "C7/D1",
+   "number": "60",
+   "estimate_ids": [
+    "E2_2"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 60 is presented as a lower bound summarizing the predicted change estimate of 68.08 minutes.",
+   "unit_id": "U1",
+   "claimed_value": 60.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C7/D1",
+   "number": "18%",
+   "estimate_ids": [
+    "E4_1"
+   ],
+   "printed_in": null,
+   "formula": "(1 - effect) * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E4_1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 18% decrease corresponds to the modeled incidence rate ratio of 0.82 for pajama time.",
+   "unit_id": "U1",
+   "claimed_value": 18.0,
+   "verified": true,
+   "computed": 18.000000000000004,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E4_1",
+     "field": "effect_value",
+     "value": 0.82,
+     "source": "Table 2, col IRR at Day 150, row Pajama time (mins)",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "C7/D1",
+   "number": "30",
+   "estimate_ids": [
+    "E4_2"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 30 is presented as a lower bound summarizing the predicted change estimate of 34.45 minutes.",
+   "unit_id": "U1",
+   "claimed_value": 30.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C7/D1",
+   "number": "150",
+   "estimate_ids": [
+    "E2_1",
+    "E4_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 150 specifies the follow-up horizon (day 150).",
+   "unit_id": "U1",
+   "claimed_value": 150.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C7/D2",
+   "number": "2%",
+   "estimate_ids": [
+    "E12_1"
+   ],
+   "printed_in": null,
+   "formula": "(effect - 1) * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E12_1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 2% increase corresponds to the incidence rate ratio of 1.02 for the total work Relative Value Units at day 150.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": true,
+   "computed": 2.0000000000000018,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E12_1",
+     "field": "effect_value",
+     "value": 1.02,
+     "source": "Table 2, col IRR at Day 150, row Total work Relative Value Units (wRVU)",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "C7/D2",
+   "number": "150",
+   "estimate_ids": [
+    "E12_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 150 represents the time period horizon, not an estimated outcome.",
+   "unit_id": "U1",
+   "claimed_value": 150.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C2",
+    "C4",
+    "C6",
+    "C7"
+   ],
+   "numeric_claims": [
+    "C2",
+    "C4"
+   ],
+   "branch": "several numeric claims → most mentioned",
+   "main": [
+    "E2_1"
+   ],
+   "chain": null,
+   "note": "mentions: E2_1 ×6, E9_1 ×2"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C3",
+    "C5"
+   ],
+   "numeric_claims": [
+    "C3"
+   ],
+   "branch": "several claims, one numeric → prefer it → derived",
+   "main": [
+    "E7_1"
+   ],
+   "chain": "C3",
+   "note": ""
+  }
+ ]
+}

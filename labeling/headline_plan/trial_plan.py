@@ -371,7 +371,7 @@ if numeric_claims:
                      + "\n".join(f"### estimand {eid}: {by_est[eid]['statement']} (subgroup {by_est[eid].get('subgroup')}; horizon {by_est[eid].get('horizon')})\n"
                                  + "\n".join(est_text(ests[x]) for x in u["estimates"] if ests[x]["estimand_id"] == eid) for eid in u["estimands"]))
     user3 = f"Title: {title}\n\n" + "\n\n".join(parts)
-    chains = call(f"chain:{h8(CHAIN_PROMPT + user3)}", CHAIN_PROMPT, user3, CHAIN_SCHEMA)["chains"]
+    chains = call(f"chain:{h8(CHAIN_PROMPT + user3)}", CHAIN_PROMPT, user3, CHAIN_SCHEMA, max_tokens=48000)["chains"]  # the chains of a paper with many claims and estimates overran the default
 
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow, ast.USub: operator.neg}
 import math

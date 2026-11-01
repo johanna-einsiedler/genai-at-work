@@ -1,0 +1,3285 @@
+{
+ "record_id": "9c6cbe69fcb0",
+ "title": "Ambient AI Scribes in Clinical Practice: A Randomized Trial",
+ "at": "2026-11-01 18:22",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 33914,
+  "output_tokens": 2636,
+  "thinking_tokens": 11138
+ },
+ "cost": 0.233116,
+ "tasks": [
+  {
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Clinical documentation",
+   "description": "Routine clinical documentation in the electronic health record during patient visits.",
+   "sample": "physicians",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Routine documentation without the use of an ambient AI scribe",
+   "sample": "physicians",
+   "n": 80,
+   "n_quote": "or to a contemporaneous control group (N=80).",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "DAX",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Microsoft DAX Copilot version 2.0",
+   "sample": "physicians",
+   "n": 79,
+   "n_quote": "one provisioned with Microsoft DAX Copilot (N=79)",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "page": 2,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Nabla",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Nabla version 1.5",
+   "sample": "physicians",
+   "n": 79,
+   "n_quote": "one provisioned with Nabla (N=79)",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The prespecified primary outcome was documentation time, specifically the amount of time spent writing each note, routinely measured by an Epic Signal EHR utilization metric (time-in-note).",
+   "page": 3,
+   "outcome_id": "O1",
+   "measure": "Time in notes per note",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "Epic Signal EHR utilization metric",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Two additional Epic Signal metrics — time in the EHR on unscheduled days, which reflects the average number of minutes a physician spends in the EHR on days with no scheduled patients, and time in EHR outside scheduled hours — were collected",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Time on unscheduled days",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "Epic Signal EHR utilization metric",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Two additional Epic Signal metrics — time in the EHR on unscheduled days... and time in EHR outside scheduled hours — were collected",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Time outside scheduled hours",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "Epic Signal EHR utilization metric",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "fragments"
+  },
+  {
+   "quote": "Mini-Z 2.0 to assess burnout, work environment, work pace, and EHR stress (10–50 scale, where lower scores=worse burnout, more stressful workplace).",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Mini-Z 2.0: Supportive work environment",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Poststudy survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Mini-Z 2.0 to assess burnout, work environment, work pace, and EHR stress (10–50 scale, where lower scores=worse burnout, more stressful workplace).",
+   "page": 4,
+   "outcome_id": "O5",
+   "measure": "Mini-Z 2.0: Work pace and EMR stress",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Poststudy survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "However, the unidimensional composite score can be used to “portray an overall ‘joy score’,” 44 representative of the single-item burnout question and the two subscales",
+   "page": 4,
+   "outcome_id": "O6",
+   "measure": "Mini-Z 2.0: Composite",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Poststudy survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "model_quote": "However, the unidimensional composite score can be used to “portray an overall ‘joy score’,” representative of the single-item burnout question and the two subscales",
+   "check": "snapped"
+  },
+  {
+   "quote": "Professional Fulfillment Index — Work Exhaustion (PFI-WE; 0–4 scale, where lower scores=less exhaustion).",
+   "page": 4,
+   "outcome_id": "O7",
+   "measure": "PFI-WE",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "Poststudy survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Four-item PTL to assess cognitive load related to stress from EHR documentation (0–400 scale, where lower scores=less cognitive load).",
+   "page": 4,
+   "outcome_id": "O8",
+   "measure": "PTL",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "Poststudy survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "outcome_id": "O9",
+   "measure": "Binary Mini-Z 2.0: Single-item burnout",
+   "unit": "Odds Ratio",
+   "direction": "down",
+   "how_measured": "Poststudy survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Each of the listed elements of the Mini-Z 2.0 includes a threshold value that defines a dichotomous outcome",
+   "page": 6,
+   "outcome_id": "O10",
+   "measure": "Binary Mini-Z 2.0: Supportive work environment",
+   "unit": "Odds Ratio",
+   "direction": "up",
+   "how_measured": "Poststudy survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Each of the listed elements of the Mini-Z 2.0 includes a threshold value that defines a dichotomous outcome",
+   "page": 6,
+   "outcome_id": "O11",
+   "measure": "Binary Mini-Z 2.0: Work pace and EMR stress",
+   "unit": "Odds Ratio",
+   "direction": "up",
+   "how_measured": "Poststudy survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Each of the listed elements of the Mini-Z 2.0 includes a threshold value that defines a dichotomous outcome",
+   "page": 6,
+   "outcome_id": "O12",
+   "measure": "Binary Mini-Z 2.0: Composite — joyful Workplace",
+   "unit": "Odds Ratio",
+   "direction": "up",
+   "how_measured": "Poststudy survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The primary analyses — comparing DAX versus the control and Nabla versus the control — were conducted according to the intention-to-treat principle.",
+   "page": 4,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "second intervention month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, DAX versus Control on Time in notes per note, for full sample, at second intervention month",
+   "check": "page"
+  },
+  {
+   "quote": "The primary analyses — comparing DAX versus the control and Nabla versus the control — were conducted according to the intention-to-treat principle.",
+   "page": 4,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "second intervention month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, Nabla versus Control on Time in notes per note, for full sample, at second intervention month",
+   "check": "page"
+  },
+  {
+   "quote": "The primary analyses — comparing DAX versus the control and Nabla versus the control — were conducted according to the intention-to-treat principle.",
+   "page": 4,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "second intervention month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, DAX versus Control on Time on unscheduled days, for full sample, at second intervention month",
+   "check": "page"
+  },
+  {
+   "quote": "The primary analyses — comparing DAX versus the control and Nabla versus the control — were conducted according to the intention-to-treat principle.",
+   "page": 4,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "second intervention month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, Nabla versus Control on Time on unscheduled days, for full sample, at second intervention month",
+   "check": "page"
+  },
+  {
+   "quote": "The primary analyses — comparing DAX versus the control and Nabla versus the control — were conducted according to the intention-to-treat principle.",
+   "page": 4,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "second intervention month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, DAX versus Control on Time outside scheduled hours, for full sample, at second intervention month",
+   "check": "page"
+  },
+  {
+   "quote": "The primary analyses — comparing DAX versus the control and Nabla versus the control — were conducted according to the intention-to-treat principle.",
+   "page": 4,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "second intervention month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, Nabla versus Control on Time outside scheduled hours, for full sample, at second intervention month",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, DAX versus Control on Mini-Z 2.0: Supportive work environment, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, Nabla versus Control on Mini-Z 2.0: Supportive work environment, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, DAX versus Control on Mini-Z 2.0: Work pace and EMR stress, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, Nabla versus Control on Mini-Z 2.0: Work pace and EMR stress, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, DAX versus Control on Mini-Z 2.0: Composite, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, Nabla versus Control on Mini-Z 2.0: Composite, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, DAX versus Control on PFI-WE, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, Nabla versus Control on PFI-WE, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, DAX versus Control on PTL, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, Nabla versus Control on PTL, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, DAX versus Control on Binary Mini-Z 2.0: Single-item burnout, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, Nabla versus Control on Binary Mini-Z 2.0: Single-item burnout, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, DAX versus Control on Binary Mini-Z 2.0: Supportive work environment, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, Nabla versus Control on Binary Mini-Z 2.0: Supportive work environment, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, DAX versus Control on Binary Mini-Z 2.0: Work pace and EMR stress, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, Nabla versus Control on Binary Mini-Z 2.0: Work pace and EMR stress, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, DAX versus Control on Binary Mini-Z 2.0: Composite — joyful Workplace, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation, Nabla versus Control on Binary Mini-Z 2.0: Composite — joyful Workplace, for full sample, at postintervention",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_E1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "This is the primary outcome estimate reported in the main table and highlighted in the text.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Efficiency Metrics (%)",
+    "column": "DAX vs. Control Difference",
+    "row": "Time in notes per note†",
+    "page": 6
+   },
+   "specification": "Linear mixed-effects model of change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−0.02",
+   "effect_value": -0.02,
+   "effect_type": "percent_change",
+   "effect_units": "proportion",
+   "se": null,
+   "ci_low": -0.09,
+   "ci_high": 0.06,
+   "p_value": 0.66,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Time in notes per note† | −0.02 | −0.09 to 0.06 |",
+   "page": 6,
+   "text_quote": "The reduction in the Nabla group was significantly larger than in the control group (−9.5% [95% confidence interval (CI), −17.2% to −1.8%; P=0.02), while the reduction in the DAX group did not significantly differ from the control group (−1.7%; 95% CI, −9.4% to +5.9%; P=0.66) ( Table 2 ).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "This is the primary outcome estimate reported in the main table and highlighted in the text.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Efficiency Metrics (%)",
+    "column": "Nabla vs. Control Difference",
+    "row": "Time in notes per note†",
+    "page": 6
+   },
+   "specification": "Linear mixed-effects model of change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−0.10",
+   "effect_value": -0.1,
+   "effect_type": "percent_change",
+   "effect_units": "proportion",
+   "se": null,
+   "ci_low": -0.17,
+   "ci_high": -0.02,
+   "p_value": 0.02,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Time in notes per note† | −0.02 | −0.09 to 0.06 | −0.10 | −0.17 to −0.02 |",
+   "page": 6,
+   "text_quote": "The reduction in the Nabla group was significantly larger than in the control group (−9.5% [95% confidence interval (CI), −17.2% to −1.8%; P=0.02), while the reduction in the DAX group did not significantly differ from the control group (−1.7%; 95% CI, −9.4% to +5.9%; P=0.66) ( Table 2 ).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Efficiency Metrics (%)",
+    "column": "DAX vs. Control Difference",
+    "row": "Time on unscheduled days",
+    "page": 6
+   },
+   "specification": "Linear mixed-effects model of change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.14",
+   "effect_value": 0.14,
+   "effect_type": "percent_change",
+   "effect_units": "proportion",
+   "se": null,
+   "ci_low": -0.05,
+   "ci_high": 0.33,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Time on unscheduled days | 0.14 | −0.05 to 0.33 |",
+   "page": 6,
+   "text_quote": "There were no differences in time spent in the EHR during unscheduled days or time spent in the EHR outside scheduled work hours ( Table 2 ).",
+   "text_page": 8,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E4",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Efficiency Metrics (%)",
+    "column": "Nabla vs. Control Difference",
+    "row": "Time on unscheduled days",
+    "page": 6
+   },
+   "specification": "Linear mixed-effects model of change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.06",
+   "effect_value": 0.06,
+   "effect_type": "percent_change",
+   "effect_units": "proportion",
+   "se": null,
+   "ci_low": -0.13,
+   "ci_high": 0.26,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Time on unscheduled days | 0.14 | −0.05 to 0.33 | 0.06 | −0.13 to 0.26 |",
+   "page": 6,
+   "text_quote": "There were no differences in time spent in the EHR during unscheduled days or time spent in the EHR outside scheduled work hours ( Table 2 ).",
+   "text_page": 8,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E5",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Efficiency Metrics (%)",
+    "column": "DAX vs. Control Difference",
+    "row": "Time outside scheduled hours",
+    "page": 6
+   },
+   "specification": "Linear mixed-effects model of change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.09",
+   "effect_value": 0.09,
+   "effect_type": "percent_change",
+   "effect_units": "proportion",
+   "se": null,
+   "ci_low": -0.14,
+   "ci_high": 0.32,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Time outside scheduled hours | 0.09 | −0.14 to 0.32 |",
+   "page": 6,
+   "text_quote": "There were no differences in time spent in the EHR during unscheduled days or time spent in the EHR outside scheduled work hours ( Table 2 ).",
+   "text_page": 8,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E6",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Efficiency Metrics (%)",
+    "column": "Nabla vs. Control Difference",
+    "row": "Time outside scheduled hours",
+    "page": 6
+   },
+   "specification": "Linear mixed-effects model of change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.08",
+   "effect_value": 0.08,
+   "effect_type": "percent_change",
+   "effect_units": "proportion",
+   "se": null,
+   "ci_low": -0.15,
+   "ci_high": 0.31,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Time outside scheduled hours | 0.09 | −0.14 to 0.32 | 0.08 | −0.15 to 0.31 |",
+   "page": 6,
+   "text_quote": "There were no differences in time spent in the EHR during unscheduled days or time spent in the EHR outside scheduled work hours ( Table 2 ).",
+   "text_page": 8,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E7",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Mini-Z 2.0",
+    "column": "DAX vs. Control Difference",
+    "row": "Supportive work environment",
+    "page": 6
+   },
+   "specification": "Unadjusted linear regression of absolute change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.51",
+   "effect_value": 1.51,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": 0.55,
+   "ci_high": 2.47,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Supportive work environment | 1.51 | 0.55 to 2.47 |",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E8",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Mini-Z 2.0",
+    "column": "Nabla vs. Control Difference",
+    "row": "Supportive work environment",
+    "page": 6
+   },
+   "specification": "Unadjusted linear regression of absolute change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.55",
+   "effect_value": 1.55,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": 0.59,
+   "ci_high": 2.51,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Supportive work environment | 1.51 | 0.55 to 2.47 | 1.55 | 0.59 to 2.51 |",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E9",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Mini-Z 2.0",
+    "column": "DAX vs. Control Difference",
+    "row": "Work pace and EMR stress",
+    "page": 6
+   },
+   "specification": "Unadjusted linear regression of absolute change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.41",
+   "effect_value": 1.41,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": 0.38,
+   "ci_high": 2.43,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Work pace and EMR stress | 1.41 | 0.38 to 2.43 |",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E10",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Mini-Z 2.0",
+    "column": "Nabla vs. Control Difference",
+    "row": "Work pace and EMR stress",
+    "page": 6
+   },
+   "specification": "Unadjusted linear regression of absolute change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.20",
+   "effect_value": 1.2,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": 0.18,
+   "ci_high": 2.23,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Work pace and EMR stress | 1.41 | 0.38 to 2.43 | 1.20 | 0.18 to 2.23 |",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E11",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Mini-Z 2.0",
+    "column": "DAX vs. Control Difference",
+    "row": "Composite",
+    "page": 6
+   },
+   "specification": "Unadjusted linear regression of absolute change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "2.83",
+   "effect_value": 2.83,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": 1.28,
+   "ci_high": 4.37,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Composite | 2.83 | 1.28 to 4.37 |",
+   "page": 6,
+   "text_quote": "Composite Mini-Z scores increased, whereas PTL and PFI-WE scores decreased for users of either scribe versus the control ( Table 2 ).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E12",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Mini-Z 2.0",
+    "column": "Nabla vs. Control Difference",
+    "row": "Composite",
+    "page": 6
+   },
+   "specification": "Unadjusted linear regression of absolute change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "2.69",
+   "effect_value": 2.69,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": 1.14,
+   "ci_high": 4.23,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Composite | 2.83 | 1.28 to 4.37 | 2.69 | 1.14 to 4.23 |",
+   "page": 6,
+   "text_quote": "Composite Mini-Z scores increased, whereas PTL and PFI-WE scores decreased for users of either scribe versus the control ( Table 2 ).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E13",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "DAX vs. Control Difference",
+    "row": "PFI-WE",
+    "page": 6
+   },
+   "specification": "Unadjusted linear regression of absolute change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−0.32",
+   "effect_value": -0.32,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": -0.55,
+   "ci_high": -0.08,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| PFI-WE | −0.32 | −0.55 to −0.08 |",
+   "page": 6,
+   "text_quote": "Composite Mini-Z scores increased, whereas PTL and PFI-WE scores decreased for users of either scribe versus the control ( Table 2 ).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E14",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Nabla vs. Control Difference",
+    "row": "PFI-WE",
+    "page": 6
+   },
+   "specification": "Unadjusted linear regression of absolute change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−0.23",
+   "effect_value": -0.23,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": -0.46,
+   "ci_high": 0.01,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| PFI-WE | −0.32 | −0.55 to −0.08 | −0.23 | −0.46 to 0.01 |",
+   "page": 6,
+   "text_quote": "Composite Mini-Z scores increased, whereas PTL and PFI-WE scores decreased for users of either scribe versus the control ( Table 2 ).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E15",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "DAX vs. Control Difference",
+    "row": "PTL",
+    "page": 6
+   },
+   "specification": "Unadjusted linear regression of absolute change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−39.89",
+   "effect_value": -39.89,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": -71.88,
+   "ci_high": -7.9,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| PTL | −39.89 | −71.88 to −7.90 |",
+   "page": 6,
+   "text_quote": "Composite Mini-Z scores increased, whereas PTL and PFI-WE scores decreased for users of either scribe versus the control ( Table 2 ).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E16",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Secondary outcome estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Nabla vs. Control Difference",
+    "row": "PTL",
+    "page": 6
+   },
+   "specification": "Unadjusted linear regression of absolute change from baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−31.69",
+   "effect_value": -31.69,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": -63.79,
+   "ci_high": 0.42,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| PTL | −39.89 | −71.88 to −7.90 | −31.69 | −63.79 to 0.42 |",
+   "page": 6,
+   "text_quote": "Composite Mini-Z scores increased, whereas PTL and PFI-WE scores decreased for users of either scribe versus the control ( Table 2 ).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E17",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Secondary outcome subanalysis estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Binary Mini-Z 2.0",
+    "column": "DAX vs. Control Difference",
+    "row": "Single-item burnout",
+    "page": 6
+   },
+   "specification": "Logistic regression of postintervention responses adjusted for baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.78",
+   "effect_value": 0.78,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.4,
+   "ci_high": 1.54,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Single-item burnout | 0.78 | 0.40 to 1.54 |",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E18",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Secondary outcome subanalysis estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Binary Mini-Z 2.0",
+    "column": "Nabla vs. Control Difference",
+    "row": "Single-item burnout",
+    "page": 6
+   },
+   "specification": "Logistic regression of postintervention responses adjusted for baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.67",
+   "effect_value": 0.67,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.34,
+   "ci_high": 1.34,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Single-item burnout | 0.78 | 0.40 to 1.54 | 0.67 | 0.34 to 1.34 |",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E19",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Secondary outcome subanalysis estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Binary Mini-Z 2.0",
+    "column": "DAX vs. Control Difference",
+    "row": "Supportive work environment",
+    "page": 6
+   },
+   "specification": "Logistic regression of postintervention responses adjusted for baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.87",
+   "effect_value": 1.87,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.83,
+   "ci_high": 4.23,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Supportive work environment | 1.87 | 0.83 to 4.23 |",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E20",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Secondary outcome subanalysis estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Binary Mini-Z 2.0",
+    "column": "Nabla vs. Control Difference",
+    "row": "Supportive work environment",
+    "page": 6
+   },
+   "specification": "Logistic regression of postintervention responses adjusted for baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.84",
+   "effect_value": 1.84,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.82,
+   "ci_high": 4.14,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Supportive work environment | 1.87 | 0.83 to 4.23 | 1.84 | 0.82 to 4.14 |",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E21",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Secondary outcome subanalysis estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Binary Mini-Z 2.0",
+    "column": "DAX vs. Control Difference",
+    "row": "Work pace and EMR stress",
+    "page": 6
+   },
+   "specification": "Logistic regression of postintervention responses adjusted for baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.90",
+   "effect_value": 1.9,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.17,
+   "ci_high": 21.54,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Work pace and EMR stress | 1.90 | 0.17 to 21.54 |",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E22",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Secondary outcome subanalysis estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Binary Mini-Z 2.0",
+    "column": "Nabla vs. Control Difference",
+    "row": "Work pace and EMR stress",
+    "page": 6
+   },
+   "specification": "Logistic regression of postintervention responses adjusted for baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.87",
+   "effect_value": 1.87,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.17,
+   "ci_high": 21.19,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Work pace and EMR stress | 1.90 | 0.17 to 21.54 | 1.87 | 0.17 to 21.19 |",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E23",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Secondary outcome subanalysis estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Binary Mini-Z 2.0",
+    "column": "DAX vs. Control Difference",
+    "row": "Composite — joyful Workplace",
+    "page": 6
+   },
+   "specification": "Logistic regression of postintervention responses adjusted for baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.64",
+   "effect_value": 1.64,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.38,
+   "ci_high": 7.14,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Composite — joyful Workplace | 1.64 | 0.38 to 7.14 |",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E24",
+   "estimand_id": "E24",
+   "role": "main",
+   "why_role": "Secondary outcome subanalysis estimate prominently reported in the main table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": "Binary Mini-Z 2.0",
+    "column": "Nabla vs. Control Difference",
+    "row": "Composite — joyful Workplace",
+    "page": 6
+   },
+   "specification": "Logistic regression of postintervention responses adjusted for baseline",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.50",
+   "effect_value": 1.5,
+   "effect_type": "ratio",
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.35,
+   "ci_high": 6.45,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "| Composite — joyful Workplace | 1.64 | 0.38 to 7.14 | 1.50 | 0.35 to 6.45 |",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "estimates": [
+    "est_E1",
+    "est_E2",
+    "est_E3",
+    "est_E4",
+    "est_E5",
+    "est_E6"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "On a provider level, this metric represents the total number of minutes a physician spends writing notes in a week, divided by the total number of notes.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "physicians",
+      "n_arm": 80
+     },
+     {
+      "arm_id": "T1",
+      "label": "DAX",
+      "is_reference": false,
+      "ai_model": "Microsoft DAX Copilot version 2.0",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "physicians",
+      "n_arm": 79
+     },
+     {
+      "arm_id": "T2",
+      "label": "Nabla",
+      "is_reference": false,
+      "ai_model": "Nabla version 1.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "physicians",
+      "n_arm": 79
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O4",
+    "O5",
+    "O6",
+    "O7",
+    "O8",
+    "O9",
+    "O10",
+    "O11",
+    "O12"
+   ],
+   "estimands": [
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24"
+   ],
+   "estimates": [
+    "est_E7",
+    "est_E8",
+    "est_E9",
+    "est_E10",
+    "est_E11",
+    "est_E12",
+    "est_E13",
+    "est_E14",
+    "est_E15",
+    "est_E16",
+    "est_E17",
+    "est_E18",
+    "est_E19",
+    "est_E20",
+    "est_E21",
+    "est_E22",
+    "est_E23",
+    "est_E24"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "physicians",
+      "n_arm": 80
+     },
+     {
+      "arm_id": "T1",
+      "label": "DAX",
+      "is_reference": false,
+      "ai_model": "Microsoft DAX Copilot version 2.0",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "physicians",
+      "n_arm": 79
+     },
+     {
+      "arm_id": "T2",
+      "label": "Nabla",
+      "is_reference": false,
+      "ai_model": "Nabla version 1.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "physicians",
+      "n_arm": 79
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P5",
+    "page": 2,
+    "text": "In addition, with many AI options available to health care providers, this study sought to compare two leading vendors with a control group to inform future investment in this nascent technology. Methods TRIAL DESIGN Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80). To achieve cohort balance, the study statistician performed covariate-constrained random assignment on physician baseline time-in-note (an Epic Systems, Inc. [Verona, WI] Signal metric), a single-item burnout score, 41 and the number of self-reported clinic days per week.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P8",
+    "page": 3,
+    "text": "NEJM AI 3 required to hold at least one half-day of clinic per week, and those in intervention groups who used human scribes were obligated to forego this assistance during the study. Usage was restricted to English-only visits due to a lack of internal validation of translation capabilities. Figure 1 summarizes the trial recruitment. INTERVENTION Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used. Both products were integrated into the EHR, allowing AI scribe–produced text to populate Epic’s native notes. Participants received 1 hour of virtual training from physician informaticists and vendor representatives 1 to 2 weeks before the study’s onset.",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P9",
+    "page": 3,
+    "text": "Training was standardized for length, vendor participation, and format of internally generated educational material. Two weeks after study onset, vendors delivered a second presentation highlight ing advanced features and customization. Support included an internal messaging channel and listserv, as well as ven dor assistance. In compliance with California law requiring two-party consent for audio recording, all physicians were instructed to obtain verbal consent from all relevant parties and docu ment it in their notes. MEASURES A prestudy Qualtrics survey characterized physician demographics and clinical time data. Total usage reflects all activity during the study period (November 4, 2024– January 3, 2025) to capture overall engagement.",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 105
+   },
+   {
+    "chunk": "P10",
+    "page": 3,
+    "text": "The prespecified primary outcome was documentation time, specifically the amount of time spent writing each note, routinely measured by an Epic Signal EHR utiliza tion metric (time-in-note). On a provider level, this metric represents the total number of minutes a physician spends writing notes in a week, divided by the total number of notes. For each provider, these results were averaged by month. For a baseline comparison, time-in-note data were collected for the 6 months preceding the study’s onset, Providers expressing interest (N=313) Enrollment (1/uni0020Month) Allocation Study/uni0020Period (2/uni0020Months) Survey dissemination Random assignment (N=238) Decisionmakers (N=20) Group A: DAX (N=79) Group B: Nabla (N=79) Follow-Up and Analysis: Monitor drop-out counts: discontinued intervention, insufficient data available Group C: Control (N=80) Did not complete survey (N=33) Declined (N=17) Ineligible (N=5) Providers excluded from the study (N=75) Figure 1.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 135
+   },
+   {
+    "chunk": "P12",
+    "page": 4,
+    "text": "NEJM AI 4 while study data were collected from November 4, 2024, to January 3, 2025. We allowed 1 month’s lead time for par ticipants to reach proficiency and thus only compared the second intervention month (December 2, 2024, to January 3, 2025) with the baseline for all participants, aggregated within each study group. Notably, the time-in-note metric does not account for time spent editing the AI scribe–gen erated draft within the vendor platforms. Prespecified secondary outcomes included the follow ing validated survey instruments (full descriptions in Table S1): (1) Mini-Z 2.0 to assess burnout, work environment, work pace, and EHR stress (10–50 scale, where lower scores=worse burnout, more stressful workplace).",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P20",
+    "page": 5,
+    "text": "Females were overrepresented (60.5%), and nearly half of the providers (46.6%) reported being 35–44 years old. At baseline, median time-in-note was 4 minutes 23 seconds for the DAX group, 4 minutes 47 seconds for the Nabla group, and 5 minutes 22 seconds for the control group. Study Physician Demographics.* Characteristic, N (%) DAX (N=79) Nabla (N=79) Control (N=80) Sex Male 31 (39) 22 (28) 34 (43) Female 45 (57) 55 (70) 44 (55) Prefer not to answer 3 (4) 2 (3) 2 (3) Age range (years) 25–34 8 (10) 12 (15) 17 (21) 35–44 37 (47) 35 (44) 39 (49) 45–54 24 (30) 21 (27) 14 (18) 55–64 4 (5) 6 (8) 7 (9) 65+ 3 (3.8) 0 1 (1) Prefer not to answer 3 (3.8) 5 (6) 2 (3) Race† Asian 34 (43) 33 (42) 31 (39) Black 2 (3) 0 3 (4) White 31 (39) 25 (32) 28 (35) Multiple/Other 6 (8) 7 (9) 10 (13) Prefer not to answer 6 (8) 14 (18) 8 (10) Hispanic Yes 7 (9) 5 (6) 6 (8) No 68 (86) 66 (84) 70 (88) Prefer not to answer 4 (5) 8 (10) 4 (5) Specialty Primary care 34 (43) 37 (47) 30 (38) Medical specialty 28 (35) 33 (42) 38 (48) Surgical specialty 17 (22) 9 (11) 12 (15) Randomization metrics‡ Baseline time-in-note (minutes) 4.38 (3.43, 6.05) 4.78 (2.80, 6.78) 5.37 (3.20, 7.52) Baseline single-item burnout 3.49 (0.77) 3.49 (0.81) 3.50 (0.78) Clinic days per week 3.35 (1.35) 3.45 (1.36) 3.36 (1.38) * Demographic data compiled via mandatory prestudy surveys.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 259
+   },
+   {
+    "chunk": "P22",
+    "page": 6,
+    "text": "NEJM AI 6 DAX was used at 8271 of 24,696 (33.5%) of patient vis its, whereas Nabla was used at 6981 of 23,653 (29.5%) visits. Control group encounters totaled 24,020. Approximately 15% of treatment-group physicians never used their assigned scribe. Feedback left by 28 physicians who indicated low or no use in poststudy sur vey responses or responded to the survey despite never having completed a scribe encounter can be viewed in Table S3. PRIMARY OUTCOME Per intention-to-treat, time-in-note for each provider reflects the average of all notes written per month, regardless of scribe use.",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P25",
+    "page": 6,
+    "text": "Respondents who noted “inac curacies” and “bias” most frequently described omissions (N=12); structural concerns (e.g., undesired formatting, oversimplified language, or too much detail) (N=11); and pronoun resolution errors (N=8) ( Table 4 ). One adverse patient safety event was reported. Five phy sician co-authors (P.J.L., J.N.M., C.S., E.C., and A.C.) inde pendently deemed the event, described as “extensive patient counseling was not included in the assessment/plan or the patient instructions,” to be grade 1 (mild). Documentation Efficiency Metrics and Psychometric Outcomes from Survey Assessments.* Measure DAX vs. Control Nabla vs. Control Efficiency Metrics (%) Difference 95% CI Difference 95% CI Time in notes per note† −0.02 −0.09 to 0.06 −0.10 −0.17 to −0.02 Time on unscheduled days 0.14 −0.05 to 0.33 0.06 −0.13 to 0.26 Time outside scheduled hours 0.09 −0.14 to 0.32 0.08 −0.15 to 0.31 Mini-Z 2.0 Supportive work environment 1.51 0.55 to 2.47 1.55 0.59 to 2.51 Work pace and EMR stress 1.41 0.38 to 2.43 1.20 0.18 to 2.23 Composite 2.83 1.28 to 4.37 2.69 1.14 to 4.23 PFI-WE −0.32 −0.55 to −0.08 −0.23 −0.46 to 0.01 PTL −39.89 −71.88 to −7.90 −31.69 −63.79 to 0.42 Binary Mini-Z 2.0 Odds Ratio Odds Ratio Single-item burnout 0.78 0.40 to 1.54 0.67 0.34 to 1.34 Supportive work environment 1.87 0.83 to 4.23 1.84 0.82 to 4.14 Work pace and EMR stress 1.90 0.17 to 21.54 1.87 0.17 to 21.19 Composite — joyful Workplace 1.64 0.38 to 7.14 1.50 0.35 to 6.45 * Values for efficiency metric differences represent relative proportional changes, e.g., −0.10 indicates a 10% decrease.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 259
+   },
+   {
+    "chunk": "P31",
+    "page": 7,
+    "text": "Reports and Categorization of Inaccuracy and Bias.* Category Example Vendor (N) DAX (N=26) Nabla (N=25) Omission “Omitted some pertinent information, or at least information I would have liked to have for ‘smaller’ problems. Had to either type myself or ask it to add in information and regenerate the note.” 4 8 Structure/content “As a specialist, there were frequently health care maintenance problems listed in the assessment and plan that were not relevant. Often too much detail as well. But overall, it was helpful!” 7 4 Pronoun resolution “Gender was inaccurately identified.”",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P32",
+    "page": 7,
+    "text": "8 0 Affirmation/negation detection “Sometimes mishearing which symptoms are pertinent positives vs. person negatives.” 0 4 Speech recognition “Misunderstood ‘not drinking alcohol’ as ‘now drinking alcohol’. Patient caught the error but was not angry, just wanted it corrected.” 1 2 Salience “The AI often prioritized secondary issues and concerns over the primary concern or diagnosis. As such, it would elevate and elaborate more on the secondary concern, which was often unrelated, than the primary diagnosis/concern, especially if the primary issue was stable.” 2 1 Clinical attribution “AI included information about the parents’ medical history as the patient’s, did not distinguish.”",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P33",
+    "page": 7,
+    "text": "0 2 Hallucination “I should’ve been keeping track better, but at least a couple of times it mentioned something that wasn’t discussed.” 1 1 Speaker attribution “Specific issues often arose from the system not recognizing when I was speaking and when the patient or family was. Question or statements I may have made were attributed to the patient as facts for them.” 0 2 *Four comments not presented in the table are categorized as “Other.”",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 75
+   },
+   {
+    "chunk": "P39",
+    "page": 8,
+    "text": "Holistically, the Mini-Z 2.0, PTL, and PFI-WE assess both drivers of burnout (e.g., workload, work conditions) and outcome states (e.g., burnout/exhaustion), and we noted concordant poten tial improvement across both the DAX and Nabla groups. Nevertheless, these secondary outcomes warrant cautious and nuanced interpretation and need to be confirmed in larger trials. When our physicians reported on inaccuracies, they high lighted multiple manifestations, ranging from omissions to pronoun errors, magnifying the ambiguity and nuance in the clinical output of LLMs and suggesting that ongoing physician oversight will be necessary to ensure documentation fidelity and to prevent unintended downstream consequences, such as clinically significant omissions.",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P44",
+    "page": 9,
+    "text": "This may have limited the degree of impact, given the time it takes to gain dexterity. The brev ity may have also disincentivized physicians from investing time in learning the tool and customizing it, which could lead to an underestimation of positive results. Of note, while formal interaction testing was negative, we observed a month-to-month reduction trend in time-in-note, which may suggest a learning curve and potentially larger reduc tions over time. Fourth, physicians had the ability to edit the AI-generated text in both the scribe platforms and in Epic’s note-writing interface, and we learned midway through the trial that Epic’s Signal metrics do not account for platform time.",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 109
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 2,
+    "text": "Further details on covariate-constrained randomization can be found in the Supplementary Appendix.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "details on covariate-constrained randomization"
+   },
+   {
+    "id": "X2",
+    "page": 2,
+    "text": "The finalized trial registra tion was submitted on December 9, 2024, and published on January 27, 2025; the unpublished protocol manuscript can be found in the Supplementary Appendix.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "unpublished protocol manuscript"
+   },
+   {
+    "id": "X3",
+    "page": 5,
+    "text": "Post hoc exploratory analyses, examining the comparisons of Nabla versus DAX and any scribe use versus the control, and the association of scribe usage rates with outcomes, can be found in the Supplementary Appendix (Table S2, Fig. S1).",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "post hoc exploratory analyses comparing interventions and associating usage rates with outcomes"
+   },
+   {
+    "id": "X4",
+    "page": 9,
+    "text": "Disclosures Author disclosures and other supplementary materials are available at ai .nejm .org.",
+    "unit_ids": [],
+    "may_hold": "author disclosures and other supplementary materials"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   10,
+   53
+  ],
+  "text": " BACKGROUND Ambient artificial intelligence (AI) scribes record patient encounters and  rapidly generate visit notes, representing a promising solution to documentation burden and  physician burnout. However, the scribes’ impacts have not been examined in randomized  clinical trials. METHODS In this parallel three-group pragmatic randomized clinical trial, 238 outpatient  physicians, representing 14 specialties, were assigned 1:1:1 via covariate-constrained ran domization (balancing on time-in-note, baseline burnout score, and clinic days per week)  to either one of two AI scribe applications — Microsoft Dragon Ambient eXperience (DAX)  Copilot  or Nabla — or a usual-care control group from November 4, 2024, to January 3, 2025.  The primary outcome was the change from baseline log writing time-in-note. Secondary end  points measured by surveys included the Mini-Z 2.0, a four-item physician task load (PTL),  and Professional Fulfillment Index — Work Exhaustion (PFI-WE) scores to evaluate aspects  of burnout; work environment; stress; and targeted questions addressing safety, accuracy,  and usability. RESULTS DAX was used in 33.5% of 24,696 visits; Nabla was used in 29.5% of 23,653  visits. Nabla users experienced a 9.5% (95% confidence interval [CI], −17.2% to −1.8%;  P=0.02) decrease in time-in-note versus the control group, whereas DAX users exhibited  no significant change versus the control group (−1.7%; 95% CI, −9.4% to +5.9%; P=0.66).  Increases in total Mini-Z (scale 10–50; DAX 2.83 [95% CI, +1.28 to +4.37]; Nabla +2.69  [95% CI, +1.14 to +4.23]) and reductions in PTL (scale 0–400; DAX −39.9 [95% CI, −71.9  to −7.9]; Nabla −31.7 [95% CI, −63.8 to +0.4]), and PFI-WE (scale 0–4; DAX 0.32 [95%  CI,−0.55 to −0.08]; Nabla −0.23 [95% CI, −0.46 to +0.01]) scores suggest improvement  for users of either scribe versus the control. One grade 1 (mild) adverse event was reported,  while clinically significant inaccuracies were noted “occasionally” on five-point Likert questions (DAX 2.7 [95% CI, 2.4 to 3.0]; Nabla 2.8 [95% CI, 2.6 to 3.0]). CONCLUSIONS Nabla reduced time-in-note versus the control. Both DAX and Nabla  resulted in potential improvements in burnout, task load, and work exhaustion, but these  secondary end point findings need confirmation in larger, multicenter trials. Clinicians  reported that performance was similar across the two distinct platforms, and occasional  inaccuracies observed in either scribe require ongoing vigilance. (Funded by the University  Ambient AI Scribes in Clinical Practice:  A Randomized Trial Paul J. Lukac , M.D., M.B.A., M.S.,1 ,2  William Turner , B.S.,3  Sitaram Vangala , M.S.,3  Aaron T. Chin , M.D.,2 ,4    Joshua Khalili , M.D.,5  Ya-Chen Tina Shih , Ph.D.,5 ,6 ,7 ,8  Catherine Sarkisian , M.D., M.S.H.S.,3 ,9    Eric M. Cheng , M.D., M.S.,2 ,10  and John N. Mafi , M.D., M.P.H.3 ,11 Received: September 2, 2025; Revised: September 30, 2025; Accepted: October 8, 2025; Published: November 26, 2025 NEJM AI 2025;2(12) NEJM AI is produced by NEJM Group, a division of the Massachusetts Medical Society. Downloaded from ai.nejm.org at Universitaet Basel on October 19, 2026. NEJM AI 2 of California, Los Angeles, Department of Medicine and  others; ClinicalTrials.gov number, NCT06792890 .)"
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "BACKGROUND Ambient artificial intelligence (AI) scribes record patient encounters and rapidly generate visit notes, representing a promising solution to documentation burden and physician burnout.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "However, the scribes’ impacts have not been examined in randomized clinical trials.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "METHODS In this parallel three-group pragmatic randomized clinical trial, 238 outpatient physicians, representing 14 specialties, were assigned 1:1:1 via covariate-constrained ran domization (balancing on time-in-note, baseline burnout score, and clinic days per week) to either one of two AI scribe applications — Microsoft Dragon Ambient eXperience (DAX) Copilot or Nabla — or a usual-care control group from November 4, 2024, to January 3, 2025.",
+   "kind": "method",
+   "numbers": [
+    "three",
+    "238",
+    "14",
+    "1:1:1",
+    "two"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "The primary outcome was the change from baseline log writing time-in-note.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Secondary end points measured by surveys included the Mini-Z 2.0, a four-item physician task load (PTL), and Professional Fulfillment Index — Work Exhaustion (PFI-WE) scores to evaluate aspects of burnout; work environment; stress; and targeted questions addressing safety, accuracy, and usability.",
+   "kind": "method",
+   "numbers": [
+    "2.0",
+    "four"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "RESULTS DAX was used in 33.5% of 24,696 visits; Nabla was used in 29.5% of 23,653 visits.",
+   "kind": "result",
+   "numbers": [
+    "33.5%",
+    "29.5%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks estimates for usage percentages and total visits.",
+   "number_checks": [
+    {
+     "number": "33.5%",
+     "value": 33.5,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "29.5%",
+     "value": 29.5,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/2",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Nabla users experienced a 9.5% (95% confidence interval [CI], −17.2% to −1.8%; P=0.02) decrease in time-in-note versus the control group, whereas DAX users exhibited no significant change versus the control group (−1.7%; 95% CI, −9.4% to +5.9%; P=0.66).",
+   "kind": "result",
+   "numbers": [
+    "9.5%",
+    "−17.2%",
+    "−1.8%",
+    "0.02",
+    "−1.7%",
+    "−9.4%",
+    "+5.9%",
+    "0.66"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E1",
+    "est_E2"
+   ],
+   "coverage": "exact",
+   "why": "0.02 is the p-value in est_E2 and 0.66 is the p-value in est_E1",
+   "number_checks": [
+    {
+     "number": "9.5%",
+     "value": 9.5,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E1",
+     "field": "text_quote"
+    },
+    {
+     "number": "−17.2%",
+     "value": 17.2,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E1",
+     "field": "text_quote"
+    },
+    {
+     "number": "−1.8%",
+     "value": 1.8,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E1",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.02",
+     "value": 0.02,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "−1.7%",
+     "value": 1.7,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E1",
+     "field": "text_quote"
+    },
+    {
+     "number": "−9.4%",
+     "value": 9.4,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E1",
+     "field": "text_quote"
+    },
+    {
+     "number": "5.9%",
+     "value": 5.9,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E1",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.66",
+     "value": 0.66,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E1",
+     "field": "p_value"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "8/8",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Increases in total Mini-Z (scale 10–50; DAX 2.83 [95% CI, +1.28 to +4.37]; Nabla +2.69 [95% CI, +1.14 to +4.23]) and reductions in PTL (scale 0–400; DAX −39.9 [95% CI, −71.9 to −7.9]; Nabla −31.7 [95% CI, −63.8 to +0.4]), and PFI-WE (scale 0–4; DAX 0.32 [95% CI,−0.55 to −0.08]; Nabla −0.23 [95% CI, −0.46 to +0.01]) scores suggest improvement for users of either scribe versus the control.",
+   "kind": "result",
+   "numbers": [
+    "2.83",
+    "+1.28",
+    "+4.37",
+    "+2.69",
+    "+1.14",
+    "+4.23",
+    "−39.9",
+    "−71.9",
+    "−7.9",
+    "−31.7",
+    "−63.8",
+    "+0.4",
+    "0.32",
+    "−0.55",
+    "−0.08",
+    "−0.23",
+    "−0.46",
+    "+0.01"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E11",
+    "est_E12",
+    "est_E13",
+    "est_E14",
+    "est_E15",
+    "est_E16"
+   ],
+   "coverage": "exact",
+   "why": "2.83 is the effect in est_E11",
+   "number_checks": [
+    {
+     "number": "2.83",
+     "value": 2.83,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E11",
+     "field": "effect_reported"
+    },
+    {
+     "number": "1.28",
+     "value": 1.28,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E11",
+     "field": "ci_low"
+    },
+    {
+     "number": "4.37",
+     "value": 4.37,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E11",
+     "field": "ci_high"
+    },
+    {
+     "number": "2.69",
+     "value": 2.69,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E12",
+     "field": "effect_reported"
+    },
+    {
+     "number": "1.14",
+     "value": 1.14,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E12",
+     "field": "ci_low"
+    },
+    {
+     "number": "4.23",
+     "value": 4.23,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E12",
+     "field": "ci_high"
+    },
+    {
+     "number": "−39.9",
+     "value": 39.9,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "est_E15",
+     "field": "effect_reported"
+    },
+    {
+     "number": "−71.9",
+     "value": 71.9,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "est_E15",
+     "field": "ci_low"
+    },
+    {
+     "number": "−7.9",
+     "value": 7.9,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E15",
+     "field": "ci_high"
+    },
+    {
+     "number": "−31.7",
+     "value": 31.7,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "est_E16",
+     "field": "effect_reported"
+    },
+    {
+     "number": "−63.8",
+     "value": 63.8,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "est_E16",
+     "field": "ci_low"
+    },
+    {
+     "number": "0.4",
+     "value": 0.4,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "est_E16",
+     "field": "ci_high"
+    },
+    {
+     "number": "0.32",
+     "value": 0.32,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E13",
+     "field": "effect_reported"
+    },
+    {
+     "number": "−0.55",
+     "value": 0.55,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E13",
+     "field": "ci_low"
+    },
+    {
+     "number": "−0.08",
+     "value": 0.08,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E13",
+     "field": "ci_high"
+    },
+    {
+     "number": "−0.23",
+     "value": 0.23,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E14",
+     "field": "effect_reported"
+    },
+    {
+     "number": "−0.46",
+     "value": 0.46,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E14",
+     "field": "ci_low"
+    },
+    {
+     "number": "0.01",
+     "value": 0.01,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E14",
+     "field": "ci_high"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "18/18",
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "One grade 1 (mild) adverse event was reported, while clinically significant inaccuracies were noted “occasionally” on five-point Likert questions (DAX 2.7 [95% CI, 2.4 to 3.0]; Nabla 2.8 [95% CI, 2.6 to 3.0]).",
+   "kind": "result",
+   "numbers": [
+    "One",
+    "1",
+    "2.7",
+    "2.4",
+    "3.0",
+    "2.8",
+    "2.6",
+    "3.0"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks outcomes for adverse events and inaccuracies.",
+   "number_checks": [
+    {
+     "number": "one",
+     "value": 1.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "2.7",
+     "value": 2.7,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "2.4",
+     "value": 2.4,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "3.0",
+     "value": 3.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "2.8",
+     "value": 2.8,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "2.6",
+     "value": 2.6,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/6",
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "CONCLUSIONS Nabla reduced time-in-note versus the control.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E2"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A11",
+   "page": 1,
+   "text": "Both DAX and Nabla resulted in potential improvements in burnout, task load, and work exhaustion, but these secondary end point findings need confirmation in larger, multicenter trials.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A12",
+   "page": 1,
+   "text": "Clinicians reported that performance was similar across the two distinct platforms, and occasional inaccuracies observed in either scribe require ongoing vigilance.",
+   "kind": "implication",
+   "numbers": [
+    "two"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A13",
+   "page": 1,
+   "text": "(Funded by the University Ambient AI Scribes in Clinical Practice: A Randomized Trial Paul J. Lukac , M.D., M.B.A., M.S.,1 ,2 William Turner , B.S.,3 Sitaram Vangala , M.S.,3 Aaron T. Chin , M.D.,2 ,4 Joshua Khalili , M.D.,5 Ya-Chen Tina Shih , Ph.D.,5 ,6 ,7 ,8 Catherine Sarkisian , M.D., M.S.H.S.,3 ,9 Eric M. Cheng , M.D., M.S.,2 ,10 and John N. Mafi , M.D., M.P.H.3 ,11 Received: September 2, 2025; Revised: September 30, 2025; Accepted: October 8, 2025; Published: November 26, 2025 NEJM AI 2025;2(12) NEJM AI is produced by NEJM Group, a division of the Massachusetts Medical Society.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A14",
+   "page": 1,
+   "text": "Downloaded from ai.nejm.org at Universitaet Basel on October 19, 2026.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A15",
+   "page": 1,
+   "text": "NEJM AI 2 of California, Los Angeles, Department of Medicine and others; ClinicalTrials.gov number, NCT06792890 .)",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A6",
+   "statement": "DAX was used in 33.5% of 24,696 visits; Nabla was used in 29.5% of 23,653 visits.",
+   "unit_id": null,
+   "number": "33.5%",
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A7",
+   "statement": "Nabla users experienced a 9.5% decrease in time-in-note versus the control group, whereas DAX users exhibited no significant change versus the control group.",
+   "unit_id": "U1",
+   "number": "9.5%",
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I5"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D6",
+    "D43"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I5",
+     "page": 2,
+     "text": "32 -34 However, a larger, nonrandomized study of DAX showed no significant changes in financial and EHR-use metrics, while, discordantly, survey respondents in the intervention group subjectively reported decreased EHR time.35 ,36 Separately, in a large pilot study of Nabla, researchers reported that Nabla usage resulted in small reductions in charting time and favorable physician reception.37 Despite the many questions surrounding the use of AI in health care as well as the novel challenges of generative AI (genAI), there is a dearth of randomized clinical trials evalu ating its effectiveness and safety in real-world settings.29 ,38 -40 This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 8,
+     "text": "Discussion In this randomized controlled trial of LLM-powered ambi ent AI scribes, we observed a modest reduction in the time spent on documentation among Nabla users compared with the control."
+    },
+    {
+     "id": "D6",
+     "page": 8,
+     "text": "A central challenge to AI-scribe adoption lies in justifying investment in this costly technology; efficiency gains, such as decreased time-in-note, represent one plausible ratio nale."
+    },
+    {
+     "id": "D43",
+     "page": 9,
+     "text": "Conclusion We observed modest improvement in our primary out come, time-in-note, for Nabla users."
+    }
+   ],
+   "numbers_in_restatements": [
+    "-34",
+    "-40",
+    "32",
+    "36",
+    "38",
+    "one",
+    "two"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A8",
+   "statement": "Increases in total Mini-Z and reductions in PTL and PFI-WE scores suggest improvement for users of either scribe versus the control.",
+   "unit_id": "U2",
+   "number": "2.83",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I5"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D12",
+    "D13",
+    "D14",
+    "D44"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I5",
+     "page": 2,
+     "text": "32 -34 However, a larger, nonrandomized study of DAX showed no significant changes in financial and EHR-use metrics, while, discordantly, survey respondents in the intervention group subjectively reported decreased EHR time.35 ,36 Separately, in a large pilot study of Nabla, researchers reported that Nabla usage resulted in small reductions in charting time and favorable physician reception.37 Despite the many questions surrounding the use of AI in health care as well as the novel challenges of generative AI (genAI), there is a dearth of randomized clinical trials evalu ating its effectiveness and safety in real-world settings.29 ,38 -40 This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 8,
+     "text": "Secondary end points indicate potential improvement in burnout, cognitive task load, and work exhaustion for DAX and Nabla users."
+    },
+    {
+     "id": "D12",
+     "page": 8,
+     "text": "17 ,53 ,54 Two prominent early use cases of genAI, AI scribes and generative pretrained transformer (GPT)– produced draft responses to patient messages (Epic Systems), have shown signs of reducing PTL and burnout, despite limited or no efficiency gains."
+    },
+    {
+     "id": "D13",
+     "page": 8,
+     "text": "32 -34 ,51 Building on these observations, our study provides preliminary sup port for AI scribes’ potential benefit to physician well-be ing, whether accompanied by efficiency gains (Nabla group) or not (DAX group)."
+    },
+    {
+     "id": "D14",
+     "page": 8,
+     "text": "Holistically, the Mini-Z 2.0, PTL, and PFI-WE assess both drivers of burnout (e.g., workload, work conditions) and outcome states (e.g., burnout/exhaustion), and we noted concordant poten tial improvement across both the DAX and Nabla groups."
+    },
+    {
+     "id": "D44",
+     "page": 9,
+     "text": "Though secondary psychometric end points suggest both DAX and Nabla may attenuate burnout and enhance the physician work expe rience, our preliminary findings underscore the need for future long-term studies to validate these trends across multiple institutions, establish a robust cost–benefit anal ysis, measure downstream effects on quality of care and patient safety, and precisely identify clinicians who will benefit most from this technology."
+    }
+   ],
+   "numbers_in_restatements": [
+    "-34",
+    "-40",
+    "17",
+    "2.0",
+    "32",
+    "36",
+    "38",
+    "51",
+    "53",
+    "54",
+    "two"
+   ]
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A9",
+   "statement": "One grade 1 (mild) adverse event was reported, while clinically significant inaccuracies were noted “occasionally” on five-point Likert questions.",
+   "unit_id": null,
+   "number": "1",
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I5"
+   ],
+   "conclusion_ids": [
+    "D16"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I5",
+     "page": 2,
+     "text": "32 -34 However, a larger, nonrandomized study of DAX showed no significant changes in financial and EHR-use metrics, while, discordantly, survey respondents in the intervention group subjectively reported decreased EHR time.35 ,36 Separately, in a large pilot study of Nabla, researchers reported that Nabla usage resulted in small reductions in charting time and favorable physician reception.37 Despite the many questions surrounding the use of AI in health care as well as the novel challenges of generative AI (genAI), there is a dearth of randomized clinical trials evalu ating its effectiveness and safety in real-world settings.29 ,38 -40 This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D16",
+     "page": 8,
+     "text": "When our physicians reported on inaccuracies, they high lighted multiple manifestations, ranging from omissions to pronoun errors, magnifying the ambiguity and nuance in the clinical output of LLMs and suggesting that ongoing physician oversight will be necessary to ensure documentation fidelity and to prevent unintended downstream consequences, such as clinically significant omissions."
+    }
+   ],
+   "numbers_in_restatements": [
+    "-34",
+    "-40",
+    "32",
+    "36",
+    "38",
+    "two"
+   ]
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A10",
+   "statement": "Nabla reduced time-in-note versus the control.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I5"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D43"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I5",
+     "page": 2,
+     "text": "32 -34 However, a larger, nonrandomized study of DAX showed no significant changes in financial and EHR-use metrics, while, discordantly, survey respondents in the intervention group subjectively reported decreased EHR time.35 ,36 Separately, in a large pilot study of Nabla, researchers reported that Nabla usage resulted in small reductions in charting time and favorable physician reception.37 Despite the many questions surrounding the use of AI in health care as well as the novel challenges of generative AI (genAI), there is a dearth of randomized clinical trials evalu ating its effectiveness and safety in real-world settings.29 ,38 -40 This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 8,
+     "text": "Discussion In this randomized controlled trial of LLM-powered ambi ent AI scribes, we observed a modest reduction in the time spent on documentation among Nabla users compared with the control."
+    },
+    {
+     "id": "D43",
+     "page": 9,
+     "text": "Conclusion We observed modest improvement in our primary out come, time-in-note, for Nabla users."
+    }
+   ],
+   "numbers_in_restatements": [
+    "-34",
+    "-40",
+    "32",
+    "36",
+    "38",
+    "two"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 8,
+   "text": "Discussion In this randomized controlled trial of LLM-powered ambi ent AI scribes, we observed a modest reduction in the time spent on documentation among Nabla users compared with the control."
+  },
+  {
+   "id": "D2",
+   "page": 8,
+   "text": "Secondary end points indicate potential improvement in burnout, cognitive task load, and work exhaustion for DAX and Nabla users."
+  },
+  {
+   "id": "D3",
+   "page": 8,
+   "text": "Physicians found the scribes easy to use and felt that the technology allowed them to better engage with their patients, results which may reflect additional mechanisms for reduced burnout aside from documentation time-savings."
+  },
+  {
+   "id": "D4",
+   "page": 8,
+   "text": "For one of the most anticipated and rapidly adopted technological inno vations in U.S. health care since the Health Information Technology for Economic and Clinical Health (HITECH) Act incentivized EHRs, these empirical findings are con sistent with prior observational studies showing optimistic results32 -34 ,37 and reveal similar performance and reception across the two platforms."
+  },
+  {
+   "id": "D5",
+   "page": 8,
+   "text": "More broadly, by embedding a randomized trial within routine practice, our study pro vides high-quality real-world evidence and can serve as a model for scientifically sound and ethically responsible AI integration."
+  },
+  {
+   "id": "D6",
+   "page": 8,
+   "text": "A central challenge to AI-scribe adoption lies in justifying investment in this costly technology; efficiency gains, such as decreased time-in-note, represent one plausible ratio nale."
+  },
+  {
+   "id": "D7",
+   "page": 8,
+   "text": "In a recent report from Peterson Health Technology Institute, health-system leaders identified increasing the “number of patient encounters per period” and “accu racy or completeness of coding for billing purposes” as two financial metrics."
+  },
+  {
+   "id": "D8",
+   "page": 8,
+   "text": "31 The former, however, contradicts a potential benefit documented in this study and others — improved clinician well-being — and risks exacerbating physician disillusionment."
+  },
+  {
+   "id": "D9",
+   "page": 8,
+   "text": "Prior research suggests that burnout costs U.S. health systems $7600 per physician per year (2015 dollars), 7 translating to $36.5 million annually if applied to the 4800 physicians at UCLA."
+  },
+  {
+   "id": "D10",
+   "page": 8,
+   "text": "Any improve ment in physicians’ experience of work and reduction in stress from work could translate to savings from decreases in burnout-associated turnover and reduced clinical hours, and future research should determine the precise budget ary impact of this nascent technology."
+  },
+  {
+   "id": "D11",
+   "page": 8,
+   "text": "On a broader scale, generative AI (genAI) is increasingly seen as a potential means to ease physicians’ documen tation burden, a known contributor to EHR-mediated burnout."
+  },
+  {
+   "id": "D12",
+   "page": 8,
+   "text": "17 ,53 ,54 Two prominent early use cases of genAI, AI scribes and generative pretrained transformer (GPT)– produced draft responses to patient messages (Epic Systems), have shown signs of reducing PTL and burnout, despite limited or no efficiency gains."
+  },
+  {
+   "id": "D13",
+   "page": 8,
+   "text": "32 -34 ,51 Building on these observations, our study provides preliminary sup port for AI scribes’ potential benefit to physician well-be ing, whether accompanied by efficiency gains (Nabla group) or not (DAX group)."
+  },
+  {
+   "id": "D14",
+   "page": 8,
+   "text": "Holistically, the Mini-Z 2.0, PTL, and PFI-WE assess both drivers of burnout (e.g., workload, work conditions) and outcome states (e.g., burnout/exhaustion), and we noted concordant poten tial improvement across both the DAX and Nabla groups."
+  },
+  {
+   "id": "D15",
+   "page": 8,
+   "text": "Nevertheless, these secondary outcomes warrant cautious and nuanced interpretation and need to be confirmed in larger trials."
+  },
+  {
+   "id": "D16",
+   "page": 8,
+   "text": "When our physicians reported on inaccuracies, they high lighted multiple manifestations, ranging from omissions to pronoun errors, magnifying the ambiguity and nuance in the clinical output of LLMs and suggesting that ongoing physician oversight will be necessary to ensure documentation fidelity and to prevent unintended downstream consequences, such as clinically significant omissions."
+  },
+  {
+   "id": "D17",
+   "page": 8,
+   "text": "Yet there remains a wide gap between our ability to deploy genAI at scale and our ability to validate genAI at scale."
+  },
+  {
+   "id": "D18",
+   "page": 8,
+   "text": "As noted by Bedi et al.,55 this is partly attributable to a lack of stan dardized tasks and dimensions of evaluation; for example, with AI scribes, should we focus on accuracy and factuality or omissions and comprehensiveness?"
+  },
+  {
+   "id": "D19",
+   "page": 8,
+   "text": "Historically, qual ity assessment of EHR documentation has relied on man ual human review with frameworks such as the Physician Documentation Quality Instrument — 9 (PDQI-9)."
+  },
+  {
+   "id": "D20",
+   "page": 8,
+   "text": "56 Given that LLMs are nondeterministic and subject to versioning, which can influence output over time, relying on frequent user feedback for quality assurance is both unrealistic and may itself exacerbate task load.57 NEJM AI is produced by NEJM Group, a division of the Massachusetts Medical Society."
+  },
+  {
+   "id": "D21",
+   "page": 8,
+   "text": "Downloaded from ai.nejm.org at Universitaet Basel on October 19, 2026."
+  },
+  {
+   "id": "D22",
+   "page": 9,
+   "text": "NEJM AI 9 One potential solution would be for LLMs to augment or replace human evaluators (i.e., LLMs as quality control agents)."
+  },
+  {
+   "id": "D23",
+   "page": 9,
+   "text": "58 As noted by Croxford et al., this too comes with pitfalls, such as the rapid evolution of LLMs outpacing our ability to validate the LLM evaluators, LLMs’ inherent reliance on and sensitivity to prompts, and the challenge in replicating a physician’s nuanced clinical judgement, which is necessary to determine if generated content is meaningful in the context of a patient’s clinical course."
+  },
+  {
+   "id": "D24",
+   "page": 9,
+   "text": "59 To be sure, the medical profession must embrace AI education and promote widespread AI literacy — essential steps toward safely and effectively integrating these tools into clinical practice."
+  },
+  {
+   "id": "D25",
+   "page": 9,
+   "text": "STRENGTHS AND LIMITATIONS Our study highlights several strengths and methodological insights."
+  },
+  {
+   "id": "D26",
+   "page": 9,
+   "text": "First, a randomized clinical trial represents the ideal method to control for selection biases, which is particularly important for optional workflows, such as whether or not to use an AI scribe."
+  },
+  {
+   "id": "D27",
+   "page": 9,
+   "text": "Second, unlike static interventions in pharmaceutical trials, these tools rapidly evolve, even over the course of a months-long study."
+  },
+  {
+   "id": "D28",
+   "page": 9,
+   "text": "Thus, a short, contem poraneous study period was advantageous in minimizing bias from product changes while also avoiding the pitfalls of offering each vendor sequentially, where one product could mature more than the other."
+  },
+  {
+   "id": "D29",
+   "page": 9,
+   "text": "This study has limitations."
+  },
+  {
+   "id": "D30",
+   "page": 9,
+   "text": "First, it was conducted among 238 physicians at a single academic institution on Englishonly encounters from November 4, 2024 to January 3, 2025, and thus, our findings may not be broadly applica ble to different practice settings or other times of the year."
+  },
+  {
+   "id": "D31",
+   "page": 9,
+   "text": "Second, our participants were mostly female, which could reduce generalizability given that females represent 38.1% of all physicians nationally."
+  },
+  {
+   "id": "D32",
+   "page": 9,
+   "text": "60 However, the inclusion of multiple specialties strengthens overall generalizability."
+  },
+  {
+   "id": "D33",
+   "page": 9,
+   "text": "Third, our trial was tightly scheduled due to limitations imposed by contract terms, which stipulated the length and number of users, and contributed to the postcommence ment trial registration."
+  },
+  {
+   "id": "D34",
+   "page": 9,
+   "text": "This may have limited the degree of impact, given the time it takes to gain dexterity."
+  },
+  {
+   "id": "D35",
+   "page": 9,
+   "text": "The brev ity may have also disincentivized physicians from investing time in learning the tool and customizing it, which could lead to an underestimation of positive results."
+  },
+  {
+   "id": "D36",
+   "page": 9,
+   "text": "Of note, while formal interaction testing was negative, we observed a month-to-month reduction trend in time-in-note, which may suggest a learning curve and potentially larger reduc tions over time."
+  },
+  {
+   "id": "D37",
+   "page": 9,
+   "text": "Fourth, physicians had the ability to edit the AI-generated text in both the scribe platforms and in Epic’s note-writing interface, and we learned midway through the trial that Epic’s Signal metrics do not account for platform time."
+  },
+  {
+   "id": "D38",
+   "page": 9,
+   "text": "Hence, reported time savings for time-in-note may represent an overestimation."
+  },
+  {
+   "id": "D39",
+   "page": 9,
+   "text": "This underrecognized limita tion affects all AI scribe studies reporting Epic’s Signal metrics."
+  },
+  {
+   "id": "D40",
+   "page": 9,
+   "text": "Fifth, Nabla was not directly integrated within Epic’s mobile application (Haiku), whereas DAX was."
+  },
+  {
+   "id": "D41",
+   "page": 9,
+   "text": "Thus, Nabla users had to launch an encounter from a desktop to prompt a push notification on their phone, potentially affecting the physicians’ usability impressions."
+  },
+  {
+   "id": "D42",
+   "page": 9,
+   "text": "Sixth, there is poten tial for nonresponse bias with the poststudy survey, which could skew survey results positively or negatively."
+  },
+  {
+   "id": "D43",
+   "page": 9,
+   "text": "Conclusion We observed modest improvement in our primary out come, time-in-note, for Nabla users."
+  },
+  {
+   "id": "D44",
+   "page": 9,
+   "text": "Though secondary psychometric end points suggest both DAX and Nabla may attenuate burnout and enhance the physician work expe rience, our preliminary findings underscore the need for future long-term studies to validate these trends across multiple institutions, establish a robust cost–benefit anal ysis, measure downstream effects on quality of care and patient safety, and precisely identify clinicians who will benefit most from this technology."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C2",
+   "number": "9.5%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "Nabla users experienced a 9.5% decrease in time-in-note versus the control group, whereas DAX users exhibited no significant change versus the control group."
+  },
+  {
+   "claim_id": "C3",
+   "number": "2.83",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "Increases in total Mini-Z and reductions in PTL and PFI-WE scores suggest improvement for users of either scribe versus the control."
+  },
+  {
+   "claim_id": "C5/I5",
+   "number": "32",
+   "unit_id": "U1",
+   "from": "I5",
+   "statement": "32 -34 However, a larger, nonrandomized study of DAX showed no significant changes in financial and EHR-use metrics, while, discordantly, survey respondents in the intervention group subjectively reported decreased EHR time.35 ,36 Separately, in a large pilot study of Nabla, researchers reported that Nabla usage resulted in small reductions in charting time and favorable physician reception.37 Despite the many questions surrounding the use of AI in health care as well as the novel challenges of generative AI (genAI), there is a dearth of randomized clinical trials evalu ating its effectiveness and safety in real-world settings.29 ,38 -40 This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety."
+  },
+  {
+   "claim_id": "C5/I5",
+   "number": "-34",
+   "unit_id": "U1",
+   "from": "I5",
+   "statement": "32 -34 However, a larger, nonrandomized study of DAX showed no significant changes in financial and EHR-use metrics, while, discordantly, survey respondents in the intervention group subjectively reported decreased EHR time.35 ,36 Separately, in a large pilot study of Nabla, researchers reported that Nabla usage resulted in small reductions in charting time and favorable physician reception.37 Despite the many questions surrounding the use of AI in health care as well as the novel challenges of generative AI (genAI), there is a dearth of randomized clinical trials evalu ating its effectiveness and safety in real-world settings.29 ,38 -40 This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety."
+  },
+  {
+   "claim_id": "C5/I5",
+   "number": "36",
+   "unit_id": "U1",
+   "from": "I5",
+   "statement": "32 -34 However, a larger, nonrandomized study of DAX showed no significant changes in financial and EHR-use metrics, while, discordantly, survey respondents in the intervention group subjectively reported decreased EHR time.35 ,36 Separately, in a large pilot study of Nabla, researchers reported that Nabla usage resulted in small reductions in charting time and favorable physician reception.37 Despite the many questions surrounding the use of AI in health care as well as the novel challenges of generative AI (genAI), there is a dearth of randomized clinical trials evalu ating its effectiveness and safety in real-world settings.29 ,38 -40 This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety."
+  },
+  {
+   "claim_id": "C5/I5",
+   "number": "38",
+   "unit_id": "U1",
+   "from": "I5",
+   "statement": "32 -34 However, a larger, nonrandomized study of DAX showed no significant changes in financial and EHR-use metrics, while, discordantly, survey respondents in the intervention group subjectively reported decreased EHR time.35 ,36 Separately, in a large pilot study of Nabla, researchers reported that Nabla usage resulted in small reductions in charting time and favorable physician reception.37 Despite the many questions surrounding the use of AI in health care as well as the novel challenges of generative AI (genAI), there is a dearth of randomized clinical trials evalu ating its effectiveness and safety in real-world settings.29 ,38 -40 This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety."
+  },
+  {
+   "claim_id": "C5/I5",
+   "number": "-40",
+   "unit_id": "U1",
+   "from": "I5",
+   "statement": "32 -34 However, a larger, nonrandomized study of DAX showed no significant changes in financial and EHR-use metrics, while, discordantly, survey respondents in the intervention group subjectively reported decreased EHR time.35 ,36 Separately, in a large pilot study of Nabla, researchers reported that Nabla usage resulted in small reductions in charting time and favorable physician reception.37 Despite the many questions surrounding the use of AI in health care as well as the novel challenges of generative AI (genAI), there is a dearth of randomized clinical trials evalu ating its effectiveness and safety in real-world settings.29 ,38 -40 This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety."
+  },
+  {
+   "claim_id": "C5/I5",
+   "number": "two",
+   "unit_id": "U1",
+   "from": "I5",
+   "statement": "32 -34 However, a larger, nonrandomized study of DAX showed no significant changes in financial and EHR-use metrics, while, discordantly, survey respondents in the intervention group subjectively reported decreased EHR time.35 ,36 Separately, in a large pilot study of Nabla, researchers reported that Nabla usage resulted in small reductions in charting time and favorable physician reception.37 Despite the many questions surrounding the use of AI in health care as well as the novel challenges of generative AI (genAI), there is a dearth of randomized clinical trials evalu ating its effectiveness and safety in real-world settings.29 ,38 -40 This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C2",
+   "number": "9.5%",
+   "estimate_ids": [
+    "est_E2"
+   ],
+   "printed_in": null,
+   "formula": "abs((ci_low + ci_high) / 2) * 100",
+   "inputs": [
+    {
+     "name": "ci_low",
+     "estimate_id": "est_E2",
+     "field": "ci_low"
+    },
+    {
+     "name": "ci_high",
+     "estimate_id": "est_E2",
+     "field": "ci_high"
+    }
+   ],
+   "why": "The 9.5% decrease is calculated as the absolute value of the midpoint of the confidence interval for the percent change in time in notes for Nabla users versus control, converted to a percentage.",
+   "unit_id": "U1",
+   "claimed_value": 9.5,
+   "verified": true,
+   "computed": 9.5,
+   "cells": [
+    {
+     "name": "ci_low",
+     "estimate_id": "est_E2",
+     "field": "ci_low",
+     "value": -0.17,
+     "source": "Table 2, panel Efficiency Metrics (%), col Nabla vs. Control Difference, row Time in notes per note†",
+     "page": 6
+    },
+    {
+     "name": "ci_high",
+     "estimate_id": "est_E2",
+     "field": "ci_high",
+     "value": -0.02,
+     "source": "Table 2, panel Efficiency Metrics (%), col Nabla vs. Control Difference, row Time in notes per note†",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "C3",
+   "number": "2.83",
+   "estimate_ids": [
+    "est_E11"
+   ],
+   "printed_in": "est_E11.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 2.83 is printed directly as the reported mean difference in the composite Mini-Z score for DAX versus control.",
+   "unit_id": "U2",
+   "claimed_value": 2.83,
+   "verified": true,
+   "computed": 2.83,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_E11",
+     "field": "effect_reported",
+     "value": "2.83",
+     "source": "Table 2, panel Mini-Z 2.0, col DAX vs. Control Difference, row Composite",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "C5/I5",
+   "number": "32",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 32 is a citation reference in the text, not a result derived from the printed estimates.",
+   "unit_id": "U1",
+   "claimed_value": 32.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C5/I5",
+   "number": "-34",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 34 is part of a citation range in the text, not a result derived from the printed estimates.",
+   "unit_id": "U1",
+   "claimed_value": 34.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C5/I5",
+   "number": "36",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 36 is a citation reference in the text, not a result derived from the printed estimates.",
+   "unit_id": "U1",
+   "claimed_value": 36.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C5/I5",
+   "number": "38",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 38 is part of a citation range in the text, not a result derived from the printed estimates.",
+   "unit_id": "U1",
+   "claimed_value": 38.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C5/I5",
+   "number": "-40",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 40 is part of a citation range in the text, not a result derived from the printed estimates.",
+   "unit_id": "U1",
+   "claimed_value": 40.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C5/I5",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'two' is a count of the AI scribes evaluated in the trial (DAX and Nabla), not a result derived from the printed estimates.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C2",
+    "C5"
+   ],
+   "numeric_claims": [
+    "C2"
+   ],
+   "branch": "several claims, one numeric → prefer it → derived",
+   "main": [
+    "est_E2"
+   ],
+   "chain": "C2",
+   "note": ""
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C3"
+   ],
+   "numeric_claims": [
+    "C3"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "est_E11"
+   ],
+   "chain": "C3",
+   "note": "",
+   "aggregate": [
+    "O6: Mini-Z 2.0: Composite — Poststudy survey",
+    "O12: Binary Mini-Z 2.0: Composite — joyful Workplace — Poststudy survey"
+   ]
+  }
+ ]
+}

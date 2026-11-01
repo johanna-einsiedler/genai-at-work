@@ -1,0 +1,3052 @@
+{
+ "record_id": "fe119dffd2eb",
+ "title": "Whose voice counts? The role of large language models in public commenting",
+ "at": "2026-11-01 18:41",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 31399,
+  "output_tokens": 2512,
+  "thinking_tokens": 9812
+ },
+ "cost": 0.210686,
+ "tasks": [
+  {
+   "quote": "In the first part of the study, 386 participants engaged with a real policy submitted for public comment in 2019, with half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Reading policy and writing mock comment",
+   "description": "Participants read the executive summary of the 2019 Repeal of the Clean Power Plan and wrote a mock comment in response to a federal agency. These comments were subsequently evaluated both by human graders and by ChatGPT.",
+   "sample": "386 online participants recruited from Prolific",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "the other half (N = 193) completing the same task without access to AI tools.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "without access to AI tools",
+   "sample": "online participants from Prolific",
+   "n": 193,
+   "n_quote": "the other half (N = 193) completing the same task without access to AI tools.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "half of the participants (N = 193) having access to ChatGPT,",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to ChatGPT to support reading and writing",
+   "sample": "online participants from Prolific",
+   "n": 193,
+   "n_quote": "half of the participants (N = 193) having access to ChatGPT,",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we asked how well they understood the policy document, what they identified as the main policies being proposed",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Self-reported understanding of the policy document",
+   "unit": "1-5 Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported survey question",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "what challenges they faced in reading the policy and writing the comment, and the ease with which they wrote the comment.",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Self-reported ease of writing a comment",
+   "unit": "1-5 Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported survey question",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "We coded responses that were confused (“idk”), vague (“clean power plan” or “policy draft”) or incorrect",
+   "page": 8,
+   "outcome_id": "O3",
+   "measure": "Inability to accurately summarize the main policies proposed",
+   "unit": "percentage of participants",
+   "direction": "down",
+   "how_measured": "Coding of open-ended survey responses",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "We asked our “elite” participants to rate the overall quality of the comments on a 1–4 scale.",
+   "page": 6,
+   "outcome_id": "O4",
+   "measure": "Overall quality of the comments",
+   "unit": "1-4 Likert scale",
+   "direction": "up",
+   "how_measured": "Human evaluator ratings based on a standard rubric",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "These questions asked participants to what degree they agreed or disagreed that the comment’s introduction, argumentation, reasoning based on evidence, acknowledgment of trade-offs, and conclusion met the rubrics standard of a “strong” comment.",
+   "page": 6,
+   "outcome_id": "O5",
+   "measure": "Quality of comment components (introduction, argumentation, evidence, trade-offs, conclusion)",
+   "unit": "1-5 Likert scale",
+   "direction": "up",
+   "how_measured": "Human evaluator ratings based on a standard rubric",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "By way of comparison, we also tasked ChatGPT with reviewing the comments, giving it the same rubric that we had given the human evaluators.",
+   "page": 6,
+   "outcome_id": "O6",
+   "measure": "Overall quality of the comments as evaluated by ChatGPT",
+   "unit": "1-4 Likert scale",
+   "direction": "up",
+   "how_measured": "ChatGPT evaluation using the same rubric as human evaluators",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.",
+   "page": 8,
+   "outcome_id": "O7",
+   "measure": "Frequency of reported comprehension challenges",
+   "unit": "percentage of comments",
+   "direction": "down",
+   "how_measured": "Coding of open-ended survey responses to classify themes",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes and patterns, as illustrated in Table 2.",
+   "page": 8,
+   "outcome_id": "O8",
+   "measure": "Frequency of reported writing challenges",
+   "unit": "percentage of comments",
+   "direction": "down",
+   "how_measured": "Coding of open-ended survey responses to classify themes",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "While the treatment group reported slightly higher levels of understanding compared to the control group, this difference was not statistically significant; a Wilcoxon rank-sum test revealed a p-value of 0.092.",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Task 1, T1 versus C1 on self-reported understanding of the policy document for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high-educated participants",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Task 1, T1 versus C1 on self-reported understanding of the policy document for high-educated participants.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-educated participants",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Task 1, T1 versus C1 on self-reported understanding of the policy document for low-educated participants.",
+   "check": "page"
+  },
+  {
+   "quote": "While these descriptive findings suggest that AI access may have assisted comprehension for both experimental groups, there was no statistically significant interaction between education and ChatGPT access.",
+   "page": 7,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Task 1, T1 versus C1 on self-reported understanding of the policy document, interaction with education for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "A bivariate linear regression with self-reported ease of writing a comment as the dependent variable and treatmentgroup assignment as the independent variable generated a coefficient of 0.53",
+   "page": 7,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Task 1, T1 versus C1 on self-reported ease of writing a comment for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI,",
+   "page": 7,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "high-educated participants",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Task 1, T1 versus C1 on self-reported ease of writing a comment for high-educated participants.",
+   "check": "page"
+  },
+  {
+   "quote": "while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+   "page": 7,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "low-educated participants",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Task 1, T1 versus C1 on self-reported ease of writing a comment for low-educated participants.",
+   "check": "page"
+  },
+  {
+   "quote": "finding that 31.6% of comments submitted by the control group ( N = 61) and 21.2% of those submitted by participants in the treatment group ( N = 41) could not accurately summarize the proposed policy they had read.",
+   "page": 8,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Task 1, T1 versus C1 on inability to accurately summarize the main policies proposed for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Unlike a simple comparison of averages, this model provides a more precise estimate of ChatGPT’s impact, showing that access to the tool increases overall comment quality scores by approximately 1.37 units or 45.83% on average.",
+   "page": 9,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Task 1, T1 versus C1 on overall quality of the comments for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored significantly higher at 2.88 (SD = 1.08, N = 53).",
+   "page": 9,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "participants with more than a high school education",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Task 1, T1 versus C1 on overall quality of the comments for participants with more than a high school education.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).",
+   "page": 9,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "participants with less than a high school education",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Task 1, T1 versus C1 on overall quality of the comments for participants with less than a high school education.",
+   "check": "page"
+  },
+  {
+   "quote": "We also tested this relationship by interacting the educational attainment and treatment variables, finding that the effect of access to ChatGPT does not vary based on educational attainment",
+   "page": 9,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Task 1, T1 versus C1 on overall quality of the comments, interaction with educational attainment for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "On average, participants with access to ChatGPT received higher scores for their comments’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units",
+   "page": 9,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Task 1, T1 versus C1 on quality of comment components for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).",
+   "page": 10,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Task 1, T1 versus C1 on overall quality of the comments as evaluated by ChatGPT for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "interacting our treatment variable with an ordinal measure of commenter education yielded a coefficient of −0.304",
+   "page": 10,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Task 1, T1 versus C1 on overall quality of the comments as evaluated by ChatGPT, interaction with education for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.",
+   "page": 8,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, T1 versus C1 on frequency of reported comprehension challenges for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "What challenges, if any, did you face while writing your comment? ” also revealed common themes and patterns, as illustrated in Table 2.",
+   "page": 8,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, T1 versus C1 on frequency of reported writing challenges for the full sample.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "The authors lead with the Wilcoxon rank-sum test and comparison of means in the text to answer the primary research question regarding comprehension.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Comparison of means and Wilcoxon rank-sum test",
+   "n_ref": 193,
+   "mean_ref": 2.46,
+   "sd_ref": 1.02,
+   "n_treat": 193,
+   "mean_treat": 2.61,
+   "sd_treat": 1.01,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.092,
+   "p_reported": "0.092",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E1_2",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Presented as an alternative specification alongside the main Wilcoxon test.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Bivariate regression model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.155",
+   "effect_value": 0.155,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.135,
+   "p_reported": "0.135",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Similarly, a bivariate regression model assessing the relationship between LLM access and self-reported understanding produced a coef ﬁcient of 0.155 (p = 0.135), further indicating that the treatment had no statistically signi ﬁcant effect on participants ’ self-reported comprehension.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "The single text statement describing the result for high-educated participants.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Comparison of means for high-educated participants",
+   "n_ref": 93,
+   "mean_ref": 2.51,
+   "sd_ref": 0.97,
+   "n_treat": 92,
+   "mean_treat": 2.79,
+   "sd_treat": 0.97,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "The authors lead with the Wilcoxon rank-sum test and comparison of means to present this result.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Comparison of means and Wilcoxon rank-sum test",
+   "n_ref": 193,
+   "mean_ref": 2.6,
+   "sd_ref": 1.16,
+   "n_treat": 193,
+   "mean_treat": 3.13,
+   "sd_treat": 1.3,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 4.77e-05,
+   "p_reported": "4.77 × 10−5***",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Participants in the treatment group reported an average response of 3.13 (SD= 1.3, N = 193) compared to 2.60 (SD= 1.16, N = 193) in the control group, and a Wilcoxon rank-sum test yielded a p-value of 4.77 × 10−5***.",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E5_2",
+   "estimand_id": "E5",
+   "role": "supporting",
+   "why_role": "Presented as an alternative specification for the main finding.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Bivariate linear regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.53",
+   "effect_value": 0.53,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "2.79× 10−5***",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "A bivariate linear regression with self-reported ease of writing a comment as the dependent variable and treatmentgroup assignment as the independent variable generated a coef ﬁcient of 0.53 ( p = 2.79× 10−5***), further demonstrating that ChatGPT access had a highly signiﬁcant positive effect on participants’ perceived ability to write comments.",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E5_3",
+   "estimand_id": "E5",
+   "role": "robustness",
+   "why_role": "Used as a control regression to confirm findings.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Linear regression with educational achievement as a control",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.53",
+   "effect_value": 0.53,
+   "effect_type": "regression_coefficient",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "2.3 × 10 −5***",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10 −5***) for the treatment variable...",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E5_4",
+   "estimand_id": "E5",
+   "role": "robustness",
+   "why_role": "Described as a robustness check with additional demographic controls.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Linear regression with demographic control variables",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "The treatment effect remains highly statistically signi ﬁcant ( p < 0.001) when education, gender, race, income, and political ideology were included as control variables in the model...",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "The single text statement describing the result for high-educated participants.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Comparison of means for high-educated participants",
+   "n_ref": 93,
+   "mean_ref": 2.62,
+   "sd_ref": 1.11,
+   "n_treat": 92,
+   "mean_treat": 3.25,
+   "sd_treat": 1.27,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI...",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E7_1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "The single text statement describing the result for low-educated participants.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Comparison of means for low-educated participants",
+   "n_ref": 100,
+   "mean_ref": 2.58,
+   "sd_ref": 1.21,
+   "n_treat": 101,
+   "mean_treat": 3.02,
+   "sd_treat": 1.33,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "...while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E8_1",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Comparison of proportions reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Comparison of percentages",
+   "n_ref": null,
+   "mean_ref": 31.6,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 21.2,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "We coded responses that were confused ( “idk”), vague ( “clean power plan ” or “policy draft”) or incorrect ( “Air Heater and Duct Leakage Control”), ﬁnding that 31.6% of comments submitted by the control group ( N = 61) and 21.2% of those submitted by participants in the treatment group ( N = 41) could not accurately summarize the proposed policy they had read.",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E8_2",
+   "estimand_id": "E8",
+   "role": "supporting",
+   "why_role": "Derived interpretation of the percentage difference.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Difference in proportions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "~10%",
+   "effect_value": -10,
+   "effect_type": "difference_in_differences",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Approximately 10% more participants in the control group provided inaccurate responses compared to the treatment group, suggesting that access to LLMs may have enhanced participant understanding...",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E9_1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "The cumulative link mixed model provides a more precise estimate and is emphasized by the authors as the main finding.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Cumulative link mixed model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.37",
+   "effect_value": 1.37,
+   "effect_type": "regression_coefficient",
+   "effect_units": "units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Unlike a simple comparison of averages, this model provides a more precise estimate of ChatGPT ’s impact, showing that access to the tool increases overall comment quality scores by approximately 1.37 units or 45.83% on average.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E9_2",
+   "estimand_id": "E9",
+   "role": "supporting",
+   "why_role": "Equivalent representation of the main model finding in percentage form.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Cumulative link mixed model (percentage change)",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "45.83",
+   "effect_value": 45.83,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Unlike a simple comparison of averages, this model provides a more precise estimate of ChatGPT ’s impact, showing that access to the tool increases overall comment quality scores by approximately 1.37 units or 45.83% on average.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E10_1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "The single text statement describing the result for high-educated participants.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Comparison of means for participants with more than high school education",
+   "n_ref": 53,
+   "mean_ref": 2.0,
+   "sd_ref": 1.17,
+   "n_treat": 53,
+   "mean_treat": 2.88,
+   "sd_treat": 1.08,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E11_1",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "The single text statement describing the result for low-educated participants.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Comparison of means for participants with less than high school education",
+   "n_ref": 66,
+   "mean_ref": 1.9,
+   "sd_ref": 1.09,
+   "n_treat": 69,
+   "mean_treat": 2.69,
+   "sd_treat": 1.12,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E13_1",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "First component in a sequence measuring specific elements of the overall outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Cumulative link mixed model for comment introduction component",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.12",
+   "effect_value": 1.12,
+   "effect_type": "regression_coefficient",
+   "effect_units": "units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E13_2",
+   "estimand_id": "E13",
+   "role": "supporting",
+   "why_role": "Second component of the rubric breakdown.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Cumulative link mixed model for comment argumentation component",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.25",
+   "effect_value": 1.25,
+   "effect_type": "regression_coefficient",
+   "effect_units": "units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E13_3",
+   "estimand_id": "E13",
+   "role": "supporting",
+   "why_role": "Third component of the rubric breakdown.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Cumulative link mixed model for comment use of evidence component",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.21",
+   "effect_value": 1.21,
+   "effect_type": "regression_coefficient",
+   "effect_units": "units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E13_4",
+   "estimand_id": "E13",
+   "role": "supporting",
+   "why_role": "Fourth component of the rubric breakdown.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Cumulative link mixed model for comment assessment of trade-offs component",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.44",
+   "effect_value": 1.44,
+   "effect_type": "regression_coefficient",
+   "effect_units": "units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E13_5",
+   "estimand_id": "E13",
+   "role": "supporting",
+   "why_role": "Fifth component of the rubric breakdown.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Cumulative link mixed model for comment conclusions component",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.34",
+   "effect_value": 1.34,
+   "effect_type": "regression_coefficient",
+   "effect_units": "units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E14_1",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Comparison of raw means is commonly presented first in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Comparison of means for overall quality evaluated by ChatGPT",
+   "n_ref": 119,
+   "mean_ref": 2.4,
+   "sd_ref": 0.48,
+   "n_treat": 122,
+   "mean_treat": 2.83,
+   "sd_treat": 0.65,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E14_2",
+   "estimand_id": "E14",
+   "role": "supporting",
+   "why_role": "Regression provided to establish statistical significance.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Regression model for overall quality evaluated by ChatGPT",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "2.53 × 10 −7***",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10 −7***) whereas participant education had no signiﬁcant effect.",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E16_1",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "The first outcome in the category list for comprehension challenges.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Frequency (% of comments)",
+    "row": "Too many/unclear acronyms/ abbreviations",
+    "page": 8
+   },
+   "specification": "Percentage of participants citing acronyms/abbreviations as challenge",
+   "n_ref": null,
+   "mean_ref": 14.5,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 10.8,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Too many/unclear acronyms/ abbreviations | 28 (14.5%) | 21 (10.8%)",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E16_2",
+   "estimand_id": "E16",
+   "role": "supporting",
+   "why_role": "An additional category in the comprehension challenges table.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Frequency (% of comments)",
+    "row": "Length of policy",
+    "page": 8
+   },
+   "specification": "Percentage of participants citing length of policy as challenge",
+   "n_ref": null,
+   "mean_ref": 27.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 27.9,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Length of policy | 53 (27.4%) | 54 (27.9%)",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E16_3",
+   "estimand_id": "E16",
+   "role": "supporting",
+   "why_role": "An additional category in the comprehension challenges table.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Frequency (% of comments)",
+    "row": "Unfamiliarity of topic",
+    "page": 8
+   },
+   "specification": "Percentage of participants citing unfamiliarity as challenge",
+   "n_ref": null,
+   "mean_ref": 9.8,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 6.7,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Unfamiliarity of topic | 19 (9.8%) | 13 (6.7%)",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E16_4",
+   "estimand_id": "E16",
+   "role": "supporting",
+   "why_role": "An additional category in the comprehension challenges table.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Frequency (% of comments)",
+    "row": "Jargon/legalese/verbiage",
+    "page": 8
+   },
+   "specification": "Percentage of participants citing jargon/legalese as challenge",
+   "n_ref": null,
+   "mean_ref": 33.6,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 29.5,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Jargon/legalese/verbiage | 65 (33.6%) | 57 (29.5%)",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E16_5",
+   "estimand_id": "E16",
+   "role": "supporting",
+   "why_role": "An additional category in the comprehension challenges table.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Frequency (% of comments)",
+    "row": "Formatting",
+    "page": 8
+   },
+   "specification": "Percentage of participants citing formatting as challenge",
+   "n_ref": null,
+   "mean_ref": 9.8,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 7.7,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Formatting | 19 (9.8%) | 15 (7.7%)",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E16_6",
+   "estimand_id": "E16",
+   "role": "supporting",
+   "why_role": "An additional category in the comprehension challenges table.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Frequency (% of comments)",
+    "row": "No challenge",
+    "page": 8
+   },
+   "specification": "Percentage of participants citing no challenge",
+   "n_ref": null,
+   "mean_ref": 15.02,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 18.6,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "No challenge | 29 (15.02%) | 36 (18.6%)",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E17_1",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "The first outcome in the category list for writing challenges.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Frequency (% of comments)",
+    "row": "Not understanding original policy/ uninformed",
+    "page": 9
+   },
+   "specification": "Percentage of participants citing not understanding as writing challenge",
+   "n_ref": null,
+   "mean_ref": 30.5,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 17.6,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Not understanding original policy/ uninformed | 59 (30.5%) | 34 (17.6%)",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E17_2",
+   "estimand_id": "E17",
+   "role": "supporting",
+   "why_role": "An additional category in the writing challenges table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Frequency (% of comments)",
+    "row": "Trouble deciding opinion",
+    "page": 9
+   },
+   "specification": "Percentage of participants citing trouble deciding opinion as challenge",
+   "n_ref": null,
+   "mean_ref": 10.3,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 6.7,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Trouble deciding opinion | 20 (10.3%) | 13 (6.7%)",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E17_3",
+   "estimand_id": "E17",
+   "role": "supporting",
+   "why_role": "An additional category in the writing challenges table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Frequency (% of comments)",
+    "row": "Trouble formulating opinion",
+    "page": 9
+   },
+   "specification": "Percentage of participants citing trouble formulating opinion as challenge",
+   "n_ref": null,
+   "mean_ref": 22.7,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 16.5,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Trouble formulating opinion | 44 (22.7%) | 32 (16.5%)",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E17_4",
+   "estimand_id": "E17",
+   "role": "supporting",
+   "why_role": "An additional category in the writing challenges table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Frequency (% of comments)",
+    "row": "Finding evidence",
+    "page": 9
+   },
+   "specification": "Percentage of participants citing finding evidence as challenge",
+   "n_ref": null,
+   "mean_ref": 3.6,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 1.5,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Finding evidence | 7 (3.6%) | 3 (1.5%)",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E17_5",
+   "estimand_id": "E17",
+   "role": "supporting",
+   "why_role": "An additional category in the writing challenges table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Frequency (% of comments)",
+    "row": "No challenges",
+    "page": 9
+   },
+   "specification": "Percentage of participants citing no challenges",
+   "n_ref": null,
+   "mean_ref": 27.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 43,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "No challenges | 53 (27.4%) | 83 (43%)",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O7",
+    "O8"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E16",
+    "E17"
+   ],
+   "estimates": [
+    "E1_1",
+    "E1_2",
+    "E2_1",
+    "E5_1",
+    "E5_2",
+    "E5_3",
+    "E5_4",
+    "E6_1",
+    "E7_1",
+    "E16_1",
+    "E16_2",
+    "E16_3",
+    "E16_4",
+    "E16_5",
+    "E16_6",
+    "E17_1",
+    "E17_2",
+    "E17_3",
+    "E17_4",
+    "E17_5"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "In the ﬁrst part of the study, 386 participants engaged with a real policy submitted for public comment in 2019, with half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants online, using Prolific",
+      "n_arm": 193
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment group",
+      "is_reference": false,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants online, using Prolific",
+      "n_arm": 193
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O3",
+    "O4",
+    "O5",
+    "O6"
+   ],
+   "estimands": [
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15"
+   ],
+   "estimates": [
+    "E8_1",
+    "E8_2",
+    "E9_1",
+    "E9_2",
+    "E10_1",
+    "E11_1",
+    "E13_1",
+    "E13_2",
+    "E13_3",
+    "E13_4",
+    "E13_5",
+    "E14_1",
+    "E14_2"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "Using the same rubric that was provided to comment-writers in Study 1, we asked our “elite” participants to rate the overall quality of the comments on a 1 –4 scale.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants online, using Prolific",
+      "n_arm": 193
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment group",
+      "is_reference": false,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants online, using Prolific",
+      "n_arm": 193
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P6",
+    "page": 2,
+    "text": "Our study adopts a variety of empirical methods to explore these questions. We developed a survey experiment that tasked participants from a range of educational backgrounds to read about a proposed environmental rule and write a mock comment in response. Half of our sample used an LLM to understand the policy and write a comment in response, while the other half completed the same task without the aid of LLMs. In the second phase of our project, we randomly assigned a set of mock comments to both human respondents and an LLM, asking them to rank the comments based on a standard rubric.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P27",
+    "page": 4,
+    "text": "Yet, no study systematically evaluates how citizens use LLMs to participate in notice-and-comment or how policymakers assess AI-assisted submissions. To address these research gaps, we focus on two questions: How may LLMs mitigate or exacerbate the participatory gap in the public commenting process? Further, do policymakers interpret AI-assisted comments differently from those drafted without such tools? Methodology To understand whether LLMs could help bridge the digital and participatory gap in the notice-and-comment period, we conducted a two-part study. The ﬁrst phase consisted of a survey experiment that asked individuals to read and comment on a federal policy.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P28",
+    "page": 4,
+    "text": "Participants in the treatment group were instructed to use ChatGPT, a popular and publicly available LLM developed by OpenAI, to support the reading and writing process, while the control group was asked to submit a comment without the help of generative AI. We selected ChatGPT 3.5 because it is free, well-known, and accessible without requiring that users create an account. Indeed, recent surveys suggest that ChatGPT accounts for roughly 70% of consumer use of LLMs (Muhammad, 2025). Employing this platform therefore approximates real-world adoption patterns, even if broader generalizability across models remains a question for future research.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P29",
+    "page": 4,
+    "text": "In the second phase of this study, we randomly assigned six mock comments submitted in the ﬁrst phase to a sample of individuals approximating policy elites. Participants were provided with a standard rubric and asked to evaluate the comments, allowing us to explore how access to LLMs inﬂuenced the quality of comments across participants from a variety of socioeconomic and educational backgrounds. Study 1 In theﬁrst part of the study, 386 participants engaged with a real policy submitted for public comment in 2019, with half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P30",
+    "page": 4,
+    "text": "We recruited our participants online, using Proliﬁc.2",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 7
+   },
+   {
+    "chunk": "P31",
+    "page": 5,
+    "text": "We also needed to decide how to conceptualize “underrepresentation” in the context of the notice-and-comment process and policymaking more broadly. Operationalizations of “underrepresentation” vary across literatures, with many studies emphasizing demographic or socioeconomic disparities (e.g. Balla, 1998; Feinstein, 2022; Rossi and Stack, 2023; Yackee and Yackee, 2006). In this paper, we focus on education level as a proxy for representation, given the arcane knowledge required to parse complex regulatory proposals. Our sample had a nearly 50/50 split in terms of participants who had completed a high school education or less (i.e. no formal education, secondary education, N = 201 or 52%) and those who had completed additional schooling beyond high school (i.e. technical/community college, undergraduate degree, graduate degree, and PhD or equivalent, N = 185 or 48%).",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 127
+   },
+   {
+    "chunk": "P33",
+    "page": 5,
+    "text": "Among the 317 participants with previous experience working with LLMs, 304 answered a follow-up question about whether they had used these models for reading comprehension or writing. In total, 213 (70.1%) reported having used LLMs for these purposes, while 91 (29.9%) did not. In the ﬁrst phase of this study, we probed how generative AI can assist citizens, especially those from underrepresented backgrounds, in discerning complex proposals and drafting comments in response. As our test case, we used the 2019 Repeal of the Clean Power Plan. In 2015, the EPA proposed new greenhouse gas emissions guidelines for existing power plants and subjected the new regulations to public comment.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P34",
+    "page": 5,
+    "text": "In 2019, the EPA then proposed repealing that plan. While we considered using the original proposal, we ultimately used the repeal for practical reasons. The original proposal was 302 pages long and even the Executive Summary was 16 single-spaced pages (United States Environmental Protection Agency, 2015). By contrast, the repeal proposal was just 64 pages and the Executive Summary was one page (United States Environmental Protection Agency, 2019). We used the latter and advised individuals that the Executive Summary could be found on page 2 of the document. We randomly assigned half of the participants to the treatment group, provided access to ChatGPT, and asked them to complete the following: Copy and paste portions of the executive summary (page 2) into the “Message ChatGPT ” box and ask it to provide you with a summary.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 135
+   },
+   {
+    "chunk": "P35",
+    "page": 5,
+    "text": "In addition to summarizing the document, you may also use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment. Individuals in all groups were told: “Imagine you were writing to a federal agency about this proposed regulation. ” Drawing on the Brookings Institution guide for effective comment-writing (Ahmed et al., 2018) we suggested to respondents that strong comments are “concise, logically sound, constructive, have no maximum or minimum length,” and typically feature the following:  An introduction that explains your interest in the regulation  Constructive argumentation in favor or opposed to the proposed policy  Justiﬁcation on the basis of sound reasoning, evidence, and/or insight into how you would be impacted by the proposed policy  Consideration of potential trade-offs and opposing views that counter your position  Conclusion that summarizes position Individuals were told that there were no formatting requirements, allowing for complete freedom regarding the number and length of comments.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 160
+   },
+   {
+    "chunk": "P36",
+    "page": 5,
+    "text": "While participants received basic information on how LLMs generate text, they were not trained on how to use ChatGPT, nor did they receive guidance on what portions of the executive summary to input. As previously mentioned, the quality of an LLM ’s output largely depends on the user ’s ability to craft effective prompts. If individuals with more formal education are more likely to have prior experience with LLMs compared to those with less education, these tools may enable highereducated participants to generate more persuasive, effective comments, potentially exacerbating accessibility gaps in the rulemaking process.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P37",
+    "page": 5,
+    "text": "To test this hypothesis while avoiding priming effects, we deliberately refrained from providing training on LLM usage or speci ﬁc guidance on prompt engineering. This methodological approach ensured that our experiment accurately re ﬂected how citizens from varying educational backgrounds would engage with these tools in real-world settings. Once participants had submitted their comments, we asked how well they understood the policy document, what they identi ﬁed as the main policies being proposed, what challenges they faced in reading the policy and writing the comment, and the ease with which they wrote the comment.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P41",
+    "page": 6,
+    "text": "Using the same rubric that was provided to comment-writers in Study 1, we asked our “elite” participants to rate the overall quality of the comments on a 1 –4 scale. Participants were also asked to score each comment on ﬁve qualities of a strong comment, as identiﬁed in the rubric that was provided to both commenters in Study 1 and evaluators. Using a Likert scale from 1 to 5, these questions asked participants to what degree they agreed or disagreed that the comment ’s introduction, argumentation, reasoning based on evidence, acknowledgment of trade-offs, and conclusion met the rubrics standard of a “strong” comment.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P42",
+    "page": 6,
+    "text": "5 They were also given the opportunity to highlight the comment’s limitations and strengths in an open-ended question.6 By way of comparison, we also tasked ChatGPT with reviewing the comments, giving it the same rubric that we had given the human evaluators. Here, we aimed to understand whether the LLM could also conduct a subset or summary of the reviews to alleviate the review burden of administrative of ﬁcials. Ethics The institution ’s IRB reviewed our experimental research design and considered it exempt. 7 Our consent form provided a brief explanation of how LLMs and ChatGPT generate outputs and noti ﬁed participants that they could be asked to use ChatGPT as part of the survey, allowing them to opt out if they were not comfortable using generative AI.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 128
+   },
+   {
+    "chunk": "P55",
+    "page": 8,
+    "text": "14 Approximately 10% more participants in the control group provided inaccurate responses compared to the treatment group, suggesting that access to LLMs may have enhanced participant understanding or, at the very least, increased conﬁdence in comprehending the assigned policy. Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1. As these numbers suggest, ChatGPT did not eliminate policy fog, the dense mix of technical jargon, bureaucratic language, and document length that makes regulatory proposals dif ﬁcult for nonspecialists to understand, although it greatly reduced the perception of unclear acronyms and information overload.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 110
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 12,
+    "text": "Data availability The datasets, codebooks, and Rmd ﬁles for the empirical portion of this article are available in the Supplemental materials.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "Datasets, codebooks, and Rmd files"
+   },
+   {
+    "id": "X2",
+    "page": 12,
+    "text": "Supplemental material Supplemental material for this article is available online.",
+    "unit_ids": [],
+    "may_hold": "Supplemental material"
+   },
+   {
+    "id": "X3",
+    "page": 12,
+    "text": "See Section 1 of the Supplemental materials for details about this exercise, including the research design and results, sample sketches, and coding procedures.",
+    "unit_ids": [],
+    "may_hold": "Details, sample sketches, and coding procedures"
+   },
+   {
+    "id": "X4",
+    "page": 12,
+    "text": "Further details about the quota and recruitment procedures for Study 1 are provided in Section 2.1 of the Supplemental materials.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "Quota and recruitment procedures"
+   },
+   {
+    "id": "X5",
+    "page": 12,
+    "text": "Table A10 in the Supplemental materials reports the complete distribution of participants ’ educational backgrounds.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "Distribution of participants' educational backgrounds"
+   },
+   {
+    "id": "X6",
+    "page": 13,
+    "text": "The full survey instruments for both Studies 1 and 2 are available in Sections 2.3 and 3.3 of the Supplemental materials.",
+    "unit_ids": [],
+    "may_hold": "Full survey instruments"
+   },
+   {
+    "id": "X7",
+    "page": 13,
+    "text": "The model is available in Table A1 in the Supplemental materials.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "The model"
+   },
+   {
+    "id": "X8",
+    "page": 13,
+    "text": "Table A2 in the Supplemental materials provides the regression results for self-reported comprehension by experimental group and educational attainment, as well as interaction effects.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "Regression results for self-reported comprehension"
+   },
+   {
+    "id": "X9",
+    "page": 13,
+    "text": "Table A3 in the Supplemental materials reports these results alongside control variables.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "Results alongside control variables"
+   },
+   {
+    "id": "X10",
+    "page": 13,
+    "text": "While this difference appears visually striking and suggests that access to LLMs may bring disproportionate bene ﬁts to participants with higher education, the interaction effect reported in Table A2 in the Supplemental materials shows that these results remain statistically insigniﬁcant.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "Interaction effect for comprehension by education"
+   },
+   {
+    "id": "X11",
+    "page": 13,
+    "text": "The full model with both the Wilcoxon test and regression results is available in Table A1 in the Supplemental materials.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "Full model with Wilcoxon test and regression results"
+   },
+   {
+    "id": "X12",
+    "page": 13,
+    "text": "Table A4 in the Supplemental materials provides the regression results for perceived ease of writing by treatment group and both measures of educational attainment, as well as interaction effects.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "Regression results for perceived ease of writing"
+   },
+   {
+    "id": "X13",
+    "page": 13,
+    "text": "The full statistical model, including both measures of educational attainment and interaction effects, is available in Table A7 in the Supplemental materials.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "Full statistical model including interaction effects"
+   },
+   {
+    "id": "X14",
+    "page": 13,
+    "text": "Full details on the statistical model and results can be found in Table A6 in the Supplemental materials.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "Statistical model and results"
+   },
+   {
+    "id": "X15",
+    "page": 13,
+    "text": "The full model is available in Table A9 in the Supplemental materials.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "The full model"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   5,
+   60
+  ],
+  "text": " The notice-and-comment period in US federal rulemaking fosters civic engagement but has long been dominated by wellresourced actors with specialized knowledge, creating an “accessibility gap. ” Large language models (LLMs) may help bridge this divide by assisting citizens in understanding dense policy documents and drafting effective comments. However, these tools could also exacerbate existing disparities, as those actors already well-represented in the rulemaking process may be better positioned to use LLMs effectively. We employ two empirical tests to assess whether LLMs bridge or reinforce these disparities. First, we conducted a survey experiment where participants submitted mock comments on a policy proposal, with the treatment group using an LLM to assist their responses and the control group completing the task unaided. The LLM made comment-writing easier, as self-reported by participants across education levels, suggesting a potential to expand accessibility. However, it did not improve participants ’ self-reported policy comprehension, indicating that LLMs are not a solution to knowledge gaps. Second, reviewers evaluated the quality of comments written with and without assistance. Comments written with LLM assistance consistently received higher ratings regardless of the commenter ’s education level. While assistance did not disproportionately bene ﬁt any particular educational group, the quality improvement may be especially meaningful for less-educated citizens, helping their submissions reach the threshold of serious consideration by policymakers. LLMs could therefore serve as an entry point for those who have traditionally been underrepresented in the rulemaking process. Keywords Large language models, generative arti ﬁcial intelligence, notice-and-comment, rulemaking, accessibility, democracy Introduction The United States ’ Administrative Procedure Act (APA) of 1946 requires federal agencies to solicit public feedback on proposed regulations through the submission of written comments. Known as the “notice-and-comment period, ” the process is often described as a hallmark of modern governance; it promises transparency, accountability, and an avenue for citizen input in otherwise expert-driven policymaking (Rochvarg, 1981: 1). At the same time, scholars and policymakers have long debated whether the process meaningfully enables broad participation or instead privileges well-resourced actors with the expertise to navigate its demands. Recent advances in arti ﬁcial intelligence (AI) raise new questions about this long-standing accessibility gap. Large language models (LLMs), a subset of generative AI that includes commercial systems such as ChatGPT, Claude, and Gemini, leverage massive datasets, machine learning, and transformer-based architectures to recognize, predict, and mimic patterns in human language. For brevity, we sometimes refer to this as “AI assistance,” but throughout this paper all uses of “AI” refer speci ﬁcally to LLM-based tools. Capable of analyzing complex prompts and generating seemingly credible responses, LLMs may expand access to a deliberative process, empowering a more diverse audience to participate in rulemaking. Generative AI models could be used to summarize policy documents, simplify information about the notice-and-comment process itself (Johnson, 2024), and expand the range of lived experiences 1Government Department, Cornell University, Ithaca, NY, USA Corresponding author: Amelia C Arsenault, Government Department, Cornell University, Ithaca, NY, USA. Email: aa2758@cornell.edu Creative Commons Non Commercial CC BY-NC: This article is distributed under the terms of the Creative Commons Attribution- NonCommercial 4.0 License (https:/ /creativecommons.org/licenses/by-nc/4.0/) which permits non-commercial use, reproduction and distribution of the work without further permission provided the original work is attributed as speci ﬁed on the SAGE and Open Access page (https:/ /us. sagepub.com/en-us/nam/open-access-at-sage)."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "The notice-and-comment period in US federal rulemaking fosters civic engagement but has long been dominated by wellresourced actors with specialized knowledge, creating an “accessibility gap. ” Large language models (LLMs) may help bridge this divide by assisting citizens in understanding dense policy documents and drafting effective comments.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "However, these tools could also exacerbate existing disparities, as those actors already well-represented in the rulemaking process may be better positioned to use LLMs effectively.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We employ two empirical tests to assess whether LLMs bridge or reinforce these disparities.",
+   "kind": "method",
+   "numbers": [
+    "two"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "First, we conducted a survey experiment where participants submitted mock comments on a policy proposal, with the treatment group using an LLM to assist their responses and the control group completing the task unaided.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "The LLM made comment-writing easier, as self-reported by participants across education levels, suggesting a potential to expand accessibility.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I15",
+     "page": 2,
+     "text": "This study ﬁnds that LLMs may improve the accessibility of the notice-and-comment period, but do not necessarily increase policy comprehension."
+    },
+    {
+     "id": "I16",
+     "page": 2,
+     "text": "While access to an LLM made drafting mock comments easier for participants regardless of education level, it did not have a signi ﬁcant effect on participants ’ self-reported comprehension of policy documents."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E5_1",
+    "E6_1",
+    "E7_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "However, it did not improve participants ’ self-reported policy comprehension, indicating that LLMs are not a solution to knowledge gaps.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I15",
+     "page": 2,
+     "text": "This study ﬁnds that LLMs may improve the accessibility of the notice-and-comment period, but do not necessarily increase policy comprehension."
+    },
+    {
+     "id": "I16",
+     "page": 2,
+     "text": "While access to an LLM made drafting mock comments easier for participants regardless of education level, it did not have a signi ﬁcant effect on participants ’ self-reported comprehension of policy documents."
+    },
+    {
+     "id": "I17",
+     "page": 2,
+     "text": "Instead, higher-educational levels remained the strongest predictor of self-reported understanding, suggesting that while LLMs help with articulation, they do not eliminate knowledge gaps and civic illiteracy."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_1",
+    "E1_2"
+   ],
+   "coverage": "partial",
+   "why": "The record shows that the treatment did not significantly improve self-reported policy comprehension, but lacks an estimate showing that educational level remained the strongest predictor of understanding.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Second, reviewers evaluated the quality of comments written with and without assistance.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Comments written with LLM assistance consistently received higher ratings regardless of the commenter ’s education level.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "Our ﬁndings also suggest that LLMs may help level the playing ﬁeld by enabling participants with less formal education to write higher-quality comments."
+    },
+    {
+     "id": "I19",
+     "page": 2,
+     "text": "Our results show that comments written with the help of an LLM were rated higher in quality by both human and AI evaluators, regardless of the commenter ’s education level."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E9_1",
+    "E10_1",
+    "E11_1",
+    "E14_1"
+   ],
+   "coverage": "partial",
+   "why": "The record shows that human evaluators rated the comments higher regardless of education level, and that AI evaluators rated the comments higher overall, but lacks estimates for AI evaluations broken down by the commenter's education level.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "While assistance did not disproportionately bene ﬁt any particular educational group, the quality improvement may be especially meaningful for less-educated citizens, helping their submissions reach the threshold of serious consideration by policymakers.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I20",
+     "page": 2,
+     "text": "That is, access to LLMs did not disproportionately bene ﬁt any educational group."
+    },
+    {
+     "id": "I21",
+     "page": 2,
+     "text": "However, because the notice-and-comment period has historically favored highly educated individuals with specialized knowledge and resources, the quality boost from LLM assistance may be more meaningful for those with less formal education."
+    },
+    {
+     "id": "I22",
+     "page": 2,
+     "text": "By helping these participants reach an implicit threshold for being taken seriously by policymakers, LLMs could provide a crucial entry point for those who have traditionally been underrepresented in the rulemaking process."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E10_1",
+    "E11_1"
+   ],
+   "coverage": "partial",
+   "why": "The record shows quality improvements for both higher and lower educated groups, but lacks the interaction estimates (E12, E15) required to show that assistance did not disproportionately benefit any group; the rest of the claim is a qualitative statement.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "LLMs could therefore serve as an entry point for those who have traditionally been underrepresented in the rulemaking process.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A5",
+   "statement": "The LLM made comment-writing easier, as self-reported by participants across education levels, suggesting a potential to expand accessibility.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "across education levels",
+   "intro_ids": [
+    "I16"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D2",
+    "D13",
+    "D51"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I16",
+     "page": 2,
+     "text": "While access to an LLM made drafting mock comments easier for participants regardless of education level, it did not have a signi ﬁcant effect on participants ’ self-reported comprehension of policy documents."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 11,
+     "text": "Discussion Our ﬁndings suggest that LLMs can lower barriers to participation in notice-and-comment rulemaking, particularly on the writing side."
+    },
+    {
+     "id": "D2",
+     "page": 11,
+     "text": "Access to ChatGPT made drafting easier and consistently raised external quality ratings across education levels."
+    },
+    {
+     "id": "D13",
+     "page": 11,
+     "text": "By lowering the difﬁculty of drafting and raising the quality of output, LLMs can help more citizens reach the implicit threshold for a “serious” comment that agencies must consider."
+    },
+    {
+     "id": "D51",
+     "page": 12,
+     "text": "Conclusion This study suggests that LLMs can lower barriers to participation in notice-and-comment rulemaking by making drafting easier and producing higher-quality comments across education levels, yet they do little to resolve the deeper knowledge gaps that limit comprehension."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A6",
+   "statement": "However, it did not improve participants ’ self-reported policy comprehension, indicating that LLMs are not a solution to knowledge gaps.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I15",
+    "I16",
+    "I17"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D4",
+    "D5",
+    "D51"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I15",
+     "page": 2,
+     "text": "This study ﬁnds that LLMs may improve the accessibility of the notice-and-comment period, but do not necessarily increase policy comprehension."
+    },
+    {
+     "id": "I16",
+     "page": 2,
+     "text": "While access to an LLM made drafting mock comments easier for participants regardless of education level, it did not have a signi ﬁcant effect on participants ’ self-reported comprehension of policy documents."
+    },
+    {
+     "id": "I17",
+     "page": 2,
+     "text": "Instead, higher-educational levels remained the strongest predictor of self-reported understanding, suggesting that while LLMs help with articulation, they do not eliminate knowledge gaps and civic illiteracy."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 11,
+     "text": "Gains in perceived understanding were smaller, and education continued to track most closely with comprehension."
+    },
+    {
+     "id": "D4",
+     "page": 11,
+     "text": "LLMs may therefore help citizens express themselves in a policy-relevant form but do less to close underlying knowledge gaps."
+    },
+    {
+     "id": "D5",
+     "page": 11,
+     "text": "Study 1 showed that ChatGPT had no statistically signiﬁcant effect on participants’ self-reported comprehension of a complex policy proposal."
+    },
+    {
+     "id": "D51",
+     "page": 12,
+     "text": "Conclusion This study suggests that LLMs can lower barriers to participation in notice-and-comment rulemaking by making drafting easier and producing higher-quality comments across education levels, yet they do little to resolve the deeper knowledge gaps that limit comprehension."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A8",
+   "statement": "Comments written with LLM assistance consistently received higher ratings regardless of the commenter ’s education level.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "regardless of the commenter's education level",
+   "intro_ids": [
+    "I19"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D11",
+    "D51"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I19",
+     "page": 2,
+     "text": "Our results show that comments written with the help of an LLM were rated higher in quality by both human and AI evaluators, regardless of the commenter ’s education level."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 11,
+     "text": "Access to ChatGPT made drafting easier and consistently raised external quality ratings across education levels."
+    },
+    {
+     "id": "D11",
+     "page": 11,
+     "text": "Comments written with ChatGPT were consistently rated higher in quality across a variety of criteria, regardless of the writer ’s education level."
+    },
+    {
+     "id": "D51",
+     "page": 12,
+     "text": "Conclusion This study suggests that LLMs can lower barriers to participation in notice-and-comment rulemaking by making drafting easier and producing higher-quality comments across education levels, yet they do little to resolve the deeper knowledge gaps that limit comprehension."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A9",
+   "statement": "While assistance did not disproportionately bene ﬁt any particular educational group, the quality improvement may be especially meaningful for less-educated citizens, helping their submissions reach the threshold of serious consideration by policymakers.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": "any particular educational group",
+   "intro_ids": [
+    "I20"
+   ],
+   "conclusion_ids": [
+    "D14",
+    "D15"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I20",
+     "page": 2,
+     "text": "That is, access to LLMs did not disproportionately bene ﬁt any educational group."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D14",
+     "page": 11,
+     "text": "Because well-resourced actors already meet that bar more often, the same absolute boost may carry greater value for underrepresented participants."
+    },
+    {
+     "id": "D15",
+     "page": 11,
+     "text": "This ﬁnding points at a “leveling” effect: equal marginal gains can narrow the gap that matters most for whether a comment is taken seriously."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A9",
+   "statement": "While assistance did not disproportionately bene ﬁt any particular educational group, the quality improvement may be especially meaningful for less-educated citizens, helping their submissions reach the threshold of serious consideration by policymakers.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "less-educated citizens",
+   "intro_ids": [
+    "I18",
+    "I21",
+    "I22"
+   ],
+   "conclusion_ids": [
+    "D12",
+    "D13",
+    "D55"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "Our ﬁndings also suggest that LLMs may help level the playing ﬁeld by enabling participants with less formal education to write higher-quality comments."
+    },
+    {
+     "id": "I21",
+     "page": 2,
+     "text": "However, because the notice-and-comment period has historically favored highly educated individuals with specialized knowledge and resources, the quality boost from LLM assistance may be more meaningful for those with less formal education."
+    },
+    {
+     "id": "I22",
+     "page": 2,
+     "text": "By helping these participants reach an implicit threshold for being taken seriously by policymakers, LLMs could provide a crucial entry point for those who have traditionally been underrepresented in the rulemaking process."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D12",
+     "page": 11,
+     "text": "The quality boost may matter most for individuals who face the steepest barriers to participation, including limited education and challenges digesting complex regulatory texts."
+    },
+    {
+     "id": "D13",
+     "page": 11,
+     "text": "By lowering the difﬁculty of drafting and raising the quality of output, LLMs can help more citizens reach the implicit threshold for a “serious” comment that agencies must consider."
+    },
+    {
+     "id": "D55",
+     "page": 12,
+     "text": "LLMs offer a partial remedy by helping underrepresented citizens meet the threshold for serious consideration, but they also risk creating new inequalities tied to AI literacy and new vulnerabilities to manipulation."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 11,
+   "text": "Discussion Our ﬁndings suggest that LLMs can lower barriers to participation in notice-and-comment rulemaking, particularly on the writing side."
+  },
+  {
+   "id": "D2",
+   "page": 11,
+   "text": "Access to ChatGPT made drafting easier and consistently raised external quality ratings across education levels."
+  },
+  {
+   "id": "D3",
+   "page": 11,
+   "text": "Gains in perceived understanding were smaller, and education continued to track most closely with comprehension."
+  },
+  {
+   "id": "D4",
+   "page": 11,
+   "text": "LLMs may therefore help citizens express themselves in a policy-relevant form but do less to close underlying knowledge gaps."
+  },
+  {
+   "id": "D5",
+   "page": 11,
+   "text": "Study 1 showed that ChatGPT had no statistically signiﬁcant effect on participants’ self-reported comprehension of a complex policy proposal."
+  },
+  {
+   "id": "D6",
+   "page": 11,
+   "text": "Education, by contrast, was a consistent predictor of perceived understanding."
+  },
+  {
+   "id": "D7",
+   "page": 11,
+   "text": "This suggests that policy literacy rather than AI access remains the strongest determinant of comprehension."
+  },
+  {
+   "id": "D8",
+   "page": 11,
+   "text": "Participants frequently cited document length, jargon, and acronyms as barriers, and ChatGPT did little to remove those obstacles."
+  },
+  {
+   "id": "D9",
+   "page": 11,
+   "text": "Because comprehension was self-reported, these results may re ﬂect conﬁdence as much as understanding, but the pattern helps explain why highly educated citizens remain overrepresented in policymaking: they are more likely to feel capable of interpreting and responding to complex rules."
+  },
+  {
+   "id": "D10",
+   "page": 11,
+   "text": "Study 2 revealed a different story on the writing side."
+  },
+  {
+   "id": "D11",
+   "page": 11,
+   "text": "Comments written with ChatGPT were consistently rated higher in quality across a variety of criteria, regardless of the writer ’s education level."
+  },
+  {
+   "id": "D12",
+   "page": 11,
+   "text": "The quality boost may matter most for individuals who face the steepest barriers to participation, including limited education and challenges digesting complex regulatory texts."
+  },
+  {
+   "id": "D13",
+   "page": 11,
+   "text": "By lowering the difﬁculty of drafting and raising the quality of output, LLMs can help more citizens reach the implicit threshold for a “serious” comment that agencies must consider."
+  },
+  {
+   "id": "D14",
+   "page": 11,
+   "text": "Because well-resourced actors already meet that bar more often, the same absolute boost may carry greater value for underrepresented participants."
+  },
+  {
+   "id": "D15",
+   "page": 11,
+   "text": "This ﬁnding points at a “leveling” effect: equal marginal gains can narrow the gap that matters most for whether a comment is taken seriously."
+  },
+  {
+   "id": "D16",
+   "page": 11,
+   "text": "These results speak to three literatures."
+  },
+  {
+   "id": "D17",
+   "page": 11,
+   "text": "First, they suggest that AI-assisted commenting can modestly broaden access by helping citizens structure and phrase their submissions in more professional language."
+  },
+  {
+   "id": "D18",
+   "page": 11,
+   "text": "In democratic theory, this resonates with Habermas’ claim that legal legitimacy depends on inclusive discursive processes (1996) and Mansbridge ’s observation that participation is partial and contextdependent (1983)."
+  },
+  {
+   "id": "D19",
+   "page": 11,
+   "text": "LLMs help some citizens overcome linguistic and stylistic hurdles, but they do not resolve deeper concerns about equality, reciprocity, or the deliberative quality of input."
+  },
+  {
+   "id": "D20",
+   "page": 11,
+   "text": "Second, in political science and public administration, the results align with evidence that participation is shaped less by apathy than by information costs, which restrict both who takes part and the weight agencies can reasonably assign to submissions (Coglianese, 2006; West, 2004; Yackee, 2006)."
+  },
+  {
+   "id": "D21",
+   "page": 11,
+   "text": "Finally, in administrative law and practice, they underscore a division of labor."
+  },
+  {
+   "id": "D22",
+   "page": 11,
+   "text": "LLMs assist with articulation and tone, while comprehension continues to depend on citizens’ policy literacy and on the clarity of agency design (Ahmed et al., 2018; Johnson, 2024)."
+  },
+  {
+   "id": "D23",
+   "page": 11,
+   "text": "While these connections highlight the promise of LLMs for broadening access, they also frame the risks of misuse and distortion that accompany their adoption."
+  },
+  {
+   "id": "D24",
+   "page": 11,
+   "text": "First, polished language can mask thin evidence."
+  },
+  {
+   "id": "D25",
+   "page": 11,
+   "text": "Overreliance on model output may produce con ﬁdent but incorrect claims that inexperienced users cannot easily detect."
+  },
+  {
+   "id": "D26",
+   "page": 11,
+   "text": "Second, synthetic volume can distort perceptions of public opinion."
+  },
+  {
+   "id": "D27",
+   "page": 11,
+   "text": "Mass comment campaigns predate LLMs and already strain review capacity (Savitz, 2021; Weiss, 2019)."
+  },
+  {
+   "id": "D28",
+   "page": 11,
+   "text": "Generative tools may accelerate this by enabling astrotur ﬁng, the manufacture of fake grassroots input (Kreps and Jakesch, 2023; Kreps and Kriner, 2024)."
+  },
+  {
+   "id": "D29",
+   "page": 11,
+   "text": "Expanding public participation in policymaking is bene ﬁcial only insofar as it is meaningful."
+  },
+  {
+   "id": "D30",
+   "page": 11,
+   "text": "Although our design did not test the use of LLMs for informational manipulation, the potential for such misuse warrants oversight."
+  },
+  {
+   "id": "D31",
+   "page": 11,
+   "text": "Several limitations qualify our conclusions."
+  },
+  {
+   "id": "D32",
+   "page": 11,
+   "text": "Measures of comprehension rely on self-reports, which may not capture actual understanding."
+  },
+  {
+   "id": "D33",
+   "page": 11,
+   "text": "Some control participants may have used AI despite instructions, though strong treatment effects on evaluator scores suggest limited data contamination."
+  },
+  {
+   "id": "D34",
+   "page": 11,
+   "text": "Our policy case also centers on one domain and one family of documents; future work should examine other areas such as healthcare, ﬁnancial regulation, or civil rights, and vary document length and complexity."
+  },
+  {
+   "id": "D35",
+   "page": 11,
+   "text": "Finally, we relied exclusively on ChatGPT."
+  },
+  {
+   "id": "D36",
+   "page": 11,
+   "text": "Model-speci ﬁc behavior may shape outcomes in subtle ways: Claude, for example, is often more cautious and verbose, while ChatGPT is more direct and prone to “ﬁll in gaps. ” Such differences could affect measures of correctness, style, or con ﬁdence."
+  },
+  {
+   "id": "D37",
+   "page": 11,
+   "text": "Future research should test identical prompts across multiple models to assess cross-model robustness."
+  },
+  {
+   "id": "D38",
+   "page": 11,
+   "text": "Despite these limits, the results carry implications for practice."
+  },
+  {
+   "id": "D39",
+   "page": 11,
+   "text": "For agencies and civic groups seeking broader public participation, LLMs can serve as scaffolding for expression, helping more citizens produce comments that meet the substantive bar for consideration."
+  },
+  {
+   "id": "D40",
+   "page": 11,
+   "text": "Yet, comprehension remains the ceiling; plain-language policies, shorter executive summaries, and expansive glossaries are likely to yield larger dividends than writing aids alone."
+  },
+  {
+   "id": "D41",
+   "page": 11,
+   "text": "AI tools can complement but not substitute for these reforms."
+  },
+  {
+   "id": "D42",
+   "page": 11,
+   "text": "Finally, just as policy literacy shapes who can engage effectively in rulemaking, AI literacy will determine how helpful or how risky these tools become."
+  },
+  {
+   "id": "D43",
+   "page": 11,
+   "text": "Citizens with the Arsenault and Kreps 11"
+  },
+  {
+   "id": "D44",
+   "page": 12,
+   "text": "skills to prompt, evaluate, and edit AI output may bene ﬁt most, while those without such knowledge risk errors or overreliance."
+  },
+  {
+   "id": "D45",
+   "page": 12,
+   "text": "Unless paired with civic and digital education, AI literacy could itself become a new axis of inequality."
+  },
+  {
+   "id": "D46",
+   "page": 12,
+   "text": "The broader question is both normative and practical."
+  },
+  {
+   "id": "D47",
+   "page": 12,
+   "text": "Notice-and-comment has always been a hybrid institution, blending participation with expertise and accountability."
+  },
+  {
+   "id": "D48",
+   "page": 12,
+   "text": "LLMs can widen access on the writing side, but they will not by themselves close gaps in knowledge or trust."
+  },
+  {
+   "id": "D49",
+   "page": 12,
+   "text": "A sound approach pairs AI-enabled drafting support with reforms in rule design, civic and AI literacy initiatives, and transparent review procedures."
+  },
+  {
+   "id": "D50",
+   "page": 12,
+   "text": "That mix offers the best chance to broaden who speaks while keeping agency attention on evidence rather than volume."
+  },
+  {
+   "id": "D51",
+   "page": 12,
+   "text": "Conclusion This study suggests that LLMs can lower barriers to participation in notice-and-comment rulemaking by making drafting easier and producing higher-quality comments across education levels, yet they do little to resolve the deeper knowledge gaps that limit comprehension."
+  },
+  {
+   "id": "D52",
+   "page": 12,
+   "text": "The effect is therefore asymmetrical: AI assistance expands expression but does not substitute for policy literacy."
+  },
+  {
+   "id": "D53",
+   "page": 12,
+   "text": "Placed in a broader context, these ﬁndings illuminate a tension at the heart of democratic governance."
+  },
+  {
+   "id": "D54",
+   "page": 12,
+   "text": "Public participation remains a central aspiration of modern regulatory systems, but information costs and technical complexity have long limited who can meaningfully take part."
+  },
+  {
+   "id": "D55",
+   "page": 12,
+   "text": "LLMs offer a partial remedy by helping underrepresented citizens meet the threshold for serious consideration, but they also risk creating new inequalities tied to AI literacy and new vulnerabilities to manipulation."
+  },
+  {
+   "id": "D56",
+   "page": 12,
+   "text": "The challenge for governments is to integrate these tools in ways that foster inclusion while safeguarding legitimacy."
+  },
+  {
+   "id": "D57",
+   "page": 12,
+   "text": "Agencies will need disclosure and review mechanisms that protect against synthetic volume without sidelining authentic citizen input."
+  },
+  {
+   "id": "D58",
+   "page": 12,
+   "text": "Equally important are reforms in rule design, civic and AI literacy, and transparent intake processes that make participation both accessible and meaningful."
+  },
+  {
+   "id": "D59",
+   "page": 12,
+   "text": "Democracies worldwide face similar pressures as digital tools reshape channels for voice and accountability."
+  },
+  {
+   "id": "D60",
+   "page": 12,
+   "text": "By clarifying both the promise and the limits of LLMs in US rulemaking, this study contributes to a growing debate over how AI will intersect with democratic institutions."
+  },
+  {
+   "id": "D61",
+   "page": 12,
+   "text": "The future of participation will depend not only on technological capability but also on the institutional choices that determine whether these tools broaden citizen voice or entrench existing divides."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C2/D5",
+   "number": "1",
+   "unit_id": "U1",
+   "from": "D5",
+   "statement": "Study 1 showed that ChatGPT had no statistically signiﬁcant effect on participants’ self-reported comprehension of a complex policy proposal."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C2/D5",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 1 identifies the study and does not come from any printed estimate values.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E1_1",
+    "E2_1",
+    "E5_1",
+    "E6_1",
+    "E7_1",
+    "E16_1",
+    "E17_1"
+   ],
+   "chain": null,
+   "note": ""
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E8_1",
+    "E9_1",
+    "E10_1",
+    "E11_1",
+    "E13_1",
+    "E14_1"
+   ],
+   "chain": null,
+   "note": ""
+  }
+ ]
+}

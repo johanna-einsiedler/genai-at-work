@@ -1,0 +1,2945 @@
+{
+ "record_id": "7642112c2ede",
+ "title": "how has the rise of Chatgpt impacted Github users? - analysing organisational user activity",
+ "at": "2026-11-01 18:11",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 54246,
+  "output_tokens": 3730,
+  "thinking_tokens": 15390
+ },
+ "cost": 0.337932,
+ "tasks": [
+  {
+   "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect",
+   "page": 59,
+   "task_id": "T1",
+   "name": "GitHub user activity before and during ChatGPT ban",
+   "description": "Daily GitHub commit and repository event types analyzed over a four-week period to assess collaboration, code quality, and code efficiency.",
+   "sample": "10,520 individual GitHub users (Italian and German) in Python repositories",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect",
+   "page": 59,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "German developers",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Unrestricted access to ChatGPT (unaffected by ban)",
+   "sample": "German GitHub users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect",
+   "page": 59,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Italian developers",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT ban (loss of access)",
+   "sample": "Italian GitHub users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "For RQ1 for example, it would be the log-transformed collaboration activity-level, defined by its entity (user) and time period.",
+   "page": 30,
+   "outcome_id": "O1",
+   "measure": "Collaboration (l_collab)",
+   "unit": "log daily events",
+   "direction": "up",
+   "how_measured": "Log-transformed collaboration activity-level defined by user and time period based on GitHub event types.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "regarding code quality, we can conclude a positive change in the parameter, which implies that more errors have been made after the ban, meaning that the code quality decreased.",
+   "page": 44,
+   "outcome_id": "O2",
+   "measure": "Code quality (l_error)",
+   "unit": "log daily error commits",
+   "direction": "down",
+   "how_measured": "Log-transformed daily GitHub error commits.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "other_page"
+  },
+  {
+   "quote": "With an increase of the total events, we can assume that code efficiency decreased during the ban, if we consider that l_totalEvents is measured by the sum of different event types, which include IssueEvents.",
+   "page": 44,
+   "outcome_id": "O3",
+   "measure": "Code efficiency (l_totalEvents)",
+   "unit": "log daily total events",
+   "direction": "down",
+   "how_measured": "Log-transformed daily GitHub total efficiency events.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.",
+   "page": 44,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Individual Users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Individual Users.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.",
+   "page": 44,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Individual Users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Individual Users.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.",
+   "page": 44,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Individual Users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Individual Users.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.",
+   "page": 44,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Organizations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Organizations.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.",
+   "page": 44,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Organizations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Organizations.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.",
+   "page": 44,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Organizations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Organizations.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Weekend & Holidays",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Weekend & Holidays.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Weekend & Holidays",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Weekend & Holidays.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Weekend & Holidays",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Weekend & Holidays.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.",
+   "page": 51,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Organization Users on Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Organization Users on Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.",
+   "page": 51,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Organization Users on Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Organization Users on Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.",
+   "page": 51,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Organization Users on Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Organization Users on Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "To confirm such a hypothesis, we are utilizing the dynamic DID regression introduced in section 2.4",
+   "page": 46,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Organizations",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Organizations, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "To confirm such a hypothesis, we are utilizing the dynamic DID regression introduced in section 2.4",
+   "page": 46,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Organizations",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Organizations, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "To confirm such a hypothesis, we are utilizing the dynamic DID regression introduced in section 2.4",
+   "page": 46,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Organizations",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Organizations, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the shown coefficient values and significance do present causal effects now that we have eliminated a big part of the previously demonstrated heterogeneity, we run three dynamic DID regressions",
+   "page": 49,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Business days",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Business days, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the shown coefficient values and significance do present causal effects now that we have eliminated a big part of the previously demonstrated heterogeneity, we run three dynamic DID regressions",
+   "page": 49,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Business days",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Business days, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the shown coefficient values and significance do present causal effects now that we have eliminated a big part of the previously demonstrated heterogeneity, we run three dynamic DID regressions",
+   "page": 49,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Business days",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Business days, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.",
+   "page": 52,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Organization Users on Business days",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Organization Users on Business days, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.",
+   "page": 52,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Organization Users on Business days",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Organization Users on Business days, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.",
+   "page": 52,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Organization Users on Business days",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Organization Users on Business days, at daily relative to the ban's start.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ4 for individual users on collaboration.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(1)",
+    "row": "Italy_x_After_ban",
+    "page": 44
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 29008,
+   "effect_reported": "0.052",
+   "effect_value": 0.052,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.0363,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.1522,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
+   "page": 44,
+   "text_quote": "Interestingly, none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+   "text_page": 45,
+   "check": "page",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "est_2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ4 for individual users on code quality.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(2)",
+    "row": "Italy_x_After_ban",
+    "page": 44
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 18858,
+   "effect_reported": "0.0512",
+   "effect_value": 0.0512,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.0459,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.2649,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
+   "page": 44,
+   "text_quote": "Interestingly, none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+   "text_page": 45,
+   "check": "page",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "est_3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ4 for individual users on code efficiency.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(3)",
+    "row": "Italy_x_After_ban",
+    "page": 44
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24118,
+   "effect_reported": "0.0385",
+   "effect_value": 0.0385,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.0253,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.1331,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
+   "page": 44,
+   "text_quote": "Interestingly, none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+   "text_page": 45,
+   "check": "page",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "est_4",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ4 for organization users on collaboration.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(4)",
+    "row": "Italy_x_After_ban",
+    "page": 44
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 28512,
+   "effect_reported": "0.0740*",
+   "effect_value": 0.074,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.0443,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0947,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
+   "page": 44,
+   "text_quote": "Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1  =  0.0740, p-value =  0.0947), Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 =  0.1850, p -value = 0.0017 and Model (6) for code efficiency is even significant at the 1% level (𝛽1 =  0.11390, p-value =  0.0004).",
+   "text_page": 45,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_5",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ4 for organization users on code quality.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(5)",
+    "row": "Italy_x_After_ban",
+    "page": 44
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 13429,
+   "effect_reported": "0.1850***",
+   "effect_value": 0.185,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.0591,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0017,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
+   "page": 44,
+   "text_quote": "Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1  =  0.0740, p-value =  0.0947), Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 =  0.1850, p -value = 0.0017 and Model (6) for code efficiency is even significant at the 1% level (𝛽1 =  0.11390, p-value =  0.0004).",
+   "text_page": 45,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_6",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ4 for organization users on code efficiency.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(6)",
+    "row": "Italy_x_After_ban",
+    "page": 44
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 16210,
+   "effect_reported": "0.1139***",
+   "effect_value": 0.1139,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.032,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0004,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
+   "page": 44,
+   "text_quote": "Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1  =  0.0740, p-value =  0.0947), Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 =  0.1850, p -value = 0.0017 and Model (6) for code efficiency is even significant at the 1% level (𝛽1 =  0.11390, p-value =  0.0004).",
+   "text_page": 45,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_7",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ5 for weekends/holidays on collaboration.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(1)",
+    "row": "Italy_x_After_ban",
+    "page": 48
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15034,
+   "effect_reported": "0.0671",
+   "effect_value": 0.0671,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.0724,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
+   "page": 48,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_8",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ5 for weekends/holidays on code quality.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(2)",
+    "row": "Italy_x_After_ban",
+    "page": 48
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 8097,
+   "effect_reported": "0.1009",
+   "effect_value": 0.1009,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.1042,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
+   "page": 48,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_9",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ5 for weekends/holidays on code efficiency.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(3)",
+    "row": "Italy_x_After_ban",
+    "page": 48
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 9988,
+   "effect_reported": "0.0322",
+   "effect_value": 0.0322,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.0379,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
+   "page": 48,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_10",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ5 for business days on collaboration.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(4)",
+    "row": "Italy_x_After_ban",
+    "page": 48
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 42486,
+   "effect_reported": "0.0656**",
+   "effect_value": 0.0656,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.0309,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0338,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
+   "page": 48,
+   "text_quote": "Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 =  0.0656, p-value =  0.0338), Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 =  0.0859, p -value =  0.0364 and Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 =  0.0703, p-value =  0.0072).",
+   "text_page": 49,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_11",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ5 for business days on code quality.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(5)",
+    "row": "Italy_x_After_ban",
+    "page": 48
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24190,
+   "effect_reported": "0.0859**",
+   "effect_value": 0.0859,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.0411,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0364,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
+   "page": 48,
+   "text_quote": "Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 =  0.0656, p-value =  0.0338), Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 =  0.0859, p -value =  0.0364 and Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 =  0.0703, p-value =  0.0072).",
+   "text_page": 49,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_12",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ5 for business days on code efficiency.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(6)",
+    "row": "Italy_x_After_ban",
+    "page": 48
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 30330,
+   "effect_reported": "0.0703***",
+   "effect_value": 0.0703,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.0261,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0072,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
+   "page": 48,
+   "text_quote": "Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 =  0.0656, p-value =  0.0338), Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 =  0.0859, p -value =  0.0364 and Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 =  0.0703, p-value =  0.0072).",
+   "text_page": 49,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_13",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ6 for organization users on business days on collaboration.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(1)",
+    "row": "Italy_x_After_ban",
+    "page": 52
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 22095,
+   "effect_reported": "0.0882*",
+   "effect_value": 0.0882,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": -0.0507,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0817,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252***",
+   "page": 52,
+   "text_quote": "Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 =  0.0882, p-value =  0.0817).",
+   "text_page": 52,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_14",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ6 for organization users on business days on code quality.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(2)",
+    "row": "Italy_x_After_ban",
+    "page": 52
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 10842,
+   "effect_reported": "0.1830***",
+   "effect_value": 0.183,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": -0.0685,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0076,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252***",
+   "page": 52,
+   "text_quote": "Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value =  0.0076).",
+   "text_page": 52,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_15",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Main DID regression results answering RQ6 for organization users on business days on code efficiency.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(3)",
+    "row": "Italy_x_After_ban",
+    "page": 52
+   },
+   "specification": "DID with user and time FE",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 12966,
+   "effect_reported": "0.1252***",
+   "effect_value": 0.1252,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": -0.0404,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0019,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252***",
+   "page": 52,
+   "text_quote": "Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 =  0.1252, p -value =  0.0019) is the highest obtained for all model specifications in this study.",
+   "text_page": 52,
+   "check": "page",
+   "text_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1",
+    "E4",
+    "E7",
+    "E10",
+    "E13",
+    "E16",
+    "E19",
+    "E22"
+   ],
+   "estimates": [
+    "est_1",
+    "est_4",
+    "est_7",
+    "est_10",
+    "est_13"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "This thesis therefore applies a Difference in Difference analysis, leveraging the ban of ChatGPT in Italy from 01. April 2023 to 28. April 2024 to measure how the restricted access to the Chatbot affected Italian developers (Privacy Laws & Business 2023) .",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "user level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "German developers",
+      "is_reference": true,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "exposure",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "German users",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Italian developers",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "Italian developers",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E2",
+    "E5",
+    "E8",
+    "E11",
+    "E14",
+    "E17",
+    "E20",
+    "E23"
+   ],
+   "estimates": [
+    "est_2",
+    "est_5",
+    "est_8",
+    "est_11",
+    "est_14"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "This thesis therefore applies a Difference in Difference analysis, leveraging the ban of ChatGPT in Italy from 01. April 2023 to 28. April 2024 to measure how the restricted access to the Chatbot affected Italian developers (Privacy Laws & Business 2023) .",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "user level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "German developers",
+      "is_reference": true,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "exposure",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "German users",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Italian developers",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "Italian developers",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "estimands": [
+    "E3",
+    "E6",
+    "E9",
+    "E12",
+    "E15",
+    "E18",
+    "E21",
+    "E24"
+   ],
+   "estimates": [
+    "est_3",
+    "est_6",
+    "est_9",
+    "est_12",
+    "est_15"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "This thesis therefore applies a Difference in Difference analysis, leveraging the ban of ChatGPT in Italy from 01. April 2023 to 28. April 2024 to measure how the restricted access to the Chatbot affected Italian developers (Privacy Laws & Business 2023) .",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "user level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "German developers",
+      "is_reference": true,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "exposure",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "German users",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Italian developers",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "Italian developers",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P11",
+    "page": 7,
+    "text": "The following work aims to provide new insights into the field of AI -driven software development, specifically, how the rise of ChatGPT impacted Software Development. As the adaptation to ChatGPT was gradual and the new technology omnipresent, measuring its impact was challenging, especially due to the lack of a natural control group without access to the new Chatbot. This thesis therefore applies a Difference in Difference analysis, leveraging the ban of ChatGPT in Italy from 01. April 2023 to 28. April 2024 to measure how the restricted access to the Chatbot affected Italian developers (Privacy Laws & Business 2023) .",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P59",
+    "page": 22,
+    "text": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact (Privacy Laws & Business 2023) . Further, measuring the effects of the ban on Italian software developers requires for a control group, a group of users unaffected by the ban to which the effects in Italy can be compared to. Germany was selected to be the control group due to several re asons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s, providing a similar context in terms of development practices and industry standards.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P63",
+    "page": 23,
+    "text": "2.1.1 GitHub – Definition and Features To understand how we are going to use this platform and the data provided by it, one must first understand what GitHub itself is, its nuances and how it affects general users and organizations. GitHub is a collaborative software platform that serves as a hub, hence the name, for developers to work together, either by sharing code or managing version control for software projects. It provides a centralized space where individuals and teams can host their code, track changes, and collaborate seamlessly (GitHub, n.d.).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P64",
+    "page": 23,
+    "text": "At its core, GitHub leverages Git, a distributed version control system that enables users to keep track of changes made to their codebase over time, allowing developers to work simultaneously on different aspects of a project, merge their contributions, and maintain a coherent and up-to-date codebase (GitHub, n.d.). In our analysis, we will be looking specifically at commits and repositories. Starting with the latter, one can say that GitHub’s key feature may be its repository function, as it allows users or organizations to create repositories to store their projects , manage access control, and contribute code, suggesting changes, or reviewing code via pull requests ( Figure 4).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P66",
+    "page": 24,
+    "text": "Group Part 24 management tools that enable teams to organize tasks, track bugs, and coordinate their workflow efficiently (GitHub, n.d.). Users interact with these repositories, however, by utilizing commits. A commit represents a specific snapshot or a point-in-time version of a repository, encapsulating changes made to files within the repository at that specific moment. Each specific comm it records a set of modifications, additions, or deletions made to the repository’s files (GitHub, n.d.). According to Git’s official documentation, a commit consists of four main key elements: 1. Unique Identifier (SHA -1 Hash): Each commit is uniquely identified by a SHA -1 hash; a 40-character hexadecimal string generated based on the commit’s contents.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 112
+   },
+   {
+    "chunk": "P69",
+    "page": 25,
+    "text": "It includes information about the modified files, additions, deletions, or updates made to specific lines within those files. 2.1.2 Commit and Repository Event Types GitHub sorts commits and repository interaction in different categories, called event types. These encompass a myriad of actions, and our analysis will target specific types depending on what is to be analyzed, looking for the best suitability in terms of data. According to official GitHub documentation, there are 16 unique commit and repository event types, listed and explored in Table 1 below: # Event Type Definition 1 CommitCommentEvent Triggered upon comments made on specific commits.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P70",
+    "page": 25,
+    "text": "These comments often contain context, feedback, or discussions related to the changes introduced in that particular commit. 2 CreateEvent Signals the creation of repositories, branches, or tags. This event furnishes details about the newly created entity and the user responsible for its creation. 3 DeleteEvent Indicates the removal of repositories, branches, or tags. It specifies the entity that was deleted and the user accountable for the deletion. 4 ForkEvent Captures instances of repository forking, providing information about the source repository and the user initiating the fork. 5 GollumEvent Notifies when Wiki pages are created or modified, offering insights into changes made to",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P71",
+    "page": 26,
+    "text": "Group Part 26 One of these events deserves a bit more of an in -depth explanation, as it is not as directly interpretable as the others. The ForkEvent signifies the act of creating a fork —a personal copy—of a repository. It occurs when a user decides to duplicate an existing repository to their account, allowing them to work on the code independently without affecting the original repository (GitHub, n. d.). Developers often fork repositories to experiment, test changes, or explore new features without affecting the original codebase, serving as a sandbox for personal the Wiki, such as page creation, updates, or deletions.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P72",
+    "page": 26,
+    "text": "6 IssueEvent Indicates when issues are opened, closed, or reopened in a repository. Contains data regarding the issue, including its title, number, state, and the user who acted upon it. 7 IssueCommentEvent Triggers upon comments added to issues within a repository. It includes comment content and the user who posted it. 8 LabelEvent Signifies label changes within a repository, encompassing label creation, deletion, or updates. Provides details about the label and the user responsible for the modification. 9 MilestoneEvent Triggered upon milestone creation, closure, or updates. Contains milestone details, like title, state, and the user performing the action.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P73",
+    "page": 26,
+    "text": "10 PublicEvent Marks the transition of a repository from private to public status, signifying when a repository becomes publicly accessible. 11 PullRequestEvent Occurs upon pull request actions such as opening, closing, merging, or synchronization. Provides information about the pull request, its number, title, state, and the user initiating the action. 12 PullRequestReviewEvent Generated upon submission, editing, or dismissal of a review on a pull request. Details the review and the user conducting the review action. 13 PullRequestReviewCommentEvent Triggers when comments are made on pull request reviews. Contains comment details and the user who posted it.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P74",
+    "page": 26,
+    "text": "14 PushEvent Indicates commits pushed to a repository, providing information about the commits, their IDs, messages, and the user responsible for the push. 15 ReleaseEvent Notifies about the creation or publication of a release within a repository, offering specifics about the release, like tag name, target commit, and the user creating it. 16 WatchEvent Triggered when a user stars a repository, signifying their watching or following of updates to that repository. Table 1: GitHub commit and repository event types",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 79
+   },
+   {
+    "chunk": "P75",
+    "page": 27,
+    "text": "Group Part 27 development. This act of forking a repository generates then another event type, the PullRequestEvent, which basically proposes that that specific fork be merged into the main repository and, in a way, officialized. After a pull request is reviewed and approved, and only then, will the personal fork changes be transferred to the main repository as mentioned above. Figure 5 shows this workflow and process in a simplified way, illustrating the effects of both these event types. As previously stated, our research will be leveraged on different types of commit and repository event types, which include ForkEvents and PullRequestEvents for example.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P79",
+    "page": 28,
+    "text": "2.2 Research Design – Difference-in-Differences The goal of this work is to provide empirical answers to the previously introduced research questions around the influence of LLMs like ChatGPT in collaboration, code quality, and coding efficiency among developers. In a real -world setting however, it is c hallenging to reliably measure their impact, as an ideal evaluation would require a randomized controlled trial, with a group of individuals being randomly chosen to use ChatGPT, while others are not. Such experimental conditions are hard to find in the real world, as deliberately denying some businesses access to the latest beneficial technology is neither practical nor ethical.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P80",
+    "page": 28,
+    "text": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT over concerns of consent and privacy of personal data has provided just such an opportunity. The ban’s implementation was abrupt, enforced by Italy’s privacy watchdog without previous public indication or dialogue with OpenAI, the creators of ChatGPT. Thi s ensures that there were no anticipatory behavior changes by users due to forewarning of the event and it can be considered an exogenous shock to the system. Furthermore, the fact that the ban was initiated due to regulatory concerns, independent of economic motivations related to ChatGPT, strengthens the argument that the observed effects can be linked to the technology’s absence rather than other economic factors.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 117
+   },
+   {
+    "chunk": "P81",
+    "page": 28,
+    "text": "The one-month period during which the ban was in effect, lasting until April",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 13
+   },
+   {
+    "chunk": "P82",
+    "page": 29,
+    "text": "Group Part 29 28th, 2023, creates a well-defined window to observe the impact. Further, measuring the effects of the ban on Italian software developers requires for a control group, a group of users unaffected by the ban to which the effects in Italy can be compared to. Ger many was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s, providing a similar context in terms of development practices and industry standards. Both coun tries have mature software development industries and share comparable levels of technological infrastructure and access to digital tools, which is crucial for such a comparison (worlddata.info 2014).",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 112
+   },
+   {
+    "chunk": "P100",
+    "page": 34,
+    "text": "3.2 Data Retrieval For the purpose of this study the timeframe which will be examined is defined for before the ban took effect (18/03/2023 00:00 – 31/03/2023 23:59) and during the ban ( 01/04/2023 00:00 – 14/04/2023 23:59). In the first step, the data is downloaded for each hour and then combined for each timeframe, In the second step, all users with the ending ‘ [bot]’ are filtered out, as the aim of this study is to understand the behavior of human developers with the influence of ChatGPT, without the interference of bots – which might be a topic for a different study.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P101",
+    "page": 34,
+    "text": "In the third step, the main goal was to filter the data for only Python Repositories. For this separate data collection step is required, as the GH Archive does not contain information about the language of the repository. To achieve this information, two possible solutions are available: ▪ BigQueries language table ▪ Using the GitHub API to get the repository language 3.2.1 BigQuery The BigQuery library enables SQL-based querying to retrieve repository names with Python as their primary language (refer to Error! Reference source not found. in the Appendix).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 89
+   },
+   {
+    "chunk": "P114",
+    "page": 40,
+    "text": "For example, find that most projects are personal or inactive or that GitHub is also used as a Web hosting service or for accessible storage. Therefore, the following analysis differentiates between individual users and those belonging to an organization. Organizational membership will thus be used as a proxy to identify activity related to software development, as opposed to private projects, or coding exercises, aiming to answer the following research question: efficiency differently in organizational settings compared to individual user environments? Given these two groups' distinct natures and constraints, we expect that organizational projects are affected differently by the ban on ChatGPT compared to individual user projects.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P116",
+    "page": 41,
+    "text": "41 regulatory compliance and need help to circumvent the ban to employ alternatives like VPNs, unlike individual users. Therefore, we form the following hypothesis: The ban of ChatGPT in Italy led to a significantly larger (i) increase in collaboration, (ii) decrease in code quality, and (iii) decrease in coding efficiency among Italian Software Developers that belong to organizations, as opposed to individual users. Another approach to identifying professional software development projects within our GitHub Archive dataset is the distinction between business days, weekends, and public holidays. Professional software development often adheres to a structured workweek, with individuals dedicating weekdays to collaborative and productive work.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 104
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 4,
+    "text": "Appendix ............................................................................................................................",
+    "unit_ids": [],
+    "may_hold": "Appendix"
+   },
+   {
+    "id": "X2",
+    "page": 31,
+    "text": "Reference source not found. in the Appendix).",
+    "unit_ids": [],
+    "may_hold": "Reference source not found"
+   },
+   {
+    "id": "X3",
+    "page": 32,
+    "text": "Reference source not found. in the Appendix for the Code).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "the Code"
+   },
+   {
+    "id": "X4",
+    "page": 34,
+    "text": "Reference source not found. in the Appendix).",
+    "unit_ids": [],
+    "may_hold": "Reference source not found"
+   },
+   {
+    "id": "X5",
+    "page": 36,
+    "text": "The implementation details, including comprehensive error handling, are provided in the Appendix under Error!",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "implementation details, including comprehensive error handling"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 2,
+  "lines": [
+   52,
+   68
+  ],
+  "text": " This thesis analyses AI -driven Software Development practices, investigating how the ban of  ChatGPT in Italy affected GitHub activity using a Difference in Difference analysis. It covers  the process of retrieving and processing data from GitHub Archive to form a four-week dataset  spanning the period from 17/03/2023 to 14/04/2023. A scoring and selection approach to  identify users from Italy (Treatment Group) and Germany (Control Group) resulted in a dataset  comprising 244,401 commits from 10,520 individual GitHub users. Results suggest that users  affiliated with organizations show a 12.12% increase in GitHub events, implying a decrease in  coding efficiency after the ban of ChatGPT . In contrast,  individual users' activities remain  largely unaffected by the ban. Coding errors rose by 8.91% on business days, further indicating  a reduction in code quality, while results for weekends and public holidays were insignificant.  Lastly, organization -related users active on business days exhibited a 13.39% increase in  GitHub events post-ban, suggesting a reduction in coding efficiency, and a 20.6% increase in  coding errors, pointing to a decline in code quality. No empirical evidence is found for the bans’  effects on collaboration practices. These findings suggest that ChatGPT is well integrated into  the daily software development workflow and actively used to assist in writing and debugging  code, especially in professional settings. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 2,
+   "text": "This thesis analyses AI -driven Software Development practices, investigating how the ban of ChatGPT in Italy affected GitHub activity using a Difference in Difference analysis.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 2,
+   "text": "It covers the process of retrieving and processing data from GitHub Archive to form a four-week dataset spanning the period from 17/03/2023 to 14/04/2023.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 2,
+   "text": "A scoring and selection approach to identify users from Italy (Treatment Group) and Germany (Control Group) resulted in a dataset comprising 244,401 commits from 10,520 individual GitHub users.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 2,
+   "text": "Results suggest that users affiliated with organizations show a 12.12% increase in GitHub events, implying a decrease in coding efficiency after the ban of ChatGPT .",
+   "kind": "result",
+   "numbers": [
+    "12.12%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_6"
+   ],
+   "coverage": "partial",
+   "why": "The stated 12.12% increase is not printed in the record; est_6 instead reports a 0.1139 log point increase for total events among organization users.",
+   "number_checks": [
+    {
+     "number": "12.12%",
+     "value": 12.12,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 2,
+   "text": "In contrast, individual users' activities remain largely unaffected by the ban.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_1",
+    "est_2",
+    "est_3"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 2,
+   "text": "Coding errors rose by 8.91% on business days, further indicating a reduction in code quality, while results for weekends and public holidays were insignificant.",
+   "kind": "result",
+   "numbers": [
+    "8.91%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "States two findings.",
+   "estimate_ids": [
+    "est_8",
+    "est_11"
+   ],
+   "coverage": "partial",
+   "why": "The stated 8.91% increase is not explicitly printed in the record; est_11 reports a 0.0859 log point increase for coding errors on business days. The lack of significance for weekends is consistent with est_8.",
+   "number_checks": [
+    {
+     "number": "8.91%",
+     "value": 8.91,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 2,
+   "text": "Lastly, organization -related users active on business days exhibited a 13.39% increase in GitHub events post-ban, suggesting a reduction in coding efficiency, and a 20.6% increase in coding errors, pointing to a decline in code quality.",
+   "kind": "result",
+   "numbers": [
+    "13.39%",
+    "20.6%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "States two findings.",
+   "estimate_ids": [
+    "est_14",
+    "est_15"
+   ],
+   "coverage": "partial",
+   "why": "The stated percentages 13.39% and 20.6% are not printed in the record; instead, est_15 reports 0.1252 log points for total events, and est_14 reports 0.1830 log points for coding errors.",
+   "number_checks": [
+    {
+     "number": "13.39%",
+     "value": 13.39,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "20.6%",
+     "value": 20.6,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/2",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 2,
+   "text": "No empirical evidence is found for the bans’ effects on collaboration practices.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_1",
+    "est_4",
+    "est_7",
+    "est_10",
+    "est_13"
+   ],
+   "coverage": "partial",
+   "why": "The claim states no empirical evidence is found for effects on collaboration, but the record shows a statistically significant effect for business days (est_10).",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 2,
+   "text": "These findings suggest that ChatGPT is well integrated into the daily software development workflow and actively used to assist in writing and debugging code, especially in professional settings.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A4",
+   "statement": "Results suggest that users affiliated with organizations show a 12.12% increase in GitHub events, implying a decrease in coding efficiency after the ban of ChatGPT.",
+   "unit_id": "U3",
+   "number": "12.12%",
+   "direction": "worse",
+   "subgroup_or_horizon": "users affiliated with organizations",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D42",
+    "D43",
+    "D67"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D42",
+     "page": 57,
+     "text": "For organizations, the ban of ChatGPT in Italy is associated with a statistically significant increase in GitHub actions of approximately 12.12% (𝑝 < 0.001)."
+    },
+    {
+     "id": "D43",
+     "page": 57,
+     "text": "An increase in the number of actions indicates a reduction in coding efficiency."
+    },
+    {
+     "id": "D67",
+     "page": 60,
+     "text": "On average, users affiliated with organisations show a 12.12% (𝑝 < 0.001) increase in GitHub events, implying a decrease in coding efficiency after the ban of ChatGPT, while for individual users no significant effect is found."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.001",
+    "12.12%"
+   ]
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A5",
+   "statement": "In contrast, individual users' activities remain largely unaffected by the ban.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": "individual users",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D35",
+    "D67"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D35",
+     "page": 56,
+     "text": "In contrast, individual or nonprofessional users, who may not follow strict development protocols, showed less impact from the ban, potentially due to diverse coding practices and less dependence on AI for code quality."
+    },
+    {
+     "id": "D67",
+     "page": 60,
+     "text": "On average, users affiliated with organisations show a 12.12% (𝑝 < 0.001) increase in GitHub events, implying a decrease in coding efficiency after the ban of ChatGPT, while for individual users no significant effect is found."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.001",
+    "12.12%"
+   ]
+  },
+  {
+   "id": "c3",
+   "sentence_id": "A6",
+   "statement": "Coding errors rose by 8.91% on business days, further indicating a reduction in code quality,",
+   "unit_id": "U2",
+   "number": "8.91%",
+   "direction": "worse",
+   "subgroup_or_horizon": "business days",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D28",
+    "D29",
+    "D68"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D28",
+     "page": 56,
+     "text": "On business days, coding errors increased by 8.59%, with this increase being statistically significant at the 5% level (𝑝 < 0.05)."
+    },
+    {
+     "id": "D29",
+     "page": 56,
+     "text": "We therefore find statistical evidence to believe that the ban of ChatGPT decreased code quality among Italian software developers which were active during the standard work week."
+    },
+    {
+     "id": "D68",
+     "page": 60,
+     "text": "Similarly, regarding development activity on business days, we find an 8.91% (𝑝 < 0.01) increase in coding errors after the introduction of the ban, indicating a decrease in code quality, as opposed to no significant effect for weekends and public holidays."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.01",
+    "0.05",
+    "5%",
+    "8.59%",
+    "8.91%"
+   ]
+  },
+  {
+   "id": "c4",
+   "sentence_id": "A6",
+   "statement": "while results for weekends and public holidays were insignificant.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": "weekends and public holidays",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D68"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D68",
+     "page": 60,
+     "text": "Similarly, regarding development activity on business days, we find an 8.91% (𝑝 < 0.01) increase in coding errors after the introduction of the ban, indicating a decrease in code quality, as opposed to no significant effect for weekends and public holidays."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.01",
+    "8.91%"
+   ]
+  },
+  {
+   "id": "c5",
+   "sentence_id": "A7",
+   "statement": "Lastly, organization-related users active on business days exhibited a 13.39% increase in GitHub events post-ban, suggesting a reduction in coding efficiency,",
+   "unit_id": "U3",
+   "number": "13.39%",
+   "direction": "worse",
+   "subgroup_or_horizon": "organization-related users active on business days",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D44",
+    "D69",
+    "D70"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D44",
+     "page": 57,
+     "text": "Furthermore, for the subsample containing only organisationaffiliated users on business days, we find a statistically significant increase in the number of GitHub actions of roughly 13.39% following the ban (𝑝 < 0.001), also indicating a reduction in coding efficiency."
+    },
+    {
+     "id": "D69",
+     "page": 60,
+     "text": "RQ6: Finally, for a subgroup of only organization -affiliated software developers which are active on business days, we find a statistically significant increase in coding errors (20.6%, 𝑝 < 0.001) and GitHub actions (13.39%, 𝑝 < 0.001) for Italian software developers after the"
+    },
+    {
+     "id": "D70",
+     "page": 61,
+     "text": "Group Part 61 introduction of the ChatGPT ban, which implies a significant decrease in code quality and coding efficiency."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.001",
+    "13.39%",
+    "20.6%",
+    "61"
+   ]
+  },
+  {
+   "id": "c6",
+   "sentence_id": "A7",
+   "statement": "and a 20.6% increase in coding errors, pointing to a decline in code quality.",
+   "unit_id": "U2",
+   "number": "20.6%",
+   "direction": "worse",
+   "subgroup_or_horizon": "organization-related users active on business days",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D5",
+    "D31",
+    "D69",
+    "D70"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 54,
+     "text": "With proven causality and significant results, code quality decreased for Italian organization developers after the ChatGPT ban when considering only business days due to increased error commits demonstrated by the l_error variable."
+    },
+    {
+     "id": "D31",
+     "page": 56,
+     "text": "The number of error-related commits increased by 20.06% (𝑝 < 0.001) after restricting access to ChatGPT, implying a significant decrease in code quality."
+    },
+    {
+     "id": "D69",
+     "page": 60,
+     "text": "RQ6: Finally, for a subgroup of only organization -affiliated software developers which are active on business days, we find a statistically significant increase in coding errors (20.6%, 𝑝 < 0.001) and GitHub actions (13.39%, 𝑝 < 0.001) for Italian software developers after the"
+    },
+    {
+     "id": "D70",
+     "page": 61,
+     "text": "Group Part 61 introduction of the ChatGPT ban, which implies a significant decrease in code quality and coding efficiency."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.001",
+    "13.39%",
+    "20.06%",
+    "20.6%",
+    "61"
+   ]
+  },
+  {
+   "id": "c7",
+   "sentence_id": "A8",
+   "statement": "No empirical evidence is found for the bans’ effects on collaboration practices.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D8",
+    "D17",
+    "D18",
+    "D20",
+    "D60",
+    "D64"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D8",
+     "page": 54,
+     "text": "Regarding point (i) and collaboration between developers, we did not have sufficient evidence pointing to causality between the ChatGPT ban’s effects and the variable l_collab."
+    },
+    {
+     "id": "D17",
+     "page": 55,
+     "text": "Even after the subsample analysis, we cannot confirm a causal relationship between the ban of ChatGPT and collaboration activities among software developers."
+    },
+    {
+     "id": "D18",
+     "page": 55,
+     "text": "More generally, we cannot find statistical evidence, that the introduction of ChatGPT influenced collaboratio n among software developers."
+    },
+    {
+     "id": "D20",
+     "page": 55,
+     "text": "Therefore, while AI innovations like ChatGPT represent a shift in coding practices, their direct impact on collaborative behaviors on platforms like GitHub is not confirmed the presented analysis."
+    },
+    {
+     "id": "D60",
+     "page": 59,
+     "text": "6.1 Main Results This study reveals that ChatGPT's influence on GitHub user activity and software development more generally, is context -dependent: it does not seem to significantly affect overall collaboration practices on GitHub but appears important for code quality and efficiency in"
+    },
+    {
+     "id": "D64",
+     "page": 60,
+     "text": "In detail, this thesis presents the following results: RQ1 - RQ3: We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample."
+    }
+   ],
+   "numbers_in_restatements": [
+    "6.1"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 54,
+   "text": "4.5 Discussion The analysis of all different subsets provided interesting insights into how different subgroups are affected differently by ChatGPT and its ban."
+  },
+  {
+   "id": "D2",
+   "page": 54,
+   "text": "The separation between organization users and individual ones and later business days versus weekends/holidays yielded interesting outcomes, meriting the further study directed toward this specific analysis."
+  },
+  {
+   "id": "D3",
+   "page": 54,
+   "text": "Regarding the final hypothesis formulated in this section, the one directed at the subset we consider the most appropriate for a final analysis, we can answer two points significantly."
+  },
+  {
+   "id": "D4",
+   "page": 54,
+   "text": "The first is (ii) the matter of code quality."
+  },
+  {
+   "id": "D5",
+   "page": 54,
+   "text": "With proven causality and significant results, code quality decreased for Italian organization developers after the ChatGPT ban when considering only business days due to increased error commits demonstrated by the l_error variable."
+  },
+  {
+   "id": "D6",
+   "page": 54,
+   "text": "Looking at (iii), our hypothesis is negated, as there is no statistical evidence that organization developer efficiency levels went down after the ChatGPT ban when considering only business days."
+  },
+  {
+   "id": "D7",
+   "page": 54,
+   "text": "The opposite, however, seems to have happened, with significant and causal results pointing to a more consi derable number of what we consider work events and thus coding efficiency, represented by the l_totalEvents variable."
+  },
+  {
+   "id": "D8",
+   "page": 54,
+   "text": "Regarding point (i) and collaboration between developers, we did not have sufficient evidence pointing to causality between the ChatGPT ban’s effects and the variable l_collab."
+  },
+  {
+   "id": "D9",
+   "page": 54,
+   "text": "We thus may not define any definitive results from its study."
+  },
+  {
+   "id": "D10",
+   "page": 54,
+   "text": "However, we could observe significant improvements in causality when looking at the previously significant subsets."
+  },
+  {
+   "id": "D11",
+   "page": 54,
+   "text": "We may then find a way to deepen this study and reach truly significant results by looking at what changed between subsets and the specific reasons for these changes."
+  },
+  {
+   "id": "D12",
+   "page": 54,
+   "text": "This discussion, namely the possible reasons why we obtain such different results when exploring different subsets of the GitHub data and what this means to this pap er's three main research points, will be expanded upon in section 9, the final one in this paper."
+  },
+  {
+   "id": "D13",
+   "page": 55,
+   "text": "Overall Results Discussion The following chapter summarises and analyses the findings per variable across the entire work, placing them within a broader context and discussing their implications beyond the individual hypotheses tested in the previous work."
+  },
+  {
+   "id": "D14",
+   "page": 55,
+   "text": "Particular emphasis will b e placed on the results that are statistically significant."
+  },
+  {
+   "id": "D15",
+   "page": 55,
+   "text": "5.1 Collaboration In examining the impact of ChatGPT's ban on collaborative efforts among software developers, the analysis reveals significant coefficients indicating a change in collaboration levels."
+  },
+  {
+   "id": "D16",
+   "page": 55,
+   "text": "However, the violation of parallel trends across all collaboration -related regressions suggests caution in attributing these changes directly to the ban."
+  },
+  {
+   "id": "D17",
+   "page": 55,
+   "text": "Even after the subsample analysis, we cannot confirm a causal relationship between the ban of ChatGPT and collaboration activities among software developers."
+  },
+  {
+   "id": "D18",
+   "page": 55,
+   "text": "More generally, we cannot find statistical evidence, that the introduction of ChatGPT influenced collaboratio n among software developers."
+  },
+  {
+   "id": "D19",
+   "page": 55,
+   "text": "Collaboration might be part of a more complex array of influences not captured by the study."
+  },
+  {
+   "id": "D20",
+   "page": 55,
+   "text": "Therefore, while AI innovations like ChatGPT represent a shift in coding practices, their direct impact on collaborative behaviors on platforms like GitHub is not confirmed the presented analysis."
+  },
+  {
+   "id": "D21",
+   "page": 55,
+   "text": "The absence of a clear causal link between ChatGPT's availability and changes in collaboration among developers indicates that the integration of AI tools into development practices is complex and subject to various factors."
+  },
+  {
+   "id": "D22",
+   "page": 55,
+   "text": "While AI innovations like ChatGPT may change how developers work together, these changes are not solely driven by AI tools but also by the intricate dynamics of the software development process."
+  },
+  {
+   "id": "D23",
+   "page": 55,
+   "text": "This complexity might require a deeper exploration of how AI tools are adopted and adapted within the quickly evolving landscape of software development."
+  },
+  {
+   "id": "D24",
+   "page": 56,
+   "text": "Group Part 56 5.2 Code Quality In the broader context of our analysis, the impact of the ChatGPT ban on code quality among software developers presents a nuanced picture."
+  },
+  {
+   "id": "D25",
+   "page": 56,
+   "text": "Initially, the results for the full sample did not allow to infer causality due to the violation of parallel trends, thereby suggesting that the ban's effect was not universal across all developers."
+  },
+  {
+   "id": "D26",
+   "page": 56,
+   "text": "Similar results were obtained for the subsample focusing on users with organisational membership."
+  },
+  {
+   "id": "D27",
+   "page": 56,
+   "text": "However, a more detailed look at the subsample of developers active on business days revealed a different story."
+  },
+  {
+   "id": "D28",
+   "page": 56,
+   "text": "On business days, coding errors increased by 8.59%, with this increase being statistically significant at the 5% level (𝑝 < 0.05)."
+  },
+  {
+   "id": "D29",
+   "page": 56,
+   "text": "We therefore find statistical evidence to believe that the ban of ChatGPT decreased code quality among Italian software developers which were active during the standard work week."
+  },
+  {
+   "id": "D30",
+   "page": 56,
+   "text": "The results got even more pronounced in the following subsample, which only included organisation-related users on business days."
+  },
+  {
+   "id": "D31",
+   "page": 56,
+   "text": "The number of error-related commits increased by 20.06% (𝑝 < 0.001) after restricting access to ChatGPT, implying a significant decrease in code quality."
+  },
+  {
+   "id": "D32",
+   "page": 56,
+   "text": "Following the assumption, that organization-related users and those active on business days are more likely to be professional software developers, the restriction of ChatGPT appears to have had a more pronounced negative impact on their code quality."
+  },
+  {
+   "id": "D33",
+   "page": 56,
+   "text": "This suggests that professionals may rely more heavily on AI tools for tasks like debugging and code review."
+  },
+  {
+   "id": "D34",
+   "page": 56,
+   "text": "The absence of ChatGPT likely resulted in the need for more issue reporting and commit reversals, indicating challenges in maintaining code standards without AI assistance."
+  },
+  {
+   "id": "D35",
+   "page": 56,
+   "text": "In contrast, individual or nonprofessional users, who may not follow strict development protocols, showed less impact from the ban, potentially due to diverse coding practices and less dependence on AI for code quality."
+  },
+  {
+   "id": "D36",
+   "page": 56,
+   "text": "This trend ex tends beyond GitHub, reflecting a broader shift in the software development industry towards integrating AI for critical tasks like debugging and code review."
+  },
+  {
+   "id": "D37",
+   "page": 56,
+   "text": "The differential impact observed between professional and individual users indicates a varied"
+  },
+  {
+   "id": "D38",
+   "page": 57,
+   "text": "Group Part 57 reliance on AI tools across the software development spectrum, highlighting the need for adaptable AI integration strategies catering to different levels of expertise and project requirements."
+  },
+  {
+   "id": "D39",
+   "page": 57,
+   "text": "5.3 Code Efficiency Analyzing the impact of ChatGPT's ban on coding efficiency among software developers, the overall results do not support a significant change in coding efficiency, as evidenced by the lack of significant coefficients."
+  },
+  {
+   "id": "D40",
+   "page": 57,
+   "text": "This outcome suggests that the ban of ChatGPT did not lead to observable differences in coding efficiency among the broader group of Italian software developers on GitHub."
+  },
+  {
+   "id": "D41",
+   "page": 57,
+   "text": "However, examining the subsamples, particularly those focusing on organization-related users active on business days, provides further insights."
+  },
+  {
+   "id": "D42",
+   "page": 57,
+   "text": "For organizations, the ban of ChatGPT in Italy is associated with a statistically significant increase in GitHub actions of approximately 12.12% (𝑝 < 0.001)."
+  },
+  {
+   "id": "D43",
+   "page": 57,
+   "text": "An increase in the number of actions indicates a reduction in coding efficiency."
+  },
+  {
+   "id": "D44",
+   "page": 57,
+   "text": "Furthermore, for the subsample containing only organisationaffiliated users on business days, we find a statistically significant increase in the number of GitHub actions of roughly 13.39% following the ban (𝑝 < 0.001), also indicating a reduction in coding efficiency."
+  },
+  {
+   "id": "D45",
+   "page": 57,
+   "text": "This implies that in more structured professional environments, where workflows are likely more reliant on AI tools like ChatGPT for efficient coding practices, the absence of such tools can have a noticeable impact."
+  },
+  {
+   "id": "D46",
+   "page": 57,
+   "text": "The contrast between the general and subsample findings indicates that the effect of AI tools on coding efficiency may vary depending on the context and nature of software development activities."
+  },
+  {
+   "id": "D47",
+   "page": 57,
+   "text": "While the broader developer community may not have shown a d ependence on ChatGPT for efficiency, professional environments, particularly in organizational settings, exhibit a reliance on such tools."
+  },
+  {
+   "id": "D48",
+   "page": 57,
+   "text": "This suggests that AI tools are becoming integral to certain sectors of software development, particularly where effi ciency and time management are crucial."
+  },
+  {
+   "id": "D49",
+   "page": 57,
+   "text": "The findings highlight the evolving role of AI in software development, pointing"
+  },
+  {
+   "id": "D50",
+   "page": 58,
+   "text": "Group Part 58 towards a future where AI integration may become essential in certain professional domains to maintain high levels of productivity and efficiency."
+  },
+  {
+   "id": "D51",
+   "page": 59,
+   "text": "Conclusion As we approach the conclusion of this research, it is evident that the advancement of artificial intelligence, particularly in the form of tools like ChatGPT, has significantly altered everyday life, with a marked impact on software development practices."
+  },
+  {
+   "id": "D52",
+   "page": 59,
+   "text": "This research provides new insights in the field of AI -driven softw are development by exploring a potential causal relationship between the introduction of ChatGPT and software development practices."
+  },
+  {
+   "id": "D53",
+   "page": 59,
+   "text": "The study employed a DID analysis, more precisely a two -way fixed effects model, to analyze the impact of Italy's ChatGPT ban on GitHub activity over a four-week period from 17/03/2023 to 14/04/2023."
+  },
+  {
+   "id": "D54",
+   "page": 59,
+   "text": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect, controlling for entity and time fixed effects."
+  },
+  {
+   "id": "D55",
+   "page": 59,
+   "text": "For the purpose of this study, software development practices are separated into three main categories: Collaboration between developers, code quality and coding efficiency."
+  },
+  {
+   "id": "D56",
+   "page": 59,
+   "text": "Leveraging GitHub's API and GraphQL, additional data from Python repositories was gathered to identify Italian and German users, offering a unique perspective on AI's role in enhancing software development, especially in the context of collaboration and code quality."
+  },
+  {
+   "id": "D57",
+   "page": 59,
+   "text": "Technical resources like the creation of a cloud server and architecture allowed us to process large amounts of data effectively."
+  },
+  {
+   "id": "D58",
+   "page": 59,
+   "text": "Once the available data was obtained, it was sorted into the Control and Treatment group."
+  },
+  {
+   "id": "D59",
+   "page": 59,
+   "text": "Several methods were applied in a Waterfall Cascade Process, and later language detector machine learning models, to ensure proper division of groups and filter out any non -python commits, finally resulting in the main dataset used to conduct this research."
+  },
+  {
+   "id": "D60",
+   "page": 59,
+   "text": "6.1 Main Results This study reveals that ChatGPT's influence on GitHub user activity and software development more generally, is context -dependent: it does not seem to significantly affect overall collaboration practices on GitHub but appears important for code quality and efficiency in"
+  },
+  {
+   "id": "D61",
+   "page": 60,
+   "text": "Group Part 60 professional settings, suggesting that such tools have become embedded in the workflow and practices of professional developers."
+  },
+  {
+   "id": "D62",
+   "page": 60,
+   "text": "Comparing the lack of empirical evidence for subgroups related to individual GitHub users (i.e., users without organisational affiliation and with activity on weekends and public holidays) as opposed to significant effects found for user groups which are likely related to organisations (i.e., users affiliated with organisations and activity on business days), highlights AI's growing but varied role, even within software development."
+  },
+  {
+   "id": "D63",
+   "page": 60,
+   "text": "As such, the rise of ChatGPT and similar AI -driven tools presents both an opportunity and a challenge for the evolution of software development practices."
+  },
+  {
+   "id": "D64",
+   "page": 60,
+   "text": "In detail, this thesis presents the following results: RQ1 - RQ3: We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample."
+  },
+  {
+   "id": "D65",
+   "page": 60,
+   "text": "We cannot infer causality between a change in software development practices and the restriction of ChatGPT in Italy and there is reason to believe that other unobserved factors might have influenced the results."
+  },
+  {
+   "id": "D66",
+   "page": 60,
+   "text": "RQ4 - RQ5: With regards to a subset of users that belong to organisations, however, results indicate a causal relationship between the ban of ChatGPT and coding efficiency."
+  },
+  {
+   "id": "D67",
+   "page": 60,
+   "text": "On average, users affiliated with organisations show a 12.12% (𝑝 < 0.001) increase in GitHub events, implying a decrease in coding efficiency after the ban of ChatGPT, while for individual users no significant effect is found."
+  },
+  {
+   "id": "D68",
+   "page": 60,
+   "text": "Similarly, regarding development activity on business days, we find an 8.91% (𝑝 < 0.01) increase in coding errors after the introduction of the ban, indicating a decrease in code quality, as opposed to no significant effect for weekends and public holidays."
+  },
+  {
+   "id": "D69",
+   "page": 60,
+   "text": "RQ6: Finally, for a subgroup of only organization -affiliated software developers which are active on business days, we find a statistically significant increase in coding errors (20.6%, 𝑝 < 0.001) and GitHub actions (13.39%, 𝑝 < 0.001) for Italian software developers after the"
+  },
+  {
+   "id": "D70",
+   "page": 61,
+   "text": "Group Part 61 introduction of the ChatGPT ban, which implies a significant decrease in code quality and coding efficiency."
+  },
+  {
+   "id": "D71",
+   "page": 61,
+   "text": "6.2 Limitations and Future Research The results of this study are subject to several limitations."
+  },
+  {
+   "id": "D72",
+   "page": 61,
+   "text": "Firstly, the data analysed for this work only comprises a small subset of public GitHub repositories in the python programming language."
+  },
+  {
+   "id": "D73",
+   "page": 61,
+   "text": "This is due to the sheer volume of data available and tec hnological limitations regarding data storage and handling."
+  },
+  {
+   "id": "D74",
+   "page": 61,
+   "text": "To allow for better generalisation across the entire domain of software development, future research could focus on a broader range of programming languages or compare a potential differential imp act of ChatGPT on different programming languages."
+  },
+  {
+   "id": "D75",
+   "page": 61,
+   "text": "Further, since only public repositories can be analysed, this leaves a big part of the GitHub activity in the dark."
+  },
+  {
+   "id": "D76",
+   "page": 61,
+   "text": "Thus, in the case of companies, more sensitive information may be held in private repositories, in the interests of data protection."
+  },
+  {
+   "id": "D77",
+   "page": 61,
+   "text": "Another caveat lies in the possibility for users to circumvent the ban by using VPNs or servers with foreign IP addresses, which could result in a diminished effect of the ban (Kreitmeir and Raschky 2023)."
+  },
+  {
+   "id": "D78",
+   "page": 61,
+   "text": "Considering that Google’s Bard was launched a short time before the ban, it is also possible to expect some developers already had the option to switch to alternative services for AI coding support."
+  },
+  {
+   "id": "D79",
+   "page": 61,
+   "text": "However, this impact was potentially limited, as it was initially only offered to a limited group of users and only introduced to the wider public in the European Union on July 13th, which is after the analysed period of the ban (Deutsch 2023)."
+  },
+  {
+   "id": "D80",
+   "page": 61,
+   "text": "Additionally, the study faces limitations in accurately identifying user nationalities and repositories, primarily due to the reliance on user -declared locations, which can be inaccurate or misleading."
+  },
+  {
+   "id": "D81",
+   "page": 61,
+   "text": "String matching techniques for location identification and using email addresses to infer nationality can lead to misclassifications."
+  },
+  {
+   "id": "D82",
+   "page": 61,
+   "text": "Future research could therefore incorporate more advanced methods for nationality identification, such as IP address tracking or having"
+  },
+  {
+   "id": "D83",
+   "page": 62,
+   "text": "Group Part 62 designated control and treatment groups, to enhance the accuracy of geographical categorization."
+  },
+  {
+   "id": "D84",
+   "page": 62,
+   "text": "Further, the short period of four weeks, inherent to the nature of the event, may not allow to fully capture the long -term effects and trends of ChatGPT’s impact on software development practices."
+  },
+  {
+   "id": "D85",
+   "page": 62,
+   "text": "With software development cycles usually spanning four weeks, future research could cover a longer time frame, covering multiple sprint cycles, to provide a richer understanding of the topic (Stephanie Ockermann 2023)."
+  },
+  {
+   "id": "D86",
+   "page": 62,
+   "text": "Lastly, incorporating qualitative methods such as surveys and interviews could also provide deeper insights into developers' perspectives on AI integration in their work, which may not be captured by quantitative data alone."
+  },
+  {
+   "id": "D87",
+   "page": 62,
+   "text": "6.3 Concluding Remarks In conclusion, this thesis contributes a foundational understanding of the impact of AI tools like ChatGPT on software development, offering insights into their influence on various aspects such as collaboration, code quality, and coding efficiency."
+  },
+  {
+   "id": "D88",
+   "page": 62,
+   "text": "Especi ally adding to existing work by Kreitmeir and Raschky (2023) , who find that the output of Italian developers on GitHub decreased by around 50% in the first two business days after the ban but recovered after that, we expanded the analysis to further areas of interest."
+  },
+  {
+   "id": "D89",
+   "page": 62,
+   "text": "Our findings reveal a context -dependent impact of ChatGPT, with a notable emphasis on its crucial role in enhancing code quality in professional settings, while its influence on collaboration and coding efficiency appears more nuanced."
+  },
+  {
+   "id": "D90",
+   "page": 62,
+   "text": "This highlights the evolving importance of AI in structured, professi onal environments within the broader software development sphere."
+  },
+  {
+   "id": "D91",
+   "page": 62,
+   "text": "Additionally, the study acknowledges its limitations, including the challenges in interpreting GitHub data as noted by Kalliamvakou et al. (2014), which underscores the complexity of data analysis in this domain."
+  },
+  {
+   "id": "D92",
+   "page": 62,
+   "text": "These limitations serve as a catalyst for future research, suggesting a need for more in -depth, comprehensive methodologies to fully understand how AI technologies like ChatGPT reshape"
+  },
+  {
+   "id": "D93",
+   "page": 63,
+   "text": "Group Part 63 software development practices."
+  },
+  {
+   "id": "D94",
+   "page": 63,
+   "text": "This research therefore not only contributes to the existing body of knowledge but also paves the way for future studies to delve deeper into the transformative role of AI in software development."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "c1",
+   "number": "12.12%",
+   "unit_id": "U3",
+   "from": "abstract",
+   "statement": "Results suggest that users affiliated with organizations show a 12.12% increase in GitHub events, implying a decrease in coding efficiency after the ban of ChatGPT."
+  },
+  {
+   "claim_id": "c2/D67",
+   "number": "12.12%",
+   "unit_id": "U3",
+   "from": "D67",
+   "statement": "On average, users affiliated with organisations show a 12.12% (𝑝 < 0.001) increase in GitHub events, implying a decrease in coding efficiency after the ban of ChatGPT, while for individual users no significant effect is found."
+  },
+  {
+   "claim_id": "c2/D67",
+   "number": "0.001",
+   "unit_id": "U3",
+   "from": "D67",
+   "statement": "On average, users affiliated with organisations show a 12.12% (𝑝 < 0.001) increase in GitHub events, implying a decrease in coding efficiency after the ban of ChatGPT, while for individual users no significant effect is found."
+  },
+  {
+   "claim_id": "c3",
+   "number": "8.91%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "Coding errors rose by 8.91% on business days, further indicating a reduction in code quality,"
+  },
+  {
+   "claim_id": "c4/D68",
+   "number": "8.91%",
+   "unit_id": "U2",
+   "from": "D68",
+   "statement": "Similarly, regarding development activity on business days, we find an 8.91% (𝑝 < 0.01) increase in coding errors after the introduction of the ban, indicating a decrease in code quality, as opposed to no significant effect for weekends and public holidays."
+  },
+  {
+   "claim_id": "c4/D68",
+   "number": "0.01",
+   "unit_id": "U2",
+   "from": "D68",
+   "statement": "Similarly, regarding development activity on business days, we find an 8.91% (𝑝 < 0.01) increase in coding errors after the introduction of the ban, indicating a decrease in code quality, as opposed to no significant effect for weekends and public holidays."
+  },
+  {
+   "claim_id": "c5",
+   "number": "13.39%",
+   "unit_id": "U3",
+   "from": "abstract",
+   "statement": "Lastly, organization-related users active on business days exhibited a 13.39% increase in GitHub events post-ban, suggesting a reduction in coding efficiency,"
+  },
+  {
+   "claim_id": "c6",
+   "number": "20.6%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "and a 20.6% increase in coding errors, pointing to a decline in code quality."
+  },
+  {
+   "claim_id": "c7/D60",
+   "number": "6.1",
+   "unit_id": "U1",
+   "from": "D60",
+   "statement": "6.1 Main Results This study reveals that ChatGPT's influence on GitHub user activity and software development more generally, is context -dependent: it does not seem to significantly affect overall collaboration practices on GitHub but appears important for code quality and efficiency in"
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c1",
+   "number": "12.12%",
+   "estimate_ids": [
+    "est_6"
+   ],
+   "printed_in": null,
+   "formula": "(exp(effect) - 1) * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "est_6",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The percentage increase is derived by exponentiating the log point difference-in-differences estimate and subtracting one, with the slight difference due to the use of unrounded coefficients in the paper's text.",
+   "unit_id": "U3",
+   "claimed_value": 12.12,
+   "verified": false,
+   "computed": 12.064005527523847,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "est_6",
+     "field": "effect_value",
+     "value": 0.1139,
+     "source": "Table 3, col (6), row Italy_x_After_ban",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D67",
+   "number": "12.12%",
+   "estimate_ids": [
+    "est_6"
+   ],
+   "printed_in": null,
+   "formula": "(exp(effect) - 1) * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "est_6",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The percentage increase is derived by exponentiating the log point difference-in-differences estimate and subtracting one.",
+   "unit_id": "U3",
+   "claimed_value": 12.12,
+   "verified": false,
+   "computed": 12.064005527523847,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "est_6",
+     "field": "effect_value",
+     "value": 0.1139,
+     "source": "Table 3, col (6), row Italy_x_After_ban",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D67",
+   "number": "0.001",
+   "estimate_ids": [
+    "est_6"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 0.001 is a standard significance threshold denoting that the reported p-value (0.0004) is strictly less than this value.",
+   "unit_id": "U3",
+   "claimed_value": 0.001,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c3",
+   "number": "8.91%",
+   "estimate_ids": [
+    "est_11"
+   ],
+   "printed_in": null,
+   "formula": "(exp(effect) - 1) * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "est_11",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The percentage increase is derived by exponentiating the log point difference-in-differences estimate for business days and subtracting one.",
+   "unit_id": "U2",
+   "claimed_value": 8.91,
+   "verified": false,
+   "computed": 8.969735312114825,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "est_11",
+     "field": "effect_value",
+     "value": 0.0859,
+     "source": "Table 4, col (5), row Italy_x_After_ban",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "claim_id": "c4/D68",
+   "number": "8.91%",
+   "estimate_ids": [
+    "est_11"
+   ],
+   "printed_in": null,
+   "formula": "(exp(effect) - 1) * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "est_11",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The percentage increase is derived by exponentiating the log point difference-in-differences estimate for business days and subtracting one.",
+   "unit_id": "U2",
+   "claimed_value": 8.91,
+   "verified": false,
+   "computed": 8.969735312114825,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "est_11",
+     "field": "effect_value",
+     "value": 0.0859,
+     "source": "Table 4, col (5), row Italy_x_After_ban",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "claim_id": "c4/D68",
+   "number": "0.01",
+   "estimate_ids": [
+    "est_11"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 0.01 is stated as a significance threshold, though it appears to be a typo for 0.05 since the actual p-value is 0.0364.",
+   "unit_id": "U2",
+   "claimed_value": 0.01,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c5",
+   "number": "13.39%",
+   "estimate_ids": [
+    "est_15"
+   ],
+   "printed_in": null,
+   "formula": "(exp(effect) - 1) * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "est_15",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The percentage increase is obtained by exponentiating the log point estimate for organization users on business days and subtracting one.",
+   "unit_id": "U3",
+   "claimed_value": 13.39,
+   "verified": false,
+   "computed": 13.337510542191966,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "est_15",
+     "field": "effect_value",
+     "value": 0.1252,
+     "source": "Table 5, col (3), row Italy_x_After_ban",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "claim_id": "c6",
+   "number": "20.6%",
+   "estimate_ids": [
+    "est_14"
+   ],
+   "printed_in": null,
+   "formula": "(exp(effect) - 1) * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "est_14",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The percentage change is calculated by exponentiating the log point difference-in-differences estimate for organization users on business days and subtracting one, with the small discrepancy stemming from unrounded coefficients.",
+   "unit_id": "U2",
+   "claimed_value": 20.6,
+   "verified": false,
+   "computed": 20.081440808083073,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "est_14",
+     "field": "effect_value",
+     "value": 0.183,
+     "source": "Table 5, col (2), row Italy_x_After_ban",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "claim_id": "c7/D60",
+   "number": "6.1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 6.1 denotes the section heading ('6.1 Main Results') and does not correspond to an estimated value.",
+   "unit_id": "U1",
+   "claimed_value": 6.1,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "c7"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_1",
+    "est_4",
+    "est_7",
+    "est_10",
+    "est_13"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "c3",
+    "c4",
+    "c6"
+   ],
+   "numeric_claims": [
+    "c3",
+    "c6"
+   ],
+   "branch": "several numeric claims → most mentioned",
+   "main": [
+    "est_14"
+   ],
+   "chain": null,
+   "note": "mentions: est_14 ×5, est_11 ×4"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "c1",
+    "c2",
+    "c5"
+   ],
+   "numeric_claims": [
+    "c1",
+    "c5"
+   ],
+   "branch": "several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
+   "main": [
+    "est_15"
+   ],
+   "chain": null,
+   "note": "mentions: est_15 ×4, est_6 ×4"
+  }
+ ]
+}

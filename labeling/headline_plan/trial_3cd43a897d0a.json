@@ -1,0 +1,2473 @@
+{
+ "record_id": "3cd43a897d0a",
+ "title": "The Productivity Effects of Generative AI: Evidence from a Field Experiment with GitHub Copilot",
+ "at": "2026-11-01 18:05",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 20942,
+  "output_tokens": 2901,
+  "thinking_tokens": 8499
+ },
+ "cost": 0.178684,
+ "tasks": [
+  {
+   "quote": "The experiment at Microsoft started in the first week of September 2022, involving a sample size of 1,749 developers, of which 50.3% were randomly selected to be given access to Github Copilot.",
+   "page": 6,
+   "task_id": "T1",
+   "name": "Microsoft experiment",
+   "description": "Software development tasks performed by developers at Microsoft, tracked via GitHub.",
+   "sample": "Software developers at Microsoft",
+   "check": "page"
+  },
+  {
+   "quote": "The Accenture experiment started in July 2022 and included 311 developers.",
+   "page": 3,
+   "task_id": "T2",
+   "name": "Accenture experiment",
+   "description": "Software development tasks performed by developers at Accenture, tracked via GitHub.",
+   "sample": "Software developers at Accenture",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Control group participants did not receive any communication as part of the study.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group (Microsoft)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to GitHub Copilot (initially)",
+   "sample": "Software developers at Microsoft",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants in the treated group were informed via email about the opportunity to sign up for GitHub Copilot.",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treated group (Microsoft)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Opportunity to sign up for GitHub Copilot",
+   "sample": "Software developers at Microsoft",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Moreover, in this experiment, there was perfect compliance for the control group, i.e., no developers in the control group were granted access to GitHub Copilot.",
+   "page": 8,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control group (Accenture)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to GitHub Copilot",
+   "sample": "Software developers at Accenture",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "not_found"
+  },
+  {
+   "quote": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session",
+   "page": 8,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Treated group (Accenture)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Eligible to sign up for GitHub Copilot and attended a training session",
+   "sample": "Software developers at Accenture",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We gathered data on several output performance metrics, including the total number of pull requests, the number of successful builds, and the number of lines of code changed",
+   "page": 6,
+   "outcome_id": "out_pr",
+   "measure": "Total number of pull requests",
+   "unit": "pull requests",
+   "direction": "up",
+   "how_measured": "tracked through version control software",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "We gathered data on several output performance metrics, including the total number of pull requests, the number of successful builds, and the number of lines of code changed",
+   "page": 6,
+   "outcome_id": "out_builds",
+   "measure": "Number of successful builds",
+   "unit": "builds",
+   "direction": "up",
+   "how_measured": "tracked through version control software",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "We gathered data on several output performance metrics, including the total number of pull requests, the number of successful builds, and the number of lines of code changed",
+   "page": 6,
+   "outcome_id": "out_loc",
+   "measure": "Number of lines of code changed",
+   "unit": "lines of code",
+   "direction": "up",
+   "how_measured": "tracked through version control software",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Through the developers’ GitHub activity, we can observe all the variables that are part of this workflow, i.e., the number of tracked code changes of individual developers (commits)",
+   "page": 10,
+   "outcome_id": "out_commits",
+   "measure": "Number of tracked code changes (commits)",
+   "unit": "commits",
+   "direction": "neutral",
+   "how_measured": "tracked through version control software",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Figure 1, during the first two weeks of the experiment, only 8.6% of the treated group signed up for GitHub Copilot.",
+   "page": 6,
+   "outcome_id": "out_adoption",
+   "measure": "Cumulative adoption of Copilot",
+   "unit": "share of developers",
+   "direction": "up",
+   "how_measured": "observed via telemetry",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "In Table 3, we show results from three different specifications that each aim to analyze the impact of Copilot access on Microsoft developers.",
+   "page": 11,
+   "estimand_id": "est_ms_pr",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Total number of pull requests, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "In Table 3, we show results from three different specifications that each aim to analyze the impact of Copilot access on Microsoft developers.",
+   "page": 11,
+   "estimand_id": "est_ms_builds",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_builds",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Number of successful builds, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "In Table 3, we show results from three different specifications that each aim to analyze the impact of Copilot access on Microsoft developers.",
+   "page": 11,
+   "estimand_id": "est_ms_loc",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_loc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Number of lines of code changed, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents a balance table for the three outcome variables we analyze in the study for the pretreatment period.",
+   "page": 7,
+   "estimand_id": "est_ms_pr_pre",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_pr",
+   "subgroup": "full sample",
+   "horizon": "pre-experiment phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Total number of pull requests, for full sample, at pre-experiment phase",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents a balance table for the three outcome variables we analyze in the study for the pretreatment period.",
+   "page": 7,
+   "estimand_id": "est_ms_builds_pre",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_builds",
+   "subgroup": "full sample",
+   "horizon": "pre-experiment phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Number of successful builds, for full sample, at pre-experiment phase",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents a balance table for the three outcome variables we analyze in the study for the pretreatment period.",
+   "page": 7,
+   "estimand_id": "est_ms_loc_pre",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_loc",
+   "subgroup": "full sample",
+   "horizon": "pre-experiment phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Number of lines of code changed, for full sample, at pre-experiment phase",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Figure 1, during the first two weeks of the experiment, only 8.6% of the treated group signed up for GitHub Copilot. [...] The initial compliance in the control group was not perfect, with 1.2% of individuals in the control group adopting Copilot.",
+   "page": 6,
+   "estimand_id": "est_ms_adoption",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_adoption",
+   "subgroup": "full sample",
+   "horizon": "over the course of the experiment",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Cumulative adoption of Copilot, for full sample, at over the course of the experiment",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 4 summarizes our estimates of the effect of GitHub Copilot on the productivity of software developers at Accenture.",
+   "page": 12,
+   "estimand_id": "est_acc_pr",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Total number of pull requests, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 summarizes our estimates of the effect of GitHub Copilot on the productivity of software developers at Accenture.",
+   "page": 12,
+   "estimand_id": "est_acc_builds",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_builds",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of successful builds, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 summarizes our estimates of the effect of GitHub Copilot on the productivity of software developers at Accenture.",
+   "page": 12,
+   "estimand_id": "est_acc_commits",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_commits",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of tracked code changes (commits), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "As for the Microsoft experiment, Table 2 presents a balance table for pretreatment outcomes for the three variables we analyze in the Accenture experiment.",
+   "page": 9,
+   "estimand_id": "est_acc_pr_pre",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_pr",
+   "subgroup": "full sample",
+   "horizon": "pre-experiment phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Total number of pull requests, for full sample, at pre-experiment phase",
+   "check": "page"
+  },
+  {
+   "quote": "As for the Microsoft experiment, Table 2 presents a balance table for pretreatment outcomes for the three variables we analyze in the Accenture experiment.",
+   "page": 9,
+   "estimand_id": "est_acc_builds_pre",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_builds",
+   "subgroup": "full sample",
+   "horizon": "pre-experiment phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of successful builds, for full sample, at pre-experiment phase",
+   "check": "page"
+  },
+  {
+   "quote": "By contrast to the Microsoft experiment, we reject the null of no pretreatment difference in the number of commits",
+   "page": 9,
+   "estimand_id": "est_acc_commits_pre",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_commits",
+   "subgroup": "full sample",
+   "horizon": "pre-experiment phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of tracked code changes (commits), for full sample, at pre-experiment phase",
+   "check": "page"
+  },
+  {
+   "quote": "As reported in Figure 2, treated developers adopted Copilot rapidly, with an adoption rate of 57% two months after the experiment. Moreover, in this experiment, there was perfect compliance for the control group",
+   "page": 8,
+   "estimand_id": "est_acc_adoption",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_adoption",
+   "subgroup": "full sample",
+   "horizon": "over the course of the experiment",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Cumulative adoption of Copilot, for full sample, at over the course of the experiment",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_ms_pr_iv1",
+   "estimand_id": "est_ms_pr",
+   "role": "robustness",
+   "why_role": "Presented as a basic instrumental variable regression without pre-experimental data or fixed effects.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "IV1",
+    "row": "Total number of pull requests",
+    "page": 11
+   },
+   "specification": "IV regression of outcome on Copilot usage, instrumented by treatment assignment, with time fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "18.00*",
+   "effect_value": 18.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 9.99,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Total number of pull requests 18.00* (9.99) 12.92** (5.37) 21.83** (10.98)",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "not_found"
+  },
+  {
+   "estimate_id": "est_ms_pr_iv2",
+   "estimand_id": "est_ms_pr",
+   "role": "supporting",
+   "why_role": "Presented as a stronger specification incorporating pre-experimental data and developer fixed effects.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "IV2",
+    "row": "Total number of pull requests",
+    "page": 11
+   },
+   "specification": "IV regression using pre-experimental data, developer fixed effects, instrumenting usage with post-start treatment assignment",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "12.92**",
+   "effect_value": 12.92,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 5.37,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Total number of pull requests 18.00* (9.99) 12.92** (5.37) 21.83** (10.98)",
+   "page": 11,
+   "text_quote": "Our preliminary results provide suggestive evidence that developers at both companies became more productive after adopting Copilot, completing 12.92% to 21.83% more pull requests per week at Microsoft and 7.51% to 8.69% at Accenture (depending on specification).",
+   "text_page": 3,
+   "check": "not_found",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_ms_pr_slate",
+   "estimand_id": "est_ms_pr",
+   "role": "main",
+   "why_role": "Highlighted by the authors as their preferred, better-identified specification utilizing compliance weighting.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "SLATE",
+    "row": "Total number of pull requests",
+    "page": 11
+   },
+   "specification": "Weighted IV regression (SLATE) using pre-experimental data, developer fixed effects, interacting instrument with predicted compliance",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "21.83**",
+   "effect_value": 21.83,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 10.98,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Total number of pull requests 18.00* (9.99) 12.92** (5.37) 21.83** (10.98)",
+   "page": 11,
+   "text_quote": "In the SLATE column, we find evidence that the total number of pull requests may increase by as much as 22%, with similar-sized changes in the total number of builds.",
+   "text_page": 11,
+   "check": "not_found",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "est_ms_builds_iv1",
+   "estimand_id": "est_ms_builds",
+   "role": "robustness",
+   "why_role": "Basic baseline estimation without fixed effects.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "IV1",
+    "row": "Number of successful builds",
+    "page": 11
+   },
+   "specification": "IV regression of outcome on Copilot usage, instrumented by treatment assignment, with time fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "12.95",
+   "effect_value": 12.95,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 10.32,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Number of successful builds 12.95 (10.32) 9.38 (8.00) 20.30 (13.79)",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "not_found"
+  },
+  {
+   "estimate_id": "est_ms_builds_iv2",
+   "estimand_id": "est_ms_builds",
+   "role": "supporting",
+   "why_role": "Supporting specification applying developer fixed effects and pre-treatment data.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "IV2",
+    "row": "Number of successful builds",
+    "page": 11
+   },
+   "specification": "IV regression using pre-experimental data, developer fixed effects, instrumenting usage with post-start treatment assignment",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "9.38",
+   "effect_value": 9.38,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 8.0,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Number of successful builds 12.95 (10.32) 9.38 (8.00) 20.30 (13.79)",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "not_found"
+  },
+  {
+   "estimate_id": "est_ms_builds_slate",
+   "estimand_id": "est_ms_builds",
+   "role": "main",
+   "why_role": "Highlighted by the authors as their preferred specification utilizing compliance weighting.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "SLATE",
+    "row": "Number of successful builds",
+    "page": 11
+   },
+   "specification": "Weighted IV regression (SLATE) using pre-experimental data, developer fixed effects, interacting instrument with predicted compliance",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "20.30",
+   "effect_value": 20.3,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 13.79,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Number of successful builds 12.95 (10.32) 9.38 (8.00) 20.30 (13.79)",
+   "page": 11,
+   "text_quote": "In the SLATE column, we find evidence that the total number of pull requests may increase by as much as 22%, with similar-sized changes in the total number of builds.",
+   "text_page": 11,
+   "check": "not_found",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "est_ms_loc_iv1",
+   "estimand_id": "est_ms_loc",
+   "role": "robustness",
+   "why_role": "Basic baseline estimation without fixed effects.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "IV1",
+    "row": "Number of lines of code changed",
+    "page": 11
+   },
+   "specification": "IV regression of outcome on Copilot usage, instrumented by treatment assignment, with time fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "11.83",
+   "effect_value": 11.83,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 11.08,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Number of lines of code changed 11.83 (11.08) 11.23 (9.95) 11.21 (13.43)",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "not_found"
+  },
+  {
+   "estimate_id": "est_ms_loc_iv2",
+   "estimand_id": "est_ms_loc",
+   "role": "supporting",
+   "why_role": "Supporting specification applying developer fixed effects and pre-treatment data.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "IV2",
+    "row": "Number of lines of code changed",
+    "page": 11
+   },
+   "specification": "IV regression using pre-experimental data, developer fixed effects, instrumenting usage with post-start treatment assignment",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "11.23",
+   "effect_value": 11.23,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 9.95,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Number of lines of code changed 11.83 (11.08) 11.23 (9.95) 11.21 (13.43)",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "not_found"
+  },
+  {
+   "estimate_id": "est_ms_loc_slate",
+   "estimand_id": "est_ms_loc",
+   "role": "main",
+   "why_role": "Highlighted by the authors as their preferred specification utilizing compliance weighting.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "SLATE",
+    "row": "Number of lines of code changed",
+    "page": 11
+   },
+   "specification": "Weighted IV regression (SLATE) using pre-experimental data, developer fixed effects, interacting instrument with predicted compliance",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "11.21",
+   "effect_value": 11.21,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 13.43,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Number of lines of code changed 11.83 (11.08) 11.23 (9.95) 11.21 (13.43)",
+   "page": 11,
+   "text_quote": "We also find an 11% increase in the number of lines of code changed, suggesting that developers are not simply dividing up the same amount of work into more pull requests.",
+   "text_page": 11,
+   "check": "not_found",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "est_ms_pr_pre",
+   "estimand_id": "est_ms_pr_pre",
+   "role": "main",
+   "why_role": "Only estimate reported for the pre-experiment outcome balance test.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Control Mean, Treated Mean, P-Value",
+    "row": "Total number of pull requests",
+    "page": 8
+   },
+   "specification": "T-test of mean differences between treatment and control in pre-experiment phase",
+   "n_ref": null,
+   "mean_ref": 4.08,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.33,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.485,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "total number of pull requests",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "Total number of pull requests 4.08 4.33 0.485",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_ms_builds_pre",
+   "estimand_id": "est_ms_builds_pre",
+   "role": "main",
+   "why_role": "Only estimate reported for the pre-experiment outcome balance test.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Control Mean, Treated Mean, P-Value",
+    "row": "Number of successful builds",
+    "page": 8
+   },
+   "specification": "T-test of mean differences between treatment and control in pre-experiment phase",
+   "n_ref": null,
+   "mean_ref": 4.02,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 3.99,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.923,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "number of successful builds",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "Number of successful builds 4.02 3.99 0.923",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_ms_loc_pre",
+   "estimand_id": "est_ms_loc_pre",
+   "role": "main",
+   "why_role": "Only estimate reported for the pre-experiment outcome balance test.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Control Mean, Treated Mean, P-Value",
+    "row": "Number of lines of code changed",
+    "page": 8
+   },
+   "specification": "T-test of mean differences between treatment and control in pre-experiment phase",
+   "n_ref": null,
+   "mean_ref": 45.92,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 47.16,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.301,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "number of lines of code changed",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "Number of lines of code changed 45.92 47.16 0.301",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_acc_pr_iv1",
+   "estimand_id": "est_acc_pr",
+   "role": "supporting",
+   "why_role": "Presented alongside the preferred specification as a simple baseline estimation without fixed effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "IV1",
+    "row": "Total number of pull requests",
+    "page": 12
+   },
+   "specification": "IV regression of outcome on Copilot usage, instrumented by treatment assignment, with time fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "7.75",
+   "effect_value": 7.75,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 6.29,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Total number of pull requests 7.75 (6.29) 7.51 (6.26) 8.69** (4.06)",
+   "page": 12,
+   "text_quote": "IV1 and IV2 estimates suggest an increase in the number of pull requests by 7.75% and 7.51%, but these effects are not statistically significant.",
+   "text_page": 13,
+   "check": "not_found",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_acc_pr_iv2",
+   "estimand_id": "est_acc_pr",
+   "role": "supporting",
+   "why_role": "Supporting specification applying developer fixed effects and pre-treatment data.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "IV2",
+    "row": "Total number of pull requests",
+    "page": 12
+   },
+   "specification": "IV regression using pre-experimental data, developer fixed effects, instrumenting usage with post-start treatment assignment",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "7.51",
+   "effect_value": 7.51,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 6.26,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Total number of pull requests 7.75 (6.29) 7.51 (6.26) 8.69** (4.06)",
+   "page": 12,
+   "text_quote": "IV1 and IV2 estimates suggest an increase in the number of pull requests by 7.75% and 7.51%, but these effects are not statistically significant.",
+   "text_page": 13,
+   "check": "not_found",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_acc_pr_slate",
+   "estimand_id": "est_acc_pr",
+   "role": "main",
+   "why_role": "Highlighted by the authors as their preferred specification utilizing compliance weighting to boost precision.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "SLATE",
+    "row": "Total number of pull requests",
+    "page": 12
+   },
+   "specification": "Weighted IV regression (SLATE) using pre-experimental data, developer fixed effects, interacting instrument with predicted compliance",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "8.69**",
+   "effect_value": 8.69,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 4.06,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Total number of pull requests 7.75 (6.29) 7.51 (6.26) 8.69** (4.06)",
+   "page": 12,
+   "text_quote": "As for the Microsoft experiment, the SLATE specification2 increases precision by focusing on periods in which the instrument is maximally predictive of Copilot adoption; hence, the SLATE estimate of 8.69% is statistically significant at the 5% level.",
+   "text_page": 13,
+   "check": "not_found",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_acc_commits_iv1",
+   "estimand_id": "est_acc_commits",
+   "role": "robustness",
+   "why_role": "Used by the authors to demonstrate baseline results before applying fixed effects and pre-experiment data which correct for imbalance.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "IV1",
+    "row": "Number of commits",
+    "page": 12
+   },
+   "specification": "IV regression of outcome on Copilot usage, instrumented by treatment assignment, with time fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "51.52***",
+   "effect_value": 51.52,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 19.89,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Number of commits 51.52*** (19.89) 5.28 (15.82) 10.36 (15.53)",
+   "page": 12,
+   "text_quote": "We find a large positive effect of 51% on commits in IV1, but this result may be driven by a slight imbalance of randomization across the pre-experiment number of commits (see Table 2)",
+   "text_page": 13,
+   "check": "not_found",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_acc_commits_iv2",
+   "estimand_id": "est_acc_commits",
+   "role": "supporting",
+   "why_role": "Supporting specification applying developer fixed effects and pre-treatment data.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "IV2",
+    "row": "Number of commits",
+    "page": 12
+   },
+   "specification": "IV regression using pre-experimental data, developer fixed effects, instrumenting usage with post-start treatment assignment",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "5.28",
+   "effect_value": 5.28,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 15.82,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Number of commits 51.52*** (19.89) 5.28 (15.82) 10.36 (15.53)",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "not_found"
+  },
+  {
+   "estimate_id": "est_acc_commits_slate",
+   "estimand_id": "est_acc_commits",
+   "role": "main",
+   "why_role": "Preferred SLATE specification utilizing compliance weighting to produce the final estimate.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "SLATE",
+    "row": "Number of commits",
+    "page": 12
+   },
+   "specification": "Weighted IV regression (SLATE) using pre-experimental data, developer fixed effects, interacting instrument with predicted compliance",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "10.36",
+   "effect_value": 10.36,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 15.53,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Number of commits 51.52*** (19.89) 5.28 (15.82) 10.36 (15.53)",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "not_found"
+  },
+  {
+   "estimate_id": "est_acc_builds_iv1",
+   "estimand_id": "est_acc_builds",
+   "role": "robustness",
+   "why_role": "Basic baseline estimation without fixed effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "IV1",
+    "row": "Number of successful builds",
+    "page": 12
+   },
+   "specification": "IV regression of outcome on Copilot usage, instrumented by treatment assignment, with time fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "107.03***",
+   "effect_value": 107.03,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 39.51,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Number of successful builds 107.03*** (39.51) 84.81*** (31.79) 88.08*** (28.47)",
+   "page": 12,
+   "text_quote": "The estimates vary from an 84% increase in builds to a 107% increase in builds.",
+   "text_page": 13,
+   "check": "not_found",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_acc_builds_iv2",
+   "estimand_id": "est_acc_builds",
+   "role": "supporting",
+   "why_role": "Supporting specification applying developer fixed effects and pre-treatment data.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "IV2",
+    "row": "Number of successful builds",
+    "page": 12
+   },
+   "specification": "IV regression using pre-experimental data, developer fixed effects, instrumenting usage with post-start treatment assignment",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "84.81***",
+   "effect_value": 84.81,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 31.79,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Number of successful builds 107.03*** (39.51) 84.81*** (31.79) 88.08*** (28.47)",
+   "page": 12,
+   "text_quote": "The estimates vary from an 84% increase in builds to a 107% increase in builds.",
+   "text_page": 13,
+   "check": "not_found",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_acc_builds_slate",
+   "estimand_id": "est_acc_builds",
+   "role": "main",
+   "why_role": "Highlighted by the authors as their preferred specification utilizing compliance weighting to analyze builds.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "SLATE",
+    "row": "Number of successful builds",
+    "page": 12
+   },
+   "specification": "Weighted IV regression (SLATE) using pre-experimental data, developer fixed effects, interacting instrument with predicted compliance",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "88.08***",
+   "effect_value": 88.08,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": 28.47,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "developer",
+   "quote": "Number of successful builds 107.03*** (39.51) 84.81*** (31.79) 88.08*** (28.47)",
+   "page": 12,
+   "text_quote": "While these effects seem large, they are still quite imprecisely estimated, with standard errors as large as 28% of the pretreatment mean.",
+   "text_page": 13,
+   "check": "not_found",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_acc_pr_pre",
+   "estimand_id": "est_acc_pr_pre",
+   "role": "main",
+   "why_role": "Only estimate reported for the pre-experiment outcome balance test.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Control Mean, Treated Mean, P-Value",
+    "row": "Total number of pull requests",
+    "page": 8
+   },
+   "specification": "T-test of mean differences between treatment and control in pre-experiment phase",
+   "n_ref": null,
+   "mean_ref": 1.45,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 1.35,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.43,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "total number of pull requests",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "Total number of pull requests 1.45 1.35 0.430",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_acc_commits_pre",
+   "estimand_id": "est_acc_commits_pre",
+   "role": "main",
+   "why_role": "Only estimate reported for the pre-experiment outcome balance test.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Control Mean, Treated Mean, P-Value",
+    "row": "Number of commits",
+    "page": 8
+   },
+   "specification": "T-test of mean differences between treatment and control in pre-experiment phase",
+   "n_ref": null,
+   "mean_ref": 3.21,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.09,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.081,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Number of commits 3.21 4.09 0.081",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "not_found"
+  },
+  {
+   "estimate_id": "est_acc_builds_pre",
+   "estimand_id": "est_acc_builds_pre",
+   "role": "main",
+   "why_role": "Only estimate reported for the pre-experiment outcome balance test.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Control Mean, Treated Mean, P-Value",
+    "row": "Number of successful builds",
+    "page": 8
+   },
+   "specification": "T-test of mean differences between treatment and control in pre-experiment phase",
+   "n_ref": null,
+   "mean_ref": 1.17,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.74,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.395,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "number of successful builds",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "Number of successful builds 1.17 0.74 0.395",
+   "check": "snapped"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "out_pr",
+    "out_builds",
+    "out_loc"
+   ],
+   "estimands": [
+    "est_ms_pr",
+    "est_ms_builds",
+    "est_ms_loc",
+    "est_ms_pr_pre",
+    "est_ms_builds_pre",
+    "est_ms_loc_pre"
+   ],
+   "estimates": [
+    "est_ms_pr_iv1",
+    "est_ms_pr_iv2",
+    "est_ms_pr_slate",
+    "est_ms_builds_iv1",
+    "est_ms_builds_iv2",
+    "est_ms_builds_slate",
+    "est_ms_loc_iv1",
+    "est_ms_loc_iv2",
+    "est_ms_loc_slate",
+    "est_ms_pr_pre",
+    "est_ms_builds_pre",
+    "est_ms_loc_pre"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The Microsoft experiment started in the first week of September 2022, involving a sample size of 1,749 developers, of which 50.3% were randomly selected to be given access to Github Copilot.",
+    "level_page": 6,
+    "level_check": "not_found",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt",
+     "tot"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "developer"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group (Microsoft)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "software developers at Microsoft",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treated group (Microsoft)",
+      "is_reference": false,
+      "ai_model": "GitHub Copilot",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "software developers at Microsoft",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "adoption_usage",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "out_adoption"
+   ],
+   "estimands": [
+    "est_ms_adoption"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The Microsoft experiment started in the first week of September 2022, involving a sample size of 1,749 developers, of which 50.3% were randomly selected to be given access to Github Copilot.",
+    "level_page": 6,
+    "level_check": "not_found",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group (Microsoft)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "software developers at Microsoft",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treated group (Microsoft)",
+      "is_reference": false,
+      "ai_model": "GitHub Copilot",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "software developers at Microsoft",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T3",
+     "T2"
+    ]
+   ],
+   "outcomes": [
+    "out_pr",
+    "out_builds",
+    "out_commits"
+   ],
+   "estimands": [
+    "est_acc_pr",
+    "est_acc_builds",
+    "est_acc_commits",
+    "est_acc_pr_pre",
+    "est_acc_builds_pre",
+    "est_acc_commits_pre"
+   ],
+   "estimates": [
+    "est_acc_pr_iv1",
+    "est_acc_pr_iv2",
+    "est_acc_pr_slate",
+    "est_acc_builds_iv1",
+    "est_acc_builds_iv2",
+    "est_acc_builds_slate",
+    "est_acc_commits_iv1",
+    "est_acc_commits_iv2",
+    "est_acc_commits_slate",
+    "est_acc_pr_pre",
+    "est_acc_builds_pre",
+    "est_acc_commits_pre"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Randomization occurred at the developer level with 60% of developers assigned to the treatment group.",
+    "level_page": 8,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt",
+     "tot"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "developer"
+    ],
+    "arms": [
+     {
+      "arm_id": "T2",
+      "label": "Control group (Accenture)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "software developers at Accenture",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Treated group (Accenture)",
+      "is_reference": false,
+      "ai_model": "GitHub Copilot",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "software developers at Accenture",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "adoption_usage",
+   "arm_pairs": [
+    [
+     "T3",
+     "T2"
+    ]
+   ],
+   "outcomes": [
+    "out_adoption"
+   ],
+   "estimands": [
+    "est_acc_adoption"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Randomization occurred at the developer level with 60% of developers assigned to the treatment group.",
+    "level_page": 8,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "T2",
+      "label": "Control group (Accenture)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "software developers at Accenture",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Treated group (Accenture)",
+      "is_reference": false,
+      "ai_model": "GitHub Copilot",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "software developers at Accenture",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P3",
+    "page": 2,
+    "text": "Software developers, therefore, serve as an interesting case study to glean valuable lessons that may apply to other high-skilled professions. In this project, we study the impact of generative AI tools on software development by analyzing two large-scale randomized controlled trials in a real-world environment. These experiments randomly assigned access to Copilot (a coding assistant developed by GitHub in collaboration with OpenAI) to about two thousand software developers. While we are unable to talk about its architecture, Copilot benefits at least in part from the gains in performance that have been achieved with GPT-4.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P6",
+    "page": 3,
+    "text": "Opera 3 We study these gains by analyzing results from two experiments conducted at Microsoft and Accenture. The Microsoft experiment started in September 2022 and included 1,663 developers. The Accenture experiment started in July 2022 and included 311 developers. Our preliminary results provide suggestive evidence that developers at both companies became more productive after adopting Copilot, completing 12.92% to 21.83% more pull requests per week at Microsoft and 7.51% to 8.69% at Accenture (depending on specification). However, both experiments were poorly powered. At Microsoft, there was low initial uptake of Copilot, and shortly after a larger fraction of developers in the treatment group started using it, the control group was also allowed access.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P7",
+    "page": 3,
+    "text": "At Accenture, internal organizational changes required us to analyze only a (random) subset of the available experimental data. Our study also has to grapple with the difficulty of measuring the individual productivity of modern service workers. For instance, the output of an ‘executive assistant’ or a ‘management consultant’ is poorly defined and (therefore) hard to measure. While there are still challenges in our setting, we benefit from the fact that almost all professional software development follows a highly structured workflow, where specific tasks are defined ex-ante, and the progress of these tasks is tracked through version control software.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "knowledge_education",
+     "interdependence"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P8",
+    "page": 3,
+    "text": "This allows us to measure the effect of Copilot assistance on the quantity of output, review time, and several measures of the quality of developers’ work. In addition, we observe how much developers use Copilot in the form of accepted suggestions. Related Literature Most studies of the impact of generative AI tools on worker productivity have been conducted in controlled laboratory-like experiments (Peng et al. 2023; Vaithilingam et al. 2022; Mozannar et al. 2022; Campero et al., 2022; Noy and Zhang 2023). While laboratory experiments offer a valuable opportunity to examine the shortterm implications of generative AI, challenges and complex interactions arise when these tools are deployed in real-world environments.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P12",
+    "page": 4,
+    "text": "In a laboratory experiment on consultants employed by Boston Consulting Group, Dell’Acqua et al. (2023) found that productivity on 18 tasks designed to mimic the day-to-day work at a consulting company increased by 12% to 25%. What Is AI-Assisted Software Development? Some of the earliest commercial applications of large language models are tools to assist software developers in coding. Prominent examples include GitHub Copilot, Amazon CodeWhisperer, and Replit Ghostwriter. In our study, we examine the effects of one of these tools, GitHub Copilot. GitHub Copilot is a code-generation tool developed by GitHub in partnership with OpenAI.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P13",
+    "page": 4,
+    "text": "It aims to increase the productivity of software developers by offering intelligent code suggestions and autocompletions within integrated development environments. As developers write software code or plain text comments, Copilot analyzes the code context and produces pertinent code snippets, comments, and documentation.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 42
+   },
+   {
+    "chunk": "P14",
+    "page": 5,
+    "text": "Opera 5 The development of Copilot involved combining advanced machine learning techniques and natural language processing. To train Copilot, a substantial amount of code from public GitHub repositories was used. This extensive dataset allowed the AI model to learn from real-world coding practices, patterns, and styles across various programming languages and frameworks. Experimental Design and Outcome Variables We analyze two randomized experiments conducted with software developers at Microsoft and Accenture. In each experiment, one group of developers (the treated group) was randomly assigned to be able to access GitHub Copilot, whereas the other group (the control group) did not have access to the tool.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P15",
+    "page": 5,
+    "text": "While developers in the treated group had access to Copilot, they were not required to use it; thus, our identification strategy relies on an encouragement design and hence employs instrument variables regressions rather than simple comparisons of means across treatment and control. We collected various performance metrics following the experiments to uncover systematic performance differences between the treated and control groups, aiming to gain insights into how GitHub Copilot impacts software developer productivity. Below, we present the specifics of these experiments. Summary statistics for both experiments are provided in Table 1.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P18",
+    "page": 6,
+    "text": "Opera 6 2.1. Microsoft Experiment The experiment at Microsoft started in the first week of September 2022, involving a sample size of 1,749 developers, of which 50.3% were randomly selected to be given access to Github Copilot. Randomization was implemented at both the individual and the team level. Participants in the treated group were informed via email about the opportunity to sign up for GitHub Copilot. The email also included information introducing GitHub Copilot as a productivity-enhancing tool and outlining its potential impact on their coding tasks (see Figure 3 in Appendix).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P19",
+    "page": 6,
+    "text": "Beyond this email, treated participants did not receive any specific instructions regarding their workload or workflow to ensure they use GitHub Copilot in their natural work environment. Control group participants did not receive any communication as part of the study. The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services. They occupy various positions in the company, ranging from entry-level developers to team managers. They may work in a team or individually, depending on their task and team structure.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P20",
+    "page": 6,
+    "text": "While this large heterogeneity makes it difficult to obtain standardized task-specific performance measures, it reflects their real-world environment. We gathered data on several output performance metrics, including the total number of pull requests, the number of successful builds, and the number of lines of code changed, which we explain in detail below. These metrics provide accurate insights into the developers’ coding activity. Additionally, we gathered data on the total numbers of shown and of accepted suggestions by Copilot to measure actual Copilot usage. As shown in Figure 1, during the first two weeks of the experiment, only 8.6% of the treated group signed up for GitHub Copilot.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P31",
+    "page": 9,
+    "text": "Nevertheless, the imbalance needs to be considered when interpreting our results for the number of commits outcome below, which should be taken with a grain of salt. Variables and Outcome Measures Modern software development is organized through version control software. This has the advantage that internally defined goals and tasks are tracked and made visible to outside observers. Both participating organizations use GitHub, a version control software offered by Microsoft. Pull requests keep track of a unit of work from a software developer. Different organizations may differ in how they define the scope of a pull request, but this scope is likely to be relatively stable over a longer time horizon as it is shaped by organizational norms and conventions.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 120
+   },
+   {
+    "chunk": "P32",
+    "page": 9,
+    "text": "For instance, a pull request may be asking for a F i g u r e 2 . C u m u l a t i v e a d o p t i o n o f C o p i l o t f o r A c c e n t u r e e x p e r i m e n t . T h i s g r a p h s h o w s t h e c u m u l a t i v e a d o p t i o n r a t e a c r o s s t i m e f o r s o f t w a r e d e v e l o p e r s a t A c c e n t u r e i n b o t h t h e t r e a t m e n t a n d c o n t r o l o v e r t h e c o u r s e o f t h e e x p e r i m e n t .",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 206
+   },
+   {
+    "chunk": "P33",
+    "page": 10,
+    "text": "Opera 10 feature to be added to a larger software project. Before a ‘pull’ is requested, a developer will work separately on her code, tracking smaller changes through ‘commits.’ The pull request will lead to a review of this code, often by a more senior software developer. If this review is passed, the code will be merged and thereby become part of the larger software project. Through the developers’ GitHub activity, we can observe all the variables that are part of this workflow, i.e., the number of tracked code changes of individual developers (commits), the completion of predefined tasks (pull requests), the time it took to review those completed tasks, and three objective measures of the quality of these completed tasks (the number and rate of successful compilations and the number of errors encountered when compiling).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 136
+   },
+   {
+    "chunk": "P35",
+    "page": 10,
+    "text": "Lastly, for the experiment participants at Microsoft, we observe much more detailed data on the allocation of the work time of software developers. This data is referred to as telemetry data and records general activity on the work computer of software developers. Through this telemetry data, we can observe the time that developers designate toward code development as opposed to emails, meetings, or other work-related activity. This data also allows us to keep track of total work time. While we hope to use this data in future iterations of this project, we do not explore the effects of Copilot on time usage in this draft due to their high variance.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 110
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P3",
+    "page": 2,
+    "text": "Software developers, therefore, serve as an interesting case study to glean valuable lessons that may apply to other high-skilled professions. In this project, we study the impact of generative AI tools on software development by analyzing two large-scale randomized controlled trials in a real-world environment. These experiments randomly assigned access to Copilot (a coding assistant developed by GitHub in collaboration with OpenAI) to about two thousand software developers. While we are unable to talk about its architecture, Copilot benefits at least in part from the gains in performance that have been achieved with GPT-4.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P6",
+    "page": 3,
+    "text": "Opera 3 We study these gains by analyzing results from two experiments conducted at Microsoft and Accenture. The Microsoft experiment started in September 2022 and included 1,663 developers. The Accenture experiment started in July 2022 and included 311 developers. Our preliminary results provide suggestive evidence that developers at both companies became more productive after adopting Copilot, completing 12.92% to 21.83% more pull requests per week at Microsoft and 7.51% to 8.69% at Accenture (depending on specification). However, both experiments were poorly powered. At Microsoft, there was low initial uptake of Copilot, and shortly after a larger fraction of developers in the treatment group started using it, the control group was also allowed access.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P7",
+    "page": 3,
+    "text": "At Accenture, internal organizational changes required us to analyze only a (random) subset of the available experimental data. Our study also has to grapple with the difficulty of measuring the individual productivity of modern service workers. For instance, the output of an ‘executive assistant’ or a ‘management consultant’ is poorly defined and (therefore) hard to measure. While there are still challenges in our setting, we benefit from the fact that almost all professional software development follows a highly structured workflow, where specific tasks are defined ex-ante, and the progress of these tasks is tracked through version control software.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "knowledge_education",
+     "interdependence"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P8",
+    "page": 3,
+    "text": "This allows us to measure the effect of Copilot assistance on the quantity of output, review time, and several measures of the quality of developers’ work. In addition, we observe how much developers use Copilot in the form of accepted suggestions. Related Literature Most studies of the impact of generative AI tools on worker productivity have been conducted in controlled laboratory-like experiments (Peng et al. 2023; Vaithilingam et al. 2022; Mozannar et al. 2022; Campero et al., 2022; Noy and Zhang 2023). While laboratory experiments offer a valuable opportunity to examine the shortterm implications of generative AI, challenges and complex interactions arise when these tools are deployed in real-world environments.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P12",
+    "page": 4,
+    "text": "In a laboratory experiment on consultants employed by Boston Consulting Group, Dell’Acqua et al. (2023) found that productivity on 18 tasks designed to mimic the day-to-day work at a consulting company increased by 12% to 25%. What Is AI-Assisted Software Development? Some of the earliest commercial applications of large language models are tools to assist software developers in coding. Prominent examples include GitHub Copilot, Amazon CodeWhisperer, and Replit Ghostwriter. In our study, we examine the effects of one of these tools, GitHub Copilot. GitHub Copilot is a code-generation tool developed by GitHub in partnership with OpenAI.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P13",
+    "page": 4,
+    "text": "It aims to increase the productivity of software developers by offering intelligent code suggestions and autocompletions within integrated development environments. As developers write software code or plain text comments, Copilot analyzes the code context and produces pertinent code snippets, comments, and documentation.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 42
+   },
+   {
+    "chunk": "P14",
+    "page": 5,
+    "text": "Opera 5 The development of Copilot involved combining advanced machine learning techniques and natural language processing. To train Copilot, a substantial amount of code from public GitHub repositories was used. This extensive dataset allowed the AI model to learn from real-world coding practices, patterns, and styles across various programming languages and frameworks. Experimental Design and Outcome Variables We analyze two randomized experiments conducted with software developers at Microsoft and Accenture. In each experiment, one group of developers (the treated group) was randomly assigned to be able to access GitHub Copilot, whereas the other group (the control group) did not have access to the tool.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P15",
+    "page": 5,
+    "text": "While developers in the treated group had access to Copilot, they were not required to use it; thus, our identification strategy relies on an encouragement design and hence employs instrument variables regressions rather than simple comparisons of means across treatment and control. We collected various performance metrics following the experiments to uncover systematic performance differences between the treated and control groups, aiming to gain insights into how GitHub Copilot impacts software developer productivity. Below, we present the specifics of these experiments. Summary statistics for both experiments are provided in Table 1.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P24",
+    "page": 8,
+    "text": "Opera 8 2.2. Accenture Experiment The Accenture experiment started in the last week of July 2023 and included a number of Accenture offices located in Southeast Asia. Randomization occurred at the developer level with 60% of developers assigned to the treatment group. Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session, which explained what GitHub Copilot is, how to use it, and the potential benefits. Finally, Microsoft worked with the participants’ managers to encourage them to incorporate GitHub Copilot in their daily workflow.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P25",
+    "page": 8,
+    "text": "From these participants, we have access to various metrics that capture the workflow of software development and allow us to measure their productivity both in quantitative and qualitative terms. We also have access to several interviews of software developers, gaining insights into their views about GitHub Copilot and how they affect their productivity. Data from the Accenture experiment is available from July 2022 to November 2023. We drop developers if their data is always missing (54 participants who do not actively participate in software development) and those who left the company (4 participants), leaving us with a sample of 311 developers.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P31",
+    "page": 9,
+    "text": "Nevertheless, the imbalance needs to be considered when interpreting our results for the number of commits outcome below, which should be taken with a grain of salt. Variables and Outcome Measures Modern software development is organized through version control software. This has the advantage that internally defined goals and tasks are tracked and made visible to outside observers. Both participating organizations use GitHub, a version control software offered by Microsoft. Pull requests keep track of a unit of work from a software developer. Different organizations may differ in how they define the scope of a pull request, but this scope is likely to be relatively stable over a longer time horizon as it is shaped by organizational norms and conventions.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 120
+   },
+   {
+    "chunk": "P32",
+    "page": 9,
+    "text": "For instance, a pull request may be asking for a F i g u r e 2 . C u m u l a t i v e a d o p t i o n o f C o p i l o t f o r A c c e n t u r e e x p e r i m e n t . T h i s g r a p h s h o w s t h e c u m u l a t i v e a d o p t i o n r a t e a c r o s s t i m e f o r s o f t w a r e d e v e l o p e r s a t A c c e n t u r e i n b o t h t h e t r e a t m e n t a n d c o n t r o l o v e r t h e c o u r s e o f t h e e x p e r i m e n t .",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 206
+   },
+   {
+    "chunk": "P33",
+    "page": 10,
+    "text": "Opera 10 feature to be added to a larger software project. Before a ‘pull’ is requested, a developer will work separately on her code, tracking smaller changes through ‘commits.’ The pull request will lead to a review of this code, often by a more senior software developer. If this review is passed, the code will be merged and thereby become part of the larger software project. Through the developers’ GitHub activity, we can observe all the variables that are part of this workflow, i.e., the number of tracked code changes of individual developers (commits), the completion of predefined tasks (pull requests), the time it took to review those completed tasks, and three objective measures of the quality of these completed tasks (the number and rate of successful compilations and the number of errors encountered when compiling).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 136
+   },
+   {
+    "chunk": "P49",
+    "page": 13,
+    "text": "Opera 13 Regarding measures of pull requests—our preferred measure of productivity for the Microsoft experiment—we see mixed results at Accenture. IV1 and IV2 estimates suggest an increase in the number of pull requests by 7.75% and 7.51%, but these effects are not statistically significant. As for the Microsoft experiment, the SLATE specification2 increases precision by focusing on periods in which the instrument is maximally predictive of Copilot adoption; hence, the SLATE estimate of 8.69% is statistically significant at the 5% level. We note that unlike at Microsoft, pull requests at Accenture are usually conducted by a manager, and hence they may be a less reliable indicator of individual developer performance at Accenture than at Microsoft.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 115
+   },
+   {
+    "chunk": "P50",
+    "page": 13,
+    "text": "To ameliorate this concern, we also look at the effect of Copilot on the number of commits and builds, which are more likely to be directly controlled by individual developers. We find a large positive effect of 51% on commits in IV1, but this result may be driven by a slight imbalance of randomization across the pre-experiment number of commits (see Table 2) Indeed, once we include the preexperimental data (IV2 and SLATE), the effect vanishes. While we report the result on commits, its interpretation is unclear: It is possible that adopting Copilot makes developers feel more certain about their changes in the code base, hence necessitating fewer commits that could be reverted to in case of problems down the road.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 121
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 6,
+    "text": "The email also included information introducing GitHub Copilot as a productivity-enhancing tool and outlining its potential impact on their coding tasks (see Figure 3 in Appendix).",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "email introducing Copilot"
+   },
+   {
+    "id": "X2",
+    "page": 15,
+    "text": "Opera 15 Appendix F i g u r e A 1 .",
+    "unit_ids": [],
+    "may_hold": "Figure A1"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 2,
+  "lines": [
+   23,
+   31
+  ],
+  "text": " We are providing a preview of a project that analyzes two field experiments with 1,974 software developers at  Microsoft and Accenture to evaluate the productivity impact of Generative AI. As part of our study, a random  subset of developers was given access to GitHub Copilot, an AI-based coding assistant that intelligently  suggests ‘completions’ for code. Our preliminary results provide suggestive evidence that these developers  became more productive, completing 12.92% to 21.83% more pull requests per week at Microsoft and 7.51%  to 8.69% at Accenture (depending on specification). Due to low compliance in the Microsoft experiment and  internal organizational changes at Accenture, our estimates are not very precise and only reach statistical  significance if we weight more heavily periods in which Copilot uptake differs across control and treatment."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 2,
+   "text": "We are providing a preview of a project that analyzes two field experiments with 1,974 software developers at Microsoft and Accenture to evaluate the productivity impact of Generative AI.",
+   "kind": "method",
+   "numbers": [
+    "two",
+    "1,974"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 2,
+   "text": "As part of our study, a random subset of developers was given access to GitHub Copilot, an AI-based coding assistant that intelligently suggests ‘completions’ for code.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 2,
+   "text": "Our preliminary results provide suggestive evidence that these developers became more productive, completing 12.92% to 21.83% more pull requests per week at Microsoft and 7.51% to 8.69% at Accenture (depending on specification).",
+   "kind": "result",
+   "numbers": [
+    "12.92%",
+    "21.83%",
+    "7.51%",
+    "8.69%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I15",
+     "page": 3,
+     "text": "Our preliminary results provide suggestive evidence that developers at both companies became more productive after adopting Copilot, completing 12.92% to 21.83% more pull requests per week at Microsoft and 7.51% to 8.69% at Accenture (depending on specification)."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_ms_pr_iv2",
+    "est_ms_pr_slate",
+    "est_acc_pr_iv2",
+    "est_acc_pr_slate"
+   ],
+   "coverage": "exact",
+   "why": "12.92% and 21.83% match the IV2 and SLATE estimates for pull requests at Microsoft, while 7.51% and 8.69% match the IV2 and SLATE estimates for pull requests at Accenture.",
+   "number_checks": [
+    {
+     "number": "12.92%",
+     "value": 12.92,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_ms_pr_iv2",
+     "field": "effect_reported"
+    },
+    {
+     "number": "21.83%",
+     "value": 21.83,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_ms_pr_iv2",
+     "field": "quote"
+    },
+    {
+     "number": "7.51%",
+     "value": 7.51,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_ms_pr_iv2",
+     "field": "text_quote"
+    },
+    {
+     "number": "8.69%",
+     "value": 8.69,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_ms_pr_iv2",
+     "field": "text_quote"
+    },
+    {
+     "number": "12.92%",
+     "value": 12.92,
+     "from": "I15",
+     "found": "exact",
+     "in": "est_ms_pr_iv2",
+     "field": "effect_reported"
+    },
+    {
+     "number": "21.83%",
+     "value": 21.83,
+     "from": "I15",
+     "found": "exact",
+     "in": "est_ms_pr_iv2",
+     "field": "quote"
+    },
+    {
+     "number": "7.51%",
+     "value": 7.51,
+     "from": "I15",
+     "found": "exact",
+     "in": "est_ms_pr_iv2",
+     "field": "text_quote"
+    },
+    {
+     "number": "8.69%",
+     "value": 8.69,
+     "from": "I15",
+     "found": "exact",
+     "in": "est_ms_pr_iv2",
+     "field": "text_quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "8/8",
+   "flag": null
+  },
+  {
+   "id": "A4",
+   "page": 2,
+   "text": "Due to low compliance in the Microsoft experiment and internal organizational changes at Accenture, our estimates are not very precise and only reach statistical significance if we weight more heavily periods in which Copilot uptake differs across control and treatment.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I16",
+     "page": 3,
+     "text": "However, both experiments were poorly powered."
+    },
+    {
+     "id": "I17",
+     "page": 3,
+     "text": "At Microsoft, there was low initial uptake of Copilot, and shortly after a larger fraction of developers in the treatment group started using it, the control group was also allowed access."
+    },
+    {
+     "id": "I18",
+     "page": 3,
+     "text": "At Accenture, internal organizational changes required us to analyze only a (random) subset of the available experimental data."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "The introduction mentions the poor precision (power) and its causes, but does not explicitly restate the finding about needing to weight periods differently to reach statistical significance.",
+   "estimate_ids": [
+    "est_ms_pr_iv1",
+    "est_ms_pr_iv2",
+    "est_ms_pr_slate",
+    "est_acc_pr_iv1",
+    "est_acc_pr_iv2",
+    "est_acc_pr_slate"
+   ],
+   "coverage": "partial",
+   "why": "The record shows that standard errors are generally large and, for Accenture pull requests, only the weighted SLATE specification reaches statistical significance, but it lacks direct measures of compliance rates or data on internal organizational changes.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A3",
+   "statement": "Our preliminary results provide suggestive evidence that these developers became more productive, completing 12.92% to 21.83% more pull requests per week at Microsoft (depending on specification).",
+   "unit_id": "U1",
+   "number": "12.92% to 21.83%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I15"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I15",
+     "page": 3,
+     "text": "Our preliminary results provide suggestive evidence that developers at both companies became more productive after adopting Copilot, completing 12.92% to 21.83% more pull requests per week at Microsoft and 7.51% to 8.69% at Accenture (depending on specification)."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": [
+    "12.92%",
+    "21.83%",
+    "7.51%",
+    "8.69%"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A3",
+   "statement": "Our preliminary results provide suggestive evidence that these developers became more productive, completing 7.51% to 8.69% more pull requests per week at Accenture (depending on specification).",
+   "unit_id": "U3",
+   "number": "7.51% to 8.69%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I15"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I15",
+     "page": 3,
+     "text": "Our preliminary results provide suggestive evidence that developers at both companies became more productive after adopting Copilot, completing 12.92% to 21.83% more pull requests per week at Microsoft and 7.51% to 8.69% at Accenture (depending on specification)."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": [
+    "12.92%",
+    "21.83%",
+    "7.51%",
+    "8.69%"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A4",
+   "statement": "Due to low compliance in the Microsoft experiment, our estimates are not very precise and only reach statistical significance if we weight more heavily periods in which Copilot uptake differs across control and treatment.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I16",
+    "I17"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I16",
+     "page": 3,
+     "text": "However, both experiments were poorly powered."
+    },
+    {
+     "id": "I17",
+     "page": 3,
+     "text": "At Microsoft, there was low initial uptake of Copilot, and shortly after a larger fraction of developers in the treatment group started using it, the control group was also allowed access."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A4",
+   "statement": "Due to internal organizational changes at Accenture, our estimates are not very precise and only reach statistical significance if we weight more heavily periods in which Copilot uptake differs across control and treatment.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I16",
+    "I18"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I16",
+     "page": 3,
+     "text": "However, both experiments were poorly powered."
+    },
+    {
+     "id": "I18",
+     "page": 3,
+     "text": "At Accenture, internal organizational changes required us to analyze only a (random) subset of the available experimental data."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [],
+ "uncovered_units": [
+  "U2",
+  "U4"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "C1",
+   "number": "12.92% to 21.83%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "Our preliminary results provide suggestive evidence that these developers became more productive, completing 12.92% to 21.83% more pull requests per week at Microsoft (depending on specification)."
+  },
+  {
+   "claim_id": "C2",
+   "number": "7.51% to 8.69%",
+   "unit_id": "U3",
+   "from": "abstract",
+   "statement": "Our preliminary results provide suggestive evidence that these developers became more productive, completing 7.51% to 8.69% more pull requests per week at Accenture (depending on specification)."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1",
+   "number": "12.92%",
+   "estimate_ids": [
+    "est_ms_pr_iv2"
+   ],
+   "printed_in": "est_ms_pr_iv2.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 12.92 is printed directly in the text as the effect of Copilot on the number of pull requests at Microsoft under the IV2 specification.",
+   "unit_id": "U1",
+   "claimed_value": 12.92,
+   "verified": true,
+   "computed": 12.92,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_ms_pr_iv2",
+     "field": "effect_value",
+     "value": 12.92,
+     "source": "Table 3, col IV2, row Total number of pull requests",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "claim_id": "C1",
+   "number": "21.83%",
+   "estimate_ids": [
+    "est_ms_pr_slate"
+   ],
+   "printed_in": "est_ms_pr_slate.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 21.83 is printed directly in the text as the effect of Copilot on the number of pull requests at Microsoft under the SLATE specification.",
+   "unit_id": "U1",
+   "claimed_value": 21.83,
+   "verified": true,
+   "computed": 21.83,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_ms_pr_slate",
+     "field": "effect_value",
+     "value": 21.83,
+     "source": "Table 3, col SLATE, row Total number of pull requests",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "claim_id": "C2",
+   "number": "7.51%",
+   "estimate_ids": [
+    "est_acc_pr_iv2"
+   ],
+   "printed_in": "est_acc_pr_iv2.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 7.51 is printed directly in the text as the effect of Copilot on the number of pull requests at Accenture under the IV2 specification.",
+   "unit_id": "U3",
+   "claimed_value": 7.51,
+   "verified": true,
+   "computed": 7.51,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_acc_pr_iv2",
+     "field": "effect_value",
+     "value": 7.51,
+     "source": "Table 4, col IV2, row Total number of pull requests",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "claim_id": "C2",
+   "number": "8.69%",
+   "estimate_ids": [
+    "est_acc_pr_slate"
+   ],
+   "printed_in": "est_acc_pr_slate.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 8.69 is printed directly in the text as the effect of Copilot on the number of pull requests at Accenture under the SLATE specification.",
+   "unit_id": "U3",
+   "claimed_value": 8.69,
+   "verified": true,
+   "computed": 8.69,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_acc_pr_slate",
+     "field": "effect_value",
+     "value": 8.69,
+     "source": "Table 4, col SLATE, row Total number of pull requests",
+     "page": 12
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1",
+    "C3"
+   ],
+   "numeric_claims": [
+    "C1"
+   ],
+   "branch": "several claims, one numeric → prefer it → printed",
+   "main": [
+    "est_ms_pr_iv2"
+   ],
+   "chain": "C1",
+   "note": ""
+  },
+  {
+   "unit": "U2",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "C2",
+    "C4"
+   ],
+   "numeric_claims": [
+    "C2"
+   ],
+   "branch": "several claims, one numeric → prefer it → printed",
+   "main": [
+    "est_acc_pr_iv2"
+   ],
+   "chain": "C2",
+   "note": ""
+  },
+  {
+   "unit": "U4",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  }
+ ]
+}

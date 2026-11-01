@@ -1,0 +1,4426 @@
+{
+ "record_id": "c3dd2c565d1b",
+ "title": "Generative artificial intelligence produces differential academic outcomes across socioeconomic, linguistic, and disability contexts",
+ "at": "2026-11-01 18:29",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 85125,
+  "output_tokens": 4464,
+  "thinking_tokens": 11976
+ },
+ "cost": 0.36753,
+ "tasks": [
+  {
+   "quote": "In each session, participants completed two academic writing tasks focused on education policy topics such as standardized testing, school choice, technology in education, and higher education funding.",
+   "page": 7,
+   "task_id": "T1",
+   "name": "Academic writing tasks",
+   "description": "Participants completed academic writing tasks focused on education policy topics.",
+   "sample": "240 university students from eight countries",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the no-AI condition, participants wrote essays using standard word-processing software with basic spell-check tools but without access to generative AI systems.",
+   "page": 7,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Without AI assistance",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Wrote essays using standard word-processing software with basic spell-check tools but without access to generative AI systems.",
+   "sample": "University students from eight countries",
+   "n": 240,
+   "n_quote": "A total of 240 students participated in the study (120 female and 120 male) from universities across eight countries",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the AI condition, participants had unrestricted access to ChatGPT-4 (GPT-4 model, version as of October 2024) through a custom interface that logged all prompts and responses.",
+   "page": 7,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "With ChatGPT access",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Unrestricted access to ChatGPT-4 through a custom interface.",
+   "sample": "University students from eight countries",
+   "n": 240,
+   "n_quote": "A total of 240 students participated in the study (120 female and 120 male) from universities across eight countries",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Writing quality was evaluated by two independent expert raters who were blind to participant characteristics and experimental conditions. Essays were scored on a validated rubric... using a 10-point scale.",
+   "page": 8,
+   "outcome_id": "O1",
+   "measure": "Writing quality",
+   "unit": "10-point scale",
+   "direction": "up",
+   "how_measured": "Evaluated by two independent expert raters on a validated rubric assessing argumentation, organization, evidence use, and mechanics.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "fragments"
+  },
+  {
+   "quote": "Time on task measured the total time taken from task presentation to final submission, recorded automatically by the experimental software.",
+   "page": 9,
+   "outcome_id": "O2",
+   "measure": "Time on task",
+   "unit": "Minutes",
+   "direction": "down",
+   "how_measured": "Total time taken from task presentation to final submission, recorded automatically.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Self-efficacy was measured using three 7-point Likert scale items assessing participants’ confidence in their writing, organization of ideas, and grammatical accuracy.",
+   "page": 9,
+   "outcome_id": "O3",
+   "measure": "Self-efficacy",
+   "unit": "7-point Likert scale",
+   "direction": "up",
+   "how_measured": "Three 7-point Likert scale items assessing confidence, averaged to produce a composite score.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Across all participants, ChatGPT access significantly improved writing quality",
+   "page": 11,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for full sample, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "Time on task decreased slightly but significantly",
+   "page": 11,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Time on task, for full sample, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "Self-efficacy increased from pre- to post-task",
+   "page": 11,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Self-efficacy, for full sample, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0)",
+   "page": 12,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-SES students",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for low-SES students, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1)",
+   "page": 12,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "middle-SES students",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for middle-SES students, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).",
+   "page": 12,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high-SES students",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for high-SES students, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average",
+   "page": 12,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-SES students with above-median digital literacy",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for low-SES students with above-median digital literacy, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "whereas those with below-median digital literacy gained only + 2.1 points.",
+   "page": 12,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-SES students with below-median digital literacy",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for low-SES students with below-median digital literacy, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).",
+   "page": 13,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "native speakers",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for native speakers, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4)",
+   "page": 13,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "non-native proficient speakers",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for non-native proficient speakers, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5)",
+   "page": 13,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "non-native developing speakers",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for non-native developing speakers, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2)",
+   "page": 13,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "students with disabilities",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students with disabilities, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "than students without disabilities (+ 2.0 points, from 6.4 to 8.4)",
+   "page": 13,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "students without disabilities",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students without disabilities, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9)",
+   "page": 14,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "students with disabilities",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Self-efficacy, for students with disabilities, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "than students without disabilities (+ 0.9, from 5.2 to 6.1).",
+   "page": 14,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "students without disabilities",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Self-efficacy, for students without disabilities, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "This effect was particularly pronounced for students with dyslexia (+ 2.4)",
+   "page": 14,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "students with dyslexia",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Self-efficacy, for students with dyslexia, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "and ADHD (+ 2.2)",
+   "page": 14,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "students with ADHD",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Self-efficacy, for students with ADHD, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "and somewhat smaller for students with autism spectrum disorder (+ 1.4).",
+   "page": 14,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "students with autism spectrum disorder",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Self-efficacy, for students with autism spectrum disorder, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "Students with disabilities required significantly more time to complete tasks with AI (58 min, SD = 14) than without AI (52 min, SD = 12).",
+   "page": 14,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "students with disabilities",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Time on task, for students with disabilities, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, students without disabilities completed tasks slightly faster with AI (42 min, SD = 11) than without (45 min, SD = 12).",
+   "page": 14,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "students without disabilities",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Time on task, for students without disabilities, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "Low-SES students retained 57% of their AI-assisted gain when writing without AI at post-test (gain of + 2.8 with AI, retained + 1.6 at post-test).",
+   "page": 14,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-SES students",
+   "horizon": "delayed post-test",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for low-SES students, at delayed post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "Middle-SES students retained 59% (+ 1.7 gain, retained + 1.0).",
+   "page": 14,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "middle-SES students",
+   "horizon": "delayed post-test",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for middle-SES students, at delayed post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "High-SES students retained only 42% of their gain (+ 1.2 gain, retained + 0.5).",
+   "page": 14,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high-SES students",
+   "horizon": "delayed post-test",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for high-SES students, at delayed post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "Non-native developing speakers retained only 38% of their AI-assisted gain (+ 3.4 gain, retained + 1.3).",
+   "page": 14,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "non-native developing speakers",
+   "horizon": "delayed post-test",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for non-native developing speakers, at delayed post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "Non-native proficient speakers retained 55% (+ 2.0 gain, retained + 1.1).",
+   "page": 14,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "non-native proficient speakers",
+   "horizon": "delayed post-test",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for non-native proficient speakers, at delayed post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "Native speakers retained 57% (+ 1.4 gain, retained + 0.8).",
+   "page": 14,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "native speakers",
+   "horizon": "delayed post-test",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for native speakers, at delayed post-test.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Students with disabilities retained 54% of their gain (+ 2.4 gain, retained + 1.3)",
+   "page": 15,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "students with disabilities",
+   "horizon": "delayed post-test",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students with disabilities, at delayed post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "compared to 60% retention for students without disabilities (+ 2.0 gain, retained + 1.2).",
+   "page": 15,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "students without disabilities",
+   "horizon": "delayed post-test",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students without disabilities, at delayed post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "Students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability) showed the largest immediate gains (+ 3.6 points, from 4.8 to 8.4)",
+   "page": 15,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "students with multiple disadvantaged statuses",
+   "horizon": "experimental session",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students with multiple disadvantaged statuses, at experimental session.",
+   "check": "page"
+  },
+  {
+   "quote": "Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses), their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61%).",
+   "page": 15,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "students with multiple disadvantaged statuses",
+   "horizon": "delayed post-test",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students with multiple disadvantaged statuses, at delayed post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses), their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61%).",
+   "page": 15,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "students with no disadvantaged statuses",
+   "horizon": "delayed post-test",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students with no disadvantaged statuses, at delayed post-test.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "This is the primary result summarizing the overall effect on writing quality.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 11
+   },
+   "specification": "Overall main effect.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 1.8",
+   "effect_value": 1.8,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": 1.5,
+   "ci_high": 2.1,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "d = 1.2",
+   "cluster_level": null,
+   "quote": "Across all participants, ChatGPT access significantly improved writing quality (mean difference = + 1.8 points, 95% CI [1.5, 2.1], Cohen’s d = 1.2, p < 0.001).",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "This is the primary result summarizing the overall effect on time on task.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 11
+   },
+   "specification": "Overall main effect.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "− 3.2",
+   "effect_value": -3.2,
+   "effect_type": "mean_difference",
+   "effect_units": "min",
+   "se": null,
+   "ci_low": -6.1,
+   "ci_high": -0.3,
+   "p_value": 0.04,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Time on task decreased slightly but significantly (− 3.2 min, 95% CI [− 6.1, − 0.3], p = 0.04).",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "This is the primary result summarizing the overall effect on self-efficacy.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 11
+   },
+   "specification": "Overall main effect.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 1.1",
+   "effect_value": 1.1,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": 0.9,
+   "ci_high": 1.3,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Self-efficacy increased from pre- to post-task (mean = + 1.1, 95% CI [0.9, 1.3], p < 0.001).",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_4",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Low-SES students subgroup.",
+   "n_ref": null,
+   "mean_ref": 5.2,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 2.8",
+   "effect_value": 2.8,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_5",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Middle-SES students subgroup.",
+   "n_ref": null,
+   "mean_ref": 6.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.1,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 1.7",
+   "effect_value": 1.7,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_6",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "High-SES students subgroup.",
+   "n_ref": null,
+   "mean_ref": 7.6,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.8,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 1.2",
+   "effect_value": 1.2,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_7",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Low-SES students with above-median digital literacy subgroup.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 3.2",
+   "effect_value": 3.2,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average, whereas those with below-median digital literacy gained only + 2.1 points.",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_8",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Low-SES students with below-median digital literacy subgroup.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 2.1",
+   "effect_value": 2.1,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average, whereas those with below-median digital literacy gained only + 2.1 points.",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_9",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Native speakers subgroup.",
+   "n_ref": null,
+   "mean_ref": 7.2,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.6,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 1.4",
+   "effect_value": 1.4,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_10",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Non-native proficient speakers subgroup.",
+   "n_ref": null,
+   "mean_ref": 6.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.4,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 2.0",
+   "effect_value": 2.0,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_11",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Non-native developing speakers subgroup.",
+   "n_ref": null,
+   "mean_ref": 5.1,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.5,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 3.4",
+   "effect_value": 3.4,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_12",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Students with disabilities subgroup.",
+   "n_ref": null,
+   "mean_ref": 5.8,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.2,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 2.4",
+   "effect_value": 2.4,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities (+ 2.0 points, from 6.4 to 8.4)...",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_13",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Students without disabilities subgroup.",
+   "n_ref": null,
+   "mean_ref": 6.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.4,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 2.0",
+   "effect_value": 2.0,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities (+ 2.0 points, from 6.4 to 8.4)...",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_14",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Students with disabilities subgroup effect on self-efficacy.",
+   "n_ref": null,
+   "mean_ref": 3.8,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 5.9,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 2.1",
+   "effect_value": 2.1,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9) than students without disabilities (+ 0.9, from 5.2 to 6.1).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_15",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Students without disabilities subgroup effect on self-efficacy.",
+   "n_ref": null,
+   "mean_ref": 5.2,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 6.1,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 0.9",
+   "effect_value": 0.9,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9) than students without disabilities (+ 0.9, from 5.2 to 6.1).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_16",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Students with dyslexia subgroup effect on self-efficacy.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 2.4",
+   "effect_value": 2.4,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "This effect was particularly pronounced for students with dyslexia (+ 2.4) and ADHD (+ 2.2), and somewhat smaller for students with autism spectrum disorder (+ 1.4).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_17",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Students with ADHD subgroup effect on self-efficacy.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 2.2",
+   "effect_value": 2.2,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "This effect was particularly pronounced for students with dyslexia (+ 2.4) and ADHD (+ 2.2), and somewhat smaller for students with autism spectrum disorder (+ 1.4).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_18",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Students with autism spectrum disorder subgroup effect on self-efficacy.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 1.4",
+   "effect_value": 1.4,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "This effect was particularly pronounced for students with dyslexia (+ 2.4) and ADHD (+ 2.2), and somewhat smaller for students with autism spectrum disorder (+ 1.4).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_19",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Students with disabilities subgroup effect on time on task.",
+   "n_ref": null,
+   "mean_ref": 52.0,
+   "sd_ref": 12.0,
+   "n_treat": null,
+   "mean_treat": 58.0,
+   "sd_treat": 14.0,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Students with disabilities required significantly more time to complete tasks with AI (58 min, SD = 14) than without AI (52 min, SD = 12).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_20",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Students without disabilities subgroup effect on time on task.",
+   "n_ref": null,
+   "mean_ref": 45.0,
+   "sd_ref": 12.0,
+   "n_treat": null,
+   "mean_treat": 42.0,
+   "sd_treat": 11.0,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "In contrast, students without disabilities completed tasks slightly faster with AI (42 min, SD = 11) than without (45 min, SD = 12).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_21",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Low-SES students retention of gain.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 1.6",
+   "effect_value": 1.6,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Low-SES students retained 57% of their AI-assisted gain when writing without AI at post-test (gain of + 2.8 with AI, retained + 1.6 at post-test).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_23",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "High-SES students retention of gain.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 0.5",
+   "effect_value": 0.5,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "High-SES students retained only 42% of their gain (+ 1.2 gain, retained + 0.5).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_24",
+   "estimand_id": "E24",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Non-native developing speakers retention of gain.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 1.3",
+   "effect_value": 1.3,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Non-native developing speakers retained only 38% of their AI-assisted gain (+ 3.4 gain, retained + 1.3).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_25",
+   "estimand_id": "E25",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Non-native proficient speakers retention of gain.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 1.1",
+   "effect_value": 1.1,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Non-native proficient speakers retained 55% (+ 2.0 gain, retained + 1.1).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_27",
+   "estimand_id": "E27",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Students with disabilities retention of gain.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 1.3",
+   "effect_value": 1.3,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Students with disabilities retained 54% of their gain (+ 2.4 gain, retained + 1.3), compared to 60% retention for students without disabilities (+ 2.0 gain, retained + 1.2).",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_28",
+   "estimand_id": "E28",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Students without disabilities retention of gain.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 1.2",
+   "effect_value": 1.2,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Students with disabilities retained 54% of their gain (+ 2.4 gain, retained + 1.3), compared to 60% retention for students without disabilities (+ 2.0 gain, retained + 1.2).",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_29",
+   "estimand_id": "E29",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Students with multiple disadvantaged statuses immediate gain.",
+   "n_ref": null,
+   "mean_ref": 4.8,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.4,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 3.6",
+   "effect_value": 3.6,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability) showed the largest immediate gains (+ 3.6 points, from 4.8 to 8.4) but also faced the greatest risks.",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_30",
+   "estimand_id": "E30",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Students with multiple disadvantaged statuses retention of gain.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "31%",
+   "effect_value": 31,
+   "effect_type": "other",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses), their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61%).",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_31",
+   "estimand_id": "E31",
+   "role": "main",
+   "why_role": "Only estimate of this subgroup effect reported.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Students with no disadvantaged statuses retention of gain.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "61%",
+   "effect_value": 61,
+   "effect_type": "other",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses), their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61%).",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31"
+   ],
+   "estimates": [
+    "est_1",
+    "est_4",
+    "est_5",
+    "est_6",
+    "est_7",
+    "est_8",
+    "est_9",
+    "est_10",
+    "est_11",
+    "est_12",
+    "est_13",
+    "est_21",
+    "est_23",
+    "est_24",
+    "est_25",
+    "est_27",
+    "est_28",
+    "est_29",
+    "est_30",
+    "est_31"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "This study employed a multigroup experimental design to examine how access to generative AI influences aca demic outcomes across equity-relevant student populations.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Without AI assistance",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "university students",
+      "n_arm": 240
+     },
+     {
+      "arm_id": "T1",
+      "label": "With ChatGPT access",
+      "is_reference": false,
+      "ai_model": "ChatGPT-4 (GPT-4 model, version as of October 2024)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "university students",
+      "n_arm": 240
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E2",
+    "E19",
+    "E20"
+   ],
+   "estimates": [
+    "est_2",
+    "est_19",
+    "est_20"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "This study employed a multigroup experimental design to examine how access to generative AI influences aca demic outcomes across equity-relevant student populations.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Without AI assistance",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "university students",
+      "n_arm": 240
+     },
+     {
+      "arm_id": "T1",
+      "label": "With ChatGPT access",
+      "is_reference": false,
+      "ai_model": "ChatGPT-4 (GPT-4 model, version as of October 2024)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "university students",
+      "n_arm": 240
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "estimands": [
+    "E3",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18"
+   ],
+   "estimates": [
+    "est_3",
+    "est_14",
+    "est_15",
+    "est_16",
+    "est_17",
+    "est_18"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "This study employed a multigroup experimental design to examine how access to generative AI influences aca demic outcomes across equity-relevant student populations.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Without AI assistance",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "university students",
+      "n_arm": 240
+     },
+     {
+      "arm_id": "T1",
+      "label": "With ChatGPT access",
+      "is_reference": false,
+      "ai_model": "ChatGPT-4 (GPT-4 model, version as of October 2024)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "university students",
+      "n_arm": 240
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P20",
+    "page": 5,
+    "text": "2 Methods 2.1 Design overview This study employed a multigroup experimental design to examine how access to generative AI influences aca demic outcomes across equity-relevant student populations. Participants were stratified along three key dimen sions: socioeconomic status (SES; low, middle, high), English language status (native English speakers, non-native proficient, and non-native developing), and disability status (present vs. absent). This structure allowed the study to examine whether AI-assisted learning produces differential outcomes for students with varied educational resources and backgrounds. Participants completed academic writing tasks under two experimental conditions: with ChatGPT access and without AI assistance.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P28",
+    "page": 7,
+    "text": "Data collection occurred in two waves: Wave 1 (September–November 2024) and Wave 2 (December 2024–February 2025). Recruitment sites included university disability support offices, English language learning centers, and student affairs departments at participating institutions. Response rates varied by site, ranging from 32 to 58%, with an overall response rate of 41%. Attrition across the two sessions was 4.2% ( n = 10), with no significant differences in attrition by subgroup. The mean participant age was 21.8 years (SD = 2.4), with ages ranging from 18 to 29. All participants were enrolled in accredited undergraduate or graduate programs.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P29",
+    "page": 7,
+    "text": "Participants provided informed consent and received compensation equivalent to USD $50, adjusted for local purchasing power. Ethical approval was obtained from the institutional review boards at the participating universities as detailed in the Declarations section. 2.3 Procedure Participants completed two experimental sessions, each lasting approximately 90 min, scheduled one week apart. The order of conditions was counterbalanced so that half of the participants completed the AI-assisted session first, while the other half began with the no-AI session. Topic order was also counterbalanced using a Latinsquare design to control for topic effects.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P30",
+    "page": 7,
+    "text": "In each session, participants completed two academic writing tasks focused on education policy topics such as standardized testing, school choice, technology in education, and higher education funding. Topics were matched for difficulty and similarity based on pilot testing with a separate sample of students. Pilot testing A separate sample of 40 students (not included in the main study) completed the writing tasks without AI to establish baseline topic equivalence. Topics were selected based on comparable mean scores and standard deviations, with no significant differences in writing quality across topics (F(3,36) = 0.82, p = 0.49).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P31",
+    "page": 7,
+    "text": "Task prompts, scoring rubrics, and all study materials are available at the OSF repository linked above. In the AI condition, participants had unrestricted access to ChatGPT-4 (GPT-4 model, version as of October 2024) through a custom interface that logged all prompts and responses. The interface was a web-based application with no temperature adjustments (default settings), enabling maximum reproducibility. The system recorded all user prompts, AI responses, timestamps, and revision actions. Participants were informed that they could use AI for idea generation, drafting, editing, or grammar checking, and were instructed to produce the highest quality essay possible within the time limit.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P32",
+    "page": 7,
+    "text": "In the no-AI condition, participants wrote essays using standard word-processing software with basic spell-check tools but without access to generative AI systems. Participants relied solely on their own knowledge and writing abilities.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "knowledge_education"
+    ],
+    "words": 32
+   },
+   {
+    "chunk": "P34",
+    "page": 8,
+    "text": "Video conferencing monitoring ensured compliance with experimental conditions— participants were required to keep their cameras on throughout sessions to confirm they were working indepen dently and not using unauthorized resources. One week after completing both sessions, participants returned for a post-test session lasting approximately 30 min. During this session, they completed a new writing task without AI access, allowing researchers to assess whether skills gained during AI-assisted writing transferred to independent performance. Following the post-test, participants completed a brief debriefing questionnaire to assess their perceptions of the AI tool and any technical issues encountered.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P37",
+    "page": 8,
+    "text": "Coding was conducted by two independent coders, with intercoder reliability of 84%, and disagreements resolved through discussion. The interview findings are reported in the Results section (Sect. 3.7) to complement the quantitative findings. 2.4 Measures Writing quality Writing quality was evaluated by two independent expert raters who were blind to participant characteristics and experimental conditions. Essays were scored on a validated rubric assessing argumentation, organization, evidence use, and mechanics using a 10-point scale. The rubric, adapted from the Educational Testing Service (ETS) Analytical Writing Scoring Guide, included five dimensions: (a) argumentation and thesis development (0–2 points), (b) organization and structure (0–2 points), (c) evidence and support (0–2 points), (d) clarity and coherence (0–2 points), and (e) mechanics and grammar (0–2 points).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 121
+   },
+   {
+    "chunk": "P40",
+    "page": 9,
+    "text": "These items were averaged to produce a composite self-efficacy score. Internal consistency was good (Cronbach’s α = 0.82). Error detection Error detection was assessed during the AI condition by introducing controlled grammatical and factual errors in AI-generated text and measuring whether participants corrected them. Specifically, 10 errors were seeded in each AI-generated essay draft: 5 grammatical errors (e.g., subject-verb agreement, tense inconsistencies, article errors) and 5 factual errors (e.g., incorrect dates, misattributed quotes, inaccurate statistics). Error detection rate was calculated as the percentage of seeded errors corrected by participants in their final submission.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 93
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 22,
+    "text": "Supplementary Information The online version contains supplementary material available at https://doi.org/10.1007/ s43621-026-04645-0.",
+    "unit_ids": [],
+    "may_hold": "supplementary material"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   13,
+   32
+  ],
+  "text": " Background Generative artificial intelligence tools in education offer significant potential to advance equitable  learning, yet their impacts may vary across socially and structurally diverse student groups. While such tech nologies can democratize access to academic support, they may also reproduce existing inequalities if access,  skills, and benefits are unevenly distributed. This study investigates how ChatGPT influences academic outcomes  across key equity dimensions, including socioeconomic status (SES), language background, and disability status. Methods A multigroup field experiment was conducted with 240 university students from eight countries. Par ticipants were stratified by SES, language proficiency, and disability status. Each participant completed academic  writing tasks under two conditions—with and without ChatGPT access—in a counterbalanced design. Outcomes  assessed included writing quality, time on task, self-efficacy, and learning retention. Findings Results demonstrate significant differential effects. Low-SES students exhibited greater improvements  in writing quality compared to high-SES students, with digital literacy mediating a substantial portion of the  gains. Non-native developing speakers achieved the highest performance improvements but showed lower error  detection and reduced retention. Students with disabilities reported higher self-efficacy gains but required more  time to complete tasks. Intersectional analysis reveals that students with multiple disadvantages experienced the  largest immediate benefits, alongside increased risks to long-term learning outcomes. Conclusion Generative AI has uneven and context-dependent impacts on educational equity. While it can enhance  short-term academic performance, it may also reinforce structural disparities without supportive interventions.  Sustainable and inclusive AI integration requires addressing gaps in digital literacy, evaluative capacity, and  accessibility to ensure equitable and meaningful learning outcomes."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Background Generative artificial intelligence tools in education offer significant potential to advance equitable learning, yet their impacts may vary across socially and structurally diverse student groups.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "While such tech nologies can democratize access to academic support, they may also reproduce existing inequalities if access, skills, and benefits are unevenly distributed.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "This study investigates how ChatGPT influences academic outcomes across key equity dimensions, including socioeconomic status (SES), language background, and disability status.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Methods A multigroup field experiment was conducted with 240 university students from eight countries.",
+   "kind": "method",
+   "numbers": [
+    "240",
+    "eight"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Par ticipants were stratified by SES, language proficiency, and disability status.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Each participant completed academic writing tasks under two conditions—with and without ChatGPT access—in a counterbalanced design.",
+   "kind": "method",
+   "numbers": [
+    "two"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Outcomes assessed included writing quality, time on task, self-efficacy, and learning retention.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Findings Results demonstrate significant differential effects.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction states the research questions but does not restate the paper's findings.",
+   "estimate_ids": [
+    "est_4",
+    "est_6",
+    "est_9",
+    "est_11",
+    "est_12",
+    "est_13",
+    "est_14",
+    "est_15",
+    "est_19",
+    "est_20"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Low-SES students exhibited greater improvements in writing quality compared to high-SES students, with digital literacy mediating a substantial portion of the gains.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_4",
+    "est_6",
+    "est_7",
+    "est_8"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Non-native developing speakers achieved the highest performance improvements but showed lower error detection and reduced retention.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_9",
+    "est_10",
+    "est_11",
+    "est_24",
+    "est_25"
+   ],
+   "coverage": "partial",
+   "why": "The record lacks an outcome for error detection.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A11",
+   "page": 1,
+   "text": "Students with disabilities reported higher self-efficacy gains but required more time to complete tasks.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_14",
+    "est_15",
+    "est_19",
+    "est_20"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A12",
+   "page": 1,
+   "text": "Intersectional analysis reveals that students with multiple disadvantages experienced the largest immediate benefits, alongside increased risks to long-term learning outcomes.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_29",
+    "est_30",
+    "est_31"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A13",
+   "page": 1,
+   "text": "Conclusion Generative AI has uneven and context-dependent impacts on educational equity.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A14",
+   "page": 1,
+   "text": "While it can enhance short-term academic performance, it may also reinforce structural disparities without supportive interventions.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A15",
+   "page": 1,
+   "text": "Sustainable and inclusive AI integration requires addressing gaps in digital literacy, evaluative capacity, and accessibility to ensure equitable and meaningful learning outcomes.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A8",
+   "statement": "Findings Results demonstrate significant differential effects.",
+   "unit_id": null,
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I4",
+    "I14",
+    "I54",
+    "I63"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D101",
+    "D112"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I4",
+     "page": 2,
+     "text": "The rapid emergence of generative artificial intelligence (AI), particularly large language models such as ChatGPT, raises critical questions about whether these technologies will reduce educational inequalities or unintentionally deepen existing gaps across different student populations [1, 18]."
+    },
+    {
+     "id": "I14",
+     "page": 2,
+     "text": "These patterns suggest that generative AI may simultaneously function as a powerful educational support tool and a potential amplifier of existing inequalities."
+    },
+    {
+     "id": "I54",
+     "page": 4,
+     "text": "1.4 Gaps in existing research Despite the rapid adoption of generative AI in education, empirical research examining its differential effects across student populations remains limited."
+    },
+    {
+     "id": "I63",
+     "page": 4,
+     "text": "1.5 Research questions and contributions This study addresses these gaps by examining the differential impacts of ChatGPT access across key equity dimensions."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 16,
+     "text": "4 Discussion 4.1 The equity paradox: differential gains and differential risks Our findings reveal an equity paradox with profound implications for educational policy and practice: the stu dents who gain most from AI access—low-SES students, non-native developing speakers, students with disabilities—also face the greatest risks and require the most support to benefit effectively."
+    },
+    {
+     "id": "D101",
+     "page": 20,
+     "text": "5 Conclusion 5.1 Summary of findings This multigroup experiment with 240 students across 8 countries revealed substantial differential effects of Chat- GPT access across three equity-relevant dimensions."
+    },
+    {
+     "id": "D112",
+     "page": 21,
+     "text": "Article in Press Discover Sustainability https://doi.org/10.1007/s43621-026-04645-0 5.2 Significance and implications These findings offer important insights into AI’s equity implications in three key respects."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0",
+    "026",
+    "04645",
+    "1,",
+    "1.4",
+    "1.5",
+    "10.1007",
+    "18",
+    "240",
+    "4",
+    "4.1",
+    "5",
+    "5.1",
+    "5.2",
+    "8",
+    "three"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A9",
+   "statement": "Low-SES students exhibited greater improvements in writing quality compared to high-SES students, with digital literacy mediating a substantial portion of the gains.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "Low-SES students",
+   "intro_ids": [
+    "I40",
+    "I64"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D31",
+    "D102"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I40",
+     "page": 3,
+     "text": "For students from lower socioeconomic backgrounds, AI tools could provide access to academic support that was previously unavailable, helping them generate ideas, structure essays, and understand complex concepts."
+    },
+    {
+     "id": "I64",
+     "page": 4,
+     "text": "Specifically, it investigates four research questions: ● RQ1: Does ChatGPT access improve academic writing outcomes overall, and does this effect vary by SES, language background, and disability status? ● RQ2: Do digital literacy, error detection capacity, and accessibility barriers mediate the relationships between student characteristics and AI-assisted outcomes? ● RQ3: Does AI-assisted writing transfer to independent performance, and does learning retention vary across student subgroups? ● RQ4: How do multiple disadvantaged statuses combine to shape AI outcomes, and do these effects operate additively or multiplicatively?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 16,
+     "text": "Low-SES students gained most in writing quality (+ 2.8 points vs. +1.2 for high-SES), narrowing but not closing the achievement gap."
+    },
+    {
+     "id": "D31",
+     "page": 17,
+     "text": "It is conceptually important to note that digital literacy is modeled as a mediator of low-SES students’ larger gains."
+    },
+    {
+     "id": "D102",
+     "page": 20,
+     "text": "Low-SES students gained most in writing quality (+ 2.8 points vs. +1.2 for high-SES), but this advantage was mediated by digital literacy, which accounted for 56% of the differential effect."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1.2",
+    "2.8",
+    "56%",
+    "four"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A10",
+   "statement": "Non-native developing speakers achieved the highest performance improvements",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "Non-native developing speakers",
+   "intro_ids": [
+    "I28",
+    "I44"
+   ],
+   "conclusion_ids": [
+    "D9",
+    "D105"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I28",
+     "page": 3,
+     "text": "For non-native English speakers, AI tools may offer valuable assistance in grammar correction, vocabulary improvement, and writing organization."
+    },
+    {
+     "id": "I44",
+     "page": 3,
+     "text": "For non-native English speakers, AI offers the possibility of real-time language assistance that reduces the cognitive burden of writing in a second language."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D9",
+     "page": 16,
+     "text": "Non-native developing speakers gained most in quality (+ 3.4 points), nearly closing the gap with native speakers when AI was available."
+    },
+    {
+     "id": "D105",
+     "page": 20,
+     "text": "Non-native developing English speakers gained most in quality (+ 3.4 points), nearly closing the gap with native speakers when AI was available."
+    }
+   ],
+   "numbers_in_restatements": [
+    "3.4"
+   ]
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A10",
+   "statement": "but showed lower error detection and reduced retention.",
+   "unit_id": null,
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "Non-native developing speakers",
+   "intro_ids": [
+    "I30",
+    "I46",
+    "I48"
+   ],
+   "conclusion_ids": [
+    "D10",
+    "D39",
+    "D43",
+    "D106",
+    "D107"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I30",
+     "page": 3,
+     "text": "However, non-native speakers may also face challenges in evaluating the accuracy of AI-generated content, particularly when identifying subtle grammatical errors or contextual inaccuracies [28]."
+    },
+    {
+     "id": "I46",
+     "page": 3,
+     "text": "However, reliance on AI-generated language could also prevent learners from developing their own linguistic skills or lead to the incorporation of undetected errors into their writing [19]."
+    },
+    {
+     "id": "I48",
+     "page": 3,
+     "text": "While this may produce grammatically correct output, it may not foster the development of independent English writing skills, and the student may struggle to identify subtle errors that the AI introduces."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D10",
+     "page": 16,
+     "text": "However, they detected only 41% of errors (vs. 78% for native speakers) and retained only 38% of their gains when AI was removed (vs. 57% for native speakers)."
+    },
+    {
+     "id": "D39",
+     "page": 18,
+     "text": "Non-native developing speakers’ limited ability to detect errors in AI output meant they incorporated more errors into their writing and learned less from the interaction."
+    },
+    {
+     "id": "D43",
+     "page": 18,
+     "text": "The low retention rate for non-native developing speakers (38%) supports this interpretation."
+    },
+    {
+     "id": "D106",
+     "page": 20,
+     "text": "However, they detected only 41% of seeded errors (vs. 78% for native speakers), left significantly more errors uncorrected, and retained only 38% of their gains when AI was removed (vs. 57% for native speakers)."
+    },
+    {
+     "id": "D107",
+     "page": 20,
+     "text": "Their gains came partly from uncritical acceptance of AI output rather than learning that transferred to independent performance."
+    }
+   ],
+   "numbers_in_restatements": [
+    "19",
+    "28",
+    "38%",
+    "41%",
+    "57%",
+    "78%"
+   ]
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A11",
+   "statement": "Students with disabilities reported higher self-efficacy gains",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "Students with disabilities",
+   "intro_ids": [
+    "I50"
+   ],
+   "conclusion_ids": [
+    "D17",
+    "D108"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I50",
+     "page": 4,
+     "text": "Students with disabilities may benefit from AI tools that assist with writing organization, grammar correction, and idea generation."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D17",
+     "page": 17,
+     "text": "Students with disabilities gained most in self-efficacy (+ 2.1 vs. +0.9) and showed comparable quality gains to students without disabilities."
+    },
+    {
+     "id": "D108",
+     "page": 20,
+     "text": "Students with disabilities gained most in self-efficacy (+ 2.1 vs. +0.9) and showed comparable quality gains to students without disabilities."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.9",
+    "2.1"
+   ]
+  },
+  {
+   "id": "C6",
+   "sentence_id": "A11",
+   "statement": "but required more time to complete tasks.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "Students with disabilities",
+   "intro_ids": [
+    "I36",
+    "I52",
+    "I53"
+   ],
+   "conclusion_ids": [
+    "D18",
+    "D46",
+    "D109",
+    "D110"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I36",
+     "page": 3,
+     "text": "At the same time, many digital interfaces are not designed with accessibility in mind, potentially creating new challenges for students who rely on assistive tech nologies or require alternative modes of interaction [23]."
+    },
+    {
+     "id": "I52",
+     "page": 4,
+     "text": "Nevertheless, poorly designed interfaces or cognitively demanding AI outputs may create additional barriers for some users, particularly those who require specialized accessibility features [9]."
+    },
+    {
+     "id": "I53",
+     "page": 4,
+     "text": "For example, a student with attention deficit hyperactivity disorder may find the multi-step process of prompting, evaluating, and revising AI-generated text cognitively overwhelming, while a student with visual impair ments may struggle with an interface that is not fully compatible with screen-reading software."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D18",
+     "page": 17,
+     "text": "However, they required 28% longer to complete tasks with AI, suggesting that accessibility barriers partially offset AI’s potential efficiency benefits."
+    },
+    {
+     "id": "D46",
+     "page": 18,
+     "text": "Students with disabilities spent extra time navigating interfaces not designed for their needs, partially offsetting AI’s potential efficiency gains."
+    },
+    {
+     "id": "D109",
+     "page": 20,
+     "text": "However, they required 28% longer to complete tasks with AI, and two-thirds reported at least one accessibility barrier."
+    },
+    {
+     "id": "D110",
+     "page": 20,
+     "text": "The efficiency benefits of AI were partially offset by accessibility costs."
+    }
+   ],
+   "numbers_in_restatements": [
+    "23",
+    "28%",
+    "9",
+    "one",
+    "two"
+   ]
+  },
+  {
+   "id": "C7",
+   "sentence_id": "A12",
+   "statement": "Intersectional analysis reveals that students with multiple disadvantages experienced the largest immediate benefits",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "students with multiple disadvantages",
+   "intro_ids": [
+    "I64",
+    "I65"
+   ],
+   "conclusion_ids": [
+    "D24",
+    "D111"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I64",
+     "page": 4,
+     "text": "Specifically, it investigates four research questions: ● RQ1: Does ChatGPT access improve academic writing outcomes overall, and does this effect vary by SES, language background, and disability status? ● RQ2: Do digital literacy, error detection capacity, and accessibility barriers mediate the relationships between student characteristics and AI-assisted outcomes? ● RQ3: Does AI-assisted writing transfer to independent performance, and does learning retention vary across student subgroups? ● RQ4: How do multiple disadvantaged statuses combine to shape AI outcomes, and do these effects operate additively or multiplicatively?"
+    },
+    {
+     "id": "I65",
+     "page": 4,
+     "text": "By providing empirical evidence on these issues, the study contributes to ongoing debates about the role of generative AI in education in four specific ways: (a) by providing causal estimates of AI effects on writing quality using a counterbalanced within-subjects design; (b) by testing mediating mechanisms (digital literacy, error detection, accessibility) that explain differential outcomes; (c) by examining learning transfer through a delayed post-test design that distinguishes performance gains from learning gains; and (d) by investigating intersectional patterns that reveal compounded advantages and disadvantages across multiple student characteristics."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D24",
+     "page": 17,
+     "text": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
+    },
+    {
+     "id": "D111",
+     "page": 20,
+     "text": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
+    }
+   ],
+   "numbers_in_restatements": [
+    "3.1",
+    "3.6",
+    "31%",
+    "32%",
+    "four"
+   ]
+  },
+  {
+   "id": "C8",
+   "sentence_id": "A12",
+   "statement": "alongside increased risks to long-term learning outcomes.",
+   "unit_id": null,
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "students with multiple disadvantages",
+   "intro_ids": [
+    "I64",
+    "I65"
+   ],
+   "conclusion_ids": [
+    "D24",
+    "D25",
+    "D111"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I64",
+     "page": 4,
+     "text": "Specifically, it investigates four research questions: ● RQ1: Does ChatGPT access improve academic writing outcomes overall, and does this effect vary by SES, language background, and disability status? ● RQ2: Do digital literacy, error detection capacity, and accessibility barriers mediate the relationships between student characteristics and AI-assisted outcomes? ● RQ3: Does AI-assisted writing transfer to independent performance, and does learning retention vary across student subgroups? ● RQ4: How do multiple disadvantaged statuses combine to shape AI outcomes, and do these effects operate additively or multiplicatively?"
+    },
+    {
+     "id": "I65",
+     "page": 4,
+     "text": "By providing empirical evidence on these issues, the study contributes to ongoing debates about the role of generative AI in education in four specific ways: (a) by providing causal estimates of AI effects on writing quality using a counterbalanced within-subjects design; (b) by testing mediating mechanisms (digital literacy, error detection, accessibility) that explain differential outcomes; (c) by examining learning transfer through a delayed post-test design that distinguishes performance gains from learning gains; and (d) by investigating intersectional patterns that reveal compounded advantages and disadvantages across multiple student characteristics."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D24",
+     "page": 17,
+     "text": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
+    },
+    {
+     "id": "D25",
+     "page": 17,
+     "text": "These students face a triple bind: they need AI most, they gain most in the moment, but they learn least from the interaction and face the greatest risk of incorporating errors into their developing knowledge."
+    },
+    {
+     "id": "D111",
+     "page": 20,
+     "text": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
+    }
+   ],
+   "numbers_in_restatements": [
+    "3.1",
+    "3.6",
+    "31%",
+    "32%",
+    "four",
+    "triple"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 16,
+   "text": "4 Discussion 4.1 The equity paradox: differential gains and differential risks Our findings reveal an equity paradox with profound implications for educational policy and practice: the stu dents who gain most from AI access—low-SES students, non-native developing speakers, students with disabilities—also face the greatest risks and require the most support to benefit effectively."
+  },
+  {
+   "id": "D2",
+   "page": 16,
+   "text": "Low-SES students gained most in writing quality (+ 2.8 points vs. +1.2 for high-SES), narrowing but not closing the achievement gap."
+  },
+  {
+   "id": "D3",
+   "page": 16,
+   "text": "However, they started with substantially lower digital literacy, which limited their initial ability to use AI effectively."
+  },
+  {
+   "id": "D4",
+   "page": 16,
+   "text": "Low-SES students with below-median digital literacy gained only + 2.1 points, while those with above-median digital literacy gained + 3.2 points—a difference of more than 50%."
+  },
+  {
+   "id": "D5",
+   "page": 16,
+   "text": "This within-group variation suggests that digital literacy is not just a correlate of SES but an active mechanism determining who benefits from AI."
+  },
+  {
+   "id": "D6",
+   "page": 16,
+   "text": "This finding extends research on the “second-level digital divide” [ 15], [16] by showing that skills gaps persist even when access gaps close, and that these skills gaps directly affect learning outcomes from AI."
+  },
+  {
+   "id": "D7",
+   "page": 16,
+   "text": "The qualitative findings corroborate this interpretation: low-SES students reported less strategic prompting knowledge, while high-SES students described iterative, sophisticated interaction patterns."
+  },
+  {
+   "id": "D8",
+   "page": 16,
+   "text": "This suggests that digital literacy interventions should focus not just on basic technical skills but on strategic AI use—how to craft effective prompts, evaluate output critically, and integrate AI assistance into learning workflows."
+  },
+  {
+   "id": "D9",
+   "page": 16,
+   "text": "Non-native developing speakers gained most in quality (+ 3.4 points), nearly closing the gap with native speakers when AI was available."
+  },
+  {
+   "id": "D10",
+   "page": 16,
+   "text": "However, they detected only 41% of errors (vs. 78% for native speakers) and retained only 38% of their gains when AI was removed (vs. 57% for native speakers)."
+  },
+  {
+   "id": "D11",
+   "page": 16,
+   "text": "They accepted AI suggestions"
+  },
+  {
+   "id": "D12",
+   "page": 17,
+   "text": "Article in Press Discover Sustainability https://doi.org/10.1007/s43621-026-04645-0 without modification 67% of the time (vs. 31% for native speakers) and asked few follow-up questions."
+  },
+  {
+   "id": "D13",
+   "page": 17,
+   "text": "This pattern suggests that their gains came partly from uncritical acceptance of AI output rather than from learning that transferred to independent performance."
+  },
+  {
+   "id": "D14",
+   "page": 17,
+   "text": "This finding extends research on automated writing evaluation [28, 29] by showing that generative AI presents both greater opportunities and greater risks for language learners."
+  },
+  {
+   "id": "D15",
+   "page": 17,
+   "text": "The interview data revealed that non-native developing speakers often lacked the linguistic knowledge to evaluate AI output, accepting suggestions that “sounded correct” even when they contained subtle errors."
+  },
+  {
+   "id": "D16",
+   "page": 17,
+   "text": "This uncritical acceptance, while producing immediate performance improvements, may inhibit language develop ment by reducing opportunities for noticing and self-correction [34, 41]."
+  },
+  {
+   "id": "D17",
+   "page": 17,
+   "text": "Students with disabilities gained most in self-efficacy (+ 2.1 vs. +0.9) and showed comparable quality gains to students without disabilities."
+  },
+  {
+   "id": "D18",
+   "page": 17,
+   "text": "However, they required 28% longer to complete tasks with AI, suggesting that accessibility barriers partially offset AI’s potential efficiency benefits."
+  },
+  {
+   "id": "D19",
+   "page": 17,
+   "text": "Two-thirds reported at least one accessibility barrier, and time spent addressing these barriers correlated with longer completion times."
+  },
+  {
+   "id": "D20",
+   "page": 17,
+   "text": "This finding echoes broader research on technology accessibility [ 9, 23]: tools designed for “typical” users often create barriers for those with disabilities, and these barriers have real costs in time, effort, and learning."
+  },
+  {
+   "id": "D21",
+   "page": 17,
+   "text": "Interview participants with disabilities described specific interface barriers (e.g., inability to adjust font size, cognitive overload from multi-step verification processes) and strategies to work around them (e.g., copying text into accessible software)."
+  },
+  {
+   "id": "D22",
+   "page": 17,
+   "text": "These workarounds added time and cognitive load, partially offsetting AI’s efficiency benefits and potentially limiting learning opportunities."
+  },
+  {
+   "id": "D23",
+   "page": 17,
+   "text": "The intersectional analysis revealed that these risks compound multiplicatively rather than additively."
+  },
+  {
+   "id": "D24",
+   "page": 17,
+   "text": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
+  },
+  {
+   "id": "D25",
+   "page": 17,
+   "text": "These students face a triple bind: they need AI most, they gain most in the moment, but they learn least from the interaction and face the greatest risk of incorporating errors into their developing knowledge."
+  },
+  {
+   "id": "D26",
+   "page": 17,
+   "text": "This finding underscores the importance of intersectional approaches in equity research [7] and suggests that support cannot be one-size-fits-all."
+  },
+  {
+   "id": "D27",
+   "page": 17,
+   "text": "4.2 Mechanisms explaining differential effects Our mediation analyses identified three distinct mechanisms explaining differential effects across equity dimensions."
+  },
+  {
+   "id": "D28",
+   "page": 17,
+   "text": "Digital literacy as mechanism for SES effects Digital literacy mediated 56% of the SES × condition interaction, confirming that the “second-level digital divide”—differences in skills to use technology effectively—operates for generative AI just as it has for previous technologies [ 2, 16]."
+  },
+  {
+   "id": "D29",
+   "page": 17,
+   "text": "Low-SES students had less experience with advanced digital tools, less knowledge of how to formulate effective queries, and less strategic understanding of how to integrate AI into their workflow."
+  },
+  {
+   "id": "D30",
+   "page": 17,
+   "text": "This finding aligns with research showing that access alone does not ensure equitable benefit [11, 22]."
+  },
+  {
+   "id": "D31",
+   "page": 17,
+   "text": "It is conceptually important to note that digital literacy is modeled as a mediator of low-SES students’ larger gains."
+  },
+  {
+   "id": "D32",
+   "page": 17,
+   "text": "Low-SES students gain more from AI in absolute terms because they start at a lower baseline, but within the low-SES group, higher digital literacy predicts substantially larger gains."
+  },
+  {
+   "id": "D33",
+   "page": 17,
+   "text": "This does not mean low-SES stu dents have higher digital literacy—rather, AI has the potential to help them more, but only if they have sufficient digital literacy to use it effectively."
+  },
+  {
+   "id": "D34",
+   "page": 17,
+   "text": "The mediation model shows that digital literacy accounts for why some low- SES students gain more than others."
+  },
+  {
+   "id": "D35",
+   "page": 17,
+   "text": "Importantly, within the low-SES group, digital literacy strongly predicted AI gains, and low-SES students with above-median digital literacy gained as much as middle-SES students."
+  },
+  {
+   "id": "D36",
+   "page": 17,
+   "text": "This suggests that targeted digi tal literacy training could substantially reduce SES-based disparities in AI benefit."
+  },
+  {
+   "id": "D37",
+   "page": 18,
+   "text": "Article in Press Discover Sustainability https://doi.org/10.1007/s43621-026-04645-0 observed—minimal gains below digital literacy of 4.0, substantial gains above 6.0—suggests that interventions should aim to bring low-SES students above this threshold."
+  },
+  {
+   "id": "D38",
+   "page": 18,
+   "text": "Error detection capacity as mechanism for language status effects Error detection capacity mediated 47% of the language status × condition interaction."
+  },
+  {
+   "id": "D39",
+   "page": 18,
+   "text": "Non-native developing speakers’ limited ability to detect errors in AI output meant they incorporated more errors into their writing and learned less from the interaction."
+  },
+  {
+   "id": "D40",
+   "page": 18,
+   "text": "This finding extends research on automated writing evaluation [28, 39], which has shown that non-native speakers struggle to evaluate feedback accuracy."
+  },
+  {
+   "id": "D41",
+   "page": 18,
+   "text": "With generative AI, the stakes are higher because AI produces novel text that may contain subtle errors, rather than simply evaluating student writing."
+  },
+  {
+   "id": "D42",
+   "page": 18,
+   "text": "The strong correlation between error detection and gain ( r = 0.58) suggests that gains without detection may be superficial—students appear to improve because AI fixes their errors, but they do not develop the capacity to avoid those errors independently."
+  },
+  {
+   "id": "D43",
+   "page": 18,
+   "text": "The low retention rate for non-native developing speakers (38%) supports this interpretation."
+  },
+  {
+   "id": "D44",
+   "page": 18,
+   "text": "For these students, AI may function as a crutch rather than a learning tool, producing immediate performance gains at the cost of long-term development [19]."
+  },
+  {
+   "id": "D45",
+   "page": 18,
+   "text": "Interface accessibility as mechanism for disability effects Interface accessibility mediated 38% of the disability status × condition interaction for time on task."
+  },
+  {
+   "id": "D46",
+   "page": 18,
+   "text": "Students with disabilities spent extra time navigating interfaces not designed for their needs, partially offsetting AI’s potential efficiency gains."
+  },
+  {
+   "id": "D47",
+   "page": 18,
+   "text": "These finding echoes broader research on technology accessibility [ 9, 23]: tools designed for “typical” users often create barriers for those with dis abilities, and these barriers have real costs."
+  },
+  {
+   "id": "D48",
+   "page": 18,
+   "text": "The variation by disability type suggests that different barriers require different solutions, underscoring the importance of universal design principles [32, 35]."
+  },
+  {
+   "id": "D49",
+   "page": 18,
+   "text": "4.3 Implications for equity-conscious AI implementation These findings suggest concrete principles and practices for equity-conscious AI implementation in educational settings."
+  },
+  {
+   "id": "D50",
+   "page": 18,
+   "text": "Targeted digital literacy support Universal AI access without targeted support may widen gaps rather than nar rowing them [ 4, 31]."
+  },
+  {
+   "id": "D51",
+   "page": 18,
+   "text": "Low-SES students need explicit instruction in effective AI use, embedded in curriculum rather than offered as optional add-ons [ 21]."
+  },
+  {
+   "id": "D52",
+   "page": 18,
+   "text": "This instruction should cover: formulating effective prompts (spe cific, contextualized, iterative); evaluating AI output (checking for accuracy, relevance, bias); integrating AI into workflow (when to use AI, when to rely on own skills); and learning from AI interaction (using AI as a tutor, not just a tool)."
+  },
+  {
+   "id": "D53",
+   "page": 18,
+   "text": "The threshold effect we observed suggests that interventions should aim for a minimum level of proficiency rather than assuming any exposure is sufficient."
+  },
+  {
+   "id": "D54",
+   "page": 18,
+   "text": "Scaffolded evaluation for language learners Non-native speakers need structured support for evaluating AI output [37, 39]."
+  },
+  {
+   "id": "D55",
+   "page": 18,
+   "text": "This support could include: checklists for identifying common error types (grammatical, factual, stylistic); peer review protocols for AI-assisted writing (having peers review both the writing and the AI’s con tributions); explicit instruction in when to trust vs. doubt AI (based on topic, language complexity, and student’s own knowledge); and graduated independence (starting with high scaffolding and gradually reducing as students develop evaluative capacity)."
+  },
+  {
+   "id": "D56",
+   "page": 18,
+   "text": "The goal should be building evaluative capacity, not just error correction—enabling students to learn from AI rather than depend on it."
+  },
+  {
+   "id": "D57",
+   "page": 18,
+   "text": "Accessibility by design AI tools must be designed with accessibility from the start, not as afterthought [ 23, 32]."
+  },
+  {
+   "id": "D58",
+   "page": 18,
+   "text": "This means: full compatibility with assistive technologies (screen readers, alternative input devices); custom izable presentation (font size, contrast, spacing, reading level); multiple output modes (text, audio, simplified"
+  },
+  {
+   "id": "D59",
+   "page": 19,
+   "text": "Article in Press Discover Sustainability https://doi.org/10.1007/s43621-026-04645-0 summaries); predictable interaction patterns (consistent commands, clear feedback); and user testing with diverse disability populations throughout development."
+  },
+  {
+   "id": "D60",
+   "page": 19,
+   "text": "Institutions should include accessibility requirements in procurement decisions and should not adopt AI tools that fail basic accessibility standards."
+  },
+  {
+   "id": "D61",
+   "page": 19,
+   "text": "Tiered implementation with targeted support Rather than uniform AI policies, institutions should consider tiered approaches that provide additional support to students who need it most [36, 45]."
+  },
+  {
+   "id": "D62",
+   "page": 19,
+   "text": "As Saihi et al. [33] demonstrate, structural equation modeling of generative AI adoption confirms that perceived usefulness and ease of use vary significantly across student populations, reinforcing the need for differentiated implementation strate gies."
+  },
+  {
+   "id": "D63",
+   "page": 19,
+   "text": "For low-SES students, this could include digital literacy workshops, AI tutoring programs, and embedded support in writing courses."
+  },
+  {
+   "id": "D64",
+   "page": 19,
+   "text": "For non-native speakers, this could include structured AI use protocols, peer review of AI-assisted writing, and language support integrated with AI training."
+  },
+  {
+   "id": "D65",
+   "page": 19,
+   "text": "For students with disabilities, this could include accessible AI interfaces, one-on-one training on AI use with disability support specialists, and alternative assessment options that accommodate different patterns of AI use."
+  },
+  {
+   "id": "D66",
+   "page": 19,
+   "text": "Assessment that captures process, not just product Current assessment practices focus on detecting AI use rather than evaluating its quality [ 40]."
+  },
+  {
+   "id": "D67",
+   "page": 19,
+   "text": "For equity, assessment must evolve to capture whether students used AI pro ductively—whether they verified output, learned from interaction, and developed skills [ 6]."
+  },
+  {
+   "id": "D68",
+   "page": 19,
+   "text": "This could include: requiring process documentation (prompts used, revisions made, reflections on learning); assessing students’ ability to evaluate AI output (through separate tasks); measuring learning transfer (performance without AI); and valuing the learning process as much as the final product."
+  },
+  {
+   "id": "D69",
+   "page": 19,
+   "text": "Such approaches would reward the critical engagement that leads to learning while discouraging the passive acceptance that produces superficial gains."
+  },
+  {
+   "id": "D70",
+   "page": 19,
+   "text": "As Tu et al. [44] demonstrate, digital self-efficacy and multi-stage reflection quality are critical mediators of online learning out comes, suggesting that process documentation and reflection scaffolds could support productive AI use."
+  },
+  {
+   "id": "D71",
+   "page": 19,
+   "text": "Intersectional approaches to support Intersectional approaches to support: Because disadvantages compound multiplicatively, support cannot be one-size-fits-all [7]."
+  },
+  {
+   "id": "D72",
+   "page": 19,
+   "text": "Students with multiple disadvantaged statuses need integrated support that addresses all relevant dimensions simultaneously—not separate programs for low-SES stu dents, language learners, and students with disabilities."
+  },
+  {
+   "id": "D73",
+   "page": 19,
+   "text": "This means: coordinating across support services (writing centers, language support, disability services, academic advising); training staff to recognize and address inter sectional needs; and collecting data that enables identification of students with compounded disadvantages."
+  },
+  {
+   "id": "D74",
+   "page": 19,
+   "text": "4.4 Limitations and future research This study has several important limitations."
+  },
+  {
+   "id": "D75",
+   "page": 19,
+   "text": "First, the sample consisted only of university students, which limits generalizability to other educational settings such as K–12, vocational training, or adult education [3]."
+  },
+  {
+   "id": "D76",
+   "page": 19,
+   "text": "University students often have higher digital literacy and academic preparation than the general population."
+  },
+  {
+   "id": "D77",
+   "page": 19,
+   "text": "Future research should examine these effects in K–12 settings where AI adoption is increasing and where digital literacy gaps may be even more pronounced [46]."
+  },
+  {
+   "id": "D78",
+   "page": 19,
+   "text": "Second, socioeconomic status (SES) measures were country-adjusted but may not be fully comparable across contexts [14]."
+  },
+  {
+   "id": "D79",
+   "page": 19,
+   "text": "Cross-national equivalence of SES constructs should be examined in future research using mea surement invariance testing."
+  },
+  {
+   "id": "D80",
+   "page": 19,
+   "text": "Disability categories were broad, and digital literacy relied on self-reported mea sures, which may introduce bias [15]."
+  },
+  {
+   "id": "D81",
+   "page": 19,
+   "text": "Future studies should incorporate objective measures of digital literacy and more fine-grained disability categories."
+  },
+  {
+   "id": "D82",
+   "page": 19,
+   "text": "Third, the experimental design examined short-term outcomes over two sessions; long-term effects may differ [18]."
+  },
+  {
+   "id": "D83",
+   "page": 19,
+   "text": "As Warschauer et al. [ 47] suggest, future research should investigate how AI tools can create new path ways for connecting reading and writing instruction, particularly for students from disadvantaged backgrounds."
+  },
+  {
+   "id": "D84",
+   "page": 20,
+   "text": "Article in Press Discover Sustainability https://doi.org/10.1007/s43621-026-04645-0 Longitudinal studies are needed to examine whether differential effects persist, whether learning transfer improves with sustained AI use, and whether targeted interventions can mitigate risks [12]."
+  },
+  {
+   "id": "D85",
+   "page": 20,
+   "text": "Fourth, findings reflect one AI system configuration (ChatGPT-4 at a specific point in time), which may evolve rapidly [38]."
+  },
+  {
+   "id": "D86",
+   "page": 20,
+   "text": "Future research should examine other generative AI systems and compare their equity implications."
+  },
+  {
+   "id": "D87",
+   "page": 20,
+   "text": "Fifth, the “no-AI” condition included spell-check, which is itself a significant assistive tool, particularly for students with dyslexia or language difficulties."
+  },
+  {
+   "id": "D88",
+   "page": 20,
+   "text": "The comparison is therefore not “AI vs. no assistance” but “AI vs. basic spell-check,” which may attenuate the observed effects."
+  },
+  {
+   "id": "D89",
+   "page": 20,
+   "text": "Future research should include a true “no assistance” condition to better isolate AI’s unique contributions."
+  },
+  {
+   "id": "D90",
+   "page": 20,
+   "text": "Sixth, the intersectional analyses are exploratory and underpowered due to small cell sizes."
+  },
+  {
+   "id": "D91",
+   "page": 20,
+   "text": "The three-way interaction effects should be interpreted with caution and require replication in larger, more diverse samples."
+  },
+  {
+   "id": "D92",
+   "page": 20,
+   "text": "Seventh, as noted in Sect."
+  },
+  {
+   "id": "D93",
+   "page": 20,
+   "text": "2.3, the learning gain baseline definition differs by condition order."
+  },
+  {
+   "id": "D94",
+   "page": 20,
+   "text": "The counterbalanced design allows us to estimate and control for order effects, but the learning gain estimates for the AI-first group reflect change from post-AI performance to post-test, rather than pre-AI to post-test."
+  },
+  {
+   "id": "D95",
+   "page": 20,
+   "text": "This limitation should be addressed in future research by using a pre-AI baseline measure for all participants before any experimental manipulation."
+  },
+  {
+   "id": "D96",
+   "page": 20,
+   "text": "Future research should address these limitations through several directions."
+  },
+  {
+   "id": "D97",
+   "page": 20,
+   "text": "First, intervention research should test whether targeted supports—such as digital literacy training, scaffolded evaluation instruction, and acces sible interfaces—reduce disparities [ 27]."
+  },
+  {
+   "id": "D98",
+   "page": 20,
+   "text": "Second, intersectional studies with larger samples can analyze subgroup combinations with adequate statistical power and identify the most vulnerable populations [ 7]."
+  },
+  {
+   "id": "D99",
+   "page": 20,
+   "text": "Third, design research should explore accessibility improvements through participatory design with disability communities [23, 32]."
+  },
+  {
+   "id": "D100",
+   "page": 20,
+   "text": "Fourth, cross-national comparative studies should examine how different educational systems and cul tural contexts moderate AI’s equity implications [42]."
+  },
+  {
+   "id": "D101",
+   "page": 20,
+   "text": "5 Conclusion 5.1 Summary of findings This multigroup experiment with 240 students across 8 countries revealed substantial differential effects of Chat- GPT access across three equity-relevant dimensions."
+  },
+  {
+   "id": "D102",
+   "page": 20,
+   "text": "Low-SES students gained most in writing quality (+ 2.8 points vs. +1.2 for high-SES), but this advantage was mediated by digital literacy, which accounted for 56% of the differential effect."
+  },
+  {
+   "id": "D103",
+   "page": 20,
+   "text": "Low-SES students had substan tially lower digital literacy, and those with below-median digital literacy gained much less from AI than those with above-median skills."
+  },
+  {
+   "id": "D104",
+   "page": 20,
+   "text": "AI narrowed but did not eliminate SES-based achievement gaps."
+  },
+  {
+   "id": "D105",
+   "page": 20,
+   "text": "Non-native developing English speakers gained most in quality (+ 3.4 points), nearly closing the gap with native speakers when AI was available."
+  },
+  {
+   "id": "D106",
+   "page": 20,
+   "text": "However, they detected only 41% of seeded errors (vs. 78% for native speakers), left significantly more errors uncorrected, and retained only 38% of their gains when AI was removed (vs. 57% for native speakers)."
+  },
+  {
+   "id": "D107",
+   "page": 20,
+   "text": "Their gains came partly from uncritical acceptance of AI output rather than learning that transferred to independent performance."
+  },
+  {
+   "id": "D108",
+   "page": 20,
+   "text": "Students with disabilities gained most in self-efficacy (+ 2.1 vs. +0.9) and showed comparable quality gains to students without disabilities."
+  },
+  {
+   "id": "D109",
+   "page": 20,
+   "text": "However, they required 28% longer to complete tasks with AI, and two-thirds reported at least one accessibility barrier."
+  },
+  {
+   "id": "D110",
+   "page": 20,
+   "text": "The efficiency benefits of AI were partially offset by accessibility costs."
+  },
+  {
+   "id": "D111",
+   "page": 20,
+   "text": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
+  },
+  {
+   "id": "D112",
+   "page": 21,
+   "text": "Article in Press Discover Sustainability https://doi.org/10.1007/s43621-026-04645-0 5.2 Significance and implications These findings offer important insights into AI’s equity implications in three key respects."
+  },
+  {
+   "id": "D113",
+   "page": 21,
+   "text": "First, they demonstrate that universal AI access without targeted support will not close achievement gaps and may widen them."
+  },
+  {
+   "id": "D114",
+   "page": 21,
+   "text": "The students who need AI most—those with fewer educational resources, less language pro ficiency, and disability-related barriers—face the greatest challenges in using AI effectively."
+  },
+  {
+   "id": "D115",
+   "page": 21,
+   "text": "Providing access alone addresses the first-level digital divide but ignores the second- and third-level divides that determine who actually benefits [2, 10]."
+  },
+  {
+   "id": "D116",
+   "page": 21,
+   "text": "Second, they identify specific mechanisms that can be targeted by interventions: digital literacy for SES dis parities, error detection capacity for language disparities, and interface accessibility for disability disparities."
+  },
+  {
+   "id": "D117",
+   "page": 21,
+   "text": "These are not fixed characteristics but malleable factors that institutions can address through training, scaffolding, and design [21, 27]."
+  },
+  {
+   "id": "D118",
+   "page": 21,
+   "text": "Third, they reveal an equity paradox that must inform policy: the students who gain most immediately from AI (low-SES, non-native developing, students with disabilities) also face the greatest risks (poor error detection, low learning retention, accessibility barriers)."
+  },
+  {
+   "id": "D119",
+   "page": 21,
+   "text": "Policies that focus only on maximizing immediate gains may inadver tently increase long-term risks for the most vulnerable students [36]."
+  },
+  {
+   "id": "D120",
+   "page": 21,
+   "text": "In this short-term writing-task context, access alone did not eliminate subgroup gaps."
+  },
+  {
+   "id": "D121",
+   "page": 21,
+   "text": "While AI showed promise for reducing disparities, targeted supports were necessary to ensure equitable benefits."
+  },
+  {
+   "id": "D122",
+   "page": 21,
+   "text": "These findings suggest that policy should focus not just on provision of AI tools but on building the digital literacy, evaluative capacity, and accessible interfaces needed for all students to benefit."
+  },
+  {
+   "id": "D123",
+   "page": 21,
+   "text": "Current policy discourse, focused heavily on academic integrity and prohibition [ 40], largely ignores these equity dimensions."
+  },
+  {
+   "id": "D124",
+   "page": 21,
+   "text": "This is a dangerous omission."
+  },
+  {
+   "id": "D125",
+   "page": 21,
+   "text": "The students most likely to be penalized by integrity-focused policies are those who use AI uncritically because they lack evaluative capacity."
+  },
+  {
+   "id": "D126",
+   "page": 21,
+   "text": "The students most likely to be excluded by accessibility failures are those who need AI most."
+  },
+  {
+   "id": "D127",
+   "page": 21,
+   "text": "The students most likely to fall behind in the AI transition are those who start with the fewest resources [31]."
+  },
+  {
+   "id": "D128",
+   "page": 21,
+   "text": "5.3 Recommendations for policy and practice The findings highlight the need for coordinated actions from educational institutions, technology developers, researchers, and policymakers to ensure equitable AI implementation in education."
+  },
+  {
+   "id": "D129",
+   "page": 21,
+   "text": "Educational institutions should conduct equity audits to evaluate how different student groups access and benefit from AI tools [5]."
+  },
+  {
+   "id": "D130",
+   "page": 21,
+   "text": "Targeted support programs are essential, including digital literacy training for low-SES students, scaffolded evaluation instruction for non-native speakers, and accessible interfaces with appropriate training for students with disabilities [26]."
+  },
+  {
+   "id": "D131",
+   "page": 21,
+   "text": "Institutions should also include accessibility standards in AI procurement decisions and redesign assessment methods to emphasize learning processes rather than only final outputs [6, 23]."
+  },
+  {
+   "id": "D132",
+   "page": 21,
+   "text": "Coordination across student support services is also necessary to address intersectional needs [7]."
+  },
+  {
+   "id": "D133",
+   "page": 21,
+   "text": "Technology developers should prioritize accessibility and inclusive design from the beginning by involving diverse users in design and testing processes [32]."
+  },
+  {
+   "id": "D134",
+   "page": 21,
+   "text": "Interfaces should support universal access and allow customization to meet diverse learner needs [ 9]."
+  },
+  {
+   "id": "D135",
+   "page": 21,
+   "text": "Developers should also incorporate tools that help users evaluate AI outputs and clearly communicate system limitations [1, 39]."
+  },
+  {
+   "id": "D136",
+   "page": 21,
+   "text": "Researchers and policymakers must support these efforts through longitudinal research, evidence-based interventions, accessibility standards, and policies that ensure AI benefits all learners equitably [12, 13, 36]."
+  },
+  {
+   "id": "D137",
+   "page": 21,
+   "text": "5.4 A final word The emergence of generative AI in education represents not only a technological development but also a pro found social transformation."
+  },
+  {
+   "id": "D138",
+   "page": 21,
+   "text": "Its integration into learning environments will inevitably redistribute opportuni ties, risks, and advantages across student populations."
+  },
+  {
+   "id": "D139",
+   "page": 21,
+   "text": "Whether this redistribution reduces or reinforces existing"
+  },
+  {
+   "id": "D140",
+   "page": 22,
+   "text": "Article in Press Discover Sustainability https://doi.org/10.1007/s43621-026-04645-0 inequalities depends less on the technology itself and more on the policies, institutional practices, and support systems surrounding its use [31, 45]."
+  },
+  {
+   "id": "D141",
+   "page": 22,
+   "text": "Our findings show that the students who benefit most from AI—low-SES learners, non-native speakers, and students with disabilities—are also those who face the greatest challenges and require the most support."
+  },
+  {
+   "id": "D142",
+   "page": 22,
+   "text": "Unfortunately, these groups are often underrepresented in policy debates and technology design processes, making them less likely to benefit from standardized solutions [40]."
+  },
+  {
+   "id": "D143",
+   "page": 22,
+   "text": "Ensuring equitable AI implementation requires prioritizing inclusive design, collecting disaggregated data, and developing targeted support systems so that AI becomes a tool for educational democratization rather than division."
+  },
+  {
+   "id": "D144",
+   "page": 22,
+   "text": "Supplementary Information The online version contains supplementary material available at https://doi.org/10.1007/ s43621-026-04645-0."
+  },
+  {
+   "id": "D145",
+   "page": 22,
+   "text": "Acknowledgements The author gratefully acknowledges the support and academic guidance received from faculty mem bers and colleagues during the development of this research."
+  },
+  {
+   "id": "D146",
+   "page": 22,
+   "text": "The author also thanks all participants who voluntarily contributed to the study."
+  },
+  {
+   "id": "D147",
+   "page": 22,
+   "text": "Author contributions M.S: Conceived the study, designed the research framework, conducted data analysis, interpreted the results, and wrote the manuscript."
+  },
+  {
+   "id": "D148",
+   "page": 22,
+   "text": "The author read and approved the final version of the manuscript."
+  },
+  {
+   "id": "D149",
+   "page": 22,
+   "text": "Funding No funding was received for conducting this study."
+  },
+  {
+   "id": "D150",
+   "page": 22,
+   "text": "Data availability The datasets generated and analyzed during the current study are available from the corresponding author upon reasonable request."
+  },
+  {
+   "id": "D151",
+   "page": 22,
+   "text": "Due to ethical considerations and participant confidentiality, individual-level data cannot be made fully public."
+  },
+  {
+   "id": "D152",
+   "page": 22,
+   "text": "The preregistration, study materials, analysis code, and aggregated data are available on the Open Science Framework at https://osf.io/[identifier]."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C2/I64",
+   "number": "four",
+   "unit_id": "U1",
+   "from": "I64",
+   "statement": "Specifically, it investigates four research questions: ● RQ1: Does ChatGPT access improve academic writing outcomes overall, and does this effect vary by SES, language background, and disability status? ● RQ2: Do digital literacy, error detection capacity, and accessibility barriers mediate the relationships between student characteristics and AI-assisted outcomes? ● RQ3: Does AI-assisted writing transfer to independent performance, and does learning retention vary across student subgroups? ● RQ4: How do multiple disadvantaged statuses combine to shape AI outcomes, and do these effects operate additively or multiplicatively?"
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "2.8",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "Low-SES students gained most in writing quality (+ 2.8 points vs. +1.2 for high-SES), narrowing but not closing the achievement gap."
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "1.2",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "Low-SES students gained most in writing quality (+ 2.8 points vs. +1.2 for high-SES), narrowing but not closing the achievement gap."
+  },
+  {
+   "claim_id": "C2/D102",
+   "number": "2.8",
+   "unit_id": "U1",
+   "from": "D102",
+   "statement": "Low-SES students gained most in writing quality (+ 2.8 points vs. +1.2 for high-SES), but this advantage was mediated by digital literacy, which accounted for 56% of the differential effect."
+  },
+  {
+   "claim_id": "C2/D102",
+   "number": "1.2",
+   "unit_id": "U1",
+   "from": "D102",
+   "statement": "Low-SES students gained most in writing quality (+ 2.8 points vs. +1.2 for high-SES), but this advantage was mediated by digital literacy, which accounted for 56% of the differential effect."
+  },
+  {
+   "claim_id": "C2/D102",
+   "number": "56%",
+   "unit_id": "U1",
+   "from": "D102",
+   "statement": "Low-SES students gained most in writing quality (+ 2.8 points vs. +1.2 for high-SES), but this advantage was mediated by digital literacy, which accounted for 56% of the differential effect."
+  },
+  {
+   "claim_id": "C3/D9",
+   "number": "3.4",
+   "unit_id": "U1",
+   "from": "D9",
+   "statement": "Non-native developing speakers gained most in quality (+ 3.4 points), nearly closing the gap with native speakers when AI was available."
+  },
+  {
+   "claim_id": "C3/D105",
+   "number": "3.4",
+   "unit_id": "U1",
+   "from": "D105",
+   "statement": "Non-native developing English speakers gained most in quality (+ 3.4 points), nearly closing the gap with native speakers when AI was available."
+  },
+  {
+   "claim_id": "C5/D17",
+   "number": "2.1",
+   "unit_id": "U3",
+   "from": "D17",
+   "statement": "Students with disabilities gained most in self-efficacy (+ 2.1 vs. +0.9) and showed comparable quality gains to students without disabilities."
+  },
+  {
+   "claim_id": "C5/D17",
+   "number": "0.9",
+   "unit_id": "U3",
+   "from": "D17",
+   "statement": "Students with disabilities gained most in self-efficacy (+ 2.1 vs. +0.9) and showed comparable quality gains to students without disabilities."
+  },
+  {
+   "claim_id": "C5/D108",
+   "number": "2.1",
+   "unit_id": "U3",
+   "from": "D108",
+   "statement": "Students with disabilities gained most in self-efficacy (+ 2.1 vs. +0.9) and showed comparable quality gains to students without disabilities."
+  },
+  {
+   "claim_id": "C5/D108",
+   "number": "0.9",
+   "unit_id": "U3",
+   "from": "D108",
+   "statement": "Students with disabilities gained most in self-efficacy (+ 2.1 vs. +0.9) and showed comparable quality gains to students without disabilities."
+  },
+  {
+   "claim_id": "C6/I36",
+   "number": "23",
+   "unit_id": "U2",
+   "from": "I36",
+   "statement": "At the same time, many digital interfaces are not designed with accessibility in mind, potentially creating new challenges for students who rely on assistive tech nologies or require alternative modes of interaction [23]."
+  },
+  {
+   "claim_id": "C6/I52",
+   "number": "9",
+   "unit_id": "U2",
+   "from": "I52",
+   "statement": "Nevertheless, poorly designed interfaces or cognitively demanding AI outputs may create additional barriers for some users, particularly those who require specialized accessibility features [9]."
+  },
+  {
+   "claim_id": "C6/D18",
+   "number": "28%",
+   "unit_id": "U2",
+   "from": "D18",
+   "statement": "However, they required 28% longer to complete tasks with AI, suggesting that accessibility barriers partially offset AI’s potential efficiency benefits."
+  },
+  {
+   "claim_id": "C6/D109",
+   "number": "28%",
+   "unit_id": "U2",
+   "from": "D109",
+   "statement": "However, they required 28% longer to complete tasks with AI, and two-thirds reported at least one accessibility barrier."
+  },
+  {
+   "claim_id": "C6/D109",
+   "number": "two",
+   "unit_id": "U2",
+   "from": "D109",
+   "statement": "However, they required 28% longer to complete tasks with AI, and two-thirds reported at least one accessibility barrier."
+  },
+  {
+   "claim_id": "C6/D109",
+   "number": "one",
+   "unit_id": "U2",
+   "from": "D109",
+   "statement": "However, they required 28% longer to complete tasks with AI, and two-thirds reported at least one accessibility barrier."
+  },
+  {
+   "claim_id": "C7/I64",
+   "number": "four",
+   "unit_id": "U1",
+   "from": "I64",
+   "statement": "Specifically, it investigates four research questions: ● RQ1: Does ChatGPT access improve academic writing outcomes overall, and does this effect vary by SES, language background, and disability status? ● RQ2: Do digital literacy, error detection capacity, and accessibility barriers mediate the relationships between student characteristics and AI-assisted outcomes? ● RQ3: Does AI-assisted writing transfer to independent performance, and does learning retention vary across student subgroups? ● RQ4: How do multiple disadvantaged statuses combine to shape AI outcomes, and do these effects operate additively or multiplicatively?"
+  },
+  {
+   "claim_id": "C7/I65",
+   "number": "four",
+   "unit_id": "U1",
+   "from": "I65",
+   "statement": "By providing empirical evidence on these issues, the study contributes to ongoing debates about the role of generative AI in education in four specific ways: (a) by providing causal estimates of AI effects on writing quality using a counterbalanced within-subjects design; (b) by testing mediating mechanisms (digital literacy, error detection, accessibility) that explain differential outcomes; (c) by examining learning transfer through a delayed post-test design that distinguishes performance gains from learning gains; and (d) by investigating intersectional patterns that reveal compounded advantages and disadvantages across multiple student characteristics."
+  },
+  {
+   "claim_id": "C7/D24",
+   "number": "3.6",
+   "unit_id": "U1",
+   "from": "D24",
+   "statement": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D24",
+   "number": "32%",
+   "unit_id": "U1",
+   "from": "D24",
+   "statement": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D24",
+   "number": "3.1",
+   "unit_id": "U1",
+   "from": "D24",
+   "statement": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D24",
+   "number": "31%",
+   "unit_id": "U1",
+   "from": "D24",
+   "statement": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D111",
+   "number": "3.6",
+   "unit_id": "U1",
+   "from": "D111",
+   "statement": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D111",
+   "number": "32%",
+   "unit_id": "U1",
+   "from": "D111",
+   "statement": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D111",
+   "number": "3.1",
+   "unit_id": "U1",
+   "from": "D111",
+   "statement": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D111",
+   "number": "31%",
+   "unit_id": "U1",
+   "from": "D111",
+   "statement": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C2/I64",
+   "number": "four",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a count of research questions, not an estimate of academic outcomes.",
+   "unit_id": "U1",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "2.8",
+   "estimate_ids": [
+    "est_4"
+   ],
+   "printed_in": "est_4.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value for Low-SES students.",
+   "unit_id": "U1",
+   "claimed_value": 2.8,
+   "verified": true,
+   "computed": 2.8,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_4",
+     "field": "effect_value",
+     "value": 2.8,
+     "source": "text",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "1.2",
+   "estimate_ids": [
+    "est_6"
+   ],
+   "printed_in": "est_6.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value for High-SES students.",
+   "unit_id": "U1",
+   "claimed_value": 1.2,
+   "verified": true,
+   "computed": 1.2,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_6",
+     "field": "effect_value",
+     "value": 1.2,
+     "source": "text",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D102",
+   "number": "2.8",
+   "estimate_ids": [
+    "est_4"
+   ],
+   "printed_in": "est_4.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value for Low-SES students.",
+   "unit_id": "U1",
+   "claimed_value": 2.8,
+   "verified": true,
+   "computed": 2.8,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_4",
+     "field": "effect_value",
+     "value": 2.8,
+     "source": "text",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D102",
+   "number": "1.2",
+   "estimate_ids": [
+    "est_6"
+   ],
+   "printed_in": "est_6.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value for High-SES students.",
+   "unit_id": "U1",
+   "claimed_value": 1.2,
+   "verified": true,
+   "computed": 1.2,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_6",
+     "field": "effect_value",
+     "value": 1.2,
+     "source": "text",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D102",
+   "number": "56%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The mediation percentage is not present in or derivable from the given estimates.",
+   "unit_id": "U1",
+   "claimed_value": 56.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C3/D9",
+   "number": "3.4",
+   "estimate_ids": [
+    "est_11"
+   ],
+   "printed_in": "est_11.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value for non-native developing speakers.",
+   "unit_id": "U1",
+   "claimed_value": 3.4,
+   "verified": true,
+   "computed": 3.4,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_11",
+     "field": "effect_value",
+     "value": 3.4,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "C3/D105",
+   "number": "3.4",
+   "estimate_ids": [
+    "est_11"
+   ],
+   "printed_in": "est_11.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value for non-native developing speakers.",
+   "unit_id": "U1",
+   "claimed_value": 3.4,
+   "verified": true,
+   "computed": 3.4,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_11",
+     "field": "effect_value",
+     "value": 3.4,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "C5/D17",
+   "number": "2.1",
+   "estimate_ids": [
+    "est_14"
+   ],
+   "printed_in": "est_14.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value for students with disabilities.",
+   "unit_id": "U3",
+   "claimed_value": 2.1,
+   "verified": true,
+   "computed": 2.1,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_14",
+     "field": "effect_value",
+     "value": 2.1,
+     "source": "text",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "claim_id": "C5/D17",
+   "number": "0.9",
+   "estimate_ids": [
+    "est_15"
+   ],
+   "printed_in": "est_15.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value for students without disabilities.",
+   "unit_id": "U3",
+   "claimed_value": 0.9,
+   "verified": true,
+   "computed": 0.9,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_15",
+     "field": "effect_value",
+     "value": 0.9,
+     "source": "text",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "claim_id": "C5/D108",
+   "number": "2.1",
+   "estimate_ids": [
+    "est_14"
+   ],
+   "printed_in": "est_14.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value for students with disabilities.",
+   "unit_id": "U3",
+   "claimed_value": 2.1,
+   "verified": true,
+   "computed": 2.1,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_14",
+     "field": "effect_value",
+     "value": 2.1,
+     "source": "text",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "claim_id": "C5/D108",
+   "number": "0.9",
+   "estimate_ids": [
+    "est_15"
+   ],
+   "printed_in": "est_15.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value for students without disabilities.",
+   "unit_id": "U3",
+   "claimed_value": 0.9,
+   "verified": true,
+   "computed": 0.9,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_15",
+     "field": "effect_value",
+     "value": 0.9,
+     "source": "text",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "claim_id": "C6/I36",
+   "number": "23",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a reference citation number, not an estimate.",
+   "unit_id": "U2",
+   "claimed_value": 23.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C6/I52",
+   "number": "9",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a reference citation number, not an estimate.",
+   "unit_id": "U2",
+   "claimed_value": 9.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C6/D18",
+   "number": "28%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This percentage value is not explicitly present in the fields nor accurately derivable from the provided values.",
+   "unit_id": "U2",
+   "claimed_value": 28.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C6/D109",
+   "number": "28%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This percentage value is not explicitly present in the fields nor accurately derivable from the provided values.",
+   "unit_id": "U2",
+   "claimed_value": 28.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C6/D109",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is part of the fraction 'two-thirds' conveying a proportion, not found in the estimates provided.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C6/D109",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a threshold count representing the condition 'at least one', not an estimate of a measured outcome.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C7/I64",
+   "number": "four",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a count of research questions, not an estimate.",
+   "unit_id": "U1",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C7/I65",
+   "number": "four",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a count of the ways the study contributes to the debate, not an estimate.",
+   "unit_id": "U1",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C7/D24",
+   "number": "3.6",
+   "estimate_ids": [
+    "est_29"
+   ],
+   "printed_in": "est_29.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the immediate gain for students with multiple disadvantaged statuses.",
+   "unit_id": "U1",
+   "claimed_value": 3.6,
+   "verified": true,
+   "computed": 3.6,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_29",
+     "field": "effect_value",
+     "value": 3.6,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "claim_id": "C7/D24",
+   "number": "32%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The error detection rate is not among the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 32.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C7/D24",
+   "number": "3.1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number of uncorrected errors is not among the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 3.1,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C7/D24",
+   "number": "31%",
+   "estimate_ids": [
+    "est_30"
+   ],
+   "printed_in": "est_30.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the retention of gain for students with multiple disadvantaged statuses.",
+   "unit_id": "U1",
+   "claimed_value": 31.0,
+   "verified": true,
+   "computed": 31.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_30",
+     "field": "effect_value",
+     "value": 31,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "claim_id": "C7/D111",
+   "number": "3.6",
+   "estimate_ids": [
+    "est_29"
+   ],
+   "printed_in": "est_29.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the immediate gain for students with multiple disadvantaged statuses.",
+   "unit_id": "U1",
+   "claimed_value": 3.6,
+   "verified": true,
+   "computed": 3.6,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_29",
+     "field": "effect_value",
+     "value": 3.6,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "claim_id": "C7/D111",
+   "number": "32%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The error detection rate is not among the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 32.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C7/D111",
+   "number": "3.1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number of uncorrected errors is not among the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 3.1,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C7/D111",
+   "number": "31%",
+   "estimate_ids": [
+    "est_30"
+   ],
+   "printed_in": "est_30.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the retention of gain for students with multiple disadvantaged statuses.",
+   "unit_id": "U1",
+   "claimed_value": 31.0,
+   "verified": true,
+   "computed": 31.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_30",
+     "field": "effect_value",
+     "value": 31,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C2",
+    "C3",
+    "C7"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → several numbers → results lead",
+   "main": [
+    "est_1",
+    "est_4",
+    "est_5",
+    "est_6",
+    "est_7",
+    "est_8",
+    "est_9",
+    "est_10",
+    "est_11",
+    "est_12",
+    "est_13",
+    "est_21",
+    "est_23",
+    "est_24",
+    "est_25",
+    "est_27",
+    "est_28",
+    "est_29",
+    "est_30",
+    "est_31"
+   ],
+   "chain": null,
+   "note": "1.2, 2.8, 3.4, 3.6, 31%"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C6"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_2",
+    "est_19",
+    "est_20"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "C5"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → several numbers in the restatements → results lead",
+   "main": [
+    "est_3",
+    "est_14",
+    "est_15",
+    "est_16",
+    "est_17",
+    "est_18"
+   ],
+   "chain": null,
+   "note": "numbers: 0.9, 2.1",
+   "aggregate": [
+    "O3: Self-efficacy — Three 7-point Likert scale items assessing confidence, averaged to produce a composite score."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2254 @@
+{
+ "record_id": "7045909b98fa",
+ "title": "GenAI Adoption Increases the Density of Knowledge and Collaboration Networks: Evidence from a Field Experiment",
+ "at": "2026-11-01 18:09",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 34505,
+  "output_tokens": 1832,
+  "thinking_tokens": 10225
+ },
+ "cost": 0.213694,
+ "tasks": [
+  {
+   "quote": "The participants in the field experiment consisted of employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts who supported the generalists; and managers - supervisors of these employees.",
+   "page": 10,
+   "task_id": "T1",
+   "name": "Daily work tasks",
+   "description": "Daily work routines over three months, involving customer-facing sales, technical product and service support, and management.",
+   "sample": "Employees in generalist (sales), specialist (technical support), and manager roles at a technology services firm.",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The teams in the control group continued with business as usual, meaning they did not have access to the AI tool and relied on existing resources and traditional methods for the same tasks",
+   "page": 11,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Business as usual, relying on traditional methods like manual search in databases, personal expertise, and emailing colleagues.",
+   "sample": "17 teams containing generalists, specialists, and managers.",
+   "n": 121,
+   "n_quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The GenAI tool was customized using RAG to generate grounded models building on GPT-4 and eventually GPT-4o as the foundational model. This produced an AI assistant connected to the organizational knowledge bases and communication data",
+   "page": 9,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GenAI Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to a grounded GenAI assistant connected to organizational knowledge bases, CRM, and communication data, providing real-time support and knowledge retrieval.",
+   "sample": "25 teams containing generalists, specialists, and managers.",
+   "n": 197,
+   "n_quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables. By using identical measures at two points, we were able to track changes over time",
+   "page": 11,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-treatment baseline (AI group)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Baseline work output before the implementation of the grounded GenAI assistant.",
+   "sample": "Employees in the treatment group prior to the intervention.",
+   "n": 197,
+   "n_quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Degree captures an individual’s overall connectivity within a network and is defined as the number of direct ties an actor maintains relative to the total number of possible ties in that network.",
+   "page": 13,
+   "outcome_id": "O1",
+   "measure": "Knowledge network degree centrality",
+   "unit": "ties",
+   "direction": "up",
+   "how_measured": "Self-reported number of direct ties seeking or providing expert advice relative to possible ties.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "In-degree measures the number of incoming ties to an actor. It indicates how many connections are directed towards a particular actor",
+   "page": 13,
+   "outcome_id": "O2",
+   "measure": "Knowledge network in-degree centrality",
+   "unit": "ties",
+   "direction": "up",
+   "how_measured": "Self-reported number of incoming ties for expert advice.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Out-degree measures the number of outgoing ties from an individual . It shows how many connections an actor initiates",
+   "page": 13,
+   "outcome_id": "O3",
+   "measure": "Knowledge network out-degree centrality",
+   "unit": "ties",
+   "direction": "up",
+   "how_measured": "Self-reported number of outgoing ties seeking expert advice.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Degree, out-degree and in-degree for collaboration networks were calculated from the survey data following standard network analysis definitions",
+   "page": 13,
+   "outcome_id": "O4",
+   "measure": "Collaboration network degree centrality",
+   "unit": "ties",
+   "direction": "up",
+   "how_measured": "Self-reported number of direct ties for achieving work objectives.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "In-degree measures the number of incoming ties to an actor. It indicates how many connections are directed towards a particular actor",
+   "page": 13,
+   "outcome_id": "O5",
+   "measure": "Collaboration network in-degree centrality",
+   "unit": "ties",
+   "direction": "up",
+   "how_measured": "Self-reported number of incoming ties for achieving work objectives.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Out-degree measures the number of outgoing ties from an individual . It shows how many connections an actor initiates",
+   "page": 13,
+   "outcome_id": "O6",
+   "measure": "Collaboration network out-degree centrality",
+   "unit": "ties",
+   "direction": "up",
+   "how_measured": "Self-reported number of outgoing ties for achieving work objectives.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "we also included a measure of participants’ satisfaction with their perceived knowledge access when requesting advice within their intra-organizational networks.",
+   "page": 17,
+   "outcome_id": "O7",
+   "measure": "Satisfaction with knowledge access",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Self-reported satisfaction with perceived knowledge access when requesting advice.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "We measured employee output by asking participants to report, based on their current CRM records, the number of projects they had worked on during the past three months",
+   "page": 17,
+   "outcome_id": "O8",
+   "measure": "Number of projects managed",
+   "unit": "projects",
+   "direction": "up",
+   "how_measured": "Self-reported number of customer projects worked on or actively supported during the last 3 months based on CRM reporting.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
+   "page": 14,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network degree centrality, for full sample, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
+   "page": 14,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network in-degree centrality, for full sample, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
+   "page": 14,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network out-degree centrality, for full sample, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
+   "page": 14,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network degree centrality, for full sample, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
+   "page": 14,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network in-degree centrality, for full sample, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
+   "page": 14,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network out-degree centrality, for full sample, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
+   "page": 14,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Satisfaction with knowledge access, for full sample, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
+   "page": 14,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Number of projects managed, for full sample, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "generalists vs specialists",
+   "horizon": "3-month difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network degree centrality, for generalists vs specialists, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "generalists vs specialists",
+   "horizon": "3-month difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network in-degree centrality, for generalists vs specialists, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "generalists vs specialists",
+   "horizon": "3-month difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network out-degree centrality, for generalists vs specialists, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "generalists vs specialists",
+   "horizon": "3-month difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network degree centrality, for generalists vs specialists, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "generalists vs specialists",
+   "horizon": "3-month difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network in-degree centrality, for generalists vs specialists, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "generalists vs specialists",
+   "horizon": "3-month difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network out-degree centrality, for generalists vs specialists, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "generalists vs specialists",
+   "horizon": "3-month difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Satisfaction with knowledge access, for generalists vs specialists, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "generalists vs specialists",
+   "horizon": "3-month difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Number of projects managed, for generalists vs specialists, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "team-level aggregated",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network degree centrality, for team-level aggregated, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "team-level aggregated",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network in-degree centrality, for team-level aggregated, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "team-level aggregated",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network out-degree centrality, for team-level aggregated, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "team-level aggregated",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network degree centrality, for team-level aggregated, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "team-level aggregated",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network in-degree centrality, for team-level aggregated, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "team-level aggregated",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network out-degree centrality, for team-level aggregated, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "team-level aggregated",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Satisfaction with knowledge access, for team-level aggregated, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "team-level aggregated",
+   "horizon": "3-month difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Daily work tasks, GenAI Treatment versus Control on Number of projects managed, for team-level aggregated, at 3-month difference",
+   "check": "page"
+  },
+  {
+   "quote": "generalists’ output, measured by projects managed, was significantly higher after the implementation of grounded GenAI (MAI.post = 16.30; SDAI.post = 4.63) compared to the baseline output before the implementation",
+   "page": 18,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O8",
+   "subgroup": "generalists",
+   "horizon": "3 months",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [],
+   "statement": "In Daily work tasks, GenAI Treatment versus Pre-treatment baseline (AI group) on Number of projects managed, for generalists, at 3 months",
+   "check": "page"
+  },
+  {
+   "quote": "The results for specialists show similar significant patterns after the implementation of grounded GenAI (MAI.post = 5.42; SDAI.post = 3.58) compared to the baseline output before the implementation",
+   "page": 18,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O8",
+   "subgroup": "specialists",
+   "horizon": "3 months",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [],
+   "statement": "In Daily work tasks, GenAI Treatment versus Pre-treatment baseline (AI group) on Number of projects managed, for specialists, at 3 months",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_E4_text",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "The text highlights this result as the main causal effect of the GenAI adoption on collaboration network degree centrality.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Difference-in-differences treatment effect, clustered at team level",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "6.65",
+   "effect_value": 6.65,
+   "effect_type": "difference_in_differences",
+   "effect_units": "ties",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": null,
+   "cluster_level": "team level",
+   "quote": "For collaboration networks, degree centrality increased by 7.77 in the treatment group compared to 1.12 in the control group (MAI-Mcontrol = 6.65; p < .001).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E10_text",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Reported as the primary test for the differential effect between generalists and specialists for knowledge in-degree centrality.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "Interaction between GenAI adoption and generalist status",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-3.954",
+   "effect_value": -3.954,
+   "effect_type": "interaction",
+   "effect_units": "ties",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .05",
+   "statistic": null,
+   "cluster_level": "team level",
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant (b = -3.954; p < .05), indicating that generalists experienced a smaller gain.",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E12_text",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Reported as the primary test for the differential effect between generalists and specialists for collaboration degree centrality.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Interaction between GenAI adoption and generalist status",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.151",
+   "effect_value": -0.151,
+   "effect_type": "interaction",
+   "effect_units": "ties",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "> .10",
+   "statistic": null,
+   "cluster_level": "team level",
+   "quote": "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E13_text",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Reported as the primary test for the differential effect between generalists and specialists for collaboration in-degree centrality.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Interaction between GenAI adoption and generalist status",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.204",
+   "effect_value": 0.204,
+   "effect_type": "interaction",
+   "effect_units": "ties",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "> .10",
+   "statistic": null,
+   "cluster_level": "team level",
+   "quote": "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E14_text",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Reported as the primary test for the differential effect between generalists and specialists for collaboration out-degree centrality.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Interaction between GenAI adoption and generalist status",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.506",
+   "effect_value": -0.506,
+   "effect_type": "interaction",
+   "effect_units": "ties",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "> .10",
+   "statistic": null,
+   "cluster_level": "team level",
+   "quote": "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E16_text",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Main result testing the differential effect on output between generalists and specialists.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 18
+   },
+   "specification": "Interaction between GenAI adoption and generalist status for output",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "2.48",
+   "effect_value": 2.48,
+   "effect_type": "interaction",
+   "effect_units": "projects",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .01",
+   "statistic": null,
+   "cluster_level": "team level",
+   "quote": "As shown in Table 4b, the interaction term between GenAI adoption and generalist status for output was positive and significant (b = 2.48; p < .01), indicating that generalists experience a substantially higher absolute increase in output than specialists.",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E25_text",
+   "estimand_id": "E25",
+   "role": "main",
+   "why_role": "Provides the main within-group effect of GenAI adoption on output for generalists over time.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 18
+   },
+   "specification": "Pre-post comparison for generalists",
+   "n_ref": null,
+   "mean_ref": 12.7,
+   "sd_ref": 4.63,
+   "n_treat": null,
+   "mean_treat": 16.3,
+   "sd_treat": 4.63,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "projects",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "t = 13.17",
+   "cluster_level": null,
+   "quote": "The results of our analysis show that generalists’ output, measured by projects managed, was significantly higher after the implementation of grounded GenAI (MAI.post = 16.30; SDAI.post = 4.63) compared to the baseline output before the implementation (MAI.pre = 12.7; SDAI.pre = 4.63; t = 13.17; p < .001).",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E26_text",
+   "estimand_id": "E26",
+   "role": "main",
+   "why_role": "Provides the main within-group effect of GenAI adoption on output for specialists over time.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 18
+   },
+   "specification": "Pre-post comparison for specialists",
+   "n_ref": null,
+   "mean_ref": 4.29,
+   "sd_ref": 3.08,
+   "n_treat": null,
+   "mean_treat": 5.42,
+   "sd_treat": 3.58,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "projects",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "t = 6.39",
+   "cluster_level": null,
+   "quote": "The results for specialists show similar significant patterns after the implementation of grounded GenAI (MAI.post = 5.42; SDAI.post = 3.58) compared to the baseline output before the implementation (MAI.pre = 4.29; SDAI.pre = 3.08; t = 6.39; p < .001).",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5",
+    "O6"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22"
+   ],
+   "estimates": [
+    "est_E4_text",
+    "est_E10_text",
+    "est_E12_text",
+    "est_E13_text",
+    "est_E14_text"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We study 316 employees across 42 teams, randomly assigning teams to receive access to a “grounded” GenAI tool tailored to the firm’s knowledge base (treatment) or to work as usual without access to such a tool (control).",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "team level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "teams in the control group",
+      "n_arm": 121
+     },
+     {
+      "arm_id": "T1",
+      "label": "GenAI Treatment",
+      "is_reference": false,
+      "ai_model": "grounded models building on GPT-4 and eventually GPT-4o as the foundational model",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "teams in the treatment group",
+      "n_arm": 197
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O7"
+   ],
+   "estimands": [
+    "E7",
+    "E15",
+    "E23"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We study 316 employees across 42 teams, randomly assigning teams to receive access to a “grounded” GenAI tool tailored to the firm’s knowledge base (treatment) or to work as usual without access to such a tool (control).",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "teams in the control group",
+      "n_arm": 121
+     },
+     {
+      "arm_id": "T1",
+      "label": "GenAI Treatment",
+      "is_reference": false,
+      "ai_model": "grounded models building on GPT-4 and eventually GPT-4o as the foundational model",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "teams in the treatment group",
+      "n_arm": 197
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T1",
+     "T2"
+    ]
+   ],
+   "outcomes": [
+    "O8"
+   ],
+   "estimands": [
+    "E8",
+    "E16",
+    "E24",
+    "E25",
+    "E26"
+   ],
+   "estimates": [
+    "est_E16_text",
+    "est_E25_text",
+    "est_E26_text"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We study 316 employees across 42 teams, randomly assigning teams to receive access to a “grounded” GenAI tool tailored to the firm’s knowledge base (treatment) or to work as usual without access to such a tool (control).",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "itt",
+     "not_applicable"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [
+     "team level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "teams in the control group",
+      "n_arm": 121
+     },
+     {
+      "arm_id": "T1",
+      "label": "GenAI Treatment",
+      "is_reference": false,
+      "ai_model": "grounded models building on GPT-4 and eventually GPT-4o as the foundational model",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "teams in the treatment group",
+      "n_arm": 197
+     },
+     {
+      "arm_id": "T2",
+      "label": "Pre-treatment baseline (AI group)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "treatment group employees before intervention",
+      "n_arm": 197
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P2",
+    "page": 1,
+    "text": "We theorize that adopting GenAI reshapes employees’ interaction patterns, because it can act as a self-automator (freeing up time for collaboration) and as a knowledge catalyst (increasing the value of individuals as sources of knowledge), thereby rewiring interactions. We further propose role -based differences in these effects across specialists (deep domain experts) and generalists (broad integrators). We test these ideas in a randomized field experiment with 316 employees at a European technology services firm, randomly assigning members of 42 teams to either use a GenAI assista nt customized with organization-specific knowledge (treatment) or work as usual without it (control).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P8",
+    "page": 3,
+    "text": "3 network by altering how easy it is for them to work with others and in the knowledge-sharing network by altering their value as a source of knowledge. Our baseline prediction is that GenAI adoption reshapes both collaboration and knowledge-sharing networks within organizations by increasing their density. We refine this prediction by distinguishing how these effects differ for specialists, who possess deep expertise in a narrow domain (Becker 1962), and generalists, who are adequately competent in multiple domains (Teodoridis 2018, Fahrenkopf et al. 2020, Raveendran et al. 2022, Koehler et al. 2024).",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P10",
+    "page": 3,
+    "text": "We study 316 employees across 42 teams, randomly assigning teams to receive access to a “grounded” GenAI tool tailored to the firm’s knowledge base (treatment) or to work as usual without access to such a tool (control). Some of these employees were generalists (sales team members), whereas others were specialists (technical support). We measure outcomes over a two-week period prior to the treatment as well as three months after. Primary outcomes we measured include collaboration and knowledge-sharing interactions, the number of projects handled, and satisfaction with knowledge access. These outcomes are self-reported by employees.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P24",
+    "page": 8,
+    "text": "8 the context of open-source software development, recent research has found that those who were initially more constrained in collaboration (i.e. the specialists) derived greater network benefits from GenAI (Hoffmann et al. 2025). Further, the increase in value of a specialist’s knowledge to others after GenAI adoption should be greater than the corresponding increase in the value of a generalists knowledge to others. Specialists develop expertise through years of study and practice in a narrow domain, which entails knowledge that may not be easy to share, but is more valuable when shared.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P27",
+    "page": 9,
+    "text": "9 To test our theory, we conducted a randomized controlled trial with pre- and postintervention assessments at a technology service provider company in Central Europe. The organizational context involved knowledge-intensive work and team collaboration, making it a suitable setting to examine the effects of grounded GenAI on output and network dynamics. Teams within this organization operated independently as each team in this organization focused on distinct products and services, which limited inter-team influence. This setup allowed a controlled implementation of grounded GenAI in some teams (treatment) but not in others (control).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P28",
+    "page": 9,
+    "text": "By using a randomized field experimental design with clear separation between treatment and control groups, we ensured that any differences observed post-intervention can be causally attributed to the implementation of grounded GenAI. The field experiment was conducted within the normal working environment of the company. The GenAI tool was customized using RAG to generate grounded models building on GPT-4 and eventually GPT-4o as the foundational model. This produced an AI assistant connected to the organizational knowledge bases and communication data, enabling advanced knowledge retrieval and real-time support during work tasks.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P29",
+    "page": 9,
+    "text": "The AI assistant was capable of quickly searching and summarizing large volumes of internal documents, customer history from the customer relationship management (CRM) system, and prior communications (e.g., emails and meeting recordings) to provide relevant information on demand. For example, sales team members used the assistant to prepare for customer meetings by generating summaries of each customer’s history, understand specific product or legal terms, technical product specifications, new regulations, past interactions, and relevant product and service information. Employees retrieved, created and provided relevant information through prompting the AI assistant. The system also assisted during live customer engagements in online meetings or calls by providing",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P30",
+    "page": 10,
+    "text": "10 answers or resources in real time. Finally, it helped organize follow-up tasks by summarizing meeting notes or extracting action items from communications, which was intended to improve the efficiency of managing projects. Participants and Sample The participants in the field experiment consisted of employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts who supported the generalists; and managers - supervisors of these employees. While our primary interest was in comparing the behavior of generalists and specialists, the managers formed part of the organization under study and could not be excluded.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P34",
+    "page": 11,
+    "text": "Intervention and Measurement The intervention, in the form of a grounded GenAI assistant, was introduced to the experimental teams in September 2024. Training and awareness sessions were provided to teams to ensure they knew how to use the tool’s features in their daily work processes. Training was delivered within existing teams related to their specific product and services domains. The teams in the control group continued with business as usual, meaning they did not have access to the AI tool and relied on existing resources and traditional methods for the same tasks (manual search in databases, personal expertise, contacting colleagues by email, etc.).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P35",
+    "page": 11,
+    "text": "This control condition provides a baseline to compare against the AI-assisted performance of the experimental group. We carried out the data collection via online surveys administered at two points in time. Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables. By using identical measures at two points, we were able to track changes over time within individuals and teams. The three-month interval was chosen to allow the technology to materialize effects in work behaviors and routines (Hollenbeck and Jamieson 2015, Costopulos Cappi and Accorinti 2017).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P38",
+    "page": 12,
+    "text": "We collected answers from 318 individuals, but two respondents only had one answer each in the pre- or post-treatment survey. Therefore, the final sample size was 316 (all of whom provided both pre- and postintervention responses). The high response rate reduces concern about nonresponse bias and strengthens the validity of the results (Baruch and Holtom 2008). Variables For our measures of collaboration networks, we assessed social interactions related to work: “With whom did you work closely during the last 3 months to achieve your objectives? (please name any relevant colleague, first name + last or email address).”",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P39",
+    "page": 12,
+    "text": "For measuring the knowledge network, we asked: “To whom did you reach out during the last 3 months for expert advice regarding your core product / service? (please name any relevant colleague, first name + last or email address).” This involved employees identifying the relevant network actors for collaboration and knowledge networks, which included listing all relevant individuals involved in the respective networks (Tichy and Fombrun 1979, Wasserman 1994).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 69
+   },
+   {
+    "chunk": "P55",
+    "page": 17,
+    "text": "We measured employee output by asking participants to report, based on their current CRM records, the number of projects they had worked on during the past three months (“On how many customer projects did you work / have you actively supported during the last 3 months based on your current CRM reporting?”). The number of projects was self-reported and not centrally extracted and mapped onto participants to respect data protection policies. As an additional subjective measure of work-related outcomes, we also included a measure of participants’ satisfaction with their perceived knowledge access when requesting advice within their intra-organizational networks.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P59",
+    "page": 19,
+    "text": "19 systematic qualitative inference, participants’ accounts are broadly consistent with the observed results. Generalists emphasized that the grounded GenAI assistant reduced time spent on routine information retrieval and follow‑up tasks, allowing them to resolve simpler requests independently and to reallocate time toward coordinating more complex projects with colleagues (self-automation). Specialists, in contrast, highlighted that the tool enabled faster synthesis and higher‑quality preparation of outputs, which increased the frequency with which others sought their advice (knowledge catalyst). These accounts offer illustrative support for the selfautomation and knowledge‑catalyst mechanisms discussed above, while remaining indicative given the small interview sample.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 97
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pool",
+  "how": "pdf abstract not found",
+  "page": null,
+  "lines": null,
+  "text": "&amp;nbsp;While generative AI (GenAI) tools can boost individual productivity, their effects on intra-organizational networks for collaboration and knowledge sharing remain largely unknown. &lt;br&gt; &lt;br&gt; The authors theorize that adopting GenAI reshapes employees’ interaction patterns, because it can act as a self-automator (freeing up time for collaboration) and as a knowledge catalyst (increasing the value of individuals as sources of knowledge), thereby rewiring interactions. &lt;br&gt; &lt;br&gt; The authors further propose role-based differences in these effects across specialists (deep domain experts) and generalists (broad integrators). &lt;br&gt; &lt;br&gt; They test these ideas in a randomized field experiment with 316 employees at a European technology services firm, randomly assigning members of 42 teams to either use a GenAI assistant customized with organization-specific knowledge (treatment) or work as usual without it (control). &lt;br&gt; &lt;br&gt; After three months, employees with the GenAI tool became significantly more central in their collaboration and knowledge-sharing networks than the control group, reflecting an expanded set of connections and more frequent knowledge exchange. Specialists experienced greater increases in knowledge centrality than generalists, while generalists gained the most in terms of productivity, measured as number of projects executed during the time window. &lt;br&gt; &lt;br&gt; These findings provide novel causal evidence that GenAI adoption can rewire organizational social structures towards greater connectivity and confirms prior research that it can augment performance differentially.&amp;nbsp;"
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": null,
+   "text": "&amp;nbsp;While generative AI (GenAI) tools can boost individual productivity, their effects on intra-organizational networks for collaboration and knowledge sharing remain largely unknown. &lt;br&gt; &lt;br&gt; The authors theorize that adopting GenAI reshapes employees’ interaction patterns, because it can act as a self-automator (freeing up time for collaboration) and as a knowledge catalyst (increasing the value of individuals as sources of knowledge), thereby rewiring interactions. &lt;br&gt; &lt;br&gt; The authors further propose role-based differences in these effects across specialists (deep domain experts) and generalists (broad integrators). &lt;br&gt; &lt;br&gt; They test these ideas in a randomized field experiment with 316 employees at a European technology services firm, randomly assigning members of 42 teams to either use a GenAI assistant customized with organization-specific knowledge (treatment) or work as usual without it (control). &lt;br&gt; &lt;br&gt; After three months, employees with the GenAI tool became significantly more central in their collaboration and knowledge-sharing networks than the control group, reflecting an expanded set of connections and more frequent knowledge exchange.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I24",
+     "page": 4,
+     "text": "Relative to the control group, members of the treatment group exhibit an increase in the number of incoming and outgoing collaboration and knowledge-sharing ties: Gen AI adoption increases, rather than decreases the density of interactions in the organization."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "The provided text for A1 is a block of multiple sentences covering background, theory, methods, and results.",
+   "estimate_ids": [
+    "est_E4_text"
+   ],
+   "coverage": "partial",
+   "why": "The record contains an estimate showing a significant increase in collaboration network centrality for the full sample, but it lacks the corresponding estimates for knowledge-sharing networks.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A2",
+   "page": null,
+   "text": "Specialists experienced greater increases in knowledge centrality than generalists, while generalists gained the most in terms of productivity, measured as number of projects executed during the time window. &lt;br&gt; &lt;br&gt; These findings provide novel causal evidence that GenAI adoption can rewire organizational social structures towards greater connectivity and confirms prior research that it can augment performance differentially.&amp;nbsp;",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I26",
+     "page": 4,
+     "text": "Further, specialists gain more than generalists in terms of centrality in the knowledge sharing network, whereas generalists gain more than specialists in terms of projects completed during our observation window."
+    },
+    {
+     "id": "I27",
+     "page": 4,
+     "text": "Taken together, these findings provide causal evidence that GenAI tools do not merely alter individual productivity; they can rewire human-human interaction in ways that increase user’s overall density, and individual centrality in social networks, though they do so unevenly across roles."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "The provided text for A2 is a block of multiple sentences covering results and implications.",
+   "estimate_ids": [
+    "est_E10_text",
+    "est_E16_text",
+    "est_E25_text",
+    "est_E26_text"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A1",
+   "statement": "After three months, employees with the GenAI tool became significantly more central in their collaboration and knowledge-sharing networks than the control group, reflecting an expanded set of connections and more frequent knowledge exchange.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "3 months",
+   "intro_ids": [
+    "I24",
+    "I27"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D7",
+    "D22",
+    "D24",
+    "D36",
+    "D44",
+    "D94"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I24",
+     "page": 4,
+     "text": "Relative to the control group, members of the treatment group exhibit an increase in the number of incoming and outgoing collaboration and knowledge-sharing ties: Gen AI adoption increases, rather than decreases the density of interactions in the organization."
+    },
+    {
+     "id": "I27",
+     "page": 4,
+     "text": "Taken together, these findings provide causal evidence that GenAI tools do not merely alter individual productivity; they can rewire human-human interaction in ways that increase user’s overall density, and individual centrality in social networks, though they do so unevenly across roles."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 19,
+     "text": "First, confirming Hypothesis 1, we found that employees with access to the grounded GenAI assistant experienced substantial increases in their collaboration and knowledge-sharing network centrality relative to the control group."
+    },
+    {
+     "id": "D7",
+     "page": 20,
+     "text": "Generalists and specialists exhibited significant and nearly equal increases in overall degree centrality after adopting grounded GenAI, indicating that connectivity gains accrued broadly across roles."
+    },
+    {
+     "id": "D22",
+     "page": 21,
+     "text": "GenAI adoption simultaneously “rewires” the intra-firm network, making employees more connected in both work and knowledge relationships, and boosts productivity, with some differentiation across roles in output but not in overall networking gains."
+    },
+    {
+     "id": "D24",
+     "page": 21,
+     "text": "This provides causal evidence that GenAI tools do not merely alter individual productivity; they can reshape human-human interaction patterns in organizations and do so in ways that increase users’ centrality in social networks (both as knowledge sources and collaborators)."
+    },
+    {
+     "id": "D36",
+     "page": 23,
+     "text": "Users of the GenAI became more central in knowledge networks and increased their output, reflecting a scenario where automation of certain tasks (information search, initial drafting, and routine coordination) freed up capacity for more collaboration and production, a virtuous cycle of reinforcement between solo work and joint work."
+    },
+    {
+     "id": "D44",
+     "page": 23,
+     "text": "In network terms, users of the AI increased both their in-degree and out-degree centrality, which can confer advantages like access to diverse information, influence, and opportunities for"
+    },
+    {
+     "id": "D94",
+     "page": 28,
+     "text": "Through a randomized field experiment, we showed that grounded GenAI not only boosts individual productivity but also reconfigures the social networks within the firm, increasing connectivity and knowledge sharing among employees."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1,"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A2",
+   "statement": "Specialists experienced greater increases in knowledge centrality than generalists",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "Specialists vs generalists",
+   "intro_ids": [
+    "I26"
+   ],
+   "conclusion_ids": [
+    "D8",
+    "D9",
+    "D10",
+    "D23",
+    "D61",
+    "D96"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 4,
+     "text": "Further, specialists gain more than generalists in terms of centrality in the knowledge sharing network, whereas generalists gain more than specialists in terms of projects completed during our observation window."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D8",
+     "page": 20,
+     "text": "However, specialists did realize greater gains in being sought out for knowledge."
+    },
+    {
+     "id": "D9",
+     "page": 20,
+     "text": "This pattern of results (no differential effect in overall collaboration ties, but a strong differential effect in knowledge centrality) suggests that GenAI’s “knowledge catalyst” effect benefited specialists’ expertise to a greater extent, though both specialists and generalists expanded their networks (i.e. our evidence does not suggest a weaker “knowledge substitution” effect for specialists)."
+    },
+    {
+     "id": "D10",
+     "page": 20,
+     "text": "In our study, grounded GenAI’s networking benefits accrued to all users rather than being sharply differentiated by role, with the only notable role difference being the larger boost in knowledge centrality for specialists."
+    },
+    {
+     "id": "D23",
+     "page": 21,
+     "text": "In other words, the introduction of GenAI in our setting enhanced connectivity and knowledge flow among all employees, while allowing generalists to translate these benefits into greater performance improvements than specialists, and specialists into greater influence within the network as sources of knowledge than generalists."
+    },
+    {
+     "id": "D61",
+     "page": 25,
+     "text": "We found that both customer-facing staff (generalists) and technical experts (specialists) benefited in their network connectivity from the GenAI deployment, even though performance gains were larger for generalists, and influence gains (centrality in in-degree terms) were larger for specialists."
+    },
+    {
+     "id": "D96",
+     "page": 28,
+     "text": "GenAI can allow those in generalist roles to especially accelerate their performance, while allowing for those in specialized roles to increase their influence as sources of knowledge, illustrating how AI can have differential impacts on output even as it broadly enhances collaboration."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A2",
+   "statement": "while generalists gained the most in terms of productivity, measured as number of projects executed during the time window.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "Generalists vs specialists",
+   "intro_ids": [
+    "I26"
+   ],
+   "conclusion_ids": [
+    "D17",
+    "D23",
+    "D61",
+    "D65",
+    "D96"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 4,
+     "text": "Further, specialists gain more than generalists in terms of centrality in the knowledge sharing network, whereas generalists gain more than specialists in terms of projects completed during our observation window."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D17",
+     "page": 21,
+     "text": "21 In additional analysis, we also found that generalists using the GenAI assistant completed more projects over the study period than their control-group counterparts, and these gains were higher than those observed for specialists."
+    },
+    {
+     "id": "D23",
+     "page": 21,
+     "text": "In other words, the introduction of GenAI in our setting enhanced connectivity and knowledge flow among all employees, while allowing generalists to translate these benefits into greater performance improvements than specialists, and specialists into greater influence within the network as sources of knowledge than generalists."
+    },
+    {
+     "id": "D61",
+     "page": 25,
+     "text": "We found that both customer-facing staff (generalists) and technical experts (specialists) benefited in their network connectivity from the GenAI deployment, even though performance gains were larger for generalists, and influence gains (centrality in in-degree terms) were larger for specialists."
+    },
+    {
+     "id": "D65",
+     "page": 25,
+     "text": "However, the larger productivity gains observed for generalists suggest companies might realize especially high returns by focusing AI support on roles that integrate information across domains (e.g., project managers, coordinators, or product owners)."
+    },
+    {
+     "id": "D96",
+     "page": 28,
+     "text": "GenAI can allow those in generalist roles to especially accelerate their performance, while allowing for those in specialized roles to increase their influence as sources of knowledge, illustrating how AI can have differential impacts on output even as it broadly enhances collaboration."
+    }
+   ],
+   "numbers_in_restatements": [
+    "21"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D46",
+   "statement": "Notably, this structural change in networks was accompanied by higher self-reported productivity and satisfaction with knowledge access, suggesting a positive link between augmented social capital and individual work-related attitudes and behaviors.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I25"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I25",
+     "page": 4,
+     "text": "Productivity and satisfaction also rise in the treatment group."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 19,
+   "text": "Discussion Our field experiment provides causal evidence that integrating GenAI grounded in firmspecific knowledge into employees’ workflows can significantly reshape collaboration patterns and improve output."
+  },
+  {
+   "id": "D2",
+   "page": 19,
+   "text": "First, confirming Hypothesis 1, we found that employees with access to the grounded GenAI assistant experienced substantial increases in their collaboration and knowledge-sharing network centrality relative to the control group."
+  },
+  {
+   "id": "D3",
+   "page": 19,
+   "text": "This result supports the idea that AI augmentation encourages more frequent collaboration by reducing coordination effort and/or making collaboration more valuable thereby rewiring the organization’s social network for higher connectivity (Kilduff and Brass 2010)."
+  },
+  {
+   "id": "D4",
+   "page": 19,
+   "text": "This supports our expectations that at the current state of AI deployment, the self-automation and knowledge catalyst effects of GenAI adoption are likely to be stronger in aggregate than modularization and knowledge substitution effects."
+  },
+  {
+   "id": "D5",
+   "page": 19,
+   "text": "Second, Hypothesis 2a and 2b posited that generalists would gain less connectivity from GenAI adoption in collaboration and knowledge networks than specialists."
+  },
+  {
+   "id": "D6",
+   "page": 20,
+   "text": "20 only partial support for this hypothesis."
+  },
+  {
+   "id": "D7",
+   "page": 20,
+   "text": "Generalists and specialists exhibited significant and nearly equal increases in overall degree centrality after adopting grounded GenAI, indicating that connectivity gains accrued broadly across roles."
+  },
+  {
+   "id": "D8",
+   "page": 20,
+   "text": "However, specialists did realize greater gains in being sought out for knowledge."
+  },
+  {
+   "id": "D9",
+   "page": 20,
+   "text": "This pattern of results (no differential effect in overall collaboration ties, but a strong differential effect in knowledge centrality) suggests that GenAI’s “knowledge catalyst” effect benefited specialists’ expertise to a greater extent, though both specialists and generalists expanded their networks (i.e. our evidence does not suggest a weaker “knowledge substitution” effect for specialists)."
+  },
+  {
+   "id": "D10",
+   "page": 20,
+   "text": "In our study, grounded GenAI’s networking benefits accrued to all users rather than being sharply differentiated by role, with the only notable role difference being the larger boost in knowledge centrality for specialists."
+  },
+  {
+   "id": "D11",
+   "page": 20,
+   "text": "The interviews help contextualize these patterns and shed light on how employees translated grounded GenAI adoption into changes in work and interaction."
+  },
+  {
+   "id": "D12",
+   "page": 20,
+   "text": "Generalists described using the AI assistant to handle routine knowledge requests more autonomously, which reduced reliance on specialists for “easy” questions and freed capacity for managing a larger number of projects and coordinating across boundaries."
+  },
+  {
+   "id": "D13",
+   "page": 20,
+   "text": "As one generalist noted, “I can deliver some things straight away on my own now, and that gives me time to involve others when projects are more complex.”"
+  },
+  {
+   "id": "D14",
+   "page": 20,
+   "text": "Specialists, in turn, emphasized that faster retrieval and synthesis allowed them to invest more attention in each request, increasing the perceived quality of their contributions and their visibility as experts."
+  },
+  {
+   "id": "D15",
+   "page": 20,
+   "text": "As one specialist put it, “because the answers are better prepared, people come back more often to ask me for advice.”"
+  },
+  {
+   "id": "D16",
+   "page": 20,
+   "text": "Although these qualitative insights are based on a small and non‑representative interview sample, they are consistent with the quantitative evidence and help illustrate how grounded GenAI can simultaneously expand collaboration and amplify role‑specific advantages."
+  },
+  {
+   "id": "D17",
+   "page": 21,
+   "text": "21 In additional analysis, we also found that generalists using the GenAI assistant completed more projects over the study period than their control-group counterparts, and these gains were higher than those observed for specialists."
+  },
+  {
+   "id": "D18",
+   "page": 21,
+   "text": "This role-based divergence in output aligns with theoretical expectation that generalists, whose work inherently involves integrating diverse inputs and coordinating across boundaries, can leverage GenAI to achieve larger productivity gains (Raisch and Krakowski 2021)."
+  },
+  {
+   "id": "D19",
+   "page": 21,
+   "text": "These results resonate with recent research showing that AI tools tend to boost performance especially for those in roles or at skill levels where integrating knowledge from multiple sources is key (Hui et al. 2024, Jia et al. 2024)."
+  },
+  {
+   "id": "D20",
+   "page": 21,
+   "text": "Notably, specialists also saw a significant uptick in output with grounded GenAI (supporting a broad augmentation effect), but their gains were comparatively smaller."
+  },
+  {
+   "id": "D21",
+   "page": 21,
+   "text": "Taken together, these findings draw a nuanced picture."
+  },
+  {
+   "id": "D22",
+   "page": 21,
+   "text": "GenAI adoption simultaneously “rewires” the intra-firm network, making employees more connected in both work and knowledge relationships, and boosts productivity, with some differentiation across roles in output but not in overall networking gains."
+  },
+  {
+   "id": "D23",
+   "page": 21,
+   "text": "In other words, the introduction of GenAI in our setting enhanced connectivity and knowledge flow among all employees, while allowing generalists to translate these benefits into greater performance improvements than specialists, and specialists into greater influence within the network as sources of knowledge than generalists."
+  },
+  {
+   "id": "D24",
+   "page": 21,
+   "text": "This provides causal evidence that GenAI tools do not merely alter individual productivity; they can reshape human-human interaction patterns in organizations and do so in ways that increase users’ centrality in social networks (both as knowledge sources and collaborators)."
+  },
+  {
+   "id": "D25",
+   "page": 22,
+   "text": "22 Our study makes several contributions to management theory and the growing literature on human-AI collaboration."
+  },
+  {
+   "id": "D26",
+   "page": 22,
+   "text": "First, we advance the conversation beyond the individual level by demonstrating how AI tools can induce systemic, network-level changes inside organizations."
+  },
+  {
+   "id": "D27",
+   "page": 22,
+   "text": "Prior research on generative AI in workplaces has largely focused on individual productivity gains and task performance, such as how much faster or better a person can write code or content with AI support, often within the framework of the automation-augmentation debate (Noy and Zhang 2023, Boussioux et al. 2024, Hui et al. 2024)."
+  },
+  {
+   "id": "D28",
+   "page": 22,
+   "text": "These studies show that AI can augment human output under certain conditions but tend to treat co-workers and the structure of collaboration as static background (Kilduff and Brass 2010)."
+  },
+  {
+   "id": "D29",
+   "page": 22,
+   "text": "By contrast, our findings empirically validate the notion that AI’s impact extends into the social fabric of the organization."
+  },
+  {
+   "id": "D30",
+   "page": 22,
+   "text": "In line with calls for a more network-centric or system-level view of technology’s role in organizations (Zammuto et al. 2007, Anthony et al. 2023), we provide causal evidence that introducing a “digital colleague” (here, a grounded GenAI assistant) alters who talks to whom, how much, and with what outcomes."
+  },
+  {
+   "id": "D31",
+   "page": 22,
+   "text": "To our knowledge, this is among the first field experiments to show that an AI tool can reconfigure collaboration patterns in a measurable way, thereby bridging the gap between micro-level AI effects and macro-level organizational change (Bankins et al. 2024)."
+  },
+  {
+   "id": "D32",
+   "page": 22,
+   "text": "This extends classic notions from organization theory that new technologies can change the structure of work and interaction (Zammuto et al. 2007), bringing that idea into the era of GenAI by documenting actual shifts in network structure following AI adoption."
+  },
+  {
+   "id": "D33",
+   "page": 22,
+   "text": "Second, our results inform theory on the complementarity between human and AI capabilities, contributing to the automation-augmentation discourse (Jarrahi 2019, Raisch and Krakowski 2021)."
+  },
+  {
+   "id": "D34",
+   "page": 22,
+   "text": "We observed a predominantly augmentation-oriented effect in our context:"
+  },
+  {
+   "id": "D35",
+   "page": 23,
+   "text": "23 The AI did not replace human interaction or work; instead, it amplified them."
+  },
+  {
+   "id": "D36",
+   "page": 23,
+   "text": "Users of the GenAI became more central in knowledge networks and increased their output, reflecting a scenario where automation of certain tasks (information search, initial drafting, and routine coordination) freed up capacity for more collaboration and production, a virtuous cycle of reinforcement between solo work and joint work."
+  },
+  {
+   "id": "D37",
+   "page": 23,
+   "text": "This outcome provides empirical support for theoretical arguments that AI can simultaneously automate some components of a job while augmenting the role of humans in coordination and integrative tasks (Tang et al. 2022, Vaccaro et al. 2024)."
+  },
+  {
+   "id": "D38",
+   "page": 23,
+   "text": "In particular, our finding that generalists saw especially large performance boosts with AI is consistent with the idea of human-AI complementarity: When an enabling technology raises the returns on both individual and collaborative effort, those who rely on blending those efforts (generalists) stand to gain the most (Milgrom and Roberts 1990, Kretschmer and Puranam 2008)."
+  },
+  {
+   "id": "D39",
+   "page": 23,
+   "text": "Third, our work provides new insights into the knowledge-sharing and social capital implications of GenAI."
+  },
+  {
+   "id": "D40",
+   "page": 23,
+   "text": "By boosting network connectivity and the flow of information between employees, grounded GenAI appears to function as a knowledge catalyst in the organization."
+  },
+  {
+   "id": "D41",
+   "page": 23,
+   "text": "The AI system effectively reduces the cost of seeking and providing knowledge, thereby strengthening the organization’s internal knowledge circulation (Argote et al. 2022)."
+  },
+  {
+   "id": "D42",
+   "page": 23,
+   "text": "In our study, employees with the GenAI assistant had more colleagues turning to them for expertise and, in turn, they reached out to more colleagues compared to the control group."
+  },
+  {
+   "id": "D43",
+   "page": 23,
+   "text": "This can be interpreted through a knowledge brokerage lens: Those “augmented” by GenAI became more pivotal knowledge brokers in their networks (Waardenburg et al. 2022)."
+  },
+  {
+   "id": "D44",
+   "page": 23,
+   "text": "In network terms, users of the AI increased both their in-degree and out-degree centrality, which can confer advantages like access to diverse information, influence, and opportunities for"
+  },
+  {
+   "id": "D45",
+   "page": 24,
+   "text": "24 innovation (Freeman 2002)."
+  },
+  {
+   "id": "D46",
+   "page": 24,
+   "text": "Notably, this structural change in networks was accompanied by higher self-reported productivity and satisfaction with knowledge access, suggesting a positive link between augmented social capital and individual work-related attitudes and behaviors."
+  },
+  {
+   "id": "D47",
+   "page": 24,
+   "text": "The theoretical implication is that AI adoption can be a driver of organizational social dynamics, not just a technical aid for task efficiency."
+  },
+  {
+   "id": "D48",
+   "page": 24,
+   "text": "Our findings thus demonstrate that an AI tool can alter the distribution of social capital in an organization."
+  },
+  {
+   "id": "D49",
+   "page": 24,
+   "text": "We echo recent voices in the management literature (Anthony et al. 2023) in urging a more holistic “system” view of AI in organizations, where the unit of analysis is not only the task or the individual user, but the configuration of people and AI agents in a collective system of work."
+  },
+  {
+   "id": "D50",
+   "page": 24,
+   "text": "Our study provides concrete evidence for this view by showing how introducing AI can ripple through and affect collaborative structures and group-level outcomes, linking microinterventions to macro consequences."
+  },
+  {
+   "id": "D51",
+   "page": 24,
+   "text": "In summary, our research positions AI not just as an exogenous technological input, but as an endogenous factor in organizational design, one that influences collaboration networks, knowledge flows, and the balance of work across different human roles."
+  },
+  {
+   "id": "D52",
+   "page": 24,
+   "text": "This contributes to a deeper theoretical understanding of how augmentation plays out across various contexts and roles and underscores the importance of considering organizational networks when studying the impact of AI."
+  },
+  {
+   "id": "D53",
+   "page": 24,
+   "text": "Practical Implications For managers and organizations, these findings provide several actionable insights."
+  },
+  {
+   "id": "D54",
+   "page": 24,
+   "text": "Adopting a grounded GenAI system can be a powerful way to enhance internal collaboration and productivity, but it requires thoughtful implementation to fully capture the benefits."
+  },
+  {
+   "id": "D55",
+   "page": 24,
+   "text": "When employees are armed with an AI that can quickly fetch information, draft communications, or provide answers, they appear more (not less) inclined to reach out to"
+  },
+  {
+   "id": "D56",
+   "page": 25,
+   "text": "25 colleagues as well as share knowledge, fostering a more networked and knowledge-rich culture.."
+  },
+  {
+   "id": "D57",
+   "page": 25,
+   "text": "Managers should therefore view GenAI not just as an efficiency tool for individual tasks, but as a form of collaboration infrastructure that can reshape team dynamics and information flows (Tarafdar et al. 2019)."
+  },
+  {
+   "id": "D58",
+   "page": 25,
+   "text": "By lowering the effort required to seek help or expertise, the AI encouraged people to leverage their peers more often, a reminder that technology and human teamwork go hand in hand (Wilson and Daugherty 2018)."
+  },
+  {
+   "id": "D59",
+   "page": 25,
+   "text": "Leaders may need to train employees not only in using the AI’s features, but also in new collaboration practices that capitalize on the AI’s presence."
+  },
+  {
+   "id": "D60",
+   "page": 25,
+   "text": "Another implication relates to role management and ensuring equitable benefits of AI across different employee groups."
+  },
+  {
+   "id": "D61",
+   "page": 25,
+   "text": "We found that both customer-facing staff (generalists) and technical experts (specialists) benefited in their network connectivity from the GenAI deployment, even though performance gains were larger for generalists, and influence gains (centrality in in-degree terms) were larger for specialists."
+  },
+  {
+   "id": "D62",
+   "page": 25,
+   "text": "This suggests that organizations deploying AI tools must consider possible exacerbation of inequalities between roles."
+  },
+  {
+   "id": "D63",
+   "page": 25,
+   "text": "On the positive side, everyone can become more connected and visible in the network, as evidenced by the parallel increases in ties for both types of employees."
+  },
+  {
+   "id": "D64",
+   "page": 25,
+   "text": "From an inclusion perspective, this is encouraging, GenAI, at least in our case, did not only help an elite subset of employees but broadly enhanced connectivity."
+  },
+  {
+   "id": "D65",
+   "page": 25,
+   "text": "However, the larger productivity gains observed for generalists suggest companies might realize especially high returns by focusing AI support on roles that integrate information across domains (e.g., project managers, coordinators, or product owners)."
+  },
+  {
+   "id": "D66",
+   "page": 25,
+   "text": "The greater influence gains of specialists could alter the political dynamics of the organization."
+  },
+  {
+   "id": "D67",
+   "page": 25,
+   "text": "Further, increased connectivity is in general positive for knowledge flow, but it can potentially lead to information overload or"
+  },
+  {
+   "id": "D68",
+   "page": 26,
+   "text": "26 coordination fatigue if not well managed."
+  },
+  {
+   "id": "D69",
+   "page": 26,
+   "text": "In summary, grounded GenAI can be a tool for organizational transformation, improving how people connect and perform."
+  },
+  {
+   "id": "D70",
+   "page": 26,
+   "text": "Our empirical evidence of augmentation and network enrichment, as opposed to automation-led isolation, supports the view that AI can enhance human work (Puranam, 2024)."
+  },
+  {
+   "id": "D71",
+   "page": 26,
+   "text": "Limitations and Future Research Despite the strengths of our randomized field experiment, several limitations must be acknowledged, which also point to avenues for future research."
+  },
+  {
+   "id": "D72",
+   "page": 26,
+   "text": "First, our study was conducted in a single organization."
+  },
+  {
+   "id": "D73",
+   "page": 26,
+   "text": "While this allowed for a controlled examination of AI’s impact in one context, it does limit the generalizability of the findings."
+  },
+  {
+   "id": "D74",
+   "page": 26,
+   "text": "The company’s organizational culture, industry (tech services), and geographic region (Central Europe) may have influenced how grounded GenAI affected collaboration and performance."
+  },
+  {
+   "id": "D75",
+   "page": 26,
+   "text": "Future studies should examine similar interventions in different settings, across multiple industries, organizational cultures, and regions, to see if comparable network and productivity effects occur."
+  },
+  {
+   "id": "D76",
+   "page": 26,
+   "text": "Second, it would be valuable to explore longer-term dynamics."
+  },
+  {
+   "id": "D77",
+   "page": 26,
+   "text": "Our post-intervention window was three months, which captured the initial effects of GenAI adoption, but longer-term studies could reveal whether these network changes persist, are amplified, or even reverse over time as people and technology co-evolve."
+  },
+  {
+   "id": "D78",
+   "page": 26,
+   "text": "Third, our measures of collaboration and knowledge ties relied primarily on self-reported survey data."
+  },
+  {
+   "id": "D79",
+   "page": 26,
+   "text": "This approach is common in organizational network research (Tichy and Fombrun 1979, Wasserman and Faust 1994) and was appropriate given our need to capture perceived working and advice relationships."
+  },
+  {
+   "id": "D80",
+   "page": 26,
+   "text": "However, survey-based network data can be susceptible to recall bias or respondent perception errors."
+  },
+  {
+   "id": "D81",
+   "page": 26,
+   "text": "Participants might forget certain interactions or might over/under-report ties based on recent experiences or subjective impressions."
+  },
+  {
+   "id": "D82",
+   "page": 27,
+   "text": "27 degree measures are based on reports from others in the network, providing a more objective perspective on individuals’ prominence as collaborators or knowledge sources."
+  },
+  {
+   "id": "D83",
+   "page": 27,
+   "text": "Future research can strengthen this area by complementing surveys with digital trace data (e.g., communication metadata, email logs, and collaboration platform records) to map communication networks more objectively and at scale (Hollenbeck and Jamieson 2015, Polzer 2022, Cardon et al. 2023)."
+  },
+  {
+   "id": "D84",
+   "page": 27,
+   "text": "Such data could help triangulate the survey results and distinguish between informal emergent ties and formal work interactions."
+  },
+  {
+   "id": "D85",
+   "page": 27,
+   "text": "Moreover, incorporating qualitative data (e.g., interviews or focus groups) would enrich our understanding of how employees decide to use the GenAI assistant and how it influences their work habits."
+  },
+  {
+   "id": "D86",
+   "page": 27,
+   "text": "Hearing directly from participants about their experiences with the AI why they chose to consult it for certain tasks or how it affected their willingness to reach out to coworkers could provide insight into the mechanisms underlying the quantitative patterns we observed."
+  },
+  {
+   "id": "D87",
+   "page": 27,
+   "text": "Fourth, we acknowledge the challenges in interpreting the differences between generalist and specialist employees in our results, since these roles are not randomly assigned within the organization."
+  },
+  {
+   "id": "D88",
+   "page": 27,
+   "text": "Although the adoption of grounded GenAI was randomized at the team level, generalists and specialists differ systematically in their pre‑treatment levels on key outcome measures, including network position and output."
+  },
+  {
+   "id": "D89",
+   "page": 27,
+   "text": "As a consequence, differences in how outcomes change across roles cannot be interpreted as causal estimates of heterogeneous treatment effects."
+  },
+  {
+   "id": "D90",
+   "page": 27,
+   "text": "Rather, the role‑based results for Hypotheses 2a and 2b should be understood as correlational patterns, describing how the association between GenAI adoption and changes in network position and output varies across roles as they exist in the organization."
+  },
+  {
+   "id": "D91",
+   "page": 27,
+   "text": "Fifth, while we draw on a small set of follow‑up interviews to illustrate potential mechanisms, these qualitative"
+  },
+  {
+   "id": "D92",
+   "page": 28,
+   "text": "28 insights are limited in scope and should be interpreted as indicative rather than as systematic evidence."
+  },
+  {
+   "id": "D93",
+   "page": 28,
+   "text": "Conclusion This research demonstrates that introducing a GenAI assistant that is contextually grounded in organization specific information can fundamentally alter how employees collaborate and perform."
+  },
+  {
+   "id": "D94",
+   "page": 28,
+   "text": "Through a randomized field experiment, we showed that grounded GenAI not only boosts individual productivity but also reconfigures the social networks within the firm, increasing connectivity and knowledge sharing among employees."
+  },
+  {
+   "id": "D95",
+   "page": 28,
+   "text": "These findings shift the lens from viewing AI purely as a tool to increase efficiency to seeing it as an agent of organizational change, one that can amplify human capabilities and reshape the collaborative landscape."
+  },
+  {
+   "id": "D96",
+   "page": 28,
+   "text": "GenAI can allow those in generalist roles to especially accelerate their performance, while allowing for those in specialized roles to increase their influence as sources of knowledge, illustrating how AI can have differential impacts on output even as it broadly enhances collaboration."
+  }
+ ],
+ "uncovered_units": [
+  "U2"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "C1/D2",
+   "number": "1,",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "First, confirming Hypothesis 1, we found that employees with access to the grounded GenAI assistant experienced substantial increases in their collaboration and knowledge-sharing network centrality relative to the control group."
+  },
+  {
+   "claim_id": "C3/D17",
+   "number": "21",
+   "unit_id": "U3",
+   "from": "D17",
+   "statement": "21 In additional analysis, we also found that generalists using the GenAI assistant completed more projects over the study period than their control-group counterparts, and these gains were higher than those observed for specialists."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1/D2",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number designates a hypothesis identifier rather than a quantitative result derived from the printed estimates.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C3/D17",
+   "number": "21",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number serves as a footnote marker rather than a quantitative finding from the statistical analysis.",
+   "unit_id": "U3",
+   "claimed_value": 21.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_E4_text",
+    "est_E10_text",
+    "est_E12_text",
+    "est_E13_text",
+    "est_E14_text"
+   ],
+   "chain": null,
+   "note": ""
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "d1"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "C3"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E16_text",
+    "est_E25_text",
+    "est_E26_text"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}
