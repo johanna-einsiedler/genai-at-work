@@ -1,14 +1,14 @@
 {
  "record_id": "7045909b98fa",
  "title": "GenAI Adoption Increases the Density of Knowledge and Collaboration Networks: Evidence from a Field Experiment",
- "at": "2026-11-01 18:09",
+ "at": "2026-11-01 20:06",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 34505,
-  "output_tokens": 1832,
-  "thinking_tokens": 10225
+  "input_tokens": 34610,
+  "output_tokens": 1870,
+  "thinking_tokens": 10764
  },
- "cost": 0.213694,
+ "cost": 0.220828,
  "tasks": [
   {
    "quote": "The participants in the field experiment consisted of employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts who supported the generalists; and managers - supervisors of these employees.",
@@ -1458,23 +1458,20 @@
  ],
  "atomic_claims": [
   {
-   "id": "C1",
+   "id": "c1",
    "sentence_id": "A1",
-   "statement": "After three months, employees with the GenAI tool became significantly more central in their collaboration and knowledge-sharing networks than the control group, reflecting an expanded set of connections and more frequent knowledge exchange.",
+   "statement": "Centrality in collaboration and knowledge-sharing networks was significantly higher for employees using the GenAI tool compared to the control group.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "3 months",
+   "subgroup_or_horizon": null,
    "intro_ids": [
-    "I24",
-    "I27"
+    "I24"
    ],
    "conclusion_ids": [
     "D2",
-    "D7",
-    "D22",
     "D24",
-    "D36",
+    "D42",
     "D44",
     "D94"
    ],
@@ -1484,11 +1481,6 @@
      "id": "I24",
      "page": 4,
      "text": "Relative to the control group, members of the treatment group exhibit an increase in the number of incoming and outgoing collaboration and knowledge-sharing ties: Gen AI adoption increases, rather than decreases the density of interactions in the organization."
-    },
-    {
-     "id": "I27",
-     "page": 4,
-     "text": "Taken together, these findings provide causal evidence that GenAI tools do not merely alter individual productivity; they can rewire human-human interaction in ways that increase user’s overall density, and individual centrality in social networks, though they do so unevenly across roles."
     }
    ],
    "conclusion": [
@@ -1498,24 +1490,14 @@
      "text": "First, confirming Hypothesis 1, we found that employees with access to the grounded GenAI assistant experienced substantial increases in their collaboration and knowledge-sharing network centrality relative to the control group."
     },
     {
-     "id": "D7",
-     "page": 20,
-     "text": "Generalists and specialists exhibited significant and nearly equal increases in overall degree centrality after adopting grounded GenAI, indicating that connectivity gains accrued broadly across roles."
-    },
-    {
-     "id": "D22",
-     "page": 21,
-     "text": "GenAI adoption simultaneously “rewires” the intra-firm network, making employees more connected in both work and knowledge relationships, and boosts productivity, with some differentiation across roles in output but not in overall networking gains."
-    },
-    {
      "id": "D24",
      "page": 21,
      "text": "This provides causal evidence that GenAI tools do not merely alter individual productivity; they can reshape human-human interaction patterns in organizations and do so in ways that increase users’ centrality in social networks (both as knowledge sources and collaborators)."
     },
     {
-     "id": "D36",
+     "id": "D42",
      "page": 23,
-     "text": "Users of the GenAI became more central in knowledge networks and increased their output, reflecting a scenario where automation of certain tasks (information search, initial drafting, and routine coordination) freed up capacity for more collaboration and production, a virtuous cycle of reinforcement between solo work and joint work."
+     "text": "In our study, employees with the GenAI assistant had more colleagues turning to them for expertise and, in turn, they reached out to more colleagues compared to the control group."
     },
     {
      "id": "D44",
@@ -1533,13 +1515,13 @@
    ]
   },
   {
-   "id": "C2",
+   "id": "c2",
    "sentence_id": "A2",
-   "statement": "Specialists experienced greater increases in knowledge centrality than generalists",
+   "statement": "The increase in knowledge centrality was greater for specialists than for generalists when using the GenAI tool.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "Specialists vs generalists",
+   "subgroup_or_horizon": "specialists vs generalists",
    "intro_ids": [
     "I26"
    ],
@@ -1594,13 +1576,13 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "C3",
+   "id": "c3",
    "sentence_id": "A2",
-   "statement": "while generalists gained the most in terms of productivity, measured as number of projects executed during the time window.",
+   "statement": "Productivity, measured by the number of executed projects, showed greater gains for generalists compared to specialists when using the GenAI tool.",
    "unit_id": "U3",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "Generalists vs specialists",
+   "subgroup_or_horizon": "generalists vs specialists",
    "intro_ids": [
     "I26"
    ],
@@ -2161,14 +2143,14 @@
  ],
  "numeric_claims": [
   {
-   "claim_id": "C1/D2",
+   "claim_id": "c1/D2",
    "number": "1,",
    "unit_id": "U1",
    "from": "D2",
    "statement": "First, confirming Hypothesis 1, we found that employees with access to the grounded GenAI assistant experienced substantial increases in their collaboration and knowledge-sharing network centrality relative to the control group."
   },
   {
-   "claim_id": "C3/D17",
+   "claim_id": "c3/D17",
    "number": "21",
    "unit_id": "U3",
    "from": "D17",
@@ -2177,13 +2159,15 @@
  ],
  "chains": [
   {
-   "claim_id": "C1/D2",
+   "claim_id": "c1/D2",
    "number": "1",
-   "estimate_ids": [],
+   "estimate_ids": [
+    "est_E4_text"
+   ],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number designates a hypothesis identifier rather than a quantitative result derived from the printed estimates.",
+   "why": "The number 1 refers to the label of the hypothesis being confirmed, not a quantitative value derived from the estimates.",
    "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
@@ -2191,13 +2175,17 @@
    "cells": []
   },
   {
-   "claim_id": "C3/D17",
+   "claim_id": "c3/D17",
    "number": "21",
-   "estimate_ids": [],
+   "estimate_ids": [
+    "est_E16_text",
+    "est_E25_text",
+    "est_E26_text"
+   ],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number serves as a footnote marker rather than a quantitative finding from the statistical analysis.",
+   "why": "The number 21 is a footnote or paragraph marker and does not represent a quantitative finding from the estimates.",
    "unit_id": "U3",
    "claimed_value": 21.0,
    "verified": null,
@@ -2209,8 +2197,8 @@
   {
    "unit": "U1",
    "claims": [
-    "C1",
-    "C2"
+    "c1",
+    "c2"
    ],
    "numeric_claims": [],
    "branch": "several claims, none numeric → no numbers → results lead",
@@ -2238,7 +2226,7 @@
   {
    "unit": "U3",
    "claims": [
-    "C3"
+    "c3"
    ],
    "numeric_claims": [],
    "branch": "one claim, not numeric → no number about it anywhere → results lead",

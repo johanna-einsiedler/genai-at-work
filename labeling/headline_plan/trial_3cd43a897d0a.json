@@ -1,14 +1,14 @@
 {
  "record_id": "3cd43a897d0a",
  "title": "The Productivity Effects of Generative AI: Evidence from a Field Experiment with GitHub Copilot",
- "at": "2026-11-01 18:05",
+ "at": "2026-11-01 20:02",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 20942,
-  "output_tokens": 2901,
-  "thinking_tokens": 8499
+  "input_tokens": 21035,
+  "output_tokens": 2908,
+  "thinking_tokens": 11229
  },
- "cost": 0.178684,
+ "cost": 0.211714,
  "tasks": [
   {
    "quote": "The experiment at Microsoft started in the first week of September 2022, involving a sample size of 1,749 developers, of which 50.3% were randomly selected to be given access to Github Copilot.",
@@ -2183,7 +2183,7 @@
   {
    "id": "C1",
    "sentence_id": "A3",
-   "statement": "Our preliminary results provide suggestive evidence that these developers became more productive, completing 12.92% to 21.83% more pull requests per week at Microsoft (depending on specification).",
+   "statement": "Productivity on the Microsoft task, measured by pull requests per week, was higher with the AI by 12.92% to 21.83%.",
    "unit_id": "U1",
    "number": "12.92% to 21.83%",
    "direction": "better",
@@ -2211,7 +2211,7 @@
   {
    "id": "C2",
    "sentence_id": "A3",
-   "statement": "Our preliminary results provide suggestive evidence that these developers became more productive, completing 7.51% to 8.69% more pull requests per week at Accenture (depending on specification).",
+   "statement": "Productivity on the Accenture task, measured by pull requests per week, was higher with the AI by 7.51% to 8.69%.",
    "unit_id": "U3",
    "number": "7.51% to 8.69%",
    "direction": "better",
@@ -2239,23 +2239,17 @@
   {
    "id": "C3",
    "sentence_id": "A4",
-   "statement": "Due to low compliance in the Microsoft experiment, our estimates are not very precise and only reach statistical significance if we weight more heavily periods in which Copilot uptake differs across control and treatment.",
-   "unit_id": "U1",
+   "statement": "Adoption of the AI in the Microsoft experiment suffered from low compliance.",
+   "unit_id": "U2",
    "number": null,
-   "direction": "mixed",
+   "direction": "unclear",
    "subgroup_or_horizon": null,
    "intro_ids": [
-    "I16",
     "I17"
    ],
    "conclusion_ids": [],
    "source": "abstract",
    "intro": [
-    {
-     "id": "I16",
-     "page": 3,
-     "text": "However, both experiments were poorly powered."
-    },
     {
      "id": "I17",
      "page": 3,
@@ -2268,14 +2262,13 @@
   {
    "id": "C4",
    "sentence_id": "A4",
-   "statement": "Due to internal organizational changes at Accenture, our estimates are not very precise and only reach statistical significance if we weight more heavily periods in which Copilot uptake differs across control and treatment.",
-   "unit_id": "U3",
+   "statement": "The productivity improvements for the Microsoft task were not very precise and only reached statistical significance under certain weightings.",
+   "unit_id": "U1",
    "number": null,
    "direction": "mixed",
    "subgroup_or_horizon": null,
    "intro_ids": [
-    "I16",
-    "I18"
+    "I16"
    ],
    "conclusion_ids": [],
    "source": "abstract",
@@ -2284,11 +2277,29 @@
      "id": "I16",
      "page": 3,
      "text": "However, both experiments were poorly powered."
-    },
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A4",
+   "statement": "The productivity improvements for the Accenture task were not very precise and only reached statistical significance under certain weightings.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I16"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
     {
-     "id": "I18",
+     "id": "I16",
      "page": 3,
-     "text": "At Accenture, internal organizational changes required us to analyze only a (random) subset of the available experimental data."
+     "text": "However, both experiments were poorly powered."
     }
    ],
    "conclusion": [],
@@ -2297,7 +2308,6 @@
  ],
  "conclusion_sentences": [],
  "uncovered_units": [
-  "U2",
   "U4"
  ],
  "numeric_claims": [
@@ -2306,116 +2316,108 @@
    "number": "12.92% to 21.83%",
    "unit_id": "U1",
    "from": "abstract",
-   "statement": "Our preliminary results provide suggestive evidence that these developers became more productive, completing 12.92% to 21.83% more pull requests per week at Microsoft (depending on specification)."
+   "statement": "Productivity on the Microsoft task, measured by pull requests per week, was higher with the AI by 12.92% to 21.83%."
   },
   {
    "claim_id": "C2",
    "number": "7.51% to 8.69%",
    "unit_id": "U3",
    "from": "abstract",
-   "statement": "Our preliminary results provide suggestive evidence that these developers became more productive, completing 7.51% to 8.69% more pull requests per week at Accenture (depending on specification)."
+   "statement": "Productivity on the Accenture task, measured by pull requests per week, was higher with the AI by 7.51% to 8.69%."
   }
  ],
  "chains": [
   {
    "claim_id": "C1",
-   "number": "12.92%",
+   "number": "12.92% to 21.83%",
    "estimate_ids": [
-    "est_ms_pr_iv2"
+    "est_ms_pr_iv2",
+    "est_ms_pr_slate"
    ],
-   "printed_in": "est_ms_pr_iv2.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "The number 12.92 is printed directly in the text as the effect of Copilot on the number of pull requests at Microsoft under the IV2 specification.",
+   "printed_in": null,
+   "formula": "range from val1 to val2",
+   "inputs": [
+    {
+     "name": "val1",
+     "estimate_id": "est_ms_pr_iv2",
+     "field": "effect_value"
+    },
+    {
+     "name": "val2",
+     "estimate_id": "est_ms_pr_slate",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The claim reports the bounds of the effect on pull requests per week in the Microsoft experiment, taking the lower bound from the IV2 specification and the upper bound from the SLATE specification.",
    "unit_id": "U1",
    "claimed_value": 12.92,
-   "verified": true,
-   "computed": 12.92,
+   "verified": false,
+   "computed": null,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "val1",
      "estimate_id": "est_ms_pr_iv2",
      "field": "effect_value",
      "value": 12.92,
      "source": "Table 3, col IV2, row Total number of pull requests",
      "page": 11
-    }
-   ]
-  },
-  {
-   "claim_id": "C1",
-   "number": "21.83%",
-   "estimate_ids": [
-    "est_ms_pr_slate"
-   ],
-   "printed_in": "est_ms_pr_slate.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "The number 21.83 is printed directly in the text as the effect of Copilot on the number of pull requests at Microsoft under the SLATE specification.",
-   "unit_id": "U1",
-   "claimed_value": 21.83,
-   "verified": true,
-   "computed": 21.83,
-   "cells": [
+    },
     {
-     "name": "effect_value",
+     "name": "val2",
      "estimate_id": "est_ms_pr_slate",
      "field": "effect_value",
      "value": 21.83,
      "source": "Table 3, col SLATE, row Total number of pull requests",
      "page": 11
     }
-   ]
+   ],
+   "error": "invalid syntax (<unknown>, line 1)"
   },
   {
    "claim_id": "C2",
-   "number": "7.51%",
+   "number": "7.51% to 8.69%",
    "estimate_ids": [
-    "est_acc_pr_iv2"
+    "est_acc_pr_iv2",
+    "est_acc_pr_slate"
    ],
-   "printed_in": "est_acc_pr_iv2.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "The number 7.51 is printed directly in the text as the effect of Copilot on the number of pull requests at Accenture under the IV2 specification.",
+   "printed_in": null,
+   "formula": "range from val1 to val2",
+   "inputs": [
+    {
+     "name": "val1",
+     "estimate_id": "est_acc_pr_iv2",
+     "field": "effect_value"
+    },
+    {
+     "name": "val2",
+     "estimate_id": "est_acc_pr_slate",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The claim reports the bounds of the effect on pull requests per week in the Accenture experiment, bounding the range between the IV2 and SLATE estimates.",
    "unit_id": "U3",
    "claimed_value": 7.51,
-   "verified": true,
-   "computed": 7.51,
+   "verified": false,
+   "computed": null,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "val1",
      "estimate_id": "est_acc_pr_iv2",
      "field": "effect_value",
      "value": 7.51,
      "source": "Table 4, col IV2, row Total number of pull requests",
      "page": 12
-    }
-   ]
-  },
-  {
-   "claim_id": "C2",
-   "number": "8.69%",
-   "estimate_ids": [
-    "est_acc_pr_slate"
-   ],
-   "printed_in": "est_acc_pr_slate.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "The number 8.69 is printed directly in the text as the effect of Copilot on the number of pull requests at Accenture under the SLATE specification.",
-   "unit_id": "U3",
-   "claimed_value": 8.69,
-   "verified": true,
-   "computed": 8.69,
-   "cells": [
+    },
     {
-     "name": "effect_value",
+     "name": "val2",
      "estimate_id": "est_acc_pr_slate",
      "field": "effect_value",
      "value": 8.69,
      "source": "Table 4, col SLATE, row Total number of pull requests",
      "page": 12
     }
-   ]
+   ],
+   "error": "invalid syntax (<unknown>, line 1)"
   }
  ],
  "decisions": [
@@ -2423,39 +2425,43 @@
    "unit": "U1",
    "claims": [
     "C1",
-    "C3"
+    "C4"
    ],
    "numeric_claims": [
     "C1"
    ],
-   "branch": "several claims, one numeric → prefer it → printed",
+   "branch": "several claims, one numeric → prefer it → derived",
    "main": [
-    "est_ms_pr_iv2"
+    "est_ms_pr_iv2",
+    "est_ms_pr_slate"
    ],
    "chain": "C1",
    "note": ""
   },
   {
    "unit": "U2",
-   "claims": [],
+   "claims": [
+    "C3"
+   ],
    "numeric_claims": [],
-   "branch": "no claim in the abstract or the discussion → results lead",
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
    "main": [],
    "chain": null,
-   "note": "no headline claim anywhere; the specification the results section leads with"
+   "note": "the restatements carry no number about this unit"
   },
   {
    "unit": "U3",
    "claims": [
     "C2",
-    "C4"
+    "C5"
    ],
    "numeric_claims": [
     "C2"
    ],
-   "branch": "several claims, one numeric → prefer it → printed",
+   "branch": "several claims, one numeric → prefer it → derived",
    "main": [
-    "est_acc_pr_iv2"
+    "est_acc_pr_iv2",
+    "est_acc_pr_slate"
    ],
    "chain": "C2",
    "note": ""

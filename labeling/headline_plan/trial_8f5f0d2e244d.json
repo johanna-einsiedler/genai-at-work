@@ -1,14 +1,14 @@
 {
  "record_id": "8f5f0d2e244d",
  "title": "AI in Performance Management: AI as a Tool for Instant Assessments and Feedback in the Flow of Employee Transactions",
- "at": "2026-11-01 18:15",
+ "at": "2026-11-01 20:11",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 46654,
-  "output_tokens": 2447,
-  "thinking_tokens": 15300
+  "input_tokens": 46760,
+  "output_tokens": 2516,
+  "thinking_tokens": 12534
  },
- "cost": 0.306272,
+ "cost": 0.27412,
  "tasks": [
   {
    "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
@@ -1969,27 +1969,21 @@
  ],
  "atomic_claims": [
   {
-   "id": "A3_1",
+   "id": "c1",
    "sentence_id": "A3",
-   "statement": "The results showed a positive trend in the number of processed applications in the experimental group (481.03 over three months, compared to 292.28 in the control group) and the average time to process an application (applications were processed 4.25 min faster on average).",
+   "statement": "On the insurance sales management task, the time taken and number of requests processed were better with the AI chatbot, as the experimental group processed more applications (481.03 compared to 292.28 in the control group) and took less time per application (4.25 min faster on average).",
    "unit_id": "U1",
    "number": "481.03, 292.28, 4.25 min",
    "direction": "better",
-   "subgroup_or_horizon": "over three months",
+   "subgroup_or_horizon": "three months",
    "intro_ids": [],
    "conclusion_ids": [
-    "D35",
     "D62",
     "D63"
    ],
    "source": "abstract",
    "intro": [],
    "conclusion": [
-    {
-     "id": "D35",
-     "page": 14,
-     "text": "S. Fadi of analyzing the database of the studied organizations was also employed, which allowed managers to save significant time (reflected primarily in the reduced processing speed of client applications)."
-    },
     {
      "id": "D62",
      "page": 15,
@@ -2739,11 +2733,11 @@
  ],
  "numeric_claims": [
   {
-   "claim_id": "A3_1",
+   "claim_id": "c1",
    "number": "481.03, 292.28, 4.25 min",
    "unit_id": "U1",
    "from": "abstract",
-   "statement": "The results showed a positive trend in the number of processed applications in the experimental group (481.03 over three months, compared to 292.28 in the control group) and the average time to process an application (applications were processed 4.25 min faster on average)."
+   "statement": "On the insurance sales management task, the time taken and number of requests processed were better with the AI chatbot, as the experimental group processed more applications (481.03 compared to 292.28 in the control group) and took less time per application (4.25 min faster on average)."
   },
   {
    "claim_id": "d1",
@@ -2769,61 +2763,84 @@
  ],
  "chains": [
   {
-   "claim_id": "A3_1",
-   "number": "481.03, 292.28, 4.25 min",
+   "claim_id": "c1",
+   "number": "481.03",
    "estimate_ids": [
-    "est_t5_between_k1_main",
-    "est_t4_k4_main",
-    "est_t5_between_k4_main"
+    "est_t5_between_k1_main"
    ],
-   "printed_in": null,
-   "formula": "post_treat_k1, post_ref_k1, (pre_treat_k4 - post_treat_k4) / 60",
-   "inputs": [
-    {
-     "name": "post_treat_k1",
-     "estimate_id": "est_t5_between_k1_main",
-     "field": "mean_treat"
-    },
-    {
-     "name": "post_ref_k1",
-     "estimate_id": "est_t5_between_k1_main",
-     "field": "mean_ref"
-    },
-    {
-     "name": "pre_treat_k4",
-     "estimate_id": "est_t4_k4_main",
-     "field": "mean_treat"
-    },
-    {
-     "name": "post_treat_k4",
-     "estimate_id": "est_t5_between_k4_main",
-     "field": "mean_treat"
-    }
-   ],
-   "why": "481.03 and 292.28 are printed directly as the post-program mean processed applications for the experimental and control groups respectively; 4.25 minutes is derived from the experimental group's difference in average processing time (in seconds) before and after the program, converted to minutes.",
+   "printed_in": "est_t5_between_k1_main.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 481.03 is exactly the post-program mean number of processed requests for the experimental group.",
    "unit_id": "U1",
    "claimed_value": 481.03,
-   "verified": false,
-   "computed": null,
+   "verified": true,
+   "computed": 481.03,
    "cells": [
     {
-     "name": "post_treat_k1",
+     "name": "mean_treat",
      "estimate_id": "est_t5_between_k1_main",
      "field": "mean_treat",
      "value": 481.03,
      "source": "Table 5, row k1 Between groups",
      "page": 12
-    },
+    }
+   ]
+  },
+  {
+   "claim_id": "c1",
+   "number": "292.28",
+   "estimate_ids": [
+    "est_t5_between_k1_main"
+   ],
+   "printed_in": "est_t5_between_k1_main.mean_ref",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 292.28 is exactly the post-program mean number of processed requests for the control group.",
+   "unit_id": "U1",
+   "claimed_value": 292.28,
+   "verified": true,
+   "computed": 292.28,
+   "cells": [
     {
-     "name": "post_ref_k1",
+     "name": "mean_ref",
      "estimate_id": "est_t5_between_k1_main",
      "field": "mean_ref",
      "value": 292.28,
      "source": "Table 5, row k1 Between groups",
      "page": 12
+    }
+   ]
+  },
+  {
+   "claim_id": "c1",
+   "number": "4.25",
+   "estimate_ids": [
+    "est_t4_k4_main",
+    "est_t5_between_k4_main"
+   ],
+   "printed_in": null,
+   "formula": "(mean_treat_before - mean_treat_after) / 60",
+   "inputs": [
+    {
+     "name": "mean_treat_before",
+     "estimate_id": "est_t4_k4_main",
+     "field": "mean_treat"
     },
     {
-     "name": "pre_treat_k4",
+     "name": "mean_treat_after",
+     "estimate_id": "est_t5_between_k4_main",
+     "field": "mean_treat"
+    }
+   ],
+   "why": "The 4.25 minutes reduction is derived by taking the difference in the experimental group's average processing time (in seconds) before and after the program implementation, and dividing by 60 to convert it to minutes.",
+   "unit_id": "U1",
+   "claimed_value": 4.25,
+   "verified": true,
+   "computed": 4.248166666666666,
+   "cells": [
+    {
+     "name": "mean_treat_before",
      "estimate_id": "est_t4_k4_main",
      "field": "mean_treat",
      "value": 489.01,
@@ -2831,15 +2848,14 @@
      "page": 11
     },
     {
-     "name": "post_treat_k4",
+     "name": "mean_treat_after",
      "estimate_id": "est_t5_between_k4_main",
      "field": "mean_treat",
      "value": 234.12,
      "source": "Table 5, row k4 Between groups",
      "page": 12
     }
-   ],
-   "error": "Tuple(elts=[Name(id='post_treat_k1', ctx=Load()), Name(id='post_ref_k1', ctx=Load()), BinOp(left=BinOp(left=Name(id='pre"
+   ]
   },
   {
    "claim_id": "d1",
@@ -2921,18 +2937,16 @@
   {
    "unit": "U1",
    "claims": [
-    "A3_1"
+    "c1"
    ],
    "numeric_claims": [
-    "A3_1"
+    "c1"
    ],
-   "branch": "one claim, numeric → derived by formula",
+   "branch": "one claim, numeric → printed",
    "main": [
-    "est_t5_between_k1_main",
-    "est_t4_k4_main",
-    "est_t5_between_k4_main"
+    "est_t5_between_k1_main"
    ],
-   "chain": "A3_1",
+   "chain": "c1",
    "note": "",
    "aggregate": [
     "k4: Average duration of processing one insurance request (k4) — calculated by dividing total communication duration by the total number of processed requests"

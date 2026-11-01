@@ -1,14 +1,14 @@
 {
  "record_id": "1942be59817d",
  "title": "Generative AI Enhances Team Performance and Reduces Need for Traditional Teams",
- "at": "2026-11-01 17:50",
+ "at": "2026-11-01 19:53",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 48099,
-  "output_tokens": 2896,
-  "thinking_tokens": 11245
+  "input_tokens": 130057,
+  "output_tokens": 4031,
+  "thinking_tokens": 13323
  },
- "cost": 0.26589,
+ "cost": 0.468362,
  "tasks": [
   {
    "quote": "The experiment encompassed two tasks: a content generating tasks that required participants to create a series of in-depth articles on college students’ job hunting and career development, and a strategy development task that had participants develop of a digital transformation strategy for a traditional retail chain.",
@@ -4973,9 +4973,9 @@
  ],
  "atomic_claims": [
   {
-   "id": "C1",
+   "id": "c1",
    "sentence_id": "A3",
-   "statement": "Teams augmented with generative AI significantly outperformed those relying solely on human collaboration across various performance measures.",
+   "statement": "Output quality on the professional tasks was significantly higher for teams augmented with generative AI compared to human-only teams.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
@@ -5014,9 +5014,9 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "C2",
+   "id": "c2",
    "sentence_id": "A4",
-   "statement": "Teams with multiple AIs did not exhibit further performance gains over single-AI teams, indicating diminishing returns with increased AI integration.",
+   "statement": "Output quality on the professional tasks showed no further gains for multiple-AI teams compared to single-AI teams.",
    "unit_id": "U1",
    "number": null,
    "direction": "null_effect",
@@ -5025,7 +5025,8 @@
     "I36",
     "I37",
     "I101",
-    "I108"
+    "I108",
+    "I113"
    ],
    "conclusion_ids": [],
    "source": "abstract",
@@ -5049,19 +5050,35 @@
      "id": "I108",
      "page": 13,
      "text": "Contrary to initial expectations, the empirical results demonstrate that the introduction of multiple AIs into team settings does not significantly enhance task performance."
+    },
+    {
+     "id": "I113",
+     "page": 13,
+     "text": "The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness)."
     }
    ],
    "conclusion": [],
-   "numbers_in_restatements": []
+   "numbers_in_restatements": [
+    "-0.072",
+    "-0.184",
+    "-0.220",
+    "-0.303",
+    "0.025",
+    "0.076",
+    "0.169",
+    "0.262",
+    "0.323",
+    "4"
+   ]
   },
   {
-   "id": "C3",
+   "id": "c3",
    "sentence_id": "A5",
-   "statement": "Centralized AI usage by a few team members is more effective than distributed engagement.",
-   "unit_id": null,
+   "statement": "Output quality on the professional tasks was higher when AI usage was centralized among a few team members compared to when engagement was distributed.",
+   "unit_id": "U1",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": null,
+   "subgroup_or_horizon": "centralized AI usage",
    "intro_ids": [
     "I39",
     "I40"
@@ -5086,17 +5103,17 @@
    ]
   },
   {
-   "id": "C4",
+   "id": "c4",
    "sentence_id": "A6",
-   "statement": "Individual-AI pairs matched the performance of conventional teams in some contexts, suggesting a reduced need for traditional team structures.",
+   "statement": "Output quality for individual-AI pairs matched that of human-only teams when time investment was held constant.",
    "unit_id": "U1",
    "number": null,
    "direction": "null_effect",
-   "subgroup_or_horizon": "in some contexts",
+   "subgroup_or_horizon": "when time investment is held constant",
    "intro_ids": [
     "I47",
-    "I48",
     "I54",
+    "I160",
     "I166"
    ],
    "conclusion_ids": [],
@@ -5108,14 +5125,14 @@
      "text": "When individual-AI pairs dedicated similar amounts of time to tasks as teams, their performance matched that of human-only teams but still lagged behind AI-assisted teams."
     },
     {
-     "id": "I48",
-     "page": 7,
-     "text": "This suggests that while individual-AI pairs can reach the performance levels of traditional teams if they spend sufficient time on tasks, AI-assisted teams still hold an advantage."
-    },
-    {
      "id": "I54",
      "page": 8,
      "text": "Individual-AI pairs completed tasks in a shorter of amount of time and could match human-only team performance when spending a similar amount of time on the tasks, suggesting potential for reducing reliance on traditional teams."
+    },
+    {
+     "id": "I160",
+     "page": 18,
+     "text": "Consequently, we posed a new question: if individual-AI pairs were allotted the same amount of time on tasks as teams, could their performance match or even surpass that of the teams?"
     },
     {
      "id": "I166",
@@ -5127,9 +5144,9 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "C5",
+   "id": "c5",
    "sentence_id": "A7",
-   "statement": "Individual-AI pairs still fell short of the performance levels achieved by AI-assisted teams.",
+   "statement": "Output quality for individual-AI pairs was lower than the performance levels achieved by AI-assisted teams.",
    "unit_id": "U1",
    "number": null,
    "direction": "worse",
@@ -5174,19 +5191,352 @@
   "U3",
   "U4"
  ],
- "numeric_claims": [],
- "chains": [],
+ "numeric_claims": [
+  {
+   "claim_id": "c2/I113",
+   "number": "4",
+   "unit_id": "U1",
+   "from": "I113",
+   "statement": "The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness)."
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "-0.072",
+   "unit_id": "U1",
+   "from": "I113",
+   "statement": "The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness)."
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "-0.303",
+   "unit_id": "U1",
+   "from": "I113",
+   "statement": "The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness)."
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "0.169",
+   "unit_id": "U1",
+   "from": "I113",
+   "statement": "The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness)."
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "0.025",
+   "unit_id": "U1",
+   "from": "I113",
+   "statement": "The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness)."
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "-0.220",
+   "unit_id": "U1",
+   "from": "I113",
+   "statement": "The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness)."
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "0.262",
+   "unit_id": "U1",
+   "from": "I113",
+   "statement": "The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness)."
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "0.076",
+   "unit_id": "U1",
+   "from": "I113",
+   "statement": "The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness)."
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "-0.184",
+   "unit_id": "U1",
+   "from": "I113",
+   "statement": "The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness)."
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "0.323",
+   "unit_id": "U1",
+   "from": "I113",
+   "statement": "The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness)."
+  },
+  {
+   "claim_id": "c3/I39",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "I39",
+   "statement": "Analyzing human-AI interaction mechanisms, particularly in the multiple-AI condition, revealed that more centralized AI usage—where one or a few team members engaged more deeply with AI—yielded better team outcomes."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c2/I113",
+   "number": "4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 4 refers to a table number, not an estimate.",
+   "unit_id": "U1",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "-0.072",
+   "estimate_ids": [
+    "est_e10_3"
+   ],
+   "printed_in": "est_e10_3.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly in the estimate.",
+   "unit_id": "U1",
+   "claimed_value": 0.072,
+   "verified": true,
+   "computed": 0.072,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_e10_3",
+     "field": "effect_value",
+     "value": -0.072,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "-0.303",
+   "estimate_ids": [
+    "est_e10_3"
+   ],
+   "printed_in": "est_e10_3.ci_low",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly in the estimate.",
+   "unit_id": "U1",
+   "claimed_value": 0.303,
+   "verified": true,
+   "computed": 0.303,
+   "cells": [
+    {
+     "name": "ci_low",
+     "estimate_id": "est_e10_3",
+     "field": "ci_low",
+     "value": -0.303,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "0.169",
+   "estimate_ids": [
+    "est_e10_3"
+   ],
+   "printed_in": "est_e10_3.ci_high",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly in the estimate.",
+   "unit_id": "U1",
+   "claimed_value": 0.169,
+   "verified": true,
+   "computed": 0.169,
+   "cells": [
+    {
+     "name": "ci_high",
+     "estimate_id": "est_e10_3",
+     "field": "ci_high",
+     "value": 0.169,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "0.025",
+   "estimate_ids": [
+    "est_e11_3"
+   ],
+   "printed_in": "est_e11_3.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly in the estimate.",
+   "unit_id": "U1",
+   "claimed_value": 0.025,
+   "verified": true,
+   "computed": 0.025,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_e11_3",
+     "field": "effect_value",
+     "value": 0.025,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "-0.220",
+   "estimate_ids": [
+    "est_e11_3"
+   ],
+   "printed_in": "est_e11_3.ci_low",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly in the estimate.",
+   "unit_id": "U1",
+   "claimed_value": 0.22,
+   "verified": true,
+   "computed": 0.22,
+   "cells": [
+    {
+     "name": "ci_low",
+     "estimate_id": "est_e11_3",
+     "field": "ci_low",
+     "value": -0.22,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "0.262",
+   "estimate_ids": [
+    "est_e11_3"
+   ],
+   "printed_in": "est_e11_3.ci_high",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly in the estimate.",
+   "unit_id": "U1",
+   "claimed_value": 0.262,
+   "verified": true,
+   "computed": 0.262,
+   "cells": [
+    {
+     "name": "ci_high",
+     "estimate_id": "est_e11_3",
+     "field": "ci_high",
+     "value": 0.262,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "0.076",
+   "estimate_ids": [
+    "est_e12_3"
+   ],
+   "printed_in": "est_e12_3.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly in the estimate.",
+   "unit_id": "U1",
+   "claimed_value": 0.076,
+   "verified": true,
+   "computed": 0.076,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_e12_3",
+     "field": "effect_value",
+     "value": 0.076,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "-0.184",
+   "estimate_ids": [
+    "est_e12_3"
+   ],
+   "printed_in": "est_e12_3.ci_low",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly in the estimate.",
+   "unit_id": "U1",
+   "claimed_value": 0.184,
+   "verified": true,
+   "computed": 0.184,
+   "cells": [
+    {
+     "name": "ci_low",
+     "estimate_id": "est_e12_3",
+     "field": "ci_low",
+     "value": -0.184,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/I113",
+   "number": "0.323",
+   "estimate_ids": [
+    "est_e12_3"
+   ],
+   "printed_in": "est_e12_3.ci_high",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly in the estimate.",
+   "unit_id": "U1",
+   "claimed_value": 0.323,
+   "verified": true,
+   "computed": 0.323,
+   "cells": [
+    {
+     "name": "ci_high",
+     "estimate_id": "est_e12_3",
+     "field": "ci_high",
+     "value": 0.323,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "c3/I39",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number one is a count of team members, not an estimate.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
  "decisions": [
   {
    "unit": "U1",
    "claims": [
-    "C1",
-    "C2",
-    "C4",
-    "C5"
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5"
    ],
    "numeric_claims": [],
-   "branch": "several claims, none numeric → no numbers → results lead",
+   "branch": "several claims, none numeric → several numbers → results lead",
    "main": [
     "est_e1_1",
     "est_e2_1",
@@ -5223,7 +5573,7 @@
     "est_e36_1"
    ],
    "chain": null,
-   "note": ""
+   "note": "-0.072, -0.184, -0.220, -0.303, 0.025, 0.076, 0.169, 0.262, 0.323"
   },
   {
    "unit": "U2",

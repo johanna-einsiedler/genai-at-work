@@ -1,14 +1,14 @@
 {
  "record_id": "0e925a5517f8",
  "title": "AIDev: Studying AI Coding Agents on GitHub",
- "at": "2026-11-01 18:52",
+ "at": "2026-11-01 19:51",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 518455,
-  "output_tokens": 18695,
-  "thinking_tokens": 19770
+  "input_tokens": 356167,
+  "output_tokens": 13893,
+  "thinking_tokens": 16130
  },
- "cost": 1.49849,
+ "cost": 1.07261,
  "tasks": [
   {
    "quote": "To answer this question, we conduct a longitudinal study of 669 developers across 103 repositories using the AIDev dataset and complement within-subject analyses with a (DiD) design using 228 control developers from repositories without agent activity.",
@@ -3088,7 +3088,7 @@
   {
    "id": "c1",
    "sentence_id": "A6",
-   "statement": "We find one large agent-associated effect: a 76.8% increase in PR description length (r = 0.561)",
+   "statement": "Pull request description length on the software development task is higher with the AI agent, increasing by 76.8%.",
    "unit_id": "U1",
    "number": "76.8%",
    "direction": "better",
@@ -3098,9 +3098,9 @@
     "I21"
    ],
    "conclusion_ids": [
-    "D1",
     "D4",
     "D9",
+    "D15",
     "D42",
     "D44",
     "D47",
@@ -3121,11 +3121,6 @@
    ],
    "conclusion": [
     {
-     "id": "D1",
-     "page": 9,
-     "text": "5 Discussion Across coding, testing, and review activities, our findings reveal a clear asymmetry: agent adoption is associated with changes in productive development behaviors, whereas most apparent changes in review behavior are better explained by broader ecosystem trends than by agent adoption itself."
-    },
-    {
      "id": "D4",
      "page": 10,
      "text": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
@@ -3134,6 +3129,11 @@
      "id": "D9",
      "page": 10,
      "text": "Instead, the observed improvements in documentation and testing practices suggest active behavioral adaptation, where developers invest additional effort in communication and verification when collaborating with AI agents."
+    },
+    {
+     "id": "D15",
+     "page": 10,
+     "text": "Several mechanisms may explain the increases in documentation and testing effort."
     },
     {
      "id": "D42",
@@ -3174,14 +3174,13 @@
     "0.877",
     "1",
     "3",
-    "4",
-    "5"
+    "4"
    ]
   },
   {
    "id": "c2",
    "sentence_id": "A6",
-   "statement": "alongside consistent but smaller improvements in testing discipline across all three testing measures.",
+   "statement": "Testing discipline on the software development task improves consistently across three output quality testing measures with the AI agent.",
    "unit_id": "U2",
    "number": null,
    "direction": "better",
@@ -3191,9 +3190,11 @@
     "I21"
    ],
    "conclusion_ids": [
-    "D1",
     "D4",
+    "D5",
     "D9",
+    "D15",
+    "D29",
     "D42",
     "D47"
    ],
@@ -3212,19 +3213,29 @@
    ],
    "conclusion": [
     {
-     "id": "D1",
-     "page": 9,
-     "text": "5 Discussion Across coding, testing, and review activities, our findings reveal a clear asymmetry: agent adoption is associated with changes in productive development behaviors, whereas most apparent changes in review behavior are better explained by broader ecosystem trends than by agent adoption itself."
-    },
-    {
      "id": "D4",
      "page": 10,
      "text": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
     },
     {
+     "id": "D5",
+     "page": 10,
+     "text": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+    },
+    {
      "id": "D9",
      "page": 10,
      "text": "Instead, the observed improvements in documentation and testing practices suggest active behavioral adaptation, where developers invest additional effort in communication and verification when collaborating with AI agents."
+    },
+    {
+     "id": "D15",
+     "page": 10,
+     "text": "Several mechanisms may explain the increases in documentation and testing effort."
+    },
+    {
+     "id": "D29",
+     "page": 11,
+     "text": "More broadly, the consistency of the testing improvements across multiple operationalizations suggests that the observed pattern is unlikely to be explained by measurement artifacts alone."
     },
     {
      "id": "D42",
@@ -3240,29 +3251,39 @@
    "numbers_in_restatements": [
     "0",
     "0.004",
+    "0.006",
     "0.008",
+    "0.010",
     "0.011",
     "0.021",
     "0.022",
     "0.053",
+    "0.090",
     "0.121",
+    "0.137",
     "0.144",
     "0.154",
+    "0.192",
     "0.203",
+    "0.244",
+    "0.259",
+    "0.411",
     "0.561",
+    "0.649",
     "0.805",
+    "0.828",
     "0.836",
     "0.877",
     "1",
+    "2",
     "3",
-    "4",
-    "5"
+    "4"
    ]
   },
   {
    "id": "c3",
    "sentence_id": "A7",
-   "statement": "Coding effort remains stable.",
+   "statement": "Coding effort amounts on the software development task remain stable with the adoption of the AI agent.",
    "unit_id": "U1",
    "number": null,
    "direction": "null_effect",
@@ -3338,7 +3359,7 @@
   {
    "id": "c4",
    "sentence_id": "A8",
-   "statement": "Although review behavior changes noticeably – reviews become faster – these patterns are also observed in control repositories and therefore appear to reflect broader ecosystem trends rather than agent adoption.",
+   "statement": "Review turnaround time on the software development task becomes faster, but this reflects broader ecosystem trends rather than a direct effect of the AI agent.",
    "unit_id": "U1",
    "number": null,
    "direction": "null_effect",
@@ -3351,11 +3372,8 @@
     "D5",
     "D10",
     "D11",
-    "D12",
-    "D13",
     "D30",
-    "D37",
-    "D43",
+    "D33",
     "D49"
    ],
    "source": "abstract",
@@ -3388,29 +3406,14 @@
      "text": "However, these patterns are also present in repositories without agent adoption, suggesting that they reflect broader shifts in software development practice rather than direct effects of AI agents themselves."
     },
     {
-     "id": "D12",
-     "page": 10,
-     "text": "Our findings therefore do not support a classical automation complacency interpretation of code review behavior."
-    },
-    {
-     "id": "D13",
-     "page": 10,
-     "text": "Instead, they point toward a wider ecosystem shift in review practices, potentially driven by increasing development velocity, growing reliance on automated quality assurance tools, and evolving collaboration norms in modern software engineering."
-    },
-    {
      "id": "D30",
      "page": 11,
      "text": "In contrast, the review-related changes appear to reflect broader ecosystem evolution rather than agent-associated adaptation."
     },
     {
-     "id": "D37",
+     "id": "D33",
      "page": 11,
-     "text": "Several effects that appeared significant under within-subject analyses disappeared after comparison with control repositories, demonstrating that broader ecosystem changes can easily be misinterpreted as agent-associated behavioral effects when comparative controls are absent."
-    },
-    {
-     "id": "D43",
-     "page": 11,
-     "text": "In contrast, declining review thoroughness appears to be an ecosystem-wide challenge rather than a challenge uniquely associated with agent adoption, suggesting that improving review quality will require broader process interventions rather than restricting agent use."
+     "text": "Increasing development velocity, widespread adoption of CI/CD pipelines and automated quality tools, and shifting expectations around lightweight review processes may all contribute to faster and less detailed reviews across software projects generally."
     },
     {
      "id": "D49",
@@ -3440,7 +3443,7 @@
   {
    "id": "c5",
    "sentence_id": "A8",
-   "statement": "Although review behavior changes noticeably – reviews become less detailed, and more permissive – these patterns are also observed in control repositories and therefore appear to reflect broader ecosystem trends rather than agent adoption.",
+   "statement": "Review output quality on the software development task becomes less detailed and more permissive, but this change reflects broader trends rather than being caused by the AI agent.",
    "unit_id": "U2",
    "number": null,
    "direction": "null_effect",
@@ -3454,9 +3457,7 @@
     "D10",
     "D11",
     "D12",
-    "D13",
     "D30",
-    "D37",
     "D43",
     "D49"
    ],
@@ -3495,19 +3496,9 @@
      "text": "Our findings therefore do not support a classical automation complacency interpretation of code review behavior."
     },
     {
-     "id": "D13",
-     "page": 10,
-     "text": "Instead, they point toward a wider ecosystem shift in review practices, potentially driven by increasing development velocity, growing reliance on automated quality assurance tools, and evolving collaboration norms in modern software engineering."
-    },
-    {
      "id": "D30",
      "page": 11,
      "text": "In contrast, the review-related changes appear to reflect broader ecosystem evolution rather than agent-associated adaptation."
-    },
-    {
-     "id": "D37",
-     "page": 11,
-     "text": "Several effects that appeared significant under within-subject analyses disappeared after comparison with control repositories, demonstrating that broader ecosystem changes can easily be misinterpreted as agent-associated behavioral effects when comparative controls are absent."
     },
     {
      "id": "D43",
@@ -3542,30 +3533,34 @@
   {
    "id": "c6",
    "sentence_id": "A9",
-   "statement": "Overall, we find no evidence that developers reduce productive effort when working with AI agents.",
-   "unit_id": "U1",
+   "statement": "Overall productive effort across tasks shows no evidence of reduction when developers work with AI agents.",
+   "unit_id": null,
    "number": null,
    "direction": "null_effect",
    "subgroup_or_horizon": null,
    "intro_ids": [
-    "I21"
+    "I18"
    ],
    "conclusion_ids": [
+    "D1",
     "D8",
     "D41",
-    "D42",
-    "D48",
     "D51"
    ],
    "source": "abstract",
    "intro": [
     {
-     "id": "I21",
+     "id": "I18",
      "page": 2,
-     "text": "Empirically, they show that developers maintain coding effort while strengthening documentation and testing practices when working with AI agents."
+     "text": "Our findings reveal selective behavioral adaptation rather than broad behavioral degradation."
     }
    ],
    "conclusion": [
+    {
+     "id": "D1",
+     "page": 9,
+     "text": "5 Discussion Across coding, testing, and review activities, our findings reveal a clear asymmetry: agent adoption is associated with changes in productive development behaviors, whereas most apparent changes in review behavior are better explained by broader ecosystem trends than by agent adoption itself."
+    },
     {
      "id": "D8",
      "page": 10,
@@ -3577,30 +3572,19 @@
      "text": "We find no evidence that agent adoption reduces productive engineering effort."
     },
     {
-     "id": "D42",
-     "page": 11,
-     "text": "Instead, developers maintain coding effort while improving testing and documentation practices."
-    },
-    {
-     "id": "D48",
-     "page": 12,
-     "text": "67:12 Working with AI Agents and Developer Behavior while coding effort remains stable."
-    },
-    {
      "id": "D51",
      "page": 12,
      "text": "Developers do not appear to disengage from productive engineering activities when working with agents."
     }
    ],
    "numbers_in_restatements": [
-    "12",
-    "67"
+    "5"
    ]
   },
   {
    "id": "c7",
    "sentence_id": "A10",
-   "statement": "Instead, developers increase documentation",
+   "statement": "Documentation activity on the software development task is higher when developers work with AI agents.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
@@ -3610,8 +3594,6 @@
     "I21"
    ],
    "conclusion_ids": [
-    "D1",
-    "D4",
     "D9",
     "D42",
     "D44",
@@ -3632,16 +3614,6 @@
     }
    ],
    "conclusion": [
-    {
-     "id": "D1",
-     "page": 9,
-     "text": "5 Discussion Across coding, testing, and review activities, our findings reveal a clear asymmetry: agent adoption is associated with changes in productive development behaviors, whereas most apparent changes in review behavior are better explained by broader ecosystem trends than by agent adoption itself."
-    },
-    {
-     "id": "D4",
-     "page": 10,
-     "text": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-    },
     {
      "id": "D9",
      "page": 10,
@@ -3668,32 +3640,12 @@
      "text": "Instead, the strongest agent-associated effects involve increased communication and verification effort."
     }
    ],
-   "numbers_in_restatements": [
-    "0",
-    "0.004",
-    "0.008",
-    "0.011",
-    "0.021",
-    "0.022",
-    "0.053",
-    "0.121",
-    "0.144",
-    "0.154",
-    "0.203",
-    "0.561",
-    "0.805",
-    "0.836",
-    "0.877",
-    "1",
-    "3",
-    "4",
-    "5"
-   ]
+   "numbers_in_restatements": []
   },
   {
    "id": "c8",
    "sentence_id": "A10",
-   "statement": "and testing activity",
+   "statement": "Testing activity on the software development task increases with the adoption of AI agents.",
    "unit_id": "U2",
    "number": null,
    "direction": "better",
@@ -3703,8 +3655,6 @@
     "I21"
    ],
    "conclusion_ids": [
-    "D1",
-    "D4",
     "D9",
     "D42",
     "D47"
@@ -3724,16 +3674,6 @@
    ],
    "conclusion": [
     {
-     "id": "D1",
-     "page": 9,
-     "text": "5 Discussion Across coding, testing, and review activities, our findings reveal a clear asymmetry: agent adoption is associated with changes in productive development behaviors, whereas most apparent changes in review behavior are better explained by broader ecosystem trends than by agent adoption itself."
-    },
-    {
-     "id": "D4",
-     "page": 10,
-     "text": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-    },
-    {
      "id": "D9",
      "page": 10,
      "text": "Instead, the observed improvements in documentation and testing practices suggest active behavioral adaptation, where developers invest additional effort in communication and verification when collaborating with AI agents."
@@ -3749,32 +3689,12 @@
      "text": "Agent adoption is associated with stronger documentation and testing practices, ESEM 2026"
     }
    ],
-   "numbers_in_restatements": [
-    "0",
-    "0.004",
-    "0.008",
-    "0.011",
-    "0.021",
-    "0.022",
-    "0.053",
-    "0.121",
-    "0.144",
-    "0.154",
-    "0.203",
-    "0.561",
-    "0.805",
-    "0.836",
-    "0.877",
-    "1",
-    "3",
-    "4",
-    "5"
-   ]
+   "numbers_in_restatements": []
   },
   {
    "id": "c9",
    "sentence_id": "A10",
-   "statement": "while apparent declines in review thoroughness are better explained by wider changes in software development practice.",
+   "statement": "Apparent declines in review thoroughness on the software development task are not driven by the AI agent but are instead explained by wider software development changes.",
    "unit_id": "U2",
    "number": null,
    "direction": "null_effect",
@@ -3783,13 +3703,9 @@
     "I19"
    ],
    "conclusion_ids": [
-    "D1",
-    "D5",
     "D11",
     "D12",
-    "D13",
     "D30",
-    "D37",
     "D43",
     "D49"
    ],
@@ -3803,16 +3719,6 @@
    ],
    "conclusion": [
     {
-     "id": "D1",
-     "page": 9,
-     "text": "5 Discussion Across coding, testing, and review activities, our findings reveal a clear asymmetry: agent adoption is associated with changes in productive development behaviors, whereas most apparent changes in review behavior are better explained by broader ecosystem trends than by agent adoption itself."
-    },
-    {
-     "id": "D5",
-     "page": 10,
-     "text": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-    },
-    {
      "id": "D11",
      "page": 10,
      "text": "However, these patterns are also present in repositories without agent adoption, suggesting that they reflect broader shifts in software development practice rather than direct effects of AI agents themselves."
@@ -3823,19 +3729,9 @@
      "text": "Our findings therefore do not support a classical automation complacency interpretation of code review behavior."
     },
     {
-     "id": "D13",
-     "page": 10,
-     "text": "Instead, they point toward a wider ecosystem shift in review practices, potentially driven by increasing development velocity, growing reliance on automated quality assurance tools, and evolving collaboration norms in modern software engineering."
-    },
-    {
      "id": "D30",
      "page": 11,
      "text": "In contrast, the review-related changes appear to reflect broader ecosystem evolution rather than agent-associated adaptation."
-    },
-    {
-     "id": "D37",
-     "page": 11,
-     "text": "Several effects that appeared significant under within-subject analyses disappeared after comparison with control repositories, demonstrating that broader ecosystem changes can easily be misinterpreted as agent-associated behavioral effects when comparative controls are absent."
     },
     {
      "id": "D43",
@@ -3848,24 +3744,7 @@
      "text": "In contrast, changes in review behavior reflect broader ecosystem-wide trends rather than agent-associated effects."
     }
    ],
-   "numbers_in_restatements": [
-    "0.006",
-    "0.010",
-    "0.090",
-    "0.137",
-    "0.192",
-    "0.244",
-    "0.259",
-    "0.411",
-    "0.649",
-    "0.828",
-    "0.877",
-    "1",
-    "2",
-    "3",
-    "4",
-    "5"
-   ]
+   "numbers_in_restatements": []
   }
  ],
  "conclusion_sentences": [
@@ -4152,14 +4031,7 @@
    "number": "76.8%",
    "unit_id": "U1",
    "from": "abstract",
-   "statement": "We find one large agent-associated effect: a 76.8% increase in PR description length (r = 0.561)"
-  },
-  {
-   "claim_id": "c2/D1",
-   "number": "5",
-   "unit_id": "U2",
-   "from": "D1",
-   "statement": "5 Discussion Across coding, testing, and review activities, our findings reveal a clear asymmetry: agent adoption is associated with changes in productive development behaviors, whereas most apparent changes in review behavior are better explained by broader ecosystem trends than by agent adoption itself."
+   "statement": "Pull request description length on the software development task is higher with the AI agent, increasing by 76.8%."
   },
   {
    "claim_id": "c2/D4",
@@ -4342,6 +4214,153 @@
    "unit_id": "U2",
    "from": "D4",
    "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.010",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.137",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.006",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "3",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "4",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.244",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.649",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "1",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "4",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.192",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.090",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "2",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "4",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.259",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.828",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "1",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "4",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.411",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.877",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "1",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "4",
+   "unit_id": "U2",
+   "from": "D5",
+   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
   },
   {
    "claim_id": "c3/D4",
@@ -4842,552 +4861,6 @@
   },
   {
    "claim_id": "c5/D5",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c6/D48",
-   "number": "67",
-   "unit_id": "U1",
-   "from": "D48",
-   "statement": "67:12 Working with AI Agents and Developer Behavior while coding effort remains stable."
-  },
-  {
-   "claim_id": "c6/D48",
-   "number": "12",
-   "unit_id": "U1",
-   "from": "D48",
-   "statement": "67:12 Working with AI Agents and Developer Behavior while coding effort remains stable."
-  },
-  {
-   "claim_id": "c7/D1",
-   "number": "5",
-   "unit_id": "U1",
-   "from": "D1",
-   "statement": "5 Discussion Across coding, testing, and review activities, our findings reveal a clear asymmetry: agent adoption is associated with changes in productive development behaviors, whereas most apparent changes in review behavior are better explained by broader ecosystem trends than by agent adoption itself."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.805",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.011",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.053",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.004",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.154",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.877",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "1",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.022",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.121",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.836",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "1",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.561",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.021",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.203",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "3",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.008",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.144",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "unit_id": "U1",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D1",
-   "number": "5",
-   "unit_id": "U2",
-   "from": "D1",
-   "statement": "5 Discussion Across coding, testing, and review activities, our findings reveal a clear asymmetry: agent adoption is associated with changes in productive development behaviors, whereas most apparent changes in review behavior are better explained by broader ecosystem trends than by agent adoption itself."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.805",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.011",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.053",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.004",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.154",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.877",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "1",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.022",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.121",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.836",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "1",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.561",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.021",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.203",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "3",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.008",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.144",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D4",
-   "statement": "Conclusion RQ1 PR Size 0.805 0.011 0.053 0/4 No effect RQ1 Files Changed 0.004 0.154 0.877 1/4 Ecosystem trend RQ1 Commits/PR 0.022 0.121 0.836 1/4 Ecosystem trend RQ1 PR Description <.001 0.561 <.001 4/4 agent-associated (large) RQ2 Test File Ratio 0.021 0.203 <.001 3/4 agent-associated (small) RQ2 Co-change Rate 0.008 0.144 <.001 4/4 agent-associated (small) RQ2 Prod."
-  },
-  {
-   "claim_id": "c9/D1",
-   "number": "5",
-   "unit_id": "U2",
-   "from": "D1",
-   "statement": "5 Discussion Across coding, testing, and review activities, our findings reveal a clear asymmetry: agent adoption is associated with changes in productive development behaviors, whereas most apparent changes in review behavior are better explained by broader ecosystem trends than by agent adoption itself."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.010",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.137",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.006",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "3",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.244",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.649",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "1",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.192",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.090",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "2",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.259",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.828",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "1",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.411",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.877",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "1",
-   "unit_id": "U2",
-   "from": "D5",
-   "statement": "Co-change 0.010 0.137 0.006 3/4 agent-associated (small) RQ3 Inline Comments <.001 0.244 0.649 1/4 Ecosystem trend RQ3 Turnaround <.001 0.192 0.090 2/4 Ecosystem trend RQ3 Changes Req’d <.001 0.259 0.828 1/4 Ecosystem trend RQ3 Approval Rate <.001 0.411 0.877 1/4 Ecosystem trend Revisiting the complacency hypothesis."
-  },
-  {
-   "claim_id": "c9/D5",
    "number": "4",
    "unit_id": "U2",
    "from": "D5",
@@ -5415,7 +4888,7 @@
      "field": "mean_ref"
     }
    ],
-   "why": "This is the relative increase between the treatment and reference means for PR description length.",
+   "why": "The percentage increase is calculated as the difference between the mean description length in the post-adoption period and the pre-adoption period, relative to the pre-adoption period.",
    "unit_id": "U1",
    "claimed_value": 76.8,
    "verified": true,
@@ -5440,39 +4913,25 @@
    ]
   },
   {
-   "claim_id": "c2/D1",
-   "number": "5",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a section number, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 5.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
    "claim_id": "c2/D4",
    "number": "0.805",
    "estimate_ids": [
     "est_1_main"
    ],
-   "printed_in": "est_1_main.p_value",
+   "printed_in": "est_1_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on PR Size.",
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on PR Size.",
    "unit_id": "U2",
    "claimed_value": 0.805,
    "verified": true,
    "computed": 0.805,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_1_main",
-     "field": "p_value",
-     "value": 0.805,
+     "field": "p_reported",
+     "value": "0.805",
      "source": "Table 5, col r, row PR Size",
      "page": 10
     }
@@ -5484,20 +4943,20 @@
    "estimate_ids": [
     "est_1_main"
    ],
-   "printed_in": "est_1_main.effect_value",
+   "printed_in": "est_1_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on PR Size.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on PR Size.",
    "unit_id": "U2",
    "claimed_value": 0.011,
    "verified": true,
    "computed": 0.011,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_1_main",
-     "field": "effect_value",
-     "value": 0.011,
+     "field": "effect_reported",
+     "value": "0.011",
      "source": "Table 5, col r, row PR Size",
      "page": 10
     }
@@ -5509,20 +4968,20 @@
    "estimate_ids": [
     "est_2_main"
    ],
-   "printed_in": "est_2_main.p_value",
+   "printed_in": "est_2_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on PR Size.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on PR Size.",
    "unit_id": "U2",
    "claimed_value": 0.053,
    "verified": true,
    "computed": 0.053,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_2_main",
-     "field": "p_value",
-     "value": 0.053,
+     "field": "p_reported",
+     "value": "0.053",
      "source": "Table 2, col DiD, row PR Size",
      "page": 6
     }
@@ -5535,7 +4994,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 0.0,
    "verified": null,
@@ -5549,7 +5008,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 4.0,
    "verified": null,
@@ -5562,20 +5021,20 @@
    "estimate_ids": [
     "est_3_main"
    ],
-   "printed_in": "est_3_main.p_value",
+   "printed_in": "est_3_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Files Changed.",
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on Files Changed.",
    "unit_id": "U2",
    "claimed_value": 0.004,
    "verified": true,
    "computed": 0.004,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_3_main",
-     "field": "p_value",
-     "value": 0.004,
+     "field": "p_reported",
+     "value": "0.004",
      "source": "Table 5, col r, row Files Changed",
      "page": 10
     }
@@ -5587,20 +5046,20 @@
    "estimate_ids": [
     "est_3_main"
    ],
-   "printed_in": "est_3_main.effect_value",
+   "printed_in": "est_3_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Files Changed.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Files Changed.",
    "unit_id": "U2",
    "claimed_value": 0.154,
    "verified": true,
    "computed": 0.154,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_3_main",
-     "field": "effect_value",
-     "value": 0.154,
+     "field": "effect_reported",
+     "value": "0.154",
      "source": "Table 5, col r, row Files Changed",
      "page": 10
     }
@@ -5612,20 +5071,20 @@
    "estimate_ids": [
     "est_4_main"
    ],
-   "printed_in": "est_4_main.p_value",
+   "printed_in": "est_4_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Files Changed.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Files Changed.",
    "unit_id": "U2",
    "claimed_value": 0.877,
    "verified": true,
    "computed": 0.877,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_4_main",
-     "field": "p_value",
-     "value": 0.877,
+     "field": "p_reported",
+     "value": "0.877",
      "source": "Table 2, col DiD, row Files Changed",
      "page": 6
     }
@@ -5638,7 +5097,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 1.0,
    "verified": null,
@@ -5652,7 +5111,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 4.0,
    "verified": null,
@@ -5665,20 +5124,20 @@
    "estimate_ids": [
     "est_5_main"
    ],
-   "printed_in": "est_5_main.p_value",
+   "printed_in": "est_5_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Commits per PR.",
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on Commits per PR.",
    "unit_id": "U2",
    "claimed_value": 0.022,
    "verified": true,
    "computed": 0.022,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_5_main",
-     "field": "p_value",
-     "value": 0.022,
+     "field": "p_reported",
+     "value": "0.022",
      "source": "Table 5, col r, row Commits/PR",
      "page": 10
     }
@@ -5690,20 +5149,20 @@
    "estimate_ids": [
     "est_5_main"
    ],
-   "printed_in": "est_5_main.effect_value",
+   "printed_in": "est_5_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Commits per PR.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Commits per PR.",
    "unit_id": "U2",
    "claimed_value": 0.121,
    "verified": true,
    "computed": 0.121,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_5_main",
-     "field": "effect_value",
-     "value": 0.121,
+     "field": "effect_reported",
+     "value": "0.121",
      "source": "Table 5, col r, row Commits/PR",
      "page": 10
     }
@@ -5715,20 +5174,20 @@
    "estimate_ids": [
     "est_6_main"
    ],
-   "printed_in": "est_6_main.p_value",
+   "printed_in": "est_6_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Commits per PR.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Commits per PR.",
    "unit_id": "U2",
    "claimed_value": 0.836,
    "verified": true,
    "computed": 0.836,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_6_main",
-     "field": "p_value",
-     "value": 0.836,
+     "field": "p_reported",
+     "value": "0.836",
      "source": "Table 2, col DiD, row Commits/PR",
      "page": 6
     }
@@ -5741,7 +5200,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 1.0,
    "verified": null,
@@ -5755,7 +5214,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 4.0,
    "verified": null,
@@ -5768,20 +5227,20 @@
    "estimate_ids": [
     "est_7_main"
    ],
-   "printed_in": "est_7_main.effect_value",
+   "printed_in": "est_7_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on PR Description Length.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on PR Description Length.",
    "unit_id": "U2",
    "claimed_value": 0.561,
    "verified": true,
    "computed": 0.561,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_7_main",
-     "field": "effect_value",
-     "value": 0.561,
+     "field": "effect_reported",
+     "value": "0.561",
      "source": "Table 5, col r, row PR Description",
      "page": 10
     }
@@ -5794,7 +5253,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 4.0,
    "verified": null,
@@ -5807,20 +5266,20 @@
    "estimate_ids": [
     "est_10_main"
    ],
-   "printed_in": "est_10_main.p_value",
+   "printed_in": "est_10_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Test File Ratio.",
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on Test File Ratio.",
    "unit_id": "U2",
    "claimed_value": 0.021,
    "verified": true,
    "computed": 0.021,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_10_main",
-     "field": "p_value",
-     "value": 0.021,
+     "field": "p_reported",
+     "value": "0.021",
      "source": "Table 5, col r, row Test File Ratio",
      "page": 10
     }
@@ -5832,20 +5291,20 @@
    "estimate_ids": [
     "est_10_main"
    ],
-   "printed_in": "est_10_main.effect_value",
+   "printed_in": "est_10_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Test File Ratio.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Test File Ratio.",
    "unit_id": "U2",
    "claimed_value": 0.203,
    "verified": true,
    "computed": 0.203,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_10_main",
-     "field": "effect_value",
-     "value": 0.203,
+     "field": "effect_reported",
+     "value": "0.203",
      "source": "Table 5, col r, row Test File Ratio",
      "page": 10
     }
@@ -5858,23 +5317,9 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c2/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
    "verified": null,
    "computed": null,
    "cells": []
@@ -5885,20 +5330,20 @@
    "estimate_ids": [
     "est_12_main"
    ],
-   "printed_in": "est_12_main.p_value",
+   "printed_in": "est_12_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Co-change Rate.",
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on Co-change Rate.",
    "unit_id": "U2",
    "claimed_value": 0.008,
    "verified": true,
    "computed": 0.008,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_12_main",
-     "field": "p_value",
-     "value": 0.008,
+     "field": "p_reported",
+     "value": "0.008",
      "source": "Table 5, col r, row Co-change Rate",
      "page": 10
     }
@@ -5910,20 +5355,20 @@
    "estimate_ids": [
     "est_12_main"
    ],
-   "printed_in": "est_12_main.effect_value",
+   "printed_in": "est_12_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Co-change Rate.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Co-change Rate.",
    "unit_id": "U2",
    "claimed_value": 0.144,
    "verified": true,
    "computed": 0.144,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_12_main",
-     "field": "effect_value",
-     "value": 0.144,
+     "field": "effect_reported",
+     "value": "0.144",
      "source": "Table 5, col r, row Co-change Rate",
      "page": 10
     }
@@ -5936,7 +5381,422 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
+   "unit_id": "U2",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.010",
+   "estimate_ids": [
+    "est_14_main"
+   ],
+   "printed_in": "est_14_main.p_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on Production-Conditioned Co-change Rate.",
+   "unit_id": "U2",
+   "claimed_value": 0.01,
+   "verified": true,
+   "computed": 0.01,
+   "cells": [
+    {
+     "name": "p_reported",
+     "estimate_id": "est_14_main",
+     "field": "p_reported",
+     "value": "0.010",
+     "source": "Table 5, col r, row Prod. Co-change",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.137",
+   "estimate_ids": [
+    "est_14_main"
+   ],
+   "printed_in": "est_14_main.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Production-Conditioned Co-change Rate.",
+   "unit_id": "U2",
+   "claimed_value": 0.137,
+   "verified": true,
+   "computed": 0.137,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_14_main",
+     "field": "effect_reported",
+     "value": "0.137",
+     "source": "Table 5, col r, row Prod. Co-change",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.006",
+   "estimate_ids": [
+    "est_15_main"
+   ],
+   "printed_in": "est_15_main.p_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Production-Conditioned Co-change Rate.",
+   "unit_id": "U2",
+   "claimed_value": 0.006,
+   "verified": true,
+   "computed": 0.006,
+   "cells": [
+    {
+     "name": "p_reported",
+     "estimate_id": "est_15_main",
+     "field": "p_reported",
+     "value": "0.006",
+     "source": "Table 3, col DiD, row Prod. Co-change",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
+   "unit_id": "U2",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
+   "unit_id": "U2",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.244",
+   "estimate_ids": [
+    "est_16_main"
+   ],
+   "printed_in": "est_16_main.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Inline Review Comments.",
+   "unit_id": "U2",
+   "claimed_value": 0.244,
+   "verified": true,
+   "computed": 0.244,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_16_main",
+     "field": "effect_reported",
+     "value": "0.244",
+     "source": "Table 5, col r, row Inline Comments",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.649",
+   "estimate_ids": [
+    "est_17_main"
+   ],
+   "printed_in": "est_17_main.p_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Inline Review Comments.",
+   "unit_id": "U2",
+   "claimed_value": 0.649,
+   "verified": true,
+   "computed": 0.649,
+   "cells": [
+    {
+     "name": "p_reported",
+     "estimate_id": "est_17_main",
+     "field": "p_reported",
+     "value": "0.649",
+     "source": "Table 4, col DiD, row Inline Comments",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
+   "unit_id": "U2",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.192",
+   "estimate_ids": [
+    "est_18_main"
+   ],
+   "printed_in": "est_18_main.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Review Turnaround Time.",
+   "unit_id": "U2",
+   "claimed_value": 0.192,
+   "verified": true,
+   "computed": 0.192,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_18_main",
+     "field": "effect_reported",
+     "value": "0.192",
+     "source": "Table 5, col r, row Turnaround",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.090",
+   "estimate_ids": [
+    "est_19_main"
+   ],
+   "printed_in": "est_19_main.p_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Review Turnaround Time.",
+   "unit_id": "U2",
+   "claimed_value": 0.09,
+   "verified": true,
+   "computed": 0.09,
+   "cells": [
+    {
+     "name": "p_reported",
+     "estimate_id": "est_19_main",
+     "field": "p_reported",
+     "value": "0.090",
+     "source": "Table 4, col DiD, row Turnaround (h)",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
+   "unit_id": "U2",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.259",
+   "estimate_ids": [
+    "est_20_main"
+   ],
+   "printed_in": "est_20_main.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Changes Requested Ratio.",
+   "unit_id": "U2",
+   "claimed_value": 0.259,
+   "verified": true,
+   "computed": 0.259,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_20_main",
+     "field": "effect_reported",
+     "value": "0.259",
+     "source": "Table 5, col r, row Changes Req’d",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.828",
+   "estimate_ids": [
+    "est_21_main"
+   ],
+   "printed_in": "est_21_main.p_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Changes Requested Ratio.",
+   "unit_id": "U2",
+   "claimed_value": 0.828,
+   "verified": true,
+   "computed": 0.828,
+   "cells": [
+    {
+     "name": "p_reported",
+     "estimate_id": "est_21_main",
+     "field": "p_reported",
+     "value": "0.828",
+     "source": "Table 4, col DiD, row Changes Req’d",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
+   "unit_id": "U2",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.411",
+   "estimate_ids": [
+    "est_22_main"
+   ],
+   "printed_in": "est_22_main.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Approval Rate.",
+   "unit_id": "U2",
+   "claimed_value": 0.411,
+   "verified": true,
+   "computed": 0.411,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_22_main",
+     "field": "effect_reported",
+     "value": "0.411",
+     "source": "Table 5, col r, row Approval Rate",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "0.877",
+   "estimate_ids": [
+    "est_23_main"
+   ],
+   "printed_in": "est_23_main.p_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Approval Rate.",
+   "unit_id": "U2",
+   "claimed_value": 0.877,
+   "verified": true,
+   "computed": 0.877,
+   "cells": [
+    {
+     "name": "p_reported",
+     "estimate_id": "est_23_main",
+     "field": "p_reported",
+     "value": "0.877",
+     "source": "Table 4, col DiD, row Approval Rate",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 4.0,
    "verified": null,
@@ -5949,20 +5809,20 @@
    "estimate_ids": [
     "est_1_main"
    ],
-   "printed_in": "est_1_main.p_value",
+   "printed_in": "est_1_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on PR Size.",
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on PR Size.",
    "unit_id": "U1",
    "claimed_value": 0.805,
    "verified": true,
    "computed": 0.805,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_1_main",
-     "field": "p_value",
-     "value": 0.805,
+     "field": "p_reported",
+     "value": "0.805",
      "source": "Table 5, col r, row PR Size",
      "page": 10
     }
@@ -5974,20 +5834,20 @@
    "estimate_ids": [
     "est_1_main"
    ],
-   "printed_in": "est_1_main.effect_value",
+   "printed_in": "est_1_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on PR Size.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on PR Size.",
    "unit_id": "U1",
    "claimed_value": 0.011,
    "verified": true,
    "computed": 0.011,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_1_main",
-     "field": "effect_value",
-     "value": 0.011,
+     "field": "effect_reported",
+     "value": "0.011",
      "source": "Table 5, col r, row PR Size",
      "page": 10
     }
@@ -5999,20 +5859,20 @@
    "estimate_ids": [
     "est_2_main"
    ],
-   "printed_in": "est_2_main.p_value",
+   "printed_in": "est_2_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on PR Size.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on PR Size.",
    "unit_id": "U1",
    "claimed_value": 0.053,
    "verified": true,
    "computed": 0.053,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_2_main",
-     "field": "p_value",
-     "value": 0.053,
+     "field": "p_reported",
+     "value": "0.053",
      "source": "Table 2, col DiD, row PR Size",
      "page": 6
     }
@@ -6025,7 +5885,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 0.0,
    "verified": null,
@@ -6039,7 +5899,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 4.0,
    "verified": null,
@@ -6052,20 +5912,20 @@
    "estimate_ids": [
     "est_3_main"
    ],
-   "printed_in": "est_3_main.p_value",
+   "printed_in": "est_3_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Files Changed.",
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on Files Changed.",
    "unit_id": "U1",
    "claimed_value": 0.004,
    "verified": true,
    "computed": 0.004,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_3_main",
-     "field": "p_value",
-     "value": 0.004,
+     "field": "p_reported",
+     "value": "0.004",
      "source": "Table 5, col r, row Files Changed",
      "page": 10
     }
@@ -6077,20 +5937,20 @@
    "estimate_ids": [
     "est_3_main"
    ],
-   "printed_in": "est_3_main.effect_value",
+   "printed_in": "est_3_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Files Changed.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Files Changed.",
    "unit_id": "U1",
    "claimed_value": 0.154,
    "verified": true,
    "computed": 0.154,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_3_main",
-     "field": "effect_value",
-     "value": 0.154,
+     "field": "effect_reported",
+     "value": "0.154",
      "source": "Table 5, col r, row Files Changed",
      "page": 10
     }
@@ -6102,20 +5962,20 @@
    "estimate_ids": [
     "est_4_main"
    ],
-   "printed_in": "est_4_main.p_value",
+   "printed_in": "est_4_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Files Changed.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Files Changed.",
    "unit_id": "U1",
    "claimed_value": 0.877,
    "verified": true,
    "computed": 0.877,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_4_main",
-     "field": "p_value",
-     "value": 0.877,
+     "field": "p_reported",
+     "value": "0.877",
      "source": "Table 2, col DiD, row Files Changed",
      "page": 6
     }
@@ -6128,7 +5988,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
@@ -6142,7 +6002,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 4.0,
    "verified": null,
@@ -6155,20 +6015,20 @@
    "estimate_ids": [
     "est_5_main"
    ],
-   "printed_in": "est_5_main.p_value",
+   "printed_in": "est_5_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Commits per PR.",
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on Commits per PR.",
    "unit_id": "U1",
    "claimed_value": 0.022,
    "verified": true,
    "computed": 0.022,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_5_main",
-     "field": "p_value",
-     "value": 0.022,
+     "field": "p_reported",
+     "value": "0.022",
      "source": "Table 5, col r, row Commits/PR",
      "page": 10
     }
@@ -6180,20 +6040,20 @@
    "estimate_ids": [
     "est_5_main"
    ],
-   "printed_in": "est_5_main.effect_value",
+   "printed_in": "est_5_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Commits per PR.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Commits per PR.",
    "unit_id": "U1",
    "claimed_value": 0.121,
    "verified": true,
    "computed": 0.121,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_5_main",
-     "field": "effect_value",
-     "value": 0.121,
+     "field": "effect_reported",
+     "value": "0.121",
      "source": "Table 5, col r, row Commits/PR",
      "page": 10
     }
@@ -6205,20 +6065,20 @@
    "estimate_ids": [
     "est_6_main"
    ],
-   "printed_in": "est_6_main.p_value",
+   "printed_in": "est_6_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Commits per PR.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Commits per PR.",
    "unit_id": "U1",
    "claimed_value": 0.836,
    "verified": true,
    "computed": 0.836,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_6_main",
-     "field": "p_value",
-     "value": 0.836,
+     "field": "p_reported",
+     "value": "0.836",
      "source": "Table 2, col DiD, row Commits/PR",
      "page": 6
     }
@@ -6231,7 +6091,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
@@ -6245,7 +6105,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 4.0,
    "verified": null,
@@ -6258,20 +6118,20 @@
    "estimate_ids": [
     "est_7_main"
    ],
-   "printed_in": "est_7_main.effect_value",
+   "printed_in": "est_7_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on PR Description Length.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on PR Description Length.",
    "unit_id": "U1",
    "claimed_value": 0.561,
    "verified": true,
    "computed": 0.561,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_7_main",
-     "field": "effect_value",
-     "value": 0.561,
+     "field": "effect_reported",
+     "value": "0.561",
      "source": "Table 5, col r, row PR Description",
      "page": 10
     }
@@ -6284,7 +6144,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 4.0,
    "verified": null,
@@ -6297,20 +6157,20 @@
    "estimate_ids": [
     "est_10_main"
    ],
-   "printed_in": "est_10_main.p_value",
+   "printed_in": "est_10_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Test File Ratio.",
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on Test File Ratio.",
    "unit_id": "U1",
    "claimed_value": 0.021,
    "verified": true,
    "computed": 0.021,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_10_main",
-     "field": "p_value",
-     "value": 0.021,
+     "field": "p_reported",
+     "value": "0.021",
      "source": "Table 5, col r, row Test File Ratio",
      "page": 10
     }
@@ -6322,20 +6182,20 @@
    "estimate_ids": [
     "est_10_main"
    ],
-   "printed_in": "est_10_main.effect_value",
+   "printed_in": "est_10_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Test File Ratio.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Test File Ratio.",
    "unit_id": "U1",
    "claimed_value": 0.203,
    "verified": true,
    "computed": 0.203,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_10_main",
-     "field": "effect_value",
-     "value": 0.203,
+     "field": "effect_reported",
+     "value": "0.203",
      "source": "Table 5, col r, row Test File Ratio",
      "page": 10
     }
@@ -6348,23 +6208,9 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c3/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 4.0,
    "verified": null,
    "computed": null,
    "cells": []
@@ -6375,20 +6221,20 @@
    "estimate_ids": [
     "est_12_main"
    ],
-   "printed_in": "est_12_main.p_value",
+   "printed_in": "est_12_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Co-change Rate.",
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on Co-change Rate.",
    "unit_id": "U1",
    "claimed_value": 0.008,
    "verified": true,
    "computed": 0.008,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_12_main",
-     "field": "p_value",
-     "value": 0.008,
+     "field": "p_reported",
+     "value": "0.008",
      "source": "Table 5, col r, row Co-change Rate",
      "page": 10
     }
@@ -6400,20 +6246,20 @@
    "estimate_ids": [
     "est_12_main"
    ],
-   "printed_in": "est_12_main.effect_value",
+   "printed_in": "est_12_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Co-change Rate.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Co-change Rate.",
    "unit_id": "U1",
    "claimed_value": 0.144,
    "verified": true,
    "computed": 0.144,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_12_main",
-     "field": "effect_value",
-     "value": 0.144,
+     "field": "effect_reported",
+     "value": "0.144",
      "source": "Table 5, col r, row Co-change Rate",
      "page": 10
     }
@@ -6426,7 +6272,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 4.0,
    "verified": null,
@@ -6440,7 +6286,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a reference or line number, not a specific estimate value.",
+   "why": "This number represents a citation or reference page block format, not an estimate value from the study.",
    "unit_id": "U1",
    "claimed_value": 67.0,
    "verified": null,
@@ -6454,7 +6300,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a reference or line number, not a specific estimate value.",
+   "why": "This number represents a citation or reference format, not an estimate value from the study.",
    "unit_id": "U1",
    "claimed_value": 12.0,
    "verified": null,
@@ -6468,7 +6314,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a section heading number, not a specific estimate value.",
+   "why": "This is a section heading number, not an estimate value.",
    "unit_id": "U1",
    "claimed_value": 5.0,
    "verified": null,
@@ -6481,20 +6327,20 @@
    "estimate_ids": [
     "est_14_main"
    ],
-   "printed_in": "est_14_main.p_value",
+   "printed_in": "est_14_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Production-Conditioned Co-change Rate.",
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on Production-Conditioned Co-change Rate.",
    "unit_id": "U1",
    "claimed_value": 0.01,
    "verified": true,
    "computed": 0.01,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_14_main",
-     "field": "p_value",
-     "value": 0.01,
+     "field": "p_reported",
+     "value": "0.010",
      "source": "Table 5, col r, row Prod. Co-change",
      "page": 10
     }
@@ -6506,20 +6352,20 @@
    "estimate_ids": [
     "est_14_main"
    ],
-   "printed_in": "est_14_main.effect_value",
+   "printed_in": "est_14_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Production-Conditioned Co-change Rate.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Production-Conditioned Co-change Rate.",
    "unit_id": "U1",
    "claimed_value": 0.137,
    "verified": true,
    "computed": 0.137,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_14_main",
-     "field": "effect_value",
-     "value": 0.137,
+     "field": "effect_reported",
+     "value": "0.137",
      "source": "Table 5, col r, row Prod. Co-change",
      "page": 10
     }
@@ -6531,20 +6377,20 @@
    "estimate_ids": [
     "est_15_main"
    ],
-   "printed_in": "est_15_main.p_value",
+   "printed_in": "est_15_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Production-Conditioned Co-change Rate.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Production-Conditioned Co-change Rate.",
    "unit_id": "U1",
    "claimed_value": 0.006,
    "verified": true,
    "computed": 0.006,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_15_main",
-     "field": "p_value",
-     "value": 0.006,
+     "field": "p_reported",
+     "value": "0.006",
      "source": "Table 3, col DiD, row Prod. Co-change",
      "page": 7
     }
@@ -6557,7 +6403,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 3.0,
    "verified": null,
@@ -6571,7 +6417,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 4.0,
    "verified": null,
@@ -6584,20 +6430,20 @@
    "estimate_ids": [
     "est_16_main"
    ],
-   "printed_in": "est_16_main.effect_value",
+   "printed_in": "est_16_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Inline Review Comments.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Inline Review Comments.",
    "unit_id": "U1",
    "claimed_value": 0.244,
    "verified": true,
    "computed": 0.244,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_16_main",
-     "field": "effect_value",
-     "value": 0.244,
+     "field": "effect_reported",
+     "value": "0.244",
      "source": "Table 5, col r, row Inline Comments",
      "page": 10
     }
@@ -6609,20 +6455,20 @@
    "estimate_ids": [
     "est_17_main"
    ],
-   "printed_in": "est_17_main.p_value",
+   "printed_in": "est_17_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Inline Review Comments.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Inline Review Comments.",
    "unit_id": "U1",
    "claimed_value": 0.649,
    "verified": true,
    "computed": 0.649,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_17_main",
-     "field": "p_value",
-     "value": 0.649,
+     "field": "p_reported",
+     "value": "0.649",
      "source": "Table 4, col DiD, row Inline Comments",
      "page": 8
     }
@@ -6635,7 +6481,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
@@ -6649,7 +6495,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 4.0,
    "verified": null,
@@ -6662,20 +6508,20 @@
    "estimate_ids": [
     "est_18_main"
    ],
-   "printed_in": "est_18_main.effect_value",
+   "printed_in": "est_18_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Review Turnaround Time.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Review Turnaround Time.",
    "unit_id": "U1",
    "claimed_value": 0.192,
    "verified": true,
    "computed": 0.192,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_18_main",
-     "field": "effect_value",
-     "value": 0.192,
+     "field": "effect_reported",
+     "value": "0.192",
      "source": "Table 5, col r, row Turnaround",
      "page": 10
     }
@@ -6687,20 +6533,20 @@
    "estimate_ids": [
     "est_19_main"
    ],
-   "printed_in": "est_19_main.p_value",
+   "printed_in": "est_19_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Review Turnaround Time.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Review Turnaround Time.",
    "unit_id": "U1",
    "claimed_value": 0.09,
    "verified": true,
    "computed": 0.09,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_19_main",
-     "field": "p_value",
-     "value": 0.09,
+     "field": "p_reported",
+     "value": "0.090",
      "source": "Table 4, col DiD, row Turnaround (h)",
      "page": 8
     }
@@ -6713,7 +6559,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 2.0,
    "verified": null,
@@ -6727,7 +6573,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 4.0,
    "verified": null,
@@ -6740,20 +6586,20 @@
    "estimate_ids": [
     "est_20_main"
    ],
-   "printed_in": "est_20_main.effect_value",
+   "printed_in": "est_20_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Changes Requested Ratio.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Changes Requested Ratio.",
    "unit_id": "U1",
    "claimed_value": 0.259,
    "verified": true,
    "computed": 0.259,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_20_main",
-     "field": "effect_value",
-     "value": 0.259,
+     "field": "effect_reported",
+     "value": "0.259",
      "source": "Table 5, col r, row Changes Req’d",
      "page": 10
     }
@@ -6765,20 +6611,20 @@
    "estimate_ids": [
     "est_21_main"
    ],
-   "printed_in": "est_21_main.p_value",
+   "printed_in": "est_21_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Changes Requested Ratio.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Changes Requested Ratio.",
    "unit_id": "U1",
    "claimed_value": 0.828,
    "verified": true,
    "computed": 0.828,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_21_main",
-     "field": "p_value",
-     "value": 0.828,
+     "field": "p_reported",
+     "value": "0.828",
      "source": "Table 4, col DiD, row Changes Req’d",
      "page": 8
     }
@@ -6791,7 +6637,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
@@ -6805,7 +6651,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 4.0,
    "verified": null,
@@ -6818,20 +6664,20 @@
    "estimate_ids": [
     "est_22_main"
    ],
-   "printed_in": "est_22_main.effect_value",
+   "printed_in": "est_22_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Approval Rate.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Approval Rate.",
    "unit_id": "U1",
    "claimed_value": 0.411,
    "verified": true,
    "computed": 0.411,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_22_main",
-     "field": "effect_value",
-     "value": 0.411,
+     "field": "effect_reported",
+     "value": "0.411",
      "source": "Table 5, col r, row Approval Rate",
      "page": 10
     }
@@ -6843,20 +6689,20 @@
    "estimate_ids": [
     "est_23_main"
    ],
-   "printed_in": "est_23_main.p_value",
+   "printed_in": "est_23_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Approval Rate.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Approval Rate.",
    "unit_id": "U1",
    "claimed_value": 0.877,
    "verified": true,
    "computed": 0.877,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_23_main",
-     "field": "p_value",
-     "value": 0.877,
+     "field": "p_reported",
+     "value": "0.877",
      "source": "Table 4, col DiD, row Approval Rate",
      "page": 8
     }
@@ -6869,7 +6715,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
@@ -6883,7 +6729,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U1",
    "claimed_value": 4.0,
    "verified": null,
@@ -6897,7 +6743,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a section heading number, not a specific estimate value.",
+   "why": "This is a section heading number, not an estimate value.",
    "unit_id": "U2",
    "claimed_value": 5.0,
    "verified": null,
@@ -6910,20 +6756,20 @@
    "estimate_ids": [
     "est_14_main"
    ],
-   "printed_in": "est_14_main.p_value",
+   "printed_in": "est_14_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Production-Conditioned Co-change Rate.",
+   "why": "This number is printed directly as the reported p-value for the within-subject Wilcoxon signed-rank test on Production-Conditioned Co-change Rate.",
    "unit_id": "U2",
    "claimed_value": 0.01,
    "verified": true,
    "computed": 0.01,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_14_main",
-     "field": "p_value",
-     "value": 0.01,
+     "field": "p_reported",
+     "value": "0.010",
      "source": "Table 5, col r, row Prod. Co-change",
      "page": 10
     }
@@ -6935,20 +6781,20 @@
    "estimate_ids": [
     "est_14_main"
    ],
-   "printed_in": "est_14_main.effect_value",
+   "printed_in": "est_14_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Production-Conditioned Co-change Rate.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Production-Conditioned Co-change Rate.",
    "unit_id": "U2",
    "claimed_value": 0.137,
    "verified": true,
    "computed": 0.137,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_14_main",
-     "field": "effect_value",
-     "value": 0.137,
+     "field": "effect_reported",
+     "value": "0.137",
      "source": "Table 5, col r, row Prod. Co-change",
      "page": 10
     }
@@ -6960,20 +6806,20 @@
    "estimate_ids": [
     "est_15_main"
    ],
-   "printed_in": "est_15_main.p_value",
+   "printed_in": "est_15_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Production-Conditioned Co-change Rate.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Production-Conditioned Co-change Rate.",
    "unit_id": "U2",
    "claimed_value": 0.006,
    "verified": true,
    "computed": 0.006,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_15_main",
-     "field": "p_value",
-     "value": 0.006,
+     "field": "p_reported",
+     "value": "0.006",
      "source": "Table 3, col DiD, row Prod. Co-change",
      "page": 7
     }
@@ -6986,7 +6832,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 3.0,
    "verified": null,
@@ -7000,7 +6846,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 4.0,
    "verified": null,
@@ -7013,20 +6859,20 @@
    "estimate_ids": [
     "est_16_main"
    ],
-   "printed_in": "est_16_main.effect_value",
+   "printed_in": "est_16_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Inline Review Comments.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Inline Review Comments.",
    "unit_id": "U2",
    "claimed_value": 0.244,
    "verified": true,
    "computed": 0.244,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_16_main",
-     "field": "effect_value",
-     "value": 0.244,
+     "field": "effect_reported",
+     "value": "0.244",
      "source": "Table 5, col r, row Inline Comments",
      "page": 10
     }
@@ -7038,20 +6884,20 @@
    "estimate_ids": [
     "est_17_main"
    ],
-   "printed_in": "est_17_main.p_value",
+   "printed_in": "est_17_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Inline Review Comments.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Inline Review Comments.",
    "unit_id": "U2",
    "claimed_value": 0.649,
    "verified": true,
    "computed": 0.649,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_17_main",
-     "field": "p_value",
-     "value": 0.649,
+     "field": "p_reported",
+     "value": "0.649",
      "source": "Table 4, col DiD, row Inline Comments",
      "page": 8
     }
@@ -7064,7 +6910,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 1.0,
    "verified": null,
@@ -7078,7 +6924,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 4.0,
    "verified": null,
@@ -7091,20 +6937,20 @@
    "estimate_ids": [
     "est_18_main"
    ],
-   "printed_in": "est_18_main.effect_value",
+   "printed_in": "est_18_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Review Turnaround Time.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Review Turnaround Time.",
    "unit_id": "U2",
    "claimed_value": 0.192,
    "verified": true,
    "computed": 0.192,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_18_main",
-     "field": "effect_value",
-     "value": 0.192,
+     "field": "effect_reported",
+     "value": "0.192",
      "source": "Table 5, col r, row Turnaround",
      "page": 10
     }
@@ -7116,20 +6962,20 @@
    "estimate_ids": [
     "est_19_main"
    ],
-   "printed_in": "est_19_main.p_value",
+   "printed_in": "est_19_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Review Turnaround Time.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Review Turnaround Time.",
    "unit_id": "U2",
    "claimed_value": 0.09,
    "verified": true,
    "computed": 0.09,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_19_main",
-     "field": "p_value",
-     "value": 0.09,
+     "field": "p_reported",
+     "value": "0.090",
      "source": "Table 4, col DiD, row Turnaround (h)",
      "page": 8
     }
@@ -7142,7 +6988,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 2.0,
    "verified": null,
@@ -7156,7 +7002,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 4.0,
    "verified": null,
@@ -7169,20 +7015,20 @@
    "estimate_ids": [
     "est_20_main"
    ],
-   "printed_in": "est_20_main.effect_value",
+   "printed_in": "est_20_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Changes Requested Ratio.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Changes Requested Ratio.",
    "unit_id": "U2",
    "claimed_value": 0.259,
    "verified": true,
    "computed": 0.259,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_20_main",
-     "field": "effect_value",
-     "value": 0.259,
+     "field": "effect_reported",
+     "value": "0.259",
      "source": "Table 5, col r, row Changes Req’d",
      "page": 10
     }
@@ -7194,20 +7040,20 @@
    "estimate_ids": [
     "est_21_main"
    ],
-   "printed_in": "est_21_main.p_value",
+   "printed_in": "est_21_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Changes Requested Ratio.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Changes Requested Ratio.",
    "unit_id": "U2",
    "claimed_value": 0.828,
    "verified": true,
    "computed": 0.828,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_21_main",
-     "field": "p_value",
-     "value": 0.828,
+     "field": "p_reported",
+     "value": "0.828",
      "source": "Table 4, col DiD, row Changes Req’d",
      "page": 8
     }
@@ -7220,7 +7066,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 1.0,
    "verified": null,
@@ -7234,7 +7080,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 4.0,
    "verified": null,
@@ -7247,20 +7093,20 @@
    "estimate_ids": [
     "est_22_main"
    ],
-   "printed_in": "est_22_main.effect_value",
+   "printed_in": "est_22_main.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Approval Rate.",
+   "why": "This number is printed directly as the reported effect value for the within-subject Wilcoxon signed-rank test on Approval Rate.",
    "unit_id": "U2",
    "claimed_value": 0.411,
    "verified": true,
    "computed": 0.411,
    "cells": [
     {
-     "name": "effect_value",
+     "name": "effect_reported",
      "estimate_id": "est_22_main",
-     "field": "effect_value",
-     "value": 0.411,
+     "field": "effect_reported",
+     "value": "0.411",
      "source": "Table 5, col r, row Approval Rate",
      "page": 10
     }
@@ -7272,20 +7118,20 @@
    "estimate_ids": [
     "est_23_main"
    ],
-   "printed_in": "est_23_main.p_value",
+   "printed_in": "est_23_main.p_reported",
    "formula": null,
    "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Approval Rate.",
+   "why": "This number is printed directly as the reported p-value for the Difference-in-Differences test on Approval Rate.",
    "unit_id": "U2",
    "claimed_value": 0.877,
    "verified": true,
    "computed": 0.877,
    "cells": [
     {
-     "name": "p_value",
+     "name": "p_reported",
      "estimate_id": "est_23_main",
-     "field": "p_value",
-     "value": 0.877,
+     "field": "p_reported",
+     "value": "0.877",
      "source": "Table 4, col DiD, row Approval Rate",
      "page": 8
     }
@@ -7298,7 +7144,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
+   "why": "This is a count of tests showing a significant effect out of the total, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 1.0,
    "verified": null,
@@ -7312,1472 +7158,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c6/D48",
-   "number": "67",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a reference or line number, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 67.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c6/D48",
-   "number": "12",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a reference or line number, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 12.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c7/D1",
-   "number": "5",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a section heading number, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 5.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.805",
-   "estimate_ids": [
-    "est_1_main"
-   ],
-   "printed_in": "est_1_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on PR Size.",
-   "unit_id": "U1",
-   "claimed_value": 0.805,
-   "verified": true,
-   "computed": 0.805,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_1_main",
-     "field": "p_value",
-     "value": 0.805,
-     "source": "Table 5, col r, row PR Size",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.011",
-   "estimate_ids": [
-    "est_1_main"
-   ],
-   "printed_in": "est_1_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on PR Size.",
-   "unit_id": "U1",
-   "claimed_value": 0.011,
-   "verified": true,
-   "computed": 0.011,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_1_main",
-     "field": "effect_value",
-     "value": 0.011,
-     "source": "Table 5, col r, row PR Size",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.053",
-   "estimate_ids": [
-    "est_2_main"
-   ],
-   "printed_in": "est_2_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on PR Size.",
-   "unit_id": "U1",
-   "claimed_value": 0.053,
-   "verified": true,
-   "computed": 0.053,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_2_main",
-     "field": "p_value",
-     "value": 0.053,
-     "source": "Table 2, col DiD, row PR Size",
-     "page": 6
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 0.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.004",
-   "estimate_ids": [
-    "est_3_main"
-   ],
-   "printed_in": "est_3_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Files Changed.",
-   "unit_id": "U1",
-   "claimed_value": 0.004,
-   "verified": true,
-   "computed": 0.004,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_3_main",
-     "field": "p_value",
-     "value": 0.004,
-     "source": "Table 5, col r, row Files Changed",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.154",
-   "estimate_ids": [
-    "est_3_main"
-   ],
-   "printed_in": "est_3_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Files Changed.",
-   "unit_id": "U1",
-   "claimed_value": 0.154,
-   "verified": true,
-   "computed": 0.154,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_3_main",
-     "field": "effect_value",
-     "value": 0.154,
-     "source": "Table 5, col r, row Files Changed",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.877",
-   "estimate_ids": [
-    "est_4_main"
-   ],
-   "printed_in": "est_4_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Files Changed.",
-   "unit_id": "U1",
-   "claimed_value": 0.877,
-   "verified": true,
-   "computed": 0.877,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_4_main",
-     "field": "p_value",
-     "value": 0.877,
-     "source": "Table 2, col DiD, row Files Changed",
-     "page": 6
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "1",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 1.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.022",
-   "estimate_ids": [
-    "est_5_main"
-   ],
-   "printed_in": "est_5_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Commits per PR.",
-   "unit_id": "U1",
-   "claimed_value": 0.022,
-   "verified": true,
-   "computed": 0.022,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_5_main",
-     "field": "p_value",
-     "value": 0.022,
-     "source": "Table 5, col r, row Commits/PR",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.121",
-   "estimate_ids": [
-    "est_5_main"
-   ],
-   "printed_in": "est_5_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Commits per PR.",
-   "unit_id": "U1",
-   "claimed_value": 0.121,
-   "verified": true,
-   "computed": 0.121,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_5_main",
-     "field": "effect_value",
-     "value": 0.121,
-     "source": "Table 5, col r, row Commits/PR",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.836",
-   "estimate_ids": [
-    "est_6_main"
-   ],
-   "printed_in": "est_6_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Commits per PR.",
-   "unit_id": "U1",
-   "claimed_value": 0.836,
-   "verified": true,
-   "computed": 0.836,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_6_main",
-     "field": "p_value",
-     "value": 0.836,
-     "source": "Table 2, col DiD, row Commits/PR",
-     "page": 6
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "1",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 1.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.561",
-   "estimate_ids": [
-    "est_7_main"
-   ],
-   "printed_in": "est_7_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on PR Description Length.",
-   "unit_id": "U1",
-   "claimed_value": 0.561,
-   "verified": true,
-   "computed": 0.561,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_7_main",
-     "field": "effect_value",
-     "value": 0.561,
-     "source": "Table 5, col r, row PR Description",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.021",
-   "estimate_ids": [
-    "est_10_main"
-   ],
-   "printed_in": "est_10_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Test File Ratio.",
-   "unit_id": "U1",
-   "claimed_value": 0.021,
-   "verified": true,
-   "computed": 0.021,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_10_main",
-     "field": "p_value",
-     "value": 0.021,
-     "source": "Table 5, col r, row Test File Ratio",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.203",
-   "estimate_ids": [
-    "est_10_main"
-   ],
-   "printed_in": "est_10_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Test File Ratio.",
-   "unit_id": "U1",
-   "claimed_value": 0.203,
-   "verified": true,
-   "computed": 0.203,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_10_main",
-     "field": "effect_value",
-     "value": 0.203,
-     "source": "Table 5, col r, row Test File Ratio",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "3",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.008",
-   "estimate_ids": [
-    "est_12_main"
-   ],
-   "printed_in": "est_12_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Co-change Rate.",
-   "unit_id": "U1",
-   "claimed_value": 0.008,
-   "verified": true,
-   "computed": 0.008,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_12_main",
-     "field": "p_value",
-     "value": 0.008,
-     "source": "Table 5, col r, row Co-change Rate",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "0.144",
-   "estimate_ids": [
-    "est_12_main"
-   ],
-   "printed_in": "est_12_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Co-change Rate.",
-   "unit_id": "U1",
-   "claimed_value": 0.144,
-   "verified": true,
-   "computed": 0.144,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_12_main",
-     "field": "effect_value",
-     "value": 0.144,
-     "source": "Table 5, col r, row Co-change Rate",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c7/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U1",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c8/D1",
-   "number": "5",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a section heading number, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 5.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.805",
-   "estimate_ids": [
-    "est_1_main"
-   ],
-   "printed_in": "est_1_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on PR Size.",
-   "unit_id": "U2",
-   "claimed_value": 0.805,
-   "verified": true,
-   "computed": 0.805,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_1_main",
-     "field": "p_value",
-     "value": 0.805,
-     "source": "Table 5, col r, row PR Size",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.011",
-   "estimate_ids": [
-    "est_1_main"
-   ],
-   "printed_in": "est_1_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on PR Size.",
-   "unit_id": "U2",
-   "claimed_value": 0.011,
-   "verified": true,
-   "computed": 0.011,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_1_main",
-     "field": "effect_value",
-     "value": 0.011,
-     "source": "Table 5, col r, row PR Size",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.053",
-   "estimate_ids": [
-    "est_2_main"
-   ],
-   "printed_in": "est_2_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on PR Size.",
-   "unit_id": "U2",
-   "claimed_value": 0.053,
-   "verified": true,
-   "computed": 0.053,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_2_main",
-     "field": "p_value",
-     "value": 0.053,
-     "source": "Table 2, col DiD, row PR Size",
-     "page": 6
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 0.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.004",
-   "estimate_ids": [
-    "est_3_main"
-   ],
-   "printed_in": "est_3_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Files Changed.",
-   "unit_id": "U2",
-   "claimed_value": 0.004,
-   "verified": true,
-   "computed": 0.004,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_3_main",
-     "field": "p_value",
-     "value": 0.004,
-     "source": "Table 5, col r, row Files Changed",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.154",
-   "estimate_ids": [
-    "est_3_main"
-   ],
-   "printed_in": "est_3_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Files Changed.",
-   "unit_id": "U2",
-   "claimed_value": 0.154,
-   "verified": true,
-   "computed": 0.154,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_3_main",
-     "field": "effect_value",
-     "value": 0.154,
-     "source": "Table 5, col r, row Files Changed",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.877",
-   "estimate_ids": [
-    "est_4_main"
-   ],
-   "printed_in": "est_4_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Files Changed.",
-   "unit_id": "U2",
-   "claimed_value": 0.877,
-   "verified": true,
-   "computed": 0.877,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_4_main",
-     "field": "p_value",
-     "value": 0.877,
-     "source": "Table 2, col DiD, row Files Changed",
-     "page": 6
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "1",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 1.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.022",
-   "estimate_ids": [
-    "est_5_main"
-   ],
-   "printed_in": "est_5_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Commits per PR.",
-   "unit_id": "U2",
-   "claimed_value": 0.022,
-   "verified": true,
-   "computed": 0.022,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_5_main",
-     "field": "p_value",
-     "value": 0.022,
-     "source": "Table 5, col r, row Commits/PR",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.121",
-   "estimate_ids": [
-    "est_5_main"
-   ],
-   "printed_in": "est_5_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Commits per PR.",
-   "unit_id": "U2",
-   "claimed_value": 0.121,
-   "verified": true,
-   "computed": 0.121,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_5_main",
-     "field": "effect_value",
-     "value": 0.121,
-     "source": "Table 5, col r, row Commits/PR",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.836",
-   "estimate_ids": [
-    "est_6_main"
-   ],
-   "printed_in": "est_6_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Commits per PR.",
-   "unit_id": "U2",
-   "claimed_value": 0.836,
-   "verified": true,
-   "computed": 0.836,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_6_main",
-     "field": "p_value",
-     "value": 0.836,
-     "source": "Table 2, col DiD, row Commits/PR",
-     "page": 6
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "1",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 1.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.561",
-   "estimate_ids": [
-    "est_7_main"
-   ],
-   "printed_in": "est_7_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on PR Description Length.",
-   "unit_id": "U2",
-   "claimed_value": 0.561,
-   "verified": true,
-   "computed": 0.561,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_7_main",
-     "field": "effect_value",
-     "value": 0.561,
-     "source": "Table 5, col r, row PR Description",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.021",
-   "estimate_ids": [
-    "est_10_main"
-   ],
-   "printed_in": "est_10_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Test File Ratio.",
-   "unit_id": "U2",
-   "claimed_value": 0.021,
-   "verified": true,
-   "computed": 0.021,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_10_main",
-     "field": "p_value",
-     "value": 0.021,
-     "source": "Table 5, col r, row Test File Ratio",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.203",
-   "estimate_ids": [
-    "est_10_main"
-   ],
-   "printed_in": "est_10_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Test File Ratio.",
-   "unit_id": "U2",
-   "claimed_value": 0.203,
-   "verified": true,
-   "computed": 0.203,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_10_main",
-     "field": "effect_value",
-     "value": 0.203,
-     "source": "Table 5, col r, row Test File Ratio",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "3",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.008",
-   "estimate_ids": [
-    "est_12_main"
-   ],
-   "printed_in": "est_12_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Co-change Rate.",
-   "unit_id": "U2",
-   "claimed_value": 0.008,
-   "verified": true,
-   "computed": 0.008,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_12_main",
-     "field": "p_value",
-     "value": 0.008,
-     "source": "Table 5, col r, row Co-change Rate",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "0.144",
-   "estimate_ids": [
-    "est_12_main"
-   ],
-   "printed_in": "est_12_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Co-change Rate.",
-   "unit_id": "U2",
-   "claimed_value": 0.144,
-   "verified": true,
-   "computed": 0.144,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_12_main",
-     "field": "effect_value",
-     "value": 0.144,
-     "source": "Table 5, col r, row Co-change Rate",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c8/D4",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c9/D1",
-   "number": "5",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a section heading number, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 5.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.010",
-   "estimate_ids": [
-    "est_14_main"
-   ],
-   "printed_in": "est_14_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the within-subject test on Production-Conditioned Co-change Rate.",
-   "unit_id": "U2",
-   "claimed_value": 0.01,
-   "verified": true,
-   "computed": 0.01,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_14_main",
-     "field": "p_value",
-     "value": 0.01,
-     "source": "Table 5, col r, row Prod. Co-change",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.137",
-   "estimate_ids": [
-    "est_14_main"
-   ],
-   "printed_in": "est_14_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Production-Conditioned Co-change Rate.",
-   "unit_id": "U2",
-   "claimed_value": 0.137,
-   "verified": true,
-   "computed": 0.137,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_14_main",
-     "field": "effect_value",
-     "value": 0.137,
-     "source": "Table 5, col r, row Prod. Co-change",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.006",
-   "estimate_ids": [
-    "est_15_main"
-   ],
-   "printed_in": "est_15_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Production-Conditioned Co-change Rate.",
-   "unit_id": "U2",
-   "claimed_value": 0.006,
-   "verified": true,
-   "computed": 0.006,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_15_main",
-     "field": "p_value",
-     "value": 0.006,
-     "source": "Table 3, col DiD, row Prod. Co-change",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "3",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.244",
-   "estimate_ids": [
-    "est_16_main"
-   ],
-   "printed_in": "est_16_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Inline Review Comments.",
-   "unit_id": "U2",
-   "claimed_value": 0.244,
-   "verified": true,
-   "computed": 0.244,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_16_main",
-     "field": "effect_value",
-     "value": 0.244,
-     "source": "Table 5, col r, row Inline Comments",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.649",
-   "estimate_ids": [
-    "est_17_main"
-   ],
-   "printed_in": "est_17_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Inline Review Comments.",
-   "unit_id": "U2",
-   "claimed_value": 0.649,
-   "verified": true,
-   "computed": 0.649,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_17_main",
-     "field": "p_value",
-     "value": 0.649,
-     "source": "Table 4, col DiD, row Inline Comments",
-     "page": 8
-    }
-   ]
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "1",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 1.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.192",
-   "estimate_ids": [
-    "est_18_main"
-   ],
-   "printed_in": "est_18_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Review Turnaround Time.",
-   "unit_id": "U2",
-   "claimed_value": 0.192,
-   "verified": true,
-   "computed": 0.192,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_18_main",
-     "field": "effect_value",
-     "value": 0.192,
-     "source": "Table 5, col r, row Turnaround",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.090",
-   "estimate_ids": [
-    "est_19_main"
-   ],
-   "printed_in": "est_19_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Review Turnaround Time.",
-   "unit_id": "U2",
-   "claimed_value": 0.09,
-   "verified": true,
-   "computed": 0.09,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_19_main",
-     "field": "p_value",
-     "value": 0.09,
-     "source": "Table 4, col DiD, row Turnaround (h)",
-     "page": 8
-    }
-   ]
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "2",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 2.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.259",
-   "estimate_ids": [
-    "est_20_main"
-   ],
-   "printed_in": "est_20_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Changes Requested Ratio.",
-   "unit_id": "U2",
-   "claimed_value": 0.259,
-   "verified": true,
-   "computed": 0.259,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_20_main",
-     "field": "effect_value",
-     "value": 0.259,
-     "source": "Table 5, col r, row Changes Req’d",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.828",
-   "estimate_ids": [
-    "est_21_main"
-   ],
-   "printed_in": "est_21_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Changes Requested Ratio.",
-   "unit_id": "U2",
-   "claimed_value": 0.828,
-   "verified": true,
-   "computed": 0.828,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_21_main",
-     "field": "p_value",
-     "value": 0.828,
-     "source": "Table 4, col DiD, row Changes Req’d",
-     "page": 8
-    }
-   ]
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "1",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 1.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.411",
-   "estimate_ids": [
-    "est_22_main"
-   ],
-   "printed_in": "est_22_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported effect value for the within-subject test on Approval Rate.",
-   "unit_id": "U2",
-   "claimed_value": 0.411,
-   "verified": true,
-   "computed": 0.411,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_22_main",
-     "field": "effect_value",
-     "value": 0.411,
-     "source": "Table 5, col r, row Approval Rate",
-     "page": 10
-    }
-   ]
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "0.877",
-   "estimate_ids": [
-    "est_23_main"
-   ],
-   "printed_in": "est_23_main.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "This is the reported p-value for the difference-in-differences test on Approval Rate.",
-   "unit_id": "U2",
-   "claimed_value": 0.877,
-   "verified": true,
-   "computed": 0.877,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_23_main",
-     "field": "p_value",
-     "value": 0.877,
-     "source": "Table 4, col DiD, row Approval Rate",
-     "page": 8
-    }
-   ]
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "1",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is a count of significant tests out of a group, not a specific estimate value.",
-   "unit_id": "U2",
-   "claimed_value": 1.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c9/D5",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "This is the total number of tests in the group, not a specific estimate value.",
+   "why": "This is the total count of tests performed in this category, not a printed estimate value.",
    "unit_id": "U2",
    "claimed_value": 4.0,
    "verified": null,
@@ -8792,7 +7173,6 @@
     "c1",
     "c3",
     "c4",
-    "c6",
     "c7"
    ],
    "numeric_claims": [

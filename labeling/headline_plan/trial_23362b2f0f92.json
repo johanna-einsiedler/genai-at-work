@@ -1,14 +1,14 @@
 {
  "record_id": "23362b2f0f92",
  "title": "Collaborating with AI Agents: Field Experiments on Teamwork, Productivity, and Performance",
- "at": "2026-11-01 18:00",
+ "at": "2026-11-01 19:57",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 82633,
-  "output_tokens": 4508,
-  "thinking_tokens": 15516
+  "input_tokens": 77305,
+  "output_tokens": 3973,
+  "thinking_tokens": 15423
  },
- "cost": 0.405554,
+ "cost": 0.387362,
  "tasks": [
   {
    "quote": "were recruited through Prolific and randomly assigned to human-human or human-AI teams using the Pairit platform. Teams worked collaboratively to create marketing campaigns for a think tank’s year-end annual report",
@@ -5071,9 +5071,9 @@
  ],
  "atomic_claims": [
   {
-   "id": "C1",
+   "id": "A4_1",
    "sentence_id": "A4",
-   "statement": "human-AI teams produced 50% more ads per worker",
+   "statement": "Human-AI teams generated a higher number of ads per worker compared to human-human teams.",
    "unit_id": "U1",
    "number": "50%",
    "direction": "better",
@@ -5105,18 +5105,19 @@
    ]
   },
   {
-   "id": "C2",
+   "id": "A4_2",
    "sentence_id": "A4",
-   "statement": "human-AI teams produced higher text quality",
+   "statement": "Output quality was mixed for human-AI teams, as they produced better text quality but worse image quality than human-human teams.",
    "unit_id": "U2",
    "number": null,
-   "direction": "better",
+   "direction": "mixed",
    "subgroup_or_horizon": null,
    "intro_ids": [
     "I34"
    ],
    "conclusion_ids": [
     "D9",
+    "D34",
     "D105"
    ],
    "source": "abstract",
@@ -5134,44 +5135,9 @@
      "text": "In our experiment, use of AI enhanced ad text quality but reduced image quality."
     },
     {
-     "id": "D105",
-     "page": 38,
-     "text": "Second, we observed thejagged frontier of AI capabilities: text quality improved in human-AI teams while image quality declined, with these offsetting effects explaining similar field performance."
-    }
-   ],
-   "numbers_in_restatements": [
-    "50%",
-    "three"
-   ]
-  },
-  {
-   "id": "C3",
-   "sentence_id": "A4",
-   "statement": "human-human teams produced higher image quality, suggesting a jagged frontier of AI agent capability",
-   "unit_id": "U2",
-   "number": null,
-   "direction": "worse",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I34"
-   ],
-   "conclusion_ids": [
-    "D9",
-    "D105"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I34",
-     "page": 4,
-     "text": "We found evidence of all three effects in our agentic setting: human-AI teams produced 50% more ads per worker, higher-quality text, and more homogeneous outputs, while human-human teams produced higher-quality images."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D9",
-     "page": 31,
-     "text": "In our experiment, use of AI enhanced ad text quality but reduced image quality."
+     "id": "D34",
+     "page": 33,
+     "text": "While LLM-based agents excelled in text generation, they underperformed in image-related tasks."
     },
     {
      "id": "D105",
@@ -5185,9 +5151,9 @@
    ]
   },
   {
-   "id": "C4",
+   "id": "A5_1",
    "sentence_id": "A5",
-   "statement": "Human-AI teams also produced more homogeneous outputs (or diversity collapse) as their ads were more self-similar.",
+   "statement": "Human-AI teams exhibited diversity collapse, producing ads that were less diverse and more homogeneous.",
    "unit_id": "U3",
    "number": null,
    "direction": "worse",
@@ -5231,42 +5197,9 @@
    ]
   },
   {
-   "id": "C5",
+   "id": "A6_1",
    "sentence_id": "A6",
-   "statement": "higher text quality (produced by human-AI teams) improved click-through rates",
-   "unit_id": "U2",
-   "number": null,
-   "direction": "better",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I35"
-   ],
-   "conclusion_ids": [
-    "D11"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I35",
-     "page": 4,
-     "text": "Field tests revealed that higher image quality (from human-human teams) improved cost-per-click while higher text quality (from human-AI teams) improved click-through rates and view-through rates, with these offsetting quality effects explaining similar overall field experiment ad performance across team types."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D11",
-     "page": 31,
-     "text": "Higher text quality was associated with higher click-through rates and view-through duration, while higher image quality 31"
-    }
-   ],
-   "numbers_in_restatements": [
-    "31"
-   ]
-  },
-  {
-   "id": "C6",
-   "sentence_id": "A6",
-   "statement": "higher text quality (produced by human-AI teams) improved view-through duration",
+   "statement": "The higher text quality resulting from human-AI collaboration led to improved view-through duration.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
@@ -5297,18 +5230,20 @@
    ]
   },
   {
-   "id": "C7",
+   "id": "A6_2",
    "sentence_id": "A6",
-   "statement": "higher image quality (produced by human-human teams) improved cost-per-click rates",
+   "statement": "The higher text quality from human-AI teams improved click-through rates, while the superior image quality from human-human teams improved cost-per-click rates.",
    "unit_id": "U2",
    "number": null,
-   "direction": "worse",
+   "direction": "mixed",
    "subgroup_or_horizon": null,
    "intro_ids": [
     "I35"
    ],
    "conclusion_ids": [
-    "D12"
+    "D11",
+    "D12",
+    "D13"
    ],
    "source": "abstract",
    "intro": [
@@ -5320,60 +5255,39 @@
    ],
    "conclusion": [
     {
+     "id": "D11",
+     "page": 31,
+     "text": "Higher text quality was associated with higher click-through rates and view-through duration, while higher image quality 31"
+    },
+    {
      "id": "D12",
      "page": 32,
      "text": "was associated with reductions in cost-per-click."
-    }
-   ],
-   "numbers_in_restatements": []
-  },
-  {
-   "id": "C8",
-   "sentence_id": "A7",
-   "statement": "We found three mechanisms explained these effects.",
-   "unit_id": null,
-   "number": null,
-   "direction": "unclear",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I36"
-   ],
-   "conclusion_ids": [
-    "D107"
-   ],
-   "source": "abstract",
-   "intro": [
+    },
     {
-     "id": "I36",
-     "page": 4,
-     "text": "Most importantly, we found that specific teamwork dynamics—task-orientation,delegation, 4"
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D107",
-     "page": 38,
-     "text": "We then found three mechanisms underlying these effects:task orientation(human-AI teams sent 38"
+     "id": "D13",
+     "page": 32,
+     "text": "This suggests thejagged frontierextends beyond output quality to ad performance in the field as AI capabilities create comparative advantages in different outcome metrics."
     }
    ],
    "numbers_in_restatements": [
-    "38",
-    "4",
-    "three"
+    "31"
    ]
   },
   {
-   "id": "C9",
+   "id": "A8_1",
    "sentence_id": "A8",
-   "statement": "human-AI collaboration was significantly more task-oriented, with 25% more task-oriented messages",
+   "statement": "Communication in human-AI teams shifted significantly, featuring a higher proportion of task-oriented messages and fewer interpersonal messages.",
    "unit_id": "U4",
    "number": "25%",
-   "direction": "better",
+   "direction": "mixed",
    "subgroup_or_horizon": null,
    "intro_ids": [
-    "I40"
+    "I40",
+    "I41"
    ],
    "conclusion_ids": [
+    "D6",
     "D107",
     "D108"
    ],
@@ -5383,9 +5297,19 @@
      "id": "I40",
      "page": 5,
      "text": "Furthermore, human-AI teams sent 25% morecontent-andprocess-oriented messages, especially messages containing suggestions, instructions, prioritization, and planning."
+    },
+    {
+     "id": "I41",
+     "page": 5,
+     "text": "Conversely, human-human teams sent 18% moresocialandemotionalmessages, including messages that expressed rapport building, self-assessment, and concern."
     }
    ],
    "conclusion": [
+    {
+     "id": "D6",
+     "page": 31,
+     "text": "The shift from interpersonal to task-oriented communication aligns with work showing that humans apply social behaviors to machines (Reeves and Nass, 1996), but that these behaviors differ systematically from human-human interactions in that people interacting with AI become more demanding and instrumental (Tey et al., 2024)."
+    },
     {
      "id": "D107",
      "page": 38,
@@ -5407,53 +5331,18 @@
    ]
   },
   {
-   "id": "C10",
-   "sentence_id": "A8",
-   "statement": "human-AI collaboration had 18% fewer interpersonal messages.",
-   "unit_id": "U4",
-   "number": "18%",
-   "direction": "worse",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I41"
-   ],
-   "conclusion_ids": [
-    "D108"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I41",
-     "page": 5,
-     "text": "Conversely, human-human teams sent 18% moresocialandemotionalmessages, including messages that expressed rapport building, self-assessment, and concern."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D108",
-     "page": 39,
-     "text": "25% more task-oriented messages and 18% fewer interpersonal messages),delegation(participants delegated 17% more work to AI and made 62% fewer direct edits), andrecognition(participants who correctly identified their AI partner were more task-oriented and delegated more)."
-    }
-   ],
-   "numbers_in_restatements": [
-    "17%",
-    "18%",
-    "25%",
-    "62%"
-   ]
-  },
-  {
-   "id": "C11",
+   "id": "A9_1",
    "sentence_id": "A9",
-   "statement": "participants delegated 17% more work to AI agents than to human partners",
+   "statement": "Participants in human-AI teams exhibited greater delegation, assigning more work to their AI partners while making far fewer direct text edits themselves.",
    "unit_id": "U4",
    "number": "17%",
-   "direction": "better",
+   "direction": "mixed",
    "subgroup_or_horizon": null,
    "intro_ids": [
     "I43"
    ],
    "conclusion_ids": [
+    "D3",
     "D108"
    ],
    "source": "abstract",
@@ -5465,6 +5354,11 @@
     }
    ],
    "conclusion": [
+    {
+     "id": "D3",
+     "page": 31,
+     "text": "We find that human-AI collaboration induces adelegation workflow—task-oriented, directive communication and increased delegation to AI— which improves text quality (an AI strength) but not image quality (an AI weakness), with treatment effects attenuated by these jagged frontier effects."
+    },
     {
      "id": "D108",
      "page": 39,
@@ -5479,53 +5373,18 @@
    ]
   },
   {
-   "id": "C12",
-   "sentence_id": "A9",
-   "statement": "participants performed 62% fewer direct text edits when working with AI.",
-   "unit_id": "U4",
-   "number": "62%",
-   "direction": "worse",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I43"
-   ],
-   "conclusion_ids": [
-    "D108"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I43",
-     "page": 5,
-     "text": "We also tracked work process changes: human-AI teams made 62% fewer direct edits to the copy and delegated 17% more work to their AI partners."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D108",
-     "page": 39,
-     "text": "25% more task-oriented messages and 18% fewer interpersonal messages),delegation(participants delegated 17% more work to AI and made 62% fewer direct edits), andrecognition(participants who correctly identified their AI partner were more task-oriented and delegated more)."
-    }
-   ],
-   "numbers_in_restatements": [
-    "17%",
-    "18%",
-    "25%",
-    "62%"
-   ]
-  },
-  {
-   "id": "C13",
+   "id": "A10_1",
    "sentence_id": "A10",
-   "statement": "recognition that the collaborator was an AI moderated these effects as participants who correctly identified they were working with AI were more task-oriented and more likely to delegate work.",
-   "unit_id": null,
+   "statement": "Participants who accurately recognized they were collaborating with an AI showed stronger task-orientation and a higher likelihood of delegating work.",
+   "unit_id": "U4",
    "number": null,
-   "direction": "better",
-   "subgroup_or_horizon": "participants who correctly identified they were working with AI",
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
    "intro_ids": [
     "I45"
    ],
    "conclusion_ids": [
+    "D15",
     "D16",
     "D108"
    ],
@@ -5538,6 +5397,11 @@
     }
    ],
    "conclusion": [
+    {
+     "id": "D15",
+     "page": 32,
+     "text": "Critically, we identifyrecognition, or participants’ awareness that their partner is an AI, as a key moderator of these dynamics."
+    },
     {
      "id": "D16",
      "page": 32,
@@ -5557,60 +5421,15 @@
    ]
   },
   {
-   "id": "C14",
+   "id": "A11_1",
    "sentence_id": "A11",
-   "statement": "task-oriented communication improved ad quality, specifically when working with AI",
-   "unit_id": null,
-   "number": null,
-   "direction": "better",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I42"
-   ],
-   "conclusion_ids": [],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I42",
-     "page": 5,
-     "text": "Task-orientation, when working with AI, was then associated with higher text quality, image quality and likelihood of clicking, while interpersonal communication was associated with lower text quality, image quality and likelihood of clicking."
-    }
-   ],
-   "conclusion": [],
-   "numbers_in_restatements": []
-  },
-  {
-   "id": "C15",
-   "sentence_id": "A11",
-   "statement": "interpersonal communication reduced ad quality",
-   "unit_id": null,
-   "number": null,
-   "direction": "worse",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I42"
-   ],
-   "conclusion_ids": [],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I42",
-     "page": 5,
-     "text": "Task-orientation, when working with AI, was then associated with higher text quality, image quality and likelihood of clicking, while interpersonal communication was associated with lower text quality, image quality and likelihood of clicking."
-    }
-   ],
-   "conclusion": [],
-   "numbers_in_restatements": []
-  },
-  {
-   "id": "C16",
-   "sentence_id": "A11",
-   "statement": "delegation improved text quality but had no effect on image quality (consistent with the jagged frontier)",
-   "unit_id": null,
+   "statement": "Task-oriented communication and increased delegation improved text and overall ad quality (with no effect on image quality), whereas interpersonal communication reduced ad quality.",
+   "unit_id": "U2",
    "number": null,
    "direction": "mixed",
    "subgroup_or_horizon": null,
    "intro_ids": [
+    "I42",
     "I44"
    ],
    "conclusion_ids": [
@@ -5618,6 +5437,11 @@
    ],
    "source": "abstract",
    "intro": [
+    {
+     "id": "I42",
+     "page": 5,
+     "text": "Task-orientation, when working with AI, was then associated with higher text quality, image quality and likelihood of clicking, while interpersonal communication was associated with lower text quality, image quality and likelihood of clicking."
+    },
     {
      "id": "I44",
      "page": 5,
@@ -5634,20 +5458,18 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "C17",
+   "id": "A11_2",
    "sentence_id": "A11",
-   "statement": "delegation was positively associated with diversity collapse, creating homogeneous outputs of higher average quality.",
-   "unit_id": null,
+   "statement": "Increased delegation to AI agents was positively associated with diversity collapse, leading to homogeneous outputs.",
+   "unit_id": "U3",
    "number": null,
-   "direction": "mixed",
+   "direction": "worse",
    "subgroup_or_horizon": null,
    "intro_ids": [
     "I44"
    ],
    "conclusion_ids": [
-    "D4",
-    "D42",
-    "D106"
+    "D4"
    ],
    "source": "abstract",
    "intro": [
@@ -5662,16 +5484,6 @@
      "id": "D4",
      "page": 31,
      "text": "Delegation also reduces output diversity, as teams that delegate more produce outputs more similar to the typical human-AI output."
-    },
-    {
-     "id": "D42",
-     "page": 34,
-     "text": "Our findings reveal that higher delegation to AI reduces output diversity, a concern for organizations that value creative variation."
-    },
-    {
-     "id": "D106",
-     "page": 38,
-     "text": "Third, we find diversity collapse: teams that delegated more to AI produced outputs more similar to the typical human-AI output."
     }
    ],
    "numbers_in_restatements": []
@@ -6232,114 +6044,114 @@
  "uncovered_units": [],
  "numeric_claims": [
   {
-   "claim_id": "C1",
+   "claim_id": "A4_1",
    "number": "50%",
    "unit_id": "U1",
    "from": "abstract",
-   "statement": "human-AI teams produced 50% more ads per worker"
+   "statement": "Human-AI teams generated a higher number of ads per worker compared to human-human teams."
   },
   {
-   "claim_id": "C2/I34",
+   "claim_id": "A4_2/I34",
    "number": "50%",
    "unit_id": "U2",
    "from": "I34",
    "statement": "We found evidence of all three effects in our agentic setting: human-AI teams produced 50% more ads per worker, higher-quality text, and more homogeneous outputs, while human-human teams produced higher-quality images."
   },
   {
-   "claim_id": "C2/I34",
+   "claim_id": "A4_2/I34",
    "number": "three",
    "unit_id": "U2",
    "from": "I34",
    "statement": "We found evidence of all three effects in our agentic setting: human-AI teams produced 50% more ads per worker, higher-quality text, and more homogeneous outputs, while human-human teams produced higher-quality images."
   },
   {
-   "claim_id": "C3/I34",
-   "number": "50%",
-   "unit_id": "U2",
-   "from": "I34",
-   "statement": "We found evidence of all three effects in our agentic setting: human-AI teams produced 50% more ads per worker, higher-quality text, and more homogeneous outputs, while human-human teams produced higher-quality images."
-  },
-  {
-   "claim_id": "C3/I34",
-   "number": "three",
-   "unit_id": "U2",
-   "from": "I34",
-   "statement": "We found evidence of all three effects in our agentic setting: human-AI teams produced 50% more ads per worker, higher-quality text, and more homogeneous outputs, while human-human teams produced higher-quality images."
-  },
-  {
-   "claim_id": "C4/I33",
+   "claim_id": "A5_1/I33",
    "number": "three",
    "unit_id": "U3",
    "from": "I33",
    "statement": "Our analyses examine three performance effects documented in the AI literature but in an agentic collaboration context: productivity and performance (Noy and Zhang, 2023; Brynjolfsson et al., 2023), thejagged frontierof AI capabilities across tasks (Dell’Acqua et al., 2023; Gans, 2026), and diversity collapse, or the homogenization of AI-assisted outputs (Padmakumar and He, 2024; Chen and Chan, 2024; Hao et al., 2026)."
   },
   {
-   "claim_id": "C4/I34",
+   "claim_id": "A5_1/I34",
    "number": "50%",
    "unit_id": "U3",
    "from": "I34",
    "statement": "We found evidence of all three effects in our agentic setting: human-AI teams produced 50% more ads per worker, higher-quality text, and more homogeneous outputs, while human-human teams produced higher-quality images."
   },
   {
-   "claim_id": "C4/I34",
+   "claim_id": "A5_1/I34",
    "number": "three",
    "unit_id": "U3",
    "from": "I34",
    "statement": "We found evidence of all three effects in our agentic setting: human-AI teams produced 50% more ads per worker, higher-quality text, and more homogeneous outputs, while human-human teams produced higher-quality images."
   },
   {
-   "claim_id": "C4/D2",
+   "claim_id": "A5_1/D2",
    "number": "three",
    "unit_id": "U3",
    "from": "D2",
    "statement": "Our findings connect to three effects documented in the AI literature: productivity gains (Noy and Zhang, 2023; Brynjolfsson et al., 2023), thejagged frontierof AI capabilities (Dell’Acqua et al., 2023), and diversity collapse (Padmakumar and He, 2024; Chen and Chan, 2024)."
   },
   {
-   "claim_id": "C5/D11",
-   "number": "31",
-   "unit_id": "U2",
-   "from": "D11",
-   "statement": "Higher text quality was associated with higher click-through rates and view-through duration, while higher image quality 31"
-  },
-  {
-   "claim_id": "C6/D11",
+   "claim_id": "A6_1/D11",
    "number": "31",
    "unit_id": "U1",
    "from": "D11",
    "statement": "Higher text quality was associated with higher click-through rates and view-through duration, while higher image quality 31"
   },
   {
-   "claim_id": "C9",
+   "claim_id": "A6_2/D11",
+   "number": "31",
+   "unit_id": "U2",
+   "from": "D11",
+   "statement": "Higher text quality was associated with higher click-through rates and view-through duration, while higher image quality 31"
+  },
+  {
+   "claim_id": "A8_1",
    "number": "25%",
    "unit_id": "U4",
    "from": "abstract",
-   "statement": "human-AI collaboration was significantly more task-oriented, with 25% more task-oriented messages"
+   "statement": "Communication in human-AI teams shifted significantly, featuring a higher proportion of task-oriented messages and fewer interpersonal messages."
   },
   {
-   "claim_id": "C10",
-   "number": "18%",
-   "unit_id": "U4",
-   "from": "abstract",
-   "statement": "human-AI collaboration had 18% fewer interpersonal messages."
-  },
-  {
-   "claim_id": "C11",
+   "claim_id": "A9_1",
    "number": "17%",
    "unit_id": "U4",
    "from": "abstract",
-   "statement": "participants delegated 17% more work to AI agents than to human partners"
+   "statement": "Participants in human-AI teams exhibited greater delegation, assigning more work to their AI partners while making far fewer direct text edits themselves."
   },
   {
-   "claim_id": "C12",
+   "claim_id": "A10_1/D108",
+   "number": "25%",
+   "unit_id": "U4",
+   "from": "D108",
+   "statement": "25% more task-oriented messages and 18% fewer interpersonal messages),delegation(participants delegated 17% more work to AI and made 62% fewer direct edits), andrecognition(participants who correctly identified their AI partner were more task-oriented and delegated more)."
+  },
+  {
+   "claim_id": "A10_1/D108",
+   "number": "18%",
+   "unit_id": "U4",
+   "from": "D108",
+   "statement": "25% more task-oriented messages and 18% fewer interpersonal messages),delegation(participants delegated 17% more work to AI and made 62% fewer direct edits), andrecognition(participants who correctly identified their AI partner were more task-oriented and delegated more)."
+  },
+  {
+   "claim_id": "A10_1/D108",
+   "number": "17%",
+   "unit_id": "U4",
+   "from": "D108",
+   "statement": "25% more task-oriented messages and 18% fewer interpersonal messages),delegation(participants delegated 17% more work to AI and made 62% fewer direct edits), andrecognition(participants who correctly identified their AI partner were more task-oriented and delegated more)."
+  },
+  {
+   "claim_id": "A10_1/D108",
    "number": "62%",
    "unit_id": "U4",
-   "from": "abstract",
-   "statement": "participants performed 62% fewer direct text edits when working with AI."
+   "from": "D108",
+   "statement": "25% more task-oriented messages and 18% fewer interpersonal messages),delegation(participants delegated 17% more work to AI and made 62% fewer direct edits), andrecognition(participants who correctly identified their AI partner were more task-oriented and delegated more)."
   }
  ],
  "chains": [
   {
-   "claim_id": "C1",
+   "claim_id": "A4_1",
    "number": "50%",
    "estimate_ids": [
     "E1_1"
@@ -6347,7 +6159,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The baseline number of ads per worker is not printed in the estimates, so the 50% relative increase cannot be calculated from the given fields.",
+   "why": "The baseline individual productivity is not provided in the estimates, so the 50% relative increase cannot be calculated.",
    "unit_id": "U1",
    "claimed_value": 50.0,
    "verified": null,
@@ -6355,13 +6167,15 @@
    "cells": []
   },
   {
-   "claim_id": "C2/I34",
+   "claim_id": "A4_2/I34",
    "number": "50%",
-   "estimate_ids": [],
+   "estimate_ids": [
+    "E1_1"
+   ],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The 50% refers to a relative productivity increase, but the estimates provided for this claim block are for output quality, not productivity.",
+   "why": "The baseline individual productivity is not provided in the estimates, so the 50% relative increase cannot be calculated.",
    "unit_id": "U2",
    "claimed_value": 50.0,
    "verified": null,
@@ -6369,13 +6183,17 @@
    "cells": []
   },
   {
-   "claim_id": "C2/I34",
+   "claim_id": "A4_2/I34",
    "number": "three",
-   "estimate_ids": [],
+   "estimate_ids": [
+    "E1_1",
+    "E3_1",
+    "E6_1"
+   ],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number three is a count of the different types of effects found, not a derived value from the printed estimate fields.",
+   "why": "The number three is a count of the distinct effects found in the setting (ads per worker, text quality, homogeneity), not a derived statistical value.",
    "unit_id": "U2",
    "claimed_value": 3.0,
    "verified": null,
@@ -6383,41 +6201,16 @@
    "cells": []
   },
   {
-   "claim_id": "C3/I34",
-   "number": "50%",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The 50% refers to a relative productivity increase, but the estimates provided for this claim block are for output quality, not productivity.",
-   "unit_id": "U2",
-   "claimed_value": 50.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "C3/I34",
+   "claim_id": "A5_1/I33",
    "number": "three",
-   "estimate_ids": [],
+   "estimate_ids": [
+    "E1_1",
+    "E6_1"
+   ],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number three is a count of the different types of effects found, not a derived value from the printed estimate fields.",
-   "unit_id": "U2",
-   "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "C4/I33",
-   "number": "three",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The number three is a count of the performance effects examined in the literature, not a derived value from the printed estimate fields.",
+   "why": "The number three is a count of the effects documented in the AI literature, not a derived statistical value.",
    "unit_id": "U3",
    "claimed_value": 3.0,
    "verified": null,
@@ -6425,13 +6218,15 @@
    "cells": []
   },
   {
-   "claim_id": "C4/I34",
+   "claim_id": "A5_1/I34",
    "number": "50%",
-   "estimate_ids": [],
+   "estimate_ids": [
+    "E1_1"
+   ],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The 50% refers to a relative productivity increase, but the estimates provided for this claim block are for output diversity, not productivity.",
+   "why": "The baseline individual productivity is not provided in the estimates, so the 50% relative increase cannot be calculated.",
    "unit_id": "U3",
    "claimed_value": 50.0,
    "verified": null,
@@ -6439,13 +6234,17 @@
    "cells": []
   },
   {
-   "claim_id": "C4/I34",
+   "claim_id": "A5_1/I34",
    "number": "three",
-   "estimate_ids": [],
+   "estimate_ids": [
+    "E1_1",
+    "E3_1",
+    "E6_1"
+   ],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number three is a count of the different types of effects found, not a derived value from the printed estimate fields.",
+   "why": "The number three is a count of the distinct effects found in the setting (ads per worker, text quality, homogeneity), not a derived statistical value.",
    "unit_id": "U3",
    "claimed_value": 3.0,
    "verified": null,
@@ -6453,13 +6252,16 @@
    "cells": []
   },
   {
-   "claim_id": "C4/D2",
+   "claim_id": "A5_1/D2",
    "number": "three",
-   "estimate_ids": [],
+   "estimate_ids": [
+    "E1_1",
+    "E6_1"
+   ],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number three is a count of the effects documented in the AI literature, not a derived value from the printed estimate fields.",
+   "why": "The number three is a count of the effects documented in the AI literature, not a derived statistical value.",
    "unit_id": "U3",
    "claimed_value": 3.0,
    "verified": null,
@@ -6467,27 +6269,16 @@
    "cells": []
   },
   {
-   "claim_id": "C5/D11",
+   "claim_id": "A6_1/D11",
    "number": "31",
-   "estimate_ids": [],
+   "estimate_ids": [
+    "E8_1",
+    "E9_1"
+   ],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number 31 appears to be a citation or reference number in the text, not a derived value from the printed estimate fields.",
-   "unit_id": "U2",
-   "claimed_value": 31.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "C6/D11",
-   "number": "31",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The number 31 appears to be a citation or reference number in the text, not a derived value from the printed estimate fields.",
+   "why": "The number 31 is likely a reference citation or artifact from the text, rather than a quantity computed from the estimates.",
    "unit_id": "U1",
    "claimed_value": 31.0,
    "verified": null,
@@ -6495,7 +6286,24 @@
    "cells": []
   },
   {
-   "claim_id": "C9",
+   "claim_id": "A6_2/D11",
+   "number": "31",
+   "estimate_ids": [
+    "E3_1",
+    "E4_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 31 is likely a reference citation or artifact from the text, rather than a quantity computed from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 31.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A8_1",
    "number": "25%",
    "estimate_ids": [
     "E12_1"
@@ -6503,7 +6311,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The baseline fraction of task-oriented communication is not printed, so the 25% relative increase cannot be calculated from the given fields.",
+   "why": "The baseline proportion of task-oriented messages is not provided in the estimates, so the 25% relative increase cannot be calculated.",
    "unit_id": "U4",
    "claimed_value": 25.0,
    "verified": null,
@@ -6511,23 +6319,7 @@
    "cells": []
   },
   {
-   "claim_id": "C10",
-   "number": "18%",
-   "estimate_ids": [
-    "E13_1"
-   ],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The baseline fraction of interpersonal communication is not printed, so the 18% relative decrease cannot be calculated from the given fields.",
-   "unit_id": "U4",
-   "claimed_value": 18.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "C11",
+   "claim_id": "A9_1",
    "number": "17%",
    "estimate_ids": [
     "E15_1"
@@ -6535,7 +6327,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The baseline fraction of delegation is not printed, so the 17% relative increase cannot be calculated from the given fields.",
+   "why": "The baseline delegation rate is not provided in the estimates, so the 17% relative increase cannot be calculated.",
    "unit_id": "U4",
    "claimed_value": 17.0,
    "verified": null,
@@ -6543,7 +6335,55 @@
    "cells": []
   },
   {
-   "claim_id": "C12",
+   "claim_id": "A10_1/D108",
+   "number": "25%",
+   "estimate_ids": [
+    "E12_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The baseline proportion of task-oriented messages is not provided in the estimates, so the 25% relative increase cannot be calculated.",
+   "unit_id": "U4",
+   "claimed_value": 25.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A10_1/D108",
+   "number": "18%",
+   "estimate_ids": [
+    "E13_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The baseline proportion of interpersonal messages is not provided in the estimates, so the 18% relative decrease cannot be calculated.",
+   "unit_id": "U4",
+   "claimed_value": 18.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A10_1/D108",
+   "number": "17%",
+   "estimate_ids": [
+    "E15_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The baseline delegation rate is not provided in the estimates, so the 17% relative increase cannot be calculated.",
+   "unit_id": "U4",
+   "claimed_value": 17.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A10_1/D108",
    "number": "62%",
    "estimate_ids": [
     "E14_1"
@@ -6551,7 +6391,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The baseline number of copy edits is not printed, so the 62% relative decrease cannot be calculated from the given fields.",
+   "why": "The baseline number of direct copy edits is not provided in the estimates, so the 62% relative decrease cannot be calculated.",
    "unit_id": "U4",
    "claimed_value": 62.0,
    "verified": null,
@@ -6563,26 +6403,25 @@
   {
    "unit": "U1",
    "claims": [
-    "C1",
-    "C6"
+    "A4_1",
+    "A6_1"
    ],
    "numeric_claims": [
-    "C1"
+    "A4_1"
    ],
    "branch": "several claims, one numeric → prefer it → no chain",
    "main": [
     "E1_1"
    ],
-   "chain": "C1",
+   "chain": "A4_1",
    "note": ""
   },
   {
    "unit": "U2",
    "claims": [
-    "C2",
-    "C3",
-    "C5",
-    "C7"
+    "A4_2",
+    "A6_2",
+    "A11_1"
    ],
    "numeric_claims": [],
    "branch": "several claims, none numeric → no numbers → results lead",
@@ -6621,38 +6460,36 @@
   {
    "unit": "U3",
    "claims": [
-    "C4"
+    "A5_1",
+    "A11_2"
    ],
    "numeric_claims": [],
-   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "branch": "several claims, none numeric → no numbers → results lead",
    "main": [
     "E6_1",
     "E38_1",
     "E43_1"
    ],
    "chain": null,
-   "note": "the restatements carry no number about this unit"
+   "note": ""
   },
   {
    "unit": "U4",
    "claims": [
-    "C9",
-    "C10",
-    "C11",
-    "C12"
+    "A8_1",
+    "A9_1",
+    "A10_1"
    ],
    "numeric_claims": [
-    "C9",
-    "C10",
-    "C11",
-    "C12"
+    "A8_1",
+    "A9_1"
    ],
    "branch": "several numeric claims → most mentioned",
    "main": [
     "E12_1"
    ],
    "chain": null,
-   "note": "mentions: E12_1 ×4, E13_1 ×3, E14_1 ×3, E15_1 ×3"
+   "note": "mentions: E12_1 ×6, E15_1 ×4"
   }
  ]
 }

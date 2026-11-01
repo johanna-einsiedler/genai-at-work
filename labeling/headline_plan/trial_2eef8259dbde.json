@@ -1,14 +1,14 @@
 {
  "record_id": "2eef8259dbde",
  "title": "Shifting Work Patterns with Generative AI",
- "at": "2026-10-31 03:09",
+ "at": "2026-11-01 19:59",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 50747,
-  "output_tokens": 3069,
-  "thinking_tokens": 9807
+  "input_tokens": 50843,
+  "output_tokens": 3058,
+  "thinking_tokens": 10053
  },
- "cost": 0.256006,
+ "cost": 0.259018,
  "tasks": [
   {
    "quote": "In this paper, we present field evidence on the adoption of generative AI tools and their effects on the way knowledge workers do their jobs.",
@@ -4783,11 +4783,11 @@
   {
    "id": "c1",
    "sentence_id": "A3",
-   "statement": "The 80% of treated workers who used this tool spent two fewer hours on email each week.",
+   "statement": "Time spent on email was reduced, by two fewer hours per week.",
    "unit_id": "U1",
-   "number": "two fewer hours",
+   "number": "two",
    "direction": "better",
-   "subgroup_or_horizon": "In the second half of the 6-month experiment, the 80% of treated workers who used this tool",
+   "subgroup_or_horizon": "80% of treated workers who used this tool in the second half of the 6-month experiment",
    "intro_ids": [
     "I29",
     "I30"
@@ -4825,17 +4825,15 @@
   {
    "id": "c2",
    "sentence_id": "A3",
-   "statement": "The 80% of treated workers who used this tool reduced their time working outside of regular hours.",
+   "statement": "Workers reduced the amount of time they spent working outside of regular hours.",
    "unit_id": "U2",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "In the second half of the 6-month experiment, the 80% of treated workers who used this tool",
+   "subgroup_or_horizon": "80% of treated workers who used this tool in the second half of the 6-month experiment",
    "intro_ids": [
     "I34"
    ],
-   "conclusion_ids": [
-    "D14"
-   ],
+   "conclusion_ids": [],
    "source": "abstract",
    "intro": [
     {
@@ -4844,13 +4842,7 @@
      "text": "Treated workers did reduce their time spent in digital applications outside of their regular working hours by about 0.25 hours-per-week (9%), suggesting that some of the time saved on email returned to workers."
     }
    ],
-   "conclusion": [
-    {
-     "id": "D14",
-     "page": 15,
-     "text": "Although we cannot measure productivity, the changing behaviors we see are consistent with workers independently exploring these new tools and saving time on individual tasks."
-    }
-   ],
+   "conclusion": [],
    "numbers_in_restatements": [
     "0.25",
     "9%"
@@ -4859,7 +4851,7 @@
   {
    "id": "c3",
    "sentence_id": "A4",
-   "statement": "We do not detect shifts in the quantity or composition of workers’ tasks resulting from individual-level AI provision.",
+   "statement": "There were no detectable shifts in the quantity or composition of workers' tasks due to individual-level AI provision.",
    "unit_id": "U1",
    "number": null,
    "direction": "null_effect",
@@ -4975,10 +4967,10 @@
  "numeric_claims": [
   {
    "claim_id": "c1",
-   "number": "two fewer hours",
+   "number": "two",
    "unit_id": "U1",
    "from": "abstract",
-   "statement": "The 80% of treated workers who used this tool spent two fewer hours on email each week."
+   "statement": "Time spent on email was reduced, by two fewer hours per week."
   },
   {
    "claim_id": "c2/I34",
@@ -5003,7 +4995,7 @@
     "est_e_o1_t2_iv"
    ],
    "printed_in": null,
-   "formula": "abs(effect_value)",
+   "formula": "round(abs(effect_value))",
    "inputs": [
     {
      "name": "effect_value",
@@ -5011,11 +5003,11 @@
      "field": "effect_value"
     }
    ],
-   "why": "The claim rounds the absolute value of the IV (LATE) estimate for the reduction in Outlook total session time (2.03 hours) to two hours.",
+   "why": "The claim translates the LATE reduction of 2.03 hours in total Outlook session time to approximately two fewer hours.",
    "unit_id": "U1",
    "claimed_value": 2.0,
-   "verified": true,
-   "computed": 2.03,
+   "verified": false,
+   "computed": null,
    "cells": [
     {
      "name": "effect_value",
@@ -5025,7 +5017,8 @@
      "source": "Table 2, col IV (SE), row Outlook total session time",
      "page": 9
     }
-   ]
+   ],
+   "error": "Call(func=Name(id='round', ctx=Load()), args=[Call(func=Name(id='abs', ctx=Load()), args=[Name(id='effect_value', ctx=Lo"
   },
   {
    "claim_id": "c2/I34",
@@ -5042,7 +5035,7 @@
      "field": "effect_value"
     }
    ],
-   "why": "The text states the absolute reduction in total out-of-hours session time based on the OLS estimate.",
+   "why": "The stated reduction of 0.25 hours perfectly matches the absolute magnitude of the OLS effect on total out-of-hours session time.",
    "unit_id": "U2",
    "claimed_value": 0.25,
    "verified": true,
@@ -5065,7 +5058,7 @@
     "est_e_o18_t2_ols"
    ],
    "printed_in": null,
-   "formula": "abs(effect_value) / mean_ref",
+   "formula": "abs(effect_value / mean_ref) * 100",
    "inputs": [
     {
      "name": "effect_value",
@@ -5078,11 +5071,11 @@
      "field": "mean_ref"
     }
    ],
-   "why": "The percentage reduction is calculated by dividing the absolute OLS effect on total out-of-hours session time by the control mean.",
+   "why": "The 9% relative reduction is calculated by dividing the absolute OLS effect on total out-of-hours session time (0.25) by its baseline mean (2.72).",
    "unit_id": "U2",
    "claimed_value": 9.0,
    "verified": true,
-   "computed": 0.09191176470588235,
+   "computed": 9.191176470588234,
    "cells": [
     {
      "name": "effect_value",
