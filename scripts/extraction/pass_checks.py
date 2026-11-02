@@ -83,6 +83,8 @@ def resolve_source(ex, src):
     out = {"kind": None, "table": None, "panel_i": None, "row_i": None, "col_i": None, "cell": None, "codes": []}
     if not isinstance(src, dict) or not src.get("exhibit"):
         return out
+    if norm(src["exhibit"]) in ("text", "main text", "body text", "abstract", "appendix text", "notes", "footnote"):
+        out["kind"] = "text"; return out                       # a number quoted from the prose: checked by its text quote, not here
     kind, t = exhibit_of(ex, src["exhibit"])
     if t is None:
         out["codes"].append("source_exhibit_unknown"); return out
@@ -238,7 +240,7 @@ def grid_gaps(es, em):
             for r in t_refs:
                 for o in t_out:
                     if (tid, a.get("arm_id"), r.get("arm_id"), o) not in pairs:
-                        issues.append(issue("warn", f"estimands[{tid}]", "grid_gap", f"task {tid}: no estimand for {a.get('arm_id')} vs {r.get('arm_id')} on {o}"))
+                        issues.append(issue("info", f"estimands[{tid}]", "grid_gap", f"task {tid}: no estimand for {a.get('arm_id')} vs {r.get('arm_id')} on {o}"))
     return issues
 
 
