@@ -40,7 +40,8 @@ if __package__ in (None, ""):
 from ..screening.common import load_pool  # noqa: E402
 from ..screening.fulltext_judge import check_quote, load_text, raw_pages, snap_quote  # noqa: E402
 from ..textnorm import norm  # noqa: E402
-from . import checks as C  # noqa: E402
+from . import checks as C
+from . import pass_checks as PC  # noqa: E402
 from . import schema as S  # noqa: E402
 from . import taxonomy as T  # noqa: E402
 from .checks import FOUND_ALL as FOUND, table_cells  # noqa: E402
@@ -819,7 +820,10 @@ def review_md(rid, title, ex, es, em, de, rec, quotes, issues, meta):
 
 # ------------------------------------------------------------------ the run
 
-def run(rid, title, client, model=MODEL):
+def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d")):
+    """One paper through the four passes. With run_tag, the passes in `rerun` are called again under a cache key
+    suffixed ":run=<tag>" (an independent sample of the model's answer, same prompt), the other passes are
+    loaded from the primary run's files, and everything is written to labeling/split/<rid>/runs/<tag>/."""
     raw, _ = raw_pages(rid)
     if raw is None:
         return {"record_id": rid, "status": "no_text"}
@@ -830,33 +834,55 @@ def run(rid, title, client, model=MODEL):
     sdir = STORE / f"split_{h}_{model}"
     sdir.mkdir(parents=True, exist_ok=True)
     cache = Cache(sdir / f"{rid}.jsonl")
+    sfx = f":run={run_tag}" if run_tag else ""
+    primary = OUT / rid
+    out = primary / "runs" / run_tag if run_tag else primary
+
+    def load_primary(name):
+        f = primary / f"{name}.json"
+        if run_tag and f.exists():
+            return json.loads(f.read_text(encoding="utf-8"))
+        return None
+    keys = {}
     t0 = time.time()
     # b: the exhibits
-    ex = cached_call(cache, client, "exhibits:1", EXHIBITS_PROMPT, f"Title: {title}\n\n{text}", EXHIBITS_SCHEMA, model=model,
-                     max_tokens=MAX_OUT, on_truncated=lambda u: u + SHORT_B)
-    verify_exhibits(ex, pages, rpages)
+    ex = load_primary("exhibits") if "b" not in rerun else None
+    if ex is None:
+        keys["b"] = "exhibits:1" + (sfx if "b" in rerun else "")
+        ex = cached_call(cache, client, keys["b"], EXHIBITS_PROMPT, f"Title: {title}\n\n{text}", EXHIBITS_SCHEMA, model=model,
+                         max_tokens=MAX_OUT, on_truncated=lambda u: u + SHORT_B)
+        verify_exhibits(ex, pages, rpages)
     print(f"  b exhibits: {len(ex.get('tables') or [])} tables, {len(ex.get('figures') or [])} figures, {len(ex.get('text_numbers') or [])} text numbers "
           f"({sum(tb.get('cells_found', 0) for tb in ex.get('tables') or [])}/{sum(tb.get('cells_checked', 0) for tb in ex.get('tables') or [])} cells found) {time.time() - t0:.0f}s", flush=True)
     # a: the estimands
-    es = cached_call(cache, client, "estimands:1", estimands_prompt(),
-                     f"Title: {title}\n\n# The tables and figures (headers and row labels only)\n\n{exhibit_headers(ex)}\n\n# The paper\n\n{text}",
-                     ESTIMANDS_SCHEMA, model=model, max_tokens=MAX_OUT, on_truncated=lambda u: u + SHORT_A)
-    verify_estimands(es, pages, rpages)
-    derive_findings(es)
+    es = load_primary("estimands") if "a" not in rerun else None
+    if es is None:
+        keys["a"] = "estimands:1" + (sfx if "a" in rerun else "")
+        es = cached_call(cache, client, keys["a"], estimands_prompt(),
+                         f"Title: {title}\n\n# The tables and figures (headers and row labels only)\n\n{exhibit_headers(ex)}\n\n# The paper\n\n{text}",
+                         ESTIMANDS_SCHEMA, model=model, max_tokens=MAX_OUT, on_truncated=lambda u: u + SHORT_A)
+        verify_estimands(es, pages, rpages)
+        derive_findings(es)
     print(f"  a estimands: {len(es.get('tasks') or [])} tasks, {len(es.get('arms') or [])} arms, {len(es.get('outcomes') or [])} outcomes, "
           f"{len(es.get('estimands') or [])} estimands {time.time() - t0:.0f}s", flush=True)
     # c: the estimates
-    em = cached_call(cache, client, "estimates:1", estimates_prompt(),
-                     f"Title: {title}\n\n# Pass a: what the paper estimates\n\n{estimands_text(es)}\n\n# Pass b: the exhibits as printed\n\n{exhibits_text(ex)}"
-                     f"\n\n# The paper (for the role of each estimate only)\n\n{text}",
-                     ESTIMATES_SCHEMA, model=model, max_tokens=MAX_OUT, on_truncated=lambda u: u + SHORT_C)
-    verify_estimates(em, pages, rpages)
+    em = load_primary("estimates") if "c" not in rerun else None
+    if em is None:
+        keys["c"] = "estimates:1" + (sfx if "c" in rerun else "")
+        em = cached_call(cache, client, keys["c"], estimates_prompt(),
+                         f"Title: {title}\n\n# Pass a: what the paper estimates\n\n{estimands_text(es)}\n\n# Pass b: the exhibits as printed\n\n{exhibits_text(ex)}"
+                         f"\n\n# The paper (for the role of each estimate only)\n\n{text}",
+                         ESTIMATES_SCHEMA, model=model, max_tokens=MAX_OUT, on_truncated=lambda u: u + SHORT_C)
+        verify_estimates(em, pages, rpages)
     print(f"  c estimates: {len(em.get('estimates') or [])} estimates ({sum(1 for x in em.get('estimates') or [] if x.get('role') == 'main')} main), "
           f"{len(em.get('unmatched_estimands') or [])} estimands unmatched, {len(em.get('orphan_numbers') or [])} orphan numbers {time.time() - t0:.0f}s", flush=True)
     # d: the design
-    de = cached_call(cache, client, f"design:{design_hash()}", design_prompt(),
-                     f"Title: {title}\n\n# The tasks and arms (from pass a; ids fixed)\n\n{tasks_arms_text(es)}\n\n# The paper\n\n{text}",
-                     DESIGN_SCHEMA, model=model, max_tokens=MAX_OUT)
+    de = load_primary("design") if "d" not in rerun else None
+    if de is None:
+        keys["d"] = f"design:{design_hash()}" + (sfx if "d" in rerun else "")
+        de = cached_call(cache, client, keys["d"], design_prompt(),
+                         f"Title: {title}\n\n# The tasks and arms (from pass a; ids fixed)\n\n{tasks_arms_text(es)}\n\n# The paper\n\n{text}",
+                         DESIGN_SCHEMA, model=model, max_tokens=MAX_OUT)
     print(f"  d design: {len(de.get('tasks') or [])} tasks filled {time.time() - t0:.0f}s", flush=True)
     canon_ids(es, em, de)
     rec = assemble(es, em, de, ex)
@@ -867,23 +893,25 @@ def run(rid, title, client, model=MODEL):
         if isinstance(c, dict) and c.get("quote") is not None and path in qcheck:
             c["_check"] = qcheck[path]
     issues = C.run_all(rec, quotes, pages)
+    pass_issues, pass_summary = PC.run_all(ex, es, em)          # the deterministic checks over the pass files (pass_checks.py)
+    issues += pass_issues
     usage = {}
-    for k in ("exhibits:1", "estimands:1", "estimates:1", f"design:{design_hash()}"):
+    for k in keys.values():
         u = (cache.get(k) or {}).get("usage") or {}
         for kk in ("input_tokens", "output_tokens", "thinking_tokens"):
             usage[kk] = usage.get(kk, 0) + (u.get(kk) or 0)
-    meta = {"at": time.strftime("%Y-%m-%d %H:%M"), "model": model, "hash": f"{h}+{design_hash()}", "usage": usage,
+    meta = {"at": time.strftime("%Y-%m-%d %H:%M"), "model": model, "hash": f"{h}+{design_hash()}", "usage": usage, "run": run_tag, "rerun": "".join(rerun) if run_tag else None,
             "cost": cost(usage.get("input_tokens", 0), usage.get("output_tokens", 0) + usage.get("thinking_tokens", 0), model)}
-    out = OUT / rid
     out.mkdir(parents=True, exist_ok=True)
     for name, obj in (("exhibits", ex), ("estimands", es), ("estimates", em), ("design", de)):
         (out / f"{name}.json").write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
     tasks = rec["tasks"]
-    model_file = {"record_id": rid, "title": title, "status": "done", "mode": "split", "model": model, "prompt_hash": h,
+    model_file = {"record_id": rid, "title": title, "status": "done", "mode": "split", "model": model, "prompt_hash": h, "run": run_tag,
                   "schema_hash": T.schema_hash(), "extracted_at": meta["at"], "abstract_withheld": abs_dropped,
                   "n_tasks": len(tasks), "n_arms": sum(len(t["arms"]) for t in tasks), "n_results": sum(len(t["results"]) for t in tasks),
                   "quotes_total": len(quotes), "quotes_failed": sum(q["check"] not in FOUND for q in quotes),
                   "issues_fail": sum(i["severity"] == "fail" for i in issues), "issues_warn": sum(i["severity"] == "warn" for i in issues),
+                  "exhibit_coverage": pass_summary["exhibit_coverage"],
                   "usage": usage, "record": rec, "quotes": quotes, "issues": issues}
     (out / "record.json").write_text(json.dumps(model_file, indent=1, ensure_ascii=False), encoding="utf-8")
     (out / "review.md").write_text(review_md(rid, title, ex, es, em, de, rec, quotes, issues, meta), encoding="utf-8")
@@ -896,8 +924,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rid", required=True, action="append", help="a pool record id (repeatable)")
     ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--run", help="a tag for an independent second run (same prompt, a fresh answer), written to labeling/split/<rid>/runs/<tag>/")
+    ap.add_argument("--rerun", default="b,a,c,d", help="with --run: the passes to call again (comma list of b,a,c,d); the others load from the primary run")
     ap.add_argument("--yes", action="store_true")
     a = ap.parse_args()
+    rerun = tuple(x.strip() for x in a.rerun.split(",") if x.strip() in ("b", "a", "c", "d"))
     tt = titles()
     nodes = S.schema_nodes(DESIGN_SCHEMA)
     print(f"split prompt {split_hash()} ({len(estimands_prompt()) // 4:,} + {len(estimates_prompt()) // 4:,} + {len(design_prompt()) // 4:,} tokens of instructions; "
@@ -911,7 +942,7 @@ def main() -> int:
     for rid in a.rid:
         print(f"{rid} {tt.get(rid, '')[:80]}", flush=True)
         try:
-            run(rid, tt.get(rid, ""), client, a.model)
+            run(rid, tt.get(rid, ""), client, a.model, run_tag=a.run, rerun=rerun)
         except Exception as e:
             print(f"  error: {str(e)[:300]}", flush=True)
             failed.append(rid)                                   # the next paper still runs
