@@ -23,6 +23,7 @@ dataset.json (the nested final records). --strict exits 1 when a final record fa
 import argparse
 import csv
 import json
+import re
 import math
 import sys
 from pathlib import Path
@@ -35,7 +36,7 @@ from ..screening.common import load_pool  # noqa: E402
 from . import checks as C  # noqa: E402
 from . import taxonomy as T  # noqa: E402
 from .complexity import load_complexity  # noqa: E402
-from .extract import MODEL_DIR, load_model  # noqa: E402
+from .records import all_records  # noqa: E402
 from .pull import CORRECTIONS, ekey, norm_s, plain  # noqa: E402
 from .relabel import load_relabel  # noqa: E402
 from .summarize import load_summary  # noqa: E402
@@ -62,10 +63,22 @@ def load_mapping():
 
 
 def load_frame():
+    """Per paper, from the unit-level frame (sampling_frame.py): stratum (T if any unit is T), the sampled units, the coders."""
     if not FRAME.exists():
         return {}
+    out = {}
     with FRAME.open(encoding="utf-8") as f:
-        return {r["record_id"]: r for r in csv.DictReader(f)}
+        for r in csv.DictReader(f):
+            if not r.get("task_id"):
+                continue
+            d = out.setdefault(r["record_id"], {"record_id": r["record_id"], "stratum": "U", "pi": "", "primary": "", "second": "", "sampled_units": [], "n_units": 0})
+            d["n_units"] += 1
+            if r.get("stratum") == "T":
+                d["stratum"] = "T"
+            if str(r.get("sampled")) == "1":
+                d["sampled_units"].append((r["task_id"], r["outcome_id"], r["subgroup"], r.get("pi")))
+                d["primary"] = d["primary"] or r.get("primary", ""); d["second"] = d["second"] or r.get("second", "")
+    return out
 
 
 def corrections_for(rid, frame_row):
@@ -203,38 +216,54 @@ def runs_cols(obj):
 
 
 def final_record(mrec, corr):
-    """The model record (plain) with the coder's record on top when the paper was reviewed."""
+    """The model record (plain) with the coder's record on top, task by task: a coder's task replaces the model's
+    where the coder verified it (corr["tasks_verified"], or every coder task when the paper is reviewed in full);
+    the model's other tasks stay. Rows inside a task are matched by the model's estimate id where the coder kept
+    it, else by the estimand key. Returns (record, source, tasks_verified)."""
     mp = plain(mrec["record"])
-    if not corr or not corr.get("reviewed"):
-        return mp, "model"
+    if not corr or not (corr.get("reviewed") or corr.get("tasks_verified")):
+        return mp, "model", set()
     h = corr["human"]
+    verified = set(corr.get("tasks_verified") or []) if not corr.get("reviewed") else {str(t.get("task_id")) for t in h.get("tasks") or []}
     study = dict(mp["study"])
-    if h.get("study"):
+    if h.get("study") and corr.get("reviewed"):
         study.update({k: v for k, v in h["study"].items() if k != "_proposed"})
         if h["study"].get("_proposed"):
             study["_proposed"] = {**(study.get("_proposed") or {}), **h["study"]["_proposed"]}
-    tasks = []
-    m_tasks = {t.get("task_id"): t for t in mp["tasks"]}
-    for ht in h.get("tasks") or []:
-        base = dict(m_tasks.get(ht.get("task_id")) or {})
+    m_tasks = {str(t.get("task_id")): t for t in mp["tasks"]}
+    h_tasks = {str(t.get("task_id")): t for t in h.get("tasks") or []}
+    tasks, done = [], set()
+    for tid, ht in h_tasks.items():
+        if tid not in verified:
+            continue
+        base = dict(m_tasks.get(tid) or {})
         t = {**base, **{k: v for k, v in ht.items() if k not in ("arms", "outcomes", "results", "_proposed")}}
         if ht.get("_proposed"):
             t["_proposed"] = {**(base.get("_proposed") or {}), **ht["_proposed"]}
         m_arms = {a.get("arm_id"): a for a in base.get("arms") or []}
         t["arms"] = [{**(m_arms.get(a.get("arm_id")) or {}), **{k: v for k, v in a.items() if k != "_proposed"},
                       **({"_proposed": a["_proposed"]} if a.get("_proposed") else {})} for a in ht.get("arms") or []]
-        m_rows = {}
+        m_rows, by_est = {}, {}
         for r in base.get("results") or []:
             m_rows.setdefault(ekey(r), []).append(r)
+            eid = r.get("estimate") or r.get("estimate_id")
+            if eid:
+                by_est[str(eid)] = r
         rows = []
         for hr in ht.get("results") or []:
-            src = (m_rows.get(ekey(hr)) or [{}])
-            mr = src.pop(0) if src and src[0] else {}
-            rows.append({**mr, **{k: v for k, v in hr.items() if k != "_proposed"},
-                         **({"_proposed": hr["_proposed"]} if hr.get("_proposed") else {})})
+            eid = str(hr.get("estimate") or hr.get("estimate_id") or "")
+            mr = by_est.get(eid) if eid else None
+            if mr is None:
+                src = m_rows.get(ekey(hr)) or []
+                mr = src.pop(0) if src else {}
+            rows.append({**mr, **{k: v for k, v in hr.items() if k != "_proposed"}, **({"_proposed": hr["_proposed"]} if hr.get("_proposed") else {})})
         t["results"] = rows
-        tasks.append(t)
-    return {"study": study, "tasks": tasks}, corr.get("coder") or "coder"
+        tasks.append(t); done.add(tid)
+    for tid, mt in m_tasks.items():                                     # the model's tasks the coder did not verify
+        if tid not in done:
+            tasks.append(mt)
+    src = corr.get("coder") or "coder"
+    return {"study": study, "tasks": tasks}, (src if corr.get("reviewed") else f"{src} (tasks {', '.join(sorted(done))})"), done
 
 
 # ------------------------------------------------------------------ effect sizes
@@ -345,14 +374,21 @@ def main() -> int:
     mapping, frame, pool = load_mapping(), load_frame(), load_pool()
     study_rows, task_rows, arm_rows, result_rows, cell_rows, check_rows, stmt_rows, paper_rows, nested = ([] for _ in range(9))
     n_mapped, n_fail = 0, 0
-    for p in sorted(MODEL_DIR.glob("*.json")):
-        rid = p.stem
-        mrec = load_model(rid)
+    model_result_rows, model_task_rows = [], []
+    for rid, mrec in sorted(all_records().items()):
         if not mrec or mrec.get("status") != "done":
             continue
         fr = frame.get(rid) or {}
         corr, all_corr = corrections_for(rid, fr)
-        rec, source = final_record(mrec, corr)
+        rec, source, tasks_verified = final_record(mrec, corr)
+        units_verified = {tuple(u) for u in (corr or {}).get("units_verified") or []}
+        unit_of = lambda t, r: (str(t.get("task_id")), str(C.value_of(r.get("outcome")) or r.get("measure") or ""), " ".join(str(C.value_of(r.get("subgroup")) or "full sample").split()).lower())
+        mp0 = plain(mrec["record"]); add_effect_sizes(mp0)
+        for t in mp0["tasks"]:
+            model_task_rows.append({"record_id": rid, **{k: v for k, v in t.items() if k not in ("arms", "results") + HIDDEN}})
+            for r in t.get("results") or []:
+                model_result_rows.append({"record_id": rid, "task_id": t.get("task_id"), "estimand": "|".join(str(x) for x in ekey(r)), **{k: v for k, v in r.items() if k not in HIDDEN},
+                                          "task_label": t.get("task_label"), "unit": "|".join(unit_of(t, r))})
         relabel_issues = []
         n_mapped += apply_relabel(rec, rid, source, relabel_issues)
         n_mapped += apply_mapping(rec, mapping)
@@ -390,6 +426,8 @@ def main() -> int:
                 arm, vs = arms_by_id.get(r.get("arm")) or {}, arms_by_id.get(r.get("vs_arm")) or {}
                 result_rows.append({"record_id": rid, "task_id": tid, "estimand": "|".join(str(x) for x in ekey(r)),
                                     **{k: v for k, v in r.items() if k not in HIDDEN}, **runs_cols(r), "proposed": r.get("_proposed"),
+                                    "unit": "|".join(unit_of(t, r)), "task_verified": int(str(tid) in tasks_verified), "unit_verified": int(unit_of(t, r) in units_verified),
+                                    "source_exhibit": str(r.get("source") or "").split(",")[0].strip(),
                                     "task_label": t.get("task_label"), "soc_major_group": t.get("soc_major_group"),
                                     "research_design": st.get("research_design"), "experimental_design": st.get("experimental_design"),
                                     "complex_model": c.get("complex"),
@@ -402,10 +440,16 @@ def main() -> int:
         others = {c["coder"]: c for c in all_corr if c is not corr}
         for path, (f, lvl, val) in final_cells.items():
             mv = model_cells.get(path)
+            ti = re.match(r"tasks\[(\d+)\]", path)
+            t_of = rec["tasks"][int(ti.group(1))] if ti and int(ti.group(1)) < len(rec["tasks"]) else None
+            rm = re.match(r"tasks\[(\d+)\]\.results\[(\d+)\]", path)
+            r_of = (t_of.get("results") or [])[int(rm.group(2))] if rm and t_of and int(rm.group(2)) < len(t_of.get("results") or []) else None
             row = {"record_id": rid, "path": path, "field": f, "level": lvl, "model_value": mv, "final_value": val,
                    "corrected": int(source != "model" and not C.value_of(mv) == val and str(mv) != str(val)),
                    "source": source, "coder": (corr or {}).get("coder", ""), "mode": (corr or {}).get("mode", ""),
-                   "stratum": fr.get("stratum", ""), "pi": fr.get("pi", "")}
+                   "stratum": fr.get("stratum", ""), "pi": fr.get("pi", ""),
+                   "task_verified": int(bool(t_of) and str(t_of.get("task_id")) in tasks_verified), "unit_verified": int(bool(r_of) and unit_of(t_of, r_of) in units_verified),
+                   "source_exhibit": str((r_of or {}).get("source") or "").split(",")[0].strip()}
             for coder, c in others.items():
                 hv = next((x["human"] for x in c.get("diffs") or [] if x["path"] == path), "__same__")
                 row[f"value_{coder}"] = "" if hv == "__same__" else hv
@@ -431,6 +475,8 @@ def main() -> int:
     write_csv(DATASET / "tasks.csv", task_rows, cols(task_rows, ["record_id", "task_id"]))
     write_csv(DATASET / "arms.csv", arm_rows, cols(arm_rows, ["record_id", "task_id", "arm_id"]))
     write_csv(DATASET / "results.csv", result_rows, cols(result_rows, ["record_id", "task_id", "arm", "vs_arm", "measure", "subgroup", "horizon", "estimand"]))
+    write_csv(DATASET / "results_model.csv", model_result_rows, cols(model_result_rows, ["record_id", "task_id", "arm", "vs_arm", "measure", "subgroup", "horizon", "estimand"]))
+    write_csv(DATASET / "tasks_model.csv", model_task_rows, cols(model_task_rows, ["record_id", "task_id"]))
     write_csv(DATASET / "cells.csv", cell_rows, cols(cell_rows, ["record_id", "path", "field", "level", "model_value", "final_value", "corrected", "source", "coder", "mode", "stratum", "pi"]))
     write_csv(DATASET / "checks.csv", check_rows, ["record_id", "source", "path", "code", "severity", "message"])
     write_csv(DATASET / "statements.csv", stmt_rows, ["record_id", "id", "statement", "quote", "page", "check", "result_ref"])

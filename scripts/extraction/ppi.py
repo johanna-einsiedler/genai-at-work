@@ -135,7 +135,8 @@ def bootstrap_ci(stat, data, n_boot=BOOT, seed=0):
 
 def paper_aggregate(rows, key, value, denom=None):
     """{record_id: (u, v)} from result rows: u = sum of value over rows with the condition,
-    v = number of such rows (or denom(row))."""
+    v = number of such rows (or denom(row)); both weighted by the row's `_w` (the two-stage
+    expansion U_i/u_i of a sampled unit; 1 when absent)."""
     out = {}
     for r in rows:
         rid = r[key]
@@ -143,11 +144,12 @@ def paper_aggregate(rows, key, value, denom=None):
         val = value(r)
         if val is None:
             continue
-        out[rid] = (u + val, v + (denom(r) if denom else 1.0))
+        w = float(r.get("_w") or 1.0)
+        out[rid] = (u + w * val, v + w * (denom(r) if denom else 1.0))
     return out
 
 
-def estimate(spec, model_rows, human_rows, frame, bootstrap=True):
+def estimate(spec, model_rows, human_rows, frame, bootstrap=True, model_lab_rows=None):
     """One dashboard statistic.
 
     spec: {"id", "label", "kind": "share" | "mean" | "count", "unit": "paper" | "row",
@@ -161,6 +163,9 @@ def estimate(spec, model_rows, human_rows, frame, bootstrap=True):
     value, cond = spec["value"], spec.get("cond", lambda r: True)
     m_agg = paper_aggregate([r for r in model_rows if cond(r)], "record_id", value)
     h_agg = paper_aggregate([r for r in human_rows if cond(r)], "record_id", value)
+    # f_hat: the model's own rows of the units the coders verified, expanded with the same weights (two-stage design);
+    # without model_lab_rows the model's paper value over all units stands in (a one-stage design)
+    ml_agg = paper_aggregate([r for r in (model_lab_rows if model_lab_rows is not None else model_rows) if cond(r)], "record_id", value)
     ids = sorted({r["record_id"] for r in model_rows})
     labelled = {rid for rid in ids if rid in {r["record_id"] for r in human_rows}}
     strata = {}
@@ -176,7 +181,7 @@ def estimate(spec, model_rows, human_rows, frame, bootstrap=True):
             f_all = np.array([1.0 if m_agg.get(r, (0, 0))[1] > 0 else 0.0 for r in members]) if unit == "row" else \
                 np.array([m_agg.get(r, (0.0, 0))[0] for r in members])
             lab = [r for r in members if r in labelled]
-            f_lab = np.array([f_all[members.index(r)] for r in lab])
+            f_lab = np.array([(1.0 if ml_agg.get(r, (0, 0))[1] > 0 else 0.0) if unit == "row" else ml_agg.get(r, (0.0, 0))[0] for r in lab])
             y_lab = np.array([(1.0 if h_agg.get(r, (0, 0))[1] > 0 else 0.0) if unit == "row" else h_agg.get(r, (0.0, 0))[0] for r in lab])
             if s == "U":
                 res = ppi_mean(f_all, f_lab, y_lab)
@@ -191,11 +196,16 @@ def estimate(spec, model_rows, human_rows, frame, bootstrap=True):
             u_all = np.array([m_agg.get(r, (0.0, 0.0))[0] for r in members])
             v_all = np.array([m_agg.get(r, (0.0, 0.0))[1] for r in members])
             lab = [r for r in members if r in labelled]
-            u_lab = np.array([u_all[members.index(r)] for r in lab]); v_lab = np.array([v_all[members.index(r)] for r in lab])
+            u_lab = np.array([ml_agg.get(r, (0.0, 0.0))[0] for r in lab]); v_lab = np.array([ml_agg.get(r, (0.0, 0.0))[1] for r in lab])
             yu_lab = np.array([h_agg.get(r, (0.0, 0.0))[0] for r in lab]); yv_lab = np.array([h_agg.get(r, (0.0, 0.0))[1] for r in lab])
             if s == "U":
                 res = ppi_ratio(u_all, v_all, u_lab, v_lab, yu_lab, yv_lab)
                 n_lab_u += len(lab)
+                if bootstrap and len(lab) >= 5:                   # a percentile interval over papers, the cluster
+                    data = {"lab": np.array(list(zip(u_lab, v_lab, yu_lab, yv_lab))), "all": np.array(list(zip(u_all, v_all)))}
+                    def _stat(d):
+                        return ppi_ratio(d["all"][:, 0], d["all"][:, 1], d["lab"][:, 0], d["lab"][:, 1], d["lab"][:, 2], d["lab"][:, 3])["theta"]
+                    res["ci_boot"] = list(bootstrap_ci(_stat, data, n_boot=600, seed=1))
             else:
                 yu = np.array([yu_lab[lab.index(r)] if r in lab else u_all[members.index(r)] for r in members])
                 yv = np.array([yv_lab[lab.index(r)] if r in lab else v_all[members.index(r)] for r in members])
@@ -225,7 +235,8 @@ def estimate(spec, model_rows, human_rows, frame, bootstrap=True):
     u = detail.get("U") or {}
     lam = u.get("lam", float("nan"))
     g = (u["se_classical"] / u["se"]) ** 2 if u.get("se") and u.get("se_classical") else float("nan")
-    out = {"id": spec["id"], "label": spec.get("label", spec["id"]), "kind": kind, "N": N, "n_labelled": len(labelled),
+    boot = (detail.get("U") or {}).get("ci_boot")
+    out = {"id": spec["id"], "label": spec.get("label", spec["id"]), "kind": kind, "N": N, "n_labelled": len(labelled), "ci_boot": boot,
            "n_labelled_random": n_lab_u, "model_only": model_only, "theta": theta, "se": se,
            "ci": [theta - Z * se, theta + Z * se] if not math.isnan(se) else [float("nan")] * 2,
            "classical": u.get("classical", float("nan")), "classical_ci": ([u["classical"] - Z * u["se_classical"], u["classical"] + Z * u["se_classical"]]
@@ -258,7 +269,41 @@ def _coverage(fn, reps=400, seed=1):
     return hits / reps, float(np.mean(widths)), float(np.nanmean(lams))
 
 
+def _sim_two_stage(rng, N=300, n_units=60, acc_sd=0.15, p=0.5):
+    """Papers with 1–8 units; the statistic is a mean over units (a ratio of paper sums); a random sample of units
+    across papers is verified; returns (truth, f_all, v_all, lab arrays) for ppi_ratio with the expansion weights."""
+    M = rng.integers(1, 9, N)
+    truth_units = [rng.normal(p + 0.3 * rng.normal(), 1.0, m) for m in M]            # between-paper heterogeneity (clustering)
+    model_units = [t + rng.normal(0, acc_sd, len(t)) + 0.05 for t in truth_units]       # a biased, noisy model
+    u_all = np.array([f.sum() for f in model_units]); v_all = M.astype(float)
+    units = [(i, j) for i in range(N) for j in range(M[i])]
+    pick = rng.choice(len(units), n_units, replace=False)
+    sampled = {}
+    for k in pick:
+        i, j = units[k]; sampled.setdefault(i, []).append(j)
+    lab = sorted(sampled)
+    w = {i: M[i] / len(sampled[i]) for i in lab}
+    u_lab = np.array([w[i] * sum(model_units[i][j] for j in sampled[i]) for i in lab]); v_lab = np.array([w[i] * len(sampled[i]) for i in lab])
+    yu_lab = np.array([w[i] * sum(truth_units[i][j] for j in sampled[i]) for i in lab]); yv_lab = v_lab.copy()
+    truth = sum(t.sum() for t in truth_units) / M.sum()
+    return truth, u_all, v_all, u_lab, v_lab, yu_lab, yv_lab
+
+
 def _selftest():
+    rng = np.random.default_rng(7)
+    cover = naive_cover = 0; reps = 300
+    for _ in range(reps):
+        truth, u_all, v_all, u_lab, v_lab, yu_lab, yv_lab = _sim_two_stage(rng)
+        r = ppi_ratio(u_all, v_all, u_lab, v_lab, yu_lab, yv_lab)
+        cover += r["theta"] - Z * r["se"] <= truth <= r["theta"] + Z * r["se"]
+    cov = cover / reps
+    print(f"two-stage design (units sampled within papers, expanded by U_i/u_i, paper-clustered variance): coverage {cov:.3f} "
+          "(the ultimate-cluster variance is exact when few papers are touched, conservative when many are)")
+    assert 0.92 <= cov <= 0.995, cov          # conservative by design: the touched papers are not a simple random sample of papers
+    return _selftest_one_stage()
+
+
+def _selftest_one_stage():
     ok = True
 
     def share(rng):
@@ -424,10 +469,47 @@ def default_specs(cats):
 
 
 def human_result_rows(cells_path, results):
-    """The coders' result rows: for labelled papers, the final rows (merge put the coder's
-    record there) — results.csv is the final dataset, so the human rows are the rows of
-    papers whose source is a coder."""
-    return [r for r in results if r.get("source") not in ("model", "", None)]
+    """The coders' result rows: the rows of the units a coder verified (merge.py flags unit_verified on the
+    final rows; a paper reviewed in full has every row verified)."""
+    return [r for r in results if r.get("unit_verified") == "1" or (r.get("source") not in ("model", "", None) and r.get("task_verified") == "1")]
+
+
+def unit_weights(frame_rows, model_rows):
+    """{record_id: U_i/u_i}: the expansion of a paper's sampled units to all its units (the two-stage design);
+    U_i counts the paper's units in the model's rows, u_i the sampled ones in the frame."""
+    units = {}
+    for r in model_rows:
+        units.setdefault(r["record_id"], set()).add(r.get("unit"))
+    sampled = {}
+    for r in frame_rows:
+        if r.get("task_id") and str(r.get("sampled")) == "1":
+            sampled.setdefault(r["record_id"], set()).add("|".join((r["task_id"], r["outcome_id"], r["subgroup"])))
+    return {rid: (len(units.get(rid, ())) / len(sampled[rid])) if sampled.get(rid) else 1.0 for rid in units}
+
+
+def accuracy(cells, frame_w):
+    """Error rates per field and level over the verified cells (unit_verified for result cells, task_verified for task and
+    arm cells, reviewed papers for study cells), weighted by the unit expansion, with a paper-clustered standard error
+    (the ratio estimator over paper totals)."""
+    by = {}
+    for c in cells:
+        lvl = c.get("level")
+        ok = (c.get("unit_verified") == "1") if lvl == "result" else (c.get("task_verified") == "1") if lvl in ("task", "arm", "outcome") else (c.get("source") not in ("model", "", None))
+        if not ok:
+            continue
+        w = frame_w.get(c["record_id"], 1.0) if lvl == "result" else 1.0
+        d = by.setdefault((lvl, c.get("field")), {})
+        e, n = d.get(c["record_id"], (0.0, 0.0))
+        d[c["record_id"]] = (e + w * float(c.get("corrected") or 0), n + w)
+    out = []
+    for (lvl, field), per in sorted(by.items()):
+        e = np.array([v[0] for v in per.values()]); n = np.array([v[1] for v in per.values()])
+        if n.sum() <= 0:
+            continue
+        theta = float(e.sum() / n.sum()); k = len(per)
+        se = math.sqrt(_var(e - theta * n) / k) / float(n.mean()) if k > 1 else float("nan")
+        out.append({"level": lvl, "field": field, "error_rate": theta, "se": se, "n_cells": float(n.sum()), "n_papers": k})
+    return out
 
 
 def main() -> int:
@@ -441,15 +523,33 @@ def main() -> int:
     papers = {r["record_id"]: r for r in load_rows(DATASET / "papers.csv")}
     for r in results:
         r["source"] = papers.get(r["record_id"], {}).get("source", "model")
-    frame = {r["record_id"]: r for r in load_rows(FRAME)} if FRAME.exists() else {}
-    # model rows: the model's values for every paper come from dataset.json (model values are kept there per cell)
-    model_rows = [r for r in results]                   # for unreviewed papers the final rows are the model's
+    frame_rows = load_rows(FRAME) if FRAME.exists() else []
+    # the paper-level strata: T when any unit of the paper is in the test set, else U
+    frame = {}
+    for r in frame_rows:
+        if r.get("task_id"):
+            d = frame.setdefault(r["record_id"], {"stratum": "U"})
+            if r.get("stratum") == "T":
+                d["stratum"] = "T"
+    # the model's rows for every paper (results_model.csv), the coders' rows = the verified units of the final dataset
+    model_rows = load_rows(DATASET / "results_model.csv") if (DATASET / "results_model.csv").exists() else [r for r in results]
+    for r in model_rows:
+        r.setdefault("source", "model")
     human_rows = human_result_rows(DATASET / "cells.csv", results)
+    w = unit_weights(frame_rows, model_rows)
+    for r in human_rows:
+        r["_w"] = w.get(r["record_id"], 1.0)
+    verified_units = {(r["record_id"], r.get("unit")) for r in human_rows}
+    model_lab_rows = [dict(r, _w=w.get(r["record_id"], 1.0)) for r in model_rows if (r["record_id"], r.get("unit")) in verified_units]
     cats = {f: sorted({r.get(f) for r in results if r.get(f)}) for f in ("outcome_class", "measured_on", "task_label", "sample_expertise", "ai_role", "design_type")}
-    out = [estimate(s, model_rows, human_rows, frame) for s in default_specs(cats)]
+    out = [estimate(s, model_rows, human_rows, frame, model_lab_rows=model_lab_rows) for s in default_specs(cats)]
+    acc = accuracy(load_rows(DATASET / "cells.csv"), w) if (DATASET / "cells.csv").exists() else []
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps({"generated_from": str(DATASET.relative_to(T.ROOT)), "min_labelled": MIN_LABELLED,
-                                       "estimates": out}, indent=1, default=lambda x: None if isinstance(x, float) and math.isnan(x) else x))
+                                       "design": "two-stage: papers as clusters, task × outcome × subgroup units sampled within; verified units expanded by U_i/u_i",
+                                       "n_papers_labelled": len({r["record_id"] for r in human_rows}), "n_units_verified": len(verified_units),
+                                       "estimates": out, "accuracy": acc}, indent=1, default=lambda x: None if isinstance(x, float) and math.isnan(x) else x))
+    print(f"{len({r['record_id'] for r in human_rows})} labelled papers, {len(verified_units)} verified units; {len(acc)} accuracy rows")
     print(f"{len(out)} estimates -> {a.out}")
     return 0
 

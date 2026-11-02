@@ -34,6 +34,17 @@ amendments) and the hand-written `rules.md`.
 | `dataset/` | the canonical dataset (`merge.py`): study, tasks, arms, results (with g), cells, checks, statements, papers |
 | `split/<rid>/` | the four-pass trial (`split.py`): the passes (`exhibits`, `estimands`, `estimates`, `design`), the assembled `record.json`, `review.md`; and the abstract's claims against the record (`claims.py`): `claims.json`, `claims.md` |
 
+## Verification of the extraction (2 Nov 2026)
+
+```
+python3 -m scripts.extraction.split --rid RID … --run r2 --rerun b,a,c,d --yes   # an independent second run ($1.40/paper), under split/<rid>/runs/r2/
+python3 -m scripts.extraction.stability --all                 # runs aligned by content; _runs on the primary record; split/unstable.csv
+python3 -m scripts.extraction.pass_checks --all               # the deterministic checks over the pass files (also run inside split.py)
+python3 -m scripts.extraction.sampling_frame --status         # the task × outcome × subgroup units; --draw N draws the validation sample (later)
+python3 -m scripts.extraction.metalens --import --split --frame   # structure-blind imports restricted to the sampled units
+python3 -m scripts.extraction.pull && python3 -m scripts.extraction.merge && python3 -m scripts.extraction.ppi   # corrections → dataset (+ results_model.csv) → two-stage PPI
+```
+
 ## One batch, in order
 
 ```

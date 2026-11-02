@@ -12,9 +12,15 @@ is its PDF's file name (<record_id>.pdf). Two export shapes are read: the datase
 
 For every paper of an export, the coder's record is rebuilt in the model record's shape
 (study, tasks with arms and results, plain values) and diffed against
-labeling/model/<rid>.json: tasks are matched by task_id, arms by arm_id, result rows
-by their estimand key (arm, vs_arm, measure, subgroup, horizon), so an added or deleted row
-survives as such. Written to labeling/corrections/<rid>.<coder>.json with the
+the model record (labeling/split/<rid>/record.json, else labeling/model/<rid>.json): tasks are
+matched by task_id, arms by arm_id, result rows by the model's estimate id where the coder kept
+it (a row accepted from the model's estimates table) and else by their estimand key (arm,
+vs_arm, measure, subgroup, horizon), so an added or deleted row survives as such. The
+paper-level tables of the structure-blind layout come along: `matches` (the coder's matching
+of the model's estimands to their units) and `verdicts` (accepted / wrong / duplicate /
+not_an_estimate per model estimate), and from them the units the coder verified in the model's
+own terms (`units_verified`: task, outcome, subgroup). A paper counts as reviewed when every task
+record is verified or flagged, or when labeling/metalens/done.csv (record_id, coder) says so. Written to labeling/corrections/<rid>.<coder>.json with the
 verification status per task and, when an activity file (the dataset's /activity feed saved as
 JSON) is given, the editor and time of each change. The dataset export carries no study-level
 fields; a release export or an activity file does, and the script says when study fields
@@ -34,7 +40,7 @@ if __package__ in (None, ""):
 
 from . import taxonomy as T  # noqa: E402
 from .checks import value_of  # noqa: E402
-from .extract import load_model  # noqa: E402
+from .records import load_record, SPLIT  # noqa: E402
 
 EXPORTS = T.EXTRACTION / "metalens" / "exports"
 CORRECTIONS = T.EXTRACTION / "corrections"
@@ -114,10 +120,14 @@ def human_record(paper):
             status[t.get("task_id") or f"#{rec.get('entry_index')}"] = rec.get("verification_status")
         pm = paper.get("paper_metadata")
         study = human_node(pm, "study") if isinstance(pm, dict) else None
+        if isinstance(pm, dict):
+            tables = {k: [dict(x) for x in (pm.get(k) or []) if isinstance(x, dict)] for k in ("model_estimands", "model_estimates")}
+            status["_tables"] = tables
     else:                                                    # release export: the result object
         res = paper.get("result") or {}
         pm = res.get("paper_metadata") or {}
         study = human_node(pm, "study")
+        status["_tables"] = {k: [dict(x) for x in (pm.get(k) or []) if isinstance(x, dict)] for k in ("model_estimands", "model_estimates")}
         for t in res.get("tasks") or []:
             tt = human_node(t, "task")
             tt["arms"] = [human_node(a, "arm") for a in t.get("arms") or [] if isinstance(a, dict)]
@@ -183,13 +193,25 @@ def diff_records(model_plain, h_study, h_tasks):
                     added.append({"path": f"{at}.arms[+]", "level": "arm", "task_id": tid, "node": ha})
             for aid, (j, ma) in m_arms.items():
                 deleted.append({"path": f"{at}.arms[{j}]", "level": "arm", "task_id": tid, "node": ma})
-            m_rows = {}
+            m_rows, by_est = {}, {}
             for j, mr in enumerate(mt.get("results") or []):
                 m_rows.setdefault(ekey(mr), []).append((j, mr))
+                eid = mr.get("estimate") or mr.get("estimate_id")
+                if eid:
+                    by_est[str(eid)] = (j, mr)
+            taken = set()
             for hr in ht.get("results") or []:
+                eid = str(hr.get("estimate") or hr.get("estimate_id") or "")
+                if eid and eid in by_est and by_est[eid][0] not in taken:           # a row the coder accepted from the model's estimates
+                    j, mr = by_est[eid]; taken.add(j)
+                    m_rows[ekey(mr)] = [x for x in m_rows.get(ekey(mr), []) if x[0] != j]
+                    diff_nodes(mr, hr, "result", f"{at}.results[{j}]", diffs)
+                    continue
                 k = ekey(hr)
-                if m_rows.get(k):
-                    j, mr = m_rows[k].pop(0)
+                cand = [x for x in m_rows.get(k, []) if x[0] not in taken]
+                if cand:
+                    j, mr = cand[0]; taken.add(j)
+                    m_rows[k] = [x for x in m_rows[k] if x[0] != j]
                     diff_nodes(mr, hr, "result", f"{at}.results[{j}]", diffs)
                 else:
                     added.append({"path": f"{at}.results[+]", "level": "result", "task_id": tid, "node": hr})
@@ -202,6 +224,31 @@ def diff_records(model_plain, h_study, h_tasks):
         if tid not in seen:
             deleted.append({"path": f"tasks[{i}]", "level": "task", "task_id": tid, "node": mt})
     return diffs, added, deleted
+
+
+DONE = T.EXTRACTION / "metalens" / "done.csv"                    # record_id, coder[, done_at]: a paper the coder declared finished
+
+
+def done_marker(rid, coder):
+    if not DONE.exists():
+        return False
+    with DONE.open(encoding="utf-8") as f:
+        return any(r.get("record_id") == rid and (r.get("coder") or coder) == coder for r in csv.DictReader(f))
+
+
+def units_verified(rid, matches):
+    """The units (task, outcome, subgroup) of the MODEL's estimands the coder matched or kept, in the model's terms."""
+    f = SPLIT / rid / "estimands.json"
+    if not f.exists() or not matches:
+        return []
+    es = {x["estimand_id"]: x for x in json.loads(f.read_text(encoding="utf-8")).get("estimands") or []}
+    out = set()
+    for m in matches:
+        if m.get("match") in ("matched", "model_only_keep", "model_only_drop", "unsure"):
+            x = es.get(m.get("estimand_id"))
+            if x:
+                out.add((str(x.get("task_id")), str(x.get("outcome_id")), " ".join(str(x.get("subgroup") or "full sample").split()).lower()))
+    return sorted(out)
 
 
 def dataset_name(d, fname):
@@ -264,11 +311,12 @@ def main() -> int:
             if not m:
                 continue
             rid = m.group(0)
-            mrec = load_model(rid)
+            mrec = load_record(rid)
             if not mrec:
                 print(f"   {rid} ({coder}): no model record; skipped", file=sys.stderr)
                 continue
             h_study, h_tasks, status = human_record(p)
+            tables = status.pop("_tables", {}) or {}
             if h_study is None:
                 no_study += 1
             mp = plain(mrec["record"])
@@ -277,10 +325,15 @@ def main() -> int:
                 ev = acts.get((p.get("document_id"), x["path"])) or acts.get((p.get("paper", {}).get("title"), x["path"]))
                 if ev:
                     x.update(editor=ev.get("actor"), at=ev.get("at"))
-            reviewed = bool(status) and all(s in ("verified", "flagged") for s in status.values())
+            done = done_marker(rid, coder)
+            reviewed = done or (bool(status) and all(s in ("verified", "flagged") for s in status.values()))
+            tasks_verified = sorted(t for t, s in status.items() if s in ("verified", "flagged")) if not done else sorted(str(t.get("task_id")) for t in h_tasks)
+            matches = [x for x in tables.get("model_estimands") or [] if x.get("match")]
+            verdicts = [x for x in tables.get("model_estimates") or [] if x.get("verdict")]
             out = {"record_id": rid, "coder": coder, "mode": mode, "dataset": title, "export": f.name, "kind": kind,
                    "schema_hash": T.schema_hash(), "prompt_hash": mrec.get("prompt_hash"),
-                   "exported_at": f.stat().st_mtime, "reviewed": reviewed, "verification": status,
+                   "exported_at": f.stat().st_mtime, "reviewed": reviewed, "verification": status, "done_marker": done,
+                   "tasks_verified": tasks_verified, "matches": matches, "verdicts": verdicts, "units_verified": units_verified(rid, matches),
                    "study_read": h_study is not None, "human": {"study": h_study, "tasks": h_tasks},
                    "diffs": diffs, "added": added, "deleted": deleted,
                    "n_changed": sum(x["kind"] == "changed" for x in diffs), "n_filled": sum(x["kind"] == "filled" for x in diffs)}
