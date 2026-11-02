@@ -5,8 +5,9 @@
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
+ "run": null,
  "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-01 07:46",
+ "extracted_at": "2026-11-02 07:01",
  "abstract_withheld": false,
  "n_tasks": 1,
  "n_arms": 3,
@@ -14,7 +15,12 @@
  "quotes_total": 80,
  "quotes_failed": 0,
  "issues_fail": 3,
- "issues_warn": 10,
+ "issues_warn": 22,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 0,
+  "referenced": 0,
+  "ratio": null
+ },
  "usage": {
   "input_tokens": 106213,
   "output_tokens": 23649,
@@ -357,6 +363,18 @@
         "level": "high",
         "notes": "Information about the control arm is explicit."
        }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {
+        "sample_expertise": [
+         [
+          "expert",
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -445,6 +463,24 @@
        "arm": {
         "level": "high",
         "notes": "Treatment arm descriptors, scale, and tool used are well specified."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {
+        "sample_expertise": [
+         [
+          "expert",
+          1
+         ]
+        ],
+        "ai_model": [
+         [
+          "GPT-4 and eventually GPT-4o",
+          1
+         ]
+        ]
        }
       }
      },
@@ -535,6 +571,11 @@
         "level": "high",
         "notes": "Pre-treatment characteristics are clear."
        }
+      },
+      "_runs": {
+       "found": 1,
+       "of": 2,
+       "alt": {}
       }
      }
     ],
@@ -666,7 +707,19 @@
         "For collaboration networks, degree centrality increased by 7.77 in the treatment group compared to 1.12 in the control group (MAI-Mcontrol = 6.65; p < .001).",
         14
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {
+        "n_obs": [
+         [
+          316,
+          1
+         ]
+        ]
+       }
+      }
      },
      {
       "measure": "Knowledge network in-degree centrality",
@@ -795,7 +848,19 @@
         "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant (b = -3.954; p < .05), indicating that generalists experienced a smaller gain.",
         16
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {
+        "n_obs": [
+         [
+          282,
+          1
+         ]
+        ]
+       }
+      }
      },
      {
       "measure": "Collaboration network degree centrality",
@@ -924,7 +989,19 @@
         "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).",
         15
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {
+        "n_obs": [
+         [
+          282,
+          1
+         ]
+        ]
+       }
+      }
      },
      {
       "measure": "Collaboration network in-degree centrality",
@@ -1053,7 +1130,19 @@
         "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).",
         15
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {
+        "n_obs": [
+         [
+          282,
+          1
+         ]
+        ]
+       }
+      }
      },
      {
       "measure": "Collaboration network out-degree centrality",
@@ -1182,7 +1271,19 @@
         "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).",
         15
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {
+        "n_obs": [
+         [
+          282,
+          1
+         ]
+        ]
+       }
+      }
      },
      {
       "measure": "Number of projects managed",
@@ -1311,7 +1412,19 @@
         "As shown in Table 4b, the interaction term between GenAI adoption and generalist status for output was positive and significant (b = 2.48; p < .01), indicating that generalists experience a substantially higher absolute increase in output than specialists.",
         18
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {
+        "n_obs": [
+         [
+          282,
+          1
+         ]
+        ]
+       }
+      }
      },
      {
       "measure": "Number of projects managed",
@@ -1445,7 +1558,12 @@
         "The results of our analysis show that generalists’ output, measured by projects managed, was significantly higher after the implementation of grounded GenAI (MAI.post = 16.30; SDAI.post = 4.63) compared to the baseline output before the implementation (MAI.pre = 12.7; SDAI.pre = 4.63; t = 13.17; p < .001).",
         18
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 1,
+       "of": 2,
+       "alt": {}
+      }
      },
      {
       "measure": "Number of projects managed",
@@ -1579,11 +1697,36 @@
         "The results for specialists show similar significant patterns after the implementation of grounded GenAI (MAI.post = 5.42; SDAI.post = 3.58) compared to the baseline output before the implementation (MAI.pre = 4.29; SDAI.pre = 3.08; t = 6.39; p < .001).",
         18
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 1,
+       "of": 2,
+       "alt": {}
+      }
      }
+    ],
+    "_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {}
+    }
+   }
+  ],
+  "_runs": {
+   "found": 2,
+   "of": 2,
+   "alt": {
+    "focus_topic": [
+     [
+      [
+       "productivity",
+       "substitute_complement"
+      ],
+      1
+     ]
     ]
    }
-  ]
+  }
  },
  "quotes": [
   {
@@ -2146,6 +2289,154 @@
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O2"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O5"
+  },
+  {
+   "severity": "warn",
+   "path": "study.focus_topic",
+   "code": "runs_disagree",
+   "message": "the runs give ('productivity',) and ('productivity', 'substitute_complement')"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].arms[0].sample_expertise",
+   "code": "runs_disagree",
+   "message": "the runs give 'mixed' and 'expert'"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].arms[1].sample_expertise",
+   "code": "runs_disagree",
+   "message": "the runs give 'mixed' and 'expert'"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].arms[1].ai_model",
+   "code": "runs_disagree",
+   "message": "the runs give 'grounded models building on GPT-4 and eventually GPT-4o as the foundational model' and 'GPT-4 and eventually GPT-4o'"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[1]",
+   "code": "runs_disagree",
+   "message": "estimate est_E4_text: run r2 gives n_obs=316"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[3]",
+   "code": "runs_disagree",
+   "message": "estimate est_E10_text: run r2 gives n_obs=282"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[5]",
+   "code": "runs_disagree",
+   "message": "estimate est_E12_text: run r2 gives n_obs=282"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[7]",
+   "code": "runs_disagree",
+   "message": "estimate est_E13_text: run r2 gives n_obs=282"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[9]",
+   "code": "runs_disagree",
+   "message": "estimate est_E14_text: run r2 gives n_obs=282"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[11]",
+   "code": "runs_disagree",
+   "message": "estimate est_E16_text: run r2 gives n_obs=282"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[13]",
+   "code": "not_in_all_runs",
+   "message": "estimate est_E25_text has no counterpart in run r2"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[15]",
+   "code": "not_in_all_runs",
+   "message": "estimate est_E26_text has no counterpart in run r2"
   }
- ]
+ ],
+ "stability": {
+  "run": "r2",
+  "tasks_primary": 1,
+  "tasks_run": 1,
+  "tasks_matched": 1,
+  "arms_primary": 3,
+  "arms_matched": 2,
+  "outcomes_primary": 8,
+  "outcomes_matched": 8,
+  "estimands_both": 24,
+  "estimands_only_primary": 2,
+  "estimands_only_run": 0,
+  "estimates_primary": 8,
+  "estimates_stable": 0,
+  "estimates_differ": 6,
+  "estimates_missing": 2,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
+  "share_unstable_estimates": 1.0,
+  "design_agreement": {
+   "study": [
+    11,
+    12
+   ],
+   "tasks": [
+    4,
+    4
+   ],
+   "arms": [
+    13,
+    16
+   ]
+  }
+ }
 }

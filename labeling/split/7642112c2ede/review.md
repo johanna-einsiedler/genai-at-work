@@ -1,6 +1,6 @@
 # Split extraction, a trial — how has the rise of Chatgpt impacted Github users? - analysing organisational user activity (7642112c2ede)
 
-Four passes run 2026-11-01 07:52 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 154,049 input and 63,363 output tokens, about $1.07. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 154,049 input and 63,363 output tokens, about $1.07. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -496,7 +496,7 @@ Event study plot showing point estimates and confidence intervals over time for 
 | T1 | C |  | Code efficiency (l_totalEvents) | Organization Users on Business days |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (3), row Italy_x_After_ban |
 | T1 | T1 | C | Code efficiency (l_totalEvents) | Organization Users on Business days |  | main | ✓ |  |  |  | 0.1252*** | -0.0404 | 0.0019 | Table 5, col (3), row Italy_x_After_ban |
 
-### Checks: 0 failing, 41 warnings
+### Checks: 0 failing, 83 warnings
 
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 29008 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.0363 is on the cited page but not in the quote
@@ -539,3 +539,43 @@ Event study plot showing point estimates and confidence intervals over time for 
 - **warn** `tasks[0].results[19].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[24].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[25].finding_type` other_without_term: finding_type is other without a proposed term
+- **warn** `estimates[est_1]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': '(1)', 'row': 'Italy_x_After_ban', 'page': 44}
+- **warn** `estimates[est_1]` number_not_in_source_row: p_value = 0.1522 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[est_2]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': '(2)', 'row': 'Italy_x_After_ban', 'page': 44}
+- **warn** `estimates[est_2]` number_not_in_source_row: p_value = 0.2649 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[est_3]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': '(3)', 'row': 'Italy_x_After_ban', 'page': 44}
+- **warn** `estimates[est_3]` number_not_in_source_row: p_value = 0.1331 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[est_4]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': '(4)', 'row': 'Italy_x_After_ban', 'page': 44}
+- **warn** `estimates[est_4]` number_not_in_source_row: p_value = 0.0947 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[est_5]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': '(5)', 'row': 'Italy_x_After_ban', 'page': 44}
+- **warn** `estimates[est_5]` number_not_in_source_row: p_value = 0.0017 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[est_6]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': '(6)', 'row': 'Italy_x_After_ban', 'page': 44}
+- **warn** `estimates[est_6]` number_not_in_source_row: p_value = 0.0004 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[est_7]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': '(1)', 'row': 'Italy_x_After_ban', 'page': 48}
+- **warn** `estimates[est_8]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': '(2)', 'row': 'Italy_x_After_ban', 'page': 48}
+- **warn** `estimates[est_9]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': '(3)', 'row': 'Italy_x_After_ban', 'page': 48}
+- **warn** `estimates[est_10]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': '(4)', 'row': 'Italy_x_After_ban', 'page': 48}
+- **warn** `estimates[est_10]` number_not_in_source_row: p_value = 0.0338 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[est_11]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': '(5)', 'row': 'Italy_x_After_ban', 'page': 48}
+- **warn** `estimates[est_11]` number_not_in_source_row: p_value = 0.0364 is not in the cited row “Italy_x_After_ban” nor its SE row
+- …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 3 of 3
+- estimands: 24 in both runs, 0 only here, 3 only in r2
+- estimates: 9 stable, 6 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 11/12, tasks 4/4, arms 13/16
+
+Disagreements:
+
+- `study.experimental_design`: the runs give 'within_person' and 'across_person'
+- `tasks[0].arms[0].sample_representativeness`: the runs give 'representative_sample' and 'non_representative_sample'
+- `tasks[0].arms[0].ai_measure`: the runs give 'exposure' and 'other'
+- `tasks[0].arms[1].sample_representativeness`: the runs give 'representative_sample' and 'non_representative_sample'
+- `tasks[0].results[1]`: estimate est_1: run r2 gives p_value=None, role=supporting
+- `tasks[0].results[3]`: estimate est_2: run r2 gives p_value=None, role=supporting
+- `tasks[0].results[5]`: estimate est_3: run r2 gives p_value=None, role=supporting
+- `tasks[0].results[13]`: estimate est_7: run r2 gives role=supporting
+- `tasks[0].results[15]`: estimate est_8: run r2 gives role=supporting
+- `tasks[0].results[17]`: estimate est_9: run r2 gives role=supporting

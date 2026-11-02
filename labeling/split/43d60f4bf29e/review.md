@@ -1,6 +1,6 @@
 # Split extraction, a trial — Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality (43d60f4bf29e)
 
-Four passes run 2026-10-30 23:56 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 169,984 input and 114,264 output tokens, about $1.71. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:00 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 169,984 input and 114,264 output tokens, about $1.71. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1105,7 +1105,7 @@ Displays the treatment effect size in percentage change for several metrics in t
 | T2 | T4 |  | Subjective coherence quality | correct response |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (4) Subjective Coherence Quality, row GPT  GPT + overview |
 | T2 | T5 | T4 | Subjective coherence quality | correct response |  | main | ✓ |  |  |  |  |  | 0.007 | Table 9, col (4) Subjective Coherence Quality, row GPT  GPT + overview |
 
-### Checks: 13 failing, 128 warnings
+### Checks: 17 failing, 242 warnings
 
 - **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 4.375 does not appear in its quote
 - **fail** `tasks[0].results[13].stats:mean` number_not_in_quote: mean = 7.098 does not appear in its quote
@@ -1120,6 +1120,10 @@ Displays the treatment effect size in percentage change for several metrics in t
 - **fail** `tasks[1].results[26].stats:mean` number_not_in_quote: mean = 5.856 does not appear in its quote
 - **fail** `tasks[1].results[36].stats:mean` number_not_in_quote: mean = 5.325 does not appear in its quote
 - **fail** `tasks[1].results[41].stats:mean` number_not_in_quote: mean = 5.954 does not appear in its quote
+- **fail** `estimates[E16_4]` source_cell_mismatch: effect 407.329 is not printed in the cited cell “ 1,388.415” (Table 10, row “Timing”, column “Treatment effect”)
+- **fail** `estimates[E17_4]` source_cell_mismatch: effect 689.191 is not printed in the cited cell “ 1,129.143” (Table 10, row “Timing”, column “Treatment effect”)
+- **fail** `estimates[E10_4]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 3, column 1): E10_4, E16_4
+- **fail** `estimates[E11_4]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 3, column 1): E11_4, E17_4
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.067 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
@@ -1181,3 +1185,81 @@ Displays the treatment effect size in percentage change for several metrics in t
 - **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 15404 is on the cited page but not in the quote
 - **warn** `tasks[0].results[49].effect:se` number_on_page_not_in_quote: se = 0.138 is on the cited page but not in the quote
 - …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 2 of 2 aligned (2 in r2); arms 6 of 6; outcomes 9 of 9
+- estimands: 33 in both runs, 0 only here, 0 only in r2
+- estimates: 29 stable, 61 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 11/12, tasks 8/8, arms 42/48
+
+Disagreements:
+
+- `study.focus_topic`: the runs give ('productivity',) and ('inequality', 'productivity')
+- `tasks[0].arms[0].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[0].arms[2].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[0].results[2]`: estimate E1_2: run r2 gives role=supporting
+- `tasks[0].results[3]`: estimate E1_3: run r2 gives role=supporting
+- `tasks[0].results[4]`: estimate E1_4: run r2 gives p_value=0.0, role=robustness
+- `tasks[0].results[6]`: estimate E2_2: run r2 gives role=supporting
+- `tasks[0].results[7]`: estimate E2_3: run r2 gives role=supporting
+- `tasks[0].results[8]`: estimate E2_4: run r2 gives p_value=0.0, role=robustness
+- `tasks[0].results[11]`: estimate E3_2: run r2 gives role=supporting
+- `tasks[0].results[12]`: estimate E3_3: run r2 gives role=supporting
+- `tasks[0].results[20]`: estimate E7_2: run r2 gives role=supporting
+- `tasks[0].results[21]`: estimate E7_3: run r2 gives role=supporting
+- `tasks[0].results[22]`: estimate E7_4: run r2 gives p_value=0.0, role=robustness
+- `tasks[0].results[24]`: estimate E8_2: run r2 gives role=supporting
+- `tasks[0].results[25]`: estimate E8_3: run r2 gives role=supporting
+- `tasks[0].results[26]`: estimate E8_4: run r2 gives p_value=0.0, role=robustness
+- `tasks[0].results[29]`: estimate E9_2: run r2 gives role=supporting
+- `tasks[0].results[30]`: estimate E9_3: run r2 gives role=supporting
+- `tasks[0].results[32]`: estimate E10_1: run r2 gives mean_ref=5023.0
+- `tasks[0].results[33]`: estimate E10_2: run r2 gives mean_ref=5023.0, role=supporting
+- `tasks[0].results[34]`: estimate E10_3: run r2 gives mean_ref=5023.0, role=supporting
+- `tasks[0].results[35]`: estimate E10_4: run r2 gives p_value=0.0, role=robustness
+- `tasks[0].results[36]`: estimate E11_1: run r2 gives mean_ref=5023.0
+- `tasks[0].results[37]`: estimate E11_2: run r2 gives mean_ref=5023.0, role=supporting
+- `tasks[0].results[38]`: estimate E11_3: run r2 gives mean_ref=5023.0, role=supporting
+- `tasks[0].results[39]`: estimate E11_4: run r2 gives p_value=0.0, role=robustness
+- `tasks[0].results[42]`: estimate E12_2: run r2 gives role=supporting
+- `tasks[0].results[43]`: estimate E12_3: run r2 gives role=supporting
+- `tasks[0].results[46]`: estimate E28_2: run r2 gives role=supporting
+- `tasks[0].results[47]`: estimate E28_3: run r2 gives role=supporting
+- `tasks[0].results[49]`: estimate E29_2: run r2 gives role=supporting
+- `tasks[0].results[50]`: estimate E29_3: run r2 gives role=supporting
+- `tasks[0].results[53]`: estimate E30_2: run r2 gives role=supporting
+- `tasks[0].results[54]`: estimate E30_3: run r2 gives role=supporting
+- `tasks[0].results[57]`: estimate E31_2: run r2 gives role=supporting
+- `tasks[0].results[58]`: estimate E31_3: run r2 gives role=supporting
+- `tasks[0].results[60]`: estimate E32_2: run r2 gives role=supporting
+- `tasks[0].results[61]`: estimate E32_3: run r2 gives role=supporting
+- `tasks[0].results[64]`: estimate E33_2: run r2 gives role=supporting
+- `tasks[0].results[65]`: estimate E33_3: run r2 gives role=supporting
+- `tasks[1].arms[0].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[1].arms[1].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[1].arms[2].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[1].results[2]`: estimate E13_2: run r2 gives role=supporting
+- `tasks[1].results[3]`: estimate E13_3: run r2 gives role=supporting
+- `tasks[1].results[4]`: estimate E13_4: run r2 gives role=robustness
+- `tasks[1].results[6]`: estimate E14_2: run r2 gives role=supporting
+- `tasks[1].results[7]`: estimate E14_3: run r2 gives role=supporting
+- `tasks[1].results[8]`: estimate E14_4: run r2 gives p_value=0.0, role=robustness
+- `tasks[1].results[11]`: estimate E15_2: run r2 gives role=supporting
+- `tasks[1].results[12]`: estimate E15_3: run r2 gives role=supporting
+- `tasks[1].results[14]`: estimate E16_1: run r2 gives mean_ref=2260.0
+- `tasks[1].results[15]`: estimate E16_2: run r2 gives mean_ref=2260.0, role=supporting
+- `tasks[1].results[16]`: estimate E16_3: run r2 gives mean_ref=2260.0, role=supporting
+- `tasks[1].results[17]`: estimate E16_4: run r2 gives role=robustness
+- `tasks[1].results[18]`: estimate E17_1: run r2 gives mean_ref=2260.0
+- `tasks[1].results[19]`: estimate E17_2: run r2 gives mean_ref=2260.0, role=supporting
+- `tasks[1].results[20]`: estimate E17_3: run r2 gives mean_ref=2260.0, role=supporting
+- `tasks[1].results[21]`: estimate E17_4: run r2 gives p_value=0.0, role=robustness
+- `tasks[1].results[24]`: estimate E18_2: run r2 gives role=supporting
+- `tasks[1].results[25]`: estimate E18_3: run r2 gives role=supporting
+- `tasks[1].results[28]`: estimate E19_2: run r2 gives role=supporting
+- `tasks[1].results[29]`: estimate E19_3: run r2 gives p_value=0.0, role=robustness
+- `tasks[1].results[31]`: estimate E20_2: run r2 gives role=supporting
+- `tasks[1].results[32]`: estimate E20_3: run r2 gives p_value=0.0, role=robustness
+- `tasks[1].results[35]`: estimate E21_2: run r2 gives role=supporting

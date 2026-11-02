@@ -1,0 +1,454 @@
+{
+ "tasks": [
+  {
+   "quote": "The first assignment involved drafting a complaint for a fictional client to be filed in federal court on the basis of Section 1983, intentional interference with a business relationship, and malicious prosecution.",
+   "page": 168,
+   "task_id": "T1",
+   "name": "Complaint Drafting",
+   "description": "Drafting a complaint for a fictional client to be filed in federal court.",
+   "sample": "Law students at the University of Minnesota Law School",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The second task required drafting a simple contract between a homeowner and housepainter.",
+   "page": 168,
+   "task_id": "T2",
+   "name": "Contract Drafting",
+   "description": "Drafting a simple contract between a homeowner and housepainter.",
+   "sample": "Law students at the University of Minnesota Law School",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The third assignment required participants to draft a short section of an employee handbook that explains employees’ rights under federal and state (Minnesota) law to take breaks in order to pump breastmilk for a child.",
+   "page": 168,
+   "task_id": "T3",
+   "name": "Employee Handbook",
+   "description": "Drafting a section of an employee handbook regarding employees' rights to pump breastmilk.",
+   "sample": "Law students at the University of Minnesota Law School",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The fourth and final task involved a fictional client with a potential product liability issue... Each participant drafted a legal memorandum to the client offering legal analysis and advice on how best to proceed.",
+   "page": 168,
+   "task_id": "T4",
+   "name": "Client Memo",
+   "description": "Drafting a legal memorandum advising a client on a product liability issue.",
+   "sample": "Law students at the University of Minnesota Law School",
+   "check": "fragments"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "each group was instructed to use the assistance of GPT-4 on two of the four tasks, and to refrain from using GPT-4 or any other type of AI for the remaining two tasks.",
+   "page": 169,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ],
+   "label": "No GPT-4",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Participants completed the assigned legal drafting tasks without the assistance of GPT-4 or any other artificial intelligence tool.",
+   "sample": "Law students at the University of Minnesota Law School",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "To provide access to GPT-4 to participants, we created a central ChatGPT “clone” website using the GPT-4 API, and gave students access to that website.",
+   "page": 169,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ],
+   "label": "With GPT-4",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants completed the assigned legal drafting tasks with access to GPT-4 via a specialized clone interface, after completing training on its effective use.",
+   "sample": "Law students at the University of Minnesota Law School",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "After all study participants had completed the four tasks in the experiment, we graded all participant work product anonymously, with no knowledge of participant identity or GPA, GPT use, or time spent on task.",
+   "page": 169,
+   "outcome_id": "out_grade",
+   "measure": "Grade",
+   "unit": "Points on a 4.0 scale",
+   "direction": "up",
+   "how_measured": "Blind-graded by a single investigator using a pre-determined grading rubric aligned with law school norms.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 2 below depicts the effect of access to GPT on the amount of time taken on each task.",
+   "page": 174,
+   "outcome_id": "out_time",
+   "measure": "Time taken",
+   "unit": "Minutes",
+   "direction": "down",
+   "how_measured": "Self-reported time tracked by participants while completing the task.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The difference in the slopes of the blue and red lines measures the extent to which access to GPT-4 flattens performance.",
+   "page": 178,
+   "outcome_id": "out_slope_grade",
+   "measure": "Slope of performance",
+   "unit": "Slope coefficient",
+   "direction": "neutral",
+   "how_measured": "Linear regression estimating the slope of task grade predicted by the participant's grade on another task completed without GPT-4.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We can conduct the same sort of analysis for the effect of AI assistance on the amount of time taken to complete each task, shown in Figures 13 through 16 below.",
+   "page": 181,
+   "outcome_id": "out_slope_time",
+   "measure": "Slope of time taken",
+   "unit": "Slope coefficient",
+   "direction": "neutral",
+   "how_measured": "Linear regression estimating the slope of task time taken predicted by the participant's time taken on another task completed without GPT-4.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "elsewhere"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 1 below shows statistics for the grades received and time taken for each task.",
+   "page": 170,
+   "estimand_id": "est_complaint_grade",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_grade",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1",
+    "Figure 1",
+    "Figure 18"
+   ],
+   "statement": "In Complaint Drafting, With GPT-4 versus No GPT-4 on Grade, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 1 below shows statistics for the grades received and time taken for each task.",
+   "page": 170,
+   "estimand_id": "est_contract_grade",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_grade",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1",
+    "Figure 2",
+    "Figure 19"
+   ],
+   "statement": "In Contract Drafting, With GPT-4 versus No GPT-4 on Grade, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 1 below shows statistics for the grades received and time taken for each task.",
+   "page": 170,
+   "estimand_id": "est_handbook_grade",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_grade",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1",
+    "Figure 3",
+    "Figure 20"
+   ],
+   "statement": "In Employee Handbook, With GPT-4 versus No GPT-4 on Grade, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 1 below shows statistics for the grades received and time taken for each task.",
+   "page": 170,
+   "estimand_id": "est_memo_grade",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_grade",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1",
+    "Figure 4",
+    "Figure 21"
+   ],
+   "statement": "In Client Memo, With GPT-4 versus No GPT-4 on Grade, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 2 below depicts the effect of access to GPT on the amount of time taken on each task.",
+   "page": 174,
+   "estimand_id": "est_complaint_time",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 5",
+    "Figure 22"
+   ],
+   "statement": "In Complaint Drafting, With GPT-4 versus No GPT-4 on Time taken, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 2 below depicts the effect of access to GPT on the amount of time taken on each task.",
+   "page": 174,
+   "estimand_id": "est_contract_time",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 6",
+    "Figure 23"
+   ],
+   "statement": "In Contract Drafting, With GPT-4 versus No GPT-4 on Time taken, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 2 below depicts the effect of access to GPT on the amount of time taken on each task.",
+   "page": 174,
+   "estimand_id": "est_handbook_time",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 7",
+    "Figure 24"
+   ],
+   "statement": "In Employee Handbook, With GPT-4 versus No GPT-4 on Time taken, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 2 below depicts the effect of access to GPT on the amount of time taken on each task.",
+   "page": 174,
+   "estimand_id": "est_memo_time",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 8",
+    "Figure 25"
+   ],
+   "statement": "In Client Memo, With GPT-4 versus No GPT-4 on Time taken, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 below confirms that, for the tasks on which AI assistance was most useful (Complaint Drafting and Contract Drafting) the differences in slopes are large and statistically significant",
+   "page": 181,
+   "estimand_id": "est_complaint_slope_grade",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_slope_grade",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3",
+    "Figure 9"
+   ],
+   "statement": "In Complaint Drafting, With GPT-4 versus No GPT-4 on Slope of performance, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 below confirms that, for the tasks on which AI assistance was most useful (Complaint Drafting and Contract Drafting) the differences in slopes are large and statistically significant",
+   "page": 181,
+   "estimand_id": "est_contract_slope_grade",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_slope_grade",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3",
+    "Figure 10"
+   ],
+   "statement": "In Contract Drafting, With GPT-4 versus No GPT-4 on Slope of performance, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 below confirms that, for the tasks on which AI assistance was most useful (Complaint Drafting and Contract Drafting) the differences in slopes are large and statistically significant",
+   "page": 181,
+   "estimand_id": "est_handbook_slope_grade",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_slope_grade",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3",
+    "Figure 11"
+   ],
+   "statement": "In Employee Handbook, With GPT-4 versus No GPT-4 on Slope of performance, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 below confirms that, for the tasks on which AI assistance was most useful (Complaint Drafting and Contract Drafting) the differences in slopes are large and statistically significant",
+   "page": 181,
+   "estimand_id": "est_memo_slope_grade",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_slope_grade",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3",
+    "Figure 12"
+   ],
+   "statement": "In Client Memo, With GPT-4 versus No GPT-4 on Slope of performance, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We can conduct the same sort of analysis for the effect of AI assistance on the amount of time taken to complete each task, shown in Figures 13 through 16 below.",
+   "page": 181,
+   "estimand_id": "est_complaint_slope_time",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_slope_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 13"
+   ],
+   "statement": "In Complaint Drafting, With GPT-4 versus No GPT-4 on Slope of time taken, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We can conduct the same sort of analysis for the effect of AI assistance on the amount of time taken to complete each task, shown in Figures 13 through 16 below.",
+   "page": 181,
+   "estimand_id": "est_contract_slope_time",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_slope_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 14"
+   ],
+   "statement": "In Contract Drafting, With GPT-4 versus No GPT-4 on Slope of time taken, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We can conduct the same sort of analysis for the effect of AI assistance on the amount of time taken to complete each task, shown in Figures 13 through 16 below.",
+   "page": 181,
+   "estimand_id": "est_handbook_slope_time",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_slope_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 15"
+   ],
+   "statement": "In Employee Handbook, With GPT-4 versus No GPT-4 on Slope of time taken, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We can conduct the same sort of analysis for the effect of AI assistance on the amount of time taken to complete each task, shown in Figures 13 through 16 below.",
+   "page": 181,
+   "estimand_id": "est_memo_slope_time",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_slope_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 16"
+   ],
+   "statement": "In Client Memo, With GPT-4 versus No GPT-4 on Slope of time taken, for full sample",
+   "check": "elsewhere"
+  }
+ ]
+}

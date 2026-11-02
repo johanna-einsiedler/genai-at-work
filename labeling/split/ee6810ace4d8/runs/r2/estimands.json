@@ -1,0 +1,2040 @@
+{
+ "tasks": [
+  {
+   "quote": "In the first task, participants were presented with an email addressing a hypothetical workplace dispute and were asked to make any improvements",
+   "page": 10,
+   "task_id": "T1",
+   "name": "Email Task",
+   "description": "Improve an email addressing a hypothetical workplace dispute.",
+   "sample": "UK working-age population with a ChatGPT account",
+   "check": "other_page"
+  },
+  {
+   "quote": "respondents evaluated the persuasiveness of two texts of about 500 words, each presenting opposing views on the merits of a universal basic income.",
+   "page": 10,
+   "task_id": "T2",
+   "name": "Assessment Task",
+   "description": "Evaluate the persuasiveness of two texts presenting opposing views.",
+   "sample": "UK working-age population with a ChatGPT account",
+   "check": "other_page"
+  },
+  {
+   "quote": "In the final task we asked participants to answer three short questions about a complex text on the economic history of Ireland.",
+   "page": 10,
+   "task_id": "T3",
+   "name": "Comprehension Task",
+   "description": "Answer three short questions about a complex text on the economic history of Ireland.",
+   "sample": "UK working-age population with a ChatGPT account",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
+   "page": 9,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Complete the survey without using ChatGPT.",
+   "sample": "UK working-age population with a ChatGPT account",
+   "n": 537,
+   "n_quote": "The sample was split into a treatment group (N = 504) ... and a control group (N = 537)",
+   "n_page": 9,
+   "check": "other_page",
+   "n_check": "fragments"
+  },
+  {
+   "quote": "",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Treatment group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Incentivized to use ChatGPT.",
+   "sample": "UK working-age population with a ChatGPT account",
+   "n": 504,
+   "n_quote": "The sample was split into a treatment group (N = 504) ... and a control group (N = 537)",
+   "n_page": 9,
+   "model_quote": "a treatment group (N = 504) that is incentivized to use ChatGPT",
+   "check": "snapped",
+   "n_check": "fragments"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we recorded the time (in seconds) respondents spent on each of the tasks.",
+   "page": 11,
+   "outcome_id": "time",
+   "measure": "Time spent",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Recorded time spent on task, top-coded at 900 seconds.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "other_page"
+  },
+  {
+   "quote": "we evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
+   "page": 11,
+   "outcome_id": "score",
+   "measure": "Grade achieved",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "Evaluated using GPT-4 and a detailed grading scheme.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "other_page"
+  },
+  {
+   "quote": "we calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group.",
+   "page": 13,
+   "outcome_id": "cv",
+   "measure": "Within-task variation in grades",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Coefficient of variation of task grades.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "We estimated the local average treatment effect (LATE) of using generative AI with a two-stage least squares(2SLS)procedure.",
+   "page": 11,
+   "estimand_id": "e1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We estimated the local average treatment effect (LATE) of using generative AI with a two-stage least squares(2SLS)procedure.",
+   "page": 11,
+   "estimand_id": "e2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present intention-to-treat (ITT) estimates (effect of treatment assignment on outcomes) in the supplementary materials",
+   "page": 12,
+   "estimand_id": "e3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S19",
+    "Table S21",
+    "Table S22"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present intention-to-treat (ITT) estimates (effect of treatment assignment on outcomes) in the supplementary materials",
+   "page": 12,
+   "estimand_id": "e4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S19",
+    "Table S21",
+    "Table S22"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel C shows that excluding non-compliers increases effect sizes.",
+   "page": 36,
+   "estimand_id": "e5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table S19"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Panel C shows that excluding non-compliers increases effect sizes.",
+   "page": 36,
+   "estimand_id": "e6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table S19"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group.",
+   "page": 13,
+   "estimand_id": "e7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Within-task variation in grades, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently",
+   "page": 15,
+   "estimand_id": "e8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Frequent vs Infrequent AI users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4",
+    "Table S2"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, comparing Frequent and Infrequent AI users",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently",
+   "page": 15,
+   "estimand_id": "e9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Frequent vs Infrequent AI users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4",
+    "Table S2"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, comparing Frequent and Infrequent AI users",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently",
+   "page": 15,
+   "estimand_id": "e10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Frequent vs Infrequent AI users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, comparing Frequent and Infrequent AI users",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently",
+   "page": 15,
+   "estimand_id": "e11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Frequent vs Infrequent AI users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, comparing Frequent and Infrequent AI users",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Table S3"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, comparing Female and Male",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7",
+    "Table S3"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, comparing Female and Male",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, comparing Female and Male",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, comparing Female and Male",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Under 40 vs 40+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Table S4"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, comparing Under 40 and 40+",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Under 40 vs 40+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7",
+    "Table S4"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, comparing Under 40 and 40+",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Table S5"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, comparing Degree and No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7",
+    "Table S5"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, comparing Degree and No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, comparing Degree and No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, comparing Degree and No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Table S6"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, comparing Professional and Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7",
+    "Table S6"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, comparing Professional and Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, comparing Professional and Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, comparing Professional and Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence",
+   "page": 20,
+   "estimand_id": "e26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Under 50 vs 50+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, comparing Under 50 and 50+",
+   "check": "other_page"
+  },
+  {
+   "quote": "distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence",
+   "page": 20,
+   "estimand_id": "e27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Under 50 vs 50+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, comparing Under 50 and 50+",
+   "check": "other_page"
+  },
+  {
+   "quote": "distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence",
+   "page": 20,
+   "estimand_id": "e28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Under 50 vs 50+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Time spent, comparing Under 50 and 50+",
+   "check": "other_page"
+  },
+  {
+   "quote": "distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence",
+   "page": 20,
+   "estimand_id": "e29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Under 50 vs 50+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Grade achieved, comparing Under 50 and 50+",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Professionals",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Within-task variation in grades, for Professionals",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Managers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Within-task variation in grades, for Managers",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Clerical & Service",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Within-task variation in grades, for Clerical & Service",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Manual",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Within-task variation in grades, for Manual",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Other",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Email Task, Treatment group versus Control group on Within-task variation in grades, for Other",
+   "check": "other_page"
+  },
+  {
+   "quote": "We estimated the local average treatment effect (LATE) of using generative AI with a two-stage least squares(2SLS)procedure.",
+   "page": 11,
+   "estimand_id": "e35",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We estimated the local average treatment effect (LATE) of using generative AI with a two-stage least squares(2SLS)procedure.",
+   "page": 11,
+   "estimand_id": "e36",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present intention-to-treat (ITT) estimates (effect of treatment assignment on outcomes) in the supplementary materials",
+   "page": 12,
+   "estimand_id": "e37",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S19",
+    "Table S21",
+    "Table S22"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present intention-to-treat (ITT) estimates (effect of treatment assignment on outcomes) in the supplementary materials",
+   "page": 12,
+   "estimand_id": "e38",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S19",
+    "Table S21",
+    "Table S22"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel C shows that excluding non-compliers increases effect sizes.",
+   "page": 36,
+   "estimand_id": "e39",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table S19"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Panel C shows that excluding non-compliers increases effect sizes.",
+   "page": 36,
+   "estimand_id": "e40",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table S19"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group.",
+   "page": 13,
+   "estimand_id": "e41",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Within-task variation in grades, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently",
+   "page": 15,
+   "estimand_id": "e42",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Frequent vs Infrequent AI users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4",
+    "Table S2"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, comparing Frequent and Infrequent AI users",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently",
+   "page": 15,
+   "estimand_id": "e43",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Frequent vs Infrequent AI users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4",
+    "Table S2"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, comparing Frequent and Infrequent AI users",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently",
+   "page": 15,
+   "estimand_id": "e44",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Frequent vs Infrequent AI users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, comparing Frequent and Infrequent AI users",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently",
+   "page": 15,
+   "estimand_id": "e45",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Frequent vs Infrequent AI users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, comparing Frequent and Infrequent AI users",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e46",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Table S3"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, comparing Female and Male",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e47",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7",
+    "Table S3"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, comparing Female and Male",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e48",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, comparing Female and Male",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e49",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, comparing Female and Male",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e50",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Under 40 vs 40+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Table S4"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, comparing Under 40 and 40+",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e51",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Under 40 vs 40+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7",
+    "Table S4"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, comparing Under 40 and 40+",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e52",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Table S5"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, comparing Degree and No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e53",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7",
+    "Table S5"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, comparing Degree and No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e54",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, comparing Degree and No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e55",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, comparing Degree and No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e56",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Table S6"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, comparing Professional and Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e57",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7",
+    "Table S6"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, comparing Professional and Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e58",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, comparing Professional and Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e59",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, comparing Professional and Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence",
+   "page": 20,
+   "estimand_id": "e60",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Under 50 vs 50+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, comparing Under 50 and 50+",
+   "check": "other_page"
+  },
+  {
+   "quote": "distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence",
+   "page": 20,
+   "estimand_id": "e61",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Under 50 vs 50+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, comparing Under 50 and 50+",
+   "check": "other_page"
+  },
+  {
+   "quote": "distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence",
+   "page": 20,
+   "estimand_id": "e62",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Under 50 vs 50+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Time spent, comparing Under 50 and 50+",
+   "check": "other_page"
+  },
+  {
+   "quote": "distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence",
+   "page": 20,
+   "estimand_id": "e63",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Under 50 vs 50+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Grade achieved, comparing Under 50 and 50+",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e64",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Professionals",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Within-task variation in grades, for Professionals",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e65",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Managers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Within-task variation in grades, for Managers",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e66",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Clerical & Service",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Within-task variation in grades, for Clerical & Service",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e67",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Manual",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Within-task variation in grades, for Manual",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e68",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Other",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Assessment Task, Treatment group versus Control group on Within-task variation in grades, for Other",
+   "check": "other_page"
+  },
+  {
+   "quote": "We estimated the local average treatment effect (LATE) of using generative AI with a two-stage least squares(2SLS)procedure.",
+   "page": 11,
+   "estimand_id": "e69",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We estimated the local average treatment effect (LATE) of using generative AI with a two-stage least squares(2SLS)procedure.",
+   "page": 11,
+   "estimand_id": "e70",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table S1",
+    "Table S23",
+    "Table S24"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present intention-to-treat (ITT) estimates (effect of treatment assignment on outcomes) in the supplementary materials",
+   "page": 12,
+   "estimand_id": "e71",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S19",
+    "Table S21",
+    "Table S22"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present intention-to-treat (ITT) estimates (effect of treatment assignment on outcomes) in the supplementary materials",
+   "page": 12,
+   "estimand_id": "e72",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S19",
+    "Table S21",
+    "Table S22"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel C shows that excluding non-compliers increases effect sizes.",
+   "page": 36,
+   "estimand_id": "e73",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table S19"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Panel C shows that excluding non-compliers increases effect sizes.",
+   "page": 36,
+   "estimand_id": "e74",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table S19"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group.",
+   "page": 13,
+   "estimand_id": "e75",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Within-task variation in grades, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently",
+   "page": 15,
+   "estimand_id": "e76",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Frequent vs Infrequent AI users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4",
+    "Table S2"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, comparing Frequent and Infrequent AI users",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently",
+   "page": 15,
+   "estimand_id": "e77",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Frequent vs Infrequent AI users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 4",
+    "Table S2"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, comparing Frequent and Infrequent AI users",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently",
+   "page": 15,
+   "estimand_id": "e78",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Frequent vs Infrequent AI users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, comparing Frequent and Infrequent AI users",
+   "check": "other_page"
+  },
+  {
+   "quote": "We add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently",
+   "page": 15,
+   "estimand_id": "e79",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Frequent vs Infrequent AI users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, comparing Frequent and Infrequent AI users",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e80",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Table S3"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, comparing Female and Male",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e81",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7",
+    "Table S3"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, comparing Female and Male",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e82",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, comparing Female and Male",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e83",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Female vs Male",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, comparing Female and Male",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e84",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Under 40 vs 40+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Table S4"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, comparing Under 40 and 40+",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e85",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Under 40 vs 40+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7",
+    "Table S4"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, comparing Under 40 and 40+",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e86",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Table S5"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, comparing Degree and No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e87",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7",
+    "Table S5"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, comparing Degree and No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e88",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, comparing Degree and No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e89",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Degree vs No degree",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, comparing Degree and No degree",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e90",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6",
+    "Table S6"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, comparing Professional and Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e91",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 7",
+    "Table S6"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, comparing Professional and Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e92",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, comparing Professional and Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation",
+   "page": 19,
+   "estimand_id": "e93",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Professional vs Non-professional",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, comparing Professional and Non-professional",
+   "check": "other_page"
+  },
+  {
+   "quote": "distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence",
+   "page": 20,
+   "estimand_id": "e94",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Under 50 vs 50+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, comparing Under 50 and 50+",
+   "check": "other_page"
+  },
+  {
+   "quote": "distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence",
+   "page": 20,
+   "estimand_id": "e95",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Under 50 vs 50+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table S25"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, comparing Under 50 and 50+",
+   "check": "other_page"
+  },
+  {
+   "quote": "distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence",
+   "page": 20,
+   "estimand_id": "e96",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "Under 50 vs 50+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Time spent, comparing Under 50 and 50+",
+   "check": "other_page"
+  },
+  {
+   "quote": "distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence",
+   "page": 20,
+   "estimand_id": "e97",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "score",
+   "subgroup": "Under 50 vs 50+",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S20",
+    "Table S21"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Grade achieved, comparing Under 50 and 50+",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e98",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Professionals",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Within-task variation in grades, for Professionals",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e99",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Managers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Within-task variation in grades, for Managers",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e100",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Clerical & Service",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Within-task variation in grades, for Clerical & Service",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e101",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Manual",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Within-task variation in grades, for Manual",
+   "check": "other_page"
+  },
+  {
+   "quote": "Even within broad occupational categories, we see no unambiguous pattern (see Table S18).",
+   "page": 13,
+   "estimand_id": "e102",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "cv",
+   "subgroup": "Other",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table S18"
+   ],
+   "statement": "In Comprehension Task, Treatment group versus Control group on Within-task variation in grades, for Other",
+   "check": "other_page"
+  }
+ ]
+}

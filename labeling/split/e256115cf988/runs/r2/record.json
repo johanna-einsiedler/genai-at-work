@@ -1,0 +1,5261 @@
+{
+ "record_id": "e256115cf988",
+ "title": "Promotion or substitution? The effect of AI assistants on physician performance in online healthcare platforms",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "6c23d30a34",
+ "run": "r2",
+ "schema_hash": "2638ddcb03",
+ "extracted_at": "2026-11-02 06:35",
+ "abstract_withheld": true,
+ "n_tasks": 2,
+ "n_arms": 4,
+ "n_results": 50,
+ "quotes_total": 143,
+ "quotes_failed": 4,
+ "issues_fail": 6,
+ "issues_warn": 71,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 30,
+  "referenced": 9,
+  "ratio": 0.3
+ },
+ "usage": {
+  "input_tokens": 146694,
+  "output_tokens": 37800,
+  "thinking_tokens": 46485
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "meso",
+    "quote": "We collected data from 3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors.",
+    "page": 8,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "observational",
+    "quote": "We employed a difference-in-differences (DID) model to construct a quasi-natural experiment.",
+    "page": 3,
+    "proposed": "difference-in-differences",
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "across_person",
+    "quote": "We collected 11 months of longitudinal data on 2,926 physicians in the control group (without AI assistants) and 742 physicians in the treatment group",
+    "page": 3,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "This one-to-one physician-AI configuration provides a unique opportunity to examine how the impact of AI is contingent on physicians’ characteristics",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "online_platform_data"
+    ],
+    "quote": "To explore the impact of introducing AI assistants on physician performance, a leading OHP in China was used as the research context.",
+    "page": 6,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": 2024,
+    "quote": "data collection spanned from August 2024 to June 2025",
+    "page": 7,
+    "_check": "page"
+   },
+   "period_start_month": 8,
+   "period_end_year": {
+    "value": 2026,
+    "quote": "In the first week of November 2025, the platform implemented a large-scale rollout of AI assistants... Our new study period spanned 16 weeks",
+    "page": 11,
+    "_check": "fragments"
+   },
+   "period_end_month": 1,
+   "sample_size": {
+    "value": -1,
+    "quote": "We collected data from 3,668 physicians... We further collected data from 4,810 physicians",
+    "page": 8,
+    "_check": "not_found"
+   },
+   "preregistered": {
+    "value": null,
+    "quote": "",
+    "page": 1
+   },
+   "incentivized": {
+    "value": "yes",
+    "quote": "Consultation volume has been widely adopted as the primary measure of physician performance... as it directly captures physicians’ ability to attract patient demand, generate economic returns",
+    "page": 2,
+    "_check": "fragments"
+   },
+   "focus_topic": {
+    "value": [
+     "productivity",
+     "substitute_complement"
+    ],
+    "quote": "Their introduction may generate both promotion and substitution effects on physician performance",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "This study explores how two pivotal physician-level resources, reputation and knowledge breadth, moderate the effect of AI assistants on physician consultation.",
+    "page": 2,
+    "_check": "page"
+   },
+   "study_notes": "The exact total count of distinct human participants is not clearly stated as the expanded sample might partially overlap with the primary sample, so sample size is set to -1.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Study parameters such as the data sources and observational DID design are explicitly mentioned in the text."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Providing online medical consultations",
+    "task_label": {
+     "value": "advising_recommending",
+     "quote": "they provide medical advice based on physicians’ similar historical cases",
+     "page": 2,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "29",
+     "quote": "physicians on an online healthcare platform providing medical consultations",
+     "page": 1,
+     "_check": "not_found"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "The dependent variable Con Vol i,t represents the monthly consultation volume of a physician",
+     "page": 9,
+     "_check": "other_page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "online healthcare platforms (OHPs) have introduced AI assistants",
+     "page": 1,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Physicians must possess highly specialized medical knowledge, specifically in cardiology, cerebrovascular diseases, or malignant tumors, at the level of a trained and practicing specialist.",
+     "quote": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+     "page": 8,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "The task involves diagnosing patients from unstructured text and generating appropriate medical advice, requiring expert clinical reasoning without a single obvious path.",
+     "quote": "extracting disease information from unstructured text inputs... generating responses",
+     "page": 7,
+     "_check": "not_found"
+    },
+    "interdependence": {
+     "value": "Each online consultation is an independent interaction with a patient.",
+     "quote": "traditional dyadic physician-patient interaction",
+     "page": 2,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Physicians use their medical knowledge, historical case records, and the platform's interface to interact with patients.",
+     "quote": "trained exclusively on an individual physician’s medical data. Embedded within physicians’ Internet Research",
+     "page": 1,
+     "model_quote": "trained exclusively on an individual physician’s medical data. Embedded within physicians’ online profiles",
+     "_check": "snapped"
+    },
+    "task_notes": "Primary sample of physicians in high-risk specialities. The AI's impact on their performance is measured by their consultation volume.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "The nature of the medical consultation task is straightforward and clearly mapped to the occupation."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Information needed to outline complexity fields is evident."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "Monthly consultation volume",
+      "how_measured": "Platform records",
+      "outcome_unit": "Log-transformed number of online consultation orders",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "Monthly review volume",
+      "how_measured": "Platform records",
+      "outcome_unit": "Log-transformed number of reviews",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Control group (Primary sample)",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+       "page": 8,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "physicians in the control group (without AI assistants)",
+       "quote": "2,926 physicians in the control group (without AI assistants)",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+       "page": 8,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+       "page": 8,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "a subset of physicians’ profiles, with deployment determined by the platform",
+       "page": 7,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "China"
+       ],
+       "quote": "a leading OHP in China was used as the research context.",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 2926,
+       "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+       "page": 8,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Without AI assistants",
+       "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+       "page": 8,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "",
+       "page": 1,
+       "proposed": null
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "The control group is well defined with clear participant numbers."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Treatment group (Primary sample)",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+       "page": 8,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "physicians in the treatment group (with AI assistants)",
+       "quote": "742 physicians in the treatment group (with AI assistants)",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+       "page": 8,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+       "page": 8,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "a subset of physicians’ profiles, with deployment determined by the platform",
+       "page": 7,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "China"
+       ],
+       "quote": "a leading OHP in China was used as the research context.",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 742,
+       "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+       "page": 8,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Equipped with AI assistants trained on the physician's historical data",
+       "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+       "page": 8,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "LLMs",
+       "quote": "advanced conversational agents built on large language models (LLMs)",
+       "page": 1,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "other",
+       "quote": "are embedded within individual physicians’ profiles and engage patients independently",
+       "page": 2,
+       "proposed": "AI interacts with patients independently before formal consultation",
+       "model_quote": "AI assistants are embedded within individual physicians’ profiles and engage patients independently.",
+       "_check": "snapped"
+      },
+      "is_agentic": {
+       "value": true,
+       "quote": "analyzes patient inquiries... extracting disease information from unstructured text inputs. Subsequently, the AI assistant searches the physician’s personal knowledge base",
+       "page": 7,
+       "_check": "fragments"
+      },
+      "ai_measure": {
+       "value": "adoption",
+       "quote": "deployment determined by the platform and implemented with physicians' consent",
+       "page": 7,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Treatment group numbers and the role of the AI are detailed explicitly in the text."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Full samples Model 1, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Full samples Model 1, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 40348,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.036**",
+      "effect_value": 0.036,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.018,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "**",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences with control variables, physician FE, and time FE — Primary baseline finding highlighted in the text to demonstrate the overall impact of AI assistants.",
+      "stats_quote": "0.036** | As shown in Model 1, the coefficient of the interaction term is positive and statistically significant, indicating that introducing AI assistants leads to an increase in consultation volume (β 5 0.036, p < 0.05",
+      "stats_page": 10,
+      "effect_quote": "0.036** | As shown in Model 1, the coefficient of the interaction term is positive and statistically significant, indicating that introducing AI assistants leads to an increase in consultation volume (β 5 0.036, p < 0.05",
+      "effect_page": 10,
+      "estimate_id": "est_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.036**",
+        11
+       ],
+       [
+        "As shown in Model 1, the coefficient of the interaction term is positive and statistically significant, indicating that introducing AI assistants leads to an increase in consultation volume (β 5 0.036, p < 0.05",
+        10
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col ConVol a Hospital-time FE Model 5, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_2",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 36157,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.035*",
+      "effect_value": 0.035,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.02,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": false,
+      "result_notes": "robustness: Difference-in-differences with hospital-time fixed effects",
+      "stats_quote": "0.035*",
+      "stats_page": 14,
+      "effect_quote": "0.035*",
+      "effect_page": 14,
+      "estimate_id": "est_2",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "0.035*",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Negative binomial regression Model 6, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_3",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 40348,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.026*",
+      "effect_value": 0.026,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.016,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": false,
+      "result_notes": "robustness: Negative binomial regression",
+      "stats_quote": "0.026*",
+      "stats_page": 14,
+      "effect_quote": "0.026*",
+      "effect_page": 14,
+      "estimate_id": "est_3",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "0.026*",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Matched samples",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Matched samples Model 2, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_4",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_4",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Matched samples",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Matched samples Model 2, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_4",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 17105,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.138**",
+      "effect_value": 0.138,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.056,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "**",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences on PSM matched samples — Primary estimate of the treatment effect on the main matched sample to address selection bias.",
+      "stats_quote": "0.138** | The estimated effect remains significantly positive with a larger magnitude (β 5 0.138, p < 0.05",
+      "stats_page": 10,
+      "effect_quote": "0.138** | The estimated effect remains significantly positive with a larger magnitude (β 5 0.138, p < 0.05",
+      "effect_page": 10,
+      "estimate_id": "est_4",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.138**",
+        11
+       ],
+       [
+        "The estimated effect remains significantly positive with a larger magnitude (β 5 0.138, p < 0.05",
+        10
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Look-ahead PSM matched sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col ConVol a LA-PSM Model 1, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_11",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_11",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Look-ahead PSM matched sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col ConVol a LA-PSM Model 1, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_11",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 8294,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.098**",
+      "effect_value": 0.098,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.044,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "**",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences with Look-ahead PSM matching — Robustness check utilizing LA-PSM to rule out self-selection bias.",
+      "stats_quote": "0.098**",
+      "stats_page": 14,
+      "effect_quote": "0.098**",
+      "effect_page": 14,
+      "estimate_id": "est_11",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.098**",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly review volume",
+      "measure_unit": "Log-transformed number of reviews",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col RevVol a Alternative dependent variable Model 2, row Treat 3 Post",
+      "outcome": "O2",
+      "estimate": "est_12",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_12",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly review volume",
+      "measure_unit": "Log-transformed number of reviews",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col RevVol a Alternative dependent variable Model 2, row Treat 3 Post",
+      "outcome": "O2",
+      "estimate": "est_12",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 8668,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.121*",
+      "effect_value": 0.121,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.062,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences using monthly review volume — Robustness check replacing the primary outcome with review volume.",
+      "stats_quote": "0.121*",
+      "stats_page": 14,
+      "effect_quote": "0.121*",
+      "effect_page": 14,
+      "estimate_id": "est_12",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.121*",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "One-to-one matched sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col ConVol a One-to-one matching Model 3, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_13",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_13",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "One-to-one matched sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col ConVol a One-to-one matching Model 3, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_13",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 14366,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.054*",
+      "effect_value": 0.054,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.029,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences with one-to-one matching — Robustness check utilizing one-to-one PSM.",
+      "stats_quote": "0.054*",
+      "stats_page": 14,
+      "effect_quote": "0.054*",
+      "effect_page": 14,
+      "estimate_id": "est_13",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.054*",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "CEM matched sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col ConVol a CEM Model 4, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_14",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_14",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "CEM matched sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col ConVol a CEM Model 4, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_14",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 40348,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.183***",
+      "effect_value": 0.183,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.015,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences with CEM matched sample — Robustness check substituting PSM with CEM.",
+      "stats_quote": "0.183***",
+      "stats_page": 14,
+      "effect_quote": "0.183***",
+      "effect_page": 14,
+      "estimate_id": "est_14",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.183***",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample (Reputation interaction)",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 5, col Model 1, row Treat 3 Post 3 Reputation",
+      "outcome": "O1",
+      "estimate": "est_15",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_15",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample (Reputation interaction)",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 5, col Model 1, row Treat 3 Post 3 Reputation",
+      "outcome": "O1",
+      "estimate": "est_15",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 40348,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.072*",
+      "effect_value": 0.072,
+      "effect_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.039,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences interaction with Reputation — Main estimate for the moderating effect of physician reputation.",
+      "stats_quote": "0.072* | The coefficient for Treat 3 Post 3 Reputation is significantly negative (β 5  0.072, p < 0.1), indicating that the positive effect of AI assistants on consultation volume is attenuated for physicians with higher reputation.",
+      "stats_page": 13,
+      "effect_quote": "0.072* | The coefficient for Treat 3 Post 3 Reputation is significantly negative (β 5  0.072, p < 0.1), indicating that the positive effect of AI assistants on consultation volume is attenuated for physicians with higher reputation.",
+      "effect_page": 13,
+      "estimate_id": "est_15",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.072*",
+        15
+       ],
+       [
+        "The coefficient for Treat 3 Post 3 Reputation is significantly negative (β 5  0.072, p < 0.1), indicating that the positive effect of AI assistants on consultation volume is attenuated for physicians with higher reputation.",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample (Knowledge Breadth interaction)",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 5, col Model 2, row Treat 3 Post 3 KnowBreadth",
+      "outcome": "O1",
+      "estimate": "est_16",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_16",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample (Knowledge Breadth interaction)",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 5, col Model 2, row Treat 3 Post 3 KnowBreadth",
+      "outcome": "O1",
+      "estimate": "est_16",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 40348,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.053**",
+      "effect_value": 0.053,
+      "effect_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.026,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "**",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences interaction with KnowBreadth — Main estimate for the moderating effect of physician knowledge breadth.",
+      "stats_quote": "0.053** | The coefficient for the interaction term Treat 3 Post 3 KnowBreadth is significantly negative (β 5  0.053, p < 0.05), indicating that the positive impact weakens as physician knowledge breadth increases.",
+      "stats_page": 13,
+      "effect_quote": "0.053** | The coefficient for the interaction term Treat 3 Post 3 KnowBreadth is significantly negative (β 5  0.053, p < 0.05), indicating that the positive impact weakens as physician knowledge breadth increases.",
+      "effect_page": 13,
+      "estimate_id": "est_16",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.053**",
+        15
+       ],
+       [
+        "The coefficient for the interaction term Treat 3 Post 3 KnowBreadth is significantly negative (β 5  0.053, p < 0.05), indicating that the positive impact weakens as physician knowledge breadth increases.",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Male physicians",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, col Gender = 1 model 1, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_17",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_17",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Male physicians",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, col Gender = 1 model 1, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_17",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 28468,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.036*",
+      "effect_value": 0.036,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.02,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences on male physicians — Primary estimate of the effect within the male physicians subgroup.",
+      "stats_quote": "0.036*",
+      "stats_page": 16,
+      "effect_quote": "0.036*",
+      "effect_page": 16,
+      "estimate_id": "est_17",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.036*",
+        16
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Female physicians",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, col Gender = 0 Model 2, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_18",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_18",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Female physicians",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, col Gender = 0 Model 2, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_18",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 11880,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.033",
+      "effect_value": 0.033,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.038,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences on female physicians — Primary estimate of the effect within the female physicians subgroup.",
+      "stats_quote": "0.033",
+      "stats_page": 16,
+      "effect_quote": "0.033",
+      "effect_page": 16,
+      "estimate_id": "est_18",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.033",
+        16
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample (Gender interaction)",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, col Model 3, row Treat 3 Post 3 Gender",
+      "outcome": "O1",
+      "estimate": "est_19",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_19",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample (Gender interaction)",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, col Model 3, row Treat 3 Post 3 Gender",
+      "outcome": "O1",
+      "estimate": "est_19",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 40348,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.005",
+      "effect_value": 0.005,
+      "effect_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.044,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences interaction with Gender — Estimate establishing the lack of significance for gender differences.",
+      "stats_quote": "0.005 | The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians, the interaction term between the introduction of AI assistants and gender is statistically insignificant (β 5 0.005, p > 0.1).",
+      "stats_page": 13,
+      "effect_quote": "0.005 | The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians, the interaction term between the introduction of AI assistants and gender is statistically insignificant (β 5 0.005, p > 0.1).",
+      "effect_page": 13,
+      "estimate_id": "est_19",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.005",
+        16
+       ],
+       [
+        "The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians, the interaction term between the introduction of AI assistants and gender is statistically insignificant (β 5 0.005, p > 0.1).",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Physicians in first-tier cities",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, col City = 1 Model 4, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_20",
+      "estimand_id": "E18",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_20",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Physicians in first-tier cities",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, col City = 1 Model 4, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_20",
+      "estimand_id": "E18",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 23540,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.006",
+      "effect_value": 0.006,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.021,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences on physicians in first-tier cities — Primary estimate of the effect within first-tier cities.",
+      "stats_quote": "0.006",
+      "stats_page": 16,
+      "effect_quote": "0.006",
+      "effect_page": 16,
+      "estimate_id": "est_20",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.006",
+        16
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Physicians in non-first-tier cities",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, col City = 0 Model 5, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_21",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_21",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Physicians in non-first-tier cities",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, col City = 0 Model 5, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_21",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 16808,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.073**",
+      "effect_value": 0.073,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.033,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "**",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences on physicians in non-first-tier cities — Primary estimate of the effect within non-first-tier cities.",
+      "stats_quote": "0.073** | The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities (β 5 0.073, p < 0.05) but not for those in first-tier cities.",
+      "stats_page": 13,
+      "effect_quote": "0.073** | The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities (β 5 0.073, p < 0.05) but not for those in first-tier cities.",
+      "effect_page": 13,
+      "estimate_id": "est_21",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.073**",
+        16
+       ],
+       [
+        "The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities (β 5 0.073, p < 0.05) but not for those in first-tier cities.",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample (City interaction)",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, col Model 6, row Treat 3 Post 3 City",
+      "outcome": "O1",
+      "estimate": "est_22",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_22",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample (City interaction)",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, col Model 6, row Treat 3 Post 3 City",
+      "outcome": "O1",
+      "estimate": "est_22",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 40348,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.076*",
+      "effect_value": 0.076,
+      "effect_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.039,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences interaction with City — Estimate demonstrating the interaction difference based on city tier.",
+      "stats_quote": "0.076* | The statistically significant interaction term (β 5  0.076, p < 0.1) further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities.",
+      "stats_page": 13,
+      "effect_quote": "0.076* | The statistically significant interaction term (β 5  0.076, p < 0.1) further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities.",
+      "effect_page": 13,
+      "estimate_id": "est_22",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.076*",
+        16
+       ],
+       [
+        "The statistically significant interaction term (β 5  0.076, p < 0.1) further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities.",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Control group (fake treatment assignment)",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table A7, col “Fake” treatment group Model 1, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_23",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A7"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_23",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Control group (fake treatment assignment)",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table A7, col “Fake” treatment group Model 1, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_23",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A7"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 10648,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.047",
+      "effect_value": 0.047,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.058,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Placebo group assignment — Robustness check with a placebo treatment assignment.",
+      "stats_quote": "0.047",
+      "stats_page": 24,
+      "effect_quote": "0.047",
+      "effect_page": 24,
+      "estimate_id": "est_23",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.047",
+        24
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample",
+      "horizon": "September (placebo period)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table A7, col September Model 2, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_24",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A7"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_24",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample",
+      "horizon": "September (placebo period)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table A7, col September Model 2, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_24",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A7"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 7775,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.068",
+      "effect_value": 0.068,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.089,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Placebo test using September as treatment period — Robustness check with a placebo period assignment.",
+      "stats_quote": "0.068",
+      "stats_page": 24,
+      "effect_quote": "0.068",
+      "effect_page": 24,
+      "estimate_id": "est_24",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.068",
+        24
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample",
+      "horizon": "October (placebo period)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table A7, col October Model 3, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_25",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A7"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_25",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample",
+      "horizon": "October (placebo period)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table A7, col October Model 3, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_25",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A7"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 7775,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.062",
+      "effect_value": 0.062,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.081,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Placebo test using October as treatment period — Robustness check with a placebo period assignment.",
+      "stats_quote": "0.062",
+      "stats_page": 24,
+      "effect_quote": "0.062",
+      "effect_page": 24,
+      "estimate_id": "est_25",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.062",
+        24
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample",
+      "horizon": "November (placebo period)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table A7, col November Model 4, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_26",
+      "estimand_id": "E24",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A7"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_26",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full sample",
+      "horizon": "November (placebo period)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table A7, col November Model 4, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_26",
+      "estimand_id": "E24",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A7"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 7775,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.008",
+      "effect_value": 0.008,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.079,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Placebo test using November as treatment period — Robustness check with a placebo period assignment.",
+      "stats_quote": "0.008",
+      "stats_page": 24,
+      "effect_quote": "0.008",
+      "effect_page": 24,
+      "estimate_id": "est_26",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.008",
+        24
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "task_id": "T2",
+    "task_name": "Providing online medical consultations",
+    "task_label": {
+     "value": "advising_recommending",
+     "quote": "they provide medical advice based on physicians’ similar historical cases",
+     "page": 2,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "29",
+     "quote": "physicians on an online healthcare platform providing medical consultations",
+     "page": 1,
+     "_check": "not_found"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "The dependent variable Con Vol i,t represents the monthly consultation volume of a physician",
+     "page": 9,
+     "_check": "other_page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "online healthcare platforms (OHPs) have introduced AI assistants",
+     "page": 1,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Physicians need specialized medical knowledge across high-risk and low-risk specialties.",
+     "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
+     "page": 11,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Diagnosing patients and providing medical advice based on unstructured text inquiries from patients.",
+     "quote": "extracting disease information from unstructured text inputs",
+     "page": 7,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Each consultation is an individual interaction.",
+     "quote": "traditional dyadic physician-patient interaction",
+     "page": 2,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "The platform, physician expertise, and historical medical data.",
+     "quote": "trained exclusively on an individual physician’s medical data",
+     "page": 1,
+     "_check": "page"
+    },
+    "task_notes": "Expanded sample to test generalizability across high-risk and low-risk specialties.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "The nature of the medical consultation task is straightforward and clearly mapped to the occupation."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Information needed to outline complexity fields is evident."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "Monthly consultation volume",
+      "how_measured": "Platform records",
+      "outcome_unit": "Log-transformed number of online consultation orders",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "T2",
+      "arm_label": "Control group (Expanded sample)",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+       "page": 11,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "physicians across three high-risk specialties and three low-risk specialties",
+       "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
+       "page": 11,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "physicians across three high-risk specialties... and three low-risk specialties",
+       "page": 11,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "physicians across three high-risk specialties... and three low-risk specialties",
+       "page": 11,
+       "_check": "fragments"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature",
+       "page": 11,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "China"
+       ],
+       "quote": "a leading OHP in China was used as the research context.",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+       "page": 11,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Without AI assistants",
+       "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+       "page": 11,
+       "_check": "page"
+      },
+      "arm_notes": "The exact number of control participants is implicit in the sums (4810 total - 1776 treated), but since it is not printed directly it is kept null.",
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "",
+       "page": 1,
+       "proposed": null
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Exact arm participant count is inferred, resulting in null fields for the variable."
+       }
+      }
+     },
+     {
+      "arm_id": "T3",
+      "arm_label": "Treatment group (Expanded sample)",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+       "page": 11,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "physicians who received the AI assistant feature",
+       "quote": "685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+       "page": 11,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "physicians across three high-risk specialties... and three low-risk specialties",
+       "page": 11,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "physicians across three high-risk specialties... and three low-risk specialties",
+       "page": 11,
+       "_check": "fragments"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+       "page": 11,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "China"
+       ],
+       "quote": "a leading OHP in China was used as the research context.",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+       "page": 11,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Equipped with AI assistants",
+       "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+       "page": 11,
+       "_check": "page"
+      },
+      "arm_notes": "Sum of two counts gives treated N, not directly stated as a single value.",
+      "ai_model": {
+       "value": "LLMs",
+       "quote": "advanced conversational agents built on large language models (LLMs)",
+       "page": 1,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "other",
+       "quote": "are embedded within individual physicians’ profiles and engage patients independently",
+       "page": 2,
+       "proposed": "AI interacts with patients independently before formal consultation",
+       "model_quote": "AI assistants are embedded within individual physicians’ profiles and engage patients independently.",
+       "_check": "snapped"
+      },
+      "is_agentic": {
+       "value": true,
+       "quote": "analyzes patient inquiries... extracting disease information from unstructured text inputs. Subsequently, the AI assistant searches the physician’s personal knowledge base",
+       "page": 7,
+       "_check": "fragments"
+      },
+      "ai_measure": {
+       "value": "adoption",
+       "quote": "deployment determined by the platform and implemented with physicians' consent",
+       "page": 7,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Exact combined treatment N is not explicitly printed as a single number."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full expanded sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Full samples Model 1, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_5",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+      "stats_page": 11,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_5",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Full expanded sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Full samples Model 1, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_5",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "T2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 76960,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.054***",
+      "effect_value": 0.054,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.013,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences on full expanded samples — Primary estimate to test generalizability using the full expanded sample across low- and high-risk specialties.",
+      "stats_quote": "0.054***",
+      "stats_page": 12,
+      "effect_quote": "0.054***",
+      "effect_page": 12,
+      "estimate_id": "est_5",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.054***",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Matched expanded sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Matched samples Model 2, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_6",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+      "stats_page": 11,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_6",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Matched expanded sample",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Matched samples Model 2, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_6",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "T2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 9952,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.071**",
+      "effect_value": 0.071,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.035,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "**",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences on matched expanded samples — Primary estimate of the effect on the matched expanded sample.",
+      "stats_quote": "0.071**",
+      "stats_page": 12,
+      "effect_quote": "0.071**",
+      "effect_page": 12,
+      "estimate_id": "est_6",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.071**",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "High-risk full samples",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col High-risk full samples Model 3, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_7",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+      "stats_page": 11,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_7",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "High-risk full samples",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col High-risk full samples Model 3, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_7",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "T2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 34496,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.046**",
+      "effect_value": 0.046,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.019,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "**",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences on high-risk full samples — Primary estimate of the effect on the high-risk subgroup of the expanded full sample.",
+      "stats_quote": "0.046**",
+      "stats_page": 12,
+      "effect_quote": "0.046**",
+      "effect_page": 12,
+      "estimate_id": "est_7",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.046**",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "High-risk matched samples",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col High-risk matched samples Model 4, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_8",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+      "stats_page": 11,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_8",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "High-risk matched samples",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col High-risk matched samples Model 4, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_8",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "T2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 4816,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.100*",
+      "effect_value": 0.1,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.051,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences on high-risk matched samples — Primary estimate of the effect on the high-risk matched subgroup of the expanded sample.",
+      "stats_quote": "0.100*",
+      "stats_page": 12,
+      "effect_quote": "0.100*",
+      "effect_page": 12,
+      "estimate_id": "est_8",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.100*",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Low-risk full samples",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Low-risk full samples Model 5, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_9",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+      "stats_page": 11,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_9",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Low-risk full samples",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Low-risk full samples Model 5, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_9",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "T2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 42464,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.061***",
+      "effect_value": 0.061,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.017,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences on low-risk full samples — Primary estimate of the effect on the low-risk subgroup of the expanded full sample.",
+      "stats_quote": "0.061***",
+      "stats_page": 12,
+      "effect_quote": "0.061***",
+      "effect_page": 12,
+      "estimate_id": "est_9",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.061***",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Low-risk matched samples",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Low-risk matched samples Model 6, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_10",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+      "stats_page": 11,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_10",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Monthly consultation volume",
+      "measure_unit": "Log-transformed number of online consultation orders",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Low-risk matched samples",
+      "horizon": "Post-introduction",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Low-risk matched samples Model 6, row Treat 3 Post",
+      "outcome": "O1",
+      "estimate": "est_10",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "T2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 5792,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.083*",
+      "effect_value": 0.083,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.044,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences on low-risk matched samples — Primary estimate of the effect on the low-risk matched subgroup of the expanded sample.",
+      "stats_quote": "0.083*",
+      "stats_page": 12,
+      "effect_quote": "0.083*",
+      "effect_page": 12,
+      "estimate_id": "est_10",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.083*",
+        12
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "We collected data from 3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "We employed a difference-in-differences (DID) model to construct a quasi-natural experiment.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "We collected 11 months of longitudinal data on 2,926 physicians in the control group (without AI assistants) and 742 physicians in the treatment group",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "This one-to-one physician-AI configuration provides a unique opportunity to examine how the impact of AI is contingent on physicians’ characteristics",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "To explore the impact of introducing AI assistants on physician performance, a leading OHP in China was used as the research context.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "data collection spanned from August 2024 to June 2025",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "In the first week of November 2025, the platform implemented a large-scale rollout of AI assistants... Our new study period spanned 16 weeks",
+   "page": 11,
+   "check": "fragments"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "We collected data from 3,668 physicians... We further collected data from 4,810 physicians",
+   "page": 8,
+   "check": "not_found"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "Consultation volume has been widely adopted as the primary measure of physician performance... as it directly captures physicians’ ability to attract patient demand, generate economic returns",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "Their introduction may generate both promotion and substitution effects on physician performance",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "This study explores how two pivotal physician-level resources, reputation and knowledge breadth, moderate the effect of AI assistants on physician consultation.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "they provide medical advice based on physicians’ similar historical cases",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "physicians on an online healthcare platform providing medical consultations",
+   "page": 1,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "The dependent variable Con Vol i,t represents the monthly consultation volume of a physician",
+   "page": 9,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "online healthcare platforms (OHPs) have introduced AI assistants",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "extracting disease information from unstructured text inputs... generating responses",
+   "page": 7,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "traditional dyadic physician-patient interaction",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "trained exclusively on an individual physician’s medical data. Embedded within physicians’ Internet Research",
+   "page": 1,
+   "check": "snapped",
+   "model_quote": "trained exclusively on an individual physician’s medical data. Embedded within physicians’ online profiles"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "2,926 physicians in the control group (without AI assistants)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "a subset of physicians’ profiles, with deployment determined by the platform",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "a leading OHP in China was used as the research context.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "742 physicians in the treatment group (with AI assistants)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "a subset of physicians’ profiles, with deployment determined by the platform",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "a leading OHP in China was used as the research context.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "advanced conversational agents built on large language models (LLMs)",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "are embedded within individual physicians’ profiles and engage patients independently",
+   "page": 2,
+   "check": "snapped",
+   "model_quote": "AI assistants are embedded within individual physicians’ profiles and engage patients independently."
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "analyzes patient inquiries... extracting disease information from unstructured text inputs. Subsequently, the AI assistant searches the physician’s personal knowledge base",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "deployment determined by the platform and implemented with physicians' consent",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_label",
+   "quote": "they provide medical advice based on physicians’ similar historical cases",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].soc_major_group",
+   "quote": "physicians on an online healthcare platform providing medical consultations",
+   "page": 1,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[1].task_structure",
+   "quote": "The dependent variable Con Vol i,t represents the monthly consultation volume of a physician",
+   "page": 9,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[1].task_embodiment",
+   "quote": "online healthcare platforms (OHPs) have introduced AI assistants",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].knowledge_education",
+   "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].goal_path_specification",
+   "quote": "extracting disease information from unstructured text inputs",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].interdependence",
+   "quote": "traditional dyadic physician-patient interaction",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].resources_context",
+   "quote": "trained exclusively on an individual physician’s medical data",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].control_type",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population",
+   "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population_type",
+   "quote": "physicians across three high-risk specialties... and three low-risk specialties",
+   "page": 11,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_expertise",
+   "quote": "physicians across three high-risk specialties... and three low-risk specialties",
+   "page": 11,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_representativeness",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].countries",
+   "quote": "a leading OHP in China was used as the research context.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].n_arm",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].arm_description",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].control_type",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population",
+   "quote": "685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population_type",
+   "quote": "physicians across three high-risk specialties... and three low-risk specialties",
+   "page": 11,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_expertise",
+   "quote": "physicians across three high-risk specialties... and three low-risk specialties",
+   "page": 11,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_representativeness",
+   "quote": "685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].countries",
+   "quote": "a leading OHP in China was used as the research context.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].n_arm",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].arm_description",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_model",
+   "quote": "advanced conversational agents built on large language models (LLMs)",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_role",
+   "quote": "are embedded within individual physicians’ profiles and engage patients independently",
+   "page": 2,
+   "check": "snapped",
+   "model_quote": "AI assistants are embedded within individual physicians’ profiles and engage patients independently."
+  },
+  {
+   "path": "tasks[1].arms[1].is_agentic",
+   "quote": "analyzes patient inquiries... extracting disease information from unstructured text inputs. Subsequently, the AI assistant searches the physician’s personal knowledge base",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_measure",
+   "quote": "deployment determined by the platform and implemented with physicians' consent",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "0.036** | As shown in Model 1, the coefficient of the interaction term is positive and statistically significant, indicating that introducing AI assistants leads to an increase in consultation volume (β 5 0.036, p < 0.05",
+   "page": 10,
+   "check": "snapped",
+   "model_quote": "0.036** | As shown in Model 1, the coefficient of the interaction term is positive and statistically significant, indicating that introducing AI assistants leads to an increase in consultation volume (β 5 0.036, p < 0.05"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "0.036** | As shown in Model 1, the coefficient of the interaction term is positive and statistically significant, indicating that introducing AI assistants leads to an increase in consultation volume (β 5 0.036, p < 0.05",
+   "page": 10,
+   "check": "snapped",
+   "model_quote": "0.036** | As shown in Model 1, the coefficient of the interaction term is positive and statistically significant, indicating that introducing AI assistants leads to an increase in consultation volume (β 5 0.036, p < 0.05"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "0.035*",
+   "page": 14,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[2].effect",
+   "quote": "0.035*",
+   "page": 14,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "0.026*",
+   "page": 14,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "0.026*",
+   "page": 14,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "0.138** | The estimated effect remains significantly positive with a larger magnitude (β 5 0.138, p < 0.05",
+   "page": 10,
+   "check": "snapped",
+   "model_quote": "0.138** | The estimated effect remains significantly positive with a larger magnitude (β 5 0.138, p < 0.05"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "0.138** | The estimated effect remains significantly positive with a larger magnitude (β 5 0.138, p < 0.05",
+   "page": 10,
+   "check": "snapped",
+   "model_quote": "0.138** | The estimated effect remains significantly positive with a larger magnitude (β 5 0.138, p < 0.05"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "0.098**",
+   "page": 14,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "0.098**",
+   "page": 14,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "0.121*",
+   "page": 14,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "0.121*",
+   "page": 14,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "0.054*",
+   "page": 14,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "0.054*",
+   "page": 14,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "0.183***",
+   "page": 14,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[13].effect",
+   "quote": "0.183***",
+   "page": 14,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "0.072* | The coefficient for Treat 3 Post 3 Reputation is significantly negative (β 5  0.072, p < 0.1), indicating that the positive effect of AI assistants on consultation volume is attenuated for physicians with higher reputation.",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "0.072* | The coefficient for Treat 3 Post 3 Reputation is significantly negative (β 5  0.072, p < 0.1), indicating that the positive effect of AI assistants on consultation volume is attenuated for physicians with higher reputation."
+  },
+  {
+   "path": "tasks[0].results[15].effect",
+   "quote": "0.072* | The coefficient for Treat 3 Post 3 Reputation is significantly negative (β 5  0.072, p < 0.1), indicating that the positive effect of AI assistants on consultation volume is attenuated for physicians with higher reputation.",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "0.072* | The coefficient for Treat 3 Post 3 Reputation is significantly negative (β 5  0.072, p < 0.1), indicating that the positive effect of AI assistants on consultation volume is attenuated for physicians with higher reputation."
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "0.053** | The coefficient for the interaction term Treat 3 Post 3 KnowBreadth is significantly negative (β 5  0.053, p < 0.05), indicating that the positive impact weakens as physician knowledge breadth increases.",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "0.053** | The coefficient for the interaction term Treat 3 Post 3 KnowBreadth is significantly negative (β 5  0.053, p < 0.05), indicating that the positive impact weakens as physician knowledge breadth increases."
+  },
+  {
+   "path": "tasks[0].results[17].effect",
+   "quote": "0.053** | The coefficient for the interaction term Treat 3 Post 3 KnowBreadth is significantly negative (β 5  0.053, p < 0.05), indicating that the positive impact weakens as physician knowledge breadth increases.",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "0.053** | The coefficient for the interaction term Treat 3 Post 3 KnowBreadth is significantly negative (β 5  0.053, p < 0.05), indicating that the positive impact weakens as physician knowledge breadth increases."
+  },
+  {
+   "path": "tasks[0].results[18].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].stats",
+   "quote": "0.036*",
+   "page": 16,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[19].effect",
+   "quote": "0.036*",
+   "page": 16,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[20].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "0.033",
+   "page": 16,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[21].effect",
+   "quote": "0.033",
+   "page": 16,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[23].stats",
+   "quote": "0.005 | The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians, the interaction term between the introduction of AI assistants and gender is statistically insignificant (β 5 0.005, p > 0.1).",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "0.005 | The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians, the interaction term between the introduction of AI assistants and gender is statistically insignificant (β 5 0.005, p > 0.1)."
+  },
+  {
+   "path": "tasks[0].results[23].effect",
+   "quote": "0.005 | The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians, the interaction term between the introduction of AI assistants and gender is statistically insignificant (β 5 0.005, p > 0.1).",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "0.005 | The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians, the interaction term between the introduction of AI assistants and gender is statistically insignificant (β 5 0.005, p > 0.1)."
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "0.006",
+   "page": 16,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[25].effect",
+   "quote": "0.006",
+   "page": 16,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "0.073** | The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities (β 5 0.073, p < 0.05) but not for those in first-tier cities.",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "0.073** | The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities (β 5 0.073, p < 0.05) but not for those in first-tier cities."
+  },
+  {
+   "path": "tasks[0].results[27].effect",
+   "quote": "0.073** | The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities (β 5 0.073, p < 0.05) but not for those in first-tier cities.",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "0.073** | The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities (β 5 0.073, p < 0.05) but not for those in first-tier cities."
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "0.076* | The statistically significant interaction term (β 5  0.076, p < 0.1) further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities.",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "0.076* | The statistically significant interaction term (β 5  0.076, p < 0.1) further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities."
+  },
+  {
+   "path": "tasks[0].results[29].effect",
+   "quote": "0.076* | The statistically significant interaction term (β 5  0.076, p < 0.1) further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities.",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "0.076* | The statistically significant interaction term (β 5  0.076, p < 0.1) further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities."
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].stats",
+   "quote": "0.047",
+   "page": 24,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[31].effect",
+   "quote": "0.047",
+   "page": 24,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[33].stats",
+   "quote": "0.068",
+   "page": 24,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[33].effect",
+   "quote": "0.068",
+   "page": 24,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[35].stats",
+   "quote": "0.062",
+   "page": 24,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[35].effect",
+   "quote": "0.062",
+   "page": 24,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[37].stats",
+   "quote": "0.008",
+   "page": 24,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[37].effect",
+   "quote": "0.008",
+   "page": 24,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[0].stats",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[1].stats",
+   "quote": "0.054***",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[1].effect",
+   "quote": "0.054***",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[2].stats",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[3].stats",
+   "quote": "0.071**",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[3].effect",
+   "quote": "0.071**",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[4].stats",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[5].stats",
+   "quote": "0.046**",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[5].effect",
+   "quote": "0.046**",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[6].stats",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[7].stats",
+   "quote": "0.100*",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[7].effect",
+   "quote": "0.100*",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[8].stats",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[9].stats",
+   "quote": "0.061***",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[9].effect",
+   "quote": "0.061***",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[10].stats",
+   "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[11].stats",
+   "quote": "0.083*",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[11].effect",
+   "quote": "0.083*",
+   "page": 12,
+   "check": "table_cells"
+  }
+ ],
+ "issues": [
+  {
+   "path": "study.sample_size",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 8): \"We collected data from 3,668 physicians... We further collected data from 4,810 physicians\""
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"physicians on an online healthcare platform providing medical consultations\""
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 7): \"extracting disease information from unstructured text inputs... generating responses\""
+  },
+  {
+   "path": "tasks[1].soc_major_group",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"physicians on an online healthcare platform providing medical consultations\""
+  },
+  {
+   "path": "study.period_end_year",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "period_end_year = 2026 does not appear in its quote"
+  },
+  {
+   "path": "study.sample_size",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sample_size = -1 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[1].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40348 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[1].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.018 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[2].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 36157 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[2].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.02 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[3].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40348 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[3].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.016 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[5].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 17105 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[5].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.056 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[7].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 8294 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[7].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.044 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[9].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 8668 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[9].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.062 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 14366 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.029 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[13].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40348 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[13].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.015 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[15].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40348 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[15].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.039 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[17].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40348 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[17].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.026 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[19].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 28468 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[19].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.02 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[21].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 11880 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[21].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.038 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[23].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40348 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[23].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.044 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[25].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 23540 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[25].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.021 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[27].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 16808 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[27].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.033 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[29].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40348 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[29].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.039 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[31].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 10648 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[31].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.058 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[33].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 7775 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[33].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.089 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[35].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 7775 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[35].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.081 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[37].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 7775 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[37].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.079 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[1].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 76960 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[1].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.013 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[3].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 9952 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[3].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.035 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[5].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 34496 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[5].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.019 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[7].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 4816 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[7].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.051 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[9].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 42464 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[9].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.017 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[11].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 5792 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[11].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.044 is on the cited page but not in the quote"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “HosLevel” of Table 2 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “CliTitle” of Table 2 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “AcaTitle” of Table 2 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “CumCon a” of Table 2 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “CumRev a” of Table 2 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “CumArt a” of Table 2 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table 2 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 5].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Treat 3 Post” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Treat 3 Reputation” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Post 3 Reputation” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 5].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Reputation” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Treat 3 KnowBreadth” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Post 3 KnowBreadth” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “KnowBreadth” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[18]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Post 3 Gender” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Post 3 City” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A7].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table A7 carries coefficients but no estimate cites it"
+  }
+ ]
+}

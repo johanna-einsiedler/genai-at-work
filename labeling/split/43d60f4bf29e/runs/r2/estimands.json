@@ -1,0 +1,869 @@
+{
+ "tasks": [
+  {
+   "quote": "Approximately half of the participants (385 subjects) tackled a series of tasks that prompted them to conceptualize and develop new products, focusing on aspects such as creativity, analytical skills, persuasiveness, and writing.",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Inside the frontier",
+   "description": "Conceptualize and develop new products including beverage concepts and a comprehensive footwear idea.",
+   "sample": "BCG consultants",
+   "check": "page"
+  },
+  {
+   "quote": "The other half (373 subjects) engaged in business problem-solving tasks using quantitative data, customer and company interviews, and a persuasive writing component.",
+   "page": 5,
+   "task_id": "T2",
+   "name": "Outside the frontier",
+   "description": "Business problem-solving tasks using quantitative data and interviews to analyze distribution channels and brand performance.",
+   "sample": "BCG consultants",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The first group (a control condition) proceeded without AI support.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (Inside)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "proceeded without AI support",
+   "sample": "BCG consultants",
+   "n": 130,
+   "n_quote": "Control N 130",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT only (Inside)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "assistance of an AI tool based on GPT-4",
+   "sample": "BCG consultants",
+   "n": 129,
+   "n_quote": "GPT only N 129",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview, which increased their familiarity with the AI tool.",
+   "page": 6,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT + overview (Inside)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "utilized the same AI tool but also received a supplementary prompt engineering overview",
+   "sample": "BCG consultants",
+   "n": 126,
+   "n_quote": "GPT + overview N 126",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "The first group (a control condition) proceeded without AI support.",
+   "page": 6,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control (Outside)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "proceeded without AI support",
+   "sample": "BCG consultants",
+   "n": 129,
+   "n_quote": "Control N 129",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.",
+   "page": 6,
+   "arm_id": "T4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "GPT only (Outside)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "assistance of an AI tool based on GPT-4",
+   "sample": "BCG consultants",
+   "n": 119,
+   "n_quote": "GPT only N 119",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview, which increased their familiarity with the AI tool.",
+   "page": 6,
+   "arm_id": "T5",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "GPT + overview (Outside)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "utilized the same AI tool but also received a supplementary prompt engineering overview",
+   "sample": "BCG consultants",
+   "n": 125,
+   "n_quote": "GPT + overview N 125",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "table_cells"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We subsequently averaged these scores across all questions to derive a composite “quality” score for use in our main analyses.",
+   "page": 7,
+   "outcome_id": "O1_quality",
+   "measure": "Quality",
+   "unit": "Score (1-10)",
+   "direction": "up",
+   "how_measured": "Independently evaluated by three human graders on creativity, analytical thinking, writing proficiency, and persuasiveness.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "As an additional assessment, we utilized GPT-4 to independently score subjects’ responses.",
+   "page": 7,
+   "outcome_id": "O1_quality_gpt",
+   "measure": "Quality (GPT)",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Evaluated independently by GPT-4.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Table 5 presents the results related to the percentage of tasks completed by subjects, this analysis’s dependent variable.",
+   "page": 9,
+   "outcome_id": "O1_completion",
+   "measure": "Completion",
+   "unit": "Percentage",
+   "direction": "up",
+   "how_measured": "Percentage of tasks completed by subjects.",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 uses this Timing variable as the dependent variable. The GPT + overview treatment reduces time spent on the first 17 questions",
+   "page": 11,
+   "outcome_id": "O1_timing",
+   "measure": "Timing",
+   "unit": "Seconds",
+   "direction": "down",
+   "how_measured": "Time taken to reach the last question.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "For this task outside the frontier, our primary evaluation metric is “correctness,” which is represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation",
+   "page": 12,
+   "outcome_id": "O2_correctness",
+   "measure": "Correctness",
+   "unit": "Binary indicator",
+   "direction": "up",
+   "how_measured": "Binary variable indicating accurate strategic recommendation.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "The dependent variable here is Timing, which represents how long subjects spent on the task calculated in seconds.",
+   "page": 12,
+   "outcome_id": "O2_timing",
+   "measure": "Timing",
+   "unit": "Seconds",
+   "direction": "down",
+   "how_measured": "Time spent on the task.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The dependent variable, Subjective coherence quality, captures how well arguments were structured and supported as assessed on a 1–10 scale.",
+   "page": 13,
+   "outcome_id": "O2_coherence",
+   "measure": "Subjective Coherence Quality",
+   "unit": "Score (1-10)",
+   "direction": "up",
+   "how_measured": "Assessed by two sets of independent graders on a 1-10 scale based on how well arguments were structured and supported.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Graders were instructed to rate the creativity of each idea on a scale from 1 to 10, disregarding grammatical and spelling issues.",
+   "page": 14,
+   "outcome_id": "O1_quality_ideas",
+   "measure": "Quality (Individual Ideas)",
+   "unit": "Score (1-10)",
+   "direction": "up",
+   "how_measured": "Graders rated the creativity of each individual shoe design idea on a 1 to 10 scale.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "We worked with three independent shoe design experts among those who evaluated ideas in Section 5.1 to evaluate responses for all 18 questions.",
+   "page": 15,
+   "outcome_id": "O1_quality_experts",
+   "measure": "Quality (Design Experts)",
+   "unit": "Score (1-10)",
+   "direction": "up",
+   "how_measured": "Graded by independent shoe design experts across all 18 questions.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "In column (1) in Table 4 , GPT + overview leads to a 1.48 increase in scores over the control mean of 4.37, representing a 33.9% increase",
+   "page": 8,
+   "estimand_id": "E_T1_quality_gpto_vs_c",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_quality",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Table 10"
+   ],
+   "statement": "In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Quality, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "In column (1) in Table 4 , GPT + overview leads to a 1.48 increase in scores over the control mean of 4.37, representing a 33.9% increase, with GPT only producing a 1.31 (or 29.9%) increase.",
+   "page": 8,
+   "estimand_id": "E_T1_quality_gpt_vs_c",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_quality",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Table 10"
+   ],
+   "statement": "In Inside the frontier, GPT only (Inside) versus Control (Inside) on Quality, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "The bottom of Table 4 displays a p-value that tests whether the effects of receiving GPT + overview were equivalent to those of being assigned to GPT only",
+   "page": 9,
+   "estimand_id": "E_T1_quality_gpto_vs_gpt",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1_quality",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Quality, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "Column (4) in Table 4 uses GPT scores as the dependent variable and shows coefficients of 1.35 above the control group for the GPT + overview treatment",
+   "page": 8,
+   "estimand_id": "E_T1_quality_gpt_gpto_vs_c",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_quality_gpt",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Quality (GPT), for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "Column (4) in Table 4 uses GPT scores as the dependent variable and shows coefficients of 1.35 above the control group for the GPT + overview treatment and 1.22 above the control group for the GPT-only treatment",
+   "page": 8,
+   "estimand_id": "E_T1_quality_gpt_gpt_vs_c",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_quality_gpt",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Inside the frontier, GPT only (Inside) versus Control (Inside) on Quality (GPT), for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "The bottom of Table 4 displays a p-value that tests whether the effects of receiving GPT + overview were equivalent to those of being assigned to GPT only",
+   "page": 9,
+   "estimand_id": "E_T1_quality_gpt_gpto_vs_gpt",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1_quality_gpt",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Quality (GPT), for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "Across columns (1), (2), and (3) in Table 5 , the two treatment conditions (GPT + overview and GPT) only demonstrate a positive effect on task completion.",
+   "page": 9,
+   "estimand_id": "E_T1_comp_gpto_vs_c",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_completion",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5",
+    "Table 10"
+   ],
+   "statement": "In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Completion, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "Across columns (1), (2), and (3) in Table 5 , the two treatment conditions (GPT + overview and GPT) only demonstrate a positive effect on task completion.",
+   "page": 9,
+   "estimand_id": "E_T1_comp_gpt_vs_c",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_completion",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5",
+    "Table 10"
+   ],
+   "statement": "In Inside the frontier, GPT only (Inside) versus Control (Inside) on Completion, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "Notably, directly comparing the two AI treatments reveals that the difference in their impacts is not statistically significant.",
+   "page": 9,
+   "estimand_id": "E_T1_comp_gpto_vs_gpt",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1_completion",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Completion, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "The GPT + overview treatment reduces time spent on the first 17 questions by 1,129 seconds (18.8 minutes or 22.5% faster than the control)",
+   "page": 11,
+   "estimand_id": "E_T1_time_gpto_vs_c",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_timing",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6",
+    "Table 10"
+   ],
+   "statement": "In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Timing, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "and the GPT-only treatment reduces time spent on the first 17 questions by 1,388 seconds (23.1 minutes or 27.6% faster than the control).",
+   "page": 11,
+   "estimand_id": "E_T1_time_gpt_vs_c",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_timing",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6",
+    "Table 10"
+   ],
+   "statement": "In Inside the frontier, GPT only (Inside) versus Control (Inside) on Timing, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.",
+   "page": 11,
+   "estimand_id": "E_T1_time_gpto_vs_gpt",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1_timing",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Timing, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "Both AI treatments—GPT + overview and GPT only—show a significant negative impact, with the GPT + overview group recording a more pronounced decrease",
+   "page": 12,
+   "estimand_id": "E_T2_corr_gpto_vs_c",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "O2_correctness",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7",
+    "Table 10"
+   ],
+   "statement": "In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Correctness, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "Both AI treatments—GPT + overview and GPT only—show a significant negative impact, with the GPT + overview group recording a more pronounced decrease",
+   "page": 12,
+   "estimand_id": "E_T2_corr_gpt_vs_c",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O2_correctness",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7",
+    "Table 10"
+   ],
+   "statement": "In Outside the frontier, GPT only (Outside) versus Control (Outside) on Correctness, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "When directly comparing the two treatments, the difference in their impacts is statistically significant at the 10% level across specifications.",
+   "page": 12,
+   "estimand_id": "E_T2_corr_gpto_vs_gpt",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O2_correctness",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Correctness, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "The findings for both AI treatments—GPT + overview and GPT only—document a reduction in the time spent: more than 11 minutes less for GPT + overview",
+   "page": 12,
+   "estimand_id": "E_T2_time_gpto_vs_c",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "O2_timing",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8",
+    "Table 10"
+   ],
+   "statement": "In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Timing, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "The findings for both AI treatments—GPT + overview and GPT only—document a reduction in the time spent: more than 11 minutes less for GPT + overview... and more than 6 minutes less for GPT only",
+   "page": 12,
+   "estimand_id": "E_T2_time_gpt_vs_c",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O2_timing",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8",
+    "Table 10"
+   ],
+   "statement": "In Outside the frontier, GPT only (Outside) versus Control (Outside) on Timing, for full sample, at experimental task",
+   "check": "fragments"
+  },
+  {
+   "quote": "coefficients reveals that GPT + overview recorded a more substantial—and statistically significant—decrease in time spent compared with the GPT-only group",
+   "page": 13,
+   "estimand_id": "E_T2_time_gpto_vs_gpt",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O2_timing",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Timing, for full sample, at experimental task",
+   "model_quote": "Comparing the two coefficients reveals that GPT + overview recorded a more substantial—and statistically significant—decrease in time spent compared with the GPT-only group.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Column (1) in Table 9 shows that the treatment GPT + overview leads to a 1.47-point-greater score (a 25.1% increase over the control mean)",
+   "page": 13,
+   "estimand_id": "E_T2_coh_gpto_vs_c",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "O2_coherence",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9",
+    "Table 10"
+   ],
+   "statement": "In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Subjective Coherence Quality, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "Column (1) in Table 9 shows that the treatment GPT + overview leads to a 1.47-point-greater score... with GPT only increasing the score by 1.05 points",
+   "page": 13,
+   "estimand_id": "E_T2_coh_gpt_vs_c",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O2_coherence",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9",
+    "Table 10"
+   ],
+   "statement": "In Outside the frontier, GPT only (Outside) versus Control (Outside) on Subjective Coherence Quality, for full sample, at experimental task",
+   "check": "fragments"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.",
+   "page": 14,
+   "estimand_id": "E_T2_coh_gpto_vs_gpt",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O2_coherence",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Subjective Coherence Quality, for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers",
+   "page": 13,
+   "estimand_id": "E_T2_coh_inc_gpto_vs_c",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "O2_coherence",
+   "subgroup": "incorrect answers",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Subjective Coherence Quality, for incorrect answers, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers",
+   "page": 13,
+   "estimand_id": "E_T2_coh_inc_gpt_vs_c",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O2_coherence",
+   "subgroup": "incorrect answers",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Outside the frontier, GPT only (Outside) versus Control (Outside) on Subjective Coherence Quality, for incorrect answers, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.",
+   "page": 14,
+   "estimand_id": "E_T2_coh_inc_gpto_vs_gpt",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O2_coherence",
+   "subgroup": "incorrect answers",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Subjective Coherence Quality, for incorrect answers, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "and column (4) in Table 9 does the same for those with correct answers. In both instances, the effects of using AI are positive.",
+   "page": 13,
+   "estimand_id": "E_T2_coh_cor_gpto_vs_c",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "O2_coherence",
+   "subgroup": "correct answers",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Subjective Coherence Quality, for correct answers, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "and column (4) in Table 9 does the same for those with correct answers. In both instances, the effects of using AI are positive.",
+   "page": 13,
+   "estimand_id": "E_T2_coh_cor_gpt_vs_c",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O2_coherence",
+   "subgroup": "correct answers",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Outside the frontier, GPT only (Outside) versus Control (Outside) on Subjective Coherence Quality, for correct answers, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.",
+   "page": 14,
+   "estimand_id": "E_T2_coh_cor_gpto_vs_gpt",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O2_coherence",
+   "subgroup": "correct answers",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Subjective Coherence Quality, for correct answers, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "In column (1) in Table 11 , the GPT + overview and GPT-only treatment groups had creativity scores that were 14% and 11.7% higher than the control group, respectively",
+   "page": 15,
+   "estimand_id": "E_T1_ideas_gpto_vs_c",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_quality_ideas",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Quality (Individual Ideas), for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "In column (1) in Table 11 , the GPT + overview and GPT-only treatment groups had creativity scores that were 14% and 11.7% higher than the control group, respectively",
+   "page": 15,
+   "estimand_id": "E_T1_ideas_gpt_vs_c",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_quality_ideas",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Inside the frontier, GPT only (Inside) versus Control (Inside) on Quality (Individual Ideas), for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "As with the original analysis, the GPT + overview treatment exhibits a more pronounced positive effect than GPT only, although this difference is not statistically significant",
+   "page": 15,
+   "estimand_id": "E_T1_ideas_gpto_vs_gpt",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1_quality_ideas",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Quality (Individual Ideas), for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "Across all specifications, both the GPT + overview and GPT-only treatments show a significant and substantial improvement in the quality of work produced by participants.",
+   "page": 16,
+   "estimand_id": "E_T1_exp_gpto_vs_c",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_quality_experts",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Quality (Design Experts), for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "Across all specifications, both the GPT + overview and GPT-only treatments show a significant and substantial improvement in the quality of work produced by participants.",
+   "page": 16,
+   "estimand_id": "E_T1_exp_gpt_vs_c",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_quality_experts",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Inside the frontier, GPT only (Inside) versus Control (Inside) on Quality (Design Experts), for full sample, at experimental task",
+   "check": "page"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.",
+   "page": 16,
+   "estimand_id": "E_T1_exp_gpto_vs_gpt",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1_quality_experts",
+   "subgroup": "full sample",
+   "horizon": "experimental task",
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Quality (Design Experts), for full sample, at experimental task",
+   "check": "page"
+  }
+ ]
+}

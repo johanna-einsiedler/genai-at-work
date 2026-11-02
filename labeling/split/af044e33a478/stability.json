@@ -1,0 +1,1326 @@
+{
+ "run": "r2",
+ "metrics": {
+  "tasks_primary": 6,
+  "tasks_run": 6,
+  "tasks_matched": 6,
+  "arms_primary": 3,
+  "arms_matched": 3,
+  "outcomes_primary": 31,
+  "outcomes_matched": 30,
+  "estimands_both": 53,
+  "estimands_only_primary": 33,
+  "estimands_only_run": 2,
+  "estimates_primary": 97,
+  "estimates_stable": 30,
+  "estimates_differ": 2,
+  "estimates_missing": 65,
+  "estimates_extra_in_run": 24,
+  "estimates_other_estimand": 0,
+  "design_agreement": {
+   "study": [
+    10,
+    12
+   ],
+   "tasks": [
+    20,
+    24
+   ],
+   "arms": [
+    118,
+    120
+   ]
+  },
+  "share_unstable_estimates": 0.6907216494845361
+ },
+ "alignment": {
+  "tid_map": {
+   "T1": "T1",
+   "T2": "T2",
+   "T3": "T3",
+   "T5": "T4",
+   "T6": "T5",
+   "T4": "T6"
+  },
+  "aid_map": {
+   "C": "C",
+   "T2": "T2",
+   "T1": "T1"
+  },
+  "oid_map": {
+   "coding_time": "O_Sub_Coding",
+   "prediction_time": "O_Sub_Pred",
+   "prediction_submitted": "O_Min_Pred",
+   "coding_score": "O_Score_Coding",
+   "stats_score": "O_Score_Stats",
+   "prediction_score": "O_Score_Pred",
+   "stats_visual": "O_Stats_Visual",
+   "stats_prob": "O_Stats_Prob",
+   "stats_submitted": "O_Sub_Stats",
+   "coding_submitted": "O_Min_Coding",
+   "stats_errors": "O_Stats_Errors",
+   "prediction_mae": "O_Pred_MAE",
+   "task_submitted": "O_Sub_Task1",
+   "stats_time": "O_Min_Stats",
+   "coding_clean": "O_Coding_Clean",
+   "coding_correct": "O_Coding_Correct",
+   "coding_merge": "O_Coding_Merge",
+   "prediction_process": "O_Pred_Process",
+   "knowledge_3": "O_Know_1",
+   "knowledge_2": "O_Know_2",
+   "knowledge_4": "O_Know_3",
+   "knowledge_5": "O_Know_4",
+   "knowledge_1": "O_Know_5",
+   "capability_6": "O_Fore_1",
+   "capability_5": "O_Fore_2",
+   "capability_1": "O_Fore_3",
+   "capability_7": "O_Fore_4",
+   "capability_4": "O_Fore_5",
+   "capability_3": "O_Fore_6",
+   "capability_2": "O_Fore_7"
+  },
+  "estimands": {
+   "E_Know2_FS": "kno_2_t_c",
+   "E_Know2_Pred": "kno_2_ass",
+   "E_Min_Pred_FS": "pre_sub_t_c",
+   "E_Min_Coding_FS": "cod_sub_t_c",
+   "E_Score_Pred_DS_Ctrl": "pre_sco_c_b",
+   "E_Fore6_FS": "cap_3_t_c",
+   "E_Fore2_FS": "cap_5_t_c",
+   "E_DC_FS": "cod_cle_t_c",
+   "E_Score_Stats_DS_Trt": "sta_sco_t_b",
+   "E_IE_FS": "sta_err_t_c",
+   "E_Fore3_FS": "cap_1_t_c",
+   "E_Score_Coding_DS_Ctrl": "cod_sco_c_b",
+   "E_Min_Stats_FS": "sta_tim_t_c",
+   "E_Know3_FS": "kno_4_t_c",
+   "E_Know3_Pred": "kno_4_ass",
+   "E_PS_FS": "pre_pro_t_c",
+   "E_Sub_Task1_FS": "tsk_sub1_t_c",
+   "E_Know5_FS": "kno_1_t_c",
+   "E_Know5_Pred": "kno_1_ass",
+   "E_PQ_FS": "sta_pro_t_c",
+   "E_Score_Coding_DS_Trt": "cod_sco_t_b",
+   "E_Score_Pred_DS_Trt": "pre_sco_t_b",
+   "E_MF_FS": "cod_mer_t_c",
+   "E_Know4_FS": "kno_5_t_c",
+   "E_Know4_Pred": "kno_5_ass",
+   "E_Sub_Pred_FS": "pre_tim_t_c",
+   "E_Know1_FS": "kno_3_t_c",
+   "E_Know1_Pred": "kno_3_ass",
+   "E_Fore5_FS": "cap_4_t_c",
+   "E_VM_FS": "sta_vis_t_c",
+   "E_Score_Stats_FS": "sta_sco_t_c",
+   "E_Score_Stats_Basic": "sta_sco_exp",
+   "E_Score_Stats_GPT": "sta_sco_kno",
+   "E_Score_Stats_Overconf": "sta_sco_ove",
+   "E_Score_Stats_Quant": "sta_sco_qua",
+   "E_MAE_FS": "pre_mae_t_c",
+   "E_Fore4_FS": "cap_7_t_c",
+   "E_Score_Stats_DS_Ctrl": "sta_sco_c_b",
+   "E_Score_Coding_FS": "cod_sco_t_c",
+   "E_Score_Coding_Basic": "cod_sco_exp",
+   "E_Score_Coding_GPT": "cod_sco_kno",
+   "E_Score_Coding_Overconf": "cod_sco_ove",
+   "E_Score_Coding_Quant": "cod_sco_qua",
+   "E_Score_Pred_FS": "pre_sco_t_c",
+   "E_Score_Pred_Basic": "pre_sco_exp",
+   "E_Score_Pred_GPT": "pre_sco_kno",
+   "E_Score_Pred_Overconf": "pre_sco_ove",
+   "E_Score_Pred_Quant": "pre_sco_qua",
+   "E_Sub_Stats_FS": "sta_sub_t_c",
+   "E_Sub_Coding_FS": "cod_tim_t_c",
+   "E_Fore1_FS": "cap_6_t_c",
+   "E_Fore7_FS": "cap_2_t_c",
+   "E_Correct_FS": "cod_cor_t_c"
+  },
+  "estimands_only_primary": [
+   "E_Score_Coding_NeverCoded",
+   "E_Score_Coding_Competent",
+   "E_DC_DS_Trt",
+   "E_DC_DS_Ctrl",
+   "E_Correct_DS_Trt",
+   "E_Correct_DS_Ctrl",
+   "E_MF_DS_Trt",
+   "E_MF_DS_Ctrl",
+   "E_Score_Stats_NeverCoded",
+   "E_Score_Stats_Competent",
+   "E_IE_DS_Trt",
+   "E_IE_DS_Ctrl",
+   "E_VM_DS_Trt",
+   "E_VM_DS_Ctrl",
+   "E_PQ_DS_Trt",
+   "E_PQ_DS_Ctrl",
+   "E_Score_Pred_NeverCoded",
+   "E_Score_Pred_Competent",
+   "E_MAE_DS_Trt",
+   "E_MAE_DS_Ctrl",
+   "E_PS_DS_Trt",
+   "E_PS_DS_Ctrl",
+   "E_Know1_Coding",
+   "E_Know1_Stats",
+   "E_Know2_Coding",
+   "E_Know2_Stats",
+   "E_Know3_Coding",
+   "E_Know3_Stats",
+   "E_Know4_Coding",
+   "E_Know4_Stats",
+   "E_Know5_Coding",
+   "E_Know5_Stats",
+   "E_Sub_Task2_FS"
+  ],
+  "estimands_only_run": [
+   "tsk_sub2_t_c",
+   "pre_mae_exp"
+  ]
+ },
+ "estimates": {
+  "est_Sub_Coding_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Sub_Coding_FS_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Min_Coding_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "cod_sco_t_c_b3",
+   "other_estimand": false
+  },
+  "est_Score_Coding_FS_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_FS_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_FS_rob3": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_FS_rob4": {
+   "status": "numbers_differ",
+   "diff": {
+    "n_obs": null,
+    "ci_low": 0.471,
+    "ci_high": 0.556
+   },
+   "run_estimate": "cod_sco_t_c_lee",
+   "other_estimand": false
+  },
+  "est_Score_Coding_FS_rob5": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_DS_Trt_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "cod_sco_t_b_b9",
+   "other_estimand": false
+  },
+  "est_Score_Coding_DS_Ctrl_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "cod_sco_c_b_b9",
+   "other_estimand": false
+  },
+  "est_Score_Coding_NeverCoded_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_NeverCoded_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_NeverCoded_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_Basic_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.63,
+    "role": "supporting"
+   },
+   "run_estimate": "cod_sco_exp_b11_basic",
+   "other_estimand": false
+  },
+  "est_Score_Coding_Basic_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_Basic_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_Competent_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_Competent_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_Competent_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Coding_GPT_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "cod_sco_kno_b12",
+   "other_estimand": false
+  },
+  "est_Score_Coding_Overconf_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "cod_sco_ove_b13",
+   "other_estimand": false
+  },
+  "est_Score_Coding_Quant_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "cod_sco_qua_b14",
+   "other_estimand": false
+  },
+  "est_DC_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "cod_cle_t_c_b19",
+   "other_estimand": false
+  },
+  "est_Correct_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "cod_cor_t_c_b19",
+   "other_estimand": false
+  },
+  "est_MF_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "cod_mer_t_c_b19",
+   "other_estimand": false
+  },
+  "est_Sub_Stats_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "sta_sub_t_c_b4",
+   "other_estimand": false
+  },
+  "est_Sub_Stats_FS_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Min_Stats_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "sta_tim_t_c_b6",
+   "other_estimand": false
+  },
+  "est_Score_Stats_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "sta_sco_t_c_b3",
+   "other_estimand": false
+  },
+  "est_Score_Stats_FS_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_FS_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_FS_rob3": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_FS_rob4": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_FS_rob5": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_DS_Trt_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "sta_sco_t_b_b9",
+   "other_estimand": false
+  },
+  "est_Score_Stats_DS_Ctrl_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "sta_sco_c_b_b9",
+   "other_estimand": false
+  },
+  "est_Score_Stats_NeverCoded_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_NeverCoded_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_NeverCoded_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_Basic_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_Basic_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_Basic_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_Competent_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_Competent_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_Competent_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Stats_GPT_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "sta_sco_kno_b12",
+   "other_estimand": false
+  },
+  "est_Score_Stats_Overconf_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "sta_sco_ove_b13",
+   "other_estimand": false
+  },
+  "est_Score_Stats_Quant_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "sta_sco_qua_b14",
+   "other_estimand": false
+  },
+  "est_IE_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "sta_err_t_c_b20",
+   "other_estimand": false
+  },
+  "est_VM_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "sta_vis_t_c_b20",
+   "other_estimand": false
+  },
+  "est_PQ_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "sta_pro_t_c_b20",
+   "other_estimand": false
+  },
+  "est_Sub_Pred_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Sub_Pred_FS_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Min_Pred_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "pre_sco_t_c_b3",
+   "other_estimand": false
+  },
+  "est_Score_Pred_FS_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_FS_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_FS_rob3": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_FS_rob4": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_FS_rob5": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_DS_Trt_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "pre_sco_t_b_b9",
+   "other_estimand": false
+  },
+  "est_Score_Pred_DS_Ctrl_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "pre_sco_c_b_b9",
+   "other_estimand": false
+  },
+  "est_Score_Pred_NeverCoded_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_NeverCoded_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_NeverCoded_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_Basic_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_Basic_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_Basic_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_Competent_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_Competent_text": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_Competent_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_Competent_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Score_Pred_GPT_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "pre_sco_kno_b12",
+   "other_estimand": false
+  },
+  "est_Score_Pred_Overconf_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "pre_sco_ove_b13",
+   "other_estimand": false
+  },
+  "est_Score_Pred_Quant_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "pre_sco_qua_b14",
+   "other_estimand": false
+  },
+  "est_MAE_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "pre_mae_t_c_b21",
+   "other_estimand": false
+  },
+  "est_PS_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "pre_pro_t_c_b21",
+   "other_estimand": false
+  },
+  "est_Know1_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Know1_Pred_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Know2_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Know2_Pred_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Know3_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Know3_Pred_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Know4_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Know4_Stats_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Know5_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "kno_1_t_c_b7",
+   "other_estimand": false
+  },
+  "est_Know5_Coding_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Fore1_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Fore2_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Fore3_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Fore4_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Fore5_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Fore6_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Fore7_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_Sub_Task1_FS_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "tsk_sub1_t_c_b5",
+   "other_estimand": false
+  },
+  "est_Sub_Task2_FS_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  }
+ },
+ "design": {
+  "study": {
+   "scale": [
+    "micro",
+    "meso"
+   ],
+   "research_design": [
+    "online_rct",
+    "online_rct"
+   ],
+   "experimental_design": [
+    "across_person",
+    "across_person"
+   ],
+   "unit_of_analysis": [
+    "individual",
+    "individual"
+   ],
+   "data_source": [
+    [
+     "experimental_data"
+    ],
+    [
+     "experimental_data"
+    ]
+   ],
+   "period_start_year": [
+    2024,
+    2024
+   ],
+   "period_end_year": [
+    2024,
+    2024
+   ],
+   "sample_size": [
+    531,
+    487
+   ],
+   "preregistered": [
+    "yes",
+    "yes"
+   ],
+   "incentivized": [
+    "not_stated",
+    "not_stated"
+   ],
+   "focus_topic": [
+    [
+     "productivity",
+     "substitute_complement"
+    ],
+    [
+     "productivity",
+     "substitute_complement"
+    ]
+   ],
+   "focus_dimension": [
+    [
+     "supply"
+    ],
+    [
+     "supply"
+    ]
+   ]
+  },
+  "tasks": {
+   "T1": {
+    "task_label": [
+     "programming",
+     "programming"
+    ],
+    "soc_major_group": [
+     "15",
+     "15"
+    ],
+    "task_structure": [
+     "closed",
+     "closed"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T2": {
+    "task_label": [
+     "data_analysis",
+     "data_analysis"
+    ],
+    "soc_major_group": [
+     "15",
+     "15"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T3": {
+    "task_label": [
+     "data_analysis",
+     "forecasting"
+    ],
+    "soc_major_group": [
+     "15",
+     "15"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T4": {
+    "task_label": [
+     "problem_solving_reasoning",
+     "problem_solving_reasoning"
+    ],
+    "soc_major_group": [
+     "15",
+     "15"
+    ],
+    "task_structure": [
+     "closed",
+     "closed"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T5": {
+    "task_label": [
+     "evaluation_selection",
+     "forecasting"
+    ],
+    "soc_major_group": [
+     "15",
+     "not_applicable"
+    ],
+    "task_structure": [
+     "closed",
+     "closed"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T6": {
+    "task_label": [
+     "data_analysis",
+     "other"
+    ],
+    "soc_major_group": [
+     "15",
+     "15"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   }
+  },
+  "arms": {
+   "T1/C": {
+    "control_type": [
+     "placebo_tool",
+     "placebo_tool"
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_out_of_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T1/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_out_of_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4",
+     "GPT-4"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T1/T2": {
+    "control_type": [
+     "expert_benchmark",
+     "expert_benchmark"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T2/C": {
+    "control_type": [
+     "placebo_tool",
+     "placebo_tool"
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_out_of_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T2/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_out_of_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4",
+     "GPT-4"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T2/T2": {
+    "control_type": [
+     "expert_benchmark",
+     "expert_benchmark"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T3/C": {
+    "control_type": [
+     "placebo_tool",
+     "placebo_tool"
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_out_of_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T3/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_out_of_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4",
+     "GPT-4"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T3/T2": {
+    "control_type": [
+     "expert_benchmark",
+     "expert_benchmark"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T4/C": {
+    "control_type": [
+     "placebo_tool",
+     "placebo_tool"
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_out_of_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T4/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_out_of_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4",
+     "GPT-4"
+    ],
+    "ai_role": [
+     "none",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T5/C": {
+    "control_type": [
+     "placebo_tool",
+     "placebo_tool"
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_out_of_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T5/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_out_of_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4",
+     "GPT-4"
+    ],
+    "ai_role": [
+     "none",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T6/C": {
+    "control_type": [
+     "placebo_tool",
+     "placebo_tool"
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_out_of_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T6/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_out_of_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4",
+     "GPT-4"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Whose voice counts? The role of large language models in public commenting (fe119dffd2eb)
 
-Four passes run 2026-11-01 08:42 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 101,274 input and 66,026 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 101,274 input and 66,026 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -406,7 +406,33 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 | T1 | T1 | C | Frequency of reported writing challenges | full sample |  | supporting |  |  | 1.5 |  |  |  |  | Table 2, col Frequency (% of comments), row Finding evidence |
 | T1 | T1 | C | Frequency of reported writing challenges | full sample |  | supporting |  |  | 43 |  |  |  |  | Table 2, col Frequency (% of comments), row No challenges |
 
-### Checks: 1 failing, 1 warnings
+### Checks: 1 failing, 4 warnings
 
 - **fail** `tasks[0].task_label` quote_not_found: quote not found in the PDF text (p. 5): "write a mock comment in response to a federal agency"
 - **warn** `tasks[0].results[1].effect:p_value` number_on_page_not_in_quote: p_value = 0.092 is on the cited page but not in the quote
+- **warn** `exhibits[Table 1].panels[0].header[2]` exhibit_column_unreferenced: column “Treatment group Frequency (% of comments)” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “Treatment group Frequency (% of comments)” of Table 2 is never cited although the panel is in use
+- **warn** `estimates[E5_3]` duplicate_estimate: same numbers as E5_2 under estimand E5
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 8 of 8
+- estimands: 14 in both runs, 3 only here, 16 only in r2
+- estimates: 3 stable, 12 with a differing field, 18 without a counterpart in r2, 1 extra in r2
+- design cells equal: study 11/12, tasks 4/4, arms 16/16
+
+Disagreements:
+
+- `study.focus_topic`: the runs give ('inequality', 'other') and ('inequality',)
+- `tasks[0].results[1]`: estimate E1_1: run r2 gives n_obs=386, p_value=None, role=supporting
+- `tasks[0].results[2]`: estimate E1_2: run r2 gives role=main
+- `tasks[0].results[4]`: estimate E2_1: run r2 gives n_obs=185
+- `tasks[0].results[6]`: estimate E5_1: run r2 gives n_obs=386, p_value=None, role=supporting
+- `tasks[0].results[7]`: estimate E5_2: run r2 gives role=main
+- `tasks[0].results[11]`: estimate E6_1: run r2 gives n_obs=185
+- `tasks[0].results[13]`: estimate E7_1: run r2 gives n_obs=201
+- `tasks[0].results[18]`: estimate E9_1: run r2 gives effect_value=1.34
+- `tasks[0].results[31]`: estimate E14_1: run r2 gives n_obs=241, role=supporting
+- `tasks[0].results[32]`: estimate E14_2: run r2 gives role=main
+- `tasks[0].results[38]`: estimate E16_5: run r2 gives role=main
+- `tasks[0].results[45]`: estimate E17_5: run r2 gives mean_treat=43.0, role=main

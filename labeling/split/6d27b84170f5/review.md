@@ -1,6 +1,6 @@
 # Split extraction, a trial — The impact of large language models on collaborative learning processes and outcomes in higher education for English translation (6d27b84170f5)
 
-Four passes run 2026-11-01 07:41 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 129,323 input and 63,791 output tokens, about $1.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 129,323 input and 63,791 output tokens, about $1.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -483,9 +483,58 @@ Cells found on the page: 16/16 (table_cells).
 | T1 | T1 | C | Perceived Collaboration Efficiency | Second-year graduate |  | main | ✓ |  | 4.95 | 0.65 |  |  |  | Table 6, row Second-year graduate |
 | T1 | T1 | C | Perceived Collaboration Efficiency | Second-year graduate |  | robustness |  |  | 4.95 | 0.65 |  |  |  | Table 4, row Second-year graduate |
 
-### Checks: 2 failing, 2 warnings
+### Checks: 2 failing, 38 warnings
 
 - **fail** `tasks[0].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 12): "successfully completed at least one semester of specialized coursework in ”Written Translation” or ”Business English Tra"
 - **fail** `tasks[0].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 12): "successfully completed at least one semester of specialized coursework in ”Written Translation” or ”Business English Tra"
 - **warn** `tasks[0].results[6].effect_type` other_without_term: effect_type is other without a proposed term
 - **warn** `tasks[0].results[7].effect_type` other_without_term: effect_type is other without a proposed term
+- **warn** `estimates[est_2_b]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': None, 'row': 'Perceived Collaboration Efficiency', 'page': 57}
+- **warn** `estimates[est_2_b]` source_page_off: source page off: {'exhibit': 'Table 2', 'panel': None, 'column': None, 'row': 'Perceived Collaboration Efficiency', 'page': 57}
+- **warn** `estimates[est_3_b]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': None, 'row': 'Task Satisfaction', 'page': 57}
+- **warn** `estimates[est_3_b]` source_page_off: source page off: {'exhibit': 'Table 2', 'panel': None, 'column': None, 'row': 'Task Satisfaction', 'page': 57}
+- **warn** `estimates[est_4_b]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': None, 'row': 'Cognitive Load', 'page': 57}
+- **warn** `estimates[est_4_b]` source_page_off: source page off: {'exhibit': 'Table 2', 'panel': None, 'column': None, 'row': 'Cognitive Load', 'page': 57}
+- **warn** `estimates[est_5_b]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': None, 'row': 'Male', 'page': 60}
+- **warn** `estimates[est_5_b]` source_page_off: source page off: {'exhibit': 'Table 4', 'panel': None, 'column': None, 'row': 'Male', 'page': 60}
+- **warn** `estimates[est_6_b]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': None, 'row': 'Female', 'page': 60}
+- **warn** `estimates[est_6_b]` source_page_off: source page off: {'exhibit': 'Table 4', 'panel': None, 'column': None, 'row': 'Female', 'page': 60}
+- **warn** `estimates[est_7_b]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': None, 'row': 'Third-year undergraduate students', 'page': 60}
+- **warn** `estimates[est_7_b]` source_page_off: source page off: {'exhibit': 'Table 4', 'panel': None, 'column': None, 'row': 'Third-year undergraduate students', 'page': 60}
+- **warn** `estimates[est_8_b]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': None, 'row': 'Fourth-year undergraduate students', 'page': 60}
+- **warn** `estimates[est_8_b]` source_page_off: source page off: {'exhibit': 'Table 4', 'panel': None, 'column': None, 'row': 'Fourth-year undergraduate students', 'page': 60}
+- **warn** `estimates[est_9_b]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': None, 'row': 'First-year graduate', 'page': 60}
+- **warn** `estimates[est_9_b]` source_page_off: source page off: {'exhibit': 'Table 4', 'panel': None, 'column': None, 'row': 'First-year graduate', 'page': 60}
+- **warn** `estimates[est_10_b]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': None, 'row': 'Second-year graduate', 'page': 60}
+- **warn** `estimates[est_10_b]` source_page_off: source page off: {'exhibit': 'Table 4', 'panel': None, 'column': None, 'row': 'Second-year graduate', 'page': 60}
+- **warn** `exhibits[Table 3].panels[0].header[1]` exhibit_column_unreferenced: column “Control Group (H-H) (M ± SD)” of Table 3 is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[2]` exhibit_column_unreferenced: column “Experimental Group (H-H-AI) (M ± SD)” of Table 3 is never cited although the panel is in use
+- **info** `exhibits[Table 6].panels[0].rows[0]` exhibit_row_unreferenced: row “Gender” of Table 6 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 6].panels[0].rows[3]` exhibit_row_unreferenced: row “Grade Level” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].header[1]` exhibit_column_unreferenced: column “Control Group (H-H) (M ± SD)” of Table 6 is never cited although the panel is in use
+- **warn** `exhibits[Table 6].panels[0].header[2]` exhibit_column_unreferenced: column “Experimental Group (H-H-AI) (M ± SD)” of Table 6 is never cited although the panel is in use
+- **warn** `exhibits[Table 6].panels[0].header[3]` exhibit_column_unreferenced: column “Source of Variation” of Table 6 is never cited although the panel is in use
+- **warn** `exhibits[Table 6].panels[0].header[4]` exhibit_column_unreferenced: column “F” of Table 6 is never cited although the panel is in use
+- **warn** `exhibits[Table 6].panels[0].header[7]` exhibit_column_unreferenced: column “2ph” of Table 6 is never cited although the panel is in use
+- **warn** `estimates[est_2_b]` duplicate_estimate: same numbers as est_2_a under estimand estimand_2
+- **warn** `estimates[est_3_b]` duplicate_estimate: same numbers as est_3_a under estimand estimand_3
+- **warn** `estimates[est_4_b]` duplicate_estimate: same numbers as est_4_a under estimand estimand_4
+- **warn** `estimates[est_5_b]` duplicate_estimate: same numbers as est_5_a under estimand estimand_5
+- **warn** `estimates[est_6_b]` duplicate_estimate: same numbers as est_6_a under estimand estimand_6
+- **warn** `estimates[est_7_b]` duplicate_estimate: same numbers as est_7_a under estimand estimand_7
+- **warn** `estimates[est_8_b]` duplicate_estimate: same numbers as est_8_a under estimand estimand_8
+- **warn** `estimates[est_9_b]` duplicate_estimate: same numbers as est_9_a under estimand estimand_9
+- **warn** `estimates[est_10_b]` duplicate_estimate: same numbers as est_10_a under estimand estimand_10
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 4 of 4
+- estimands: 10 in both runs, 0 only here, 4 only in r2
+- estimates: 9 stable, 1 with a differing field, 12 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 11/12, tasks 3/4, arms 16/16
+
+Disagreements:
+
+- `study.focus_topic`: the runs give ('productivity', 'substitute_complement') and ('other',)
+- `tasks[0].task_embodiment`: the runs give 'remote' and 'co_present'
+- `tasks[0].results[1]`: estimate est_1_a: run r2 gives effect_value=0.12

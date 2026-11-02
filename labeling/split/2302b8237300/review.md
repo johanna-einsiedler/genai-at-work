@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI as a cognitive collaborator: Assimilation and accommodation in human–machine teaming for innovation (2302b8237300)
 
-Four passes run 2026-11-01 08:28 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 99,434 input and 66,190 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 06:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 99,434 input and 66,190 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -535,7 +535,7 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 | T1 | T1 |  | Negative Emotion Change | full sample |  | reference | ✓ | 95 | 0.3 |  |  |  |  | Table 2, col Negative Emotion Δ, row Team AI |
 | T1 | T3 | T1 | Negative Emotion Change | full sample |  | main | ✓ | 94 | 0.8 |  |  |  |  | Table 2, col Negative Emotion Δ, row Team AI |
 
-### Checks: 0 failing, 32 warnings
+### Checks: 0 failing, 65 warnings
 
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` n_not_in_quote: n_obs = 182 is not in the quote (counts are often stated elsewhere)
@@ -569,3 +569,55 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 - **warn** `tasks[0].results[18].contrast_type` other_without_term: contrast_type is other without a proposed term
 - **warn** `tasks[0].results[24].contrast_type` other_without_term: contrast_type is other without a proposed term
 - **warn** `tasks[0].results[25].contrast_type` other_without_term: contrast_type is other without a proposed term
+- **warn** `estimates[est_E1_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'β', 'row': 'GenAI (vs. no AI)', 'page': 6}
+- **warn** `estimates[est_E1_means]` number_not_in_source_row: mean_ref = 6.2 is not in the cited row “Individual AI” nor its SE row
+- **warn** `estimates[est_E2_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'β', 'row': 'Collaboration (team)', 'page': 6}
+- **warn** `estimates[est_E2_means]` number_not_in_source_row: mean_ref = 6.2 is not in the cited row “Team No AI” nor its SE row
+- **warn** `estimates[est_E3_main]` number_not_in_source_row: mean_ref = 6.5 is not in the cited row “Team AI” nor its SE row
+- **warn** `estimates[est_E3_main]` number_not_in_source_row: sd_ref = 0.9 is not in the cited row “Team AI” nor its SE row
+- **warn** `estimates[est_E4_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'β', 'row': 'GenAI (vs. no AI)', 'page': 6}
+- **warn** `estimates[est_E5_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'β', 'row': 'Collaboration (team)', 'page': 6}
+- **warn** `estimates[est_E5_means]` number_not_in_source_row: mean_ref = 5.8 is not in the cited row “Team No AI” nor its SE row
+- **warn** `estimates[est_E7_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'β', 'row': 'GenAI (vs. no AI)', 'page': 6}
+- **warn** `estimates[est_E7_means]` number_not_in_source_row: mean_ref = 6.4 is not in the cited row “Individual AI” nor its SE row
+- **warn** `estimates[est_E8_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'β', 'row': 'Collaboration (team)', 'page': 6}
+- **warn** `estimates[est_E8_means]` number_not_in_source_row: mean_ref = 6.4 is not in the cited row “Team No AI” nor its SE row
+- **warn** `estimates[est_E9_main]` number_not_in_source_row: mean_ref = 6.7 is not in the cited row “Team AI” nor its SE row
+- **warn** `estimates[est_E10_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'β', 'row': 'GenAI (vs. no AI)', 'page': 6}
+- **warn** `estimates[est_E10_means]` number_not_in_source_row: mean_ref = 4.2 is not in the cited row “Individual AI” nor its SE row
+- **warn** `estimates[est_E11_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'β', 'row': 'Collaboration (team)', 'page': 6}
+- **warn** `estimates[est_E11_means]` number_not_in_source_row: mean_ref = 4.2 is not in the cited row “Team No AI” nor its SE row
+- **warn** `estimates[est_E11_means]` number_not_in_source_row: sd_ref = 0.6 is not in the cited row “Team No AI” nor its SE row
+- **warn** `estimates[est_E12_main]` number_not_in_source_row: mean_ref = 4.5 is not in the cited row “Team AI” nor its SE row
+- **warn** `estimates[est_E13_main]` number_not_in_source_row: mean_ref = 0.1 is not in the cited row “Individual AI” nor its SE row
+- **warn** `estimates[est_E14_main]` number_not_in_source_row: mean_ref = 0.3 is not in the cited row “Team AI” nor its SE row
+- **warn** `estimates[est_E15_main]` number_not_in_source_row: mean_ref = 0.2 is not in the cited row “Individual AI” nor its SE row
+- **warn** `estimates[est_E16_main]` number_not_in_source_row: mean_ref = 0.3 is not in the cited row “Team AI” nor its SE row
+- **warn** `exhibits[Table 2].panels[0].rows[0]` exhibit_row_unreferenced: row “Individual No AI” of Table 2 carries coefficients but no estimate cites it
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O3
+- …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 4 of 4; outcomes 6 of 6
+- estimands: 4 in both runs, 16 only here, 10 only in r2
+- estimates: 4 stable, 4 with a differing field, 16 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 11/12, tasks 4/4, arms 24/32
+
+Disagreements:
+
+- `study.focus_topic`: the runs give ('other', 'productivity') and ('productivity', 'substitute_complement')
+- `tasks[0].arms[0].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[0].arms[1].ai_model`: the runs give None and 'GPT-4'
+- `tasks[0].arms[1].ai_role`: the runs give 'none' and 'open_ended_assistance'
+- `tasks[0].arms[1].is_agentic`: the runs give None and False
+- `tasks[0].arms[1].ai_measure`: the runs give None and 'experimental_access'
+- `tasks[0].arms[2].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[0].arms[3].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[0].results[2]`: estimate est_E1_means: run r2 gives n_obs=None, role=supporting
+- `tasks[0].results[9]`: estimate est_E4_means: run r2 gives n_obs=None, role=supporting
+- `tasks[0].results[16]`: estimate est_E7_means: run r2 gives n_obs=None, role=supporting
+- `tasks[0].results[23]`: estimate est_E10_means: run r2 gives n_obs=None, role=supporting

@@ -1,0 +1,392 @@
+{
+ "tasks": [
+  {
+   "quote": "The task material for both conditions consisted of a 500-word business text, selected for its inclusion of technical terminology, specific business pragmatics, and persuasive strategies intended to stimulate in-depth discussion.",
+   "page": 13,
+   "task_id": "T1",
+   "name": "Collaborative business translation task",
+   "description": "Teams of three students collaboratively translate a 500-word business text within a 90-minute time limit.",
+   "sample": "372 students majoring in English (third-year, fourth-year undergraduates, and graduate students)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools such as online dictionaries and terminology databases.",
+   "page": 12,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control Group (H-H)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "permitted to use only standard tools such as online dictionaries and terminology databases",
+   "sample": "three-person collaborative teams of undergraduate and graduate English majors",
+   "n": 62,
+   "n_quote": "The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools such as online dictionaries and terminology databases.",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
+   "page": 12,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Experimental Group (H-H-AI)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account",
+   "sample": "three-person collaborative teams of undergraduate and graduate English majors",
+   "n": 62,
+   "n_quote": "In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The quality of the submitted translations was anonymously and independently rated by two experienced business English ACCEPTED MANUSCRIPT ARTICLE IN PRESSARTICLE",
+   "page": 15,
+   "outcome_id": "O1",
+   "measure": "Translation quality score",
+   "unit": "Points",
+   "direction": "up",
+   "how_measured": "anonymously and independently rated by two experienced business English translation teachers based on a rubric",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "model_quote": "The quality of the submitted translations was anonymously and independently rated by two experienced business English translation teachers based on a rubric",
+   "check": "snapped"
+  },
+  {
+   "quote": "This questionnaire used well-established scales to measure the key constructs of perceived collaborative efficiency, task satisfaction, and overall cognitive load.",
+   "page": 16,
+   "outcome_id": "O2",
+   "measure": "Perceived Collaboration Efficiency",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "post-task questionnaire",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "This questionnaire used well-established scales to measure the key constructs of perceived collaborative efficiency, task satisfaction, and overall cognitive load.",
+   "page": 16,
+   "outcome_id": "O3",
+   "measure": "Task Satisfaction",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "post-task questionnaire",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "This questionnaire used well-established scales to measure the key constructs of perceived collaborative efficiency, task satisfaction, and overall cognitive load.",
+   "page": 16,
+   "outcome_id": "O4",
+   "measure": "Cognitive Load",
+   "unit": "5-point Likert scale",
+   "direction": "down",
+   "how_measured": "post-task questionnaire",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "To capture the dynamic changes in cognitive resource allocation, a single-item momentary cognitive load scale was also administered every 15 minutes during the task.",
+   "page": 16,
+   "outcome_id": "O5",
+   "measure": "Momentary Cognitive Load",
+   "unit": "7-point scale",
+   "direction": "down",
+   "how_measured": "single-item momentary cognitive load scale administered every 15 minutes during the task",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "To quantify this dynamic, we coded the ”ultimate basis” for each key translation decision in the audio transcripts and categorized them into three categories",
+   "page": 23,
+   "outcome_id": "O6",
+   "measure": "Knowledge authority sources in decision-making",
+   "unit": "Percentage of decisions",
+   "direction": "neutral",
+   "how_measured": "coded the ultimate basis for each key translation decision in the audio transcripts",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The results revealed no statistically significant difference between the experimental group (M = 85.2, SD = 5.4) and the control group (M = 84.5, SD = 5.9), with t(122) = 0.78 and p = .437.",
+   "page": 18,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Translation quality score, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).",
+   "page": 19,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).",
+   "page": 19,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Task Satisfaction, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Meanwhile, no significant difference was found between the two groups on the dimension of ”Cognitive Load” (p > 0.05), indicating that the introduction of LLM did not impose additional cognitive burden on learners.",
+   "page": 19,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Cognitive Load, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Fig. 4, the frequency distribution of the codes clearly reveals a significant shift in knowledge authority.",
+   "page": 23,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Knowledge authority sources in decision-making, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "In the early stages (0-15 minutes), their load was highest (M ≈ 5.5), which may potentially reflect the \"interaction tax\" of simultaneously negotiating with peers and mastering prompt engineering for the LLM.",
+   "page": 26,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "0-15 minutes",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Fig. 6"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Momentary Cognitive Load, for full sample, at 0-15 minutes",
+   "check": "page"
+  },
+  {
+   "quote": "The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
+   "page": 28,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Male",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for Male",
+   "check": "page"
+  },
+  {
+   "quote": "The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
+   "page": 28,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for Female",
+   "check": "page"
+  },
+  {
+   "quote": "Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366, 2hp= .002.",
+   "page": 27,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Gender",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for Gender",
+   "check": "not_found"
+  },
+  {
+   "quote": "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 28,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Third-year undergraduate students",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for Third-year undergraduate students",
+   "check": "page"
+  },
+  {
+   "quote": "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 28,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Fourth-year undergraduate students",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for Fourth-year undergraduate students",
+   "check": "page"
+  },
+  {
+   "quote": "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 28,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "First-year graduate",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for First-year graduate",
+   "check": "page"
+  },
+  {
+   "quote": "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 28,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Second-year graduate",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for Second-year graduate",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, a significant interaction effect was found between the experimental group and grade level, F(3, 364) = 12.45, p < .001, 2hp= .093 suggesting that the LLM’s impact was moderated by academic seniority.",
+   "page": 28,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Grade Level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Collaborative business translation task, Experimental Group (H-H-AI) versus Control Group (H-H) on Perceived Collaboration Efficiency, for Grade Level",
+   "check": "page"
+  }
+ ]
+}

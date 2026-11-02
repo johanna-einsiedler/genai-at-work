@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI Enhances Team Performance and Reduces Need for Traditional Teams (1942be59817d)
 
-Four passes run 2026-11-01 08:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 193,747 input and 138,897 output tokens, about $2.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 06:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 193,747 input and 138,897 output tokens, about $2.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1482,7 +1482,7 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 | T1 | T1 |  | Team Satisfaction | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 17, col (8) Team Satisfaction, row Multiple-AI team |
 | T1 | T2 | T1 | Team Satisfaction | full sample |  | main | ✓ |  |  |  | 0.031 | 0.141 |  | Table 17, col (8) Team Satisfaction, row Multiple-AI team |
 
-### Checks: 22 failing, 121 warnings
+### Checks: 25 failing, 329 warnings
 
 - **fail** `study.unit_of_analysis` quote_not_found: quote not found in the PDF text (p. 10): "dataset comprised 244 observational samples from 122 teams"
 - **fail** `tasks[0].soc_major_group` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
@@ -1506,6 +1506,9 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 - **fail** `tasks[0].results[53].effect:effect_value` number_not_in_quote: effect_value = -0.577 does not appear in its quote
 - **fail** `tasks[0].results[72].effect:effect_value` number_not_in_quote: effect_value = -0.184 does not appear in its quote
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 867 exceeds sample_size 574
+- **fail** `estimates[est_e34_3]` source_cell_mismatch: effect 0.387 is not printed in the cited cell “0.489” (Table 10, row “AI team (Single & Multiple)”, column “Overall Mean”)
+- **fail** `estimates[est_e35_3]` source_cell_mismatch: effect 0.347 is not printed in the cited cell “0.484” (Table 10, row “AI team (Single & Multiple)”, column “Novelty Mean”)
+- **fail** `estimates[est_e36_3]` source_cell_mismatch: effect 0.226 is not printed in the cited cell “0.357” (Table 10, row “AI team (Single & Multiple)”, column “Usefulness Mean”)
 - **warn** `tasks[0].results[1].effect:n_obs` n_not_in_quote: n_obs = 244 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.148 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 522 is on the cited page but not in the quote
@@ -1567,3 +1570,31 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 - **warn** `tasks[0].results[47].effect:n_obs` number_on_page_not_in_quote: n_obs = 522 is on the cited page but not in the quote
 - **warn** `tasks[0].results[47].effect:se` number_on_page_not_in_quote: se = 0.152 is on the cited page but not in the quote
 - …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (2 in r2); arms 5 of 5; outcomes 8 of 11
+- estimands: 34 in both runs, 19 only here, 16 only in r2
+- estimates: 48 stable, 9 with a differing field, 10 without a counterpart in r2, 0 extra in r2 (16 matched by their cell under another estimand)
+- design cells equal: study 12/12, tasks 3/4, arms 25/32
+
+Disagreements:
+
+- `tasks[0].task_label`: the runs give 'other' and 'writing'
+- `tasks[0].arms[0].sample_population_type`: the runs give 'other' and 'general_population'
+- `tasks[0].arms[1].sample_population_type`: the runs give 'other' and 'general_population'
+- `tasks[0].arms[1].ai_model`: the runs give 'ChatGPT 4.0' and 'ChatGPT4.0'
+- `tasks[0].arms[2].sample_population_type`: the runs give 'other' and 'general_population'
+- `tasks[0].arms[2].ai_model`: the runs give 'ChatGPT 4.0' and 'ChatGPT4.0'
+- `tasks[0].arms[3].sample_population_type`: the runs give 'other' and 'general_population'
+- `tasks[0].arms[3].ai_model`: the runs give 'ChatGPT 4.0' and 'ChatGPT4.0'
+- `tasks[0].results[2]`: estimate est_e1_2: run r2 gives role=main
+- `tasks[0].results[5]`: estimate est_e2_2: run r2 gives role=main
+- `tasks[0].results[8]`: estimate est_e3_2: run r2 gives role=main
+- `tasks[0].results[64]`: estimate est_e31_3: run r2 gives role=main
+- `tasks[0].results[68]`: estimate est_e32_3: run r2 gives role=main
+- `tasks[0].results[72]`: estimate est_e33_3: run r2 gives role=main
+- `tasks[0].results[74]`: estimate est_e34_2: run r2 gives effect_value=0.387, se=0.162, ci_low=0.067, ci_high=0.701
+- `tasks[0].results[77]`: estimate est_e35_2: run r2 gives effect_value=0.347, se=0.158, ci_low=0.041, ci_high=0.673
+- `tasks[0].results[80]`: estimate est_e36_2: run r2 gives effect_value=0.226, se=0.169, ci_low=-0.096, ci_high=0.537
+- `tasks`: 1 tasks in the primary run, 2 in run r2

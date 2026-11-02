@@ -1,6 +1,6 @@
 # Split extraction, a trial — Collaborating with AI Agents: Field Experiments on Teamwork, Productivity, and Performance (23362b2f0f92)
 
-Four passes run 2026-11-01 08:37 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 159,092 input and 112,761 output tokens, about $1.67. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 06:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 159,092 input and 112,761 output tokens, about $1.67. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1145,12 +1145,27 @@ Shows a screenshot of the survey UI with no numbers estimating an effect.
 | T1 | C |  | Click likelihood (AI rating) | Human Image Edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Click, row # Human Image Edits×(H-AI) |
 | T1 | T1 | C | Click likelihood (AI rating) | Human Image Edits |  | main | ✓ |  |  |  | 0.999* | 0.477 | * | Table H, col Click, row # Human Image Edits×(H-AI) |
 
-### Checks: 4 failing, 175 warnings
+### Checks: 19 failing, 230 warnings
 
 - **fail** `tasks[0].results[100].effect:effect_value` number_not_in_quote: effect_value = 0.03 does not appear in its quote
 - **fail** `tasks[0].results[106].effect:effect_value` number_not_in_quote: effect_value = -0.019 does not appear in its quote
 - **fail** `tasks[0].results[118].effect:effect_value` number_not_in_quote: effect_value = -0.061 does not appear in its quote
 - **fail** `tasks[0].results[124].effect:effect_value` number_not_in_quote: effect_value = 0.999 does not appear in its quote
+- **fail** `estimates[E1_3]` source_cell_mismatch: effect 1.954 is not printed in the cited cell “1.925∗∗∗” (Table B, row “Human-AI”, column “Individual (second)”)
+- **fail** `estimates[E3_3]` source_cell_mismatch: effect -0.165 is not printed in the cited cell “0.327∗∗∗” (Table G, row “Human-AI”, column “Text (second)”)
+- **fail** `estimates[E4_3]` source_cell_mismatch: effect -0.013 is not printed in the cited cell “0.432∗∗∗” (Table G, row “Human-AI”, column “Image (second)”)
+- **fail** `estimates[E5_3]` source_cell_mismatch: effect 0.027 is not printed in the cited cell “-0.133∗∗∗” (Table G, row “Human-AI”, column “Click (second)”)
+- **fail** `estimates[E10_3]` source_cell_mismatch: effect 0.012 is not printed in the cited cell “0.001” (Table I, row “Human-AI”, column “VTR (third)”)
+- **fail** `estimates[E26_2]` source_cell_mismatch: effect -0.114 is not printed in the cited cell “0.128∗∗∗” (Table H, row “Human-AI”, column “Text (second)”)
+- **fail** `estimates[E27_2]` source_cell_mismatch: effect 0.071 is not printed in the cited cell “0.120∗∗∗” (Table H, row “Human-AI”, column “Image (second)”)
+- **fail** `estimates[E28_2]` source_cell_mismatch: effect 0.04 is not printed in the cited cell “-0.011” (Table H, row “Human-AI”, column “Click (second)”)
+- **fail** `estimates[E3_3]` se_differs_from_table: se 0.044 but the table prints “(0.024)”
+- **fail** `estimates[E4_3]` se_differs_from_table: se 0.021 but the table prints “(0.052)”
+- **fail** `estimates[E5_3]` se_differs_from_table: se 0.044 but the table prints “(0.021)”
+- **fail** `estimates[E10_3]` se_differs_from_table: se 0.037 but the table prints “(0.004)”
+- **fail** `estimates[E26_2]` se_differs_from_table: se 0.03 but the table prints “(0.015)”
+- **fail** `estimates[E27_2]` se_differs_from_table: se 0.013 but the table prints “(0.031)”
+- **fail** `estimates[E28_2]` se_differs_from_table: se 0.027 but the table prints “(0.015)”
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.197 is on the cited page but not in the quote
@@ -1212,3 +1227,23 @@ Shows a screenshot of the survey UI with no numbers estimating an effect.
 - **warn** `tasks[0].results[47].effect:se` number_on_page_not_in_quote: se = 0.006 is on the cited page but not in the quote
 - **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
 - …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 28 of 28
+- estimands: 43 in both runs, 12 only here, 0 only in r2
+- estimates: 42 stable, 7 with a differing field, 21 without a counterpart in r2, 3 extra in r2
+- design cells equal: study 9/12, tasks 4/4, arms 16/16
+
+Disagreements:
+
+- `study.data_source`: the runs give ('experimental_data', 'online_platform_data') and ('experimental_data', 'online_freelancing_data')
+- `study.focus_topic`: the runs give ('productivity', 'substitute_complement') and ('productivity',)
+- `study.focus_dimension`: the runs give ('demand', 'supply') and ('supply',)
+- `tasks[0].results[8]`: estimate E3_2: run r2 gives effect_value=0.432, se=0.052
+- `tasks[0].results[12]`: estimate E4_2: run r2 gives effect_value=-0.165, se=0.044
+- `tasks[0].results[16]`: estimate E5_2: run r2 gives effect_value=0.027, se=0.044
+- `tasks[0].results[26]`: estimate E9_2: run r2 gives effect_value=0.012, se=0.037
+- `tasks[0].results[28]`: estimate E10_1: run r2 gives role=robustness
+- `tasks[0].results[29]`: estimate E10_2: run r2 gives role=main
+- `tasks[0].results[64]`: estimate E26_2: run r2 gives effect_value=0.12, se=0.031

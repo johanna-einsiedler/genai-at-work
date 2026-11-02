@@ -1,6 +1,6 @@
 # Split extraction, a trial — Voice AI in Firms: A Natural Field Experiment on Automated Job Interviews (c4c607a8514d)
 
-Four passes run 2026-11-01 07:53 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 328,987 input and 162,021 output tokens, about $2.60. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 328,987 input and 162,021 output tokens, about $2.60. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1944,7 +1944,7 @@ Notes: The figure displays the distribution of test score results of applicants,
 | T5 | T2 | C | Analytical test score | applicants assigned to or choosing human |  | main | ✓ |  |  |  | -0.091 | 0.713 |  | Table B.16, panel Panel B, col (4), row Has chosen human |
 | T5 | T2 | C | Analytical test score | applicants assigned to or choosing human |  | robustness |  |  |  |  | 0.598 | 0.683 |  | Table B.16, panel Panel B, col (3), row Has chosen human |
 
-### Checks: 23 failing, 207 warnings
+### Checks: 25 failing, 359 warnings
 
 - **fail** `study.focus_topic` quote_not_found: quote not found in the PDF text (p. 6): "AI agents replace humans in an expert task: conducting job interviews... we provide causal evidence from a natural setti"
 - **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 10): "questions about the suitability of applicants for the position, such as their current location, willingness to commute, "
@@ -1969,6 +1969,8 @@ Notes: The figure displays the distribution of test score results of applicants,
 - **fail** `tasks[4].results[17].stats:mean` number_not_in_quote: mean = 49.11 does not appear in its quote
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **fail** `tasks[4].arms` several_baselines: more than one baseline arm
+- **fail** `estimates[est_exp_interaction_tab2]` source_cell_mismatch: effect 7e-05 is not printed in the cited cell “0.00007**” (Table E.1, row “Number of applications assigned to recruiter × AI Interviewer”, column “(2)”)
+- **fail** `estimates[est_exp_interaction_tab2]` effect_reported_mismatch: effect_value 7e-05 is not in effect_reported “0.00007**”
 - **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 13557 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 40103 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:n_obs` n_not_in_quote: n_obs = 53660 is not in the quote (counts are often stated elsewhere)
@@ -2030,3 +2032,50 @@ Notes: The figure displays the distribution of test score results of applicants,
 - **warn** `tasks[0].results[47].effect:se` number_on_page_not_in_quote: se = 0.0171 is on the cited page but not in the quote
 - **warn** `tasks[0].results[48].effect:n_obs` number_on_page_not_in_quote: n_obs = 4575 is on the cited page but not in the quote
 - …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 4 of 5 aligned (4 in r2); arms 5 of 5; outcomes 28 of 35
+- estimands: 14 in both runs, 48 only here, 55 only in r2
+- estimates: 21 stable, 10 with a differing field, 88 without a counterpart in r2, 2 extra in r2 (18 matched by their cell under another estimand)
+- design cells equal: study 10/12, tasks 15/16, arms 57/80
+
+Disagreements:
+
+- `study.data_source`: the runs give ('experimental_data', 'firm_survey', 'private_admin_data', 'worker_household_survey') and ('experimental_data', 'private_admin_data')
+- `study.sample_size`: the runs give 64556 and 67056
+- `tasks[0].arms[0].sample_population_type`: the runs give 'other' and 'general_population'
+- `tasks[0].arms[0].sample_expertise`: the runs give 'mixed' and 'intermediate'
+- `tasks[0].arms[1].sample_population_type`: the runs give 'other' and 'general_population'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'mixed' and 'intermediate'
+- `tasks[0].arms[2].control_type`: the runs give 'no_ai_concurrent' and None
+- `tasks[0].arms[2].sample_population_type`: the runs give 'other' and 'general_population'
+- `tasks[0].arms[2].sample_expertise`: the runs give 'mixed' and 'intermediate'
+- `tasks[0].arms[3].sample_population_type`: the runs give 'other' and 'general_population'
+- `tasks[0].arms[3].sample_expertise`: the runs give 'mixed' and 'intermediate'
+- `tasks[0].results[1]`: estimate est_offer_unc_text: run r2 gives n_obs=None
+- `tasks[0].results[2]`: estimate est_offer_unc_tab1: run r2 gives n_obs=52367, effect_value=0.0101, se=0.0026
+- `tasks[0].results[6]`: estimate est_start_unc_text: run r2 gives n_ref=766, mean_ref=5.65, n_treat=2691, mean_treat=6.71, effect_value=None
+- `tasks[0].results[7]`: estimate est_start_unc_tab4: run r2 gives mean_ref=0.0571, n_obs=52367, effect_value=0.0102
+- `tasks[0].results[31]`: estimate est_start_cond_text: run r2 gives mean_ref=68.84, mean_treat=73.36
+- `tasks[0].results[41]`: estimate est_ret2_cond_text: run r2 gives mean_ref=None, mean_treat=None, effect_value=19, p_value=None
+- `tasks[0].results[46]`: estimate est_ret3_cond_text: run r2 gives mean_ref=56.34, mean_treat=59.93, p_value=0.034
+- `tasks[0].results[56]`: estimate est_accept_text: run r2 gives mean_ref=53.26, mean_treat=56.6, p_value=0.05
+- `tasks[1].task_label`: the runs give 'customer_interaction' and 'other'
+- `tasks[1].arms[0].sample_population_type`: the runs give 'professionals_in_domain' and 'general_population'
+- `tasks[1].arms[0].sample_expertise`: the runs give 'novice' and 'intermediate'
+- `tasks[1].arms[1].sample_population_type`: the runs give 'professionals_in_domain' and 'general_population'
+- `tasks[1].arms[1].sample_expertise`: the runs give 'novice' and 'intermediate'
+- `tasks[1].arms[1].ai_role`: the runs give 'other' and 'ai_only'
+- `tasks[1].arms[1].is_agentic`: the runs give None and True
+- `tasks[2].arms[1].ai_role`: the runs give 'other' and 'human_review'
+- `tasks[2].arms[1].is_agentic`: the runs give None and True
+- `tasks[2].results[3]`: estimate est_sent_text: run r2 gives mean_ref=38, mean_treat=28
+- `tasks[3].arms[0].sample_population_type`: the runs give 'other' and 'general_population'
+- `tasks[3].arms[0].sample_expertise`: the runs give 'novice' and 'intermediate'
+- `tasks[3].arms[1].sample_population_type`: the runs give 'other' and 'general_population'
+- `tasks[3].arms[1].sample_expertise`: the runs give 'novice' and 'intermediate'
+- `tasks[3].arms[1].ai_role`: the runs give 'other' and 'ai_only'
+- `tasks[3].arms[1].is_agentic`: the runs give None and True
+- `tasks[3].results[5]`: estimate est_surv_int_text: run r2 gives p_value=0.65
+- `tasks`: 5 tasks in the primary run, 4 in run r2

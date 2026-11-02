@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI at Work (0c76071b5bb3)
 
-Four passes run 2026-11-01 07:26 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 169,764 input and 83,516 output tokens, about $1.34. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 06:58 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 169,764 input and 83,516 output tokens, about $1.34. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1255,7 +1255,7 @@ Numbers found on the page: 17/17.
 | T1 | C |  | Worker attrition | 0 Mos. tenure |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Worker attrition | 0 Mos. tenure |  | main | ✓ |  |  |  | -10 |  |  | text |
 
-### Checks: 11 failing, 42 warnings
+### Checks: 11 failing, 54 warnings
 
 - **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 2.121 does not appear in its quote
 - **fail** `tasks[0].results[3].effect:se` number_not_in_quote: se = 0.0498 does not appear in its quote
@@ -1310,3 +1310,34 @@ Numbers found on the page: 17/17.
 - **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.0133 is on the cited page but not in the quote
 - **warn** `tasks[0].results[27].effect:n_obs` n_not_in_quote: n_obs = 21218 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.00315 is on the cited page but not in the quote
+- **warn** `estimates[est_rph_t2_c1]` number_not_in_source_row: mean_ref = 2.121 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_rph_t2_c2]` number_not_in_source_row: mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_rph_t2_c3]` number_not_in_source_row: mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_aht_t3_c1]` number_not_in_source_row: mean_ref = 40.65 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_cph_t3_c2]` number_not_in_source_row: mean_ref = 2.557 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_rr_t3_c3]` number_not_in_source_row: mean_ref = 0.821 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_nps_t3_c4]` number_not_in_source_row: mean_ref = 79.58 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_csent_t4_c1]` number_not_in_source_row: mean_ref = 0.141 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_asent_t4_c2]` number_not_in_source_row: mean_ref = 0.896 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `exhibits[Table 2].panels[0].rows[2]` exhibit_row_unreferenced: row “Ever Treated” of Table 2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table A.1].panels[0].header[3]` exhibit_column_unreferenced: column “Lower Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use
+- **warn** `exhibits[Table A.1].panels[0].header[4]` exhibit_column_unreferenced: column “Upper Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 9 of 9
+- estimands: 25 in both runs, 4 only here, 20 only in r2
+- estimates: 21 stable, 5 with a differing field, 0 without a counterpart in r2, 5 extra in r2
+- design cells equal: study 11/12, tasks 4/4, arms 13/16
+
+Disagreements:
+
+- `study.focus_topic`: the runs give ('inequality', 'productivity') and ('inequality', 'productivity', 'substitute_complement')
+- `tasks[0].arms[1].ai_model`: the runs give 'Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI' and 'GPT family of large language models developed by OpenAI'
+- `tasks[0].arms[1].ai_role`: the runs give 'other' and 'open_ended_assistance'
+- `tasks[0].arms[1].ai_measure`: the runs give 'adoption' and 'experimental_access'
+- `tasks[0].results[1]`: estimate est_rph_t2_c1: run r2 gives role=supporting
+- `tasks[0].results[2]`: estimate est_rph_t2_c2: run r2 gives role=supporting
+- `tasks[0].results[4]`: estimate est_rph_t2_c4: run r2 gives role=supporting
+- `tasks[0].results[5]`: estimate est_rph_t2_c5: run r2 gives role=supporting
+- `tasks[0].results[37]`: estimate est_attr_tenure_0_text: run r2 gives mean_ref=25

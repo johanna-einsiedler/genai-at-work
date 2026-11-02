@@ -5,8 +5,9 @@
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
+ "run": null,
  "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-01 07:35",
+ "extracted_at": "2026-11-02 07:01",
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 5,
@@ -14,7 +15,12 @@
  "quotes_total": 106,
  "quotes_failed": 0,
  "issues_fail": 3,
- "issues_warn": 8,
+ "issues_warn": 13,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 0,
+  "referenced": 0,
+  "ratio": null
+ },
  "usage": {
   "input_tokens": 59907,
   "output_tokens": 18989,
@@ -327,6 +333,11 @@
         "level": "high",
         "notes": "Arm description and metrics are clear."
        }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
       }
      },
      {
@@ -417,6 +428,11 @@
         "level": "high",
         "notes": "Experimental group correctly described."
        }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
       }
      },
      {
@@ -507,6 +523,11 @@
         "level": "high",
         "notes": "Pre-test measurements well identified."
        }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
       }
      }
     ],
@@ -643,7 +664,19 @@
         "Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1), significantly outperforming the control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5). Independent sam- ples t-tests demonstrated highly significant inter-group differences (p<0.001, Cohen’s d=1.23, large effect size)",
         4
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {
+        "n_obs": [
+         [
+          244,
+          1
+         ]
+        ]
+       }
+      }
      },
      {
       "measure": "Professional term usage",
@@ -777,7 +810,19 @@
         "The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post- test M=12.1 terms per text), significantly surpassing the control group’s 0.7-fold increase (pre-test M =3.1 vs. post-test M =5.3). This highly significant inter-group difference (p =0.003, Cohen’s d =0.97, large effect size)",
         4
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {
+        "n_obs": [
+         [
+          244,
+          1
+         ]
+        ]
+       }
+      }
      },
      {
       "measure": "Teacher correction efficiency",
@@ -911,7 +956,19 @@
         "the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving",
         5
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {
+        "effect_value": [
+         [
+          68.0,
+          1
+         ]
+        ]
+       }
+      }
      },
      {
       "measure": "Self-efficacy",
@@ -1045,7 +1102,12 @@
         "self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05)",
         6
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
      },
      {
       "measure": "Strategy adoption rate",
@@ -1179,9 +1241,19 @@
         "The A/B test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
         5
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 1,
+       "of": 2,
+       "alt": {}
+      }
      }
-    ]
+    ],
+    "_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {}
+    }
    },
    {
     "task_id": "T2",
@@ -1347,6 +1419,11 @@
         "level": "high",
         "notes": "Grammarly serves as a baseline comparison for algorithmic measurement."
        }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
       }
      },
      {
@@ -1436,6 +1513,11 @@
         "level": "high",
         "notes": "Experimental model accurately coded."
        }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
       }
      }
     ],
@@ -1572,11 +1654,35 @@
         "Comparative exper- iments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926 in scenarios like profes- sional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001).",
         5
        ]
-      ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
      }
+    ],
+    "_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {}
+    }
+   }
+  ],
+  "_runs": {
+   "found": 2,
+   "of": 2,
+   "alt": {
+    "focus_topic": [
+     [
+      [
+       "productivity"
+      ],
+      1
+     ]
     ]
    }
-  ]
+  }
  },
  "quotes": [
   {
@@ -2287,6 +2393,100 @@
    "code": "other_without_term",
    "severity": "warn",
    "message": "measure_kind is other without a proposed term"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O2"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O5"
+  },
+  {
+   "severity": "warn",
+   "path": "study.focus_topic",
+   "code": "runs_disagree",
+   "message": "the runs give ('other', 'productivity') and ('productivity',)"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[1]",
+   "code": "runs_disagree",
+   "message": "estimate est_E1_1: run r2 gives n_obs=244"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[3]",
+   "code": "runs_disagree",
+   "message": "estimate est_E2_1: run r2 gives n_obs=244"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[5]",
+   "code": "runs_disagree",
+   "message": "estimate est_E3_1: run r2 gives effect_value=68.0"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[9]",
+   "code": "not_in_all_runs",
+   "message": "estimate est_E5_1 has no counterpart in run r2"
   }
- ]
+ ],
+ "stability": {
+  "run": "r2",
+  "tasks_primary": 2,
+  "tasks_run": 2,
+  "tasks_matched": 2,
+  "arms_primary": 5,
+  "arms_matched": 5,
+  "outcomes_primary": 6,
+  "outcomes_matched": 5,
+  "estimands_both": 5,
+  "estimands_only_primary": 1,
+  "estimands_only_run": 5,
+  "estimates_primary": 6,
+  "estimates_stable": 2,
+  "estimates_differ": 3,
+  "estimates_missing": 1,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
+  "share_unstable_estimates": 0.6666666666666666,
+  "design_agreement": {
+   "study": [
+    11,
+    12
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "arms": [
+    40,
+    40
+   ]
+  }
+ }
 }

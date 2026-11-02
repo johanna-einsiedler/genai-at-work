@@ -5,8 +5,9 @@
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
+ "run": null,
  "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-01 07:17",
+ "extracted_at": "2026-11-02 06:59",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 3,
@@ -14,7 +15,12 @@
  "quotes_total": 65,
  "quotes_failed": 0,
  "issues_fail": 2,
- "issues_warn": 3,
+ "issues_warn": 7,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 0,
+  "referenced": 0,
+  "ratio": null
+ },
  "usage": {
   "input_tokens": 86864,
   "output_tokens": 13128,
@@ -442,7 +448,7 @@
        }
       },
       "_runs": {
-       "found": 2,
+       "found": 1,
        "of": 2,
        "alt": {}
       }
@@ -538,7 +544,14 @@
       "_runs": {
        "found": 2,
        "of": 2,
-       "alt": {}
+       "alt": {
+        "ai_model": [
+         [
+          "Tiamat",
+          1
+         ]
+        ]
+       }
       }
      }
     ],
@@ -679,7 +692,14 @@
       "_runs": {
        "found": 2,
        "of": 2,
-       "alt": {}
+       "alt": {
+        "mean_ref": [
+         [
+          null,
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -945,7 +965,7 @@
        ]
       ],
       "_runs": {
-       "found": 2,
+       "found": 1,
        "of": 2,
        "alt": {}
       }
@@ -961,7 +981,17 @@
   "_runs": {
    "found": 2,
    "of": 2,
-   "alt": {}
+   "alt": {
+    "focus_topic": [
+     [
+      [
+       "other",
+       "productivity"
+      ],
+      1
+     ]
+    ]
+   }
   }
  },
  "quotes": [
@@ -1387,6 +1417,66 @@
    "code": "other_without_term",
    "severity": "warn",
    "message": "effect_type is other without a proposed term"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on out_similarity"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on out_incremental_quality"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T1 on out_time_spent"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T1 on out_persistence"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T1 on out_joint_change"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T1 on out_final_quality"
+  },
+  {
+   "severity": "warn",
+   "path": "study.focus_topic",
+   "code": "runs_disagree",
+   "message": "the runs give ('productivity',) and ('other', 'productivity')"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].arms[2].ai_model",
+   "code": "runs_disagree",
+   "message": "the runs give 'Tiamat, a text-to-image AI system similar to Midjourney or DALL-E' and 'Tiamat'"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[1]",
+   "code": "runs_disagree",
+   "message": "estimate est_time_spent_did_1: run r2 gives mean_ref=None"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].results[5]",
+   "code": "not_in_all_runs",
+   "message": "estimate est_joint_change_1 has no counterpart in run r2"
   }
  ],
  "stability": {
@@ -1395,21 +1485,22 @@
   "tasks_run": 1,
   "tasks_matched": 1,
   "arms_primary": 3,
-  "arms_matched": 3,
+  "arms_matched": 2,
   "outcomes_primary": 7,
   "outcomes_matched": 7,
-  "estimands_both": 10,
-  "estimands_only_primary": 0,
-  "estimands_only_run": 0,
+  "estimands_both": 6,
+  "estimands_only_primary": 4,
+  "estimands_only_run": 6,
   "estimates_primary": 3,
-  "estimates_stable": 3,
-  "estimates_differ": 0,
-  "estimates_missing": 0,
-  "estimates_extra_in_run": 0,
-  "share_unstable_estimates": 0.0,
+  "estimates_stable": 1,
+  "estimates_differ": 1,
+  "estimates_missing": 1,
+  "estimates_extra_in_run": 1,
+  "estimates_other_estimand": 0,
+  "share_unstable_estimates": 0.6666666666666666,
   "design_agreement": {
    "study": [
-    12,
+    11,
     12
    ],
    "tasks": [
@@ -1417,8 +1508,8 @@
     4
    ],
    "arms": [
-    24,
-    24
+    15,
+    16
    ]
   }
  }

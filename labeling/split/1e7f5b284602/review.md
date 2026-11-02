@@ -1,6 +1,6 @@
 # Split extraction, a trial — An eyecare foundation model for clinical assistance: a randomized controlled trial (1e7f5b284602)
 
-Four passes run 2026-11-01 08:11 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 153,037 input and 127,723 output tokens, about $1.84. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 06:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 153,037 input and 127,723 output tokens, about $1.84. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1348,7 +1348,7 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | T8 | T18 |  | Patient compliance with referral suggestion | participants with retinal abnormalities | 2-week follow-up | reference | ✓ | 173 | 20.2 |  |  |  |  | text |
 | T8 | T19 | T18 | Patient compliance with referral suggestion | participants with retinal abnormalities | 2-week follow-up | main | ✓ | 167 | 37.7 |  |  |  | <0.01 | text |
 
-### Checks: 2 failing, 11 warnings
+### Checks: 2 failing, 82 warnings
 
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 1500 exceeds sample_size 668
 - **fail** `tasks[1].arms` several_baselines: more than one baseline arm
@@ -1363,3 +1363,77 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 - **warn** `tasks[7].results[9].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[7].results[10].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[7].results[11].finding_type` other_without_term: finding_type is other without a proposed term
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T2 on o_2a_spec_dme
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T2 on o_2a_time
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_spec_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_sens_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_spec_dr
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_sens_dr
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_spec_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_sens_dme
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_sens_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_spec_dme
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_spec_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_time
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_sens_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_spec_dr
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_sens_dr
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_spec_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_sens_dme
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_sens_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_spec_dme
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_spec_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_time
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_sens_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_spec_dr
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_sens_dr
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_spec_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_sens_dme
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_sens_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_spec_dme
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_spec_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_time
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_sens_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_spec_dr
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_sens_dr
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_spec_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_sens_dme
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_sens_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_spec_dme
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_spec_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_time
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_sens_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_spec_dr
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_sens_dr
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_spec_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_sens_dme
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_sens_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T7 vs T2 on o_2a_spec_dme
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T7 vs T2 on o_2a_spec_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T7 vs T2 on o_2a_time
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T7 vs T2 on o_2a_sens_gla
+- …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 7 of 8 aligned (13 in r2); arms 20 of 20; outcomes 21 of 44
+- estimands: 9 in both runs, 26 only here, 33 only in r2
+- estimates: 4 stable, 2 with a differing field, 9 without a counterpart in r2, 1 extra in r2
+- design cells equal: study 11/12, tasks 26/28, arms 48/56
+
+Disagreements:
+
+- `study.period_start_year`: the runs give 2025 and 2024
+- `tasks[0].task_label`: the runs give 'other' and 'problem_solving_reasoning'
+- `tasks[0].arms[0].control_type`: the runs give 'expert_benchmark' and 'no_ai_concurrent'
+- `tasks[0].results[1]`: estimate est_1_vqa_rating: run r2 gives mean_ref=13.0, mean_treat=15.0
+- `tasks[4].arms[0].sample_population_type`: the runs give 'professionals_out_of_domain' and 'professionals_in_domain'
+- `tasks[5].task_embodiment`: the runs give 'co_present' and 'remote'
+- `tasks[5].arms[0].control_type`: the runs give 'no_ai_prior' and 'no_ai_concurrent'
+- `tasks[5].arms[0].sample_expertise`: the runs give 'intermediate' and 'mixed'
+- `tasks[7].arms[0].sample_population_type`: the runs give 'professionals_in_domain' and 'recipients'
+- `tasks[7].arms[0].sample_expertise`: the runs give 'mixed' and 'not_applicable'
+- `tasks[7].arms[1].sample_population_type`: the runs give 'professionals_in_domain' and 'recipients'
+- `tasks[7].arms[1].sample_expertise`: the runs give 'mixed' and 'not_applicable'
+- `tasks[7].results[7]`: estimate est_3_score_overall: run r2 gives mean_ref=33.0, mean_treat=37.0
+- `tasks`: 8 tasks in the primary run, 13 in run r2

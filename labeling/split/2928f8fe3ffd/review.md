@@ -1,6 +1,6 @@
 # Split extraction, a trial — Better Technology, Worse Motivation: Generative Artificial Intelligence’s Mediocrity Trap (2928f8fe3ffd)
 
-Four passes run 2026-11-01 07:17 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 86,864 input and 55,958 output tokens, about $0.85. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 06:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 86,864 input and 55,958 output tokens, about $0.85. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -315,10 +315,29 @@ Notes: This figure plots the change in time spent (xaxis, minutes) and the chang
 | T1 | C |  | joint changes in time and quality | full sample | Task 2 | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T2 | C | joint changes in time and quality | full sample | Task 2 | main | ✓ |  |  |  |  |  | 0.007 | text |
 
-### Checks: 2 failing, 3 warnings
+### Checks: 2 failing, 9 warnings
 
 - **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 122 does not appear in its quote
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **warn** `tasks[0].results[4].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[5].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[5].effect_type` other_without_term: effect_type is other without a proposed term
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_similarity
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_incremental_quality
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on out_time_spent
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on out_persistence
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on out_joint_change
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on out_final_quality
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 3; outcomes 7 of 7
+- estimands: 6 in both runs, 4 only here, 6 only in r2
+- estimates: 1 stable, 1 with a differing field, 1 without a counterpart in r2, 1 extra in r2
+- design cells equal: study 11/12, tasks 4/4, arms 15/16
+
+Disagreements:
+
+- `study.focus_topic`: the runs give ('productivity',) and ('other', 'productivity')
+- `tasks[0].arms[2].ai_model`: the runs give 'Tiamat, a text-to-image AI system similar to Midjourney or DALL-E' and 'Tiamat'
+- `tasks[0].results[1]`: estimate est_time_spent_did_1: run r2 gives mean_ref=None

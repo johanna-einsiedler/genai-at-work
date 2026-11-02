@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI-Powered Lawyering: AI Reasoning Models, Retrieval Augmented Generation, and the Future of Legal Practice (381181c99ffb)
 
-Four passes run 2026-10-31 02:38 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 179,136 input and 150,810 output tokens, about $2.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:00 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 179,136 input and 150,810 output tokens, about $2.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -2418,7 +2418,7 @@ Numbers found on the page: 1/1.
 | T7 | T1 | C | Professionalism | full sample |  | main | ✓ |  |  |  | 0.43 ∗∗∗ | 0.14 | *** | Table 3, col With participant FEs Effect, row Professionalism |
 | T7 | T2 | C | Professionalism | full sample |  | main | ✓ |  |  |  | 0.95 ∗∗∗ | 0.13 | *** | Table 3, col With participant FEs Effect, row Professionalism |
 
-### Checks: 55 failing, 58 warnings
+### Checks: 228 failing, 115 warnings
 
 - **fail** `tasks[0].results[0].stats:sd` number_not_in_quote: sd = 1.7 does not appear in its quote
 - **fail** `tasks[0].results[3].stats:sd` number_not_in_quote: sd = 1.71 does not appear in its quote
@@ -2475,6 +2475,179 @@ Numbers found on the page: 1/1.
 - **fail** `tasks[6].results[13].stats:sd` number_not_in_quote: sd = 1.55 does not appear in its quote
 - **fail** `tasks[6].results[16].stats:sd` number_not_in_quote: sd = 1.37 does not appear in its quote
 - **fail** `tasks[6].results[19].stats:sd` number_not_in_quote: sd = 1.76 does not appear in its quote
+- **fail** `estimates[e_t3_acc_o1_1]` source_cell_mismatch: effect 0.1 is not printed in the cited cell “0.03” (Table 3, row “Accuracy”, column “With participant FEs Effect”)
+- **fail** `estimates[e_t3_acc_o1_2]` source_cell_mismatch: effect 0.09 is not printed in the cited cell “0.01” (Table 3, row “Accuracy”, column “W/o participant FEs Effect”)
+- **fail** `estimates[e_t3_anal_o1_1]` source_cell_mismatch: effect 0.36 is not printed in the cited cell “0.17” (Table 3, row “Analysis”, column “With participant FEs Effect”)
+- **fail** `estimates[e_t3_org_o1_1]` source_cell_mismatch: effect 0.63 is not printed in the cited cell “0.25 ∗” (Table 3, row “Organization”, column “With participant FEs Effect”)
+- **fail** `estimates[e_t3_clar_o1_1]` source_cell_mismatch: effect 0.61 is not printed in the cited cell “0.47 ∗∗∗” (Table 3, row “Clarity”, column “With participant FEs Effect”)
+- **fail** `estimates[e_t3_prof_o1_1]` source_cell_mismatch: effect 0.95 is not printed in the cited cell “0.43 ∗∗∗” (Table 3, row “Professionalism”, column “With participant FEs Effect”)
+- **fail** `estimates[e_t4_t1_o_1]` source_cell_mismatch: effect 0.56 is not printed in the cited cell “0.28*” (Table 4, row “Draft client email”, column “With participant FEs Effect”)
+- **fail** `estimates[e_t4_t2_o_1]` source_cell_mismatch: effect 0.1 is not printed in the cited cell “0.23” (Table 4, row “Draft legal memo”, column “With participant FEs Effect”)
+- **fail** `estimates[e_t4_t3_o_1]` source_cell_mismatch: effect 0.94 is not printed in the cited cell “1.00***” (Table 4, row “Analysis of complaint”, column “With participant FEs Effect”)
+- **fail** `estimates[e_t4_t4_o_1]` source_cell_mismatch: effect -0.08 is not printed in the cited cell “/C0 0.43” (Table 4, row “Draft NDA”, column “With participant FEs Effect”)
+- **fail** `estimates[e_t4_t5_o_1]` source_cell_mismatch: effect 0.41 is not printed in the cited cell “0.28*” (Table 4, row “Draft motion to consolidate”, column “With participant FEs Effect”)
+- **fail** `estimates[e_t4_t6_o_1]` source_cell_mismatch: effect 1.28 is not printed in the cited cell “0.28*” (Table 4, row “Draft persuasive letter”, column “With participant FEs Effect”)
+- **fail** `estimates[e_t5_t1_o_1]` source_cell_mismatch: effect -0.21 is not printed in the cited cell “/C0 0.05” (Table 5, row “Draft client email”, column “Effect”)
+- **fail** `estimates[e_t5_t2_o_1]` source_cell_mismatch: effect -0.67 is not printed in the cited cell “0.09” (Table 5, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[e_t5_t3_o_1]` source_cell_mismatch: effect 0.98 is not printed in the cited cell “0.95***” (Table 5, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[e_t5_t4_o_1]` source_cell_mismatch: effect -0.05 is not printed in the cited cell “/C0 0.60*” (Table 5, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[e_t5_t5_o_1]` source_cell_mismatch: effect -0.27 is not printed in the cited cell “/C0 0.05” (Table 5, row “Draft motion to consolidate”, column “Effect”)
+- **fail** `estimates[e_t5_t6_o_1]` source_cell_mismatch: effect 0.85 is not printed in the cited cell “/C0 0.05” (Table 5, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[e_t6_t1_o_1]` source_cell_mismatch: effect -0.02 is not printed in the cited cell “0.04” (Table 6, row “Draft client email”, column “Effect”)
+- **fail** `estimates[e_t6_t2_o_1]` source_cell_mismatch: effect -0.24 is not printed in the cited cell “0.16” (Table 6, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[e_t6_t3_o_1]` source_cell_mismatch: effect 0.97 is not printed in the cited cell “1.02***” (Table 6, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[e_t6_t4_o_1]` source_cell_mismatch: effect -0.02 is not printed in the cited cell “/C0 0.66**” (Table 6, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[e_t6_t6_o_1]` source_cell_mismatch: effect 1.38 is not printed in the cited cell “0.35” (Table 6, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[e_t7_t1_o_1]` source_cell_mismatch: effect 0.49 is not printed in the cited cell “0.08” (Table 7, row “Draft client email”, column “Effect”)
+- **fail** `estimates[e_t7_t2_o_1]` source_cell_mismatch: effect 0.19 is not printed in the cited cell “/C0 0.07” (Table 7, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[e_t7_t3_o_1]` source_cell_mismatch: effect 1.05 is not printed in the cited cell “1.16***” (Table 7, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[e_t7_t4_o_1]` source_cell_mismatch: effect -0.11 is not printed in the cited cell “/C0 0.49” (Table 7, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[e_t7_t5_o_1]` source_cell_mismatch: effect 0.81 is not printed in the cited cell “0.63*” (Table 7, row “Draft motion to consolidate”, column “Effect”)
+- **fail** `estimates[e_t7_t6_o_1]` source_cell_mismatch: effect 1.51 is not printed in the cited cell “0.18” (Table 7, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[e_t8_t1_o_1]` source_cell_mismatch: effect 1.27 is not printed in the cited cell “0.58*” (Table 8, row “Draft client email”, column “Effect”)
+- **fail** `estimates[e_t8_t2_o_1]` source_cell_mismatch: effect 0.16 is not printed in the cited cell “0.55*” (Table 8, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[e_t8_t3_o_1]` source_cell_mismatch: effect 0.71 is not printed in the cited cell “0.84**” (Table 8, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[e_t8_t4_o_1]` source_cell_mismatch: effect -0.07 is not printed in the cited cell “/C0 0.46” (Table 8, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[e_t8_t5_o_1]` source_cell_mismatch: effect 0.16 is not printed in the cited cell “0.33” (Table 8, row “Draft motion to consolidate”, column “Effect”)
+- **fail** `estimates[e_t8_t6_o_1]` source_cell_mismatch: effect 1.29 is not printed in the cited cell “0.88***” (Table 8, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[e_t9_t1_o_1]` source_cell_mismatch: effect 1.26 is not printed in the cited cell “0.36” (Table 9, row “Draft client email”, column “Effect”)
+- **fail** `estimates[e_t9_t2_o_1]` source_cell_mismatch: effect 0.68 is not printed in the cited cell “0.44” (Table 9, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[e_t9_t3_o_1]` source_cell_mismatch: effect 1.4 is not printed in the cited cell “1.41***” (Table 9, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[e_t9_t4_o_1]` source_cell_mismatch: effect -0.18 is not printed in the cited cell “/C0 0.33” (Table 9, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[e_t9_t5_o_1]` source_cell_mismatch: effect 0.82 is not printed in the cited cell “0.35” (Table 9, row “Draft motion to consolidate”, column “Effect”)
+- **fail** `estimates[e_t9_t6_o_1]` source_cell_mismatch: effect 1.75 is not printed in the cited cell “0.40” (Table 9, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[e_t10_t1_o_1]` source_cell_mismatch: effect -0.05 is not printed in the cited cell “/C0 0.17***” (Table 10, row “Draft client email”, column “Effect”)
+- **fail** `estimates[e_t10_t2_o_1]` source_cell_mismatch: effect -0.2 is not printed in the cited cell “/C0 0.18***” (Table 10, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[e_t10_t3_o_1]` source_cell_mismatch: effect -0.22 is not printed in the cited cell “/C0 0.25***” (Table 10, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[e_t10_t4_o_1]` source_cell_mismatch: effect -0.02 is not printed in the cited cell “/C0 0.06” (Table 10, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[e_t10_t5_o_1]` source_cell_mismatch: effect -0.21 is not printed in the cited cell “/C0 0.17***” (Table 10, row “Draft motion to consolidate”, column “Effect”)
+- **fail** `estimates[e_t10_t6_o_1]` source_cell_mismatch: effect -0.16 is not printed in the cited cell “/C0 0.17***” (Table 10, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[e_t12_t1_o_1]` source_cell_mismatch: effect 4.97 is not printed in the cited cell “17.16***” (Table 12, row “Draft client email”, column “Effect”)
+- **fail** `estimates[e_t12_t2_o_1]` source_cell_mismatch: effect 25.86 is not printed in the cited cell “19.27***” (Table 12, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[e_t12_t3_o_1]` source_cell_mismatch: effect 22.07 is not printed in the cited cell “26.08***” (Table 12, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[e_t12_t4_o_1]` source_cell_mismatch: effect 3.24 is not printed in the cited cell “15.72” (Table 12, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[e_t12_t5_o_1]` source_cell_mismatch: effect 32.11 is not printed in the cited cell “17.16***” (Table 12, row “Draft motion to consolidate”, column “Effect”)
+- **fail** `estimates[e_t12_t6_o_1]` source_cell_mismatch: effect 38.01 is not printed in the cited cell “17.16***” (Table 12, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[e_t3_acc_vincent_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 0, column 6): e_t3_acc_vincent_1, e_t3_acc_o1_1
+- **fail** `estimates[e_t3_acc_vincent_2]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 0, column 4): e_t3_acc_vincent_2, e_t3_acc_o1_2
+- **fail** `estimates[e_t3_anal_vincent_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 2, column 6): e_t3_anal_vincent_1, e_t3_anal_o1_1
+- **fail** `estimates[e_t3_org_vincent_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 4, column 6): e_t3_org_vincent_1, e_t3_org_o1_1
+- **fail** `estimates[e_t3_clar_vincent_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 6, column 6): e_t3_clar_vincent_1, e_t3_clar_o1_1
+- **fail** `estimates[e_t3_prof_vincent_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 8, column 6): e_t3_prof_vincent_1, e_t3_prof_o1_1
+- **fail** `estimates[e_t4_t1_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 0, column 6): e_t4_t1_v_1, e_t4_t1_o_1
+- **fail** `estimates[e_t4_t2_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 2, column 6): e_t4_t2_v_1, e_t4_t2_o_1
+- **fail** `estimates[e_t4_t3_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 4, column 6): e_t4_t3_v_1, e_t4_t3_o_1
+- **fail** `estimates[e_t4_t4_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 6, column 6): e_t4_t4_v_1, e_t4_t4_o_1
+- **fail** `estimates[e_t4_t5_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 8, column 6): e_t4_t5_v_1, e_t4_t5_o_1
+- **fail** `estimates[e_t4_t6_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 10, column 6): e_t4_t6_v_1, e_t4_t6_o_1
+- **fail** `estimates[e_t5_t1_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 5, row 0, column 4): e_t5_t1_v_1, e_t5_t1_o_1
+- **fail** `estimates[e_t5_t2_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 5, row 2, column 4): e_t5_t2_v_1, e_t5_t2_o_1
+- **fail** `estimates[e_t5_t3_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 5, row 4, column 4): e_t5_t3_v_1, e_t5_t3_o_1
+- **fail** `estimates[e_t5_t4_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 5, row 6, column 4): e_t5_t4_v_1, e_t5_t4_o_1
+- **fail** `estimates[e_t5_t5_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 5, row 8, column 4): e_t5_t5_v_1, e_t5_t5_o_1
+- **fail** `estimates[e_t5_t6_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 5, row 10, column 4): e_t5_t6_v_1, e_t5_t6_o_1
+- **fail** `estimates[e_t6_t1_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 6, row 0, column 4): e_t6_t1_v_1, e_t6_t1_o_1
+- **fail** `estimates[e_t6_t2_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 6, row 2, column 4): e_t6_t2_v_1, e_t6_t2_o_1
+- **fail** `estimates[e_t6_t3_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 6, row 4, column 4): e_t6_t3_v_1, e_t6_t3_o_1
+- **fail** `estimates[e_t6_t4_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 6, row 6, column 4): e_t6_t4_v_1, e_t6_t4_o_1
+- **fail** `estimates[e_t6_t5_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 6, row 8, column 4): e_t6_t5_v_1, e_t6_t5_o_1
+- **fail** `estimates[e_t6_t6_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 6, row 10, column 4): e_t6_t6_v_1, e_t6_t6_o_1
+- **fail** `estimates[e_t7_t1_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 0, column 4): e_t7_t1_v_1, e_t7_t1_o_1
+- **fail** `estimates[e_t7_t2_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 2, column 4): e_t7_t2_v_1, e_t7_t2_o_1
+- **fail** `estimates[e_t7_t3_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 4, column 4): e_t7_t3_v_1, e_t7_t3_o_1
+- **fail** `estimates[e_t7_t4_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 6, column 4): e_t7_t4_v_1, e_t7_t4_o_1
+- **fail** `estimates[e_t7_t5_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 8, column 4): e_t7_t5_v_1, e_t7_t5_o_1
+- **fail** `estimates[e_t7_t6_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 10, column 4): e_t7_t6_v_1, e_t7_t6_o_1
+- **fail** `estimates[e_t8_t1_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 8, row 0, column 4): e_t8_t1_v_1, e_t8_t1_o_1
+- **fail** `estimates[e_t8_t2_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 8, row 2, column 4): e_t8_t2_v_1, e_t8_t2_o_1
+- **fail** `estimates[e_t8_t3_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 8, row 4, column 4): e_t8_t3_v_1, e_t8_t3_o_1
+- **fail** `estimates[e_t8_t4_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 8, row 6, column 4): e_t8_t4_v_1, e_t8_t4_o_1
+- **fail** `estimates[e_t8_t5_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 8, row 8, column 4): e_t8_t5_v_1, e_t8_t5_o_1
+- **fail** `estimates[e_t8_t6_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 8, row 10, column 4): e_t8_t6_v_1, e_t8_t6_o_1
+- **fail** `estimates[e_t9_t1_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 9, row 0, column 4): e_t9_t1_v_1, e_t9_t1_o_1
+- **fail** `estimates[e_t9_t2_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 9, row 2, column 4): e_t9_t2_v_1, e_t9_t2_o_1
+- **fail** `estimates[e_t9_t3_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 9, row 4, column 4): e_t9_t3_v_1, e_t9_t3_o_1
+- **fail** `estimates[e_t9_t4_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 9, row 6, column 4): e_t9_t4_v_1, e_t9_t4_o_1
+- **fail** `estimates[e_t9_t5_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 9, row 8, column 4): e_t9_t5_v_1, e_t9_t5_o_1
+- **fail** `estimates[e_t9_t6_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 9, row 10, column 4): e_t9_t6_v_1, e_t9_t6_o_1
+- **fail** `estimates[e_t10_t1_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 0, column 4): e_t10_t1_v_1, e_t10_t1_o_1
+- **fail** `estimates[e_t10_t2_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 2, column 4): e_t10_t2_v_1, e_t10_t2_o_1
+- **fail** `estimates[e_t10_t3_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 4, column 4): e_t10_t3_v_1, e_t10_t3_o_1
+- **fail** `estimates[e_t10_t4_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 6, column 4): e_t10_t4_v_1, e_t10_t4_o_1
+- **fail** `estimates[e_t10_t5_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 8, column 4): e_t10_t5_v_1, e_t10_t5_o_1
+- **fail** `estimates[e_t10_t6_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 10, column 4): e_t10_t6_v_1, e_t10_t6_o_1
+- **fail** `estimates[e_t12_t1_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 12, row 0, column 4): e_t12_t1_v_1, e_t12_t1_o_1
+- **fail** `estimates[e_t12_t2_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 12, row 2, column 4): e_t12_t2_v_1, e_t12_t2_o_1
+- **fail** `estimates[e_t12_t3_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 12, row 4, column 4): e_t12_t3_v_1, e_t12_t3_o_1
+- **fail** `estimates[e_t12_t4_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 12, row 6, column 4): e_t12_t4_v_1, e_t12_t4_o_1
+- **fail** `estimates[e_t12_t5_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 12, row 8, column 4): e_t12_t5_v_1, e_t12_t5_o_1
+- **fail** `estimates[e_t12_t6_v_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 12, row 10, column 4): e_t12_t6_v_1, e_t12_t6_o_1
+- **fail** `estimates[e_t3_acc_vincent_1]` se_differs_from_table: se 0.11 but the table prints “0.10”
+- **fail** `estimates[e_t3_acc_vincent_2]` se_differs_from_table: se 0.1 but the table prints “0.09”
+- **fail** `estimates[e_t3_acc_o1_1]` se_differs_from_table: se 0.12 but the table prints “0.10”
+- **fail** `estimates[e_t3_acc_o1_2]` se_differs_from_table: se 0.12 but the table prints “0.09”
+- **fail** `estimates[e_t4_t1_v_1]` se_differs_from_table: se 0.16 but the table prints “0.56*”
+- **fail** `estimates[e_t4_t1_o_1]` se_differs_from_table: se 0.29 but the table prints “0.56*”
+- **fail** `estimates[e_t4_t2_v_1]` se_differs_from_table: se 0.23 but the table prints “0.10”
+- **fail** `estimates[e_t4_t2_o_1]` se_differs_from_table: se 0.28 but the table prints “0.10”
+- **fail** `estimates[e_t4_t3_v_1]` se_differs_from_table: se 0.33 but the table prints “0.94***”
+- **fail** `estimates[e_t4_t3_o_1]` se_differs_from_table: se 0.3 but the table prints “0.94***”
+- **fail** `estimates[e_t4_t5_v_1]` se_differs_from_table: se 0.16 but the table prints “0.41”
+- **fail** `estimates[e_t4_t5_o_1]` se_differs_from_table: se 0.27 but the table prints “0.41”
+- **fail** `estimates[e_t4_t6_v_1]` se_differs_from_table: se 0.16 but the table prints “1.28***”
+- **fail** `estimates[e_t4_t6_o_1]` se_differs_from_table: se 0.3 but the table prints “1.28***”
+- **fail** `estimates[e_t5_t3_v_1]` se_differs_from_table: se 0.33 but the table prints “0.98***”
+- **fail** `estimates[e_t5_t3_o_1]` se_differs_from_table: se 0.33 but the table prints “0.98***”
+- **fail** `estimates[e_t5_t6_v_1]` se_differs_from_table: se 0.15 but the table prints “0.85***”
+- **fail** `estimates[e_t5_t6_o_1]` se_differs_from_table: se 0.29 but the table prints “0.85***”
+- **fail** `estimates[e_t6_t3_v_1]` se_differs_from_table: se 0.33 but the table prints “0.97***”
+- **fail** `estimates[e_t6_t3_o_1]` se_differs_from_table: se 0.33 but the table prints “0.97***”
+- **fail** `estimates[e_t6_t5_v_1]` se_differs_from_table: se 0.32 but the table prints “0.16”
+- **fail** `estimates[e_t6_t5_o_1]` se_differs_from_table: se 0.33 but the table prints “0.16”
+- **fail** `estimates[e_t6_t6_v_1]` se_differs_from_table: se 0.33 but the table prints “1.38***”
+- **fail** `estimates[e_t6_t6_o_1]` se_differs_from_table: se 0.33 but the table prints “1.38***”
+- **fail** `estimates[e_t7_t1_v_1]` se_differs_from_table: se 0.32 but the table prints “0.49”
+- **fail** `estimates[e_t7_t1_o_1]` se_differs_from_table: se 0.32 but the table prints “0.49”
+- **fail** `estimates[e_t7_t2_v_1]` se_differs_from_table: se 0.32 but the table prints “0.19”
+- **fail** `estimates[e_t7_t2_o_1]` se_differs_from_table: se 0.33 but the table prints “0.19”
+- **fail** `estimates[e_t7_t3_v_1]` se_differs_from_table: se 0.33 but the table prints “1.05***”
+- **fail** `estimates[e_t7_t3_o_1]` se_differs_from_table: se 0.33 but the table prints “1.05***”
+- **fail** `estimates[e_t7_t5_v_1]` se_differs_from_table: se 0.32 but the table prints “0.81**”
+- **fail** `estimates[e_t7_t5_o_1]` se_differs_from_table: se 0.33 but the table prints “0.81**”
+- **fail** `estimates[e_t7_t6_v_1]` se_differs_from_table: se 0.33 but the table prints “1.51***”
+- **fail** `estimates[e_t7_t6_o_1]` se_differs_from_table: se 0.33 but the table prints “1.51***”
+- **fail** `estimates[e_t8_t1_v_1]` se_differs_from_table: se 0.32 but the table prints “1.27***”
+- **fail** `estimates[e_t8_t1_o_1]` se_differs_from_table: se 0.32 but the table prints “1.27***”
+- **fail** `estimates[e_t8_t2_v_1]` se_differs_from_table: se 0.32 but the table prints “0.16”
+- **fail** `estimates[e_t8_t2_o_1]` se_differs_from_table: se 0.33 but the table prints “0.16”
+- **fail** `estimates[e_t8_t3_v_1]` se_differs_from_table: se 0.33 but the table prints “0.71**”
+- **fail** `estimates[e_t8_t3_o_1]` se_differs_from_table: se 0.33 but the table prints “0.71**”
+- **fail** `estimates[e_t8_t5_v_1]` se_differs_from_table: se 0.32 but the table prints “0.16”
+- **fail** `estimates[e_t8_t5_o_1]` se_differs_from_table: se 0.33 but the table prints “0.16”
+- **fail** `estimates[e_t8_t6_v_1]` se_differs_from_table: se 0.33 but the table prints “1.29***”
+- **fail** `estimates[e_t8_t6_o_1]` se_differs_from_table: se 0.33 but the table prints “1.29***”
+- **fail** `estimates[e_t9_t1_v_1]` se_differs_from_table: se 0.32 but the table prints “1.26***”
+- **fail** `estimates[e_t9_t1_o_1]` se_differs_from_table: se 0.32 but the table prints “1.26***”
+- **fail** `estimates[e_t9_t2_v_1]` se_differs_from_table: se 0.32 but the table prints “0.68**”
+- **fail** `estimates[e_t9_t2_o_1]` se_differs_from_table: se 0.33 but the table prints “0.68**”
+- **fail** `estimates[e_t9_t3_v_1]` se_differs_from_table: se 0.33 but the table prints “1.40***”
+- **fail** `estimates[e_t9_t3_o_1]` se_differs_from_table: se 0.33 but the table prints “1.40***”
+- **fail** `estimates[e_t9_t5_v_1]` se_differs_from_table: se 0.32 but the table prints “0.82**”
+- **fail** `estimates[e_t9_t5_o_1]` se_differs_from_table: se 0.33 but the table prints “0.82**”
+- **fail** `estimates[e_t9_t6_v_1]` se_differs_from_table: se 0.33 but the table prints “1.75***”
+- **fail** `estimates[e_t9_t6_o_1]` se_differs_from_table: se 0.33 but the table prints “1.75***”
+- **fail** `estimates[e_t12_t1_v_1]` se_differs_from_table: se 3.21 but the table prints “4.97”
+- **fail** `estimates[e_t12_t1_o_1]` se_differs_from_table: se 6.5 but the table prints “4.97”
+- **fail** `estimates[e_t12_t2_v_1]` se_differs_from_table: se 6.0 but the table prints “25.86***”
+- **fail** `estimates[e_t12_t2_o_1]` se_differs_from_table: se 7.23 but the table prints “25.86***”
+- **fail** `estimates[e_t12_t3_v_1]` se_differs_from_table: se 8.8 but the table prints “22.07***”
+- **fail** `estimates[e_t12_t3_o_1]` se_differs_from_table: se 6.35 but the table prints “22.07***”
+- **fail** `estimates[e_t12_t4_v_1]` se_differs_from_table: se 13.45 but the table prints “3.24”
+- **fail** `estimates[e_t12_t4_o_1]` se_differs_from_table: se 10.53 but the table prints “3.24”
+- **fail** `estimates[e_t12_t5_v_1]` se_differs_from_table: se 3.21 but the table prints “32.11***”
+- **fail** `estimates[e_t12_t5_o_1]` se_differs_from_table: se 9.92 but the table prints “32.11***”
+- **fail** `estimates[e_t12_t6_v_1]` se_differs_from_table: se 3.21 but the table prints “38.01***”
+- **fail** `estimates[e_t12_t6_o_1]` se_differs_from_table: se 12.81 but the table prints “38.01***”
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 675 is on the cited page but not in the quote
 - **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 135 is on the cited page but not in the quote
 - **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 135 is on the cited page but not in the quote
@@ -2533,3 +2706,73 @@ Numbers found on the page: 1/1.
 - **warn** `tasks[6].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 767 is on the cited page but not in the quote
 - **warn** `tasks[6].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 766 is on the cited page but not in the quote
 - **warn** `tasks[6].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 767 is on the cited page but not in the quote
+- **warn** `estimates[e_t2_vincent_1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'With participant FEs Effect', 'row': 'Vincent AI', 'page': 9}
+- **warn** `estimates[e_t2_vincent_2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'W/o participant FEs Effect', 'row': 'Vincent AI', 'page': 9}
+- …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 7 of 7 aligned (8 in r2); arms 3 of 3; outcomes 15 of 15
+- estimands: 120 in both runs, 18 only here, 12 only in r2
+- estimates: 55 stable, 53 with a differing field, 5 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 12/12, tasks 25/28, arms 168/168
+
+Disagreements:
+
+- `tasks[0].results[2]`: estimate e_t4_t1_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[0].results[6]`: estimate e_t5_t1_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[0].results[9]`: estimate e_t6_t1_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[0].results[12]`: estimate e_t7_t1_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[0].results[15]`: estimate e_t8_t1_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[0].results[18]`: estimate e_t9_t1_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[0].results[21]`: estimate e_t10_t1_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[0].results[24]`: estimate e_t12_t1_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[1].results[2]`: estimate e_t4_t2_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[1].results[5]`: estimate e_t5_t2_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[1].results[8]`: estimate e_t6_t2_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[1].results[11]`: estimate e_t7_t2_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[1].results[14]`: estimate e_t8_t2_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[1].results[17]`: estimate e_t9_t2_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[1].results[20]`: estimate e_t10_t2_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[1].results[23]`: estimate e_t12_t2_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[2].task_label`: the runs give 'writing' and 'problem_solving_reasoning'
+- `tasks[2].results[2]`: estimate e_t4_t3_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[2].results[5]`: estimate e_t5_t3_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[2].results[8]`: estimate e_t6_t3_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[2].results[11]`: estimate e_t7_t3_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[2].results[14]`: estimate e_t8_t3_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[2].results[17]`: estimate e_t9_t3_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[2].results[20]`: estimate e_t10_t3_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[2].results[23]`: estimate e_t12_t3_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[3].results[2]`: estimate e_t4_t4_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[3].results[5]`: estimate e_t5_t4_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[3].results[8]`: estimate e_t6_t4_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[3].results[11]`: estimate e_t7_t4_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[3].results[14]`: estimate e_t8_t4_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[3].results[17]`: estimate e_t9_t4_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[3].results[20]`: estimate e_t10_t4_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[3].results[23]`: estimate e_t12_t4_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[4].results[2]`: estimate e_t4_t5_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[4].results[5]`: estimate e_t5_t5_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[4].results[8]`: estimate e_t6_t5_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[4].results[11]`: estimate e_t7_t5_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[4].results[14]`: estimate e_t8_t5_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[4].results[17]`: estimate e_t9_t5_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[4].results[20]`: estimate e_t10_t5_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[4].results[23]`: estimate e_t12_t5_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[5].task_label`: the runs give 'writing' and 'persuasion_negotiation'
+- `tasks[5].results[2]`: estimate e_t4_t6_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[5].results[5]`: estimate e_t5_t6_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[5].results[8]`: estimate e_t6_t6_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[5].results[11]`: estimate e_t7_t6_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[5].results[14]`: estimate e_t8_t6_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[5].results[17]`: estimate e_t9_t6_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[5].results[20]`: estimate e_t10_t6_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[5].results[23]`: estimate e_t12_t6_o_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[6].task_label`: the runs give 'writing' and 'other'
+- `tasks[6].results[8]`: estimate e_t3_acc_o1_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[6].results[12]`: estimate e_t3_anal_o1_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[6].results[15]`: estimate e_t3_org_o1_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[6].results[18]`: estimate e_t3_clar_o1_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks[6].results[21]`: estimate e_t3_prof_o1_1: run r2 gives mean_ref=None, sd_ref=None
+- `tasks`: 7 tasks in the primary run, 8 in run r2

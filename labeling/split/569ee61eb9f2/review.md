@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers (569ee61eb9f2)
 
-Four passes run 2026-10-31 02:49 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 148,053 input and 142,737 output tokens, about $2.01. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 148,053 input and 142,737 output tokens, about $2.01. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -2425,7 +2425,7 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | T5 | T8 |  | Build Success Rate | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Accenture #1, row Build Success Rate |
 | T5 | T9 | T8 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -0.99 | 16.51 |  | Table 8, col Accenture #1, row Build Success Rate |
 
-### Checks: 72 failing, 108 warnings
+### Checks: 72 failing, 117 warnings
 
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 5120 does not appear in its quote
 - **fail** `tasks[0].results[2]` duplicate_main: a second main row for the same estimand
@@ -2560,3 +2560,80 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 - **warn** `tasks[1].results[21].effect:se` number_on_page_not_in_quote: se = 9.65 is on the cited page but not in the quote
 - **warn** `tasks[1].results[22].effect:se` number_on_page_not_in_quote: se = 18.96 is on the cited page but not in the quote
 - …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 5 of 5 aligned (5 in r2); arms 10 of 10; outcomes 10 of 10
+- estimands: 68 in both runs, 150 only here, 2 only in r2
+- estimates: 35 stable, 56 with a differing field, 23 without a counterpart in r2, 2 extra in r2 (47 matched by their cell under another estimand)
+- design cells equal: study 11/12, tasks 20/20, arms 70/80
+
+Disagreements:
+
+- `study.focus_topic`: the runs give ('inequality', 'productivity') and ('productivity',)
+- `tasks[0].arms[0].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[0].results[1]`: estimate e_t1_did_o1: run r2 gives role=supporting
+- `tasks[0].results[4]`: estimate e_t1_did_o2: run r2 gives role=supporting
+- `tasks[0].results[7]`: estimate e_t1_did_o3: run r2 gives role=supporting
+- `tasks[0].results[10]`: estimate e_t1_did_o4: run r2 gives role=supporting
+- `tasks[0].results[12]`: estimate e_t1_didp_o1: run r2 gives role=robustness
+- `tasks[0].results[13]`: estimate e_t1_iv_o1: run r2 gives role=robustness
+- `tasks[0].results[14]`: estimate e_t1_didp_o2: run r2 gives role=robustness
+- `tasks[0].results[15]`: estimate e_t1_iv_o2: run r2 gives role=robustness
+- `tasks[0].results[16]`: estimate e_t1_didp_o3: run r2 gives role=robustness
+- `tasks[0].results[17]`: estimate e_t1_iv_o3: run r2 gives role=robustness
+- `tasks[0].results[18]`: estimate e_t1_didp_o4: run r2 gives role=robustness
+- `tasks[0].results[19]`: estimate e_t1_iv_o4: run r2 gives role=robustness
+- `tasks[0].results[21]`: estimate e_t1_itt_o5: run r2 gives mean_ref=0.6, sd_ref=0.17
+- `tasks[0].results[22]`: estimate e_t1_iv_o5: run r2 gives mean_ref=0.6, sd_ref=0.17, role=robustness
+- `tasks[0].results[23]`: estimate e_t1_wiv_o5: run r2 gives mean_ref=0.6, sd_ref=0.17
+- `tasks[0].results[25]`: estimate e_t1_itt_o6: run r2 gives mean_ref=0.37, sd_ref=0.48
+- `tasks[0].results[26]`: estimate e_t1_iv_o6: run r2 gives mean_ref=0.37, sd_ref=0.48, role=robustness
+- `tasks[0].results[27]`: estimate e_t1_wiv_o6: run r2 gives mean_ref=0.37, sd_ref=0.48
+- `tasks[0].results[29]`: estimate e_t1_itt_o7: run r2 gives mean_ref=0.92, sd_ref=2.13
+- `tasks[0].results[30]`: estimate e_t1_iv_o7: run r2 gives mean_ref=0.92, sd_ref=2.13, role=robustness
+- `tasks[0].results[31]`: estimate e_t1_wiv_o7: run r2 gives mean_ref=0.92, sd_ref=2.13
+- `tasks[0].results[33]`: estimate e_t1_itt_o8: run r2 gives mean_ref=0.02, sd_ref=0.07
+- `tasks[0].results[34]`: estimate e_t1_iv_o8: run r2 gives mean_ref=0.02, sd_ref=0.07, role=robustness
+- `tasks[0].results[37]`: estimate e_t1_itt_o9: run r2 gives mean_ref=0.01, sd_ref=0.04
+- `tasks[0].results[38]`: estimate e_t1_iv_o9: run r2 gives mean_ref=0.01, sd_ref=0.04, role=robustness
+- `tasks[0].results[41]`: estimate e_t1_itt_o10: run r2 gives mean_ref=21.84, sd_ref=48.55
+- `tasks[0].results[42]`: estimate e_t1_iv_o10: run r2 gives mean_ref=21.84, sd_ref=48.55, role=robustness
+- `tasks[0].results[43]`: estimate e_t1_wiv_o10: run r2 gives mean_ref=21.84, sd_ref=48.55
+- `tasks[1].arms[0].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[1].arms[1].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[1].results[1]`: estimate e_t2_did_o1: run r2 gives role=supporting
+- `tasks[1].results[4]`: estimate e_t2_did_o2: run r2 gives role=supporting
+- `tasks[1].results[7]`: estimate e_t2_did_o3: run r2 gives role=supporting
+- `tasks[1].results[10]`: estimate e_t2_did_o4: run r2 gives role=supporting
+- `tasks[1].results[12]`: estimate e_t2_didp_o1: run r2 gives role=robustness
+- `tasks[1].results[13]`: estimate e_t2_iv_o1: run r2 gives role=robustness
+- `tasks[1].results[14]`: estimate e_t2_didp_o2: run r2 gives role=robustness
+- `tasks[1].results[15]`: estimate e_t2_iv_o2: run r2 gives role=robustness
+- `tasks[1].results[16]`: estimate e_t2_didp_o3: run r2 gives role=robustness
+- `tasks[1].results[17]`: estimate e_t2_iv_o3: run r2 gives role=robustness
+- `tasks[1].results[18]`: estimate e_t2_didp_o4: run r2 gives role=robustness
+- `tasks[1].results[19]`: estimate e_t2_iv_o4: run r2 gives role=robustness
+- `tasks[2].arms[0].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[2].arms[1].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[2].results[1]`: estimate e_t3_did_o1: run r2 gives role=supporting
+- `tasks[2].results[3]`: estimate e_t3_didp_o1: run r2 gives role=robustness
+- `tasks[2].results[4]`: estimate e_t3_iv_o1: run r2 gives role=robustness
+- `tasks[3].arms[0].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[3].arms[1].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[3].results[1]`: estimate e_t4_did_o1: run r2 gives role=supporting
+- `tasks[3].results[4]`: estimate e_t4_did_o2: run r2 gives role=supporting
+- `tasks[3].results[7]`: estimate e_t4_did_o3: run r2 gives role=supporting
+- `tasks[3].results[10]`: estimate e_t4_did_o4: run r2 gives role=supporting
+- `tasks[3].results[12]`: estimate e_t4_didp_o1: run r2 gives role=robustness
+- `tasks[3].results[13]`: estimate e_t4_iv_o1: run r2 gives role=robustness
+- `tasks[3].results[14]`: estimate e_t4_didp_o2: run r2 gives role=robustness
+- `tasks[3].results[15]`: estimate e_t4_iv_o2: run r2 gives role=robustness
+- `tasks[3].results[16]`: estimate e_t4_didp_o3: run r2 gives role=robustness
+- `tasks[3].results[17]`: estimate e_t4_iv_o3: run r2 gives role=robustness
+- `tasks[3].results[18]`: estimate e_t4_didp_o4: run r2 gives role=robustness
+- `tasks[3].results[19]`: estimate e_t4_iv_o4: run r2 gives role=robustness
+- `tasks[4].arms[0].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[4].arms[1].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[4].results[1]`: estimate e_t5_wiv_o1: run r2 gives n_obs=204

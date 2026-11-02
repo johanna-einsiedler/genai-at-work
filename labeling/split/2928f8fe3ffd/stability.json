@@ -5,20 +5,21 @@
   "tasks_run": 1,
   "tasks_matched": 1,
   "arms_primary": 3,
-  "arms_matched": 3,
+  "arms_matched": 2,
   "outcomes_primary": 7,
   "outcomes_matched": 7,
-  "estimands_both": 10,
-  "estimands_only_primary": 0,
-  "estimands_only_run": 0,
+  "estimands_both": 6,
+  "estimands_only_primary": 4,
+  "estimands_only_run": 6,
   "estimates_primary": 3,
-  "estimates_stable": 3,
-  "estimates_differ": 0,
-  "estimates_missing": 0,
-  "estimates_extra_in_run": 0,
+  "estimates_stable": 1,
+  "estimates_differ": 1,
+  "estimates_missing": 1,
+  "estimates_extra_in_run": 1,
+  "estimates_other_estimand": 0,
   "design_agreement": {
    "study": [
-    12,
+    11,
     12
    ],
    "tasks": [
@@ -26,60 +27,70 @@
     4
    ],
    "arms": [
-    24,
-    24
+    15,
+    16
    ]
   },
-  "share_unstable_estimates": 0.0
+  "share_unstable_estimates": 0.6666666666666666
  },
  "alignment": {
   "tid_map": {
    "T1": "T1"
   },
   "aid_map": {
-   "T1": "T1",
    "C": "C",
-   "T2": "T2"
+   "T1": "T2"
   },
   "oid_map": {
-   "out_similarity": "out_similarity",
-   "out_persistence": "out_persistence",
-   "out_joint_change": "out_joint_change",
-   "out_incremental_quality": "out_incremental_quality",
-   "out_final_quality": "out_final_quality",
-   "out_time_spent": "out_time_spent",
-   "out_quality_curve": "out_quality_curve"
+   "out_1": "out_quality_curve",
+   "out_4": "out_final_quality",
+   "out_3": "out_incremental_quality",
+   "out_5": "out_persistence",
+   "out_6": "out_similarity",
+   "out_2": "out_time_spent",
+   "out_7": "out_joint_change"
   },
   "estimands": {
-   "est_quality_curve_did": "est_quality_curve_did",
-   "est_quality_curve_adopters": "est_quality_curve_adopters",
-   "est_time_spent_did": "est_time_spent_did",
-   "est_incremental_quality_adopters": "est_incremental_quality_adopters",
-   "est_final_quality_did": "est_final_quality_did",
-   "est_time_spent_skill": "est_time_spent_skill",
-   "est_final_quality_skill": "est_final_quality_skill",
-   "est_joint_change": "est_joint_change",
-   "est_persistence": "est_persistence",
-   "est_similarity": "est_similarity"
+   "est_persistence": "est_10",
+   "est_time_spent_did": "est_3",
+   "est_time_spent_skill": "est_8",
+   "est_final_quality_did": "est_6",
+   "est_final_quality_skill": "est_9",
+   "est_quality_curve_did": "est_2"
   },
-  "estimands_only_primary": [],
-  "estimands_only_run": []
+  "estimands_only_primary": [
+   "est_quality_curve_adopters",
+   "est_incremental_quality_adopters",
+   "est_joint_change",
+   "est_similarity"
+  ],
+  "estimands_only_run": [
+   "est_1",
+   "est_4",
+   "est_5",
+   "est_7",
+   "est_11",
+   "est_12"
+  ]
  },
  "estimates": {
   "est_time_spent_did_1": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_time_spent_did_1"
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": null
+   },
+   "run_estimate": "est_3_main",
+   "other_estimand": false
   },
   "est_final_quality_did_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_final_quality_did_1"
+   "run_estimate": "est_6_main",
+   "other_estimand": false
   },
   "est_joint_change_1": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_joint_change_1"
+   "status": "missing_in_run",
+   "diff": {}
   }
  },
  "design": {
@@ -133,6 +144,7 @@
      "productivity"
     ],
     [
+     "other",
      "productivity"
     ]
    ],
@@ -200,40 +212,6 @@
      null
     ]
    },
-   "T1/T1": {
-    "control_type": [
-     "no_ai_prior",
-     "no_ai_prior"
-    ],
-    "sample_population_type": [
-     "other",
-     "other"
-    ],
-    "sample_expertise": [
-     "mixed",
-     "mixed"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     null,
-     null
-    ],
-    "ai_role": [
-     "none",
-     "none"
-    ],
-    "is_agentic": [
-     null,
-     null
-    ],
-    "ai_measure": [
-     null,
-     null
-    ]
-   },
    "T1/T2": {
     "control_type": [
      null,
@@ -253,7 +231,7 @@
     ],
     "ai_model": [
      "Tiamat, a text-to-image AI system similar to Midjourney or DALL-E",
-     "Tiamat, a text-to-image AI system similar to Midjourney or DALL-E"
+     "Tiamat"
     ],
     "ai_role": [
      "open_ended_assistance",

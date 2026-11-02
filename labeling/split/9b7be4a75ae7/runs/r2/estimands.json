@@ -1,0 +1,770 @@
+{
+ "tasks": [
+  {
+   "quote": "249 physicians (60 in Kenya, 81 in Indonesia and 108 in the Netherlands) completed the study.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Indonesia Clinical Patient Vignettes",
+   "description": "Physicians provided open-ended responses for fictional patient vignettes to evaluate the quality of clinical reasoning.",
+   "sample": "81 physicians in Indonesia",
+   "check": "page"
+  },
+  {
+   "quote": "249 physicians (60 in Kenya, 81 in Indonesia and 108 in the Netherlands) completed the study.",
+   "page": 4,
+   "task_id": "T2",
+   "name": "Kenya Clinical Patient Vignettes",
+   "description": "Physicians provided open-ended responses for fictional patient vignettes to evaluate the quality of clinical reasoning.",
+   "sample": "60 physicians in Kenya",
+   "check": "page"
+  },
+  {
+   "quote": "249 physicians (60 in Kenya, 81 in Indonesia and 108 in the Netherlands) completed the study.",
+   "page": 4,
+   "task_id": "T3",
+   "name": "Netherlands Clinical Patient Vignettes",
+   "description": "Physicians provided open-ended responses for fictional patient vignettes to evaluate the quality of clinical reasoning.",
+   "sample": "108 physicians in the Netherlands",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Participants in the control group did not have access to the LLM.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Indonesia Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Conducted the clinical reasoning process without support.",
+   "sample": "Physicians in Indonesia",
+   "n": 40,
+   "n_quote": "Table 1: Comparison of Baseline Characteristics between Control and Intervention groups",
+   "n_page": 19,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "For the intervention group, the survey provided integrated access to ChatGPT-4o, with the LLM hard-coded to ensure the same model was used throughout the study.",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Indonesia Intervention",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Provided integrated access to ChatGPT-4o to assist their clinical reasoning.",
+   "sample": "Physicians in Indonesia",
+   "n": 41,
+   "n_quote": "Table 1: Comparison of Baseline Characteristics between Control and Intervention groups",
+   "n_page": 19,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Participants in the control group did not have access to the LLM.",
+   "page": 6,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Kenya Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Conducted the clinical reasoning process without support.",
+   "sample": "Physicians in Kenya",
+   "n": 30,
+   "n_quote": "Table 1: Comparison of Baseline Characteristics between Control and Intervention groups",
+   "n_page": 19,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "For the intervention group, the survey provided integrated access to ChatGPT-4o, with the LLM hard-coded to ensure the same model was used throughout the study.",
+   "page": 6,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Kenya Intervention",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Provided integrated access to ChatGPT-4o to assist their clinical reasoning.",
+   "sample": "Physicians in Kenya",
+   "n": 30,
+   "n_quote": "Table 1: Comparison of Baseline Characteristics between Control and Intervention groups",
+   "n_page": 19,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Participants in the control group did not have access to the LLM.",
+   "page": 6,
+   "arm_id": "T4",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Netherlands Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Conducted the clinical reasoning process without support.",
+   "sample": "Physicians in the Netherlands",
+   "n": 58,
+   "n_quote": "Table 1: Comparison of Baseline Characteristics between Control and Intervention groups",
+   "n_page": 19,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "For the intervention group, the survey provided integrated access to ChatGPT-4o, with the LLM hard-coded to ensure the same model was used throughout the study.",
+   "page": 6,
+   "arm_id": "T5",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Netherlands Intervention",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Provided integrated access to ChatGPT-4o to assist their clinical reasoning.",
+   "sample": "Physicians in the Netherlands",
+   "n": 50,
+   "n_quote": "Table 1: Comparison of Baseline Characteristics between Control and Intervention groups",
+   "n_page": 19,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We combined the scores for the four diagnostic steps (vignette steps 1, 3, 5, and 7) to measure the average quality of diagnostic reasoning.",
+   "page": 7,
+   "outcome_id": "out_diag",
+   "measure": "Diagnostic Steps Score",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Quality-of-care score assessed by expert reviewers comparing responses to an expert rubric.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "The combined scores for the three information gathering steps (vignette steps 2, 4, and 6) measure the average quality of information gathering.",
+   "page": 7,
+   "outcome_id": "out_inv",
+   "measure": "Investigative Steps Score",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Quality-of-care score assessed by expert reviewers comparing responses to an expert rubric.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "management steps (vignette steps 8 and 9) measure the quality of management reasoning",
+   "page": 8,
+   "outcome_id": "out_man",
+   "measure": "Management Steps Score",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Quality-of-care score assessed by expert reviewers comparing responses to an expert rubric.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "model_quote": "The combined scores for patient management steps (vignette steps 8 and 9) measure the quality of management reasoning.",
+   "check": "snapped"
+  },
+  {
+   "quote": "First, we measure the Quality Per Answer as the average rubric weight of present answers.",
+   "page": 8,
+   "outcome_id": "out_qpa",
+   "measure": "Quality Per Answer",
+   "unit": "average rubric weight",
+   "direction": "up",
+   "how_measured": "Average rubric weight of present answers as assessed by expert reviewers.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Second, we measure the Number of Answers as the sum of present answers.",
+   "page": 8,
+   "outcome_id": "out_noa",
+   "measure": "Number of Answers",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Sum of rubric answers assessed as present by expert reviewers.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Third, we measure the Less Obvious Answers as answers that are assessed as present for a small proportion (<25%) of the control group only.",
+   "page": 8,
+   "outcome_id": "out_loa",
+   "measure": "Less Obvious Answers",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Sum of rare but correct answers identified by expert reviewers.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).",
+   "page": 9,
+   "estimand_id": "est_ind_diag_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_diag",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Indonesia Clinical Patient Vignettes, Indonesia Intervention versus Indonesia Control on Diagnostic Steps Score, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).",
+   "page": 9,
+   "estimand_id": "est_ind_inv_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_inv",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Indonesia Clinical Patient Vignettes, Indonesia Intervention versus Indonesia Control on Investigative Steps Score, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).",
+   "page": 9,
+   "estimand_id": "est_ind_man_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_man",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Indonesia Clinical Patient Vignettes, Indonesia Intervention versus Indonesia Control on Management Steps Score, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).",
+   "page": 9,
+   "estimand_id": "est_ken_diag_full",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_diag",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Kenya Clinical Patient Vignettes, Kenya Intervention versus Kenya Control on Diagnostic Steps Score, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).",
+   "page": 9,
+   "estimand_id": "est_ken_inv_full",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_inv",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Kenya Clinical Patient Vignettes, Kenya Intervention versus Kenya Control on Investigative Steps Score, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).",
+   "page": 9,
+   "estimand_id": "est_ken_man_full",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_man",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Kenya Clinical Patient Vignettes, Kenya Intervention versus Kenya Control on Management Steps Score, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).",
+   "page": 9,
+   "estimand_id": "est_nl_diag_full",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out_diag",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Netherlands Clinical Patient Vignettes, Netherlands Intervention versus Netherlands Control on Diagnostic Steps Score, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).",
+   "page": 9,
+   "estimand_id": "est_nl_inv_full",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out_inv",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Netherlands Clinical Patient Vignettes, Netherlands Intervention versus Netherlands Control on Investigative Steps Score, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).",
+   "page": 9,
+   "estimand_id": "est_nl_man_full",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out_man",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Netherlands Clinical Patient Vignettes, Netherlands Intervention versus Netherlands Control on Management Steps Score, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "est_ind_diag_std",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_diag",
+   "subgroup": "Standard Vignettes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Indonesia Clinical Patient Vignettes, Indonesia Intervention versus Indonesia Control on Diagnostic Steps Score, for Standard Vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "est_ind_diag_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_diag",
+   "subgroup": "Cognitively Demanding Case vs Standard Vignettes",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Indonesia Clinical Patient Vignettes, Indonesia Intervention versus Indonesia Control on Diagnostic Steps Score, for Cognitively Demanding Case vs Standard Vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "est_ind_inv_std",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_inv",
+   "subgroup": "Standard Vignettes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Indonesia Clinical Patient Vignettes, Indonesia Intervention versus Indonesia Control on Investigative Steps Score, for Standard Vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "est_ind_inv_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_inv",
+   "subgroup": "Cognitively Demanding Case vs Standard Vignettes",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Indonesia Clinical Patient Vignettes, Indonesia Intervention versus Indonesia Control on Investigative Steps Score, for Cognitively Demanding Case vs Standard Vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "est_ind_man_std",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_man",
+   "subgroup": "Standard Vignettes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Indonesia Clinical Patient Vignettes, Indonesia Intervention versus Indonesia Control on Management Steps Score, for Standard Vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "est_ind_man_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_man",
+   "subgroup": "Cognitively Demanding Case vs Standard Vignettes",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Indonesia Clinical Patient Vignettes, Indonesia Intervention versus Indonesia Control on Management Steps Score, for Cognitively Demanding Case vs Standard Vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "est_ken_diag_std",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_diag",
+   "subgroup": "Standard Vignettes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Kenya Clinical Patient Vignettes, Kenya Intervention versus Kenya Control on Diagnostic Steps Score, for Standard Vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "est_ken_diag_int",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_diag",
+   "subgroup": "Cognitively Demanding Case vs Standard Vignettes",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Kenya Clinical Patient Vignettes, Kenya Intervention versus Kenya Control on Diagnostic Steps Score, for Cognitively Demanding Case vs Standard Vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "est_ken_inv_std",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_inv",
+   "subgroup": "Standard Vignettes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Kenya Clinical Patient Vignettes, Kenya Intervention versus Kenya Control on Investigative Steps Score, for Standard Vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "est_ken_inv_int",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_inv",
+   "subgroup": "Cognitively Demanding Case vs Standard Vignettes",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Kenya Clinical Patient Vignettes, Kenya Intervention versus Kenya Control on Investigative Steps Score, for Cognitively Demanding Case vs Standard Vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "est_ken_man_std",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_man",
+   "subgroup": "Standard Vignettes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Kenya Clinical Patient Vignettes, Kenya Intervention versus Kenya Control on Management Steps Score, for Standard Vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "est_ken_man_int",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_man",
+   "subgroup": "Cognitively Demanding Case vs Standard Vignettes",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Kenya Clinical Patient Vignettes, Kenya Intervention versus Kenya Control on Management Steps Score, for Cognitively Demanding Case vs Standard Vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 demonstrates intervention effects on three alternative outcomes.",
+   "page": 11,
+   "estimand_id": "est_ind_qpa",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_qpa",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Indonesia Clinical Patient Vignettes, Indonesia Intervention versus Indonesia Control on Quality Per Answer, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 demonstrates intervention effects on three alternative outcomes.",
+   "page": 11,
+   "estimand_id": "est_ind_noa",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_noa",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Indonesia Clinical Patient Vignettes, Indonesia Intervention versus Indonesia Control on Number of Answers, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 demonstrates intervention effects on three alternative outcomes.",
+   "page": 11,
+   "estimand_id": "est_ind_loa",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_loa",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Indonesia Clinical Patient Vignettes, Indonesia Intervention versus Indonesia Control on Less Obvious Answers, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 demonstrates intervention effects on three alternative outcomes.",
+   "page": 11,
+   "estimand_id": "est_ken_qpa",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_qpa",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Kenya Clinical Patient Vignettes, Kenya Intervention versus Kenya Control on Quality Per Answer, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 demonstrates intervention effects on three alternative outcomes.",
+   "page": 11,
+   "estimand_id": "est_ken_noa",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_noa",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Kenya Clinical Patient Vignettes, Kenya Intervention versus Kenya Control on Number of Answers, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 demonstrates intervention effects on three alternative outcomes.",
+   "page": 11,
+   "estimand_id": "est_ken_loa",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_loa",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Kenya Clinical Patient Vignettes, Kenya Intervention versus Kenya Control on Less Obvious Answers, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 demonstrates intervention effects on three alternative outcomes.",
+   "page": 11,
+   "estimand_id": "est_nl_qpa",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out_qpa",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Netherlands Clinical Patient Vignettes, Netherlands Intervention versus Netherlands Control on Quality Per Answer, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 demonstrates intervention effects on three alternative outcomes.",
+   "page": 11,
+   "estimand_id": "est_nl_noa",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out_noa",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Netherlands Clinical Patient Vignettes, Netherlands Intervention versus Netherlands Control on Number of Answers, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 demonstrates intervention effects on three alternative outcomes.",
+   "page": 11,
+   "estimand_id": "est_nl_loa",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out_loa",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Netherlands Clinical Patient Vignettes, Netherlands Intervention versus Netherlands Control on Less Obvious Answers, for Full sample.",
+   "check": "page"
+  }
+ ]
+}

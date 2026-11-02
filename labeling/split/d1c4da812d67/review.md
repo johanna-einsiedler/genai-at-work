@@ -1,6 +1,6 @@
 # Split extraction, a trial — "I'm Not Sure, But...": Examining the Impact of Large Language Models' Uncertainty Expression on User Reliance and Trust (d1c4da812d67)
 
-Four passes run 2026-11-01 08:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 198,692 input and 113,552 output tokens, about $1.76. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:02 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 198,692 input and 113,552 output tokens, about $1.76. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1208,7 +1208,7 @@ Screenshots of task variations without printed estimations or axes numbers
 | T1 | T6 |  | Correctness of final answer | questions the system answered incorrectly |  | reference | ✓ |  | 32.8 |  |  |  |  | text |
 | T1 | T7 | T6 | Correctness of final answer | questions the system answered incorrectly |  | main | ✓ |  | 48.0 |  |  |  |  | text |
 
-### Checks: 3 failing, 34 warnings
+### Checks: 3 failing, 258 warnings
 
 - **fail** `tasks[0].results[75].stats:sd` number_not_in_quote: sd = 0.1 does not appear in its quote
 - **fail** `tasks[0].results[76].stats:sd` number_not_in_quote: sd = 0.1 does not appear in its quote
@@ -1247,3 +1247,99 @@ Screenshots of task variations without printed estimations or axes numbers
 - **warn** `tasks[0].results[64].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[65].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[66].finding_type` other_without_term: finding_type is other without a proposed term
+- **warn** `estimates[est_E1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'No-AI', 'row': 'Agree(%)', 'page': 7}
+- **warn** `estimates[est_E2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'Agree(%)', 'page': 7}
+- **warn** `estimates[est_E3]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'UncertainGeneral', 'row': 'Agree(%)', 'page': 7}
+- **warn** `estimates[est_E4]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'Agree(%)', 'page': 7}
+- **warn** `estimates[est_E5]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': 'Uncertain1st', 'column': 'Uncertain', 'row': 'Agree (%)', 'page': 8}
+- **warn** `estimates[est_E6]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': 'UncertainGeneral', 'column': 'Uncertain', 'row': 'Agree (%)', 'page': 8}
+- **warn** `estimates[est_E7]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'ConfidenceAI(1-5)', 'page': 7}
+- **warn** `estimates[est_E8]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'UncertainGeneral', 'row': 'ConfidenceAI(1-5)', 'page': 7}
+- **warn** `estimates[est_E9]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'ConfidenceAI(1-5)', 'page': 7}
+- **warn** `estimates[est_E10]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': 'Uncertain1st', 'column': 'Uncertain', 'row': 'ConfidenceAI (1-5)', 'page': 8}
+- **warn** `estimates[est_E11]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': 'UncertainGeneral', 'column': 'Uncertain', 'row': 'ConfidenceAI (1-5)', 'page': 8}
+- **warn** `estimates[est_E12]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'No-AI', 'row': 'ConfidenceAnswer(1-5)', 'page': 7}
+- **warn** `estimates[est_E13]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'ConfidenceAnswer(1-5)', 'page': 7}
+- **warn** `estimates[est_E14]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'UncertainGeneral', 'row': 'ConfidenceAnswer(1-5)', 'page': 7}
+- **warn** `estimates[est_E15]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'ConfidenceAnswer(1-5)', 'page': 7}
+- **warn** `estimates[est_E16]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': 'Uncertain1st', 'column': 'Uncertain', 'row': 'ConfidenceAnswer (1-5)', 'page': 8}
+- **warn** `estimates[est_E17]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': 'UncertainGeneral', 'column': 'Uncertain', 'row': 'ConfidenceAnswer (1-5)', 'page': 8}
+- **warn** `estimates[est_E18]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'LinkClick(%)', 'page': 7}
+- **warn** `estimates[est_E19]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'UncertainGeneral', 'row': 'LinkClick(%)', 'page': 7}
+- **warn** `estimates[est_E20]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'LinkClick(%)', 'page': 7}
+- **warn** `estimates[est_E21]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': 'Uncertain1st', 'column': 'Uncertain', 'row': 'LinkClick (%)', 'page': 8}
+- **warn** `estimates[est_E23]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'UseAI(%)', 'page': 7}
+- **warn** `estimates[est_E24]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'UncertainGeneral', 'row': 'UseAI(%)', 'page': 7}
+- **warn** `estimates[est_E25]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'UseAI(%)', 'page': 7}
+- **warn** `estimates[est_E26]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': 'Uncertain1st', 'column': 'Uncertain', 'row': 'UseAI (%)', 'page': 8}
+- **warn** `estimates[est_E27]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': 'UncertainGeneral', 'column': 'Uncertain', 'row': 'UseAI (%)', 'page': 8}
+- …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 8 of 8; outcomes 13 of 13
+- estimands: 52 in both runs, 21 only here, 7 only in r2
+- estimates: 4 stable, 48 with a differing field, 15 without a counterpart in r2, 9 extra in r2 (5 matched by their cell under another estimand)
+- design cells equal: study 10/12, tasks 3/4, arms 56/64
+
+Disagreements:
+
+- `study.data_source`: the runs give ('experimental_data',) and ('experimental_data', 'online_freelancing_data')
+- `study.focus_topic`: the runs give ('substitute_complement',) and ('other',)
+- `tasks[0].soc_major_group`: the runs give 'not_applicable' and '29'
+- `tasks[0].arms[0].control_type`: the runs give 'no_ai_concurrent' and None
+- `tasks[0].arms[1].ai_model`: the runs give 'Copilot in Bing' and "Microsoft's Copilot in Bing"
+- `tasks[0].arms[2].ai_model`: the runs give 'Copilot in Bing' and "Microsoft's Copilot in Bing"
+- `tasks[0].arms[3].ai_model`: the runs give 'Copilot in Bing' and "Microsoft's Copilot in Bing"
+- `tasks[0].arms[4].ai_model`: the runs give 'Copilot in Bing' and "Microsoft's Copilot in Bing"
+- `tasks[0].arms[5].ai_model`: the runs give 'Copilot in Bing' and "Microsoft's Copilot in Bing"
+- `tasks[0].arms[6].ai_model`: the runs give 'Copilot in Bing' and "Microsoft's Copilot in Bing"
+- `tasks[0].arms[7].ai_model`: the runs give 'Copilot in Bing' and "Microsoft's Copilot in Bing"
+- `tasks[0].results[1]`: estimate est_E1: run r2 gives n_ref=104, mean_ref=80.9, sd_ref=5.5, n_treat=114, mean_treat=58.4, sd_treat=8.5
+- `tasks[0].results[3]`: estimate est_E2: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[4]`: estimate est_E3: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[8]`: estimate est_E5: run r2 gives n_ref=92, n_treat=92
+- `tasks[0].results[10]`: estimate est_E6: run r2 gives n_ref=94, n_treat=94
+- `tasks[0].results[12]`: estimate est_E7: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[13]`: estimate est_E8: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[17]`: estimate est_E10: run r2 gives n_ref=92, n_treat=92
+- `tasks[0].results[19]`: estimate est_E11: run r2 gives n_ref=94, n_treat=94
+- `tasks[0].results[21]`: estimate est_E12: run r2 gives n_ref=104, mean_ref=4.3, n_treat=114, mean_treat=4.22
+- `tasks[0].results[23]`: estimate est_E13: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[24]`: estimate est_E14: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[28]`: estimate est_E16: run r2 gives n_ref=92, n_treat=92
+- `tasks[0].results[30]`: estimate est_E17: run r2 gives n_ref=94, n_treat=94
+- `tasks[0].results[32]`: estimate est_E18: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[33]`: estimate est_E19: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[37]`: estimate est_E21: run r2 gives n_ref=92, n_treat=92
+- `tasks[0].results[39]`: estimate est_E22: run r2 gives n_ref=94, n_treat=94
+- `tasks[0].results[41]`: estimate est_E23: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[42]`: estimate est_E24: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[46]`: estimate est_E26: run r2 gives n_ref=92, n_treat=92
+- `tasks[0].results[48]`: estimate est_E27: run r2 gives n_ref=94, n_treat=94
+- `tasks[0].results[50]`: estimate est_E28: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[51]`: estimate est_E29: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[55]`: estimate est_E31: run r2 gives n_ref=92, n_treat=92
+- `tasks[0].results[57]`: estimate est_E33: run r2 gives n_ref=104, mean_ref=19.1, sd_ref=5.6, n_treat=114, mean_treat=92.9, sd_treat=2.5
+- `tasks[0].results[59]`: estimate est_E34: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[60]`: estimate est_E35: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[64]`: estimate est_E37: run r2 gives n_ref=92, n_treat=92
+- `tasks[0].results[66]`: estimate est_E38: run r2 gives n_ref=94, n_treat=94
+- `tasks[0].results[68]`: estimate est_E39: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[69]`: estimate est_E40: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[73]`: estimate est_E42: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[74]`: estimate est_E43: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[78]`: estimate est_E45: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[79]`: estimate est_E46: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[83]`: estimate est_E48: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[84]`: estimate est_E49: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[88]`: estimate est_E51: run r2 gives n_ref=104, mean_ref=63.9, sd_ref=8.6, n_treat=114, mean_treat=74.2, sd_treat=7.1
+- `tasks[0].results[90]`: estimate est_E52: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[91]`: estimate est_E53: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[95]`: estimate est_E55: run r2 gives n_ref=92, n_treat=92
+- `tasks[0].results[97]`: estimate est_E56: run r2 gives n_ref=94, n_treat=94
+- `tasks[0].results[99]`: estimate est_E57: run r2 gives n_ref=104, mean_ref=2.13, sd_ref=0.22, n_treat=114, mean_treat=1.57, sd_treat=0.21
+- `tasks[0].results[101]`: estimate est_E58: run r2 gives n_ref=104, n_treat=92
+- `tasks[0].results[102]`: estimate est_E59: run r2 gives n_ref=104, n_treat=94
+- `tasks[0].results[106]`: estimate est_E61: run r2 gives n_ref=92, n_treat=92
+- `tasks[0].results[108]`: estimate est_E62: run r2 gives n_ref=94, n_treat=94

@@ -1,0 +1,693 @@
+{
+ "tasks": [
+  {
+   "quote": "To answer this question, we conduct a longitudinal study of 669 developers across 103 repositories using the AIDev dataset and complement within-subject analyses with a (DiD) design using 228 control developers from repositories without agent activity.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Software Development (Coding, Testing, Reviewing)",
+   "description": "Developers contributing to and reviewing pull requests in GitHub repositories.",
+   "sample": "669 developers in treatment repositories and 228 developers in control repositories",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request... allowing each developer to serve as their own baseline",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-adoption (Treatment Developers)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Development before AI agent adoption",
+   "sample": "Developers in treatment repositories",
+   "n": 669,
+   "n_quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+   "n_page": 4,
+   "check": "fragments",
+   "n_check": "page"
+  },
+  {
+   "quote": "we retain repositories that exhibit sustained agent activity spanning at least 90 calendar days... and include at least one qualifying developer, yielding 103 treatment repositories.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Post-adoption (Treatment Developers)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Sustained collaboration with AI coding agents",
+   "sample": "Developers in treatment repositories",
+   "n": 669,
+   "n_quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+   "n_page": 4,
+   "check": "fragments",
+   "n_check": "page"
+  },
+  {
+   "quote": "To distinguish agent-related changes from broader temporal trends, we compare 103 treatment repositories with 148 control repositories that contain no agent activity.",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control Group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Development in repositories without AI agents",
+   "sample": "Developers in control repositories",
+   "n": 228,
+   "n_quote": "and 228 pairs from 148 control repositories.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Coding effort is captured through PR size, files changed, commits per PR, and PR description length.",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "PR Size",
+   "unit": null,
+   "direction": "neutral",
+   "how_measured": "Aggregated using medians for volume-based metrics per developer per period",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Coding effort is captured through PR size, files changed, commits per PR, and PR description length.",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Files Changed",
+   "unit": "files",
+   "direction": "neutral",
+   "how_measured": "Aggregated using medians per developer per period",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Coding effort is captured through PR size, files changed, commits per PR, and PR description length.",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Commits per PR",
+   "unit": "commits",
+   "direction": "neutral",
+   "how_measured": "Aggregated using medians per developer per period",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Coding effort is captured through PR size, files changed, commits per PR, and PR description length.",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "PR Description Length",
+   "unit": "characters",
+   "direction": "up",
+   "how_measured": "Aggregated using medians per developer per period",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Testing discipline is measured via test file ratio, co-change rate, and production-conditioned co-change rate",
+   "page": 4,
+   "outcome_id": "O5",
+   "measure": "Test File Ratio",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "Aggregated using means for proportions per developer per period; test files identified using standard filename heuristics",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Testing discipline is measured via test file ratio, co-change rate, and production-conditioned co-change rate",
+   "page": 4,
+   "outcome_id": "O6",
+   "measure": "Co-change Rate",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "Aggregated using means for proportions per developer per period",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Testing discipline is measured via test file ratio, co-change rate, and production-conditioned co-change rate",
+   "page": 4,
+   "outcome_id": "O7",
+   "measure": "Production-Conditioned Co-change Rate",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "Aggregated using means for proportions per developer per period, restricted to PRs modifying production code",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Finally, review behavior is assessed through inline comments, review turnaround time, changes-requested ratio, and approval rate.",
+   "page": 4,
+   "outcome_id": "O8",
+   "measure": "Inline Review Comments",
+   "unit": "comments",
+   "direction": "up",
+   "how_measured": "Aggregated using medians per developer per period",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Finally, review behavior is assessed through inline comments, review turnaround time, changes-requested ratio, and approval rate.",
+   "page": 4,
+   "outcome_id": "O9",
+   "measure": "Review Turnaround Time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "Aggregated using medians per developer per period",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Finally, review behavior is assessed through inline comments, review turnaround time, changes-requested ratio, and approval rate.",
+   "page": 4,
+   "outcome_id": "O10",
+   "measure": "Changes Requested Ratio",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "Aggregated using means for proportions per developer per period",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Finally, review behavior is assessed through inline comments, review turnaround time, changes-requested ratio, and approval rate.",
+   "page": 4,
+   "outcome_id": "O11",
+   "measure": "Approval Rate",
+   "unit": "proportion",
+   "direction": "neutral",
+   "how_measured": "Aggregated using means for proportions per developer per period",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "PR Size. shows no significant change (pad j = 0.805, r = 0.011, negligible).",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure 2",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on PR Size, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The DiD analysis refines the within-subject findings: only PR description length remains significant when compared against the control group.",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 2",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Control Group on PR Size, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure 2",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on Files Changed, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "However, this same pattern is observed among control developers in the DiD analysis (Table 2), indicating that it reflects broader ecosystem trends rather than agent-associated effects.",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 2",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Control Group on Files Changed, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure 2",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on Commits per PR, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "However, this same pattern is observed among control developers in the DiD analysis (Table 2), indicating that it reflects broader ecosystem trends rather than agent-associated effects.",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 2",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Control Group on Commits per PR, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Additionally, PR Description Length shows the largest effect among all coding effort metrics. The median increases from 304.0 to 537.5 characters",
+   "page": 5,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure 2",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on PR Description Length, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Treatment developers increase descriptions by +121.5 characters, while control developers show no change (pad j < 0.001, r = −0.323, medium effect).",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 2",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Control Group on PR Description Length, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Low-exposure developers increase description length by +67.5% (p < 0.001, r = 0.601), while high-exposure developers increase by +107.4%",
+   "page": 6,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Low exposure (≤14 agent PRs)",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on PR Description Length, for Low exposure (≤14 agent PRs).",
+   "check": "page"
+  },
+  {
+   "quote": "Low-exposure developers increase description length by +67.5% (p < 0.001, r = 0.601), while high-exposure developers increase by +107.4%",
+   "page": 6,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "High exposure (>14 agent PRs)",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on PR Description Length, for High exposure (>14 agent PRs).",
+   "check": "page"
+  },
+  {
+   "quote": "The significant difference between low- and high-exposure repositories indicates that the effect scales with agent exposure, supporting the interpretation of behavioral adaptation",
+   "page": 6,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "High vs Low exposure",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "not_applicable",
+   "exhibits": [],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on PR Description Length, for High vs Low exposure.",
+   "check": "page"
+  },
+  {
+   "quote": "Test File Ratio. The median test file ratio is zero in both periods... Nevertheless, a statistically significant difference is observed (pad j = 0.021, r = 0.203, small).",
+   "page": 6,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure 3",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on Test File Ratio, for Full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "All three testing metrics remain significant after DiD validation, suggesting that the observed improvements are more strongly associated with agent adoption than broader ecosystem trends.",
+   "page": 7,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O5",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 3",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Control Group on Test File Ratio, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, Co-change Rate: The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase",
+   "page": 7,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure 3",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on Co-change Rate, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "All three testing metrics remain significant after DiD validation, suggesting that the observed improvements are more strongly associated with agent adoption than broader ecosystem trends.",
+   "page": 7,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O6",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 3",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Control Group on Co-change Rate, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Additionally, Production-Conditioned Co-change Rate: When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231",
+   "page": 7,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure 3",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on Production-Conditioned Co-change Rate, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "All three testing metrics remain significant after DiD validation, suggesting that the observed improvements are more strongly associated with agent adoption than broader ecosystem trends.",
+   "page": 7,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O7",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 3",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Control Group on Production-Conditioned Co-change Rate, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Inline Review Comments. The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j < 0.001, r = 0.244).",
+   "page": 8,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure 4",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on Inline Review Comments, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "None of the four metrics remains significant after DiD validation. Control developers exhibit the same directional patterns as treatment developers",
+   "page": 8,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O8",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Control Group on Inline Review Comments, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Review Turnaround Time: Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j < 0.001, r = 0.192)",
+   "page": 8,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure 4",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on Review Turnaround Time, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "None of the four metrics remains significant after DiD validation. Control developers exhibit the same directional patterns as treatment developers",
+   "page": 8,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O9",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Control Group on Review Turnaround Time, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Changes Requested: The proportion of reviews requesting changes declines (3.5% → 2.6%, pad j < 0.001, r = 0.259).",
+   "page": 8,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure 4",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on Changes Requested Ratio, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "None of the four metrics remains significant after DiD validation. Control developers exhibit the same directional patterns as treatment developers",
+   "page": 8,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O10",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Control Group on Changes Requested Ratio, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Approval Rate: The approval rate increases from 0.333 to 0.441 (+32.2%, pad j < 0.001, r = 0.411), representing the strongest within-subject effect in review behavior.",
+   "page": 8,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure 4",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Pre-adoption (Treatment Developers) on Approval Rate, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "None of the four metrics remains significant after DiD validation. Control developers exhibit the same directional patterns as treatment developers",
+   "page": 8,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O11",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Software Development (Coding, Testing, Reviewing), Post-adoption (Treatment Developers) versus Control Group on Approval Rate, for Full sample.",
+   "check": "page"
+  }
+ ]
+}

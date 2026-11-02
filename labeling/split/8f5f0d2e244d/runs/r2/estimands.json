@@ -1,0 +1,534 @@
+{
+ "tasks": [
+  {
+   "quote": "The effectiveness of employees' performance was measured by recording key quantitative indicators of their activities as sales managers of insurance services, as well as by an individual productivity scale in the workplace.",
+   "page": 7,
+   "task_id": "T1",
+   "name": "Insurance manager daily workflow",
+   "description": "Managers handle incoming client requests, conduct consultations, process applications, conclude insurance contracts, and attract new clients over a three-month working period.",
+   "sample": "Insurance service managers from three multinational networked insurance companies",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The control group continued to work as usual.",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Continued their daily workflow as usual without access to the AI chatbot.",
+   "sample": "Insurance service managers from three multinational networked insurance companies",
+   "n": 123,
+   "n_quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "At the third stage, the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Experimental group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Used the AI-powered chatbot program 'Insured Bot' integrated into their workflow for a three-month period.",
+   "sample": "Insurance service managers from three multinational networked insurance companies",
+   "n": 124,
+   "n_quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "A total number of processed requests within a given time unit (k1) – received calls/online or offline meetings with clients from the cold and/or hot client base, conducting consultations on available insurance services, etc.",
+   "page": 7,
+   "outcome_id": "k1",
+   "measure": "Total number of processed requests within a given time unit",
+   "unit": "requests",
+   "direction": "up",
+   "how_measured": "Internal KPI evaluation practices based on objective records of processed requests over the three-month period.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "A total number of successfully concluded insurance contracts within a given time unit (k2) – signed agreements between the company and the client regarding the provision of any insurance services (volume, terms, etc., are not considered).",
+   "page": 7,
+   "outcome_id": "k2",
+   "measure": "Total number of successfully concluded insurance contracts within a given time unit",
+   "unit": "contracts",
+   "direction": "up",
+   "how_measured": "Internal KPI evaluation practices based on objective records of signed agreements over the three-month period.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "A total number of successfully attracted clients within a given time unit (k3) – individuals (both natural and legal) who entered into an insurance agreement again after signing an initial contract and/or referred friends, relatives, acquaintances, etc., based on recommendations.",
+   "page": 8,
+   "outcome_id": "k3",
+   "measure": "Total number of successfully attracted clients within a given time unit",
+   "unit": "clients",
+   "direction": "up",
+   "how_measured": "Internal KPI evaluation practices based on objective records of newly attracted clients over the three-month period.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The average duration of processing one insurance request within a given time unit (k4) – the time, in seconds, that an average manager takes to process a single request from a cold and/or hot client base.",
+   "page": 8,
+   "outcome_id": "k4",
+   "measure": "Average duration of processing one insurance request within a given time unit",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Duration of communication for the total number of processed requests divided by the total number of processed requests.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The scale was developed in the Netherlands and includes three dimensions of job performance: task performance (5 questions), contextual performance (8 questions), and counterproductive work behavior (5 questions).",
+   "page": 9,
+   "outcome_id": "IWPQ_TP",
+   "measure": "Task Performance (IWPQ)",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Self-assessment using 5 items from the Individual Work Performance Questionnaire on a Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The scale was developed in the Netherlands and includes three dimensions of job performance: task performance (5 questions), contextual performance (8 questions), and counterproductive work behavior (5 questions).",
+   "page": 9,
+   "outcome_id": "IWPQ_CP",
+   "measure": "Contextual Performance (IWPQ)",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Self-assessment using 8 items from the Individual Work Performance Questionnaire on a Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The scale was developed in the Netherlands and includes three dimensions of job performance: task performance (5 questions), contextual performance (8 questions), and counterproductive work behavior (5 questions).",
+   "page": 9,
+   "outcome_id": "IWPQ_CWB",
+   "measure": "Counterproductive Work Behavior (IWPQ)",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "Self-assessment using 5 items from the Individual Work Performance Questionnaire on a Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_pre_k1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "k1",
+   "subgroup": "full sample",
+   "horizon": "before program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Total number of processed requests within a given time unit, for full sample, at before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_pre_k2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "k2",
+   "subgroup": "full sample",
+   "horizon": "before program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Total number of successfully concluded insurance contracts within a given time unit, for full sample, at before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_pre_k3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "k3",
+   "subgroup": "full sample",
+   "horizon": "before program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Total number of successfully attracted clients within a given time unit, for full sample, at before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_pre_k4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "k4",
+   "subgroup": "full sample",
+   "horizon": "before program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Average duration of processing one insurance request within a given time unit, for full sample, at before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_pre_IWPQ_TP",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "IWPQ_TP",
+   "subgroup": "full sample",
+   "horizon": "before program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Task Performance (IWPQ), for full sample, at before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_pre_IWPQ_CP",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "IWPQ_CP",
+   "subgroup": "full sample",
+   "horizon": "before program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Contextual Performance (IWPQ), for full sample, at before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_pre_IWPQ_CWB",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "IWPQ_CWB",
+   "subgroup": "full sample",
+   "horizon": "before program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Counterproductive Work Behavior (IWPQ), for full sample, at before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_post_k1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "k1",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Total number of processed requests within a given time unit, for full sample, at post-program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_post_k2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "k2",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Total number of successfully concluded insurance contracts within a given time unit, for full sample, at post-program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_post_k3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "k3",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Total number of successfully attracted clients within a given time unit, for full sample, at post-program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_post_k4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "k4",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Average duration of processing one insurance request within a given time unit, for full sample, at post-program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_post_IWPQ_TP",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "IWPQ_TP",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5",
+    "Table 6"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Task Performance (IWPQ), for full sample, at post-program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_post_IWPQ_CP",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "IWPQ_CP",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5",
+    "Table 6"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Contextual Performance (IWPQ), for full sample, at post-program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_post_IWPQ_CWB",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "IWPQ_CWB",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5",
+    "Table 6"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Control group on Counterproductive Work Behavior (IWPQ), for full sample, at post-program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_within_k1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T1",
+   "outcome_id": "k1",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation versus before program implementation",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Experimental group on Total number of processed requests within a given time unit, for full sample, at post-program implementation versus before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_within_k2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T1",
+   "outcome_id": "k2",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation versus before program implementation",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Experimental group on Total number of successfully concluded insurance contracts within a given time unit, for full sample, at post-program implementation versus before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_within_k3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T1",
+   "outcome_id": "k3",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation versus before program implementation",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Experimental group on Total number of successfully attracted clients within a given time unit, for full sample, at post-program implementation versus before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_within_k4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T1",
+   "outcome_id": "k4",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation versus before program implementation",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Experimental group on Average duration of processing one insurance request within a given time unit, for full sample, at post-program implementation versus before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_within_IWPQ_TP",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T1",
+   "outcome_id": "IWPQ_TP",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation versus before program implementation",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Experimental group on Task Performance (IWPQ), for full sample, at post-program implementation versus before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_within_IWPQ_CP",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T1",
+   "outcome_id": "IWPQ_CP",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation versus before program implementation",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Experimental group on Contextual Performance (IWPQ), for full sample, at post-program implementation versus before program implementation.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group) and conducting regression analysis regarding the three external factors affecting work performance.",
+   "page": 5,
+   "estimand_id": "Est_within_IWPQ_CWB",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T1",
+   "outcome_id": "IWPQ_CWB",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation versus before program implementation",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Insurance manager daily workflow, Experimental group versus Experimental group on Counterproductive Work Behavior (IWPQ), for full sample, at post-program implementation versus before program implementation.",
+   "check": "page"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Optimizing Vocational English Writing Teaching with Computer-Assisted Feedback: A Big Data Platform Approach (b735897a5d58)
 
-Four passes run 2026-11-01 07:35 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 59,907 input and 60,252 output tokens, about $0.84. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 59,907 input and 60,252 output tokens, about $0.84. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -362,7 +362,7 @@ Chart showing adoption rate differences among teaching strategies.
 | T2 | T3 |  | Model correction accuracy | full sample |  | reference | ✓ |  | 0.812 |  |  |  |  | text |
 | T2 | T4 | T3 | Model correction accuracy | full sample |  | main | ✓ |  | 0.926 |  |  |  | p<0.001 | text |
 
-### Checks: 3 failing, 8 warnings
+### Checks: 3 failing, 13 warnings
 
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 370 exceeds sample_size 244
@@ -375,3 +375,22 @@ Chart showing adoption rate differences among teaching strategies.
 - **warn** `tasks[0].results[3].measure_kind` other_without_term: measure_kind is other without a proposed term
 - **warn** `tasks[1].results[0].measure_kind` other_without_term: measure_kind is other without a proposed term
 - **warn** `tasks[1].results[1].measure_kind` other_without_term: measure_kind is other without a proposed term
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O5
+
+## Stability across runs (primary vs r2)
+
+- tasks: 2 of 2 aligned (2 in r2); arms 5 of 5; outcomes 5 of 6
+- estimands: 5 in both runs, 1 only here, 5 only in r2
+- estimates: 2 stable, 3 with a differing field, 1 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 11/12, tasks 8/8, arms 40/40
+
+Disagreements:
+
+- `study.focus_topic`: the runs give ('other', 'productivity') and ('productivity',)
+- `tasks[0].results[1]`: estimate est_E1_1: run r2 gives n_obs=244
+- `tasks[0].results[3]`: estimate est_E2_1: run r2 gives n_obs=244
+- `tasks[0].results[5]`: estimate est_E3_1: run r2 gives effect_value=68.0

@@ -1,0 +1,5074 @@
+{
+ "record_id": "7bded40500ba",
+ "title": "Longitudinal effects of ambient AI scribe use on documentation burden and financial productivity in primary care: A quasi-experimental study",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "6c23d30a34",
+ "run": "r2",
+ "schema_hash": "2638ddcb03",
+ "extracted_at": "2026-11-02 06:50",
+ "abstract_withheld": true,
+ "n_tasks": 1,
+ "n_arms": 2,
+ "n_results": 51,
+ "quotes_total": 127,
+ "quotes_failed": 1,
+ "issues_fail": 1,
+ "issues_warn": 64,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 12,
+  "referenced": 6,
+  "ratio": 0.5
+ },
+ "usage": {
+  "input_tokens": 72213,
+  "output_tokens": 31760,
+  "thinking_tokens": 34343
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "220 clinicians (56% physicians) who worked in 36 clinics were included",
+    "page": 5,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "other",
+    "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes",
+    "page": 4,
+    "proposed": "interrupted time series",
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "within_person",
+    "quote": "all clinicians were considered treated as of the day they were first provisioned access",
+    "page": 4,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "other",
+    "quote": "All data were captured at the patient-encounter level.",
+    "page": 4,
+    "proposed": "patient encounter",
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "private_admin_data"
+    ],
+    "quote": "Data were retrieved from Epic EHR’s User Action Log Lite tables in the Clarity database.",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": 2024,
+    "quote": "January 5, 2024",
+    "page": 4,
+    "_check": "page"
+   },
+   "period_start_month": 1,
+   "period_end_year": {
+    "value": 2025,
+    "quote": "October 31, 2025",
+    "page": 4,
+    "_check": "page"
+   },
+   "period_end_month": 10,
+   "sample_size": {
+    "value": 220,
+    "quote": "220 clinicians (56% physicians) who worked in 36 clinics were included",
+    "page": 5,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "The study protocol was approved by the Institutional Review Board of the Washington University School of Medicine",
+    "page": 4,
+    "_check": "page"
+   },
+   "incentivized": {
+    "value": "not_stated",
+    "quote": "Normal workflow without access to the AI scribe.",
+    "page": 4,
+    "_check": "not_found"
+   },
+   "focus_topic": {
+    "value": [
+     "productivity"
+    ],
+    "quote": "The primary objective of this study is to conduct a longitudinal, quasi-experimental study using patient-encounter-level measures to ascertain the impact of an AI scribe on outcomes related to documentation time",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "reduce clinician time spent on documentation",
+    "page": 3,
+    "_check": "page"
+   },
+   "study_notes": "The study uses an interrupted time series design aligned at day zero of AI access, making it effectively a pre/post design with a single treated group tracked over time.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Clear description of the study design, participants, and timeline."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Primary care encounters",
+    "task_label": {
+     "value": "writing",
+     "quote": "generating the draft of a clinical note from the patient-clinician conversation",
+     "page": 3,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "29",
+     "quote": "Primary care clinicians (attending physicians and/or advanced practice providers)",
+     "page": 4,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "generating the draft of a clinical note from the patient-clinician conversation",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "co_present",
+     "quote": "Patient encounters were excluded if they contained indicators for ... telemedicine encounters",
+     "page": 4,
+     "_check": "fragments"
+    },
+    "knowledge_education": {
+     "value": "The task requires medical knowledge to conduct patient encounters and document clinical notes appropriately.",
+     "quote": "Primary care clinicians (attending physicians and/or advanced practice providers)",
+     "page": 4,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "The goal is to complete clinical documentation for patient encounters, synthesizing the medical conversation.",
+     "quote": "generating the draft of a clinical note from the patient-clinician conversation",
+     "page": 3,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Note writing is done after or during the patient encounter; errors can be corrected by the clinician before final signature.",
+     "quote": "with the clinician playing the role of an editor",
+     "page": 3,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Clinicians need access to the EHR system and patient history.",
+     "quote": "integrated within the Epic EHR",
+     "page": 4,
+     "_check": "page"
+    },
+    "task_notes": "Clinical documentation for primary care encounters, face-to-face only.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task and sample are unambiguously stated."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Routine primary care documentation task with standard parameters."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "outcome_note_time",
+      "outcome_name": "Note writing time",
+      "how_measured": "estimate of the active actions performed on the note including keystrokes, mouse clicks, and mouse movements",
+      "outcome_unit": "Mins",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "outcome_pajama_time",
+      "outcome_name": "Pajama time",
+      "how_measured": "time spent on note writing from 530PM to 7AM",
+      "outcome_unit": "Mins",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "outcome_tosh",
+      "outcome_name": "Time Outside of Scheduled Hours",
+      "how_measured": "note writing time outside of scheduled clinic hours, but during a normal workday, 730AM to 5PM",
+      "outcome_unit": "Mins",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "outcome_note_length",
+      "outcome_name": "Note length",
+      "how_measured": "number of characters associated with the finalized note",
+      "outcome_unit": "Characters",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "outcome_note_closed",
+      "outcome_name": "Note closed <24h",
+      "how_measured": "indicator if note was signed within the first 24h after the scheduled encounter",
+      "outcome_unit": "share",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "completion_share",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "outcome_wrvu",
+      "outcome_name": "Total work Relative Value Units",
+      "how_measured": "total work RVUs associated with an encounter as reported in the final billing data",
+      "outcome_unit": "wRVU",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Pre-period",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "220 clinicians (56% physicians) who worked in 36 clinics",
+       "quote": "220 clinicians (56% physicians) who worked in 36 clinics were included",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "Primary care clinicians (attending physicians and/or advanced practice providers)",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "Primary care clinicians (attending physicians and/or advanced practice providers)",
+       "page": 4,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "across outpatient clinics at a large midwestern healthcare system",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "a large midwestern healthcare system",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 138252,
+       "quote": "Pre (N=138252)",
+       "page": 12,
+       "_check": "table_cells"
+      },
+      "arm_description": {
+       "value": "Normal workflow without access to the AI scribe.",
+       "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": "This is the pre-period for all clinicians.",
+      "ai_model": {
+       "value": null,
+       "quote": "24 weeks pre-implementation",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "24 weeks pre-implementation",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "24 weeks pre-implementation",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "24 weeks pre-implementation",
+       "page": 4,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Well-described baseline period."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Post-period (AI Scribe)",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs)) were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "220 clinicians (56% physicians) who worked in 36 clinics",
+       "quote": "220 clinicians (56% physicians) who worked in 36 clinics were included",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "Primary care clinicians (attending physicians and/or advanced practice providers)",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "Primary care clinicians (attending physicians and/or advanced practice providers)",
+       "page": 4,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "across outpatient clinics at a large midwestern healthcare system",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "a large midwestern healthcare system",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 176593,
+       "quote": "Post (N=176593)",
+       "page": 12,
+       "_check": "table_cells"
+      },
+      "arm_description": {
+       "value": "Access to an ambient AI scribe (Abridge) integrated within the Epic EHR.",
+       "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs)) were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": "Clinicians had varying usage rates, but all were analyzed under an intent-to-treat framework from the day they were first provisioned access.",
+      "ai_model": {
+       "value": "ambient AI scribe (Abridge) integrated within the Epic EHR",
+       "quote": "provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic",
+       "page": 4,
+       "model_quote": "provisioned access to an ambient AI scribe (Abridge) integrated within the Epic EHR",
+       "_check": "snapped"
+      },
+      "ai_role": {
+       "value": "human_review",
+       "quote": "generating the draft of a clinical note from the patient-clinician conversation... with the clinician playing the role of an editor.",
+       "page": 3,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "generating the draft of a clinical note from the patient-clinician conversation... with the clinician playing the role of an editor.",
+       "page": 3,
+       "_check": "fragments"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic",
+       "page": 4,
+       "model_quote": "provisioned access to an ambient AI scribe (Abridge) integrated within the Epic EHR",
+       "_check": "snapped"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "The AI intervention is thoroughly described."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Note writing time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col Pre, Post, row Note writing time (Mins)",
+      "outcome": "outcome_note_time",
+      "estimate": "est_time_overall",
+      "estimand_id": "e_time_overall",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 1"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 138252,
+      "n_obs": null,
+      "mean": 4.39,
+      "sd": 3.78,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "reference arm",
+      "stats_quote": "Note writing time (Mins) | 4.39 (3.78) | 3.83 (3.45) | Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time [4.39 mins (SD=3.78) vs. 3.83 mins (SD=3.45)]... were marginally lower, compared to the pre-period.",
+      "stats_page": 12,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_time_overall",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Note writing time (Mins) | 4.39 (3.78) | 3.83 (3.45)",
+        12
+       ],
+       [
+        "Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time [4.39 mins (SD=3.78) vs. 3.83 mins (SD=3.45)]... were marginally lower, compared to the pre-period.",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Note writing time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col Pre, Post, row Note writing time (Mins)",
+      "outcome": "outcome_note_time",
+      "estimate": "est_time_overall",
+      "estimand_id": "e_time_overall",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 176593,
+      "n_obs": null,
+      "mean": 3.83,
+      "sd": 3.45,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Unadjusted sample means",
+      "stats_quote": "Note writing time (Mins) | 4.39 (3.78) | 3.83 (3.45) | Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time [4.39 mins (SD=3.78) vs. 3.83 mins (SD=3.45)]... were marginally lower, compared to the pre-period.",
+      "stats_page": 12,
+      "effect_quote": "Note writing time (Mins) | 4.39 (3.78) | 3.83 (3.45) | Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time [4.39 mins (SD=3.78) vs. 3.83 mins (SD=3.45)]... were marginally lower, compared to the pre-period.",
+      "effect_page": 12,
+      "estimate_id": "est_time_overall",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Note writing time (Mins) | 4.39 (3.78) | 3.83 (3.45)",
+        12
+       ],
+       [
+        "Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time [4.39 mins (SD=3.78) vs. 3.83 mins (SD=3.45)]... were marginally lower, compared to the pre-period.",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Note writing time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 0, row Note writing time (mins)",
+      "outcome": "outcome_note_time",
+      "estimate": "est_time_0_irr",
+      "estimand_id": "e_time_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_time_0_irr",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Note writing time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 0, row Note writing time (mins)",
+      "outcome": "outcome_note_time",
+      "estimate": "est_time_0_irr",
+      "estimand_id": "e_time_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.93",
+      "effect_value": 0.93,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": 0.88,
+      "ci_high": 0.98,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model — The incidence rate ratio is the primary causal estimand derived from the Bayesian interrupted time series model emphasized in the text.",
+      "stats_quote": "Note writing time (mins) | 0.93, (0.88, 0.98)* | At day zero, compared to the pre-period, there was evidence of an immediate 7% decrease on average in note writing time (IRR 0.93, 95%CI [0.89, 0.96])...",
+      "stats_page": 6,
+      "effect_quote": "Note writing time (mins) | 0.93, (0.88, 0.98)* | At day zero, compared to the pre-period, there was evidence of an immediate 7% decrease on average in note writing time (IRR 0.93, 95%CI [0.89, 0.96])...",
+      "effect_page": 13,
+      "estimate_id": "est_time_0_irr",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Note writing time (mins) | 0.93, (0.88, 0.98)*",
+        13
+       ],
+       [
+        "At day zero, compared to the pre-period, there was evidence of an immediate 7% decrease on average in note writing time (IRR 0.93, 95%CI [0.89, 0.96])...",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note writing time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Predicted Change at Day 0, row Note writing time (mins)",
+      "outcome": "outcome_note_time",
+      "estimate": "est_time_0_pred",
+      "estimand_id": "e_time_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "34.52",
+      "effect_value": 34.52,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "minutes",
+      "se": null,
+      "ci_low": 10.64,
+      "ci_high": 59.28,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, prediction at encounter level",
+      "stats_quote": "34.52, (10.64, 59.28) | This translated to approximately 34.5 minutes of note writing time savings per week at day 0 (34.52, 95%CI [10.64, 59.28])",
+      "stats_page": 6,
+      "effect_quote": "34.52, (10.64, 59.28) | This translated to approximately 34.5 minutes of note writing time savings per week at day 0 (34.52, 95%CI [10.64, 59.28])",
+      "effect_page": 6,
+      "estimate_id": "est_time_0_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "34.52, (10.64, 59.28)",
+        13
+       ],
+       [
+        "This translated to approximately 34.5 minutes of note writing time savings per week at day 0 (34.52, 95%CI [10.64, 59.28])",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note writing time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 150, row Note writing time (mins)",
+      "outcome": "outcome_note_time",
+      "estimate": "est_time_150_irr",
+      "estimand_id": "e_time_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_time_150_irr",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Note writing time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 150, row Note writing time (mins)",
+      "outcome": "outcome_note_time",
+      "estimate": "est_time_150_irr",
+      "estimand_id": "e_time_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.85",
+      "effect_value": 0.85,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": 0.82,
+      "ci_high": 0.87,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model — The incidence rate ratio is the primary causal effect estimate derived from the model for the end of the follow-up period.",
+      "stats_quote": "0.85, (0.82, 0.87)* | ...which continued decrease to 15% below expected time varying trends prior to the AI scribe introduction (IRR 0.85, 95%CI [0.83, 0.87]) by day 150.",
+      "stats_page": 13,
+      "effect_quote": "0.85, (0.82, 0.87)* | ...which continued decrease to 15% below expected time varying trends prior to the AI scribe introduction (IRR 0.85, 95%CI [0.83, 0.87]) by day 150.",
+      "effect_page": 13,
+      "estimate_id": "est_time_150_irr",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.85, (0.82, 0.87)*",
+        13
+       ],
+       [
+        "...which continued decrease to 15% below expected time varying trends prior to the AI scribe introduction (IRR 0.85, 95%CI [0.83, 0.87]) by day 150.",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note writing time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Predicted Change at Day 150, row Note writing time (mins)",
+      "outcome": "outcome_note_time",
+      "estimate": "est_time_150_pred",
+      "estimand_id": "e_time_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "68.08",
+      "effect_value": 68.08,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "minutes",
+      "se": null,
+      "ci_low": 50.08,
+      "ci_high": 87.6,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, prediction at encounter level",
+      "stats_quote": "68.08, (50.08, 87.6) | and approximately 68 minutes of note writing time savings per week at day 150 (68.08, 95%CI [50.08, 87.6]).",
+      "stats_page": 6,
+      "effect_quote": "68.08, (50.08, 87.6) | and approximately 68 minutes of note writing time savings per week at day 150 (68.08, 95%CI [50.08, 87.6]).",
+      "effect_page": 6,
+      "estimate_id": "est_time_150_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "68.08, (50.08, 87.6)",
+        13
+       ],
+       [
+        "and approximately 68 minutes of note writing time savings per week at day 150 (68.08, 95%CI [50.08, 87.6]).",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Pajama time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col Pre, Post, row Pajama time (Mins)",
+      "outcome": "outcome_pajama_time",
+      "estimate": "est_pajama_overall",
+      "estimand_id": "e_pajama_overall",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 1"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 138252,
+      "n_obs": null,
+      "mean": 1.71,
+      "sd": 6.31,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "reference arm",
+      "stats_quote": "Pajama time (Mins) | 1.71 (6.31) | 1.62 (6.23) | and pajama time [1.71 mins (SD=6.31) vs. 1.62 mins (SD=6.23)] were marginally lower",
+      "stats_page": 12,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_pajama_overall",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Pajama time (Mins) | 1.71 (6.31) | 1.62 (6.23)",
+        12
+       ],
+       [
+        "and pajama time [1.71 mins (SD=6.31) vs. 1.62 mins (SD=6.23)] were marginally lower",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Pajama time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col Pre, Post, row Pajama time (Mins)",
+      "outcome": "outcome_pajama_time",
+      "estimate": "est_pajama_overall",
+      "estimand_id": "e_pajama_overall",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 176593,
+      "n_obs": null,
+      "mean": 1.62,
+      "sd": 6.23,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Unadjusted sample means",
+      "stats_quote": "Pajama time (Mins) | 1.71 (6.31) | 1.62 (6.23) | and pajama time [1.71 mins (SD=6.31) vs. 1.62 mins (SD=6.23)] were marginally lower",
+      "stats_page": 12,
+      "effect_quote": "Pajama time (Mins) | 1.71 (6.31) | 1.62 (6.23) | and pajama time [1.71 mins (SD=6.31) vs. 1.62 mins (SD=6.23)] were marginally lower",
+      "effect_page": 12,
+      "estimate_id": "est_pajama_overall",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Pajama time (Mins) | 1.71 (6.31) | 1.62 (6.23)",
+        12
+       ],
+       [
+        "and pajama time [1.71 mins (SD=6.31) vs. 1.62 mins (SD=6.23)] were marginally lower",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Pajama time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 0, row Pajama time (mins)",
+      "outcome": "outcome_pajama_time",
+      "estimate": "est_pajama_0_irr",
+      "estimand_id": "e_pajama_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_pajama_0_irr",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Pajama time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 0, row Pajama time (mins)",
+      "outcome": "outcome_pajama_time",
+      "estimate": "est_pajama_0_irr",
+      "estimand_id": "e_pajama_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.96",
+      "effect_value": 0.96,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": 0.81,
+      "ci_high": 1.14,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model — IRR is the main causal effect estimate.",
+      "stats_quote": "0.96, (0.81, 1.14) | Compared to the pre-period, there was no evidence of a change in pajama time at day zero (0.96, 95%CI [0.81, 1.14])",
+      "stats_page": 6,
+      "effect_quote": "0.96, (0.81, 1.14) | Compared to the pre-period, there was no evidence of a change in pajama time at day zero (0.96, 95%CI [0.81, 1.14])",
+      "effect_page": 6,
+      "estimate_id": "est_pajama_0_irr",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.96, (0.81, 1.14)",
+        13
+       ],
+       [
+        "Compared to the pre-period, there was no evidence of a change in pajama time at day zero (0.96, 95%CI [0.81, 1.14])",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Pajama time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Predicted Change at Day 0, row Pajama time (mins)",
+      "outcome": "outcome_pajama_time",
+      "estimate": "est_pajama_0_pred",
+      "estimand_id": "e_pajama_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "5.04",
+      "effect_value": 5.04,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "minutes",
+      "se": null,
+      "ci_low": -24.71,
+      "ci_high": 40.33,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, prediction at encounter level",
+      "stats_quote": "5.04, (-24.71, 40.33)",
+      "stats_page": 13,
+      "effect_quote": "5.04, (-24.71, 40.33)",
+      "effect_page": 13,
+      "estimate_id": "est_pajama_0_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "5.04, (-24.71, 40.33)",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Pajama time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 150, row Pajama time (mins)",
+      "outcome": "outcome_pajama_time",
+      "estimate": "est_pajama_150_irr",
+      "estimand_id": "e_pajama_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_pajama_150_irr",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Pajama time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 150, row Pajama time (mins)",
+      "outcome": "outcome_pajama_time",
+      "estimate": "est_pajama_150_irr",
+      "estimand_id": "e_pajama_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.82",
+      "effect_value": 0.82,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": 0.73,
+      "ci_high": 0.91,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model — IRR is the main causal effect estimate for long-term pajama time.",
+      "stats_quote": "0.82, (0.73, 0.91)* | however, at day 150 we found evidence of a 18% decrease in pajama time (0.82, 95%CI [0.73, 0.91]).",
+      "stats_page": 6,
+      "effect_quote": "0.82, (0.73, 0.91)* | however, at day 150 we found evidence of a 18% decrease in pajama time (0.82, 95%CI [0.73, 0.91]).",
+      "effect_page": 6,
+      "estimate_id": "est_pajama_150_irr",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.82, (0.73, 0.91)*",
+        13
+       ],
+       [
+        "however, at day 150 we found evidence of a 18% decrease in pajama time (0.82, 95%CI [0.73, 0.91]).",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Pajama time",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Predicted Change at Day 150, row Pajama time (mins)",
+      "outcome": "outcome_pajama_time",
+      "estimate": "est_pajama_150_pred",
+      "estimand_id": "e_pajama_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "34.45",
+      "effect_value": 34.45,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "minutes",
+      "se": null,
+      "ci_low": 6.01,
+      "ci_high": 65.21,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, prediction at encounter level",
+      "stats_quote": "34.45, (6.01, 65.21) | This translated to approximately 34.4 minutes of pajama time savings per week at day 150 (34.45, 95%CI [6.01, 65.21]).",
+      "stats_page": 6,
+      "effect_quote": "34.45, (6.01, 65.21) | This translated to approximately 34.4 minutes of pajama time savings per week at day 150 (34.45, 95%CI [6.01, 65.21]).",
+      "effect_page": 6,
+      "estimate_id": "est_pajama_150_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "34.45, (6.01, 65.21)",
+        13
+       ],
+       [
+        "This translated to approximately 34.4 minutes of pajama time savings per week at day 150 (34.45, 95%CI [6.01, 65.21]).",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Time Outside of Scheduled Hours",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col Pre, Post, row Time Outside of Scheduled Hours (Mins)",
+      "outcome": "outcome_tosh",
+      "estimate": "est_tosh_overall",
+      "estimand_id": "e_tosh_overall",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 1"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 138252,
+      "n_obs": null,
+      "mean": 1.23,
+      "sd": 5.54,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "reference arm",
+      "stats_quote": "Time Outside of Scheduled Hours (Mins) | 1.23 (5.54) | 1.19 (5.79) | average TOSH [1.23 mins (SD=5.54) vs. 1.19 mins (SD=5.79)]",
+      "stats_page": 12,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_tosh_overall",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Time Outside of Scheduled Hours (Mins) | 1.23 (5.54) | 1.19 (5.79)",
+        12
+       ],
+       [
+        "average TOSH [1.23 mins (SD=5.54) vs. 1.19 mins (SD=5.79)]",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Time Outside of Scheduled Hours",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col Pre, Post, row Time Outside of Scheduled Hours (Mins)",
+      "outcome": "outcome_tosh",
+      "estimate": "est_tosh_overall",
+      "estimand_id": "e_tosh_overall",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 176593,
+      "n_obs": null,
+      "mean": 1.19,
+      "sd": 5.79,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Unadjusted sample means",
+      "stats_quote": "Time Outside of Scheduled Hours (Mins) | 1.23 (5.54) | 1.19 (5.79) | average TOSH [1.23 mins (SD=5.54) vs. 1.19 mins (SD=5.79)]",
+      "stats_page": 12,
+      "effect_quote": "Time Outside of Scheduled Hours (Mins) | 1.23 (5.54) | 1.19 (5.79) | average TOSH [1.23 mins (SD=5.54) vs. 1.19 mins (SD=5.79)]",
+      "effect_page": 12,
+      "estimate_id": "est_tosh_overall",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Time Outside of Scheduled Hours (Mins) | 1.23 (5.54) | 1.19 (5.79)",
+        12
+       ],
+       [
+        "average TOSH [1.23 mins (SD=5.54) vs. 1.19 mins (SD=5.79)]",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Time Outside of Scheduled Hours",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 0, row Time Outside of Scheduled Hours (mins)",
+      "outcome": "outcome_tosh",
+      "estimate": "est_tosh_0_irr",
+      "estimand_id": "e_tosh_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_tosh_0_irr",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Time Outside of Scheduled Hours",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 0, row Time Outside of Scheduled Hours (mins)",
+      "outcome": "outcome_tosh",
+      "estimate": "est_tosh_0_irr",
+      "estimand_id": "e_tosh_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.89",
+      "effect_value": 0.89,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": 0.73,
+      "ci_high": 1.05,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model — IRR is the main causal effect estimate.",
+      "stats_quote": "0.89, (0.73, 1.05) | There was no evidence of a change in TOSH at day zero (0.89, 95%CI [0.73, 1.05])",
+      "stats_page": 6,
+      "effect_quote": "0.89, (0.73, 1.05) | There was no evidence of a change in TOSH at day zero (0.89, 95%CI [0.73, 1.05])",
+      "effect_page": 6,
+      "estimate_id": "est_tosh_0_irr",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.89, (0.73, 1.05)",
+        13
+       ],
+       [
+        "There was no evidence of a change in TOSH at day zero (0.89, 95%CI [0.73, 1.05])",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Time Outside of Scheduled Hours",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Predicted Change at Day 0, row Time Outside of Scheduled Hours (mins)",
+      "outcome": "outcome_tosh",
+      "estimate": "est_tosh_0_pred",
+      "estimand_id": "e_tosh_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "12.65",
+      "effect_value": 12.65,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "minutes",
+      "se": null,
+      "ci_low": -15.11,
+      "ci_high": 43.47,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, prediction at encounter level",
+      "stats_quote": "12.65, (-15.11, 43.47)",
+      "stats_page": 13,
+      "effect_quote": "12.65, (-15.11, 43.47)",
+      "effect_page": 13,
+      "estimate_id": "est_tosh_0_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "12.65, (-15.11, 43.47)",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Time Outside of Scheduled Hours",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 150, row Time Outside of Scheduled Hours (mins)",
+      "outcome": "outcome_tosh",
+      "estimate": "est_tosh_150_irr",
+      "estimand_id": "e_tosh_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_tosh_150_irr",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Time Outside of Scheduled Hours",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 150, row Time Outside of Scheduled Hours (mins)",
+      "outcome": "outcome_tosh",
+      "estimate": "est_tosh_150_irr",
+      "estimand_id": "e_tosh_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.87",
+      "effect_value": 0.87,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": 0.77,
+      "ci_high": 0.99,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model — IRR is the main causal effect estimate.",
+      "stats_quote": "0.87, (0.77, 0.99)* | however, at day 150 we found evidence of a 13% decrease in TOSH (0.87, 95%CI [0.77, 0.99]), compared to the pre-period.",
+      "stats_page": 6,
+      "effect_quote": "0.87, (0.77, 0.99)* | however, at day 150 we found evidence of a 13% decrease in TOSH (0.87, 95%CI [0.77, 0.99]), compared to the pre-period.",
+      "effect_page": 6,
+      "estimate_id": "est_tosh_150_irr",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.87, (0.77, 0.99)*",
+        13
+       ],
+       [
+        "however, at day 150 we found evidence of a 13% decrease in TOSH (0.87, 95%CI [0.77, 0.99]), compared to the pre-period.",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Time Outside of Scheduled Hours",
+      "measure_unit": "Mins",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Predicted Change at Day 150, row Time Outside of Scheduled Hours (mins)",
+      "outcome": "outcome_tosh",
+      "estimate": "est_tosh_150_pred",
+      "estimand_id": "e_tosh_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "15.62",
+      "effect_value": 15.62,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "minutes",
+      "se": null,
+      "ci_low": -6.49,
+      "ci_high": 39.11,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, prediction at encounter level",
+      "stats_quote": "15.62, (-6.49, 39.11) | This translated to approximately 15.6 minutes of TOSH savings per week at day 150 (15.62, 95%CI [-6.49, 39.11]).",
+      "stats_page": 6,
+      "effect_quote": "15.62, (-6.49, 39.11) | This translated to approximately 15.6 minutes of TOSH savings per week at day 150 (15.62, 95%CI [-6.49, 39.11]).",
+      "effect_page": 6,
+      "estimate_id": "est_tosh_150_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "15.62, (-6.49, 39.11)",
+        13
+       ],
+       [
+        "This translated to approximately 15.6 minutes of TOSH savings per week at day 150 (15.62, 95%CI [-6.49, 39.11]).",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note length",
+      "measure_unit": "Characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col Pre, Post, row Note length (Characters)",
+      "outcome": "outcome_note_length",
+      "estimate": "est_len_overall",
+      "estimand_id": "e_len_overall",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 1"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 138252,
+      "n_obs": null,
+      "mean": 8900,
+      "sd": 8050,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "reference arm",
+      "stats_quote": "Note length (Characters) | 8900 (8050) | 9140 (7480) | average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)]... were higher",
+      "stats_page": 12,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_len_overall",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Note length (Characters) | 8900 (8050) | 9140 (7480)",
+        12
+       ],
+       [
+        "average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)]... were higher",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note length",
+      "measure_unit": "Characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col Pre, Post, row Note length (Characters)",
+      "outcome": "outcome_note_length",
+      "estimate": "est_len_overall",
+      "estimand_id": "e_len_overall",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 176593,
+      "n_obs": null,
+      "mean": 9140,
+      "sd": 7480,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Unadjusted sample means",
+      "stats_quote": "Note length (Characters) | 8900 (8050) | 9140 (7480) | average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)]... were higher",
+      "stats_page": 12,
+      "effect_quote": "Note length (Characters) | 8900 (8050) | 9140 (7480) | average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)]... were higher",
+      "effect_page": 12,
+      "estimate_id": "est_len_overall",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Note length (Characters) | 8900 (8050) | 9140 (7480)",
+        12
+       ],
+       [
+        "average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)]... were higher",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note length",
+      "measure_unit": "Characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 0, row Note length (1000 Characters)",
+      "outcome": "outcome_note_length",
+      "estimate": "est_len_0_irr",
+      "estimand_id": "e_len_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_len_0_irr",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Note length",
+      "measure_unit": "Characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 0, row Note length (1000 Characters)",
+      "outcome": "outcome_note_length",
+      "estimate": "est_len_0_irr",
+      "estimand_id": "e_len_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "1.05",
+      "effect_value": 1.05,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": 1.0,
+      "ci_high": 1.1,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model — IRR is the main causal effect estimate.",
+      "stats_quote": "1.05, (1.0, 1.1)* | There was evidence of increase in note length by 5% (1.05, 95%CI [1.00, 1.10]) at day zero",
+      "stats_page": 6,
+      "effect_quote": "1.05, (1.0, 1.1)* | There was evidence of increase in note length by 5% (1.05, 95%CI [1.00, 1.10]) at day zero",
+      "effect_page": 6,
+      "estimate_id": "est_len_0_irr",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "1.05, (1.0, 1.1)*",
+        13
+       ],
+       [
+        "There was evidence of increase in note length by 5% (1.05, 95%CI [1.00, 1.10]) at day zero",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note length",
+      "measure_unit": "Characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Predicted Change at Day 0, row Note length (1000 Characters)",
+      "outcome": "outcome_note_length",
+      "estimate": "est_len_0_pred",
+      "estimand_id": "e_len_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.08",
+      "effect_value": 0.08,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": -4.16,
+      "ci_high": 4.51,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, prediction at encounter level",
+      "stats_quote": "0.08, (-4.16, 4.51) | this translated to a predicted 80 character increase per week at day zero (0.08, 95%CI [-4.16, 4.51]) (per 1000 characters).",
+      "stats_page": 6,
+      "effect_quote": "0.08, (-4.16, 4.51) | this translated to a predicted 80 character increase per week at day zero (0.08, 95%CI [-4.16, 4.51]) (per 1000 characters).",
+      "effect_page": 6,
+      "estimate_id": "est_len_0_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "0.08, (-4.16, 4.51)",
+        13
+       ],
+       [
+        "this translated to a predicted 80 character increase per week at day zero (0.08, 95%CI [-4.16, 4.51]) (per 1000 characters).",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note length",
+      "measure_unit": "Characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 150, row Note length (1000 Characters)",
+      "outcome": "outcome_note_length",
+      "estimate": "est_len_150_irr",
+      "estimand_id": "e_len_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_len_150_irr",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Note length",
+      "measure_unit": "Characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 150, row Note length (1000 Characters)",
+      "outcome": "outcome_note_length",
+      "estimate": "est_len_150_irr",
+      "estimand_id": "e_len_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "1.02",
+      "effect_value": 1.02,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": 0.99,
+      "ci_high": 1.05,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model — IRR is the main causal effect estimate.",
+      "stats_quote": "1.02, (0.99, 1.05) | with no evidence of note length differences compared to the pre-period by day 150 (1.02, 95%CI [0.99, 1.05]).",
+      "stats_page": 6,
+      "effect_quote": "1.02, (0.99, 1.05) | with no evidence of note length differences compared to the pre-period by day 150 (1.02, 95%CI [0.99, 1.05]).",
+      "effect_page": 6,
+      "estimate_id": "est_len_150_irr",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "1.02, (0.99, 1.05)",
+        13
+       ],
+       [
+        "with no evidence of note length differences compared to the pre-period by day 150 (1.02, 95%CI [0.99, 1.05]).",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note length",
+      "measure_unit": "Characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Predicted Change at Day 150, row Note length (1000 Characters)",
+      "outcome": "outcome_note_length",
+      "estimate": "est_len_150_pred",
+      "estimand_id": "e_len_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.05",
+      "effect_value": -0.05,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": -4.36,
+      "ci_high": 4.19,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, prediction at encounter level",
+      "stats_quote": "-0.05, (-4.36, 4.19)",
+      "stats_page": 13,
+      "effect_quote": "-0.05, (-4.36, 4.19)",
+      "effect_page": 13,
+      "estimate_id": "est_len_150_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "-0.05, (-4.36, 4.19)",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Note closed <24h",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col Pre, Post, row Note closed <24h",
+      "outcome": "outcome_note_closed",
+      "estimate": "est_closed_overall",
+      "estimand_id": "e_closed_overall",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 1"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 138252,
+      "n_obs": null,
+      "mean": 84.2,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "reference arm",
+      "stats_quote": "Note closed <24h | 116423 (84.2%) | 148911 (84.3%) | percentage of notes closed within the first 24 hours [84.2% vs. 84.3%]... were higher",
+      "stats_page": 12,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_closed_overall",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Note closed <24h | 116423 (84.2%) | 148911 (84.3%)",
+        12
+       ],
+       [
+        "percentage of notes closed within the first 24 hours [84.2% vs. 84.3%]... were higher",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note closed <24h",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col Pre, Post, row Note closed <24h",
+      "outcome": "outcome_note_closed",
+      "estimate": "est_closed_overall",
+      "estimand_id": "e_closed_overall",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 176593,
+      "n_obs": null,
+      "mean": 84.3,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Unadjusted sample shares",
+      "stats_quote": "Note closed <24h | 116423 (84.2%) | 148911 (84.3%) | percentage of notes closed within the first 24 hours [84.2% vs. 84.3%]... were higher",
+      "stats_page": 12,
+      "effect_quote": "Note closed <24h | 116423 (84.2%) | 148911 (84.3%) | percentage of notes closed within the first 24 hours [84.2% vs. 84.3%]... were higher",
+      "effect_page": 12,
+      "estimate_id": "est_closed_overall",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Note closed <24h | 116423 (84.2%) | 148911 (84.3%)",
+        12
+       ],
+       [
+        "percentage of notes closed within the first 24 hours [84.2% vs. 84.3%]... were higher",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note closed <24h",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 0, row Note closed <24h",
+      "outcome": "outcome_note_closed",
+      "estimate": "est_closed_0_irr",
+      "estimand_id": "e_closed_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_closed_0_irr",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Note closed <24h",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 0, row Note closed <24h",
+      "outcome": "outcome_note_closed",
+      "estimate": "est_closed_0_irr",
+      "estimand_id": "e_closed_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "1.31",
+      "effect_value": 1.31,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": 1.13,
+      "ci_high": 1.53,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model — IRR is the main causal effect estimate.",
+      "stats_quote": "1.31, (1.53, 1.13)* | Similarly, at day zero, note closures within 24h were 31% higher (1.31, 95%CI [1.13, 1.53]).",
+      "stats_page": 6,
+      "effect_quote": "1.31, (1.53, 1.13)* | Similarly, at day zero, note closures within 24h were 31% higher (1.31, 95%CI [1.13, 1.53]).",
+      "effect_page": 6,
+      "estimate_id": "est_closed_0_irr",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "1.31, (1.53, 1.13)*",
+        13
+       ],
+       [
+        "Similarly, at day zero, note closures within 24h were 31% higher (1.31, 95%CI [1.13, 1.53]).",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note closed <24h",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Predicted Change at Day 0, row Note closed <24h",
+      "outcome": "outcome_note_closed",
+      "estimate": "est_closed_0_pred",
+      "estimand_id": "e_closed_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-2.86",
+      "effect_value": -2.86,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "note closures",
+      "se": null,
+      "ci_low": -12.14,
+      "ci_high": 5.0,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, prediction at encounter level",
+      "stats_quote": "-2.86, (-12.14, 5) | This was equivalent to approximately 2.8 additional note closures per week at day zero (-2.86, 95%CI [-12.14, 5.0]).",
+      "stats_page": 6,
+      "effect_quote": "-2.86, (-12.14, 5) | This was equivalent to approximately 2.8 additional note closures per week at day zero (-2.86, 95%CI [-12.14, 5.0]).",
+      "effect_page": 6,
+      "estimate_id": "est_closed_0_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "-2.86, (-12.14, 5)",
+        13
+       ],
+       [
+        "This was equivalent to approximately 2.8 additional note closures per week at day zero (-2.86, 95%CI [-12.14, 5.0]).",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note closed <24h",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 150, row Note closed <24h",
+      "outcome": "outcome_note_closed",
+      "estimate": "est_closed_150_irr",
+      "estimand_id": "e_closed_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_closed_150_irr",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Note closed <24h",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 150, row Note closed <24h",
+      "outcome": "outcome_note_closed",
+      "estimate": "est_closed_150_irr",
+      "estimand_id": "e_closed_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.93",
+      "effect_value": 0.93,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": 0.84,
+      "ci_high": 1.02,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model — IRR is the main causal effect estimate.",
+      "stats_quote": "0.93, (1.02, 0.84) | By day 150, there was no evidence of differences in note closures within 24h compared to the pre-period (0.93, 95%CI [0.84, 1.02]).",
+      "stats_page": 6,
+      "effect_quote": "0.93, (1.02, 0.84) | By day 150, there was no evidence of differences in note closures within 24h compared to the pre-period (0.93, 95%CI [0.84, 1.02]).",
+      "effect_page": 6,
+      "estimate_id": "est_closed_150_irr",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.93, (1.02, 0.84)",
+        13
+       ],
+       [
+        "By day 150, there was no evidence of differences in note closures within 24h compared to the pre-period (0.93, 95%CI [0.84, 1.02]).",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Note closed <24h",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Predicted Change at Day 150, row Note closed <24h",
+      "outcome": "outcome_note_closed",
+      "estimate": "est_closed_150_pred",
+      "estimand_id": "e_closed_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "1.43",
+      "effect_value": 1.43,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "note closures",
+      "se": null,
+      "ci_low": -8.57,
+      "ci_high": 10.73,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, prediction at encounter level",
+      "stats_quote": "1.43, (-8.57, 10.73)",
+      "stats_page": 13,
+      "effect_quote": "1.43, (-8.57, 10.73)",
+      "effect_page": 13,
+      "estimate_id": "est_closed_150_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "1.43, (-8.57, 10.73)",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Total work Relative Value Units",
+      "measure_unit": "wRVU",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col Pre, Post, row Total work Relative Value Units",
+      "outcome": "outcome_wrvu",
+      "estimate": "est_wrvu_overall",
+      "estimand_id": "e_wrvu_overall",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 1"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 138252,
+      "n_obs": null,
+      "mean": 2.12,
+      "sd": 0.881,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "reference arm",
+      "stats_quote": "Total work Relative Value Units | 2.12 (0.881) | 2.16 (0.856) | and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher",
+      "stats_page": 12,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_wrvu_overall",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Total work Relative Value Units | 2.12 (0.881) | 2.16 (0.856)",
+        12
+       ],
+       [
+        "and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Total work Relative Value Units",
+      "measure_unit": "wRVU",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col Pre, Post, row Total work Relative Value Units",
+      "outcome": "outcome_wrvu",
+      "estimate": "est_wrvu_overall",
+      "estimand_id": "e_wrvu_overall",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 176593,
+      "n_obs": null,
+      "mean": 2.16,
+      "sd": 0.856,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Unadjusted sample means",
+      "stats_quote": "Total work Relative Value Units | 2.12 (0.881) | 2.16 (0.856) | and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher",
+      "stats_page": 12,
+      "effect_quote": "Total work Relative Value Units | 2.12 (0.881) | 2.16 (0.856) | and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher",
+      "effect_page": 12,
+      "estimate_id": "est_wrvu_overall",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Total work Relative Value Units | 2.12 (0.881) | 2.16 (0.856)",
+        12
+       ],
+       [
+        "and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Total work Relative Value Units",
+      "measure_unit": "wRVU",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 0, row Total work Relative Value Units (wRVU)",
+      "outcome": "outcome_wrvu",
+      "estimate": "est_wrvu_0_irr",
+      "estimand_id": "e_wrvu_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_wrvu_0_irr",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Total work Relative Value Units",
+      "measure_unit": "wRVU",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 0, row Total work Relative Value Units (wRVU)",
+      "outcome": "outcome_wrvu",
+      "estimate": "est_wrvu_0_irr",
+      "estimand_id": "e_wrvu_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "1.02",
+      "effect_value": 1.02,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": 1.0,
+      "ci_high": 1.04,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model — IRR is the main causal effect estimate.",
+      "stats_quote": "1.02, (1.0, 1.04)*",
+      "stats_page": 13,
+      "effect_quote": "1.02, (1.0, 1.04)*",
+      "effect_page": 13,
+      "estimate_id": "est_wrvu_0_irr",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "1.02, (1.0, 1.04)*",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Total work Relative Value Units",
+      "measure_unit": "wRVU",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "day 0",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Predicted Change at Day 0, row Total work Relative Value Units (wRVU)",
+      "outcome": "outcome_wrvu",
+      "estimate": "est_wrvu_0_pred",
+      "estimand_id": "e_wrvu_0",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "3.24",
+      "effect_value": 3.24,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "wRVU",
+      "se": null,
+      "ci_low": -46.98,
+      "ci_high": 52.72,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, prediction at encounter level",
+      "stats_quote": "3.24, (-46.98, 52.72)",
+      "stats_page": 13,
+      "effect_quote": "3.24, (-46.98, 52.72)",
+      "effect_page": 13,
+      "estimate_id": "est_wrvu_0_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "3.24, (-46.98, 52.72)",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Total work Relative Value Units",
+      "measure_unit": "wRVU",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 150, row Total work Relative Value Units (wRVU)",
+      "outcome": "outcome_wrvu",
+      "estimate": "est_wrvu_150_irr",
+      "estimand_id": "e_wrvu_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_wrvu_150_irr",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Total work Relative Value Units",
+      "measure_unit": "wRVU",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col IRR at Day 150, row Total work Relative Value Units (wRVU)",
+      "outcome": "outcome_wrvu",
+      "estimate": "est_wrvu_150_irr",
+      "estimand_id": "e_wrvu_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "1.02",
+      "effect_value": 1.02,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": 1.01,
+      "ci_high": 1.03,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model — IRR is the main causal effect estimate.",
+      "stats_quote": "1.02, (1.01, 1.03)* | Finally, there was evidence of a 2% increase total wRVU at day 150 (1.02, 95%CI [1.01, 1.03]).",
+      "stats_page": 6,
+      "effect_quote": "1.02, (1.01, 1.03)* | Finally, there was evidence of a 2% increase total wRVU at day 150 (1.02, 95%CI [1.01, 1.03]).",
+      "effect_page": 6,
+      "estimate_id": "est_wrvu_150_irr",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "1.02, (1.01, 1.03)*",
+        13
+       ],
+       [
+        "Finally, there was evidence of a 2% increase total wRVU at day 150 (1.02, 95%CI [1.01, 1.03]).",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Total work Relative Value Units",
+      "measure_unit": "wRVU",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Predicted Change at Day 150, row Total work Relative Value Units (wRVU)",
+      "outcome": "outcome_wrvu",
+      "estimate": "est_wrvu_150_pred",
+      "estimand_id": "e_wrvu_150",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "4.4",
+      "effect_value": 4.4,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "wRVU",
+      "se": null,
+      "ci_low": -44.52,
+      "ci_high": 52.71,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, prediction at encounter level",
+      "stats_quote": "4.4, (-44.52, 52.71) | This was equivalent to an additional 4.4 wRVUs per week (4.4, 95%CI [-44.52, 52.71]).",
+      "stats_page": 6,
+      "effect_quote": "4.4, (-44.52, 52.71) | This was equivalent to an additional 4.4 wRVUs per week (4.4, 95%CI [-44.52, 52.71]).",
+      "effect_page": 6,
+      "estimate_id": "est_wrvu_150_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "4.4, (-44.52, 52.71)",
+        13
+       ],
+       [
+        "This was equivalent to an additional 4.4 wRVUs per week (4.4, 95%CI [-44.52, 52.71]).",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Total work Relative Value Units",
+      "measure_unit": "wRVU",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "physician",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "outcome_wrvu",
+      "estimate": "est_wrvu_phys_pct",
+      "estimand_id": "e_wrvu_phys",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_wrvu_phys_pct",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Total work Relative Value Units",
+      "measure_unit": "wRVU",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "physician",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "outcome_wrvu",
+      "estimate": "est_wrvu_phys_pct",
+      "estimand_id": "e_wrvu_phys",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "3",
+      "effect_value": 3,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Bayesian non-linear interrupted time series model, subgroup analysis for physicians — This percentage increase represents the main effect magnitude in the subgroup of physicians.",
+      "stats_quote": "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150.",
+      "stats_page": 7,
+      "effect_quote": "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150.",
+      "effect_page": 7,
+      "estimate_id": "est_wrvu_phys_pct",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150.",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Total work Relative Value Units",
+      "measure_unit": "wRVU",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "physician",
+      "horizon": "day 150",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "outcome_wrvu",
+      "estimate": "est_wrvu_phys_pred",
+      "estimand_id": "e_wrvu_phys",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "6",
+      "effect_value": 6,
+      "effect_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "effect_units": "wRVU",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Bayesian non-linear interrupted time series model, subgroup analysis for physicians, prediction",
+      "stats_quote": "This translates to a predicted increase of approximately 6 RVUs per physician or a $194 increase per physician increase in reimbursement for the week starting day 150...",
+      "stats_page": 7,
+      "effect_quote": "This translates to a predicted increase of approximately 6 RVUs per physician or a $194 increase per physician increase in reimbursement for the week starting day 150...",
+      "effect_page": 7,
+      "estimate_id": "est_wrvu_phys_pred",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "This translates to a predicted increase of approximately 6 RVUs per physician or a $194 increase per physician increase in reimbursement for the week starting day 150...",
+        7
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "220 clinicians (56% physicians) who worked in 36 clinics were included",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "all clinicians were considered treated as of the day they were first provisioned access",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "All data were captured at the patient-encounter level.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "Data were retrieved from Epic EHR’s User Action Log Lite tables in the Clarity database.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "January 5, 2024",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "October 31, 2025",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "220 clinicians (56% physicians) who worked in 36 clinics were included",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistered",
+   "quote": "The study protocol was approved by the Institutional Review Board of the Washington University School of Medicine",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "Normal workflow without access to the AI scribe.",
+   "page": 4,
+   "check": "not_found"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "The primary objective of this study is to conduct a longitudinal, quasi-experimental study using patient-encounter-level measures to ascertain the impact of an AI scribe on outcomes related to documentation time",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "reduce clinician time spent on documentation",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "generating the draft of a clinical note from the patient-clinician conversation",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "generating the draft of a clinical note from the patient-clinician conversation",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "Patient encounters were excluded if they contained indicators for ... telemedicine encounters",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "generating the draft of a clinical note from the patient-clinician conversation",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "with the clinician playing the role of an editor",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "integrated within the Epic EHR",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "220 clinicians (56% physicians) who worked in 36 clinics were included",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "across outpatient clinics at a large midwestern healthcare system",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "a large midwestern healthcare system",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "Pre (N=138252)",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_model",
+   "quote": "24 weeks pre-implementation",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "24 weeks pre-implementation",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].is_agentic",
+   "quote": "24 weeks pre-implementation",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_measure",
+   "quote": "24 weeks pre-implementation",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs)) were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "220 clinicians (56% physicians) who worked in 36 clinics were included",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "across outpatient clinics at a large midwestern healthcare system",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "a large midwestern healthcare system",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "Post (N=176593)",
+   "page": 12,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs)) were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic",
+   "page": 4,
+   "check": "snapped",
+   "model_quote": "provisioned access to an ambient AI scribe (Abridge) integrated within the Epic EHR"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "generating the draft of a clinical note from the patient-clinician conversation... with the clinician playing the role of an editor.",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "generating the draft of a clinical note from the patient-clinician conversation... with the clinician playing the role of an editor.",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic",
+   "page": 4,
+   "check": "snapped",
+   "model_quote": "provisioned access to an ambient AI scribe (Abridge) integrated within the Epic EHR"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "Note writing time (Mins) | 4.39 (3.78) | 3.83 (3.45) | Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time [4.39 mins (SD=3.78) vs. 3.83 mins (SD=3.45)]... were marginally lower, compared to the pre-period.",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "Note writing time (Mins) | 4.39 (3.78) | 3.83 (3.45) | Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time [4.39 mins (SD=3.78) vs. 3.83 mins (SD=3.45)]... were marginally lower, compared to the pre-period.",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "Note writing time (Mins) | 4.39 (3.78) | 3.83 (3.45) | Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time [4.39 mins (SD=3.78) vs. 3.83 mins (SD=3.45)]... were marginally lower, compared to the pre-period.",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "Note writing time (mins) | 0.93, (0.88, 0.98)* | At day zero, compared to the pre-period, there was evidence of an immediate 7% decrease on average in note writing time (IRR 0.93, 95%CI [0.89, 0.96])...",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "Note writing time (mins) | 0.93, (0.88, 0.98)* | At day zero, compared to the pre-period, there was evidence of an immediate 7% decrease on average in note writing time (IRR 0.93, 95%CI [0.89, 0.96])...",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "34.52, (10.64, 59.28) | This translated to approximately 34.5 minutes of note writing time savings per week at day 0 (34.52, 95%CI [10.64, 59.28])",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[4].effect",
+   "quote": "34.52, (10.64, 59.28) | This translated to approximately 34.5 minutes of note writing time savings per week at day 0 (34.52, 95%CI [10.64, 59.28])",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "0.85, (0.82, 0.87)* | ...which continued decrease to 15% below expected time varying trends prior to the AI scribe introduction (IRR 0.85, 95%CI [0.83, 0.87]) by day 150.",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[6].effect",
+   "quote": "0.85, (0.82, 0.87)* | ...which continued decrease to 15% below expected time varying trends prior to the AI scribe introduction (IRR 0.85, 95%CI [0.83, 0.87]) by day 150.",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "68.08, (50.08, 87.6) | and approximately 68 minutes of note writing time savings per week at day 150 (68.08, 95%CI [50.08, 87.6]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "68.08, (50.08, 87.6) | and approximately 68 minutes of note writing time savings per week at day 150 (68.08, 95%CI [50.08, 87.6]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "Pajama time (Mins) | 1.71 (6.31) | 1.62 (6.23) | and pajama time [1.71 mins (SD=6.31) vs. 1.62 mins (SD=6.23)] were marginally lower",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "Pajama time (Mins) | 1.71 (6.31) | 1.62 (6.23) | and pajama time [1.71 mins (SD=6.31) vs. 1.62 mins (SD=6.23)] were marginally lower",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "Pajama time (Mins) | 1.71 (6.31) | 1.62 (6.23) | and pajama time [1.71 mins (SD=6.31) vs. 1.62 mins (SD=6.23)] were marginally lower",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "0.96, (0.81, 1.14) | Compared to the pre-period, there was no evidence of a change in pajama time at day zero (0.96, 95%CI [0.81, 1.14])",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "0.96, (0.81, 1.14) | Compared to the pre-period, there was no evidence of a change in pajama time at day zero (0.96, 95%CI [0.81, 1.14])",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "5.04, (-24.71, 40.33)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].effect",
+   "quote": "5.04, (-24.71, 40.33)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "0.82, (0.73, 0.91)* | however, at day 150 we found evidence of a 18% decrease in pajama time (0.82, 95%CI [0.73, 0.91]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[14].effect",
+   "quote": "0.82, (0.73, 0.91)* | however, at day 150 we found evidence of a 18% decrease in pajama time (0.82, 95%CI [0.73, 0.91]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "34.45, (6.01, 65.21) | This translated to approximately 34.4 minutes of pajama time savings per week at day 150 (34.45, 95%CI [6.01, 65.21]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[15].effect",
+   "quote": "34.45, (6.01, 65.21) | This translated to approximately 34.4 minutes of pajama time savings per week at day 150 (34.45, 95%CI [6.01, 65.21]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "Time Outside of Scheduled Hours (Mins) | 1.23 (5.54) | 1.19 (5.79) | average TOSH [1.23 mins (SD=5.54) vs. 1.19 mins (SD=5.79)]",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "Time Outside of Scheduled Hours (Mins) | 1.23 (5.54) | 1.19 (5.79) | average TOSH [1.23 mins (SD=5.54) vs. 1.19 mins (SD=5.79)]",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[17].effect",
+   "quote": "Time Outside of Scheduled Hours (Mins) | 1.23 (5.54) | 1.19 (5.79) | average TOSH [1.23 mins (SD=5.54) vs. 1.19 mins (SD=5.79)]",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[18].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].stats",
+   "quote": "0.89, (0.73, 1.05) | There was no evidence of a change in TOSH at day zero (0.89, 95%CI [0.73, 1.05])",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[19].effect",
+   "quote": "0.89, (0.73, 1.05) | There was no evidence of a change in TOSH at day zero (0.89, 95%CI [0.73, 1.05])",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[20].stats",
+   "quote": "12.65, (-15.11, 43.47)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[20].effect",
+   "quote": "12.65, (-15.11, 43.47)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "0.87, (0.77, 0.99)* | however, at day 150 we found evidence of a 13% decrease in TOSH (0.87, 95%CI [0.77, 0.99]), compared to the pre-period.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[22].effect",
+   "quote": "0.87, (0.77, 0.99)* | however, at day 150 we found evidence of a 13% decrease in TOSH (0.87, 95%CI [0.77, 0.99]), compared to the pre-period.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[23].stats",
+   "quote": "15.62, (-6.49, 39.11) | This translated to approximately 15.6 minutes of TOSH savings per week at day 150 (15.62, 95%CI [-6.49, 39.11]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[23].effect",
+   "quote": "15.62, (-6.49, 39.11) | This translated to approximately 15.6 minutes of TOSH savings per week at day 150 (15.62, 95%CI [-6.49, 39.11]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "Note length (Characters) | 8900 (8050) | 9140 (7480) | average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)]... were higher",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "Note length (Characters) | 8900 (8050) | 9140 (7480) | average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)]... were higher",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[25].effect",
+   "quote": "Note length (Characters) | 8900 (8050) | 9140 (7480) | average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)]... were higher",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "1.05, (1.0, 1.1)* | There was evidence of increase in note length by 5% (1.05, 95%CI [1.00, 1.10]) at day zero",
+   "page": 6,
+   "check": "snapped",
+   "model_quote": "1.05, (1.0, 1.1)* | There was evidence of increase in note length by 5% (1.05, 95%CI [1.00, 1.10]) at day zero"
+  },
+  {
+   "path": "tasks[0].results[27].effect",
+   "quote": "1.05, (1.0, 1.1)* | There was evidence of increase in note length by 5% (1.05, 95%CI [1.00, 1.10]) at day zero",
+   "page": 6,
+   "check": "snapped",
+   "model_quote": "1.05, (1.0, 1.1)* | There was evidence of increase in note length by 5% (1.05, 95%CI [1.00, 1.10]) at day zero"
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "0.08, (-4.16, 4.51) | this translated to a predicted 80 character increase per week at day zero (0.08, 95%CI [-4.16, 4.51]) (per 1000 characters).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[28].effect",
+   "quote": "0.08, (-4.16, 4.51) | this translated to a predicted 80 character increase per week at day zero (0.08, 95%CI [-4.16, 4.51]) (per 1000 characters).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "quote": "1.02, (0.99, 1.05) | with no evidence of note length differences compared to the pre-period by day 150 (1.02, 95%CI [0.99, 1.05]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[30].effect",
+   "quote": "1.02, (0.99, 1.05) | with no evidence of note length differences compared to the pre-period by day 150 (1.02, 95%CI [0.99, 1.05]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[31].stats",
+   "quote": "-0.05, (-4.36, 4.19)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].effect",
+   "quote": "-0.05, (-4.36, 4.19)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "quote": "Note closed <24h | 116423 (84.2%) | 148911 (84.3%) | percentage of notes closed within the first 24 hours [84.2% vs. 84.3%]... were higher",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[33].stats",
+   "quote": "Note closed <24h | 116423 (84.2%) | 148911 (84.3%) | percentage of notes closed within the first 24 hours [84.2% vs. 84.3%]... were higher",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[33].effect",
+   "quote": "Note closed <24h | 116423 (84.2%) | 148911 (84.3%) | percentage of notes closed within the first 24 hours [84.2% vs. 84.3%]... were higher",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[35].stats",
+   "quote": "1.31, (1.53, 1.13)* | Similarly, at day zero, note closures within 24h were 31% higher (1.31, 95%CI [1.13, 1.53]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[35].effect",
+   "quote": "1.31, (1.53, 1.13)* | Similarly, at day zero, note closures within 24h were 31% higher (1.31, 95%CI [1.13, 1.53]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "quote": "-2.86, (-12.14, 5) | This was equivalent to approximately 2.8 additional note closures per week at day zero (-2.86, 95%CI [-12.14, 5.0]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[36].effect",
+   "quote": "-2.86, (-12.14, 5) | This was equivalent to approximately 2.8 additional note closures per week at day zero (-2.86, 95%CI [-12.14, 5.0]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[37].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[38].stats",
+   "quote": "0.93, (1.02, 0.84) | By day 150, there was no evidence of differences in note closures within 24h compared to the pre-period (0.93, 95%CI [0.84, 1.02]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[38].effect",
+   "quote": "0.93, (1.02, 0.84) | By day 150, there was no evidence of differences in note closures within 24h compared to the pre-period (0.93, 95%CI [0.84, 1.02]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[39].stats",
+   "quote": "1.43, (-8.57, 10.73)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[39].effect",
+   "quote": "1.43, (-8.57, 10.73)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[40].stats",
+   "quote": "Total work Relative Value Units | 2.12 (0.881) | 2.16 (0.856) | and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[41].stats",
+   "quote": "Total work Relative Value Units | 2.12 (0.881) | 2.16 (0.856) | and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[41].effect",
+   "quote": "Total work Relative Value Units | 2.12 (0.881) | 2.16 (0.856) | and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[42].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[43].stats",
+   "quote": "1.02, (1.0, 1.04)*",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[43].effect",
+   "quote": "1.02, (1.0, 1.04)*",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[44].stats",
+   "quote": "3.24, (-46.98, 52.72)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[44].effect",
+   "quote": "3.24, (-46.98, 52.72)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[45].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[46].stats",
+   "quote": "1.02, (1.01, 1.03)* | Finally, there was evidence of a 2% increase total wRVU at day 150 (1.02, 95%CI [1.01, 1.03]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[46].effect",
+   "quote": "1.02, (1.01, 1.03)* | Finally, there was evidence of a 2% increase total wRVU at day 150 (1.02, 95%CI [1.01, 1.03]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[47].stats",
+   "quote": "4.4, (-44.52, 52.71) | This was equivalent to an additional 4.4 wRVUs per week (4.4, 95%CI [-44.52, 52.71]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[47].effect",
+   "quote": "4.4, (-44.52, 52.71) | This was equivalent to an additional 4.4 wRVUs per week (4.4, 95%CI [-44.52, 52.71]).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[48].stats",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[49].stats",
+   "quote": "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[49].effect",
+   "quote": "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[50].stats",
+   "quote": "This translates to a predicted increase of approximately 6 RVUs per physician or a $194 increase per physician increase in reimbursement for the week starting day 150...",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[50].effect",
+   "quote": "This translates to a predicted increase of approximately 6 RVUs per physician or a $194 increase per physician increase in reimbursement for the week starting day 150...",
+   "page": 7,
+   "check": "page"
+  }
+ ],
+ "issues": [
+  {
+   "path": "study.incentivized",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 4): \"Normal workflow without access to the AI scribe.\""
+  },
+  {
+   "path": "tasks[0].results[0].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 138252 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[1].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 176593 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[8].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 138252 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[9].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 176593 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[16].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 138252 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[17].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 176593 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[24].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 138252 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[25].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 176593 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[32].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 138252 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[33].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 176593 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[40].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 138252 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[41].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 176593 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[4].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[7].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[12].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[15].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[20].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[23].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[24].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[25].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[26].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[27].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[28].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[28].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[29].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[30].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[31].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[31].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[36].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[39].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[40].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[41].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[42].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[43].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[44].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[44].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[45].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[46].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[47].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[47].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[48].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[49].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[50].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[50].effect_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "effect_type is other without a proposed term"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_time_overall]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Pre, Post', 'row': 'Note writing time (Mins)', 'page': 12}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_pajama_overall]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Pre, Post', 'row': 'Pajama time (Mins)', 'page': 12}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_tosh_overall]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Pre, Post', 'row': 'Time Outside of Scheduled Hours (Mins)', 'page': 12}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_len_overall]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Pre, Post', 'row': 'Note length (Characters)', 'page': 12}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_closed_overall]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Pre, Post', 'row': 'Note closed <24h', 'page': 12}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_wrvu_overall]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Pre, Post', 'row': 'Total work Relative Value Units', 'page': 12}"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[1]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Family Medicine” of Table 1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Internal Medicine” of Table 1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[3]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Obstetrics and Gynecology” of Table 1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Pediatrics” of Table 1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “APP” of Table 1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[7]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “MD/DO” of Table 1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Pre (N=138252)” of Table 1 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Post (N=176593)” of Table 1 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[e_time_overall]",
+   "code": "no_main",
+   "message": "1 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[e_pajama_overall]",
+   "code": "no_main",
+   "message": "1 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[e_tosh_overall]",
+   "code": "no_main",
+   "message": "1 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[e_len_overall]",
+   "code": "no_main",
+   "message": "1 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[e_closed_overall]",
+   "code": "no_main",
+   "message": "1 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[e_wrvu_overall]",
+   "code": "no_main",
+   "message": "1 estimates, none marked main"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Productivity Effects of Generative AI: Evidence from a Field Experiment with GitHub Copilot (3cd43a897d0a)
 
-Four passes run 2026-11-01 07:28 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 68,672 input and 60,302 output tokens, about $0.86. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:00 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 68,672 input and 60,302 output tokens, about $0.86. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -413,7 +413,7 @@ Screenshot of an email.
 | T2 | T2 |  | Number of successful builds | full sample | pre-experiment phase | reference | ✓ |  | 1.17 |  |  |  |  | Table 2, col Control Mean, Treated Mean, P-Value, row Number of successful builds |
 | T2 | T3 | T2 | Number of successful builds | full sample | pre-experiment phase | main | ✓ |  | 0.74 |  |  |  | 0.395 | Table 2, col Control Mean, Treated Mean, P-Value, row Number of successful builds |
 
-### Checks: 59 failing, 1 warnings
+### Checks: 59 failing, 25 warnings
 
 - **fail** `tasks[1].arms[0].control_type` quote_not_found: quote not found in the PDF text (p. 8): "Moreover, in this experiment, there was perfect compliance for the control group, i.e., no developers in the control gro"
 - **fail** `tasks[1].arms[0].n_arm` quote_not_found: quote not found in the PDF text (p. 8): "Moreover, in this experiment, there was perfect compliance for the control group, i.e., no developers in the control gro"
@@ -475,3 +475,51 @@ Screenshot of an email.
 - **fail** `tasks[1].results[17].stats:mean` number_not_in_quote: mean = 0.74 does not appear in its quote
 - **fail** `tasks[1].results[17].effect:p_value` number_not_in_quote: p_value = 0.395 does not appear in its quote
 - **warn** `tasks[0].results[17].effect:p_value` number_on_page_not_in_quote: p_value = 0.301 is on the cited page but not in the quote
+- **warn** `estimates[est_ms_pr_iv1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'IV1', 'row': 'Total number of pull requests', 'page': 11}
+- **warn** `estimates[est_ms_pr_iv2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'IV2', 'row': 'Total number of pull requests', 'page': 11}
+- **warn** `estimates[est_ms_pr_slate]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'SLATE', 'row': 'Total number of pull requests', 'page': 11}
+- **warn** `estimates[est_ms_builds_iv1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'IV1', 'row': 'Number of successful builds', 'page': 11}
+- **warn** `estimates[est_ms_builds_iv2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'IV2', 'row': 'Number of successful builds', 'page': 11}
+- **warn** `estimates[est_ms_builds_slate]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'SLATE', 'row': 'Number of successful builds', 'page': 11}
+- **warn** `estimates[est_ms_loc_iv1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'IV1', 'row': 'Number of lines of code changed', 'page': 11}
+- **warn** `estimates[est_ms_loc_iv2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'IV2', 'row': 'Number of lines of code changed', 'page': 11}
+- **warn** `estimates[est_ms_loc_slate]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'SLATE', 'row': 'Number of lines of code changed', 'page': 11}
+- **warn** `estimates[est_ms_pr_pre]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'Control Mean, Treated Mean, P-Value', 'row': 'Total number of pull requests', 'page': 8}
+- **warn** `estimates[est_ms_builds_pre]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'Control Mean, Treated Mean, P-Value', 'row': 'Number of successful builds', 'page': 8}
+- **warn** `estimates[est_ms_loc_pre]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'Control Mean, Treated Mean, P-Value', 'row': 'Number of lines of code changed', 'page': 8}
+- **warn** `estimates[est_acc_pr_iv1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'IV1', 'row': 'Total number of pull requests', 'page': 12}
+- **warn** `estimates[est_acc_pr_iv2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'IV2', 'row': 'Total number of pull requests', 'page': 12}
+- **warn** `estimates[est_acc_pr_slate]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'SLATE', 'row': 'Total number of pull requests', 'page': 12}
+- **warn** `estimates[est_acc_commits_iv1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'IV1', 'row': 'Number of commits', 'page': 12}
+- **warn** `estimates[est_acc_commits_iv2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'IV2', 'row': 'Number of commits', 'page': 12}
+- **warn** `estimates[est_acc_commits_slate]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'SLATE', 'row': 'Number of commits', 'page': 12}
+- **warn** `estimates[est_acc_builds_iv1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'IV1', 'row': 'Number of successful builds', 'page': 12}
+- **warn** `estimates[est_acc_builds_iv2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'IV2', 'row': 'Number of successful builds', 'page': 12}
+- **warn** `estimates[est_acc_builds_slate]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'SLATE', 'row': 'Number of successful builds', 'page': 12}
+- **warn** `estimates[est_acc_pr_pre]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'Control Mean, Treated Mean, P-Value', 'row': 'Total number of pull requests', 'page': 8}
+- **warn** `estimates[est_acc_commits_pre]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'Control Mean, Treated Mean, P-Value', 'row': 'Number of commits', 'page': 8}
+- **warn** `estimates[est_acc_builds_pre]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'Control Mean, Treated Mean, P-Value', 'row': 'Number of successful builds', 'page': 8}
+
+## Stability across runs (primary vs r2)
+
+- tasks: 2 of 2 aligned (2 in r2); arms 4 of 4; outcomes 5 of 5
+- estimands: 5 in both runs, 9 only here, 3 only in r2
+- estimates: 0 stable, 12 with a differing field, 12 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 12/12, tasks 8/8, arms 30/32
+
+Disagreements:
+
+- `tasks[0].arms[0].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[0].results[0]`: estimate est_ms_pr_iv1: run r2 gives effect_value=17.58, se=12.38
+- `tasks[0].results[1]`: estimate est_ms_pr_iv2: run r2 gives se=7.23, role=robustness
+- `tasks[0].results[3]`: estimate est_ms_pr_slate: run r2 gives se=11.23
+- `tasks[0].results[4]`: estimate est_ms_builds_iv1: run r2 gives effect_value=10.35, se=14.54
+- `tasks[0].results[5]`: estimate est_ms_builds_iv2: run r2 gives effect_value=2.19, se=9.47, role=robustness
+- `tasks[0].results[7]`: estimate est_ms_builds_slate: run r2 gives effect_value=22.01, se=13.91
+- `tasks[0].results[8]`: estimate est_ms_loc_iv1: run r2 gives effect_value=9.38, se=6.55
+- `tasks[0].results[9]`: estimate est_ms_loc_iv2: run r2 gives effect_value=5.79, se=4.25, role=robustness
+- `tasks[0].results[11]`: estimate est_ms_loc_slate: run r2 gives effect_value=11.12, se=6.38
+- `tasks[1].results[4]`: estimate est_acc_commits_iv1: run r2 gives se=27.6
+- `tasks[1].results[5]`: estimate est_acc_commits_iv2: run r2 gives effect_value=6.94, se=17.2, role=robustness
+- `tasks[1].results[7]`: estimate est_acc_commits_slate: run r2 gives effect_value=1.05, se=20.3

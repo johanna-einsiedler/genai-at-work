@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI in Performance Management: AI as a Tool for Instant Assessments and Feedback in the Flow of Employee Transactions (8f5f0d2e244d)
 
-Four passes run 2026-11-01 08:02 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 98,821 input and 66,610 output tokens, about $1.00. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 98,821 input and 66,610 output tokens, about $1.00. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -522,7 +522,7 @@ Operational diagram of the 'Insured Bot' program
 | T1 | T1 | C | Contextual Performance (IWPQ) | full sample | post-program implementation | main | ✓ |  |  |  | 0.551 | 0.167 | 0.0 | Table 6, row Program |
 | T1 | T1 | C | Counterproductive Work Behavior (IWPQ) | full sample | post-program implementation | main | ✓ |  |  |  | −0.597 | 0.092 | 0.0 | Table 6, row Program |
 
-### Checks: 17 failing, 7 warnings
+### Checks: 17 failing, 37 warnings
 
 - **fail** `tasks[0].results[29]` vs_self: vs_arm equals arm
 - **fail** `tasks[0].results[31]` vs_self: vs_arm equals arm
@@ -548,3 +548,46 @@ Operational diagram of the 'Insured Bot' program
 - **warn** `tasks[0].results[9]` contrast_mismatch: contrast_type 'not_applicable' against a reference arm of type 'no_ai_concurrent'
 - **warn** `tasks[0].results[11]` contrast_mismatch: contrast_type 'not_applicable' against a reference arm of type 'no_ai_concurrent'
 - **warn** `tasks[0].results[13]` contrast_mismatch: contrast_type 'not_applicable' against a reference arm of type 'no_ai_concurrent'
+- **warn** `estimates[est_t5_within_task_main]` number_not_in_source_row: p_value = 0.002 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_t5_within_contextual_main]` number_not_in_source_row: p_value = 0.003 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_t5_within_cwb_main]` number_not_in_source_row: p_value = 0.002 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_t6_contextual_main]` number_not_in_source_row: se = 0.167 is not in the cited row “Program” nor its SE row
+- **warn** `estimates[est_t6_cwb_main]` number_not_in_source_row: se = 0.092 is not in the cited row “Program” nor its SE row
+- **warn** `exhibits[Table 4].panels[0].header[1]` exhibit_column_unreferenced: column “Mean (EG)” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[2]` exhibit_column_unreferenced: column “Mean (CG)” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[6]` exhibit_column_unreferenced: column “d Cohen” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 5].panels[0].rows[3]` exhibit_row_unreferenced: row “Within the group” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[5]` exhibit_row_unreferenced: row “Within the group” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[7]` exhibit_row_unreferenced: row “Within the group” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[9]` exhibit_row_unreferenced: row “Within the group” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[11]` exhibit_row_unreferenced: row “Within the group” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[13]` exhibit_row_unreferenced: row “Within the group” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].header[1]` exhibit_column_unreferenced: column “Mean (EG)” of Table 5 is never cited although the panel is in use
+- **warn** `exhibits[Table 5].panels[0].header[2]` exhibit_column_unreferenced: column “Mean (CG)” of Table 5 is never cited although the panel is in use
+- **warn** `exhibits[Table 5].panels[0].header[6]` exhibit_column_unreferenced: column “d Cohen” of Table 5 is never cited although the panel is in use
+- **info** `exhibits[Table 6].panels[0].rows[2]` exhibit_row_unreferenced: row “Job Environment Dissatisfaction” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[3]` exhibit_row_unreferenced: row “Chronic Stress” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[4]` exhibit_row_unreferenced: row “Labor Demotivation” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[6]` exhibit_row_unreferenced: row “Program” of Table 6 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 6].panels[0].rows[7]` exhibit_row_unreferenced: row “Job Environment Dissatisfaction” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[8]` exhibit_row_unreferenced: row “Chronic Stress” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[9]` exhibit_row_unreferenced: row “Labor Demotivation” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[11]` exhibit_row_unreferenced: row “Program” of Table 6 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 6].panels[0].rows[12]` exhibit_row_unreferenced: row “Job Environment Dissatisfaction” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[13]` exhibit_row_unreferenced: row “Chronic Stress” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[14]` exhibit_row_unreferenced: row “Labor Demotivation” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].header[1]` exhibit_column_unreferenced: column “B” of Table 6 is never cited although the panel is in use
+- **warn** `exhibits[Table 6].panels[0].header[3]` exhibit_column_unreferenced: column “Beta” of Table 6 is never cited although the panel is in use
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 7 of 7
+- estimands: 21 in both runs, 3 only here, 0 only in r2
+- estimates: 21 stable, 0 with a differing field, 3 without a counterpart in r2, 3 extra in r2
+- design cells equal: study 12/12, tasks 3/4, arms 14/16
+
+Disagreements:
+
+- `tasks[0].task_embodiment`: the runs give 'co_present' and 'remote'
+- `tasks[0].arms[0].sample_expertise`: the runs give 'mixed' and 'expert'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'mixed' and 'expert'

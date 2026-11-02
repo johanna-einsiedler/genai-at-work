@@ -1,0 +1,418 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 2,
+   "caption": "Mapping relationship between theoretical pillars and technical implementation",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Theoretical pillars",
+      "Technology is the solution",
+      "Breakthrough direction"
+     ],
+     "rows": [
+      [
+       "Process writing theory",
+       "Based on the full-link data tracking technology, the keyboard input flow and revision history data in the writing process are collected in real time, and the real-time processing and analysis of the whole-dimensional process data are realized through the Spark big data computing framework",
+       "A real-time intervention timing prediction model based on process features is constructed, and the key features such as error occurrence frequency and revision time are used as training basis to realize accurate prediction and dynamic intervention of writing checkpoints"
+      ],
+      [
+       "Social cognitive theory",
+       "A 9-dimensional digital portrait system of learners’ abilities is constructed to quantify grammar, vocabulary, logic, professionalism, confidence and other indicators, and simultaneously realize the accurate modeling of psychological characteristics such as self-efficacy",
+       "Develop personalized feedback emotional incentive strategies, and dynamically adjust the feedback mode according to psychological indicators such as confidence in the portrait: strengthen encouraging guidance for learners with low self-efficacy, and focus on challenging feedback for learners with high self-efficacy"
+      ],
+      [
+       "Industry demand analysis",
+       "Based on the corpus of 1.2 million job descriptions (JD), TF-IDF and BERTopic algorithms were used for natural language processing to extract high-frequency industry phrases and core keywords of jobs",
+       "Establish a dynamic alignment mechanism between feedback content and enterprise standards, rely on industry chunk matching algorithm, take the coverage rate of job keywords as the core quantitative indicator, to ensure that the writing expression accurately meets the language norms and practical needs of target positions"
+      ]
+     ],
+     "markdown": "| Theoretical pillars | Technology is the solution | Breakthrough direction |\n|---|---|---|\n| Process writing theory | Based on the full-link data tracking technology, the keyboard input flow and revision history data in the writing process are collected in real time, and the real-time processing and analysis of the whole-dimensional process data are realized through the Spark big data computing framework | A real-time intervention timing prediction model based on process features is constructed, and the key features such as error occurrence frequency and revision time are used as training basis to realize accurate prediction and dynamic intervention of writing checkpoints |\n| Social cognitive theory | A 9-dimensional digital portrait system of learners’ abilities is constructed to quantify grammar, vocabulary, logic, professionalism, confidence and other indicators, and simultaneously realize the accurate modeling of psychological characteristics such as self-efficacy | Develop personalized feedback emotional incentive strategies, and dynamically adjust the feedback mode according to psychological indicators such as confidence in the portrait: strengthen encouraging guidance for learners with low self-efficacy, and focus on challenging feedback for learners with high self-efficacy |\n| Industry demand analysis | Based on the corpus of 1.2 million job descriptions (JD), TF-IDF and BERTopic algorithms were used for natural language processing to extract high-frequency industry phrases and core keywords of jobs | Establish a dynamic alignment mechanism between feedback content and enterprise standards, rely on industry chunk matching algorithm, take the coverage rate of job keywords as the core quantitative indicator, to ensure that the writing expression accurately meets the language norms and practical needs of target positions |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 2,
+   "cells_found": 2,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 2",
+   "page": 3,
+   "caption": "The implementation path of indicators of multi-dimensional writing analysis engine",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "dimension",
+      "Implementation path",
+      "Output indicators"
+     ],
+     "rows": [
+      [
+       "Language accuracy",
+       "The domain-tuned version of the GrammarBERT model (trained on Lang8 professional corpus for 10 rounds with a learning rate of 5e-5)",
+       "Error density (number of errors per 100 words, mean ±0.3) and error type distribution (percentage of grammatical errors/percentage of spelling errors, percentage accuracy)"
+      ],
+      [
+       "Occupational fit",
+       "The algorithm integrates industry corpus cosine similarity algorithm (similarity threshold = 0.75) + post-keyword matching model (sequence matching based on BiLSTM)",
+       "Coverage rate of job keywords (standard value ≥85%, accurate to two decimal places), matching degree of industry blocks (0-1 points, interval 0.01)"
+      ],
+      [
+       "Logical coherence",
+       "Based on the self-developed discourse coherence toolkit (integrating RST discourse tree features and BERT sequence features, open source tool: GPLv3 protocol)",
+       "Conjunction density (the number of conjunctions per paragraph, mean ±1) and paragraph entropy (the quantification of logical complexity, entropy value range 0-3, interval 0.1)"
+      ]
+     ],
+     "markdown": "| dimension | Implementation path | Output indicators |\n|---|---|---|\n| Language accuracy | The domain-tuned version of the GrammarBERT model (trained on Lang8 professional corpus for 10 rounds with a learning rate of 5e-5) | Error density (number of errors per 100 words, mean ±0.3) and error type distribution (percentage of grammatical errors/percentage of spelling errors, percentage accuracy) |\n| Occupational fit | The algorithm integrates industry corpus cosine similarity algorithm (similarity threshold = 0.75) + post-keyword matching model (sequence matching based on BiLSTM) | Coverage rate of job keywords (standard value ≥85%, accurate to two decimal places), matching degree of industry blocks (0-1 points, interval 0.01) |\n| Logical coherence | Based on the self-developed discourse coherence toolkit (integrating RST discourse tree features and BERT sequence features, open source tool: GPLv3 protocol) | Conjunction density (the number of conjunctions per paragraph, mean ±1) and paragraph entropy (the quantification of logical complexity, entropy value range 0-3, interval 0.1) |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 6,
+   "cells_found": 6,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 4,
+   "caption": "Intervention before and after comparison of the capability radar chart (blue: before intervention, red: after intervention)",
+   "numbers": [],
+   "note": "Shows a capability radar chart comparing before and after intervention.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 2",
+   "page": 5,
+   "caption": "Hierarchical dependence differences in the adoption rate of teaching strategies (basic layer/professional layer stratégical layer)",
+   "numbers": [],
+   "note": "Displays the hierarchical dependence differences in adoption rates of various teaching strategy layers.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 1,
+   "quote": "Corporate research indicates that 68% of new employees face substantially increased communication costs due to inadequate writing skills, while traditional manual grading suffers from bottlenecks including over 72-hour feedback delays and lack of personalized insights.",
+   "about": "Baseline challenges in communication and manual grading.",
+   "check": "page"
+  },
+  {
+   "page": 1,
+   "quote": "Through an AI feedback engine enhanced with industry corpora (92.6% accuracy), dynamic integration of 1.2 million job description samples, a 9-dimensional writing competency profiling system (quantitative metrics including grammar, vocabulary, logic, professionalism, and confidence), and reinforcement learning-driven dynamic teaching strategy recommendation algorithms (improving learning efficiency by 41.8%), this research establishes a \"diagnosis-feedback-optimization\" closed-loop system.",
+   "about": "Overview of the proposed big data-driven system's features and overall learning efficiency improvement.",
+   "check": "page"
+  },
+  {
+   "page": 1,
+   "quote": "The data source layer contains a student writing database with 100,000 annotated writing materials (including keyboard input streams, revision history, and other process data, all processed through encryption and desensitization).",
+   "about": "Sample size of the annotated student writing materials database.",
+   "check": "page"
+  },
+  {
+   "page": 1,
+   "quote": "The industry benchmark corpus collects 12,000 job descriptions from Fortune 500 companies and JD.com, with professional expression benchmarks constructed through compliant screening.",
+   "about": "Sample size of job descriptions for the industry benchmark corpus.",
+   "check": "page"
+  },
+  {
+   "page": 1,
+   "quote": "The data processing layer utilizes the Spark stream engine to support batch processing with high-concurrency real-time computing at 1000QPS (achieved through 90G heap memory optimization for low-latency resolution).",
+   "about": "Performance metrics of the data processing layer.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "The feedback generation model within the intelligent engine layer employs a multi-strategy integrated architecture (combining rule engines with deep learning collaboration, achieving 91.2% accuracy in feedback generation).",
+   "about": "Accuracy rate of the feedback generation model.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "The strategy recommendation algorithm operates through a reinforcement learning framework (with 93.5% coverage of scenarios), dynamically generating teaching intervention strategies tailored to learners’ profiles.",
+   "about": "Scenario coverage capability of the strategy recommendation algorithm.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "In the application layer, the teacher dashboard constructs a real-time data dashboard (automatically updated every 30 seconds), visually presenting core metrics such as writing checkpoints and strategy effectiveness.",
+   "about": "Refresh rate of the application layer's real-time data dashboard.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "The student interface features a three-tier feedback system (“Grammar Standards-Logical Structure-Professional Expression”) with response latency ≤1 second, enabling instant [ 2] corrections during learning processes.",
+   "about": "Response latency of the student interface feedback system.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "A professional writing benchmark corpus was constructed using multi-platform heterogeneous data sources, aggregating 1.2 million English job descriptions (JD) [ 3] from LinkedIn (global career platform) and Zhaopin (domestic career platform).",
+   "about": "Sample size of job descriptions aggregated for the benchmark corpus.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Through regular expression cleaning and SimHash-based deduplication/noising (with a duplicate filtering rate ≥96.8%), a standardized raw corpus was established.",
+   "about": "Duplicate filtering rate applied to establish the raw corpus.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "By employing TF-IDF global feature selection combined with BERTopic topic modeling, cross-industry generic phrases (e.g., project lifecycle management) and domain-specific phrases (e.g., agile sprint planning) were precisely extracted, forming an industry benchmark corpus containing 18,726 annotated phrases (coverage verification: ≥89.3% alignment with target JD positions).",
+   "about": "Size of the industry benchmark corpus phrases and its coverage alignment.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "A quarterly update system was implemented, incorporating new job data ( ≥50,000 entries per quarter), maintaining the corpus’s industry relevance through incremental pre-training (accuracy verification: ≥92.1% recognition of new job phrases).",
+   "about": "Volume of new job entries for quarterly updates and recognition accuracy.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "1) Foundation Tier (Comprehensive Score <40): Focusing on language fundamentals, this tier utilizes GrammarBERT’s error correction results to provide “syntax error localization with scenario-specific professional example recommendations” (examples selected from a dynamic industry corpus with ≥91.5% relevance).",
+   "about": "Criteria and characteristics of the Foundation Tier in dynamic adaptation.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "3) [ 4] Strategy Tier (Score ≥70): Boosting high-level expression competitiveness, this tier integrates metaphor detection models (trained with GPT-4few-shot) and cross-cultural expression models (trained with US/EU/Australia workplace data) to offer “rhetorical optimization prompts and cross-cultural expression adjustments” (style referencing Fortune 500 corporate copy with ≥87.2% stylistic alignment).",
+   "about": "Criteria and characteristics of the Strategy Tier in dynamic adaptation.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "For learners with low self-efficacy (confidence level ≤3 on a 1-5 scale), we provide foundational encouragement at the basic level, such as “This revision makes your expression more professional. You’ve grasped the core logic of workplace writing!”",
+   "about": "Confidence level criteria for low self-efficacy learners.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "For learners with high self-efficacy (confidence level ≥4), we add challenging tasks at the strategic level, like “Try rephrasing arguments using metaphors, referencing industry cases like Amazon’s ’flywheel’ metaphor. ”",
+   "about": "Confidence level criteria for high self-efficacy learners.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Using a corpus of 2,000 “ideal candidate” profiles annotated by top 500 corporate recruiters, we established professional competency benchmarks: The terminology dimension scored 90 points with ≥85% coverage.",
+   "about": "Details of the ideal candidate profiles corpus and benchmark terminology score.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Their error rate in terminology reached 78% before intervention, [ 5] showing significant **-level deviation from the benchmark, which improved to 22% post-intervention.",
+   "about": "Technical trainees' terminology error rates before and after intervention.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Cultural errors initially stood at 30%, significantly higher than the benchmark by 5% (p<0.05), but dropped to 10% post-intervention, eliminating the gap.",
+   "about": "Liberal arts trainees' cultural error rates before and after intervention.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "The red area in the radar chart (post-intervention) shows complete contraction, with core competencies like grammar and terminology narrowing their deficits against the benchmark by 70%-85%.",
+   "about": "Percentage of deficits narrowed against benchmarks for core competencies post-intervention.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "The strategy candidate set (covering three levels: basic layer, professional layer, and strategy layer) consists of 28 sub-strategies such P(s|e)Sim(s, h)as “grammar rule explanation” and “industry term substitution”.",
+   "about": "Number of sub-strategies in the strategy candidate set.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "This model outputs the repair success rate of specific errors (e.g., grammatical errors or term misuse) for each strategy pair (e.g., “industry term substitution” has a P(s|e) =0.82 for the “insufficient term matching” error).",
+   "about": "Example output for the repair success rate of specific errors.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Learners’ historically adopted strategies (e.g., preference for “example sentence demonstration” over “rule explanation”) are converted into feature vectors and matched with candidate strategy vectors (similarity range 0-1, threshold ≥0.6 indicates high compatibility).",
+   "about": "Threshold value indicating high compatibility of candidate strategy vectors.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "The weight coefficients 𝛼 = 0.7 (error adaptation priority) and 𝛽 = 0.3 (preference adaptation weight) were optimized through grid search (cross-validation accuracy reached 89.3%).",
+   "about": "Grid search optimization of weight coefficients and cross-validation accuracy.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Integrating data from three rounds of iterative experiments (including 16-week experimental data from 2023.09-2024.01 and additional validation data from 2024.03-2024.07, with a cumulative sample size N =5,218), we minimized the deviation between the proposed strategy recommendation and actual repair effectiveness (loss function: cross-entropy; iteration count: 500 rounds; convergence error <0.01).",
+   "about": "Details of the experimental data sample size and modeling iterations.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "A sample of 244 third-year Business English majors from a university was selected using the following criteria: g1 Completed “Professional English Writing” course; g2 IELTS score <7.0 (to avoid ceiling effect interference).",
+   "about": "Sample size and selection criteria for the controlled trial participants.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Through random stratification to control confounding variables (stratification dimensions: grade level, Business English course grades), the final groupings were: Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6); Control Group (n =118; pre-test writing score: M =61.9±9.1; Self-Efficacy Scale score: M =3.1±0.5).",
+   "about": "Final sample sizes and pre-test scores for both groups.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "The independent sample t-test showed that there was no significant difference between the groups in the pre-test writing performance (p=0.78) and self-efficacy (p =0.42) (p<0.05), [ 8] which ensured the baseline comparability.",
+   "about": "Statistical results verifying baseline comparability of the samples.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1), significantly outperforming the control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5).",
+   "about": "Comparison of writing accuracy score improvements between experimental and control groups.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Independent samples t-tests demonstrated highly significant inter-group differences (p<0.001, Cohen’s d=1.23, large effect size), [ 9] indicating that the real-time grammar correction through the GrammarBERT model and vocabulary adaptation feedback via the industry-specific phrase matching algorithm effectively reduced language-level errors.",
+   "about": "Statistical significance and effect size for the reduction of language-level errors.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "The usage of professional terms was quantified using a “post-intervention vs. pre-intervention” ratio, based on the frequency of core terms (e.g., “agile management”, “ROI analysis”) extracted from the 1.2 million job-related terms in the JD corpus.",
+   "about": "Methodology based on JD corpus size used to quantify professional term usage.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post-test M=12.1 terms per text), significantly surpassing the control group’s 0.7-fold increase (pre-test M =3.1 vs. post-test M =5.3).",
+   "about": "Outcome metrics showing the increase in professional term usage across groups.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "This highly significant inter-group difference (p =0.003, Cohen’s d =0.97, large effect size) validates the effectiveness of the platform’s dynamic industry corpus (extracted through TF-IDF+BERTopic) and professional adaptation analysis engine in enhancing terminology application, thereby aligning writing content more closely with corporate job requirements.",
+   "about": "Statistical evaluation and effect size for terminology application enhancement.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Analysis of strategy adoption behaviors in the experimental group (n=126) reveals hierarchical differences between algorithmic recommendation strategies and natural adoption strategies, as shown in Figure 2.",
+   "about": "Sample size associated with the analysis of strategy adoption behaviors.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "At the foundational layer, grammar correction demonstrated higher acceptance rates (82.5%) due to its inherent necessity for writing quality and ease of manual verification.",
+   "about": "Acceptance rate for grammar correction at the foundational layer.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "The algorithm’s efficiency enhancement only achieved marginal improvement (+7.2%).",
+   "about": "Efficiency enhancement improvement attributed to the algorithm.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "While traditional methods required teachers to manually review 1.2 million JD.com corpora to identify “industry-specific phrase gaps, ” the platform’s dynamic industry corpus significantly improved precision, boosting adoption rates by 26.2%.",
+   "about": "Impact of the platform on precision and adoption rate compared to traditional methods.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Leveraging metaphor detection models (Section 4.2, GPT-4 few-shot training) and learner confidence profiles (Section 4.1), the platform delivered challenging tasks to high-performing learners, activating an additional 25.3% adoption rate growth.",
+   "about": "Adoption rate growth from delivering challenging tasks to high-performing learners.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Building upon the general BERT architecture, we conducted domain-adaptive pre-training using 1.2 million JD job descriptions (training rounds: 15; learning rate: 3 ×10⁻⁵; batch size: 32) and integrated GrammarBERT’s syntax correction module.",
+   "about": "Pre-training setup parameters for the domain-adaptive BERT architecture.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001).",
+   "about": "Test set sample size and comparison of model F1 scores.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "This improvement stems from the model’s reliance on industry-specific corpora, which reduces recognition accuracy for sector-specific expressions by 34%.",
+   "about": "Effect of reliance on industry-specific corpora.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "The A/B test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies (Occupational Level + 26.2%, Strategy Level + 25.3%), with mid-to-high-level strategies (Occupational/Strategy Level) showing over 25% adoption growth.",
+   "about": "A/B test outcomes highlighting the increase in overall adoption rate of recommended strategies.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Through Spark stream processing engine (Section 3.1), real-time capture of process characteristics like “revision hesitation duration” and “error clustering patterns” enabled early warnings for writing bottlenecks (e.g., stagnation caused by term deficiency), reducing grammatical error rates from 52% to 20%.",
+   "about": "Reduction in grammatical error rates enabled by real-time early warnings.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "The dynamic updating of the [ 12] 9-dimensional competency profile (iterated every 7 days with learning curve correlation weights 𝛼 = 0.6) empowered teachers to customize “industry-specific phrase check-in tasks” for students with term gaps and “transition word reinforcement training” for those with logical weaknesses, creating a closed-loop system of “competency diagnosis-strategic intervention-effectiveness verification”.",
+   "about": "Update frequency and weight parameters for the dynamic competency profile.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "The dynamic industry corpus establishes a triangular closed-loop system of “enterprise needs → teaching content → learning outcomes”, with quarterly integration of 50,000 new job position data points.",
+   "about": "Volume of new job position data points added quarterly to the corpus.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Post-experiment analysis shows students’ professional terminology usage increased by 2.8 times (5.2 sessions), while format compliance rose from 64% to 89%.",
+   "about": "Outcomes reflecting the increase in terminology usage and format compliance post-experiment.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "On the instructor dashboard, key driver features for strategy recommendations are visualized (e.g., “term matching <0.75” being the core trigger for the “industry term substitution” strategy with a SHAP value of 0.62).",
+   "about": "Example of a visual trigger and SHAP value for strategy recommendation on the instructor dashboard.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Student feedback includes explainable annotations (e.g., “This recommendation is based on adoption records from 87% of similar learners, belowhelping improve job-specific keyword coverage”), which not only enhances learning trust but also supports metacognitive development (e.g., understanding “why this strategy was recommended”) [15].",
+   "about": "Annotated metric showcasing learner adoption base used for explainable feedback.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "This study validates through a 16-week randomized controlled trial (N=244) that the big data-driven professional writing teaching platform achieves dual leaps in “teaching efficiency and learning outcomes”.",
+   "about": "Sample size and trial duration validating the proposed platform.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "By integrating Spark stream processing (real-time process data analysis), intelligent feedback generation (multi-strategy collaborative model), and reinforcement learning recommendation algorithms, it reduces teachers’ grading time by 68% (from 12.5 minutes per essay to 4.0 minutes, 5.2 sessions) while boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay).",
+   "about": "Efficiency outcomes indicating reductions in teachers' grading and decision-making time.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Through composite metrics measuring time cost and strategy effectiveness, overall teaching efficiency improves by 41.8%, breaking through the efficiency bottleneck of traditional manual grading.",
+   "about": "Overall rate of teaching efficiency improvement achieved.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Learners demonstrate significant progress in core dimensions: grammatical error density decreases by 37.2%; industry term usage increases 2.8 times; self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value of the “process-capability dual-track optimization” model (6.2 session).",
+   "about": "Significant progress metrics observed for learners in the core dimensions tested.",
+   "check": "page"
+  }
+ ]
+}

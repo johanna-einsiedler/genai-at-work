@@ -1,6 +1,6 @@
 # Split extraction, a trial — Experimental evidence on the productivity effects of generative artificial intelligence (7c28763e769d)
 
-Four passes run 2026-10-31 02:55 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 76,430 input and 63,004 output tokens, about $0.91. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 76,430 input and 63,004 output tokens, about $0.91. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -544,6 +544,27 @@ Numbers found on the page: 10/10.
 | T1 | C |  | Usage of ChatGPT in real job | full sample | 2-month follow-up | reference | ✓ |  | 27.0 |  |  |  |  | text |
 | T1 | T1 | C | Usage of ChatGPT in real job | full sample | 2-month follow-up | main | ✓ |  | 42.0 |  |  |  | <0.01 | text |
 
-### Checks: 0 failing, 0 warnings
+### Checks: 0 failing, 11 warnings
 
+- **info** `exhibits[Table 1].panels[0].rows[0]` exhibit_row_unreferenced: row “Annual salary in main job ($)” of Table 1 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 1].panels[0].rows[1]` exhibit_row_unreferenced: row “Years of tenure in occupation” of Table 1 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 1].panels[0].rows[2]` exhibit_row_unreferenced: row “Employed” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[3]` exhibit_row_unreferenced: row “Occupation: HR professional” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[4]` exhibit_row_unreferenced: row “Occupation: business consultant” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[5]` exhibit_row_unreferenced: row “Occupation: data analyst” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[6]` exhibit_row_unreferenced: row “Occupation: grant writer” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[7]` exhibit_row_unreferenced: row “Occupation: manager” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[8]` exhibit_row_unreferenced: row “Occupation: marketer” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].header[2]` exhibit_column_unreferenced: column “Mean (control)” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[4]` exhibit_column_unreferenced: column “Mean (treatment)” of Table 1 is never cited although the panel is in use
 
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 13 of 13
+- estimands: 15 in both runs, 20 only here, 0 only in r2
+- estimates: 6 stable, 0 with a differing field, 12 without a counterpart in r2, 6 extra in r2
+- design cells equal: study 11/12, tasks 4/4, arms 16/16
+
+Disagreements:
+
+- `study.experimental_design`: the runs give 'across_person' and 'within_person'

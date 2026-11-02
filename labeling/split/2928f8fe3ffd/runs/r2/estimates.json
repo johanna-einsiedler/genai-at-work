@@ -1,10 +1,10 @@
 {
  "estimates": [
   {
-   "estimate_id": "est_time_spent_did_1",
-   "estimand_id": "est_time_spent_did",
+   "estimate_id": "est_3_main",
+   "estimand_id": "est_3",
    "role": "main",
-   "why_role": "Primary estimate of the treatment effect on time spent, discussed in the main text.",
+   "why_role": "This is the main difference-in-differences estimate of the effect of AI on time spent presented in the text.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -12,9 +12,9 @@
     "row": null,
     "page": 15
    },
-   "specification": "Difference-in-differences estimation with creator fixed effects",
+   "specification": "Difference-in-differences with creator fixed effects",
    "n_ref": null,
-   "mean_ref": 122,
+   "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -38,10 +38,47 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_final_quality_did_1",
-   "estimand_id": "est_final_quality_did",
+   "estimate_id": "est_3_sd",
+   "estimand_id": "est_3",
+   "role": "supporting",
+   "why_role": "Standardized effect size reported alongside the main estimate.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Difference-in-differences with creator fixed effects, standardized",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.63",
+   "effect_value": -0.63,
+   "effect_type": "standardized_difference",
+   "effect_units": "SD",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "quote": "Using difference-in-differences estimation with creator fixed effects, we find that AI access reduces the time spent by 24 minutes (0.63 SD, p < 0.001).",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_6_main",
+   "estimand_id": "est_6",
    "role": "main",
-   "why_role": "Primary estimate of the final quality effect, reported in the main text.",
+   "why_role": "This is the primary difference-in-differences estimate of the effect of AI on final output quality presented in the text.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -49,7 +86,7 @@
     "row": null,
     "page": 16
    },
-   "specification": "Task level difference-in-differences with participant fixed effects",
+   "specification": "Difference-in-differences with creator fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -65,7 +102,7 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": 0.363,
-   "p_reported": "0.363",
+   "p_reported": null,
    "statistic": null,
    "cluster_level": null,
    "quote": "On average, the final quality increases by 0.11 SD, a modest and statistically insignificant change ( p = 0.363).",
@@ -73,100 +110,55 @@
    "text_quote": null,
    "text_page": null,
    "check": "page"
-  },
-  {
-   "estimate_id": "est_joint_change_1",
-   "estimand_id": "est_joint_change",
-   "role": "main",
-   "why_role": "Reports the formal statistical test comparing joint changes between treatment and control groups.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 17
-   },
-   "specification": "Chi-square test comparing treatment and control group joint patterns of changes in time and quality",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": null,
-   "effect_value": null,
-   "effect_type": "other",
-   "effect_units": null,
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": 0.007,
-   "p_reported": "0.007",
-   "statistic": "chi-square",
-   "cluster_level": null,
-   "quote": "A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group (chi-square test, p = 0.007).",
-   "page": 17,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
   }
  ],
  "unmatched_estimands": [
   {
-   "estimand_id": "est_quality_curve_did",
-   "why": "No numerical effect estimates provided in the text or exhibits for the DID on quality curve at 15-minute intervals."
+   "estimand_id": "est_1",
+   "why": "The paper does not report a numerical estimate for the difference in quality at 15-minute intervals between tasks for adopters."
   },
   {
-   "estimand_id": "est_quality_curve_adopters",
-   "why": "No numerical effect estimates provided for the quality difference at specific intervals."
+   "estimand_id": "est_2",
+   "why": "Figure 1B plots the DID coefficients graphically but their exact numerical values are not reported in the text or exhibits."
   },
   {
-   "estimand_id": "est_incremental_quality_adopters",
-   "why": "No numerical effect estimates provided for the incremental quality gain."
+   "estimand_id": "est_4",
+   "why": "The paper discusses average time and proportions graphically and in text, but reports no numerical treatment effect on within-person change in time spent."
   },
   {
-   "estimand_id": "est_time_spent_skill",
-   "why": "No numerical estimates provided; refers to Appendix Figures A.7."
+   "estimand_id": "est_5",
+   "why": "Figure 3A plots mean incremental quality gains but provides no numerical effect estimates."
   },
   {
-   "estimand_id": "est_final_quality_skill",
-   "why": "No numerical estimates provided; refers to Appendix Figures A.7."
+   "estimand_id": "est_7",
+   "why": "No numerical effect is reported for the within-person difference in final output quality."
   },
   {
-   "estimand_id": "est_persistence",
-   "why": "Reports slopes for each group separately (0.26 and 0.09) but does not provide an estimate of the difference between them."
+   "estimand_id": "est_8",
+   "why": "The paper discusses heterogeneity in time spent qualitatively but reports no numerical estimates by skill quartiles."
   },
   {
-   "estimand_id": "est_similarity",
-   "why": "No numerical estimates provided; refers to Appendix Figure A.6."
+   "estimand_id": "est_9",
+   "why": "The paper mentions heterogeneity in quality gains qualitatively but does not report exact numerical estimates by skill quartiles."
+  },
+  {
+   "estimand_id": "est_10",
+   "why": "The paper reports the slopes for the control group and AI adopters separately, but does not numerically estimate the difference between the two."
+  },
+  {
+   "estimand_id": "est_11",
+   "why": "Output diversity is only discussed qualitatively in the text; no numerical effect is reported."
+  },
+  {
+   "estimand_id": "est_12",
+   "why": "The paper reports the slope of quality on time spent separately for tasks with and without AI, but does not provide an estimate for the difference."
   }
  ],
  "orphan_numbers": [
   {
    "exhibit": "text",
-   "where": "p. 16",
+   "where": "page 16",
    "seems_to_estimate": "Effect of a 10-point decrease in prior interval's quality gain on the probability of stopping"
-  },
-  {
-   "exhibit": "text",
-   "where": "p. 16",
-   "seems_to_estimate": "Correlation between additional time spent and final quality without AI"
-  },
-  {
-   "exhibit": "text",
-   "where": "p. 16",
-   "seems_to_estimate": "Correlation between additional time spent and final quality with AI"
-  },
-  {
-   "exhibit": "text",
-   "where": "p. 17",
-   "seems_to_estimate": "Slope of performance persistence across tasks in the control group"
-  },
-  {
-   "exhibit": "text",
-   "where": "p. 17",
-   "seems_to_estimate": "Slope of performance persistence across tasks among AI adopters"
   }
  ]
 }

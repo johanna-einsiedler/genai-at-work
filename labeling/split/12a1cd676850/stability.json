@@ -1,0 +1,968 @@
+{
+ "run": "r2",
+ "metrics": {
+  "tasks_primary": 1,
+  "tasks_run": 1,
+  "tasks_matched": 1,
+  "arms_primary": 6,
+  "arms_matched": 6,
+  "outcomes_primary": 20,
+  "outcomes_matched": 17,
+  "estimands_both": 147,
+  "estimands_only_primary": 21,
+  "estimands_only_run": 26,
+  "estimates_primary": 81,
+  "estimates_stable": 43,
+  "estimates_differ": 0,
+  "estimates_missing": 38,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
+  "design_agreement": {
+   "study": [
+    10,
+    12
+   ],
+   "tasks": [
+    4,
+    4
+   ],
+   "arms": [
+    45,
+    48
+   ]
+  },
+  "share_unstable_estimates": 0.4691358024691358
+ },
+ "alignment": {
+  "tid_map": {
+   "T1": "T1"
+  },
+  "aid_map": {
+   "C": "C",
+   "T1": "T1",
+   "T2": "T2",
+   "T3": "T3",
+   "T4": "T4",
+   "T5": "T5"
+  },
+  "oid_map": {
+   "out_key_char": "O1",
+   "out_del_rate": "O2",
+   "out_paste": "O3",
+   "out_words": "O4",
+   "out_sec_word": "O5",
+   "out_cut": "O6",
+   "out_sim_ai": "O7",
+   "out_sim_article": "O8",
+   "out_typos": "O9",
+   "out_clarity": "O10",
+   "out_accuracy": "O11",
+   "out_peer_orig": "O12",
+   "out_creativity": "O13",
+   "out_yule": "O14",
+   "out_ttr": "O15",
+   "out_ngram": "O16",
+   "out_comp": "O17"
+  },
+  "estimands": {
+   "E83": "est_t3_itt_ttr",
+   "E89": "est_t4_desc_sec_word",
+   "E93": "est_t4_desc_clarity",
+   "E23": "est_t1_itt_del_rate",
+   "E36": "est_t1_tot_del_rate",
+   "E118": "est_t1_itt_del_rate_highfam",
+   "E131": "est_t1_itt_del_rate_lowfam",
+   "E144": "est_t1_tot_del_rate_highfam",
+   "E157": "est_t1_tot_del_rate_lowfam",
+   "E63": "est_t2_itt_accuracy",
+   "E91": "est_t4_desc_sim_ai",
+   "E61": "est_t2_itt_typos",
+   "E81": "est_t3_itt_creativity",
+   "E29": "est_t1_itt_typos",
+   "E42": "est_t1_tot_typos",
+   "E124": "est_t1_itt_typos_highfam",
+   "E137": "est_t1_itt_typos_lowfam",
+   "E150": "est_t1_tot_typos_highfam",
+   "E163": "est_t1_tot_typos_lowfam",
+   "E66": "est_t2_itt_yule",
+   "E70": "est_t3_itt_del_rate",
+   "E104": "est_t5_desc_sec_word",
+   "E106": "est_t5_desc_sim_ai",
+   "E55": "est_t2_itt_paste",
+   "E24": "est_t1_itt_paste",
+   "E37": "est_t1_tot_paste",
+   "E119": "est_t1_itt_paste_highfam",
+   "E132": "est_t1_itt_paste_lowfam",
+   "E145": "est_t1_tot_paste_highfam",
+   "E158": "est_t1_tot_paste_lowfam",
+   "E112": "est_t5_desc_ngram",
+   "E88": "est_t4_desc_words",
+   "E58": "est_t2_itt_cut",
+   "E27": "est_t1_itt_cut",
+   "E40": "est_t1_tot_cut",
+   "E122": "est_t1_itt_cut_highfam",
+   "E135": "est_t1_itt_cut_lowfam",
+   "E148": "est_t1_tot_cut_highfam",
+   "E161": "est_t1_tot_cut_lowfam",
+   "E62": "est_t2_itt_clarity",
+   "E67": "est_t2_itt_ttr",
+   "E26": "est_t1_itt_sec_word",
+   "E39": "est_t1_tot_sec_word",
+   "E121": "est_t1_itt_sec_word_highfam",
+   "E134": "est_t1_itt_sec_word_lowfam",
+   "E147": "est_t1_tot_sec_word_highfam",
+   "E160": "est_t1_tot_sec_word_lowfam",
+   "E49": "est_t1_itt_clarity",
+   "E51": "est_t1_tot_clarity",
+   "E103": "est_t5_desc_words",
+   "E65": "est_t2_itt_creativity",
+   "E73": "est_t3_itt_sec_word",
+   "E78": "est_t3_itt_clarity",
+   "E54": "est_t2_itt_del_rate",
+   "E75": "est_t3_itt_sim_ai",
+   "E99": "est_t4_desc_ngram",
+   "E72": "est_t3_itt_words",
+   "E100": "est_t5_desc_key_char",
+   "E108": "est_t5_desc_peer_orig",
+   "E57": "est_t2_itt_sec_word",
+   "E116": "est_t4_desc_comp",
+   "E59": "est_t2_itt_sim_ai",
+   "E28": "est_t1_itt_sim_ai",
+   "E41": "est_t1_tot_sim_ai",
+   "E123": "est_t1_itt_sim_ai_highfam",
+   "E136": "est_t1_itt_sim_ai_lowfam",
+   "E149": "est_t1_tot_sim_ai_highfam",
+   "E162": "est_t1_tot_sim_ai_lowfam",
+   "E68": "est_t2_itt_ngram",
+   "E34": "est_t1_itt_ngram",
+   "E47": "est_t1_tot_ngram",
+   "E129": "est_t1_itt_ngram_highfam",
+   "E142": "est_t1_itt_ngram_lowfam",
+   "E155": "est_t1_tot_ngram_highfam",
+   "E168": "est_t1_tot_ngram_lowfam",
+   "E84": "est_t3_itt_ngram",
+   "E94": "est_t4_desc_accuracy",
+   "E92": "est_t4_desc_typos",
+   "E48": "est_t1_itt_sim_article",
+   "E56": "est_t2_itt_words",
+   "E85": "est_t4_desc_key_char",
+   "E25": "est_t1_itt_words",
+   "E38": "est_t1_tot_words",
+   "E120": "est_t1_itt_words_highfam",
+   "E133": "est_t1_itt_words_lowfam",
+   "E146": "est_t1_tot_words_highfam",
+   "E159": "est_t1_tot_words_lowfam",
+   "E97": "est_t4_desc_yule",
+   "E95": "est_t4_desc_peer_orig",
+   "E76": "est_t3_itt_sim_article",
+   "E87": "est_t4_desc_paste",
+   "E107": "est_t5_desc_typos",
+   "E113": "est_t1_itt_comp",
+   "E110": "est_t5_desc_yule",
+   "E115": "est_t3_itt_comp",
+   "E90": "est_t4_desc_cut",
+   "E102": "est_t5_desc_paste",
+   "E98": "est_t4_desc_ttr",
+   "E50": "est_t1_itt_accuracy",
+   "E52": "est_t1_tot_accuracy",
+   "E96": "est_t4_desc_creativity",
+   "E53": "est_t2_itt_key_char",
+   "E64": "est_t2_itt_peer_orig",
+   "E22": "est_t1_itt_key_char",
+   "E35": "est_t1_tot_key_char",
+   "E117": "est_t1_itt_key_char_highfam",
+   "E130": "est_t1_itt_key_char_lowfam",
+   "E143": "est_t1_tot_key_char_highfam",
+   "E156": "est_t1_tot_key_char_lowfam",
+   "E32": "est_t1_itt_yule",
+   "E45": "est_t1_tot_yule",
+   "E127": "est_t1_itt_yule_highfam",
+   "E140": "est_t1_itt_yule_lowfam",
+   "E153": "est_t1_tot_yule_highfam",
+   "E166": "est_t1_tot_yule_lowfam",
+   "E86": "est_t4_desc_del_rate",
+   "E30": "est_t1_itt_peer_orig",
+   "E43": "est_t1_tot_peer_orig",
+   "E125": "est_t1_itt_peer_orig_highfam",
+   "E138": "est_t1_itt_peer_orig_lowfam",
+   "E151": "est_t1_tot_peer_orig_highfam",
+   "E164": "est_t1_tot_peer_orig_lowfam",
+   "E105": "est_t5_desc_cut",
+   "E79": "est_t3_itt_accuracy",
+   "E77": "est_t3_itt_typos",
+   "E111": "est_t5_desc_ttr",
+   "E60": "est_t2_itt_sim_article",
+   "E69": "est_t3_itt_key_char",
+   "E82": "est_t3_itt_yule",
+   "E80": "est_t3_itt_peer_orig",
+   "E109": "est_t5_desc_creativity",
+   "E101": "est_t5_desc_del_rate",
+   "E71": "est_t3_itt_paste",
+   "E114": "est_t2_itt_comp",
+   "E33": "est_t1_itt_ttr",
+   "E46": "est_t1_tot_ttr",
+   "E128": "est_t1_itt_ttr_highfam",
+   "E141": "est_t1_itt_ttr_lowfam",
+   "E154": "est_t1_tot_ttr_highfam",
+   "E167": "est_t1_tot_ttr_lowfam",
+   "E74": "est_t3_itt_cut",
+   "E31": "est_t1_itt_creativity",
+   "E44": "est_t1_tot_creativity",
+   "E126": "est_t1_itt_creativity_highfam",
+   "E139": "est_t1_itt_creativity_lowfam",
+   "E152": "est_t1_tot_creativity_highfam",
+   "E165": "est_t1_tot_creativity_lowfam"
+  },
+  "estimands_only_primary": [
+   "E1",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E8",
+   "E9",
+   "E10",
+   "E11",
+   "E12",
+   "E13",
+   "E14",
+   "E15",
+   "E16",
+   "E17",
+   "E18",
+   "E19",
+   "E20",
+   "E21"
+  ],
+  "estimands_only_run": [
+   "est_t1_itt_cut_int",
+   "est_t1_itt_words_int",
+   "est_t1_itt_paste_int",
+   "est_t1_itt_sec_word_int",
+   "est_t1_itt_del_rate_int",
+   "est_t1_itt_key_char_int",
+   "est_t1_itt_sim_ai_int",
+   "est_t1_itt_typos_int",
+   "est_t1_itt_ngram_int",
+   "est_t1_itt_ttr_int",
+   "est_t1_itt_yule_int",
+   "est_t1_itt_creativity_int",
+   "est_t1_itt_peer_orig_int",
+   "est_t1_tot_cut_int",
+   "est_t1_tot_words_int",
+   "est_t1_tot_paste_int",
+   "est_t1_tot_sec_word_int",
+   "est_t1_tot_del_rate_int",
+   "est_t1_tot_key_char_int",
+   "est_t1_tot_sim_ai_int",
+   "est_t1_tot_typos_int",
+   "est_t1_tot_ngram_int",
+   "est_t1_tot_ttr_int",
+   "est_t1_tot_yule_int",
+   "est_t1_tot_creativity_int",
+   "est_t1_tot_peer_orig_int"
+  ]
+ },
+ "estimates": {
+  "est_E1_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E1_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E2_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E2_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E3_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E3_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E4_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E5_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E6_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E7_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E8_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E9_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E10_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E11_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E12_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E13_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E14_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E15_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E16_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E17_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E18_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E19_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E20_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E21_1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E22_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_key_char_1",
+   "other_estimand": false
+  },
+  "est_E22_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E22_3": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E23_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_del_rate_1",
+   "other_estimand": false
+  },
+  "est_E23_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E24_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_paste_1",
+   "other_estimand": false
+  },
+  "est_E24_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E25_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_words_1",
+   "other_estimand": false
+  },
+  "est_E25_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E26_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_sec_word_1",
+   "other_estimand": false
+  },
+  "est_E26_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E27_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_cut_1",
+   "other_estimand": false
+  },
+  "est_E27_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E28_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_sim_ai_1",
+   "other_estimand": false
+  },
+  "est_E28_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E29_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_typos_1",
+   "other_estimand": false
+  },
+  "est_E29_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E30_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_peer_orig_1",
+   "other_estimand": false
+  },
+  "est_E30_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E31_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_creativity_1",
+   "other_estimand": false
+  },
+  "est_E31_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E32_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_yule_1",
+   "other_estimand": false
+  },
+  "est_E32_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E33_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_ttr_1",
+   "other_estimand": false
+  },
+  "est_E33_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E34_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_ngram_1",
+   "other_estimand": false
+  },
+  "est_E34_2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E35_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_key_char_1",
+   "other_estimand": false
+  },
+  "est_E36_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_del_rate_1",
+   "other_estimand": false
+  },
+  "est_E37_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_paste_1",
+   "other_estimand": false
+  },
+  "est_E38_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_words_1",
+   "other_estimand": false
+  },
+  "est_E39_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_sec_word_1",
+   "other_estimand": false
+  },
+  "est_E40_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_cut_1",
+   "other_estimand": false
+  },
+  "est_E41_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_sim_ai_1",
+   "other_estimand": false
+  },
+  "est_E42_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_typos_1",
+   "other_estimand": false
+  },
+  "est_E43_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_peer_orig_1",
+   "other_estimand": false
+  },
+  "est_E44_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_creativity_1",
+   "other_estimand": false
+  },
+  "est_E45_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_yule_1",
+   "other_estimand": false
+  },
+  "est_E46_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_ttr_1",
+   "other_estimand": false
+  },
+  "est_E47_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_ngram_1",
+   "other_estimand": false
+  },
+  "est_E85_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_key_char_1",
+   "other_estimand": false
+  },
+  "est_E86_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_del_rate_1",
+   "other_estimand": false
+  },
+  "est_E87_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_paste_1",
+   "other_estimand": false
+  },
+  "est_E88_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_words_1",
+   "other_estimand": false
+  },
+  "est_E89_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_sec_word_1",
+   "other_estimand": false
+  },
+  "est_E90_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_cut_1",
+   "other_estimand": false
+  },
+  "est_E91_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_sim_ai_1",
+   "other_estimand": false
+  },
+  "est_E92_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_typos_1",
+   "other_estimand": false
+  },
+  "est_E95_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_peer_orig_1",
+   "other_estimand": false
+  },
+  "est_E96_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_creativity_1",
+   "other_estimand": false
+  },
+  "est_E97_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_yule_1",
+   "other_estimand": false
+  },
+  "est_E98_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_ttr_1",
+   "other_estimand": false
+  },
+  "est_E99_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t4_desc_ngram_1",
+   "other_estimand": false
+  },
+  "est_E123_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_sim_ai_highfam_1",
+   "other_estimand": false
+  },
+  "est_E149_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_sim_ai_highfam_1",
+   "other_estimand": false
+  },
+  "est_E136_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_itt_sim_ai_lowfam_1",
+   "other_estimand": false
+  },
+  "est_E162_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_t1_tot_sim_ai_lowfam_1",
+   "other_estimand": false
+  }
+ },
+ "design": {
+  "study": {
+   "scale": [
+    "micro",
+    "micro"
+   ],
+   "research_design": [
+    "online_rct",
+    "online_rct"
+   ],
+   "experimental_design": [
+    "across_person",
+    "across_person"
+   ],
+   "unit_of_analysis": [
+    "individual",
+    "individual"
+   ],
+   "data_source": [
+    [
+     "experimental_data"
+    ],
+    [
+     "experimental_data"
+    ]
+   ],
+   "period_start_year": [
+    null,
+    null
+   ],
+   "period_end_year": [
+    null,
+    null
+   ],
+   "sample_size": [
+    1718,
+    1718
+   ],
+   "preregistered": [
+    "yes",
+    "yes"
+   ],
+   "incentivized": [
+    "yes",
+    "no"
+   ],
+   "focus_topic": [
+    [
+     "other"
+    ],
+    [
+     "other"
+    ]
+   ],
+   "focus_dimension": [
+    [
+     "supply"
+    ],
+    []
+   ]
+  },
+  "tasks": {
+   "T1": {
+    "task_label": [
+     "summarizing_synthesis",
+     "summarizing_synthesis"
+    ],
+    "soc_major_group": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   }
+  },
+  "arms": {
+   "T1/C": {
+    "control_type": [
+     "no_ai_concurrent",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T1/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "OpenAI API",
+     "LLM-based app via OpenAI API"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T1/T2": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "OpenAI API",
+     "LLM-based app via OpenAI API"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T1/T3": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "OpenAI API",
+     "LLM-based app via OpenAI API"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T1/T4": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "other"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "gpt-4o-mini",
+     "gpt-4o-mini"
+    ],
+    "ai_role": [
+     "ai_only",
+     "ai_only"
+    ],
+    "is_agentic": [
+     true,
+     true
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T1/T5": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "other"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Qwen3-4B-Instruct-2507-4bit",
+     "Qwen3-4B-Instruct-2507-4bit"
+    ],
+    "ai_role": [
+     "ai_only",
+     "ai_only"
+    ],
+    "is_agentic": [
+     true,
+     true
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   }
+  }
+ }
+}

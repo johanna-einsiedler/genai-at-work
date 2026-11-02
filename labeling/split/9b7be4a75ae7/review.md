@@ -1,6 +1,6 @@
 # Split extraction, a trial — How Large Language Models Can Affect Clinical Reasoning: A Randomized Clinical Trial (9b7be4a75ae7)
 
-Four passes run 2026-11-01 08:07 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 90,094 input and 71,335 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 90,094 input and 71,335 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -684,9 +684,39 @@ Cells found on the page: 36/36 (table_cells).
 | T3 | T4 |  | Less Obvious Answers | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 4, panel Netherlands, col Intervention: Using LLM, row Less Obvious Answers |
 | T3 | T5 | T4 | Less Obvious Answers | full sample |  | main | ✓ | 50 |  |  | 0.146 |  | <0.001 | Table 4, panel Netherlands, col Intervention: Using LLM, row Less Obvious Answers |
 
-### Checks: 1 failing, 72 warnings
+### Checks: 31 failing, 133 warnings
 
 - **fail** `tasks[1].arms[1].n_arm` number_not_in_quote: n_arm = 30 does not appear in its quote
+- **fail** `estimates[est_ken_diag_t2]` source_cell_mismatch: effect 15.1 is not printed in the cited cell “7.9” (Table 2, row “Diagnostic Steps”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_invest_t2]` source_cell_mismatch: effect 17.1 is not printed in the cited cell “10.7” (Table 2, row “Investigative Steps”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_mgmt_t2]` source_cell_mismatch: effect 27.3 is not printed in the cited cell “15.7” (Table 2, row “Management Steps”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_nld_diag_t2]` source_cell_mismatch: effect 1.4 is not printed in the cited cell “7.9” (Table 2, row “Diagnostic Steps”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_nld_invest_t2]` source_cell_mismatch: effect 11.9 is not printed in the cited cell “10.7” (Table 2, row “Investigative Steps”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_nld_mgmt_t2]` source_cell_mismatch: effect 12.3 is not printed in the cited cell “15.7” (Table 2, row “Management Steps”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_idn_invest_std_t3]` source_cell_mismatch: effect 10.7 is not printed in the cited cell “7.7” (Table 3, row “Intervention: Using LLM”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_idn_mgmt_std_t3]` source_cell_mismatch: effect 15.8 is not printed in the cited cell “7.7” (Table 3, row “Intervention: Using LLM”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_idn_invest_int_t3]` source_cell_mismatch: effect -1.4 is not printed in the cited cell “5.8” (Table 3, row “Intervention*Cognitively Demanding Case”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_idn_mgmt_int_t3]` source_cell_mismatch: effect -14.1 is not printed in the cited cell “5.8” (Table 3, row “Intervention*Cognitively Demanding Case”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_diag_std_t3]` source_cell_mismatch: effect 14.8 is not printed in the cited cell “7.7” (Table 3, row “Intervention: Using LLM”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_invest_std_t3]` source_cell_mismatch: effect 16.8 is not printed in the cited cell “7.7” (Table 3, row “Intervention: Using LLM”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_mgmt_std_t3]` source_cell_mismatch: effect 27.1 is not printed in the cited cell “7.7” (Table 3, row “Intervention: Using LLM”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_diag_int_t3]` source_cell_mismatch: effect 13.2 is not printed in the cited cell “5.8” (Table 3, row “Intervention*Cognitively Demanding Case”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_invest_int_t3]` source_cell_mismatch: effect 0.5 is not printed in the cited cell “5.8” (Table 3, row “Intervention*Cognitively Demanding Case”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_mgmt_int_t3]` source_cell_mismatch: effect -12.1 is not printed in the cited cell “5.8” (Table 3, row “Intervention*Cognitively Demanding Case”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_qans_t4]` source_cell_mismatch: effect -0.002 is not printed in the cited cell “-0.008” (Table 4, row “Quality Per Answer”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_nans_t4]` source_cell_mismatch: effect 0.8 is not printed in the cited cell “0.491” (Table 4, row “Number of Answers”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_lessobv_t4]` source_cell_mismatch: effect 0.259 is not printed in the cited cell “0.294” (Table 4, row “Less Obvious Answers”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_nld_qans_t4]` source_cell_mismatch: effect -0.006 is not printed in the cited cell “-0.008” (Table 4, row “Quality Per Answer”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_nld_nans_t4]` source_cell_mismatch: effect 0.359 is not printed in the cited cell “0.491” (Table 4, row “Number of Answers”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_nld_lessobv_t4]` source_cell_mismatch: effect 0.146 is not printed in the cited cell “0.294” (Table 4, row “Less Obvious Answers”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_idn_diag_t2]` duplicate_source_cell: 3 estimates cite the same cell (Table 2, row 1, column 1): est_idn_diag_t2, est_ken_diag_t2, est_nld_diag_t2
+- **fail** `estimates[est_idn_invest_t2]` duplicate_source_cell: 3 estimates cite the same cell (Table 2, row 2, column 1): est_idn_invest_t2, est_ken_invest_t2, est_nld_invest_t2
+- **fail** `estimates[est_idn_mgmt_t2]` duplicate_source_cell: 3 estimates cite the same cell (Table 2, row 3, column 1): est_idn_mgmt_t2, est_ken_mgmt_t2, est_nld_mgmt_t2
+- **fail** `estimates[est_idn_diag_std_t3]` duplicate_source_cell: 6 estimates cite the same cell (Table 3, row 2, column 1): est_idn_diag_std_t3, est_idn_invest_std_t3, est_idn_mgmt_std_t3, est_ken_diag_std_t3, est_ken_invest_std_t3, est_ken_mgmt_std_t3
+- **fail** `estimates[est_idn_diag_int_t3]` duplicate_source_cell: 6 estimates cite the same cell (Table 3, row 4, column 1): est_idn_diag_int_t3, est_idn_invest_int_t3, est_idn_mgmt_int_t3, est_ken_diag_int_t3, est_ken_invest_int_t3, est_ken_mgmt_int_t3
+- **fail** `estimates[est_idn_qans_t4]` duplicate_source_cell: 3 estimates cite the same cell (Table 4, row 1, column 1): est_idn_qans_t4, est_ken_qans_t4, est_nld_qans_t4
+- **fail** `estimates[est_idn_nans_t4]` duplicate_source_cell: 3 estimates cite the same cell (Table 4, row 2, column 1): est_idn_nans_t4, est_ken_nans_t4, est_nld_nans_t4
+- **fail** `estimates[est_idn_lessobv_t4]` duplicate_source_cell: 3 estimates cite the same cell (Table 4, row 3, column 1): est_idn_lessobv_t4, est_ken_lessobv_t4, est_nld_lessobv_t4
 - **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 40 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 41 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].stats:n` number_on_page_not_in_quote: n = 40 is on the cited page but not in the quote
@@ -748,3 +778,49 @@ Cells found on the page: 36/36 (table_cells).
 - **warn** `tasks[2].results[10].stats:n` number_on_page_not_in_quote: n = 58 is on the cited page but not in the quote
 - **warn** `tasks[2].results[11].stats:n` number_on_page_not_in_quote: n = 50 is on the cited page but not in the quote
 - …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 3 of 3 aligned (3 in r2); arms 6 of 6; outcomes 6 of 6
+- estimands: 30 in both runs, 0 only here, 0 only in r2
+- estimates: 0 stable, 30 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 12/12, tasks 12/12, arms 42/48
+
+Disagreements:
+
+- `tasks[0].arms[0].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[0].results[1]`: estimate est_idn_diag_t2: run r2 gives n_ref=None, n_treat=None
+- `tasks[0].results[3]`: estimate est_idn_invest_t2: run r2 gives n_ref=None, n_treat=None
+- `tasks[0].results[5]`: estimate est_idn_mgmt_t2: run r2 gives n_ref=None, n_treat=None
+- `tasks[0].results[7]`: estimate est_idn_diag_std_t3: run r2 gives n_ref=None, n_treat=None
+- `tasks[0].results[9]`: estimate est_idn_invest_std_t3: run r2 gives n_ref=None, n_treat=None
+- `tasks[0].results[11]`: estimate est_idn_mgmt_std_t3: run r2 gives n_ref=None, n_treat=None
+- `tasks[0].results[13]`: estimate est_idn_diag_int_t3: run r2 gives n_ref=None, n_treat=None
+- `tasks[0].results[15]`: estimate est_idn_invest_int_t3: run r2 gives n_ref=None, n_treat=None
+- `tasks[0].results[17]`: estimate est_idn_mgmt_int_t3: run r2 gives n_ref=None, n_treat=None
+- `tasks[0].results[19]`: estimate est_idn_qans_t4: run r2 gives n_ref=None, n_treat=None
+- `tasks[0].results[21]`: estimate est_idn_nans_t4: run r2 gives n_ref=None, n_treat=None
+- `tasks[0].results[23]`: estimate est_idn_lessobv_t4: run r2 gives n_ref=None, n_treat=None
+- `tasks[1].arms[0].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[1].arms[1].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[1].results[1]`: estimate est_ken_diag_t2: run r2 gives n_ref=None, n_treat=None
+- `tasks[1].results[3]`: estimate est_ken_invest_t2: run r2 gives n_ref=None, n_treat=None
+- `tasks[1].results[5]`: estimate est_ken_mgmt_t2: run r2 gives n_ref=None, n_treat=None
+- `tasks[1].results[7]`: estimate est_ken_diag_std_t3: run r2 gives n_ref=None, n_treat=None
+- `tasks[1].results[9]`: estimate est_ken_invest_std_t3: run r2 gives n_ref=None, n_treat=None
+- `tasks[1].results[11]`: estimate est_ken_mgmt_std_t3: run r2 gives n_ref=None, n_treat=None
+- `tasks[1].results[13]`: estimate est_ken_diag_int_t3: run r2 gives n_ref=None, n_treat=None
+- `tasks[1].results[15]`: estimate est_ken_invest_int_t3: run r2 gives n_ref=None, n_treat=None
+- `tasks[1].results[17]`: estimate est_ken_mgmt_int_t3: run r2 gives n_ref=None, n_treat=None
+- `tasks[1].results[19]`: estimate est_ken_qans_t4: run r2 gives n_ref=None, n_treat=None
+- `tasks[1].results[21]`: estimate est_ken_nans_t4: run r2 gives n_ref=None, n_treat=None
+- `tasks[1].results[23]`: estimate est_ken_lessobv_t4: run r2 gives n_ref=None, n_treat=None
+- `tasks[2].arms[0].sample_expertise`: the runs give 'mixed' and 'expert'
+- `tasks[2].arms[1].sample_expertise`: the runs give 'mixed' and 'expert'
+- `tasks[2].results[1]`: estimate est_nld_diag_t2: run r2 gives n_ref=None, n_treat=None
+- `tasks[2].results[3]`: estimate est_nld_invest_t2: run r2 gives n_ref=None, n_treat=None
+- `tasks[2].results[5]`: estimate est_nld_mgmt_t2: run r2 gives n_ref=None, n_treat=None
+- `tasks[2].results[7]`: estimate est_nld_qans_t4: run r2 gives n_ref=None, n_treat=None
+- `tasks[2].results[9]`: estimate est_nld_nans_t4: run r2 gives n_ref=None, n_treat=None
+- `tasks[2].results[11]`: estimate est_nld_lessobv_t4: run r2 gives n_ref=None, n_treat=None

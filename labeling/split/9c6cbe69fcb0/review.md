@@ -1,6 +1,6 @@
 # Split extraction, a trial — Ambient AI Scribes in Clinical Practice: A Randomized Trial (9c6cbe69fcb0)
 
-Four passes run 2026-11-01 07:17 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 94,522 input and 53,217 output tokens, about $0.83. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 94,522 input and 53,217 output tokens, about $0.83. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -550,9 +550,39 @@ Numbers found on the page: 12/12.
 | T1 | T1 | C | Binary Mini-Z 2.0: Composite — joyful Workplace | full sample | postintervention | main | ✓ |  |  |  | 1.64 |  |  | Table 2, panel Binary Mini-Z 2.0, col DAX vs. Control Difference, row Composite — joyful Workplace |
 | T1 | T2 | C | Binary Mini-Z 2.0: Composite — joyful Workplace | full sample | postintervention | main | ✓ |  |  |  | 1.50 |  |  | Table 2, panel Binary Mini-Z 2.0, col Nabla vs. Control Difference, row Composite — joyful Workplace |
 
-### Checks: 4 failing, 0 warnings
+### Checks: 12 failing, 11 warnings
 
 - **fail** `tasks[0].task_embodiment` quote_not_found: quote not found in the PDF text (p. 1): "Routine clinical documentation in the electronic health record during patient visits."
 - **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 1): "Routine clinical documentation in the electronic health record during patient visits."
 - **fail** `tasks[0].interdependence` quote_not_found: quote not found in the PDF text (p. 1): "Routine clinical documentation in the electronic health record during patient visits."
 - **fail** `tasks[0].resources_context` quote_not_found: quote not found in the PDF text (p. 1): "Routine clinical documentation in the electronic health record during patient visits."
+- **fail** `estimates[est_E19]` source_cell_mismatch: effect 1.87 is not printed in the cited cell “1.51” (Table 2, row “Supportive work environment”, column “DAX vs. Control Difference”)
+- **fail** `estimates[est_E20]` source_cell_mismatch: effect 1.84 is not printed in the cited cell “1.55” (Table 2, row “Supportive work environment”, column “Nabla vs. Control Difference”)
+- **fail** `estimates[est_E21]` source_cell_mismatch: effect 1.9 is not printed in the cited cell “1.41” (Table 2, row “Work pace and EMR stress”, column “DAX vs. Control Difference”)
+- **fail** `estimates[est_E22]` source_cell_mismatch: effect 1.87 is not printed in the cited cell “1.20” (Table 2, row “Work pace and EMR stress”, column “Nabla vs. Control Difference”)
+- **fail** `estimates[est_E7]` duplicate_source_cell: 2 estimates cite the same cell (Table 2, row 5, column 1): est_E7, est_E19
+- **fail** `estimates[est_E8]` duplicate_source_cell: 2 estimates cite the same cell (Table 2, row 5, column 3): est_E8, est_E20
+- **fail** `estimates[est_E9]` duplicate_source_cell: 2 estimates cite the same cell (Table 2, row 6, column 1): est_E9, est_E21
+- **fail** `estimates[est_E10]` duplicate_source_cell: 2 estimates cite the same cell (Table 2, row 6, column 3): est_E10, est_E22
+- **warn** `estimates[est_E1]` number_not_in_source_row: p_value = 0.66 is not in the cited row “Time in notes per note†” nor its SE row
+- **warn** `estimates[est_E19]` number_not_in_source_row: ci_low = 0.83 is not in the cited row “Supportive work environment” nor its SE row
+- **warn** `estimates[est_E19]` number_not_in_source_row: ci_high = 4.23 is not in the cited row “Supportive work environment” nor its SE row
+- **warn** `estimates[est_E20]` number_not_in_source_row: ci_low = 0.82 is not in the cited row “Supportive work environment” nor its SE row
+- **warn** `estimates[est_E20]` number_not_in_source_row: ci_high = 4.14 is not in the cited row “Supportive work environment” nor its SE row
+- **warn** `estimates[est_E21]` number_not_in_source_row: ci_low = 0.17 is not in the cited row “Work pace and EMR stress” nor its SE row
+- **warn** `estimates[est_E21]` number_not_in_source_row: ci_high = 21.54 is not in the cited row “Work pace and EMR stress” nor its SE row
+- **warn** `estimates[est_E22]` number_not_in_source_row: ci_low = 0.17 is not in the cited row “Work pace and EMR stress” nor its SE row
+- **warn** `estimates[est_E22]` number_not_in_source_row: ci_high = 21.19 is not in the cited row “Work pace and EMR stress” nor its SE row
+- **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “DAX vs. Control 95% CI” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[0].header[4]` exhibit_column_unreferenced: column “Nabla vs. Control 95% CI” of Table 2 is never cited although the panel is in use
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 3 of 3; outcomes 12 of 12
+- estimands: 24 in both runs, 0 only here, 2 only in r2
+- estimates: 24 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 12/12, tasks 3/4, arms 24/24
+
+Disagreements:
+
+- `tasks[0].task_label`: the runs give 'writing' and 'summarizing_synthesis'

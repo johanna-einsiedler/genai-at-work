@@ -1,0 +1,621 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 4,
+   "caption": "Dataset summary for treatment and control groups.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Property",
+      "T reatment",
+      "Control"
+     ],
+     "rows": [
+      [
+       "Repositories",
+       "103",
+       "148"
+      ],
+      [
+       "Developer–repo pairs",
+       "669",
+       "228"
+      ],
+      [
+       "Enriched PRs",
+       "22,792",
+       "6,656"
+      ],
+      [
+       "Reviews analyzed",
+       "47,468",
+       "7,168"
+      ],
+      [
+       "Qualified reviewers",
+       "532",
+       "–"
+      ],
+      [
+       "Median before/after (days)",
+       "349 / 344",
+       "–"
+      ],
+      [
+       "Observation window",
+       "7 months before/after first agent PR",
+       "Full history"
+      ],
+      [
+       "Split criterion",
+       "First agent PR",
+       "Median PR date"
+      ]
+     ],
+     "markdown": "| Property | T reatment | Control |\n|---|---|---|\n| Repositories | 103 | 148 |\n| Developer–repo pairs | 669 | 228 |\n| Enriched PRs | 22,792 | 6,656 |\n| Reviews analyzed | 47,468 | 7,168 |\n| Qualified reviewers | 532 | – |\n| Median before/after (days) | 349 / 344 | – |\n| Observation window | 7 months before/after first agent PR | Full history |\n| Split criterion | First agent PR | Median PR date |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 11,
+   "cells_found": 11,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 2",
+   "page": 6,
+   "caption": "DiD results for coding effort (BH-adjusted).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Metric",
+      "T reat. ∆",
+      "Ctrl. ∆",
+      "DiD pad j",
+      "r",
+      "Agent-Sp."
+     ],
+     "rows": [
+      [
+       "PR Size",
+       "+0.0",
+       "−10.5",
+       "+10.5",
+       "0.053",
+       "−0.101",
+       "No"
+      ],
+      [
+       "Files Changed",
+       "+0.0",
+       "+0.0",
+       "+0.0",
+       "0.877",
+       "0.007",
+       "No"
+      ],
+      [
+       "Commits/PR",
+       "+0.0",
+       "+0.0",
+       "+0.0",
+       "0.836",
+       "−0.018",
+       "No"
+      ],
+      [
+       "PR Description",
+       "+121.5",
+       "+0.0",
+       "+121.5",
+       "<0.001",
+       "−0.323",
+       "Y es"
+      ]
+     ],
+     "markdown": "| Metric | T reat. ∆ | Ctrl. ∆ | DiD pad j | r | Agent-Sp. |\n|---|---|---|---|---|---|\n| PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No |\n| Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No |\n| Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No |\n| PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 20,
+   "cells_found": 20,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 3",
+   "page": 7,
+   "caption": "DiD results for testing discipline (BH-adjusted). All three effects remained significant after comparative validation.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Metric",
+      "T reat. ∆",
+      "Ctrl. ∆",
+      "DiD pad j",
+      "r",
+      "Agent-Sp."
+     ],
+     "rows": [
+      [
+       "Test File Ratio",
+       "0.0",
+       "0.0",
+       "0.0",
+       "<0.001",
+       "−0.158",
+       "Y es"
+      ],
+      [
+       "Co-change Rate",
+       "0.0",
+       "0.0",
+       "0.0",
+       "<0.001",
+       "−0.157",
+       "Y es"
+      ],
+      [
+       "Prod. Co-change",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.006",
+       "−0.139",
+       "Y es"
+      ]
+     ],
+     "markdown": "| Metric | T reat. ∆ | Ctrl. ∆ | DiD pad j | r | Agent-Sp. |\n|---|---|---|---|---|---|\n| Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es |\n| Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es |\n| Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 15,
+   "cells_found": 15,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 4",
+   "page": 8,
+   "caption": "DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Metric",
+      "T reat. ∆",
+      "Ctrl. ∆",
+      "DiD pad j",
+      "r",
+      "Agent-Sp."
+     ],
+     "rows": [
+      [
+       "Inline Comments",
+       "−1.00",
+       "+0.00",
+       "−1.00",
+       "0.649",
+       "−0.039",
+       "No"
+      ],
+      [
+       "Turnaround (h)",
+       "−1.59",
+       "−0.05",
+       "−1.54",
+       "0.090",
+       "0.094",
+       "No"
+      ],
+      [
+       "Changes Req’d",
+       "+0.00",
+       "+0.00",
+       "+0.00",
+       "0.828",
+       "0.022",
+       "No"
+      ],
+      [
+       "Approval Rate",
+       "+0.05",
+       "+0.00",
+       "+0.05",
+       "0.877",
+       "−0.009",
+       "No"
+      ]
+     ],
+     "markdown": "| Metric | T reat. ∆ | Ctrl. ∆ | DiD pad j | r | Agent-Sp. |\n|---|---|---|---|---|---|\n| Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No |\n| Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No |\n| Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No |\n| Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 20,
+   "cells_found": 20,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 5",
+   "page": 10,
+   "caption": "Summary of within-subject and DiD findings across all metrics (BH-adjusted).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "RQ",
+      "Metric",
+      "pW S",
+      "r",
+      "p DiD",
+      "Conf.",
+      "Conclusion"
+     ],
+     "rows": [
+      [
+       "RQ1",
+       "PR Size",
+       "0.805",
+       "0.011",
+       "0.053",
+       "0/4",
+       "No effect"
+      ],
+      [
+       "RQ1",
+       "Files Changed",
+       "0.004",
+       "0.154",
+       "0.877",
+       "1/4",
+       "Ecosystem trend"
+      ],
+      [
+       "RQ1",
+       "Commits/PR",
+       "0.022",
+       "0.121",
+       "0.836",
+       "1/4",
+       "Ecosystem trend"
+      ],
+      [
+       "RQ1",
+       "PR Description",
+       "<.001",
+       "0.561",
+       "<.001",
+       "4/4",
+       "agent-associated (large)"
+      ],
+      [
+       "RQ2",
+       "Test File Ratio",
+       "0.021",
+       "0.203",
+       "<.001",
+       "3/4",
+       "agent-associated (small)"
+      ],
+      [
+       "RQ2",
+       "Co-change Rate",
+       "0.008",
+       "0.144",
+       "<.001",
+       "4/4",
+       "agent-associated (small)"
+      ],
+      [
+       "RQ2",
+       "Prod. Co-change",
+       "0.010",
+       "0.137",
+       "0.006",
+       "3/4",
+       "agent-associated (small)"
+      ],
+      [
+       "RQ3",
+       "Inline Comments",
+       "<.001",
+       "0.244",
+       "0.649",
+       "1/4",
+       "Ecosystem trend"
+      ],
+      [
+       "RQ3",
+       "Turnaround",
+       "<.001",
+       "0.192",
+       "0.090",
+       "2/4",
+       "Ecosystem trend"
+      ],
+      [
+       "RQ3",
+       "Changes Req’d",
+       "<.001",
+       "0.259",
+       "0.828",
+       "1/4",
+       "Ecosystem trend"
+      ],
+      [
+       "RQ3",
+       "Approval Rate",
+       "<.001",
+       "0.411",
+       "0.877",
+       "1/4",
+       "Ecosystem trend"
+      ]
+     ],
+     "markdown": "| RQ | Metric | pW S | r | p DiD | Conf. | Conclusion |\n|---|---|---|---|---|---|---|\n| RQ1 | PR Size | 0.805 | 0.011 | 0.053 | 0/4 | No effect |\n| RQ1 | Files Changed | 0.004 | 0.154 | 0.877 | 1/4 | Ecosystem trend |\n| RQ1 | Commits/PR | 0.022 | 0.121 | 0.836 | 1/4 | Ecosystem trend |\n| RQ1 | PR Description | <.001 | 0.561 | <.001 | 4/4 | agent-associated (large) |\n| RQ2 | Test File Ratio | 0.021 | 0.203 | <.001 | 3/4 | agent-associated (small) |\n| RQ2 | Co-change Rate | 0.008 | 0.144 | <.001 | 4/4 | agent-associated (small) |\n| RQ2 | Prod. Co-change | 0.010 | 0.137 | 0.006 | 3/4 | agent-associated (small) |\n| RQ3 | Inline Comments | <.001 | 0.244 | 0.649 | 1/4 | Ecosystem trend |\n| RQ3 | Turnaround | <.001 | 0.192 | 0.090 | 2/4 | Ecosystem trend |\n| RQ3 | Changes Req’d | <.001 | 0.259 | 0.828 | 1/4 | Ecosystem trend |\n| RQ3 | Approval Rate | <.001 | 0.411 | 0.877 | 1/4 | Ecosystem trend |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 55,
+   "cells_found": 55,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 5,
+   "caption": "Parallel pre-adoption trends for treatment repositories and median-split control repositories used in the Difference-in-Differences analysis.",
+   "numbers": [],
+   "note": "Figure shows parallel trends, no raw numbers provided in text.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 2",
+   "page": 6,
+   "caption": "Distribution of coding effort metrics before and after agent adoption.",
+   "numbers": [],
+   "note": "Figure shows distribution of metrics, no raw numbers provided in text.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 3",
+   "page": 7,
+   "caption": "Distribution of testing discipline metrics before and after agent adoption.",
+   "numbers": [],
+   "note": "Figure shows distribution of testing metrics, no raw numbers provided in text.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 4",
+   "page": 8,
+   "caption": "Distribution of review behavior metrics before and after agent adoption.",
+   "numbers": [],
+   "note": "Figure shows distribution of review metrics, no raw numbers provided in text.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 2,
+   "quote": "To answer this question, we conduct a longitudinal study of 669 developers across 103 repositories using the AIDev dataset and complement within-subject analyses with a (DiD) design using 228 control developers from repositories without agent activity.",
+   "about": "Sample sizes and study design.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Controlled experiments show substantial improvements in task completion speed – for example, Peng et al. [15] report a 55.8% increase in task completion speed with GitHub Copilot, while Ziegler et al.[26] find similar perceived productivity benefits.",
+   "about": "Productivity benefits in prior studies.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "We retain repositories that exhibit sustained agent activity spanning at least 90 calendar days, defined as a minimum of 90 days between the first and last agent-authored pull request, contain human-authored merged PRs in both pre- and post-adoption periods, and include at least one qualifying developer, yielding 103 treatment repositories.",
+   "about": "Repository inclusion criteria and sample size.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "We retain developers who contributed at least five merged PRs in both periods within the same repository, a threshold chosen to balance statistical stability with sample retention.",
+   "about": "Developer inclusion criteria.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria, yielding 228 qualified developers.",
+   "about": "Control group sample sizes.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "To ensure data reliability, we remove invalid timestamps, exclude review turnaround times exceeding 720 hours (30 days), and retain only reviewers active in both periods.",
+   "about": "Data filtering criteria.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Coding-related metrics are filtered to reduce the influence of extreme values, and when developer-period groups exceed 20 PRs, we randomly subsample 20 to balance statistical stability and computational cost.",
+   "about": "Sampling and filtering threshold.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "We operationalize developer behavior using 11 metrics across three dimensions, aggregating all measures per developer per period using medians for volume-based metrics and means for proportions.",
+   "about": "Number of metrics and aggregation methods.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "To further reduce selection bias between treatment and control repositories, we perform one-to-one nearest-neighbor propensity-score matching [18] based on programming language and log star count (caliper 0.2 standard deviations), achieving 83.2% language overlap and a median log star-distance of 0.52.",
+   "about": "Propensity score matching parameters.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "We also conduct a dose-response analysis by dividing repositories according to the median level of agent activity (14 PRs) to examine whether stronger agent exposure is associated with larger behavioral changes.",
+   "about": "Threshold for dose-response analysis.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Allp-values are adjusted using the Benjamini–Hochberg [4] procedure across 11 tests (α= 0.05).",
+   "about": "Multiple testing correction parameters.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.",
+   "about": "Final dataset size.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Across our analyses, seven of ten within-subject significant findings do not survive DiD validation, corresponding to a potential 70% misattribution rate for within-subject-only designs in this setting.",
+   "about": "Rate of misattribution in within-subject designs.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "PR Size. shows no significant change (pad j = 0.805, r = 0.011, negligible).",
+   "about": "Effect on PR size.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "The near-equal split between developers who increase versus decrease PR size (49.8% vs. 50.2%) indicates the absence of any systematic directional shift.",
+   "about": "Split in developer behavior regarding PR size.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+   "about": "Within-subject differences for files changed and commits per PR.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.",
+   "about": "Changes in PR description length.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Treatment developers increase descriptions by+121.5 characters, while control developers show no change (pad j< 0.001, r =−0.323, medium effect).",
+   "about": "DiD effect on PR description length.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Low-exposure developers increase description length by+67.5% (p< 0.001, r = 0.601), while high-exposure developers increase by+107.4% (p < 0.001, r = 0.545), a difference of+39.8 percentage points.",
+   "about": "Effect of agent exposure on PR description length.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Nevertheless, a statistically significant difference is observed (pad j = 0.021,r = 0.203, small).",
+   "about": "Statistical significance of test file ratio change.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Although only 16.9% of developers increase their test file ratio, the magnitude of those increases is sufficient to produce a meaningful rank-based effect, suggesting that testing improvements are concentrated within a subset of developers rather than uniformly across the population.",
+   "about": "Increase in test file ratio among developers.",
+   "check": "near_page"
+  },
+  {
+   "page": 7,
+   "quote": "The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).",
+   "about": "Increase in co-change rate.",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).",
+   "about": "Increase in production-conditioned co-change rate.",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).",
+   "about": "Decrease in inline comments per review.",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Only 34.8% of reviewers increase their commenting activity, indicating a broad reduction in review detail after adoption.",
+   "about": "Percentage of reviewers who increased commenting.",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192), with 57.0% of reviewers completing reviews more quickly.",
+   "about": "Decrease in median turnaround time for reviews.",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "The proportion of reviews requesting changes declines (3.5%→2.6%, pad j< 0.001, r = 0.259).",
+   "about": "Decline in proportion of reviews requesting changes.",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Only 18.2% of reviewers increase their rate of requesting changes, indicating that most reviewers become less strict in enforcing revisions.",
+   "about": "Percentage of reviewers increasing change requests.",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411), representing the strongest within-subject effect in review behavior.",
+   "about": "Increase in PR approval rate.",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "A majority of reviewers (60.2%) approve a higher proportion of PRs after adoption, reinforcing the shift toward more permissive review practices.",
+   "about": "Percentage of reviewers who approve more PRs.",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "All DiD effect sizes are negligible (|r|≤0.039 for three metrics).",
+   "about": "Effect sizes from DiD analysis.",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Turnaround time shows the largest treatment–control difference (−1.54 hours) but does not survive multiple testing correction (pad j = 0.090).",
+   "about": "Turnaround time difference between treatment and control.",
+   "check": "table_cells"
+  },
+  {
+   "page": 9,
+   "quote": "Because our analysis includes only reviewers active in both periods (n = 532), the findings likely represent conservative estimates of changes in review behavior.",
+   "about": "Number of reviewers active in both periods.",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "For example, 65.3% of developers increase PR description length after adoption, whereas 34.7% decrease it; similarly, 34.8% increase inline review comments while 65.2% decrease them.",
+   "about": "Heterogeneity in developer behavioral changes.",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "Developers in high-exposure repositories increase PR description length by+107.4%, compared with +67.5% in low-exposure repositories, indicating that the magnitude of the effect scales with agent usage.",
+   "about": "Dose-response effect on PR description length.",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "This study examined whether AI coding agent adoption changes how developers code, test, and review using a longitudinal within-subject design with comparative validation across 669 developer–repository pairs.",
+   "about": "Summary of study sample and design.",
+   "check": "page"
+  }
+ ]
+}

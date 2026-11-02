@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI Can Help Workers Gain New Technical Capabilities Without Gaining Knowledge (af044e33a478)
 
-Four passes run 2026-11-01 07:30 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 138,045 input and 150,046 output tokens, about $2.08. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 138,045 input and 150,046 output tokens, about $2.08. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -2006,7 +2006,7 @@ Numbers found on the page: 6/6.
 | T6 | C |  | Task 2 Submitted | full sample |  | reference | ✓ |  | 0.83 |  |  |  |  | Table B5, col (2), row GenAI Treatment Assigned (Trt) |
 | T6 | T1 | C | Task 2 Submitted | full sample |  | main | ✓ |  |  |  | 0.043 | 0.03 |  | Table B5, col (2), row GenAI Treatment Assigned (Trt) |
 
-### Checks: 57 failing, 225 warnings
+### Checks: 57 failing, 333 warnings
 
 - **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 16): "Workers are asked to clean, merge, and filter two datasets... identifying the five customers with the highest average by"
 - **fail** `tasks[4].task_structure` quote_not_found: quote not found in the PDF text (p. 8): "ask the workers to report their opinions on the likelihood of ChatGPT correctly answering the questions"
@@ -2126,3 +2126,23 @@ Numbers found on the page: 6/6.
 - **warn** `tasks[1].results[10].effect:se` number_on_page_not_in_quote: se = 0.026 is on the cited page but not in the quote
 - **warn** `tasks[1].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 330 is on the cited page but not in the quote
 - …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 6 of 6 aligned (6 in r2); arms 3 of 3; outcomes 30 of 31
+- estimands: 53 in both runs, 33 only here, 2 only in r2
+- estimates: 30 stable, 2 with a differing field, 65 without a counterpart in r2, 24 extra in r2
+- design cells equal: study 10/12, tasks 20/24, arms 118/120
+
+Disagreements:
+
+- `study.scale`: the runs give 'micro' and 'meso'
+- `study.sample_size`: the runs give 531 and 487
+- `tasks[0].results[10]`: estimate est_Score_Coding_FS_rob4: run r2 gives n_obs=None, ci_low=0.471, ci_high=0.556
+- `tasks[0].results[20]`: estimate est_Score_Coding_Basic_main: run r2 gives mean_ref=-0.63, role=supporting
+- `tasks[2].task_label`: the runs give 'data_analysis' and 'forecasting'
+- `tasks[3].arms[1].ai_role`: the runs give 'none' and 'open_ended_assistance'
+- `tasks[4].task_label`: the runs give 'evaluation_selection' and 'forecasting'
+- `tasks[4].soc_major_group`: the runs give '15' and 'not_applicable'
+- `tasks[4].arms[1].ai_role`: the runs give 'none' and 'open_ended_assistance'
+- `tasks[5].task_label`: the runs give 'data_analysis' and 'other'

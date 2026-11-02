@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative artificial intelligence produces differential academic outcomes across socioeconomic, linguistic, and disability contexts (c3dd2c565d1b)
 
-Four passes run 2026-11-01 07:41 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 111,921 input and 75,735 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 111,921 input and 75,735 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -592,3 +592,17 @@ Shows intersectional effects of AI use.
 - **warn** `tasks[0].results[57]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'no_ai_concurrent'
 - **warn** `tasks[0].results[55].effect_type` other_without_term: effect_type is other without a proposed term
 - **warn** `tasks[0].results[57].effect_type` other_without_term: effect_type is other without a proposed term
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 3 of 3
+- estimands: 24 in both runs, 7 only here, 13 only in r2
+- estimates: 17 stable, 4 with a differing field, 8 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 12/12, tasks 4/4, arms 16/16
+
+Disagreements:
+
+- `tasks[0].results[37]`: estimate est_19: run r2 gives mean_ref=52, sd_ref=12, mean_treat=58, sd_treat=14
+- `tasks[0].results[39]`: estimate est_20: run r2 gives mean_ref=45, sd_ref=12, mean_treat=42, sd_treat=11
+- `tasks[0].results[55]`: estimate est_30: run r2 gives effect_value=31.0
+- `tasks[0].results[57]`: estimate est_31: run r2 gives effect_value=61.0

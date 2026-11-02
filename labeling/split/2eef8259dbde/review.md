@@ -1,6 +1,6 @@
 # Split extraction, a trial — Shifting Work Patterns with Generative AI (2eef8259dbde)
 
-Four passes run 2026-10-31 02:27 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 159,180 input and 119,767 output tokens, about $1.76. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:00 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 159,180 input and 119,767 output tokens, about $1.76. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1291,7 +1291,7 @@ Note: These plots show the coefficients from regressions similar to Equation (1)
 | T1 | T1 | C | Word out-of-hours session time | Full sample | Months 4-6 | main | ✓ |  |  |  | 0.037 | 0.025 |  | Table D.2, col OLS (SE), row Word out-of-hours session time |
 | T1 | T1 | C | Word out-of-hours session time | Full sample | Months 4-6 | supporting |  |  |  |  | 0.051 | 0.034 |  | Table D.2, col IV (SE), row Word out-of-hours session time |
 
-### Checks: 36 failing, 86 warnings
+### Checks: 36 failing, 132 warnings
 
 - **fail** `tasks[0].results[0].stats:sd` number_not_in_quote: sd = 6.81 does not appear in its quote
 - **fail** `tasks[0].results[3].stats:sd` number_not_in_quote: sd = 11.08 does not appear in its quote
@@ -1390,3 +1390,32 @@ Note: These plots show the coefficients from regressions similar to Equation (1)
 - **warn** `tasks[0].results[85].effect:se` number_on_page_not_in_quote: se = 0.019 is on the cited page but not in the quote
 - **warn** `tasks[0].results[86].effect:se` number_on_page_not_in_quote: se = 0.027 is on the cited page but not in the quote
 - …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 27 of 27
+- estimands: 31 in both runs, 32 only here, 5 only in r2
+- estimates: 36 stable, 19 with a differing field, 8 without a counterpart in r2, 2 extra in r2 (27 matched by their cell under another estimand)
+- design cells equal: study 12/12, tasks 4/4, arms 16/16
+
+Disagreements:
+
+- `tasks[0].results[54]`: estimate est_e_o1_t3_dir: run r2 gives effect_value=-0.37, se=0.17, role=supporting
+- `tasks[0].results[64]`: estimate est_e_o19_td2_ols: run r2 gives role=robustness
+- `tasks[0].results[65]`: estimate est_e_o19_td2_iv: run r2 gives role=robustness
+- `tasks[0].results[67]`: estimate est_e_o20_td2_ols: run r2 gives role=robustness
+- `tasks[0].results[68]`: estimate est_e_o20_td2_iv: run r2 gives role=robustness
+- `tasks[0].results[70]`: estimate est_e_o21_td2_ols: run r2 gives role=robustness
+- `tasks[0].results[71]`: estimate est_e_o21_td2_iv: run r2 gives role=robustness
+- `tasks[0].results[73]`: estimate est_e_o22_td2_ols: run r2 gives role=robustness
+- `tasks[0].results[74]`: estimate est_e_o22_td2_iv: run r2 gives role=robustness
+- `tasks[0].results[76]`: estimate est_e_o23_td2_ols: run r2 gives role=robustness
+- `tasks[0].results[77]`: estimate est_e_o23_td2_iv: run r2 gives role=robustness
+- `tasks[0].results[79]`: estimate est_e_o24_td2_ols: run r2 gives role=robustness
+- `tasks[0].results[80]`: estimate est_e_o24_td2_iv: run r2 gives role=robustness
+- `tasks[0].results[82]`: estimate est_e_o25_td2_ols: run r2 gives role=robustness
+- `tasks[0].results[83]`: estimate est_e_o25_td2_iv: run r2 gives role=robustness
+- `tasks[0].results[85]`: estimate est_e_o26_td2_ols: run r2 gives role=robustness
+- `tasks[0].results[86]`: estimate est_e_o26_td2_iv: run r2 gives role=robustness
+- `tasks[0].results[88]`: estimate est_e_o27_td2_ols: run r2 gives role=robustness
+- `tasks[0].results[89]`: estimate est_e_o27_td2_iv: run r2 gives role=robustness

@@ -1,0 +1,1407 @@
+{
+ "tasks": [
+  {
+   "quote": "Participants complete a set of information-seeking tasks. Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine, “AI system A.”",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Medical information-seeking task",
+   "description": "Participants completed 8 information-seeking tasks to determine the correct yes-or-no answer to factual medical questions, with or without access to responses from a fictional LLM-infused search engine.",
+   "sample": "404 U.S.-based MTurk workers",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Control: Participants see AI responses without any expression of uncertainty.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "AI responses without any expression of uncertainty",
+   "sample": "U.S.-based MTurk workers",
+   "n": 104,
+   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Uncertain1st: Participants see AI responses and half of the time these responses include uncertainty expressed in the first person, with personal pronouns",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Uncertain1st",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI responses, half of which include uncertainty expressed in the first person",
+   "sample": "U.S.-based MTurk workers",
+   "n": 92,
+   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st...",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "UncertainGeneral: Participants see AI responses and half of the time these responses include uncertainty expressed in a general perspective, without personal pronouns",
+   "page": 4,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "UncertainGeneral",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI responses, half of which include uncertainty expressed in a general perspective",
+   "sample": "U.S.-based MTurk workers",
+   "n": 94,
+   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral...",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "No-AI: Participants are not told about the AI system and do not see AI responses.",
+   "page": 4,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "No-AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "No access to the AI system",
+   "sample": "U.S.-based MTurk workers",
+   "n": 114,
+   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the Uncertain1st and UncertainGeneral conditions, the AI system expresses uncertainty in its answers for half the questions — we refer to them as uncertain answers versus not uncertain answers.",
+   "page": 4,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Uncertain1st Not Uncertain",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Instances with AI answers that are not uncertain within the Uncertain1st condition",
+   "sample": "Participants in the Uncertain1st condition",
+   "n": 92,
+   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st...",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the Uncertain1st and UncertainGeneral conditions, the AI system expresses uncertainty in its answers for half the questions — we refer to them as uncertain answers versus not uncertain answers.",
+   "page": 4,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Uncertain1st Uncertain",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Instances with AI answers that are uncertain within the Uncertain1st condition",
+   "sample": "Participants in the Uncertain1st condition",
+   "n": 92,
+   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st...",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the Uncertain1st and UncertainGeneral conditions, the AI system expresses uncertainty in its answers for half the questions — we refer to them as uncertain answers versus not uncertain answers.",
+   "page": 4,
+   "arm_id": "T6",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "UncertainGeneral Not Uncertain",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Instances with AI answers that are not uncertain within the UncertainGeneral condition",
+   "sample": "Participants in the UncertainGeneral condition",
+   "n": 94,
+   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral...",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the Uncertain1st and UncertainGeneral conditions, the AI system expresses uncertainty in its answers for half the questions — we refer to them as uncertain answers versus not uncertain answers.",
+   "page": 4,
+   "arm_id": "T7",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "UncertainGeneral Uncertain",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Instances with AI answers that are uncertain within the UncertainGeneral condition",
+   "sample": "Participants in the UncertainGeneral condition",
+   "n": 94,
+   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral...",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Agree: TRUE if the participant’s final answer is the same as the AI system’s answer; FALSE otherwise.",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Agreement with the AI system's answer",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "TRUE if the participant’s final answer is the same as the AI system’s answer",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "ConfidenceAI: Rating on the question “How confident are you in AI system A’s answer?” on a 5-point scale.",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Confidence in AI system's answer",
+   "unit": "1-5",
+   "direction": "up",
+   "how_measured": "Self-reported rating on a 5-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "ConfidenceAnswer: Rating on the question “How confident are you in your final answer?” on a 5-point scale.",
+   "page": 5,
+   "outcome_id": "O3",
+   "measure": "Confidence in own final answer",
+   "unit": "1-5",
+   "direction": "up",
+   "how_measured": "Self-reported rating on a 5-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "LinkClick: TRUE if the participant clicks on one or more links in the system’s answer; FALSE otherwise.",
+   "page": 5,
+   "outcome_id": "O4",
+   "measure": "Clicked on links in AI answer",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Behavioral tracking of link clicks",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "UseAI: TRUE if the participant selected “AI system A’s answer” in the question “What is your final answer based on? (Select all that apply)”; FALSE otherwise.",
+   "page": 5,
+   "outcome_id": "O5",
+   "measure": "Final answer based on AI system's answer",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "Self-reported selection from a list of resources",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "UseLink: TRUE if they selected “Your own reading of the linked sources in AI system A’s answer” in the above question; FALSE otherwise.",
+   "page": 5,
+   "outcome_id": "O6",
+   "measure": "Final answer based on linked sources",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Self-reported selection from a list of resources",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "UseInternet: TRUE if they selected “Your own Internet search” in the above question.; FALSE otherwise.",
+   "page": 5,
+   "outcome_id": "O7",
+   "measure": "Final answer based on own Internet search",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Self-reported selection from a list of resources",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "TrustBelief: Average rating on six statements adapted from the trust scale by McKnight et al.",
+   "page": 5,
+   "outcome_id": "O8",
+   "measure": "Trust beliefs in AI system",
+   "unit": "1-5",
+   "direction": "up",
+   "how_measured": "Average of 6 self-reported items on a 5-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "TrustIntention: Average rating on four statements adapted from the trust scale by McKnight et al.",
+   "page": 5,
+   "outcome_id": "O9",
+   "measure": "Trust intentions toward AI system",
+   "unit": "1-5",
+   "direction": "up",
+   "how_measured": "Average of 4 self-reported items on a 5-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Anthropomorphism: Average rating on four items from the Godspeed Questionnaire Series",
+   "page": 5,
+   "outcome_id": "O10",
+   "measure": "Perceived anthropomorphism of AI system",
+   "unit": "1-5",
+   "direction": "neutral",
+   "how_measured": "Average of 4 self-reported items on a 5-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Transparency: Average rating on two statements: “I feel I had a good understanding of what AI system A’s answers were based on” and “I feel I had a good understanding of when AI system A’s answers might be wrong.”",
+   "page": 5,
+   "outcome_id": "O11",
+   "measure": "Perceived transparency of AI system",
+   "unit": "1-5",
+   "direction": "up",
+   "how_measured": "Average of 2 self-reported items on a 5-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Correct: TRUE if the participant’s final answer is correct; FALSE otherwise.",
+   "page": 5,
+   "outcome_id": "O12",
+   "measure": "Correctness of final answer",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Comparison of participant's answer against the known ground truth",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Time: Number of minutes from when the participant saw the task to when they clicked next.",
+   "page": 5,
+   "outcome_id": "O13",
+   "measure": "Time on task",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "Behavioral tracking of time spent",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Agree, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on ConfidenceAI, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on ConfidenceAnswer, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on LinkClick, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on UseAI, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on UseLink, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on UseInternet, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on TrustBelief, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on TrustIntention, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Anthropomorphism, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Transparency, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Correct, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T1_C_O13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Agree, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on ConfidenceAI, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on ConfidenceAnswer, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on LinkClick, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on UseAI, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on UseLink, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O7",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on UseInternet, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on TrustBelief, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O9",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on TrustIntention, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Anthropomorphism, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Transparency, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O12",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Correct, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T2_C_O13",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T3_C_O1",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, No-AI versus Control on Agree, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T3_C_O3",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, No-AI versus Control on ConfidenceAnswer, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T3_C_O7",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, No-AI versus Control on UseInternet, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T3_C_O12",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, No-AI versus Control on Correct, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Between-condition analysis. We compare DVs across conditions. We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 7,
+   "estimand_id": "Est_T3_C_O13",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Medical information-seeking task, No-AI versus Control on Time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T4_C2_O1",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on Agree, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T4_C2_O2",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on ConfidenceAI, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T4_C2_O3",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on ConfidenceAnswer, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T4_C2_O4",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on LinkClick, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T4_C2_O5",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on UseAI, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T4_C2_O6",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on UseLink, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T4_C2_O7",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on UseInternet, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T4_C2_O12",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on Correct, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T4_C2_O13",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on Time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T5_C3_O1",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "T6",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on Agree, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T5_C3_O2",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "T6",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on ConfidenceAI, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T5_C3_O3",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "T6",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on ConfidenceAnswer, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T5_C3_O4",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "T6",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on LinkClick, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T5_C3_O5",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "T6",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on UseAI, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T5_C3_O6",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "T6",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on UseLink, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T5_C3_O7",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "T6",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on UseInternet, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T5_C3_O12",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "T6",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on Correct, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "Est_T5_C3_O13",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "T6",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on Time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly. We show the model-estimated means and standard errors for each condition (Figure 2a)",
+   "page": 9,
+   "estimand_id": "Est_Fig2a_T1_C_correct",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "questions the system answered correctly",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Correct, for questions the system answered correctly",
+   "check": "page"
+  },
+  {
+   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly. We show the model-estimated means and standard errors for each condition (Figure 2a)",
+   "page": 9,
+   "estimand_id": "Est_Fig2a_T2_C_correct",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "questions the system answered correctly",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Correct, for questions the system answered correctly",
+   "check": "page"
+  },
+  {
+   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly. We show the model-estimated means and standard errors for each condition (Figure 2a)",
+   "page": 9,
+   "estimand_id": "Est_Fig2a_T3_C_correct",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "questions the system answered correctly",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Medical information-seeking task, No-AI versus Control on Correct, for questions the system answered correctly",
+   "check": "page"
+  },
+  {
+   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly. We show the model-estimated means and standard errors for each condition (Figure 2a)",
+   "page": 9,
+   "estimand_id": "Est_Fig2a_T1_C_incorrect",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "questions the system answered incorrectly",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Correct, for questions the system answered incorrectly",
+   "check": "page"
+  },
+  {
+   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly. We show the model-estimated means and standard errors for each condition (Figure 2a)",
+   "page": 9,
+   "estimand_id": "Est_Fig2a_T2_C_incorrect",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "questions the system answered incorrectly",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Correct, for questions the system answered incorrectly",
+   "check": "page"
+  },
+  {
+   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly. We show the model-estimated means and standard errors for each condition (Figure 2a)",
+   "page": 9,
+   "estimand_id": "Est_Fig2a_T3_C_incorrect",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "questions the system answered incorrectly",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Medical information-seeking task, No-AI versus Control on Correct, for questions the system answered incorrectly",
+   "check": "page"
+  },
+  {
+   "quote": "and for not uncertain vs. uncertain responses in the conditions with uncertainty (Figure 2b).",
+   "page": 9,
+   "estimand_id": "Est_Fig2b_T4_C2_correct",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O12",
+   "subgroup": "questions the system answered correctly",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on Correct, for questions the system answered correctly",
+   "check": "page"
+  },
+  {
+   "quote": "and for not uncertain vs. uncertain responses in the conditions with uncertainty (Figure 2b).",
+   "page": 9,
+   "estimand_id": "Est_Fig2b_T5_C3_correct",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "T6",
+   "outcome_id": "O12",
+   "subgroup": "questions the system answered correctly",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on Correct, for questions the system answered correctly",
+   "check": "page"
+  },
+  {
+   "quote": "and for not uncertain vs. uncertain responses in the conditions with uncertainty (Figure 2b).",
+   "page": 9,
+   "estimand_id": "Est_Fig2b_T4_C2_incorrect",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O12",
+   "subgroup": "questions the system answered incorrectly",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Medical information-seeking task, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on Correct, for questions the system answered incorrectly",
+   "check": "page"
+  },
+  {
+   "quote": "and for not uncertain vs. uncertain responses in the conditions with uncertainty (Figure 2b).",
+   "page": 9,
+   "estimand_id": "Est_Fig2b_T5_C3_incorrect",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "T6",
+   "outcome_id": "O12",
+   "subgroup": "questions the system answered incorrectly",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Medical information-seeking task, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on Correct, for questions the system answered incorrectly",
+   "check": "page"
+  }
+ ]
+}

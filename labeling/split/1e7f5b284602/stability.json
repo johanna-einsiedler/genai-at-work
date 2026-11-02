@@ -1,0 +1,678 @@
+{
+ "run": "r2",
+ "metrics": {
+  "tasks_primary": 8,
+  "tasks_run": 13,
+  "tasks_matched": 7,
+  "arms_primary": 20,
+  "arms_matched": 20,
+  "outcomes_primary": 44,
+  "outcomes_matched": 21,
+  "estimands_both": 9,
+  "estimands_only_primary": 26,
+  "estimands_only_run": 33,
+  "estimates_primary": 15,
+  "estimates_stable": 4,
+  "estimates_differ": 2,
+  "estimates_missing": 9,
+  "estimates_extra_in_run": 1,
+  "estimates_other_estimand": 0,
+  "design_agreement": {
+   "study": [
+    11,
+    12
+   ],
+   "tasks": [
+    26,
+    28
+   ],
+   "arms": [
+    48,
+    56
+   ]
+  },
+  "share_unstable_estimates": 0.7333333333333333
+ },
+ "alignment": {
+  "tid_map": {
+   "T9": "T2",
+   "T10": "T3",
+   "T11": "T4",
+   "T13": "T8",
+   "T6": "T1",
+   "T12": "T5",
+   "T8": "T6"
+  },
+  "aid_map": {
+   "T10": "C",
+   "T24": "T3",
+   "T17": "T6",
+   "T6": "T8",
+   "T26": "T12",
+   "T28": "T18",
+   "T19": "T2",
+   "T21": "T10",
+   "T14": "T14",
+   "T22": "T16",
+   "T11": "T1",
+   "T15": "T4",
+   "T16": "T5",
+   "T18": "T7",
+   "T1": "T9",
+   "T9": "T11",
+   "T20": "T13",
+   "T27": "T15",
+   "T13": "T17",
+   "T29": "T19"
+  },
+  "oid_map": {
+   "out_summed_rating": "o_vqa_rating",
+   "out_harm": "o_report_harm",
+   "out_diag_rate": "o_3_correct_diag",
+   "out_ref_rate": "o_3_correct_ref",
+   "out_score_overall": "o_3_score_overall",
+   "out_comp_mgt": "o_3_comp_mgmt",
+   "out_comp_ref": "o_3_comp_ref",
+   "out_time": "o_report_time",
+   "out_sat": "o_3_satisfaction",
+   "out_sens": "o_2a_sens_amd",
+   "out_spec": "o_2a_spec_amd",
+   "out_auroc": "o_rare_acc",
+   "out_auto_metric": "o_report_rating",
+   "out_score_corr": "o_report_factual",
+   "out_score_nec": "o_report_incomplete",
+   "out_score_comp": "o_report_unrelated",
+   "out_accuracy": "o_2b_acc_amd",
+   "out_empathy": "o_3_score_exam_nec",
+   "out_quality": "o_3_score_exam_safe",
+   "out_dice": "o_3_score_mgmt_nec",
+   "out_score_safe": "o_3_score_mgmt_safe"
+  },
+  "estimands": {
+   "e_3_comp_ref": "est_42",
+   "e_3_diag_full": "est_27",
+   "e_3_diag_sex": "est_28",
+   "e_3_diag_age": "est_29",
+   "e_3_satisfaction": "est_40",
+   "e_3_comp_mgmt": "est_41",
+   "e_1_vqa_rating": "est_6",
+   "e_3_ref_full": "est_32",
+   "e_3_score_overall": "est_35"
+  },
+  "estimands_only_primary": [
+   "e_2a_sens_amd",
+   "e_2a_spec_amd",
+   "e_2a_sens_gla",
+   "e_2a_spec_gla",
+   "e_2a_sens_dr",
+   "e_2a_spec_dr",
+   "e_2a_sens_dme",
+   "e_2a_spec_dme_oct",
+   "e_2a_time_oct",
+   "e_2a_hitl_vs_orig_gla",
+   "e_2a_model_hitl_vs_orig_gla",
+   "e_rare_acc",
+   "e_report_rating",
+   "e_report_time",
+   "e_2b_pri_sens",
+   "e_2b_ter_cfp_sens",
+   "e_2b_ter_oct_dr",
+   "e_2b_ter_oct_gla",
+   "e_2b_ter_oct_amd",
+   "e_2b_ter_oct_time",
+   "e_3_diag_combined",
+   "e_3_sens_dr",
+   "e_3_sens_gla",
+   "e_3_sens_amd",
+   "e_3_score_exam_comp",
+   "e_3_score_exam_corr"
+  ],
+  "estimands_only_run": [
+   "est_1",
+   "est_2",
+   "est_3",
+   "est_4",
+   "est_5",
+   "est_7",
+   "est_8",
+   "est_9",
+   "est_10",
+   "est_11",
+   "est_12",
+   "est_13",
+   "est_14",
+   "est_15",
+   "est_16",
+   "est_17",
+   "est_18",
+   "est_19",
+   "est_20",
+   "est_21",
+   "est_22",
+   "est_23",
+   "est_24",
+   "est_25",
+   "est_26",
+   "est_30",
+   "est_31",
+   "est_33",
+   "est_34",
+   "est_36",
+   "est_37",
+   "est_38",
+   "est_39"
+  ]
+ },
+ "estimates": {
+  "est_1_vqa_rating": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": 13.0,
+    "mean_treat": 15.0
+   },
+   "run_estimate": "est_6_1",
+   "other_estimand": false
+  },
+  "est_2a_sens_dme": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_2a_spec_dme_oct": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_2a_hitl_vs_orig_gla": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_2a_model_hitl_vs_orig_gla": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_report_time": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_2b_ter_oct_dr": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_2b_ter_oct_gla": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_2b_ter_oct_amd": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_3_diag_full": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_27_1",
+   "other_estimand": false
+  },
+  "est_3_ref_full": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_32_1",
+   "other_estimand": false
+  },
+  "est_3_diag_combined": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_3_score_overall": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": 33.0,
+    "mean_treat": 37.0
+   },
+   "run_estimate": "est_35_1",
+   "other_estimand": false
+  },
+  "est_3_comp_mgmt": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_41_1",
+   "other_estimand": false
+  },
+  "est_3_comp_ref": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_42_1",
+   "other_estimand": false
+  }
+ },
+ "design": {
+  "study": {
+   "scale": [
+    "micro",
+    "micro"
+   ],
+   "research_design": [
+    "field_rct",
+    "field_rct"
+   ],
+   "experimental_design": [
+    "across_person",
+    "across_person"
+   ],
+   "unit_of_analysis": [
+    "individual",
+    "individual"
+   ],
+   "data_source": [
+    [
+     "experimental_data"
+    ],
+    [
+     "experimental_data"
+    ]
+   ],
+   "period_start_year": [
+    2025,
+    2024
+   ],
+   "period_end_year": [
+    2025,
+    2025
+   ],
+   "sample_size": [
+    668,
+    668
+   ],
+   "preregistered": [
+    "yes",
+    "yes"
+   ],
+   "incentivized": [
+    "not_stated",
+    "not_stated"
+   ],
+   "focus_topic": [
+    [
+     "productivity"
+    ],
+    [
+     "productivity"
+    ]
+   ],
+   "focus_dimension": [
+    [
+     "supply"
+    ],
+    [
+     "supply"
+    ]
+   ]
+  },
+  "tasks": {
+   "T1": {
+    "task_label": [
+     "other",
+     "problem_solving_reasoning"
+    ],
+    "soc_major_group": [
+     "29",
+     "29"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T2": {
+    "task_label": [
+     "classification_detection",
+     "classification_detection"
+    ],
+    "soc_major_group": [
+     "29",
+     "29"
+    ],
+    "task_structure": [
+     "closed",
+     "closed"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T3": {
+    "task_label": [
+     "classification_detection",
+     "classification_detection"
+    ],
+    "soc_major_group": [
+     "29",
+     "29"
+    ],
+    "task_structure": [
+     "closed",
+     "closed"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T4": {
+    "task_label": [
+     "writing",
+     "writing"
+    ],
+    "soc_major_group": [
+     "29",
+     "29"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T5": {
+    "task_label": [
+     "classification_detection",
+     "classification_detection"
+    ],
+    "soc_major_group": [
+     "29",
+     "29"
+    ],
+    "task_structure": [
+     "closed",
+     "closed"
+    ],
+    "task_embodiment": [
+     "co_present",
+     "co_present"
+    ]
+   },
+   "T6": {
+    "task_label": [
+     "classification_detection",
+     "classification_detection"
+    ],
+    "soc_major_group": [
+     "29",
+     "29"
+    ],
+    "task_structure": [
+     "closed",
+     "closed"
+    ],
+    "task_embodiment": [
+     "co_present",
+     "remote"
+    ]
+   },
+   "T8": {
+    "task_label": [
+     "classification_detection",
+     "classification_detection"
+    ],
+    "soc_major_group": [
+     "29",
+     "29"
+    ],
+    "task_structure": [
+     "closed",
+     "closed"
+    ],
+    "task_embodiment": [
+     "co_present",
+     "co_present"
+    ]
+   }
+  },
+  "arms": {
+   "T1/C": {
+    "control_type": [
+     "expert_benchmark",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T1/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "other"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "EyeFM",
+     "EyeFM"
+    ],
+    "ai_role": [
+     "ai_only",
+     "ai_only"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T2/T2": {
+    "control_type": [
+     "no_ai_concurrent",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T5/T12": {
+    "control_type": [
+     "no_ai_prior",
+     "no_ai_prior"
+    ],
+    "sample_population_type": [
+     "professionals_out_of_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "intermediate",
+     "intermediate"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T6/T14": {
+    "control_type": [
+     "no_ai_prior",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "intermediate",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T8/T18": {
+    "control_type": [
+     "no_ai_concurrent",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "recipients"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T8/T19": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "recipients"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "EyeFM",
+     "EyeFM"
+    ],
+    "ai_role": [
+     "ai_advice",
+     "ai_advice"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   }
+  }
+ }
+}

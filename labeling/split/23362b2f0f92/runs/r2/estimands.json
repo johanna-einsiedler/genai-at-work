@@ -1,0 +1,1236 @@
+{
+ "tasks": [
+  {
+   "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific and randomly assigned to human-human or human-AI teams using the Pairit platform. Teams worked collaboratively to create marketing campaigns for a think tank’s year-end annual report, including generating and selecting ad images and writing ad copy and calls to action.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Ad creation task",
+   "description": "Participants collaborated in pairs (human-human or human-AI) in a real-time workspace to create and submit marketing campaigns, including ad copy and images.",
+   "sample": "2,234 participants representative of the U.S. population from Prolific",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the human-human condition, participants joined a queue until another participant was available, at which point they were paired with each other.",
+   "page": 14,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-Human",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Participants collaborated with another human participant to create ads in a shared workspace.",
+   "sample": "Participants on Prolific",
+   "n": 976,
+   "n_quote": "yielding a final sample of 2,234 participants (1,258 human-AI, 976 human-human).",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the human-AI condition, a participant joined a simulated queue, in which they waited for a random amount of time between 1 and 5 seconds, after which they were paired with an AI agent.",
+   "page": 14,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants collaborated with an AI agent (gpt-4o) equipped with full context of the user interface, capable of editing text and generating images.",
+   "sample": "Participants on Prolific",
+   "n": 1258,
+   "n_quote": "yielding a final sample of 2,234 participants (1,258 human-AI, 976 human-human).",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "teams submitted 50% more ads per worker, per unit time than their counterparts in human-human teams",
+   "page": 22,
+   "outcome_id": "O1",
+   "measure": "Productivity (Individual submissions)",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "System logs of submitted ads per individual",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "model_quote": "Participants in human-AI teams submitted 50% more ads per worker, per unit time than their counterparts in human-human teams",
+   "check": "snapped"
+  },
+  {
+   "quote": "At the team level, human-AI teams produced fewer total submissions, which is expected given that these teams have half as many human workers.",
+   "page": 46,
+   "outcome_id": "O2",
+   "measure": "Productivity (Team submissions)",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "System logs of submitted ads per team",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "The first rating was based on the following prompt \"The text is present, clear, relevant, and engaging\"",
+   "page": 18,
+   "outcome_id": "O3",
+   "measure": "Text Quality (Human rating)",
+   "unit": "1 to 7 scale",
+   "direction": "up",
+   "how_measured": "Rated by human evaluators on Prolific",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "the second on \"The image is visually appealing\"",
+   "page": 18,
+   "outcome_id": "O4",
+   "measure": "Image Quality (Human rating)",
+   "unit": "1 to 7 scale",
+   "direction": "up",
+   "how_measured": "Rated by human evaluators on Prolific",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "and the third on \"I am likely to click on this ad.\"",
+   "page": 18,
+   "outcome_id": "O5",
+   "measure": "Click likelihood (Human rating)",
+   "unit": "1 to 7 scale",
+   "direction": "up",
+   "how_measured": "Rated by human evaluators on Prolific",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "To measure output diversity, we embed each submission’s ad copy (headline, primary text, and description) using OpenAI’s text-embedding-3-small model. We compute the centroid (mean embedding vector) for each treatment group and calculate the cosine distance from each submission to its own treatment’s centroid.",
+   "page": 21,
+   "outcome_id": "O6",
+   "measure": "Output Diversity",
+   "unit": "cosine distance",
+   "direction": "up",
+   "how_measured": "Text embeddings and cosine distance to centroid",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page",
+   "finding_type_model": "output_diversity"
+  },
+  {
+   "quote": "We use the following as outcome variables: click-through rate (CTR), cost-per-click (CPC), view-through rate (VTR; as a fraction of document viewed), and view-through duration (VTD; in seconds).",
+   "page": 18,
+   "outcome_id": "O7",
+   "measure": "Cost-per-click (CPC)",
+   "unit": "dollars",
+   "direction": "down",
+   "how_measured": "Field experiment metrics tracking on X",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "check": "page"
+  },
+  {
+   "quote": "We use the following as outcome variables: click-through rate (CTR), cost-per-click (CPC), view-through rate (VTR; as a fraction of document viewed), and view-through duration (VTD; in seconds).",
+   "page": 18,
+   "outcome_id": "O8",
+   "measure": "Click-through rate (CTR)",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "Field experiment metrics tracking on X",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "check": "page"
+  },
+  {
+   "quote": "We use the following as outcome variables: click-through rate (CTR), cost-per-click (CPC), view-through rate (VTR; as a fraction of document viewed), and view-through duration (VTD; in seconds).",
+   "page": 18,
+   "outcome_id": "O9",
+   "measure": "View-through duration (VTD)",
+   "unit": "log-seconds",
+   "direction": "up",
+   "how_measured": "DocSend view metrics tracking",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "check": "page"
+  },
+  {
+   "quote": "To test how human-AI collaboration affects communication, we measured the number of messages sent by participants in both human-human and human-AI groups.",
+   "page": 26,
+   "outcome_id": "O10",
+   "measure": "Message Count",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "System logs of real-time chat messages",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "We group content and process messages as task-oriented communication",
+   "page": 17,
+   "outcome_id": "O11",
+   "measure": "Task-Oriented Messages",
+   "unit": "fraction",
+   "direction": "neutral",
+   "how_measured": "GPT-4o-mini classification of chat logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "and social and emotional messages as interpersonal communication.",
+   "page": 17,
+   "outcome_id": "O12",
+   "measure": "Interpersonal Messages",
+   "unit": "fraction",
+   "direction": "neutral",
+   "how_measured": "GPT-4o-mini classification of chat logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in human-AI teams made 62% fewer direct copy edits compared to human-human teams (Table 4).",
+   "page": 27,
+   "outcome_id": "O13",
+   "measure": "Copy Edits",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "System logs of text changes",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "We measure delegation as the fraction of text editing work performed by the partner rather than the focal participant.",
+   "page": 21,
+   "outcome_id": "O14",
+   "measure": "Delegation",
+   "unit": "fraction",
+   "direction": "neutral",
+   "how_measured": "Calculated from character contributions in logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI",
+   "page": 46,
+   "outcome_id": "O15",
+   "measure": "Image Edits",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "System logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "model_quote": "Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI image generations",
+   "check": "snapped"
+  },
+  {
+   "quote": "Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI",
+   "page": 46,
+   "outcome_id": "O16",
+   "measure": "AI Images Generated",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "System logs",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "model_quote": "Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI image generations",
+   "check": "snapped"
+  },
+  {
+   "quote": "Categories include content, process, social, emotional, feedback, and other.",
+   "page": 17,
+   "outcome_id": "O17",
+   "measure": "Content Messages",
+   "unit": "fraction",
+   "direction": "neutral",
+   "how_measured": "GPT-4o-mini classification of chat logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Categories include content, process, social, emotional, feedback, and other.",
+   "page": 17,
+   "outcome_id": "O18",
+   "measure": "Process Messages",
+   "unit": "fraction",
+   "direction": "neutral",
+   "how_measured": "GPT-4o-mini classification of chat logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Categories include content, process, social, emotional, feedback, and other.",
+   "page": 17,
+   "outcome_id": "O19",
+   "measure": "Emotional Messages",
+   "unit": "fraction",
+   "direction": "neutral",
+   "how_measured": "GPT-4o-mini classification of chat logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Categories include content, process, social, emotional, feedback, and other.",
+   "page": 17,
+   "outcome_id": "O20",
+   "measure": "Social Messages",
+   "unit": "fraction",
+   "direction": "neutral",
+   "how_measured": "GPT-4o-mini classification of chat logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Categories include content, process, social, emotional, feedback, and other.",
+   "page": 17,
+   "outcome_id": "O21",
+   "measure": "Feedback Messages",
+   "unit": "fraction",
+   "direction": "neutral",
+   "how_measured": "GPT-4o-mini classification of chat logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)",
+   "page": 48,
+   "outcome_id": "O22",
+   "measure": "Headline Completion",
+   "unit": "fraction",
+   "direction": "up",
+   "how_measured": "System logs of submitted ads",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)",
+   "page": 48,
+   "outcome_id": "O23",
+   "measure": "Primary Text Completion",
+   "unit": "fraction",
+   "direction": "up",
+   "how_measured": "System logs of submitted ads",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)",
+   "page": 48,
+   "outcome_id": "O24",
+   "measure": "Description Completion",
+   "unit": "fraction",
+   "direction": "up",
+   "how_measured": "System logs of submitted ads",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "To obtain AI ratings of ad quality, we prompt OpenAI’s multimodal gpt-4o-mini-2024-07-18, which supports image input and structured outputs.",
+   "page": 49,
+   "outcome_id": "O25",
+   "measure": "Text Quality (AI rating)",
+   "unit": "1 to 7 scale",
+   "direction": "up",
+   "how_measured": "Rated by gpt-4o-mini",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "To obtain AI ratings of ad quality, we prompt OpenAI’s multimodal gpt-4o-mini-2024-07-18, which supports image input and structured outputs.",
+   "page": 49,
+   "outcome_id": "O26",
+   "measure": "Image Quality (AI rating)",
+   "unit": "1 to 7 scale",
+   "direction": "up",
+   "how_measured": "Rated by gpt-4o-mini",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "To obtain AI ratings of ad quality, we prompt OpenAI’s multimodal gpt-4o-mini-2024-07-18, which supports image input and structured outputs.",
+   "page": 49,
+   "outcome_id": "O27",
+   "measure": "Click likelihood (AI rating)",
+   "unit": "1 to 7 scale",
+   "direction": "up",
+   "how_measured": "Rated by gpt-4o-mini",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "We use the following as outcome variables: click-through rate (CTR), cost-per-click (CPC), view-through rate (VTR; as a fraction of document viewed), and view-through duration (VTD; in seconds).",
+   "page": 18,
+   "outcome_id": "O28",
+   "measure": "View-through rate (VTR)",
+   "unit": "fraction",
+   "direction": "up",
+   "how_measured": "DocSend view metrics tracking",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "teams submitted 50% more ads per worker, per unit time than their counterparts in human-human teams",
+   "page": 22,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Table B"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Productivity (Individual submissions), for full sample.",
+   "model_quote": "Participants in human-AI teams submitted 50% more ads per worker, per unit time than their counterparts in human-human teams",
+   "check": "snapped"
+  },
+  {
+   "quote": "At the team level, human-AI teams produced fewer total submissions, which is expected given that these teams have half as many human workers.",
+   "page": 46,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table B"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Productivity (Team submissions), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In human evaluations of the quality of the ads, we found that human-AI teams produced higher quality ad text but lower quality ad images compared to human-human teams",
+   "page": 23,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Table G"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Text Quality (Human rating), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In human evaluations of the quality of the ads, we found that human-AI teams produced higher quality ad text but lower quality ad images compared to human-human teams",
+   "page": 23,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Table G"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Image Quality (Human rating), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In human evaluations of the quality of the ads, we found that human-AI teams produced higher quality ad text but lower quality ad images compared to human-human teams",
+   "page": 23,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Table G"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Click likelihood (Human rating), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "human-AI teams produce outputs that are closer to their condition centroid than human-human teams",
+   "page": 23,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Output Diversity, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "For CPC, measured in dollars, our analysis reveals no significant effect of collaboration type.",
+   "page": 24,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Cost-per-click (CPC), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "For CTR, expressed as a percentage, there was no direct human-AI effect.",
+   "page": 24,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Click-through rate (CTR), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Our analysis of VTD followed a similar pattern as observed in the click metrics. While there was no direct human-AI effect, text quality was associated with longer viewing duration",
+   "page": 24,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on View-through duration (VTD), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in human-AI teams sent 62% more messages than those in human-human teams, with consistent results when demographic covariates were included (Table 4).",
+   "page": 26,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Message Count, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "We found that human-AI teams sent 25% more task-oriented messages, while human-human teams sent 18% more interpersonal messages (Table 4).",
+   "page": 26,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Task-Oriented Messages, for full sample.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "We found that human-AI teams sent 25% more task-oriented messages, while human-human teams sent 18% more interpersonal messages (Table 4).",
+   "page": 26,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Interpersonal Messages, for full sample.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Participants in human-AI teams made 62% fewer direct copy edits compared to human-human teams (Table 4).",
+   "page": 27,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Table 5",
+    "Table C"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Copy Edits, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Human-AI teams also delegated 58% of work to AI partners compared to 50% in human-human teams",
+   "page": 27,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Delegation, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI image generations, suggesting a shift from direct text manipulation to delegation and visual content creation.",
+   "page": 46,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table C"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Image Edits, for full sample.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI image generations, suggesting a shift from direct text manipulation to delegation and visual content creation.",
+   "page": 46,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table C"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on AI Images Generated, for full sample.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Human-AI teams sent significantly more content- and process-oriented messages, while human-human teams sent more social and emotional messages.",
+   "page": 48,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Content Messages, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Human-AI teams sent significantly more content- and process-oriented messages, while human-human teams sent more social and emotional messages.",
+   "page": 48,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Process Messages, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Human-AI teams sent significantly more content- and process-oriented messages, while human-human teams sent more social and emotional messages.",
+   "page": 48,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Emotional Messages, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Human-AI teams sent significantly more content- and process-oriented messages, while human-human teams sent more social and emotional messages.",
+   "page": 48,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Social Messages, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Human-AI teams sent significantly more content- and process-oriented messages, while human-human teams sent more social and emotional messages.",
+   "page": 48,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O21",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Feedback Messages, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)",
+   "page": 48,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O22",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table E"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Headline Completion, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)",
+   "page": 48,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O23",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table E"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Primary Text Completion, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)",
+   "page": 48,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O24",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table E"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Description Completion, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The treatment effects on text and image quality remain robust after controlling for participant characteristics and the number of edits made during the collaboration.",
+   "page": 49,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O25",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table H"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Text Quality (AI rating), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The treatment effects on text and image quality remain robust after controlling for participant characteristics and the number of edits made during the collaboration.",
+   "page": 49,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O26",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table H"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Image Quality (AI rating), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The treatment effects on text and image quality remain robust after controlling for participant characteristics and the number of edits made during the collaboration.",
+   "page": 49,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O27",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table H"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Click likelihood (AI rating), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Our analysis of VTR showed no significant effects for collaboration type or quality.",
+   "page": 25,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O28",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table I"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on View-through rate (VTR), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "When we tested whether this recognition shaped collaboration behavior (Equation 3) we found that correct identification predicts communication volume, style, and task execution (Table 5).",
+   "page": 28,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "by correct recognition of partner type",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Message Count, for by correct recognition of partner type subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "When we tested whether this recognition shaped collaboration behavior (Equation 3) we found that correct identification predicts communication volume, style, and task execution (Table 5).",
+   "page": 28,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "by correct recognition of partner type",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Task-Oriented Messages, for by correct recognition of partner type subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "When we tested whether this recognition shaped collaboration behavior (Equation 3) we found that correct identification predicts communication volume, style, and task execution (Table 5).",
+   "page": 28,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "by correct recognition of partner type",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Interpersonal Messages, for by correct recognition of partner type subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "When we tested whether this recognition shaped collaboration behavior (Equation 3) we found that correct identification predicts communication volume, style, and task execution (Table 5).",
+   "page": 28,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "by correct recognition of partner type",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Copy Edits, for by correct recognition of partner type subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "When we tested whether this recognition shaped collaboration behavior (Equation 3) we found that correct identification predicts communication volume, style, and task execution (Table 5).",
+   "page": 28,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "by correct recognition of partner type",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Delegation, for by correct recognition of partner type subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "Second, communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).",
+   "page": 28,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "by task-oriented communication level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Productivity (Individual submissions), for by task-oriented communication level subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "Second, communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).",
+   "page": 28,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by task-oriented communication level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Text Quality (Human rating), for by task-oriented communication level subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "Second, communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).",
+   "page": 28,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by task-oriented communication level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Image Quality (Human rating), for by task-oriented communication level subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "Second, communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).",
+   "page": 28,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "by task-oriented communication level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Click likelihood (Human rating), for by task-oriented communication level subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "Second, communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).",
+   "page": 28,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "by task-oriented communication level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Output Diversity, for by task-oriented communication level subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "Second, communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).",
+   "page": 28,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "by interpersonal communication level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Productivity (Individual submissions), for by interpersonal communication level subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "Second, communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).",
+   "page": 28,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by interpersonal communication level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Text Quality (Human rating), for by interpersonal communication level subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "Second, communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).",
+   "page": 28,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by interpersonal communication level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Image Quality (Human rating), for by interpersonal communication level subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "Second, communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).",
+   "page": 28,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "by interpersonal communication level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Click likelihood (Human rating), for by interpersonal communication level subgroup.",
+   "check": "page"
+  },
+  {
+   "quote": "Second, communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).",
+   "page": 28,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "by interpersonal communication level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Ad creation task, Human-AI versus Human-Human on Output Diversity, for by interpersonal communication level subgroup.",
+   "check": "page"
+  }
+ ]
+}

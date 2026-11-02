@@ -1,0 +1,3580 @@
+{
+ "tasks": [
+  {
+   "quote": "In the survey, respondents completed a short survey that included an open-ended task: they read a brief article and then wrote a short summary in their own words.",
+   "page": 10,
+   "task_id": "T1",
+   "name": "Article summary and comprehension",
+   "description": "Participants read a short article, wrote a summary in their own words, and answered a comprehension question.",
+   "sample": "CloudResearch Connect participants and browser-based AI agents",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the control condition, respondents were instructed not to use external AI tools.",
+   "page": 10,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Baseline Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Instructed not to use external AI tools.",
+   "sample": "CloudResearch Connect participants",
+   "n": 428,
+   "n_quote": "respondents assigned to the blocked-AI control condition (n=428)",
+   "n_page": 11,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "In the treatment condition, respondents were informed that an AI writing assistant was available and that its use was entirely optional.",
+   "page": 10,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI assistance",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Optional access to an embedded AI writing assistant.",
+   "sample": "CloudResearch Connect participants",
+   "n": 436,
+   "n_quote": "respondents assigned to the standard AI-access condition (n=436)",
+   "n_page": 11,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "The broader experiment also included two additional treatment arms that varied the framing and perceived quality of the AI tool.",
+   "page": 11,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI assistance + employer intent",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Optional access to an embedded AI writing assistant, framed with long-term automation intent.",
+   "sample": "CloudResearch Connect participants",
+   "n": 416,
+   "n_quote": "a long-term automation framing condition (n = 416)",
+   "n_page": 11,
+   "check": "other_page",
+   "n_check": "elsewhere"
+  },
+  {
+   "quote": "The broader experiment also included two additional treatment arms that varied the framing and perceived quality of the AI tool.",
+   "page": 11,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI assistance (low quality)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Optional access to a low-quality embedded AI writing assistant.",
+   "sample": "CloudResearch Connect participants",
+   "n": 438,
+   "n_quote": "a low-quality AI condition (n = 438)",
+   "n_page": 11,
+   "check": "other_page",
+   "n_check": "elsewhere"
+  },
+  {
+   "quote": "we administered the same instrument to a scripted browser-based agent using gpt-4o-mini",
+   "page": 13,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT AI agent",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Autonomous completion by a scripted browser-based agent using gpt-4o-mini.",
+   "sample": "Browser-based AI agent",
+   "n": 406,
+   "n_quote": "406 have valid generated summaries and enter the agent analyses",
+   "n_page": 19,
+   "check": "other_page",
+   "n_check": "elsewhere"
+  },
+  {
+   "quote": "To test whether the results depend on this particular model, we repeated the data collection using the open-weight Qwen3-4B-Instruct-2507-4bit model",
+   "page": 45,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Qwen AI agent",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Autonomous completion by a scripted browser-based agent using Qwen3 4B.",
+   "sample": "Browser-based AI agent",
+   "n": 553,
+   "n_quote": "This leaves 553 substantive Qwen-agent responses",
+   "n_page": 45,
+   "check": "elsewhere",
+   "n_check": "elsewhere"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The behavioral data include paste attempts, keystrokes, deletions, revisions, and task timing.",
+   "page": 11,
+   "outcome_id": "out_cut",
+   "measure": "Cut detected",
+   "unit": "standardized",
+   "direction": "neutral",
+   "how_measured": "extracted from JavaScript keystroke logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3: Standardized differences in summary-task outcomes between the human AI-only treatment and the human control group.",
+   "page": 13,
+   "outcome_id": "out_words",
+   "measure": "Words",
+   "unit": "standardized",
+   "direction": "neutral",
+   "how_measured": "word count of the submitted summary",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "other_page"
+  },
+  {
+   "quote": "The behavioral data include paste attempts, keystrokes, deletions, revisions, and task timing.",
+   "page": 11,
+   "outcome_id": "out_paste",
+   "measure": "Paste detected",
+   "unit": "standardized",
+   "direction": "neutral",
+   "how_measured": "paste actions logged by custom JavaScript",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "other_page"
+  },
+  {
+   "quote": "Seconds per word is then computed from task time and final word count",
+   "page": 10,
+   "outcome_id": "out_sec_word",
+   "measure": "Seconds per word",
+   "unit": "standardized",
+   "direction": "down",
+   "how_measured": "task time divided by final word count",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The behavioral data include paste attempts, keystrokes, deletions, revisions, and task timing.",
+   "page": 11,
+   "outcome_id": "out_del_rate",
+   "measure": "Deletion rate",
+   "unit": "standardized",
+   "direction": "neutral",
+   "how_measured": "derived from the parsed keystroke log",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "other_page"
+  },
+  {
+   "quote": "Ratio of total key presses to final characters (keystrokes/characters), representing the extent of typing activity per retained character.",
+   "page": 17,
+   "outcome_id": "out_key_char",
+   "measure": "Keystroke / char ratio",
+   "unit": "standardized",
+   "direction": "neutral",
+   "how_measured": "ratio of total key presses to final characters",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Semantic similarity between the participant’s response and a topic-specific reference summary generated by gpt-4o-mini",
+   "page": 18,
+   "outcome_id": "out_sim_ai",
+   "measure": "Similarity to AI baseline",
+   "unit": "standardized",
+   "direction": "neutral",
+   "how_measured": "cosine similarity of embeddings",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Each participant summary is scored against the reference article on clarity and coherence, factual accuracy, use of own words, and typographical quality.",
+   "page": 15,
+   "outcome_id": "out_typos",
+   "measure": "Typos flag",
+   "unit": "standardized",
+   "direction": "down",
+   "how_measured": "LLM evaluator rating",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Proportion of bigrams and trigrams in the participant’s response not present in the original article, capturing unique phrasing.",
+   "page": 18,
+   "outcome_id": "out_ngram",
+   "measure": "N-gram novelty share",
+   "unit": "standardized",
+   "direction": "up",
+   "how_measured": "proportion of bigrams and trigrams not in article",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Vocabulary richness estimated via the type–token ratio (TTR)",
+   "page": 18,
+   "outcome_id": "out_ttr",
+   "measure": "Lexical TTR",
+   "unit": "standardized",
+   "direction": "up",
+   "how_measured": "type-token ratio",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Vocabulary richness estimated via the type–token ratio (TTR) and Yule’s K statistic.",
+   "page": 18,
+   "outcome_id": "out_yule",
+   "measure": "Lexical Yule's K",
+   "unit": "standardized",
+   "direction": "down",
+   "how_measured": "Yule's K statistic",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The index combines novelty relative to the AI benchmark, article faithfulness, title-summary alignment, lexical diversity, n-gram novelty, and peer originality",
+   "page": 15,
+   "outcome_id": "out_creativity",
+   "measure": "Creativity index",
+   "unit": "standardized",
+   "direction": "up",
+   "how_measured": "composite index of originality and novelty components",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Embedding distance between a participant’s summary and the centroid of all summaries written about the same article, indicating distinctiveness among peers.",
+   "page": 18,
+   "outcome_id": "out_peer_orig",
+   "measure": "Peer originality",
+   "unit": "standardized",
+   "direction": "up",
+   "how_measured": "embedding distance to peer centroid",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Similarity between the participant’s response and the original article text, reflecting topical faithfulness.",
+   "page": 18,
+   "outcome_id": "out_sim_article",
+   "measure": "Similarity to article",
+   "unit": "standardized",
+   "direction": "neutral",
+   "how_measured": "cosine similarity of embeddings",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Each participant summary is scored against the reference article on clarity and coherence, factual accuracy, use of own words, and typographical quality.",
+   "page": 15,
+   "outcome_id": "out_clarity",
+   "measure": "Clarity / coherence",
+   "unit": "standardized",
+   "direction": "up",
+   "how_measured": "LLM evaluator rating",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Each participant summary is scored against the reference article on clarity and coherence, factual accuracy, use of own words, and typographical quality.",
+   "page": 15,
+   "outcome_id": "out_accuracy",
+   "measure": "Accuracy",
+   "unit": "standardized",
+   "direction": "up",
+   "how_measured": "LLM evaluator rating",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "After completing the writing task, participants answered a comprehension question about the article.",
+   "page": 10,
+   "outcome_id": "out_comp",
+   "measure": "Comprehension accuracy",
+   "unit": "percentage points",
+   "direction": "up",
+   "how_measured": "post-task survey question",
+   "finding_type": "productivity_quality",
+   "measure_kind": null,
+   "outcome_class": "learning",
+   "measured_on": "worker",
+   "check": "elsewhere"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_cut",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cut",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_cut, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_cut",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cut",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_cut, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_words",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_words",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_words, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_words",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_words",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_words, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_paste",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_paste",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_paste, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_paste",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_paste",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_paste, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_sec_word",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sec_word",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sec_word, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_sec_word",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sec_word",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sec_word, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_del_rate",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_del_rate",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_del_rate, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_del_rate",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_del_rate",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_del_rate, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_key_char",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_key_char",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_key_char, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_key_char",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_key_char",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_key_char, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_sim_ai",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_ai",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22",
+    "Figure A.30",
+    "Figure A.31"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sim_ai, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_sim_ai",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_ai",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8",
+    "Figure A.30",
+    "Figure A.31"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sim_ai, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_typos",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_typos",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22",
+    "Figure A.30",
+    "Figure A.31"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_typos, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_typos",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_typos",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8",
+    "Figure A.30",
+    "Figure A.31"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_typos, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_ngram",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ngram",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ngram, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_ngram",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ngram",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ngram, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_ttr",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ttr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ttr, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_ttr",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ttr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ttr, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_yule",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_yule",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_yule, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_yule",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_yule",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_yule, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_creativity",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_creativity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_creativity, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_creativity",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_creativity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_creativity, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 3 reports two estimates for each standardized outcome, adjusting for article topic. The intent-to-treat estimate captures the causal effect of offering access to the AI assistant.",
+   "page": 11,
+   "estimand_id": "est_t1_itt_peer_orig",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_peer_orig",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 3",
+    "Table A.7",
+    "Figure A.21",
+    "Figure A.22"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_peer_orig, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_peer_orig",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_peer_orig",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 3",
+    "Table A.8"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_peer_orig, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t1_itt_sim_article",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_article",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21",
+    "Figure A.22"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sim_article, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t1_itt_clarity",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_clarity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21",
+    "Figure A.22",
+    "Figure A.30",
+    "Figure A.31"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_clarity, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_clarity",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_clarity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.30",
+    "Figure A.31"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_clarity, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t1_itt_accuracy",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_accuracy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21",
+    "Figure A.22",
+    "Figure A.30",
+    "Figure A.31"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_accuracy, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Because access did not ensure use, we also estimate the effect of actual chatbot use through two-stage least squares, using randomized assignment as an instrument.",
+   "page": 11,
+   "estimand_id": "est_t1_tot_accuracy",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_accuracy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.30",
+    "Figure A.31"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_accuracy, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_cut",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cut",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_cut, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_words",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_words",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_words, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_paste",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_paste",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_paste, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_sec_word",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sec_word",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_sec_word, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_del_rate",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_del_rate",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_del_rate, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_key_char",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_key_char",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_key_char, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_sim_ai",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_ai",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_sim_ai, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_typos",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_typos",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_typos, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_ngram",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ngram",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_ngram, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_ttr",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ttr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_ttr, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_yule",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_yule",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_yule, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_creativity",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_creativity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_creativity, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_peer_orig",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_peer_orig",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_peer_orig, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_sim_article",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_article",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_sim_article, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_clarity",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_clarity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_clarity, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t2_itt_accuracy",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_accuracy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_accuracy, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_cut",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cut",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_cut, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_words",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_words",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_words, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_paste",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_paste",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_paste, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_sec_word",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sec_word",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_sec_word, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_del_rate",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_del_rate",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_del_rate, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_key_char",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_key_char",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_key_char, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_sim_ai",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_ai",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_sim_ai, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_typos",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_typos",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_typos, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_ngram",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ngram",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_ngram, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_ttr",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ttr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_ttr, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_yule",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_yule",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_yule, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_creativity",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_creativity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_creativity, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_peer_orig",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_peer_orig",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_peer_orig, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_sim_article",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_article",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_sim_article, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_clarity",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_clarity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_clarity, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.21 reports the extended benchmark coefficient plot for the original human sample, comparing each AI treatment arm separately to the same baseline control group.",
+   "page": 31,
+   "estimand_id": "est_t3_itt_accuracy",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_accuracy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_accuracy, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_cut",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cut",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_cut, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_words",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_words",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_words, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_paste",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_paste",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_paste, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_sec_word",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sec_word",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_sec_word, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_del_rate",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_del_rate",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_del_rate, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_key_char",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_key_char",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_key_char, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_sim_ai",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_ai",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.30",
+    "Figure A.31",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_sim_ai, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_typos",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_typos",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.30",
+    "Figure A.31",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_typos, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_ngram",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ngram",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_ngram, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_ttr",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ttr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_ttr, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_yule",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_yule",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_yule, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_creativity",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_creativity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_creativity, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_peer_orig",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_peer_orig",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_peer_orig, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_clarity",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_clarity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.30",
+    "Figure A.31"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_clarity, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We compare the 406 valid agent responses to the same human control group used as the non-AI baseline",
+   "page": 19,
+   "estimand_id": "est_t4_desc_accuracy",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_accuracy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.30",
+    "Figure A.31"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_accuracy, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_cut",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cut",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_cut, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_words",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_words",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_words, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_paste",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_paste",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_paste, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_sec_word",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sec_word",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_sec_word, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_del_rate",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_del_rate",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_del_rate, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_key_char",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_key_char",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_key_char, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_sim_ai",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_ai",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_sim_ai, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_typos",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_typos",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_typos, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_ngram",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ngram",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_ngram, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_ttr",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ttr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_ttr, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_yule",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_yule",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_yule, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_creativity",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_creativity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_creativity, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.34 shows that the GPT and Qwen estimates are generally similar in direction and magnitude.",
+   "page": 45,
+   "estimand_id": "est_t5_desc_peer_orig",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "out_peer_orig",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.34"
+   ],
+   "statement": "In task_1, arm_t5 versus arm_c on out_peer_orig, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.23: Comprehension accuracy across AI conditions relative to human control.",
+   "page": 32,
+   "estimand_id": "est_t1_itt_comp",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.23"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_comp, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.23: Comprehension accuracy across AI conditions relative to human control.",
+   "page": 32,
+   "estimand_id": "est_t2_itt_comp",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.23"
+   ],
+   "statement": "In task_1, arm_t2 versus arm_c on out_comp, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.23: Comprehension accuracy across AI conditions relative to human control.",
+   "page": 32,
+   "estimand_id": "est_t3_itt_comp",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out_comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.23"
+   ],
+   "statement": "In task_1, arm_t3 versus arm_c on out_comp, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure A.23: Comprehension accuracy across AI conditions relative to human control.",
+   "page": 32,
+   "estimand_id": "est_t4_desc_comp",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "out_comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Figure A.23"
+   ],
+   "statement": "In task_1, arm_t4 versus arm_c on out_comp, for full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_cut_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cut",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_cut, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_words_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_words",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_words, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_paste_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_paste",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_paste, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_sec_word_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sec_word",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sec_word, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_del_rate_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_del_rate",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_del_rate, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_key_char_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_key_char",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_key_char, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_sim_ai_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_ai",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sim_ai, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_typos_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_typos",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_typos, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_ngram_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ngram",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ngram, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_ttr_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ttr",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ttr, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_yule_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_yule",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_yule, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_creativity_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_creativity",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_creativity, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_peer_orig_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_peer_orig",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_peer_orig, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_cut_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cut",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_cut, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_words_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_words",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_words, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_paste_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_paste",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_paste, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_sec_word_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sec_word",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sec_word, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_del_rate_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_del_rate",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_del_rate, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_key_char_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_key_char",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_key_char, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_sim_ai_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_ai",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sim_ai, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_typos_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_typos",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_typos, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_ngram_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ngram",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ngram, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_ttr_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ttr",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ttr, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_yule_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_yule",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_yule, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_creativity_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_creativity",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_creativity, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_peer_orig_highfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_peer_orig",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_peer_orig, for High prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_cut_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cut",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_cut, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_words_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_words",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_words, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_paste_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_paste",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_paste, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_sec_word_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sec_word",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sec_word, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_del_rate_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_del_rate",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_del_rate, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_key_char_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_key_char",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_key_char, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_sim_ai_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_ai",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sim_ai, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_typos_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_typos",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_typos, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_ngram_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ngram",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ngram, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_ttr_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ttr",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ttr, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_yule_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_yule",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_yule, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_creativity_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_creativity",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_creativity, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_itt_peer_orig_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_peer_orig",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_peer_orig, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_cut_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cut",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_cut, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_words_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_words",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_words, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_paste_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_paste",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_paste, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_sec_word_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sec_word",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sec_word, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_del_rate_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_del_rate",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_del_rate, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_key_char_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_key_char",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_key_char, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_sim_ai_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_ai",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sim_ai, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_typos_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_typos",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_typos, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_ngram_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ngram",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ngram, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_ttr_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ttr",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ttr, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_yule_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_yule",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_yule, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_creativity_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_creativity",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_creativity, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "est_t1_tot_peer_orig_lowfam",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_peer_orig",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_peer_orig, for Low prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_cut_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cut",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_cut, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_words_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_words",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_words, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_paste_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_paste",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_paste, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_sec_word_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sec_word",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sec_word, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_del_rate_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_del_rate",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_del_rate, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_key_char_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_key_char",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_key_char, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_sim_ai_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_ai",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sim_ai, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_typos_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_typos",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_typos, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_ngram_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ngram",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ngram, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_ttr_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ttr",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ttr, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_yule_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_yule",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_yule, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_creativity_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_creativity",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_creativity, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_itt_peer_orig_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_peer_orig",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_peer_orig, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_cut_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cut",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_cut, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_words_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_words",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_words, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_paste_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_paste",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_paste, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_sec_word_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sec_word",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sec_word, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_del_rate_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_del_rate",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_del_rate, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_key_char_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_key_char",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_key_char, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_sim_ai_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_sim_ai",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_sim_ai, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_typos_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_typos",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_typos, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_ngram_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ngram",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ngram, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_ttr_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ttr",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_ttr, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_yule_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_yule",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_yule, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_creativity_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_creativity",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_creativity, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "est_t1_tot_peer_orig_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_peer_orig",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In task_1, arm_t1 versus arm_c on out_peer_orig, interaction by prior AI familiarity.",
+   "check": "elsewhere"
+  }
+ ]
+}

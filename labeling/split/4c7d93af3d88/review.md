@@ -1,6 +1,6 @@
 # Split extraction, a trial — Does Generative AI Narrow Education-Based Productivity Gaps? Evidence from a Randomized Experiment (4c7d93af3d88)
 
-Four passes run 2026-11-01 07:36 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 234,246 input and 97,166 output tokens, about $1.63. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:00 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 234,246 input and 97,166 output tokens, about $1.63. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1177,7 +1177,7 @@ Plots the scores obtained by the independent researcher using Strategy 3 against
 | T1 | T1 | T1 | Multiple-choice follow-up score | High vs. Low education | Follow-up | main | ✓ |  | 0.133 |  | 0.211** | 0.091 |  | Table A.5, panel High vs. Low education, col Multiple choice (z-score), row 𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 |
 | T1 | T1 | C | Multiple-choice follow-up score | High vs. Low education | Follow-up | main | ✓ |  |  |  | 0.003 | 0.124 |  | Table A.5, panel High vs. Low education, col Multiple choice (z-score), row (𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) |
 
-### Checks: 63 failing, 141 warnings
+### Checks: 63 failing, 198 warnings
 
 - **fail** `tasks[0].arms[0].control_type` quote_not_found: quote not found in the PDF text (p. 8): "while those in the control group completed the same task without access to the assistant."
 - **fail** `tasks[0].arms[0].arm_description` quote_not_found: quote not found in the PDF text (p. 8): "while those in the control group completed the same task without access to the assistant."
@@ -1303,3 +1303,18 @@ Plots the scores obtained by the independent researcher using Strategy 3 against
 - **warn** `tasks[0].results[57].effect:se` number_on_page_not_in_quote: se = 0.083 is on the cited page but not in the quote
 - **warn** `tasks[0].results[58].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
 - …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 8 of 8
+- estimands: 24 in both runs, 16 only here, 8 only in r2
+- estimates: 30 stable, 0 with a differing field, 20 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 12/12, tasks 4/4, arms 11/16
+
+Disagreements:
+
+- `tasks[0].arms[0].sample_population_type`: the runs give 'general_population' and 'crowdworkers_online_panel'
+- `tasks[0].arms[0].sample_expertise`: the runs give 'mixed' and 'not_applicable'
+- `tasks[0].arms[1].sample_population_type`: the runs give 'general_population' and 'crowdworkers_online_panel'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'mixed' and 'not_applicable'
+- `tasks[0].arms[1].ai_model`: the runs give 'OpenAI’s GPT-4.1-based AI assistant' and 'GPT-4.1'

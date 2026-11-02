@@ -1,6 +1,6 @@
 # Split extraction, a trial — Partnering with Generative AI: Experimental Evaluation of Model-Led and Human-Led Interaction in Human-AI Co-Creation (21a66e7a8bf8)
 
-Four passes run 2026-11-01 08:22 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 203,413 input and 137,342 output tokens, about $2.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 06:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 203,413 input and 137,342 output tokens, about $2.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1339,7 +1339,7 @@ Numbers found on the page: 13/13.
 | T2 | T10 | T6 | Purchase intent | full sample |  | main | ✓ |  | 2.5 | 0.56 |  |  |  | text |
 | T2 | T11 | T6 | Purchase intent | full sample |  | main | ✓ |  | 2.3 | 0.55 |  |  |  | text |
 
-### Checks: 5 failing, 47 warnings
+### Checks: 5 failing, 136 warnings
 
 - **fail** `tasks[1].arms[2].ai_role` quote_not_found: quote not found in the PDF text (p. 13): "providing tips to refine product ideas"
 - **fail** `tasks[1].arms[3].ai_role` quote_not_found: quote not found in the PDF text (p. 13): "refining product ideas via a one-shot prompt"
@@ -1393,3 +1393,64 @@ Numbers found on the page: 13/13.
 - **warn** `tasks[1].results[42].effect_type` other_without_term: effect_type is other without a proposed term
 - **warn** `tasks[1].results[44].effect_type` other_without_term: effect_type is other without a proposed term
 - **warn** `tasks[1].results[46].effect_type` other_without_term: effect_type is other without a proposed term
+- **warn** `exhibits[Table 3].panels[0].header[1]` exhibit_column_unreferenced: column “Comparison” of Table 3 Idea quality is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[2]` exhibit_column_unreferenced: column “𝑡 (df)” of Table 3 Idea quality is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[3]` exhibit_column_unreferenced: column “𝑝” of Table 3 Idea quality is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[5]` exhibit_column_unreferenced: column “Supported?” of Table 3 Idea quality is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[1].header[1]` exhibit_column_unreferenced: column “Comparison” of Table 3 Idea diversity is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[1].header[2]` exhibit_column_unreferenced: column “𝑡 (df)” of Table 3 Idea diversity is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[1].header[3]` exhibit_column_unreferenced: column “𝑝” of Table 3 Idea diversity is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[1].header[5]` exhibit_column_unreferenced: column “Supported?” of Table 3 Idea diversity is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[2].header[1]` exhibit_column_unreferenced: column “Comparison” of Table 3 Perceived idea ownership is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[2].header[2]` exhibit_column_unreferenced: column “𝑡 (df)” of Table 3 Perceived idea ownership is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[2].header[3]` exhibit_column_unreferenced: column “𝑝” of Table 3 Perceived idea ownership is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[2].header[5]` exhibit_column_unreferenced: column “Supported?” of Table 3 Perceived idea ownership is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[1]` exhibit_column_unreferenced: column “Comparison” of Table 4 Idea quality is never cited although the panel is in use
+- …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 2 of 2 aligned (2 in r2); arms 11 of 12; outcomes 5 of 5
+- estimands: 38 in both runs, 3 only here, 11 only in r2
+- estimates: 3 stable, 31 with a differing field, 46 without a counterpart in r2, 2 extra in r2 (3 matched by their cell under another estimand)
+- design cells equal: study 11/12, tasks 8/8, arms 83/88
+
+Disagreements:
+
+- `study.incentivized`: the runs give 'not_stated' and 'no'
+- `tasks[0].results[1]`: estimate est_s1_h1a_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
+- `tasks[0].results[3]`: estimate est_s1_h1b_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
+- `tasks[0].results[5]`: estimate est_s1_h1c_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
+- `tasks[0].results[7]`: estimate est_s1_h1d_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
+- `tasks[0].results[10]`: estimate est_s1_h2a_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
+- `tasks[0].results[14]`: estimate est_s1_h2b_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
+- `tasks[0].results[17]`: estimate est_s1_h3a_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
+- `tasks[0].results[20]`: estimate est_s1_h3b_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
+- `tasks[0].results[24]`: estimate est_s1_h4a_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
+- `tasks[0].results[27]`: estimate est_s1_h4b_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
+- `tasks[0].results[29]`: estimate est_s1_h5a_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
+- `tasks[0].results[31]`: estimate est_s1_h5b_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
+- `tasks[0].results[34]`: estimate est_s1_cw_q_vs_m_main: run r2 gives n_ref=None, n_treat=None, n_obs=486, se=3.16
+- `tasks[0].results[38]`: estimate est_s1_cw_s_vs_v_main: run r2 gives n_ref=None, n_treat=None, n_obs=486, se=3.21
+- `tasks[1].arms[1].ai_model`: the runs give 'GPT-4.1 via the OpenAI API' and 'GPT-4.1'
+- `tasks[1].arms[2].ai_model`: the runs give 'GPT-4.1 via the OpenAI API' and 'GPT-4.1'
+- `tasks[1].arms[3].ai_model`: the runs give 'GPT-4.1 via the OpenAI API' and 'GPT-4.1'
+- `tasks[1].arms[4].ai_model`: the runs give 'GPT-4.1 via the OpenAI API' and 'GPT-4.1'
+- `tasks[1].arms[5].ai_model`: the runs give 'GPT-4.1 via the OpenAI API' and 'GPT-4.1'
+- `tasks[1].results[1]`: estimate est_s2_h1a_main: run r2 gives n_obs=640
+- `tasks[1].results[3]`: estimate est_s2_h1b_main: run r2 gives n_obs=640
+- `tasks[1].results[5]`: estimate est_s2_h1c_main: run r2 gives n_obs=640
+- `tasks[1].results[7]`: estimate est_s2_h1d_main: run r2 gives n_obs=640
+- `tasks[1].results[9]`: estimate est_s2_h1e_main: run r2 gives n_obs=640
+- `tasks[1].results[12]`: estimate est_s2_h2a_main: run r2 gives n_obs=640
+- `tasks[1].results[16]`: estimate est_s2_h2b_main: run r2 gives n_obs=640
+- `tasks[1].results[20]`: estimate est_s2_h2c_main: run r2 gives n_obs=640
+- `tasks[1].results[23]`: estimate est_s2_h3a_main: run r2 gives n_obs=640
+- `tasks[1].results[26]`: estimate est_s2_h3b_main: run r2 gives n_obs=640
+- `tasks[1].results[29]`: estimate est_s2_h3c_main: run r2 gives n_obs=640
+- `tasks[1].results[33]`: estimate est_s2_h4a_main: run r2 gives n_obs=640
+- `tasks[1].results[36]`: estimate est_s2_h4b_main: run r2 gives n_obs=640
+- `tasks[1].results[39]`: estimate est_s2_h4c_main: run r2 gives n_obs=640
+- `tasks[1].results[41]`: estimate est_s2_h5a_main: run r2 gives n_obs=640
+- `tasks[1].results[43]`: estimate est_s2_h5b_main: run r2 gives n_obs=640
+- `tasks[1].results[45]`: estimate est_s2_h5c_main: run r2 gives n_obs=640

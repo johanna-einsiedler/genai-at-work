@@ -1,6 +1,6 @@
 # Split extraction, a trial — Examining the Impact of Generative AI on Users’ Voluntary Knowledge Contribution: Evidence from a Natural Experiment on Stack Overflow (0fbed6566882)
 
-Four passes run 2026-11-01 07:39 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 146,145 input and 69,838 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 06:58 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 146,145 input and 69,838 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -616,7 +616,7 @@ The figure displays the parallel trend plots for the outcomes. No numerical data
 | T1 | T1 |  | Difference in readability from ChatGPT style | Full sample | Post-ban | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T2 | T1 | Difference in readability from ChatGPT style | Full sample | Post-ban | main | ✓ |  |  |  | 1.868 |  |  | text |
 
-### Checks: 1 failing, 35 warnings
+### Checks: 1 failing, 76 warnings
 
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 578480 is on the cited page but not in the quote
@@ -654,3 +654,42 @@ The figure displays the parallel trend plots for the outcomes. No numerical data
 - **warn** `tasks[0].results[26].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[27].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[28].finding_type` other_without_term: finding_type is other without a proposed term
+- **warn** `exhibits[Table 5].panels[0].rows[2]` exhibit_row_unreferenced: row “Tenure” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[4]` exhibit_row_unreferenced: row “Upvote” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[6]` exhibit_row_unreferenced: row “Question” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[8]` exhibit_row_unreferenced: row “Badge” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[10]` exhibit_row_unreferenced: row “Bounty” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[12]` exhibit_row_unreferenced: row “Constant” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[2]` exhibit_row_unreferenced: row “Tenure” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[4]` exhibit_row_unreferenced: row “Upvote” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[6]` exhibit_row_unreferenced: row “Question” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[8]` exhibit_row_unreferenced: row “Badge” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[10]` exhibit_row_unreferenced: row “Bounty” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[12]` exhibit_row_unreferenced: row “Constant” of Table 6 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 7].panels[0].rows[2]` exhibit_row_unreferenced: row “Treatment” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[4]` exhibit_row_unreferenced: row “Tenure” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[6]` exhibit_row_unreferenced: row “Upvote” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[8]` exhibit_row_unreferenced: row “Question” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[10]` exhibit_row_unreferenced: row “Badge” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[12]` exhibit_row_unreferenced: row “Bounty” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[14]` exhibit_row_unreferenced: row “Cumu_usage” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[16]` exhibit_row_unreferenced: row “Constant” of Table 7 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 8].panels[0].rows[2]` exhibit_row_unreferenced: row “Treatment” of Table 8 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 8].panels[0].rows[4]` exhibit_row_unreferenced: row “Tenure” of Table 8 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 8].panels[0].rows[6]` exhibit_row_unreferenced: row “Upvote” of Table 8 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 8].panels[0].rows[8]` exhibit_row_unreferenced: row “Question” of Table 8 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 8].panels[0].rows[10]` exhibit_row_unreferenced: row “Badge” of Table 8 carries coefficients but no estimate cites it
+- …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 3; outcomes 3 of 13
+- estimands: 9 in both runs, 18 only here, 0 only in r2
+- estimates: 6 stable, 0 with a differing field, 10 without a counterpart in r2, 7 extra in r2
+- design cells equal: study 11/12, tasks 4/4, arms 14/16
+
+Disagreements:
+
+- `study.scale`: the runs give 'micro' and 'meso'
+- `tasks[0].arms[0].sample_representativeness`: the runs give 'non_representative_sample' and 'population_wide'
+- `tasks[0].arms[2].sample_representativeness`: the runs give 'non_representative_sample' and 'population_wide'

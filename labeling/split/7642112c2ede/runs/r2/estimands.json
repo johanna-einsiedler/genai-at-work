@@ -1,0 +1,575 @@
+{
+ "tasks": [
+  {
+   "quote": "In the following analysis, the effect of the introduction of ChatGPT on GitHub is analyzed by means of a quasi-experimental approach, the Difference-in-Differences (DID) analysis.",
+   "page": 29,
+   "task_id": "T1",
+   "name": "GitHub user activity",
+   "description": "Analysis of daily GitHub events to measure collaboration, code quality, and coding efficiency.",
+   "sample": "GitHub users from Italy and Germany",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
+   "page": 29,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "German users",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "ChatGPT accessible",
+   "sample": "German GitHub users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT over concerns of consent and privacy of personal data has provided just such an opportunity.",
+   "page": 28,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Italian users",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT banned",
+   "sample": "Italian GitHub users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "For RQ1 for example, it would be the log-transformed collaboration activity-level, defined by its entity (user) and time period.",
+   "page": 30,
+   "outcome_id": "out_collab",
+   "measure": "Collaboration (l_collab)",
+   "unit": "log events",
+   "direction": "neutral",
+   "how_measured": "Log-transformed number of daily collaboration-related events on GitHub",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Regarding code quality, we can conclude a positive change in the parameter, which implies that more errors have been made after the ban, meaning that the code quality decreased.",
+   "page": 45,
+   "outcome_id": "out_error",
+   "measure": "Code quality (l_error)",
+   "unit": "log events",
+   "direction": "down",
+   "how_measured": "Log-transformed number of error commits",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "With an increase of the total events, we can assume that code efficiency decreased during the ban, if we consider that l_totalEvents is measured by the sum of different event types",
+   "page": 45,
+   "outcome_id": "out_efficiency",
+   "measure": "Code efficiency (l_totalEvents)",
+   "unit": "log events",
+   "direction": "down",
+   "how_measured": "Log-transformed total number of efficiency-related events",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "In examining the impact of ChatGPT's ban on collaborative efforts among software developers, the analysis reveals significant coefficients indicating a change in collaboration levels.",
+   "page": 55,
+   "estimand_id": "est_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_collab",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In GitHub user activity, Italian users versus German users on Collaboration (l_collab), for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Initially, the results for the full sample did not allow to infer causality due to the violation of parallel trends, thereby suggesting that the ban's effect was not universal across all developers.",
+   "page": 56,
+   "estimand_id": "est_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_error",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In GitHub user activity, Italian users versus German users on Code quality (l_error), for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyzing the impact of ChatGPT's ban on coding efficiency among software developers, the overall results do not support a significant change in coding efficiency, as evidenced by the lack of significant coefficients.",
+   "page": 57,
+   "estimand_id": "est_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_efficiency",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In GitHub user activity, Italian users versus German users on Code efficiency (l_totalEvents), for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "As mentioned before, three of these were run on a specific subset with only individuals (1), (2), and (3), that do not belong to organizations, presented on the left side of the table, and the other three, (4), (5), (6), on an organization user exclusive subset, as can be seen in the right side of the table below.",
+   "page": 44,
+   "estimand_id": "est_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_collab",
+   "subgroup": "Individual users",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Collaboration (l_collab), for Individual users.",
+   "check": "page"
+  },
+  {
+   "quote": "As mentioned before, three of these were run on a specific subset with only individuals (1), (2), and (3), that do not belong to organizations, presented on the left side of the table, and the other three, (4), (5), (6), on an organization user exclusive subset, as can be seen in the right side of the table below.",
+   "page": 44,
+   "estimand_id": "est_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_error",
+   "subgroup": "Individual users",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code quality (l_error), for Individual users.",
+   "check": "page"
+  },
+  {
+   "quote": "As mentioned before, three of these were run on a specific subset with only individuals (1), (2), and (3), that do not belong to organizations, presented on the left side of the table, and the other three, (4), (5), (6), on an organization user exclusive subset, as can be seen in the right side of the table below.",
+   "page": 44,
+   "estimand_id": "est_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_efficiency",
+   "subgroup": "Individual users",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code efficiency (l_totalEvents), for Individual users.",
+   "check": "page"
+  },
+  {
+   "quote": "As mentioned before, three of these were run on a specific subset with only individuals (1), (2), and (3), that do not belong to organizations, presented on the left side of the table, and the other three, (4), (5), (6), on an organization user exclusive subset, as can be seen in the right side of the table below.",
+   "page": 44,
+   "estimand_id": "est_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_collab",
+   "subgroup": "Organization users",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Collaboration (l_collab), for Organization users.",
+   "check": "page"
+  },
+  {
+   "quote": "As mentioned before, three of these were run on a specific subset with only individuals (1), (2), and (3), that do not belong to organizations, presented on the left side of the table, and the other three, (4), (5), (6), on an organization user exclusive subset, as can be seen in the right side of the table below.",
+   "page": 44,
+   "estimand_id": "est_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_error",
+   "subgroup": "Organization users",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code quality (l_error), for Organization users.",
+   "check": "page"
+  },
+  {
+   "quote": "As mentioned before, three of these were run on a specific subset with only individuals (1), (2), and (3), that do not belong to organizations, presented on the left side of the table, and the other three, (4), (5), (6), on an organization user exclusive subset, as can be seen in the right side of the table below.",
+   "page": 44,
+   "estimand_id": "est_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_efficiency",
+   "subgroup": "Organization users",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code efficiency (l_totalEvents), for Organization users.",
+   "check": "page"
+  },
+  {
+   "quote": "This allows the division of the dataset into two subsets, one containing only weekends and public holidays and the other containing only business days.",
+   "page": 48,
+   "estimand_id": "est_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_collab",
+   "subgroup": "Weekends and holidays",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Collaboration (l_collab), for Weekends and holidays.",
+   "check": "page"
+  },
+  {
+   "quote": "This allows the division of the dataset into two subsets, one containing only weekends and public holidays and the other containing only business days.",
+   "page": 48,
+   "estimand_id": "est_11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_error",
+   "subgroup": "Weekends and holidays",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code quality (l_error), for Weekends and holidays.",
+   "check": "page"
+  },
+  {
+   "quote": "This allows the division of the dataset into two subsets, one containing only weekends and public holidays and the other containing only business days.",
+   "page": 48,
+   "estimand_id": "est_12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_efficiency",
+   "subgroup": "Weekends and holidays",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code efficiency (l_totalEvents), for Weekends and holidays.",
+   "check": "page"
+  },
+  {
+   "quote": "The business days-only regression results are similar to those obtained for the subsample that only includes organizations.",
+   "page": 48,
+   "estimand_id": "est_13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_collab",
+   "subgroup": "Business days",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Collaboration (l_collab), for Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "The business days-only regression results are similar to those obtained for the subsample that only includes organizations.",
+   "page": 48,
+   "estimand_id": "est_14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_error",
+   "subgroup": "Business days",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code quality (l_error), for Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "The business days-only regression results are similar to those obtained for the subsample that only includes organizations.",
+   "page": 48,
+   "estimand_id": "est_15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_efficiency",
+   "subgroup": "Business days",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code efficiency (l_totalEvents), for Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.",
+   "page": 51,
+   "estimand_id": "est_16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_collab",
+   "subgroup": "Organization users on business days",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Collaboration (l_collab), for Organization users on business days.",
+   "check": "page"
+  },
+  {
+   "quote": "As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.",
+   "page": 51,
+   "estimand_id": "est_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_error",
+   "subgroup": "Organization users on business days",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code quality (l_error), for Organization users on business days.",
+   "check": "page"
+  },
+  {
+   "quote": "As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.",
+   "page": 51,
+   "estimand_id": "est_18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_efficiency",
+   "subgroup": "Organization users on business days",
+   "horizon": null,
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code efficiency (l_totalEvents), for Organization users on business days.",
+   "check": "page"
+  },
+  {
+   "quote": "For l_collab, the dynamic DID results violate the parallel trends assumption.",
+   "page": 46,
+   "estimand_id": "est_19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_collab",
+   "subgroup": "Organization users",
+   "horizon": "over time",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Collaboration (l_collab), for Organization users, at over time.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, for l_error, while there are few coefficient confidence interval values either including or being very close to zero, we still cannot confirm parallel trends in this case.",
+   "page": 47,
+   "estimand_id": "est_20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_error",
+   "subgroup": "Organization users",
+   "horizon": "over time",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code quality (l_error), for Organization users, at over time.",
+   "check": "page"
+  },
+  {
+   "quote": "Looking at l_totalEvents, however, we can confirm the parallel trends assumption before the ChatGPT ban, as the coefficients before the ban are found to be close to zero, not statistically significant, as well as stable and consistently within a narrow range.",
+   "page": 47,
+   "estimand_id": "est_21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_efficiency",
+   "subgroup": "Organization users",
+   "horizon": "over time",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code efficiency (l_totalEvents), for Organization users, at over time.",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the shown coefficient values and significance do present causal effects now that we have eliminated a big part of the previously demonstrated heterogeneity, we run three dynamic DID regressions utilizing the same models as introduced in the previous section, with results presented in Figure 11, Figure 12 and Figure 13.",
+   "page": 49,
+   "estimand_id": "est_22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_collab",
+   "subgroup": "Business days",
+   "horizon": "over time",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Collaboration (l_collab), for Business days, at over time.",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the shown coefficient values and significance do present causal effects now that we have eliminated a big part of the previously demonstrated heterogeneity, we run three dynamic DID regressions utilizing the same models as introduced in the previous section, with results presented in Figure 11, Figure 12 and Figure 13.",
+   "page": 49,
+   "estimand_id": "est_23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_error",
+   "subgroup": "Business days",
+   "horizon": "over time",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code quality (l_error), for Business days, at over time.",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the shown coefficient values and significance do present causal effects now that we have eliminated a big part of the previously demonstrated heterogeneity, we run three dynamic DID regressions utilizing the same models as introduced in the previous section, with results presented in Figure 11, Figure 12 and Figure 13.",
+   "page": 49,
+   "estimand_id": "est_24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_efficiency",
+   "subgroup": "Business days",
+   "horizon": "over time",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code efficiency (l_totalEvents), for Business days, at over time.",
+   "check": "page"
+  },
+  {
+   "quote": "Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14. Examining all three outcomes, we can affirm that two of them, l_error and l_totalEvents, present sufficient evidence to confirm parallel trends",
+   "page": 52,
+   "estimand_id": "est_25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_collab",
+   "subgroup": "Organization users on business days",
+   "horizon": "over time",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Collaboration (l_collab), for Organization users on business days, at over time.",
+   "check": "page"
+  },
+  {
+   "quote": "Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14. Examining all three outcomes, we can affirm that two of them, l_error and l_totalEvents, present sufficient evidence to confirm parallel trends",
+   "page": 52,
+   "estimand_id": "est_26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_error",
+   "subgroup": "Organization users on business days",
+   "horizon": "over time",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code quality (l_error), for Organization users on business days, at over time.",
+   "check": "page"
+  },
+  {
+   "quote": "Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14. Examining all three outcomes, we can affirm that two of them, l_error and l_totalEvents, present sufficient evidence to confirm parallel trends",
+   "page": 52,
+   "estimand_id": "est_27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_efficiency",
+   "subgroup": "Organization users on business days",
+   "horizon": "over time",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In GitHub user activity, Italian users versus German users on Code efficiency (l_totalEvents), for Organization users on business days, at over time.",
+   "check": "page"
+  }
+ ]
+}

@@ -1,0 +1,706 @@
+{
+ "tasks": [
+  {
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups... or to a contemporaneous control group (N=80).",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Clinical documentation in EHR",
+   "description": "Physicians wrote clinical notes for patient visits in the electronic health record.",
+   "sample": "Enrolled physicians",
+   "check": "fragments"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups... or to a contemporaneous control group (N=80).",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Contemporaneous control group",
+   "sample": "Enrolled physicians",
+   "n": 80,
+   "n_quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups... or to a contemporaneous control group (N=80).",
+   "n_page": 2,
+   "check": "fragments",
+   "n_check": "fragments"
+  },
+  {
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79)...",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "DAX Copilot",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Microsoft DAX Copilot version 2.0",
+   "sample": "Enrolled physicians",
+   "n": 79,
+   "n_quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79)...",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups... and one provisioned with Nabla (N=79)...",
+   "page": 2,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Nabla",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Nabla version 1.5",
+   "sample": "Enrolled physicians",
+   "n": 79,
+   "n_quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups... and one provisioned with Nabla (N=79)...",
+   "n_page": 2,
+   "check": "fragments",
+   "n_check": "fragments"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The prespecified primary outcome was documentation time, specifically the amount of time spent writing each note, routinely measured by an Epic Signal EHR utilization metric (time-in-note).",
+   "page": 3,
+   "outcome_id": "out_time_in_note",
+   "measure": "Time in notes per note",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "Epic Signal EHR utilization metric",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Two additional Epic Signal metrics — time in the EHR on unscheduled days, which reflects the average number of minutes a physician spends in the EHR on days with no scheduled patients...",
+   "page": 4,
+   "outcome_id": "out_time_unscheduled",
+   "measure": "Time on unscheduled days",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "Epic Signal EHR metric",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "...and time in EHR outside scheduled hours — were collected; baseline comparisons were conducted as with time-in-note.",
+   "page": 4,
+   "outcome_id": "out_time_outside",
+   "measure": "Time outside scheduled hours",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "Epic Signal EHR metric",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Mini-Z 2.0 is often reported as a single-item burnout measure along with the totals of its two five-question subscales — Supportive Work Environment and Work Pace and EMR Stress.",
+   "page": 4,
+   "outcome_id": "out_miniz_supportive",
+   "measure": "Mini-Z 2.0 - Supportive work environment",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Validated survey instrument (Mini-Z 2.0 subscale)",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Mini-Z 2.0 is often reported as a single-item burnout measure along with the totals of its two five-question subscales — Supportive Work Environment and Work Pace and EMR Stress.",
+   "page": 4,
+   "outcome_id": "out_miniz_work_pace",
+   "measure": "Mini-Z 2.0 - Work pace and EMR stress",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Validated survey instrument (Mini-Z 2.0 subscale)",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "However, the unidimensional composite score can be used to “portray an overall ‘joy score’,” 44 representative of the single-item burnout question and the two subscales",
+   "page": 4,
+   "outcome_id": "out_miniz_composite",
+   "measure": "Mini-Z 2.0 - Composite",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Validated survey instrument (Mini-Z 2.0 composite score)",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "model_quote": "However, the unidimensional composite score can be used to “portray an overall ‘joy score’,” representative of the single-item burnout question and the two subscales...",
+   "check": "snapped"
+  },
+  {
+   "quote": "Professional Fulfillment Index — Work Exhaustion (PFI-WE; 0–4 scale, where lower scores=less exhaustion).",
+   "page": 4,
+   "outcome_id": "out_pfi_we",
+   "measure": "PFI-WE",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "Validated survey instrument",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Four-item PTL to assess cognitive load related to stress from EHR documentation (0–400 scale, where lower scores=less cognitive load).",
+   "page": 4,
+   "outcome_id": "out_ptl",
+   "measure": "PTL",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "Four-item validated survey instrument",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "outcome_id": "out_miniz_burnout_bin",
+   "measure": "Binary Mini-Z 2.0 - Single-item burnout",
+   "unit": "odds ratio",
+   "direction": "up",
+   "how_measured": "Mini-Z 2.0 survey, dichotomized",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Each of the listed elements of the Mini-Z 2.0 includes a threshold value that defines a dichotomous outcome, for example, responses above 3 to the single-item burnout question are interpreted as “not burnt out,” whereas responses 1, 2, and 3 are interpreted as “burnt out.”",
+   "page": 6,
+   "outcome_id": "out_miniz_supportive_bin",
+   "measure": "Binary Mini-Z 2.0 - Supportive work environment",
+   "unit": "odds ratio",
+   "direction": "up",
+   "how_measured": "Mini-Z 2.0 survey, dichotomized",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Each of the listed elements of the Mini-Z 2.0 includes a threshold value that defines a dichotomous outcome, for example, responses above 3 to the single-item burnout question are interpreted as “not burnt out,” whereas responses 1, 2, and 3 are interpreted as “burnt out.”",
+   "page": 6,
+   "outcome_id": "out_miniz_work_pace_bin",
+   "measure": "Binary Mini-Z 2.0 - Work pace and EMR stress",
+   "unit": "odds ratio",
+   "direction": "up",
+   "how_measured": "Mini-Z 2.0 survey, dichotomized",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Each of the listed elements of the Mini-Z 2.0 includes a threshold value that defines a dichotomous outcome, for example, responses above 3 to the single-item burnout question are interpreted as “not burnt out,” whereas responses 1, 2, and 3 are interpreted as “burnt out.”",
+   "page": 6,
+   "outcome_id": "out_miniz_composite_bin",
+   "measure": "Binary Mini-Z 2.0 - Composite — joyful Workplace",
+   "unit": "odds ratio",
+   "direction": "up",
+   "how_measured": "Mini-Z 2.0 survey, dichotomized",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Linear contrasts were used to evaluate the effect of each tool versus the control in the second month (primary hypothesis).",
+   "page": 4,
+   "estimand_id": "est_dax_time_in_note",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time_in_note",
+   "subgroup": "full sample",
+   "horizon": "second month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on Time in notes per note, for full sample, at second month",
+   "check": "page"
+  },
+  {
+   "quote": "Linear contrasts were used to evaluate the effect of each tool versus the control in the second month (primary hypothesis).",
+   "page": 4,
+   "estimand_id": "est_dax_time_unscheduled",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time_unscheduled",
+   "subgroup": "full sample",
+   "horizon": "second month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on Time on unscheduled days, for full sample, at second month",
+   "check": "page"
+  },
+  {
+   "quote": "Linear contrasts were used to evaluate the effect of each tool versus the control in the second month (primary hypothesis).",
+   "page": 4,
+   "estimand_id": "est_dax_time_outside",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time_outside",
+   "subgroup": "full sample",
+   "horizon": "second month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on Time outside scheduled hours, for full sample, at second month",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "est_dax_miniz_supportive",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_supportive",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on Mini-Z 2.0 - Supportive work environment, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "est_dax_miniz_work_pace",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_work_pace",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on Mini-Z 2.0 - Work pace and EMR stress, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "est_dax_miniz_composite",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_composite",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on Mini-Z 2.0 - Composite, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "est_dax_pfi_we",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_pfi_we",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on PFI-WE, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "est_dax_ptl",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ptl",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on PTL, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "est_dax_miniz_burnout_bin",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_burnout_bin",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on Binary Mini-Z 2.0 - Single-item burnout, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "est_dax_miniz_supportive_bin",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_supportive_bin",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on Binary Mini-Z 2.0 - Supportive work environment, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "est_dax_miniz_work_pace_bin",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_work_pace_bin",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on Binary Mini-Z 2.0 - Work pace and EMR stress, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "est_dax_miniz_composite_bin",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_composite_bin",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on Binary Mini-Z 2.0 - Composite — joyful Workplace, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Linear contrasts were used to evaluate the effect of each tool versus the control in the second month (primary hypothesis).",
+   "page": 4,
+   "estimand_id": "est_nabla_time_in_note",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time_in_note",
+   "subgroup": "full sample",
+   "horizon": "second month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on Time in notes per note, for full sample, at second month",
+   "check": "page"
+  },
+  {
+   "quote": "Linear contrasts were used to evaluate the effect of each tool versus the control in the second month (primary hypothesis).",
+   "page": 4,
+   "estimand_id": "est_nabla_time_unscheduled",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time_unscheduled",
+   "subgroup": "full sample",
+   "horizon": "second month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on Time on unscheduled days, for full sample, at second month",
+   "check": "page"
+  },
+  {
+   "quote": "Linear contrasts were used to evaluate the effect of each tool versus the control in the second month (primary hypothesis).",
+   "page": 4,
+   "estimand_id": "est_nabla_time_outside",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time_outside",
+   "subgroup": "full sample",
+   "horizon": "second month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on Time outside scheduled hours, for full sample, at second month",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "est_nabla_miniz_supportive",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_supportive",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on Mini-Z 2.0 - Supportive work environment, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "est_nabla_miniz_work_pace",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_work_pace",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on Mini-Z 2.0 - Work pace and EMR stress, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "est_nabla_miniz_composite",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_composite",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on Mini-Z 2.0 - Composite, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "est_nabla_pfi_we",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_pfi_we",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on PFI-WE, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Survey-derived (Mini-Z 2.0, PTL, PFI-WE) quantitative outcomes were analyzed using unadjusted linear regression models of the absolute change from baseline to postintervention.",
+   "page": 4,
+   "estimand_id": "est_nabla_ptl",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_ptl",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on PTL, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "est_nabla_miniz_burnout_bin",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_burnout_bin",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on Binary Mini-Z 2.0 - Single-item burnout, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "est_nabla_miniz_supportive_bin",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_supportive_bin",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on Binary Mini-Z 2.0 - Supportive work environment, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "est_nabla_miniz_work_pace_bin",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_work_pace_bin",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on Binary Mini-Z 2.0 - Work pace and EMR stress, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Binary outcomes (e.g., dichotomized burnout) were analyzed using logistic regression models of postintervention responses, adjusting for baseline response.",
+   "page": 4,
+   "estimand_id": "est_nabla_miniz_composite_bin",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_miniz_composite_bin",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on Binary Mini-Z 2.0 - Composite — joyful Workplace, for full sample, at postintervention",
+   "check": "page"
+  },
+  {
+   "quote": "Although not statistically significant in a month-to-month comparison, reductions in November (Nabla=−5.0% [95% CI, −12.7% to +2.7%]; DAX=−0.0% [95% CI, −7.6% to +7.7%]) were smaller than in December.",
+   "page": 6,
+   "estimand_id": "est_dax_time_in_note_first_month",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time_in_note",
+   "subgroup": "full sample",
+   "horizon": "first month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Clinical documentation in EHR, DAX Copilot versus Control group on Time in notes per note, for full sample, at first month",
+   "check": "page"
+  },
+  {
+   "quote": "Although not statistically significant in a month-to-month comparison, reductions in November (Nabla=−5.0% [95% CI, −12.7% to +2.7%]; DAX=−0.0% [95% CI, −7.6% to +7.7%]) were smaller than in December.",
+   "page": 6,
+   "estimand_id": "est_nabla_time_in_note_first_month",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time_in_note",
+   "subgroup": "full sample",
+   "horizon": "first month",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Clinical documentation in EHR, Nabla versus Control group on Time in notes per note, for full sample, at first month",
+   "check": "page"
+  }
+ ]
+}

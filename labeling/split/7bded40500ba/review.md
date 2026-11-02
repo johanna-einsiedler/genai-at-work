@@ -1,6 +1,6 @@
 # Split extraction, a trial — Longitudinal effects of ambient AI scribe use on documentation burden and financial productivity in primary care: A quasi-experimental study (7bded40500ba)
 
-Four passes run 2026-11-01 07:56 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 70,768 input and 65,090 output tokens, about $0.92. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 70,768 input and 65,090 output tokens, about $0.92. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -453,7 +453,7 @@ Numbers found on the page: 8/8.
 | T1 | C |  | Total work Relative Value Units | full sample | overall | reference | ✓ | 138252 | 2.12 | 0.881 |  |  |  | Table 1, panel Outcomes, col Pre (N=138252) / Post (N=176593), row Total work Relative Value Units |
 | T1 | T1 | C | Total work Relative Value Units | full sample | overall | main | ✓ | 176593 | 2.16 | 0.856 |  |  |  | Table 1, panel Outcomes, col Pre (N=138252) / Post (N=176593), row Total work Relative Value Units |
 
-### Checks: 4 failing, 41 warnings
+### Checks: 4 failing, 48 warnings
 
 - **fail** `tasks[0].results[25]` ci_reversed: ci_low is above ci_high
 - **fail** `tasks[0].results[25]` effect_outside_ci: effect_value lies outside its interval
@@ -500,3 +500,34 @@ Numbers found on the page: 8/8.
 - **warn** `tasks[0].results[45].measure_kind` other_without_term: measure_kind is other without a proposed term
 - **warn** `tasks[0].results[46].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[46].measure_kind` other_without_term: measure_kind is other without a proposed term
+- **warn** `exhibits[Table 1].panels[0].rows[1]` exhibit_row_unreferenced: row “Family Medicine” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[2]` exhibit_row_unreferenced: row “Internal Medicine” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[3]` exhibit_row_unreferenced: row “Obstetrics and Gynecology” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[4]` exhibit_row_unreferenced: row “Pediatrics” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[6]` exhibit_row_unreferenced: row “APP” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[7]` exhibit_row_unreferenced: row “MD/DO” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].header[2]` exhibit_column_unreferenced: column “Post (N=176593)” of Table 1 is never cited although the panel is in use
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 6 of 6
+- estimands: 20 in both runs, 0 only here, 24 only in r2
+- estimates: 22 stable, 10 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 10/12, tasks 3/4, arms 15/16
+
+Disagreements:
+
+- `study.scale`: the runs give 'meso' and 'micro'
+- `study.research_design`: the runs give 'staggered_rollout_did' and 'other'
+- `tasks[0].task_label`: the runs give 'summarizing_synthesis' and 'writing'
+- `tasks[0].arms[1].ai_model`: the runs give 'Abridge' and 'ambient AI scribe (Abridge) integrated within the Epic EHR'
+- `tasks[0].results[25]`: estimate E9_1: run r2 gives ci_low=1.13, ci_high=1.53
+- `tasks[0].results[28]`: estimate E10_1: run r2 gives ci_low=0.84, ci_high=1.02
+- `tasks[0].results[37]`: estimate E14_1: run r2 gives effect_value=3
+- `tasks[0].results[38]`: estimate E14_2: run r2 gives effect_value=6
+- `tasks[0].results[40]`: estimate E15_1: run r2 gives role=supporting
+- `tasks[0].results[42]`: estimate E16_1: run r2 gives role=supporting
+- `tasks[0].results[44]`: estimate E17_1: run r2 gives role=supporting
+- `tasks[0].results[46]`: estimate E18_1: run r2 gives mean_ref=8900, sd_ref=8050, mean_treat=9140, sd_treat=7480, role=supporting
+- `tasks[0].results[48]`: estimate E19_1: run r2 gives role=supporting
+- `tasks[0].results[50]`: estimate E20_1: run r2 gives role=supporting

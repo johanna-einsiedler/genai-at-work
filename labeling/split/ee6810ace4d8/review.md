@@ -1,6 +1,6 @@
 # Split extraction, a trial — No Great Equalizer: Experimental Evidence on Productivity Effects of Generative AI Use in the UK Labor Market (ee6810ace4d8)
 
-Four passes run 2026-11-01 08:30 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 254,803 input and 157,178 output tokens, about $2.40. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 254,803 input and 157,178 output tokens, about $2.40. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -3123,7 +3123,7 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | T3 | C |  | Turnitin AI detection score | full sample |  | reference | ✓ |  | 0.0 |  |  |  |  | Table S17, col Comprehension Treat., row Mean |
 | T3 | T1 | C | Turnitin AI detection score | full sample |  | main | ✓ |  | 13.5 |  |  |  |  | Table S17, col Comprehension Treat., row Mean |
 
-### Checks: 2 failing, 54 warnings
+### Checks: 2 failing, 128 warnings
 
 - **fail** `tasks[0].results[37].stats` quote_not_found: quote not found in the PDF text (p. 36): "36.034 | (29.264) | neither for time spent nor for grades achieved do we find significant interaction effects"
 - **fail** `tasks[0].results[37].effect` quote_not_found: quote not found in the PDF text (p. 36): "36.034 | (29.264) | neither for time spent nor for grades achieved do we find significant interaction effects"
@@ -3181,3 +3181,23 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 - **warn** `tasks[2].results[71].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
 - **warn** `tasks[2].results[73].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
 - **warn** `tasks[2].results[75].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `exhibits[Table 2].panels[0].header[1]` exhibit_column_unreferenced: column “CV Treated” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “CV Control” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table S1].panels[0].rows[2]` exhibit_row_unreferenced: row “Constant” of Table S1 Panel A: Second stage carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[1].rows[2]` exhibit_row_unreferenced: row “Constant” of Table S1 Panel B: First stage carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[1].header[4]` exhibit_column_unreferenced: column “Email Score (4)” of Table S1 Panel B: First stage is never cited although the panel is in use
+- **warn** `exhibits[Table S1].panels[1].header[5]` exhibit_column_unreferenced: column “Ass. Score (5)” of Table S1 Panel B: First stage is never cited although the panel is in use
+- …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 3 of 3 aligned (3 in r2); arms 2 of 2; outcomes 3 of 5
+- estimands: 102 in both runs, 84 only here, 0 only in r2
+- estimates: 36 stable, 3 with a differing field, 96 without a counterpart in r2, 27 extra in r2
+- design cells equal: study 12/12, tasks 12/12, arms 48/48
+
+Disagreements:
+
+- `tasks[0].results[77]`: estimate E166_main: run r2 gives mean_ref=38.344, mean_treat=36.227, effect_value=None
+- `tasks[1].results[77]`: estimate E172_main: run r2 gives mean_ref=35.552, mean_treat=41.525, effect_value=None
+- `tasks[2].results[77]`: estimate E178_main: run r2 gives mean_ref=50.028, mean_treat=46.412, effect_value=None

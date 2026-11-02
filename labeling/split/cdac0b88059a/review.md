@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI at Work (cdac0b88059a)
 
-Four passes run 2026-10-31 03:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 161,614 input and 77,429 output tokens, about $1.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:02 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 161,614 input and 77,429 output tokens, about $1.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -741,7 +741,7 @@ Shows impacts on customer requests for manager assistance broken out by the agen
 | T1 | C |  | Worker attrition | 0 months tenure | post-deployment | reference | ✓ |  | 25 |  |  |  |  | text |
 | T1 | T1 | C | Worker attrition | 0 months tenure | post-deployment | main | ✓ |  |  |  | 10 percentage points |  |  | text |
 
-### Checks: 14 failing, 45 warnings
+### Checks: 16 failing, 57 warnings
 
 - **fail** `tasks[0].results[6].effect` quote_not_found: quote not found in the PDF text (p. 54): "0.138*** | We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number o"
 - **fail** `tasks[0].results[3].effect:se` number_not_in_quote: se = 0.0498 does not appear in its quote
@@ -757,6 +757,8 @@ Shows impacts on customer requests for manager assistance broken out by the agen
 - **fail** `tasks[0].results[39].effect:effect_value` number_not_in_quote: effect_value = -12.5 does not appear in its quote
 - **fail** `tasks[0].results[41].effect:effect_value` number_not_in_quote: effect_value = -20 does not appear in its quote
 - **fail** `tasks[0].results[43].effect:effect_value` number_not_in_quote: effect_value = 0.06 does not appear in its quote
+- **fail** `estimates[E37_Text_1]` effect_reported_mismatch: effect_value -12.5 is not in effect_reported “10% to 15%”
+- **fail** `estimates[E38_Text_1]` effect_reported_mismatch: effect_value -20 is not in effect_reported “15% to 25%”
 - **warn** `tasks[0].results[1].effect:n_obs` n_not_in_quote: n_obs = 13225 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.0542 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 12328 is on the cited page but not in the quote
@@ -802,3 +804,42 @@ Shows impacts on customer requests for manager assistance broken out by the agen
 - **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.00315 is on the cited page but not in the quote
 - **warn** `tasks[0].results[28].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[29].finding_type` other_without_term: finding_type is other without a proposed term
+- **warn** `estimates[E1_T2_C1]` number_not_in_source_row: mean_ref = 2.121 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E1_T2_C2]` number_not_in_source_row: mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E1_T2_C3]` number_not_in_source_row: mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E2_T3_C1]` number_not_in_source_row: mean_ref = 40.65 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E3_T3_C2]` number_not_in_source_row: mean_ref = 2.557 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E4_T3_C3]` number_not_in_source_row: mean_ref = 0.821 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E5_T3_C4]` number_not_in_source_row: mean_ref = 79.58 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E6_T4_C1]` number_not_in_source_row: mean_ref = 0.141 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E7_T4_C2]` number_not_in_source_row: mean_ref = 0.896 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **info** `exhibits[Table 2].panels[0].rows[2]` exhibit_row_unreferenced: row “Ever Treated” of Table 2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table A.1].panels[0].header[3]` exhibit_column_unreferenced: column “Lower Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use
+- **warn** `exhibits[Table A.1].panels[0].header[4]` exhibit_column_unreferenced: column “Upper Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 10 of 12
+- estimands: 18 in both runs, 25 only here, 11 only in r2
+- estimates: 9 stable, 16 with a differing field, 5 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 12/12, tasks 4/4, arms 15/16
+
+Disagreements:
+
+- `tasks[0].arms[1].ai_role`: the runs give 'other' and 'open_ended_assistance'
+- `tasks[0].results[1]`: estimate E1_T2_C1: run r2 gives mean_ref=None, role=supporting
+- `tasks[0].results[2]`: estimate E1_T2_C2: run r2 gives mean_ref=None, role=supporting
+- `tasks[0].results[3]`: estimate E1_T2_C3: run r2 gives mean_ref=None
+- `tasks[0].results[4]`: estimate E1_T2_C4: run r2 gives role=supporting
+- `tasks[0].results[5]`: estimate E1_T2_C5: run r2 gives role=supporting
+- `tasks[0].results[13]`: estimate E2_T3_C1: run r2 gives mean_ref=None, role=supporting
+- `tasks[0].results[14]`: estimate E2_T3_C5: run r2 gives role=main
+- `tasks[0].results[16]`: estimate E3_T3_C2: run r2 gives mean_ref=None, role=supporting
+- `tasks[0].results[17]`: estimate E3_T3_C6: run r2 gives role=main
+- `tasks[0].results[19]`: estimate E4_T3_C3: run r2 gives mean_ref=None, role=supporting
+- `tasks[0].results[20]`: estimate E4_T3_C7: run r2 gives role=main
+- `tasks[0].results[22]`: estimate E5_T3_C4: run r2 gives mean_ref=None, role=supporting
+- `tasks[0].results[23]`: estimate E5_T3_C8: run r2 gives role=main
+- `tasks[0].results[25]`: estimate E6_T4_C1: run r2 gives mean_ref=None
+- `tasks[0].results[27]`: estimate E7_T4_C2: run r2 gives mean_ref=None
+- `tasks[0].results[45]`: estimate E42_Text_1: run r2 gives mean_ref=None

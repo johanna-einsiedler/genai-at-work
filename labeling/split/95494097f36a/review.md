@@ -1,6 +1,6 @@
 # Split extraction, a trial — Lawyering in the Age of Artificial Intelligence (95494097f36a)
 
-Four passes run 2026-10-31 02:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 225,358 input and 51,644 output tokens, about $1.07. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 225,358 input and 51,644 output tokens, about $1.07. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -474,7 +474,7 @@ Four passes run 2026-10-31 02:59 with gemini-3.1-pro-preview, prompt version 6c2
 | T4 | C |  | Slope of time taken | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Difference, row Client Memo |
 | T4 | T1 | C | Slope of time taken | full sample |  | main | ✓ |  |  |  | 0.03 |  |  | Table 4, col Difference, row Client Memo |
 
-### Checks: 13 failing, 0 warnings
+### Checks: 33 failing, 0 warnings
 
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 59 does not appear in its quote
 - **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 59 does not appear in its quote
@@ -489,3 +489,42 @@ Four passes run 2026-10-31 02:59 with gemini-3.1-pro-preview, prompt version 6c2
 - **fail** `tasks[1].arms` n_arm_exceeds_sample: sum of n_arm 118 exceeds sample_size 59
 - **fail** `tasks[2].arms` n_arm_exceeds_sample: sum of n_arm 118 exceeds sample_size 59
 - **fail** `tasks[3].arms` n_arm_exceeds_sample: sum of n_arm 118 exceeds sample_size 59
+- **fail** `estimates[complaint_grade_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 1', 'panel': None, 'column': 'Diff.', 'row': 'Complaint Drafting', 'page': 26}
+- **fail** `estimates[contract_grade_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 1', 'panel': None, 'column': 'Diff.', 'row': 'Contract Drafting', 'page': 26}
+- **fail** `estimates[handbook_grade_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 1', 'panel': None, 'column': 'Diff.', 'row': 'Employee Handbook', 'page': 26}
+- **fail** `estimates[memo_grade_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 1', 'panel': None, 'column': 'Diff.', 'row': 'Client Memo', 'page': 26}
+- **fail** `estimates[complaint_time_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 2', 'panel': None, 'column': 'Difference', 'row': 'Complaint Drafting', 'page': 29}
+- **fail** `estimates[complaint_time_supp]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 2', 'panel': None, 'column': '% Diff.', 'row': 'Complaint Drafting', 'page': 29}
+- **fail** `estimates[contract_time_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 2', 'panel': None, 'column': 'Difference', 'row': 'Contract Drafting', 'page': 29}
+- **fail** `estimates[contract_time_supp]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 2', 'panel': None, 'column': '% Diff.', 'row': 'Contract Drafting', 'page': 29}
+- **fail** `estimates[handbook_time_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 2', 'panel': None, 'column': 'Difference', 'row': 'Employee Handbook', 'page': 29}
+- **fail** `estimates[handbook_time_supp]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 2', 'panel': None, 'column': '% Diff.', 'row': 'Employee Handbook', 'page': 29}
+- **fail** `estimates[memo_time_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 2', 'panel': None, 'column': 'Difference', 'row': 'Client Memo', 'page': 29}
+- **fail** `estimates[memo_time_supp]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 2', 'panel': None, 'column': '% Diff.', 'row': 'Client Memo', 'page': 29}
+- **fail** `estimates[complaint_slope_grade_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 3', 'panel': None, 'column': 'Difference', 'row': 'Complaint Drafting', 'page': 36}
+- **fail** `estimates[contract_slope_grade_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 3', 'panel': None, 'column': 'Difference', 'row': 'Contract Drafting', 'page': 36}
+- **fail** `estimates[handbook_slope_grade_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 3', 'panel': None, 'column': 'Difference', 'row': 'Employee Handbook', 'page': 36}
+- **fail** `estimates[memo_slope_grade_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 3', 'panel': None, 'column': 'Difference', 'row': 'Client Memo', 'page': 36}
+- **fail** `estimates[complaint_slope_time_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 4', 'panel': None, 'column': 'Difference', 'row': 'Complaint Drafting', 'page': 40}
+- **fail** `estimates[contract_slope_time_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 4', 'panel': None, 'column': 'Difference', 'row': 'Contract Drafting', 'page': 40}
+- **fail** `estimates[handbook_slope_time_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 4', 'panel': None, 'column': 'Difference', 'row': 'Employee Handbook', 'page': 40}
+- **fail** `estimates[memo_slope_time_main]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 4', 'panel': None, 'column': 'Difference', 'row': 'Client Memo', 'page': 40}
+
+## Stability across runs (primary vs r2)
+
+- tasks: 4 of 4 aligned (4 in r2); arms 2 of 2; outcomes 4 of 4
+- estimands: 16 in both runs, 0 only here, 0 only in r2
+- estimates: 16 stable, 4 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 12/12, tasks 15/16, arms 60/64
+
+Disagreements:
+
+- `tasks[0].arms[1].ai_model`: the runs give 'GPT-4' and 'GPT-4 API'
+- `tasks[0].results[4]`: estimate complaint_time_supp: run r2 gives mean_ref=160.69, sd_ref=72.38, mean_treat=122.0, sd_treat=66.8, p_value=0.0018
+- `tasks[1].arms[1].ai_model`: the runs give 'GPT-4' and 'GPT-4 API'
+- `tasks[1].results[4]`: estimate contract_time_supp: run r2 gives mean_ref=69.72, sd_ref=32.0, mean_treat=47.59, sd_treat=31.09, p_value=0.0
+- `tasks[2].arms[1].ai_model`: the runs give 'GPT-4' and 'GPT-4 API'
+- `tasks[2].results[4]`: estimate handbook_time_supp: run r2 gives mean_ref=37.24, sd_ref=9.55, mean_treat=29.41, sd_treat=13.42, p_value=0.0
+- `tasks[3].task_label`: the runs give 'advising_recommending' and 'writing'
+- `tasks[3].arms[1].ai_model`: the runs give 'GPT-4' and 'GPT-4 API'
+- `tasks[3].results[4]`: estimate memo_time_supp: run r2 gives mean_ref=244.41, sd_ref=58.03, mean_treat=215.69, sd_treat=72.96, p_value=0.0152

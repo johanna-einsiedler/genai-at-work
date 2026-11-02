@@ -1,6 +1,6 @@
 # Split extraction, a trial — Tracing AI Assistance and AI Agents in Survey Research (12a1cd676850)
 
-Four passes run 2026-11-01 07:51 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 396,041 input and 160,236 output tokens, about $2.71. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 06:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 396,041 input and 160,236 output tokens, about $2.71. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -2057,7 +2057,7 @@ Numbers found on the page: 2/2.
 | T1 | T1 | C | Similarity to AI baseline | Low prior AI familiarity |  | main | ✓ |  |  |  | 0.125 |  |  | text |
 | T1 | T1 | C | Similarity to AI baseline | Low prior AI familiarity |  | main | ✓ |  |  |  | 0.236 |  |  | text |
 
-### Checks: 40 failing, 229 warnings
+### Checks: 49 failing, 322 warnings
 
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 2677 exceeds sample_size 1718
 - **fail** `tasks[0].results[79]` duplicate_main: a second main row for the same estimand
@@ -2099,6 +2099,15 @@ Numbers found on the page: 2/2.
 - **fail** `tasks[0].results[34].effect_type` not_in_options: 'difference' is not a category of effect_type
 - **fail** `tasks[0].results[36].effect_type` not_in_options: 'difference' is not a category of effect_type
 - **fail** `tasks[0].results[38].effect_type` not_in_options: 'difference' is not a category of effect_type
+- **fail** `estimates[est_E4_1]` source_cell_mismatch: effect -1.2 is not printed in the cited cell “+3.2 pp” (Table A.3, row “Submitted written response”, column “Retention difference”)
+- **fail** `estimates[est_E5_1]` source_cell_mismatch: effect -2.6 is not printed in the cited cell “+1.4 pp” (Table A.3, row “Final survey completion”, column “Retention difference”)
+- **fail** `estimates[est_E6_1]` source_cell_mismatch: effect -1.6 is not printed in the cited cell “-1.9 pp” (Table A.3, row “Final completion among text submitters”, column “Retention difference”)
+- **fail** `estimates[est_E7_1]` source_cell_mismatch: effect 2.6 is not printed in the cited cell “+3.2 pp” (Table A.3, row “Submitted written response”, column “Retention difference”)
+- **fail** `estimates[est_E8_1]` source_cell_mismatch: effect 1.7 is not printed in the cited cell “+1.4 pp” (Table A.3, row “Final survey completion”, column “Retention difference”)
+- **fail** `estimates[est_E9_1]` source_cell_mismatch: effect -1.1 is not printed in the cited cell “-1.9 pp” (Table A.3, row “Final completion among text submitters”, column “Retention difference”)
+- **fail** `estimates[est_E1_2]` duplicate_source_cell: 3 estimates cite the same cell (Table A.3, row 0, column 2): est_E1_2, est_E4_1, est_E7_1
+- **fail** `estimates[est_E2_2]` duplicate_source_cell: 3 estimates cite the same cell (Table A.3, row 3, column 2): est_E2_2, est_E5_1, est_E8_1
+- **fail** `estimates[est_E3_2]` duplicate_source_cell: 3 estimates cite the same cell (Table A.3, row 6, column 2): est_E3_2, est_E6_1, est_E9_1
 - **warn** `tasks[0].results[39].stats:n` number_on_page_not_in_quote: n = 428 is on the cited page but not in the quote
 - **warn** `tasks[0].results[40].stats:n` number_on_page_not_in_quote: n = 436 is on the cited page but not in the quote
 - **warn** `tasks[0].results[40].effect:n_obs` number_on_page_not_in_quote: n_obs = 864 is on the cited page but not in the quote
@@ -2160,3 +2169,18 @@ Numbers found on the page: 2/2.
 - **warn** `tasks[0].results[75].stats:n` number_on_page_not_in_quote: n = 436 is on the cited page but not in the quote
 - **warn** `tasks[0].results[75].effect:n_obs` number_on_page_not_in_quote: n_obs = 864 is on the cited page but not in the quote
 - …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 6 of 6; outcomes 17 of 20
+- estimands: 147 in both runs, 21 only here, 26 only in r2
+- estimates: 43 stable, 0 with a differing field, 38 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 10/12, tasks 4/4, arms 45/48
+
+Disagreements:
+
+- `study.incentivized`: the runs give 'yes' and 'no'
+- `study.focus_dimension`: the runs give ('supply',) and ()
+- `tasks[0].arms[1].ai_model`: the runs give 'OpenAI API' and 'LLM-based app via OpenAI API'
+- `tasks[0].arms[2].ai_model`: the runs give 'OpenAI API' and 'LLM-based app via OpenAI API'
+- `tasks[0].arms[3].ai_model`: the runs give 'OpenAI API' and 'LLM-based app via OpenAI API'

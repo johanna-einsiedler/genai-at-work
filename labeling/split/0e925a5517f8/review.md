@@ -1,6 +1,6 @@
 # Split extraction, a trial — AIDev: Studying AI Coding Agents on GitHub (0e925a5517f8)
 
-Four passes run 2026-11-01 07:34 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 70,024 input and 81,172 output tokens, about $1.11. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 06:58 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 70,024 input and 81,172 output tokens, about $1.11. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -618,7 +618,7 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 | T1 | T1 | T2 | Approval Rate | full sample |  | main | ✓ |  |  |  | +0.05 |  | 0.877 | Table 4, col DiD, row Approval Rate |
 | T1 | T1 | T2 | Approval Rate | full sample |  | supporting |  |  |  |  |  |  | 0.877 | Table 5, col p DiD, row Approval Rate |
 
-### Checks: 13 failing, 22 warnings
+### Checks: 13 failing, 99 warnings
 
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 897 does not appear in its quote
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
@@ -655,3 +655,63 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 - **warn** `tasks[0].results[58]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
 - **warn** `tasks[0].results[63]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
 - **warn** `tasks[0].results[64]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
+- **warn** `estimates[est_1_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'PR Size', 'page': 10}
+- **warn** `estimates[est_2_supp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'p DiD', 'row': 'PR Size', 'page': 10}
+- **warn** `estimates[est_3_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Files Changed', 'page': 10}
+- **warn** `estimates[est_4_supp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'p DiD', 'row': 'Files Changed', 'page': 10}
+- **warn** `estimates[est_5_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Commits/PR', 'page': 10}
+- **warn** `estimates[est_6_supp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'p DiD', 'row': 'Commits/PR', 'page': 10}
+- **warn** `estimates[est_7_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'PR Description', 'page': 10}
+- **warn** `estimates[est_8_supp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'p DiD', 'row': 'PR Description', 'page': 10}
+- **warn** `estimates[est_10_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Test File Ratio', 'page': 10}
+- **warn** `estimates[est_11_supp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'p DiD', 'row': 'Test File Ratio', 'page': 10}
+- **warn** `estimates[est_12_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Co-change Rate', 'page': 10}
+- **warn** `estimates[est_13_supp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'p DiD', 'row': 'Co-change Rate', 'page': 10}
+- **warn** `estimates[est_14_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Prod. Co-change', 'page': 10}
+- **warn** `estimates[est_15_supp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'p DiD', 'row': 'Prod. Co-change', 'page': 10}
+- **warn** `estimates[est_16_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Inline Comments', 'page': 10}
+- **warn** `estimates[est_17_supp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'p DiD', 'row': 'Inline Comments', 'page': 10}
+- **warn** `estimates[est_18_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Turnaround', 'page': 10}
+- **warn** `estimates[est_19_supp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'p DiD', 'row': 'Turnaround', 'page': 10}
+- **warn** `estimates[est_20_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Changes Req’d', 'page': 10}
+- **warn** `estimates[est_21_supp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'p DiD', 'row': 'Changes Req’d', 'page': 10}
+- **warn** `estimates[est_22_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Approval Rate', 'page': 10}
+- **warn** `estimates[est_23_supp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'p DiD', 'row': 'Approval Rate', 'page': 10}
+- **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “Ctrl. ∆” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[0].header[4]` exhibit_column_unreferenced: column “pad j” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[0].header[5]` exhibit_column_unreferenced: column “r” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[0].header[6]` exhibit_column_unreferenced: column “Agent-Sp.” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[2]` exhibit_column_unreferenced: column “Ctrl. ∆” of Table 3 is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[4]` exhibit_column_unreferenced: column “pad j” of Table 3 is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[5]` exhibit_column_unreferenced: column “r” of Table 3 is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[6]` exhibit_column_unreferenced: column “Agent-Sp.” of Table 3 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[2]` exhibit_column_unreferenced: column “Ctrl. ∆” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[4]` exhibit_column_unreferenced: column “pad j” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[5]` exhibit_column_unreferenced: column “r” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[6]` exhibit_column_unreferenced: column “Agent-Sp.” of Table 4 is never cited although the panel is in use
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_10
+- …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 3 of 5; outcomes 11 of 11
+- estimands: 22 in both runs, 1 only here, 3 only in r2
+- estimates: 14 stable, 9 with a differing field, 22 without a counterpart in r2, 7 extra in r2 (1 matched by their cell under another estimand)
+- design cells equal: study 12/12, tasks 4/4, arms 22/24
+
+Disagreements:
+
+- `tasks[0].arms[1].ai_model`: the runs give 'AI coding agents' and 'AI coding agents such as GitHub Copilot, Cursor, and Claude Code'
+- `tasks[0].arms[1].ai_role`: the runs give 'other' and 'open_ended_assistance'
+- `tasks[0].results[19]`: estimate est_7_main: run r2 gives p_value=None
+- `tasks[0].results[22]`: estimate est_8_main: run r2 gives p_value=None
+- `tasks[0].results[25]`: estimate est_9_main: run r2 gives mean_ref=None, mean_treat=None
+- `tasks[0].results[30]`: estimate est_11_main: run r2 gives p_value=None
+- `tasks[0].results[36]`: estimate est_13_main: run r2 gives p_value=None
+- `tasks[0].results[45]`: estimate est_16_main: run r2 gives p_value=None
+- `tasks[0].results[51]`: estimate est_18_main: run r2 gives p_value=None
+- `tasks[0].results[57]`: estimate est_20_main: run r2 gives mean_ref=3.5, mean_treat=2.6, p_value=None
+- `tasks[0].results[63]`: estimate est_22_main: run r2 gives p_value=None

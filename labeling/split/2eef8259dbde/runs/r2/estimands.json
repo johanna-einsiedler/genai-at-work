@@ -1,0 +1,1080 @@
+{
+ "tasks": [
+  {
+   "quote": "Participants in the study came from varied occupations, but all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
+   "page": 1,
+   "task_id": "T1",
+   "name": "Knowledge work using Microsoft 365",
+   "description": "Daily knowledge work using Microsoft Office applications, including Outlook, Teams, and Word.",
+   "sample": "knowledge workers",
+   "model_quote": "Participants in the study came from varied occupations, but all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation).",
+   "check": "snapped"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "treated workers received access to this new generative AI tool while controls continued working with their current technologies.",
+   "page": 1,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "working with current technologies without Copilot",
+   "sample": "control workers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Treated workers received access to this new generative AI tool, Microsoft 365 Copilot (hereafter, Copilot)",
+   "page": 1,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Copilot",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to Microsoft 365 Copilot",
+   "sample": "treated workers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "table_cells"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Outlook total session time: The time spent aggregated across all Outlook sessions in a week, measured in hours.",
+   "page": 20,
+   "outcome_id": "O1",
+   "measure": "Outlook total session time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Outlook sessions: The number of Outlook sessions in a week.",
+   "page": 20,
+   "outcome_id": "O2",
+   "measure": "Outlook sessions",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Email-free work time: The total time spent during an individual’s working day in non-Outlook blocks at least 30 minutes long, measured in hours.",
+   "page": 20,
+   "outcome_id": "O3",
+   "measure": "Email-free work time",
+   "unit": "hours",
+   "direction": "up",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Outlook out-of-hours session time: The subset of Outlook session time that occurred outside the individual’s working day - measured in hours.",
+   "page": 20,
+   "outcome_id": "O4",
+   "measure": "Outlook out-of-hours session time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Emails read: The number of distinct emails read within a week.",
+   "page": 21,
+   "outcome_id": "O5",
+   "measure": "Emails read",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Unique email threads replied to: The number of unique email threads/conversations among emails that are received that week and replied to within 7 days.",
+   "page": 20,
+   "outcome_id": "O6",
+   "measure": "Unique email threads replied to",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Time to reply from email delivery: The average length of time it takes to reply to an email among emails received that week and replied to within 7 days, measured in hours.",
+   "page": 21,
+   "outcome_id": "O7",
+   "measure": "Time to reply from email delivery",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Teams meeting time: The time spent in scheduled Teams meetings (excluding spontaneous calls) in a week.",
+   "page": 21,
+   "outcome_id": "O8",
+   "measure": "Teams meeting time",
+   "unit": "hours",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Total Teams meetings attended: The number of Teams meetings attended in a week.",
+   "page": 21,
+   "outcome_id": "O9",
+   "measure": "Total Teams meetings attended",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Share of meetings attended early/late (%): The share of scheduled Teams meetings joined either >= 5 minutes after the Teams meeting was started or left >= 5 minutes before the meeting was ended.",
+   "page": 21,
+   "outcome_id": "O10",
+   "measure": "Share of mtgs. attended early/late (%)",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Recurring Teams meetings time: The time spent in recurring meetings.",
+   "page": 21,
+   "outcome_id": "O11",
+   "measure": "Recurring Teams meeting time",
+   "unit": "hours",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Word total session time: The time spent in Word sessions, identified as blocks of actions with <15 minute gaps.",
+   "page": 22,
+   "outcome_id": "O12",
+   "measure": "Word total session time",
+   "unit": "hours",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Avg. document time to complete: The average time between the creation (first edit) and completion of a document, for documents completed that week and where the target worker is the primary editor.",
+   "page": 22,
+   "outcome_id": "O13",
+   "measure": "Avg. document time to complete",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Avg. collaborative document time to complete: The same as “avg. document time to complete” but only for documents with multiple collaborators.",
+   "page": 22,
+   "outcome_id": "O14",
+   "measure": "Avg. collaborative document TTC",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Avg. non-collaborative document time to complete: The same as the “avg. document time to complete” but only for documents with no collaborators (one editor).",
+   "page": 22,
+   "outcome_id": "O15",
+   "measure": "Avg. non-collaborative document TTC",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Completed documents: The number of documents completed in a week where the target worker is the primary editor.",
+   "page": 22,
+   "outcome_id": "O16",
+   "measure": "Completed documents",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Completed collaborative documents: The same as “completed documents” but only for documents with multiple collaborators.",
+   "page": 22,
+   "outcome_id": "O17",
+   "measure": "Completed collaborative documents",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Total out-of-hours session time: The sum of Outlook, Teams, and Word out-of-hours session time, representing a maximum of the out-of-hours activity on these apps.",
+   "page": 22,
+   "outcome_id": "O18",
+   "measure": "Total out-of-hours session time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Total emails in threads replied to: The total number of emails in the threads/conversations among emails that are received that week and replied to within 7 days.",
+   "page": 21,
+   "outcome_id": "O19",
+   "measure": "Total emails in email threads replied to",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Average email read duration: The average time spent interacting with (reading) an email, measured in seconds.",
+   "page": 21,
+   "outcome_id": "O20",
+   "measure": "Average email read duration (s)",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Total recurring meetings: The number of Teams meetings that were marked recurring attended in a week.",
+   "page": 21,
+   "outcome_id": "O21",
+   "measure": "Total recurring meetings",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Big, short meetings: Teams meetings of length less than 1 hour with over 8 people.",
+   "page": 21,
+   "outcome_id": "O22",
+   "measure": "Big, short meetings",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Big, long meetings: Teams meetings of length 1 hour or more with over 8 people.",
+   "page": 21,
+   "outcome_id": "O23",
+   "measure": "Big, long meetings",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Small, short meetings: Teams meetings of length less than 1 hour with 8 or fewer people.",
+   "page": 21,
+   "outcome_id": "O24",
+   "measure": "Small, short meetings",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Small, long meetings: Teams meetings of length 1 hour or more with 8 or fewer people.",
+   "page": 21,
+   "outcome_id": "O25",
+   "measure": "Small, long meetings",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Teams out-of-hours meeting time: The subset of Teams meeting time that occurred outside the individual’s working day",
+   "page": 21,
+   "outcome_id": "O26",
+   "measure": "Teams out-of-hours meeting time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Word out-of-hours session time: The subset of Word session time that occurred outside the individual’s working day",
+   "page": 22,
+   "outcome_id": "O27",
+   "measure": "Word out-of-hours session time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "telemetry",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O1_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Outlook total session time, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O1_T2_IV",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Outlook total session time, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Estimates using all post-treatment weeks are in Appendix Table D.1.",
+   "page": 7,
+   "estimand_id": "E_O1_D1_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "all post-period weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.1"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Outlook total session time, for full sample, at all post-period weeks",
+   "check": "page"
+  },
+  {
+   "quote": "Estimates using all post-treatment weeks are in Appendix Table D.1.",
+   "page": 7,
+   "estimand_id": "E_O1_D1_IV",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "all post-period weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table D.1"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Outlook total session time, for full sample, at all post-period weeks",
+   "check": "page"
+  },
+  {
+   "quote": "Using that approach, reported in Appendix Table D.5, we also detect little difference in treatment effects",
+   "page": 14,
+   "estimand_id": "E_O1_D5_Below_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "below-median share of close coworkers with Copilot",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.5"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Outlook total session time, for below-median share of close coworkers with Copilot, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Using that approach, reported in Appendix Table D.5, we also detect little difference in treatment effects",
+   "page": 14,
+   "estimand_id": "E_O1_D5_Above_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "above-median share of close coworkers with Copilot",
+   "horizon": "months 4-6",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.5"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Outlook total session time, for above-median share of close coworkers with Copilot, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "To test these channels, we estimate a reduced-form intent-to-treat model that captures potential spillovers.",
+   "page": 12,
+   "estimand_id": "E_O1_T3_Direct",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "controlling for treated coworker",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Outlook total session time, for controlling for treated coworker, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "To test these channels, we estimate a reduced-form intent-to-treat model that captures potential spillovers.",
+   "page": 12,
+   "estimand_id": "E_O1_T3_Team",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "teammate treatment",
+   "horizon": "months 4-6",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Outlook total session time, for teammate treatment, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Group average treatment effects for the top and bottom quintiles of workers by CATE",
+   "page": 10,
+   "estimand_id": "E_O1_D4_EN_Most",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Elastic Net 20% Most affected",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.4"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Outlook total session time, for Elastic Net 20% Most affected, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Group average treatment effects for the top and bottom quintiles of workers by CATE",
+   "page": 10,
+   "estimand_id": "E_O1_D4_EN_Least",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Elastic Net 20% Least affected",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.4"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Outlook total session time, for Elastic Net 20% Least affected, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O2_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Outlook sessions, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O3_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Email-free work time, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O4_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Outlook out-of-hours session time, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O5_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Emails read, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O6_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Unique email threads replied to, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O7_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Time to reply from email delivery, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O8_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Teams meeting time, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O9_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Total Teams meetings attended, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O10_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Share of mtgs. attended early/late (%), for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O11_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Recurring Teams meeting time, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O12_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Word total session time, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O13_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Avg. document time to complete, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O14_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Avg. collaborative document TTC, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O15_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Avg. non-collaborative document TTC, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O16_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Completed documents, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O17_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Completed collaborative documents, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 contains the main results.",
+   "page": 8,
+   "estimand_id": "E_O18_T2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Total out-of-hours session time, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "In Appendix Table D.2 we rule out increases larger than 1.2%.",
+   "page": 10,
+   "estimand_id": "E_O19_D2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Total emails in email threads replied to, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "In Appendix Table D.2 we rule out increases larger than 1.2%.",
+   "page": 10,
+   "estimand_id": "E_O20_D2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Average email read duration (s), for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "In Appendix Table D.2 we rule out increases larger than 1.2%.",
+   "page": 10,
+   "estimand_id": "E_O21_D2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O21",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Total recurring meetings, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "In Appendix Table D.2 we rule out increases larger than 1.2%.",
+   "page": 10,
+   "estimand_id": "E_O22_D2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O22",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Big, short meetings, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "In Appendix Table D.2 we rule out increases larger than 1.2%.",
+   "page": 10,
+   "estimand_id": "E_O23_D2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O23",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Big, long meetings, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "In Appendix Table D.2 we rule out increases larger than 1.2%.",
+   "page": 10,
+   "estimand_id": "E_O24_D2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O24",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Small, short meetings, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "In Appendix Table D.2 we rule out increases larger than 1.2%.",
+   "page": 10,
+   "estimand_id": "E_O25_D2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O25",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Small, long meetings, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "In Appendix Table D.2 we rule out increases larger than 1.2%.",
+   "page": 10,
+   "estimand_id": "E_O26_D2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O26",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Teams out-of-hours meeting time, for full sample, at months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "In Appendix Table D.2 we rule out increases larger than 1.2%.",
+   "page": 10,
+   "estimand_id": "E_O27_D2_OLS",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O27",
+   "subgroup": "full sample",
+   "horizon": "months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In Knowledge work using Microsoft 365, Copilot versus Control on Word out-of-hours session time, for full sample, at months 4-6",
+   "check": "page"
+  }
+ ]
+}

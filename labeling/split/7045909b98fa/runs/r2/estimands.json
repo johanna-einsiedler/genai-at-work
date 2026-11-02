@@ -1,0 +1,607 @@
+{
+ "tasks": [
+  {
+   "quote": "We test our predictions in a randomized field experiment at a technology services firm in Central Europe. We study 316 employees across 42 teams",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Daily knowledge-intensive and collaborative work",
+   "description": "Employees performed their regular daily tasks, including managing customer projects, providing technical support, and collaborating with colleagues, over a three-month period.",
+   "sample": "316 employees (generalists, specialists, and managers) at a technology services firm",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The teams in the control group continued with business as usual, meaning they did not have access to the AI tool and relied on existing resources and traditional methods for the same tasks",
+   "page": 11,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Business as usual without access to the GenAI tool, relying on traditional methods.",
+   "sample": "17 teams",
+   "n": 121,
+   "n_quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The intervention, in the form of a grounded GenAI assistant, was introduced to the experimental teams in September 2024.",
+   "page": 11,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Grounded GenAI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to a grounded GenAI assistant customized with organization-specific knowledge and connected to CRM and communication data.",
+   "sample": "25 teams",
+   "n": 197,
+   "n_quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Degree, out-degree and in-degree for collaboration networks were calculated from the survey data following standard network analysis definitions to understand the network structures and respective change in structure post-intervention",
+   "page": 13,
+   "outcome_id": "col_degree",
+   "measure": "Collaboration network degree centrality",
+   "unit": "ties",
+   "direction": "up",
+   "how_measured": "calculated from survey data on whom employees worked closely with",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "In-degree measures the number of incoming ties to an actor. It indicates how many connections are directed towards a particular actor, reflecting their popularity or importance within the network",
+   "page": 13,
+   "outcome_id": "col_in_degree",
+   "measure": "Collaboration network in-degree centrality",
+   "unit": "incoming ties",
+   "direction": "up",
+   "how_measured": "calculated from survey data on incoming collaboration connections",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Out-degree measures the number of outgoing ties from an individual. It shows how many connections an actor initiates, indicating their influence or activity within the network",
+   "page": 13,
+   "outcome_id": "col_out_degree",
+   "measure": "Collaboration network out-degree centrality",
+   "unit": "outgoing ties",
+   "direction": "up",
+   "how_measured": "calculated from survey data on outgoing collaboration connections",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Degree captures an individual’s overall connectivity within a network and is defined as the number of direct ties an actor maintains relative to the total number of possible ties",
+   "page": 13,
+   "outcome_id": "know_degree",
+   "measure": "Knowledge network degree centrality",
+   "unit": "ties",
+   "direction": "up",
+   "how_measured": "calculated from survey data on whom employees reached out to for expert advice",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "In-degree measures the number of incoming ties to an actor. It indicates how many connections are directed towards a particular actor, reflecting their popularity or importance within the network",
+   "page": 13,
+   "outcome_id": "know_in_degree",
+   "measure": "Knowledge network in-degree centrality",
+   "unit": "incoming ties",
+   "direction": "up",
+   "how_measured": "calculated from survey data on incoming knowledge requests",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Out-degree measures the number of outgoing ties from an individual. It shows how many connections an actor initiates, indicating their influence or activity within the network",
+   "page": 13,
+   "outcome_id": "know_out_degree",
+   "measure": "Knowledge network out-degree centrality",
+   "unit": "outgoing ties",
+   "direction": "up",
+   "how_measured": "calculated from survey data on outgoing knowledge requests",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "As an additional subjective measure of work-related outcomes, we also included a measure of participants’ satisfaction with their perceived knowledge access when requesting advice within their intra-organizational networks.",
+   "page": 17,
+   "outcome_id": "satisfaction",
+   "measure": "Satisfaction with knowledge access",
+   "unit": "rating",
+   "direction": "up",
+   "how_measured": "self-reported survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "We measured employee output by asking participants to report, based on their current CRM records, the number of projects they had worked on during the past three months",
+   "page": 17,
+   "outcome_id": "projects",
+   "measure": "Number of projects managed or supported",
+   "unit": "projects",
+   "direction": "up",
+   "how_measured": "self-reported based on current CRM reporting",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_degree",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Collaboration network degree centrality, for full sample, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_in_degree",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Collaboration network in-degree centrality, for full sample, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_out_degree",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Collaboration network out-degree centrality, for full sample, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "know_degree",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge network degree centrality, for full sample, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "know_in_degree",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge network in-degree centrality, for full sample, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "know_out_degree",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge network out-degree centrality, for full sample, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "satisfaction",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Satisfaction with knowledge access, for full sample, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "projects",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Number of projects managed or supported, for full sample, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_degree",
+   "subgroup": "team-level aggregated",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Collaboration network degree centrality, for team-level aggregated, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_in_degree",
+   "subgroup": "team-level aggregated",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Collaboration network in-degree centrality, for team-level aggregated, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_out_degree",
+   "subgroup": "team-level aggregated",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Collaboration network out-degree centrality, for team-level aggregated, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "know_degree",
+   "subgroup": "team-level aggregated",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge network degree centrality, for team-level aggregated, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "know_in_degree",
+   "subgroup": "team-level aggregated",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge network in-degree centrality, for team-level aggregated, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "know_out_degree",
+   "subgroup": "team-level aggregated",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge network out-degree centrality, for team-level aggregated, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "satisfaction",
+   "subgroup": "team-level aggregated",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Satisfaction with knowledge access, for team-level aggregated, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "projects",
+   "subgroup": "team-level aggregated",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Number of projects managed or supported, for team-level aggregated, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_degree",
+   "subgroup": "generalists and specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C on Collaboration network degree centrality, for generalists and specialists, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_in_degree",
+   "subgroup": "generalists and specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C on Collaboration network in-degree centrality, for generalists and specialists, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_out_degree",
+   "subgroup": "generalists and specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C on Collaboration network out-degree centrality, for generalists and specialists, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "know_degree",
+   "subgroup": "generalists and specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge network degree centrality, for generalists and specialists, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "know_in_degree",
+   "subgroup": "generalists and specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge network in-degree centrality, for generalists and specialists, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "know_out_degree",
+   "subgroup": "generalists and specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge network out-degree centrality, for generalists and specialists, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "satisfaction",
+   "subgroup": "generalists and specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C on Satisfaction with knowledge access, for generalists and specialists, at post-pre difference.",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "projects",
+   "subgroup": "generalists and specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C on Number of projects managed or supported, for generalists and specialists, at post-pre difference.",
+   "check": "page"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Innovation Flow: A Human–AI Collaborative Framework for Managing Innovation with Generative Artificial Intelligence (345a22429fbc)
 
-Four passes run 2026-11-01 07:22 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 99,579 input and 51,842 output tokens, about $0.82. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:00 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 99,579 input and 51,842 output tokens, about $0.82. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -333,12 +333,52 @@ A flow diagram illustrating collaborative interaction without specific numeric e
 | T1 | C |  | Preparation time | full sample |  | reference | ✓ |  | 3.9 |  |  |  |  | Table 5, col Mean (±SD), row Preparation time (h) |
 | T1 | T1 | C | Preparation time | full sample |  | main | ✓ |  | 1.5 |  | ≈60% reduction |  | p < 0.05 | Table 5, col Mean (±SD), row Preparation time (h) |
 
-### Checks: 1 failing, 6 warnings
+### Checks: 2 failing, 26 warnings
 
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 729 exceeds sample_size 250
+- **fail** `estimates[E5_1]` source_cell_mismatch: effect -60 is not printed in the cited cell “Baseline = 3.9 h → IF = 1.5 h” (Table 5, row “Preparation time (h)”, column “Mean (±SD)”)
 - **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 142 is on the cited page but not in the quote
 - **warn** `tasks[0].results[15].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[16].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[17].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[18].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[19].finding_type` other_without_term: finding_type is other without a proposed term
+- **warn** `estimates[E1_1]` number_not_in_source_row: mean_ref = 24 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E1_2]` number_not_in_source_row: mean_ref = 47 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E1_3]` number_not_in_source_row: mean_ref = 29 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E2_1]` number_not_in_source_row: mean_ref = 25 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E2_2]` number_not_in_source_row: mean_ref = 63 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E2_3]` number_not_in_source_row: mean_ref = 12 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E3_2]` number_not_in_source_row: mean_ref = 5 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E3_3]` number_not_in_source_row: mean_ref = 22 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E3_4]` number_not_in_source_row: mean_ref = 47 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E3_5]` number_not_in_source_row: mean_ref = 23 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E3_6]` number_not_in_source_row: mean_ref = 3 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E4_1]` number_not_in_source_row: mean_ref = 2 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E4_2]` number_not_in_source_row: mean_ref = 21 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E4_3]` number_not_in_source_row: mean_ref = 77 is not in the cited row “Personalised” nor its SE row
+- **warn** `exhibits[Table 2].panels[0].rows[0]` exhibit_row_unreferenced: row “Non-Personalised” of Table 2 Application Level carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 2].panels[1].rows[0]` exhibit_row_unreferenced: row “Non-Personalised” of Table 2 Efficacy of technique carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 3].panels[0].rows[0]` exhibit_row_unreferenced: row “Non-Personalised” of Table 3 Motivation and Engagement carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 4].panels[0].rows[0]` exhibit_row_unreferenced: row “Non-Personalised” of Table 4 Autonomy carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].header[1]` exhibit_column_unreferenced: column “Description/Measurement Basis” of Table 5 is never cited although the panel is in use
+- **warn** `exhibits[Table 5].panels[0].header[3]` exhibit_column_unreferenced: column “Result/Impact” of Table 5 is never cited although the panel is in use
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 5 of 5
+- estimands: 5 in both runs, 0 only here, 0 only in r2
+- estimates: 11 stable, 3 with a differing field, 3 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 7/12, tasks 4/4, arms 15/16
+
+Disagreements:
+
+- `study.research_design`: the runs give 'observational' and 'other'
+- `study.experimental_design`: the runs give 'across_person' and None
+- `study.unit_of_analysis`: the runs give 'other' and 'team'
+- `study.focus_topic`: the runs give ('productivity',) and ('other', 'productivity')
+- `study.focus_dimension`: the runs give ('supply',) and ('demand',)
+- `tasks[0].arms[1].ai_model`: the runs give 'GPT-type (GPT 4.5, OpenAI Inc., San Francisco, CA, USA) architectures' and 'GPT 4.5'
+- `tasks[0].results[10]`: estimate E3_2: run r2 gives role=main
+- `tasks[0].results[19]`: estimate E4_4: run r2 gives n_obs=142
+- `tasks[0].results[21]`: estimate E5_1: run r2 gives n_obs=142, effect_value=60, p_value=None

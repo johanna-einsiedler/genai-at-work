@@ -1,6 +1,6 @@
 # Split extraction, a trial — GenAI Adoption Increases the Density of Knowledge and Collaboration Networks: Evidence from a Field Experiment (7045909b98fa)
 
-Four passes run 2026-11-01 07:46 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 106,213 input and 66,314 output tokens, about $1.01. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 106,213 input and 66,314 output tokens, about $1.01. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -550,7 +550,7 @@ Numbers found on the page: 20/20.
 | T1 | T2 |  | Number of projects managed | specialists | 3 months | reference | ✓ |  | 4.29 | 3.08 |  |  |  | text |
 | T1 | T1 | T2 | Number of projects managed | specialists | 3 months | main | ✓ |  | 5.42 | 3.58 |  |  | < .001 | text |
 
-### Checks: 3 failing, 10 warnings
+### Checks: 3 failing, 17 warnings
 
 - **fail** `study.period_end_year` number_not_in_quote: period_end_year = 2024 does not appear in its quote
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
@@ -565,3 +565,30 @@ Numbers found on the page: 20/20.
 - **warn** `tasks[0].results[7].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[8].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[9].finding_type` other_without_term: finding_type is other without a proposed term
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O5
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 3; outcomes 8 of 8
+- estimands: 24 in both runs, 2 only here, 0 only in r2
+- estimates: 0 stable, 6 with a differing field, 2 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 11/12, tasks 4/4, arms 13/16
+
+Disagreements:
+
+- `study.focus_topic`: the runs give ('productivity',) and ('productivity', 'substitute_complement')
+- `tasks[0].arms[0].sample_expertise`: the runs give 'mixed' and 'expert'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'mixed' and 'expert'
+- `tasks[0].arms[1].ai_model`: the runs give 'grounded models building on GPT-4 and eventually GPT-4o as the foundational model' and 'GPT-4 and eventually GPT-4o'
+- `tasks[0].results[1]`: estimate est_E4_text: run r2 gives n_obs=316
+- `tasks[0].results[3]`: estimate est_E10_text: run r2 gives n_obs=282
+- `tasks[0].results[5]`: estimate est_E12_text: run r2 gives n_obs=282
+- `tasks[0].results[7]`: estimate est_E13_text: run r2 gives n_obs=282
+- `tasks[0].results[9]`: estimate est_E14_text: run r2 gives n_obs=282
+- `tasks[0].results[11]`: estimate est_E16_text: run r2 gives n_obs=282

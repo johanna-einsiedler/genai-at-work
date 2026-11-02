@@ -13,6 +13,7 @@ import argparse
 import csv
 import difflib
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -34,19 +35,27 @@ def sim(a, b):
     return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio()
 
 
-def greedy(prim, run, text, floor, ident=None):
-    """Greedy one-to-one alignment of two lists by text similarity: {primary index: run index}. Among equally similar
-    pairs (two outcomes with the same wording, say) the pair with the same id wins, so identical runs align as identity."""
-    same = (lambda p, r: 1 if ident and ident(p) == ident(r) else 0)
-    pairs = sorted(((sim(text(p), text(r)), same(p, r), p["_i"], r["_i"]) for p in prim for r in run), reverse=True)
-    used_p, used_r, out = set(), set(), {}
-    for s, _, i, j in pairs:
-        if s < floor:
-            break
-        if i in used_p or j in used_r:
-            continue
-        out[i] = j; used_p.add(i); used_r.add(j)
-    return out
+def greedy(prim, run, text, floor, ident=None, extra=None):
+    """One-to-one alignment of two lists by text similarity: {primary index: run index}. The assignment maximises the
+    total similarity (Hungarian method; greedy when scipy is missing), pairs under the floor are dropped. Among equally
+    similar pairs (two outcomes with the same wording, say) the pair with the same id wins, so identical runs align as
+    identity."""
+    if not prim or not run:
+        return {}
+    same = (lambda p, r: 0.05 if ident and ident(p) == ident(r) else 0.0)                             # canon_ids numbers tasks and arms in paper order: the same id is a weak prior
+    S = [[sim(text(p), text(r)) + same(p, r) + (extra(p, r) if extra else 0.0) for r in run] for p in prim]
+    try:
+        from scipy.optimize import linear_sum_assignment
+        import numpy as np
+        rows, cols = linear_sum_assignment(-np.array(S))
+        pairs = [(S[i][j], prim[i]["_i"], run[j]["_i"]) for i, j in zip(rows, cols)]
+    except ImportError:                                                                             # greedy fallback
+        pairs, used_p, used_r = [], set(), set()
+        for sc, i, j in sorted(((S[i][j], i, j) for i in range(len(prim)) for j in range(len(run))), reverse=True):
+            if i in used_p or j in used_r:
+                continue
+            pairs.append((sc, prim[i]["_i"], run[j]["_i"])); used_p.add(i); used_r.add(j)
+    return {i: j for sc, i, j in pairs if sc >= floor}
 
 
 def value_of(x):
@@ -60,28 +69,103 @@ def load(rid, run):
     return pass_files(SPLIT / rid), pass_files(SPLIT / rid / "runs" / run)
 
 
+def align_lists(prim, run, passes, ident, by_order=True, extra=None):
+    """Several greedy passes with ever looser texts, the unmatched remainder aligned by order when both sides have
+    the same number left (two runs number the same things the same way)."""
+    out = {}
+    for text, floor in passes:
+        left_p = [x for x in prim if x["_i"] not in out]; left_r = [x for x in run if x["_i"] not in set(out.values())]
+        out.update(greedy(left_p, left_r, text, floor, ident, extra))
+    left_p = [x for x in prim if x["_i"] not in out]; left_r = [x for x in run if x["_i"] not in set(out.values())]
+    if by_order and left_p and len(left_p) == len(left_r):
+        out.update({a["_i"]: b["_i"] for a, b in zip(left_p, left_r)})
+    return out
+
+
 def align(P, R):
     """The run's ids in terms of the primary's: tasks, arms, outcomes; then the estimands by key."""
     pes, res = P["estimands"], R["estimands"]
     for lst in (pes["tasks"], res["tasks"], pes["arms"], res["arms"], pes["outcomes"], res["outcomes"]):
         for i, x in enumerate(lst):
             x["_i"] = i
-    tmap = greedy(pes["tasks"], res["tasks"], lambda t: f"{t.get('name', '')} {t.get('description', '')} {t.get('sample', '')}", 0.5, lambda t: t.get("task_id"))
+    tmap = align_lists(pes["tasks"], res["tasks"], [(lambda t: t.get("name", ""), 0.5), (lambda t: f"{t.get('name', '')} {t.get('description', '')} {t.get('sample', '')}", 0.4)], lambda t: t.get("task_id"))
     task_id = {t["_i"]: t["task_id"] for t in pes["tasks"]}; rtask_id = {t["_i"]: t["task_id"] for t in res["tasks"]}
     tid_map = {rtask_id[j]: task_id[i] for i, j in tmap.items()}                                   # run task id -> primary task id
-    # arms: reference to reference, the others by label + treatment
-    amap = greedy([a for a in pes["arms"] if a.get("is_reference")], [a for a in res["arms"] if a.get("is_reference")], lambda a: f"{a.get('label', '')} {a.get('treatment', '')}", 0.3, lambda a: a.get("arm_id"))   # a paper may have several reference arms
-    amap.update(greedy([a for a in pes["arms"] if not a.get("is_reference")], [a for a in res["arms"] if not a.get("is_reference")], lambda a: f"{a.get('label', '')} {a.get('treatment', '')}", 0.5, lambda a: a.get("arm_id")))
-    aid_map = {res["arms"][j]["arm_id"]: pes["arms"][i]["arm_id"] for i, j in amap.items()}
-    omap = greedy(pes["outcomes"], res["outcomes"], lambda o: f"{o.get('measure', '')} {o.get('how_measured', '')}", 0.6, lambda o: o.get("outcome_id"))
+    omap = align_lists(pes["outcomes"], res["outcomes"],
+                       [(lambda o: o.get("measure", ""), 0.75), (lambda o: f"{o.get('measure', '')} {o.get('how_measured', '')}", 0.6),
+                        (lambda o: f"{o.get('measure', '')} {o.get('how_measured', '')} {o.get('finding_type', '')} {o.get('measure_kind', '')}", 0.45)],
+                       lambda o: o.get("outcome_id"), by_order=len(pes["outcomes"]) == len(res["outcomes"]))   # the same count of outcomes: the remainder in paper order
     oid_map = {res["outcomes"][j]["outcome_id"]: pes["outcomes"][i]["outcome_id"] for i, j in omap.items()}
-    key = lambda x, tm, am, om: (tm.get(x.get("task_id"), f"?{x.get('task_id')}"), am.get(x.get("arm_id"), f"?{x.get('arm_id')}"), am.get(x.get("vs_arm_id"), f"?{x.get('vs_arm_id')}"), om.get(x.get("outcome_id"), f"?{x.get('outcome_id')}"), norm(x.get("subgroup")), norm(x.get("horizon")))
+    # arms: by label and treatment, plus how the arm is used in the estimands (the outcomes it is contrasted on, and on
+    # which side), which tells the main treatment arm from a look-alike; reference arms among themselves first, then
+    # the remainder regardless of the flag (the runs may disagree on which arm is the reference)
+    def usage(E, om):
+        u = defaultdict(set)
+        for x in E["estimands"]:
+            o = om.get(x.get("outcome_id"), f"?{x.get('outcome_id')}")
+            u[x.get("arm_id")].add(("t", o)); u[x.get("vs_arm_id")].add(("c", o))
+        return u
+    pu, ru = usage(pes, {o["outcome_id"]: o["outcome_id"] for o in pes["outcomes"]}), usage(res, oid_map)
+    jacc = lambda a, b: (len(a & b) / len(a | b)) if (a or b) else 0.0
+    use_sim = lambda a, b: 0.5 * jacc(pu.get(a.get("arm_id"), set()), ru.get(b.get("arm_id"), set()))
+    amap = {}
+    arm_passes = [(lambda a: a.get("label", ""), 0.5), (lambda a: f"{a.get('label', '')} {a.get('treatment', '')}", 0.4)]
+    for ref in (True, False):
+        amap.update(align_lists([a for a in pes["arms"] if bool(a.get("is_reference")) == ref], [a for a in res["arms"] if bool(a.get("is_reference")) == ref], arm_passes, lambda a: a.get("arm_id"), by_order=False, extra=use_sim))
+    amap.update(align_lists([a for a in pes["arms"] if a["_i"] not in amap], [a for a in res["arms"] if a["_i"] not in set(amap.values())], arm_passes, lambda a: a.get("arm_id"), extra=use_sim))
+    aid_map = {res["arms"][j]["arm_id"]: pes["arms"][i]["arm_id"] for i, j in amap.items()}
+    # estimands: the structure (task, arm, vs arm, outcome) through the maps above; the subgroup and horizon are free
+    # text the two runs word differently ("post-deployment" / none, "unconditional sample" / "all applicants"), so an
+    # exact key first, then a fuzzy match within the structural group, then the group's remainder in order when the
+    # counts agree
+    struct = lambda x, tm, am, om: (tm.get(x.get("task_id"), f"?{x.get('task_id')}"), am.get(x.get("arm_id"), f"?{x.get('arm_id')}"), am.get(x.get("vs_arm_id"), f"?{x.get('vs_arm_id')}"), om.get(x.get("outcome_id"), f"?{x.get('outcome_id')}"))
     ident = lambda d: {k: k for k in d}
-    pk = {key(x, ident({t["task_id"] for t in pes["tasks"]}), ident({a["arm_id"] for a in pes["arms"]}), ident({o["outcome_id"] for o in pes["outcomes"]})): x["estimand_id"] for x in pes["estimands"]}
-    rk = {key(x, tid_map, aid_map, oid_map): x["estimand_id"] for x in res["estimands"]}
-    emap = {pk[k]: rk[k] for k in pk if k in rk}                                                    # primary estimand id -> run estimand id
+    pid = (ident({t["task_id"] for t in pes["tasks"]}), ident({a["arm_id"] for a in pes["arms"]}), ident({o["outcome_id"] for o in pes["outcomes"]}))
+    for x in pes["estimands"]:
+        x["_s"] = struct(x, *pid)
+    for x in res["estimands"]:
+        x["_s"] = struct(x, tid_map, aid_map, oid_map)
+    wording = lambda x: (sg(x.get("subgroup")), hz(x.get("horizon")))
+    emap = {}
+    for pks in {x["_s"] for x in pes["estimands"]}:
+        if any("?" in str(part) for part in pks):
+            continue                                                                                    # structure unmatched: no estimand of the run can hold it
+        a = [x for x in pes["estimands"] if x["_s"] == pks]; b = [x for x in res["estimands"] if x["_s"] == pks]
+        if not b:
+            continue
+        for i, x in enumerate(a):
+            x["_i"] = i
+        for j, y in enumerate(b):
+            y["_i"] = j
+        bw = {}
+        for y in b:
+            bw.setdefault(wording(y), []).append(y)
+        m = {}
+        for x in a:                                                                                     # exact wording
+            cand = [y for y in bw.get(wording(x), []) if y["_i"] not in m.values()]
+            if cand:
+                m[x["_i"]] = cand[0]["_i"]
+        m.update(align_lists([x for x in a if x["_i"] not in m], [y for y in b if y["_i"] not in set(m.values())],
+                             [(lambda x: f"{x.get('subgroup') or ''} | {x.get('horizon') or ''}", 0.45)], lambda x: x.get("estimand_id")))
+        emap.update({a[i]["estimand_id"]: b[j]["estimand_id"] for i, j in m.items()})
+    rev = set(emap.values())
     return {"tasks": tmap, "arms": amap, "outcomes": omap, "tid_map": tid_map, "aid_map": aid_map, "oid_map": oid_map, "estimands": emap,
-            "estimands_only_primary": [v for k, v in pk.items() if k not in rk], "estimands_only_run": [v for k, v in rk.items() if k not in pk]}
+            "estimands_only_primary": [x["estimand_id"] for x in pes["estimands"] if x["estimand_id"] not in emap], "estimands_only_run": [x["estimand_id"] for x in res["estimands"] if x["estimand_id"] not in rev]}
+
+
+FULL = {"", "full sample", "all", "overall", "pooled", "whole sample", "entire sample", "all participants", "total", "none", "main sample", "everyone", "all workers", "all subjects"}
+DEFAULT_HORIZON = re.compile(r"^(post[- ]?(treatment|deployment|introduction|intervention|period|rollout|adoption)|overall|pooled|none|main|end of (the )?(experiment|study|task))$")
+
+
+def sg(v):
+    """A subgroup, "" for the full sample however it is worded."""
+    return "" if norm(v) in FULL else norm(v)
+
+
+def hz(v):
+    """A horizon, "" for the default (the post-treatment effect) however it is worded."""
+    n = norm(v)
+    return "" if n in FULL or DEFAULT_HORIZON.match(n) else n
 
 
 def src_key(e):
@@ -97,18 +181,32 @@ def compare_estimates(P, R, al):
     out, extras = {}, 0
     rinv = {v: k for k, v in al["estimands"].items()}
     used = set()
+    same_val = lambda c, e: c.get("effect_value") not in (None, "") and str(c.get("effect_value")) == str(e.get("effect_value"))
+    row_key = lambda x: (norm((x.get("source") or {}).get("exhibit")), norm((x.get("source") or {}).get("row")))
+    def pick(cands, e):
+        free = [c for c in cands if id(c) not in used]
+        m = next((c for c in free if src_key(c) == src_key(e)), None)
+        if m is None:
+            m = next((c for c in free if same_val(c, e)), None)
+        if m is None and row_key(e)[1]:
+            same_row = [c for c in free if row_key(c) == row_key(e)]
+            m = same_row[0] if len(same_row) == 1 else None                                         # the same row of the same table, cited once
+        return m
+    all_run = P and R["estimates"]["estimates"]
     for e in P["estimates"]["estimates"]:
         rid_est = al["estimands"].get(e.get("estimand_id"))
-        cands = rest.get(rid_est, []) if rid_est else []
-        m = next((c for c in cands if id(c) not in used and src_key(c) == src_key(e)), None)
-        if m is None:
-            m = next((c for c in cands if id(c) not in used and c.get("effect_value") not in (None, "") and str(c.get("effect_value")) == str(e.get("effect_value"))), None)
+        m = pick(rest.get(rid_est, []) if rid_est else [], e)
+        other = False
+        if m is None and src_key(e)[0]:                                                              # the same cell under another estimand of the run (the grid carved differently)
+            free = [c for c in all_run if id(c) not in used and src_key(c) == src_key(e) and (same_val(c, e) or c.get("effect_value") in (None, ""))]
+            if len(free) == 1:
+                m, other = free[0], True
         if m is None:
             out[e["estimate_id"]] = {"status": "missing_in_run", "diff": {}}
             continue
         used.add(id(m))
         diff = {k: m.get(k) for k in NUMS + ("role",) if str(e.get(k) if e.get(k) is not None else "") != str(m.get(k) if m.get(k) is not None else "")}
-        out[e["estimate_id"]] = {"status": "numbers_differ" if diff else "stable", "diff": diff, "run_estimate": m.get("estimate_id")}
+        out[e["estimate_id"]] = {"status": "numbers_differ" if diff else "stable", "diff": diff, "run_estimate": m.get("estimate_id"), "other_estimand": other}
     for eid_r, cands in rest.items():
         extras += sum(1 for c in cands if id(c) not in used and eid_r in rinv)
     return out, extras
@@ -149,6 +247,7 @@ def metrics(P, R, al, est, extras, des):
             "arms_primary": len(P["estimands"]["arms"]), "arms_matched": len(al["arms"]), "outcomes_primary": len(P["estimands"]["outcomes"]), "outcomes_matched": len(al["outcomes"]),
             "estimands_both": len(al["estimands"]), "estimands_only_primary": len(al["estimands_only_primary"]), "estimands_only_run": len(al["estimands_only_run"]),
             "estimates_primary": len(est), "estimates_stable": st["stable"], "estimates_differ": st["numbers_differ"], "estimates_missing": st["missing_in_run"], "estimates_extra_in_run": extras,
+            "estimates_other_estimand": sum(1 for v in est.values() if v.get("other_estimand")),
             "design_agreement": {"study": [s_a, s_n], "tasks": [t_a, t_n], "arms": [a_a, a_n]},
             "share_unstable_estimates": ((st["numbers_differ"] + st["missing_in_run"]) / len(est)) if est else None}
 
@@ -209,6 +308,40 @@ def annotate(P, al, est, des, m, run):
     return P["record"]
 
 
+def review_section(rid, m, run, rec):
+    """The stability block appended to review.md (replaced when present)."""
+    d = m["design_agreement"]
+    lines = [f"## Stability across runs (primary vs {run})", "",
+             f"- tasks: {m['tasks_matched']} of {m['tasks_primary']} aligned ({m['tasks_run']} in {run}); arms {m['arms_matched']} of {m['arms_primary']}; outcomes {m['outcomes_matched']} of {m['outcomes_primary']}",
+             f"- estimands: {m['estimands_both']} in both runs, {m['estimands_only_primary']} only here, {m['estimands_only_run']} only in {run}",
+             f"- estimates: {m['estimates_stable']} stable, {m['estimates_differ']} with a differing field, {m['estimates_missing']} without a counterpart in {run}, {m['estimates_extra_in_run']} extra in {run}"
+             + (f" ({m['estimates_other_estimand']} matched by their cell under another estimand)" if m.get("estimates_other_estimand") else ""),
+             f"- design cells equal: study {d['study'][0]}/{d['study'][1]}, tasks {d['tasks'][0]}/{d['tasks'][1]}, arms {d['arms'][0]}/{d['arms'][1]}", ""]
+    dis = [i for i in rec.get("issues", []) if i["code"] in ("runs_disagree", "task_count_differs")]
+    if dis:
+        lines.append("Disagreements:"); lines.append("")
+        lines += [f"- `{i['path']}`: {i['message']}" for i in dis[:80]]
+        if len(dis) > 80:
+            lines.append(f"- … {len(dis) - 80} more")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def write_review_section(rid, m, run, rec):
+    f = SPLIT / rid / "review.md"
+    if not f.exists():
+        return
+    text = f.read_text(encoding="utf-8")
+    head = "## Stability across runs"
+    if head in text:
+        a = text.index(head)
+        rest = text[a + len(head):]
+        b = rest.find("\n## ")
+        text = text[:a] + (rest[b + 1:] if b >= 0 else "")
+    text = text.rstrip("\n") + "\n\n" + review_section(rid, m, run, rec)
+    f.write_text(text, encoding="utf-8")
+
+
 def one(rid, run, write=True):
     P, R = load(rid, run)
     al = align(P, R)
@@ -218,6 +351,7 @@ def one(rid, run, write=True):
     if write:
         rec = annotate(P, al, est, des, m, run)
         (SPLIT / rid / "record.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
+        write_review_section(rid, m, run, rec)
         (SPLIT / rid / "stability.json").write_text(json.dumps({"run": run, "metrics": m, "alignment": {k: v for k, v in al.items() if k in ("tid_map", "aid_map", "oid_map", "estimands", "estimands_only_primary", "estimands_only_run")},
                                                                    "estimates": est, "design": {k: {kk: [list(x) if isinstance(x, tuple) else x for x in vv] for kk, vv in v.items()} if k == "study" else {kk: {f: [list(x) if isinstance(x, tuple) else x for x in pair] for f, pair in vv.items()} for kk, vv in v.items()} for k, v in des.items()}},
                                                                   indent=1, ensure_ascii=False, default=str), encoding="utf-8")

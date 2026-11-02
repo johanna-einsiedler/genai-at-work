@@ -1,0 +1,1651 @@
+{
+ "tasks": [
+  {
+   "quote": "The experiment at Microsoft started in the first week of September 2022",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Microsoft",
+   "description": "Software dev at Microsoft.",
+   "sample": "1,746 devs.",
+   "check": "page"
+  },
+  {
+   "quote": "The Accenture experiment started in the last week of July 2023",
+   "page": 6,
+   "task_id": "T2",
+   "name": "Accenture",
+   "description": "Client software dev at Accenture.",
+   "sample": "320 devs.",
+   "check": "page"
+  },
+  {
+   "quote": "The Anonymous Company experiment started in October 2023",
+   "page": 6,
+   "task_id": "T3",
+   "name": "Anonymous Co",
+   "description": "Dev work at a manufacturing firm.",
+   "sample": "3,054 devs.",
+   "check": "page"
+  },
+  {
+   "quote": "subset to the 204 developers who were not let go for our analysis",
+   "page": 32,
+   "task_id": "T4",
+   "name": "Accenture First",
+   "description": "Abandoned first experiment.",
+   "sample": "204 devs.",
+   "check": "page"
+  },
+  {
+   "quote": "we combine estimates across experiments in the final column",
+   "page": 12,
+   "task_id": "T5",
+   "name": "Pooled",
+   "description": "Combined estimates across companies.",
+   "sample": "All devs.",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "the control group did not have access for eight",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "MS Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access initially.",
+   "sample": "MS devs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "randomly selected to receive access to GitHub Copilot",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "MS Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Copilot access.",
+   "sample": "MS devs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "the control group did not have access for eight (Microsoft) or five (Accenture) months.",
+   "page": 5,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Acc Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access initially.",
+   "sample": "Acc devs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "assigned to the treatment group.",
+   "page": 6,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Acc Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Copilot access.",
+   "sample": "Acc devs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "invitation dates were randomized",
+   "page": 6,
+   "arm_id": "T4",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Ano Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Later access.",
+   "sample": "Ano devs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "some teams gaining access six weeks before others.",
+   "page": 6,
+   "arm_id": "T5",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Ano Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Early access.",
+   "sample": "Ano devs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "we lack adoption data for the control group until October 23",
+   "page": 32,
+   "arm_id": "T6",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Acc1 Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access.",
+   "sample": "Acc1 devs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "treatment and control are still balanced.",
+   "page": 32,
+   "arm_id": "T7",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Acc1 Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access.",
+   "sample": "Acc1 devs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "taking the precision-weighted average across the three separate estimates",
+   "page": 12,
+   "arm_id": "T8",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Pooled Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Control access.",
+   "sample": "All devs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "taking the precision-weighted average across the three separate estimates",
+   "page": 12,
+   "arm_id": "T9",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Pooled Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Treatment access.",
+   "sample": "All devs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "the number of completed pull requests.",
+   "page": 6,
+   "outcome_id": "o_pr",
+   "measure": "Pull Requests",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "GitHub logs",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "other_page"
+  },
+  {
+   "quote": "tracking smaller changes through commits.",
+   "page": 6,
+   "outcome_id": "o_co",
+   "measure": "Commits",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "GitHub logs",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "periodically the developer will build the code they are working on",
+   "page": 6,
+   "outcome_id": "o_bu",
+   "measure": "Builds",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "GitHub logs",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "we can observe whether it compiled successfully.",
+   "page": 6,
+   "outcome_id": "o_bsr",
+   "measure": "Build Success Rate",
+   "unit": "rate",
+   "direction": "up",
+   "how_measured": "GitHub logs",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "the fraction of reviewers who approved a given PR",
+   "page": 13,
+   "outcome_id": "o_ar",
+   "measure": "Approval Rate",
+   "unit": "rate",
+   "direction": "up",
+   "how_measured": "GitHub logs",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "a binary indicator of whether the PR received at least one approval.",
+   "page": 13,
+   "outcome_id": "o_aa",
+   "measure": "Any Approver",
+   "unit": "indicator",
+   "direction": "up",
+   "how_measured": "GitHub logs",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "total number of comments a PR receives",
+   "page": 13,
+   "outcome_id": "o_cr",
+   "measure": "Comments Received",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "GitHub logs",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "the number of merge conflicts, either per PR or per file",
+   "page": 13,
+   "outcome_id": "o_cf",
+   "measure": "Conflicts",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "GitHub logs",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "divides by the number of files touched to correct for a potential change",
+   "page": 14,
+   "outcome_id": "o_cpf",
+   "measure": "Conflicts Per File",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "GitHub logs",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "time elapsed between a PRs initial submission and its eventual incorporation",
+   "page": 13,
+   "outcome_id": "o_hrs",
+   "measure": "Hours To PR Completion",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "GitHub logs",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "MS T vs C on PR.",
+   "check": "page"
+  },
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_co",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "MS T vs C on Commits.",
+   "check": "page"
+  },
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_bu",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "MS T vs C on Builds.",
+   "check": "page"
+  },
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_bsr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "MS T vs C on BSR.",
+   "check": "page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "MS T vs C on PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_co",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "MS T vs C on Commits.",
+   "check": "other_page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_bu",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "MS T vs C on Builds.",
+   "check": "other_page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_bsr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "MS T vs C on BSR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e9",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Acc T vs C on PR.",
+   "check": "page"
+  },
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e10",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_co",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Acc T vs C on Commits.",
+   "check": "page"
+  },
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e11",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_bu",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Acc T vs C on Builds.",
+   "check": "page"
+  },
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e12",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_bsr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Acc T vs C on BSR.",
+   "check": "page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e13",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Acc T vs C on PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e14",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_co",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Acc T vs C on Commits.",
+   "check": "other_page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e15",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_bu",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Acc T vs C on Builds.",
+   "check": "other_page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e16",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_bsr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Acc T vs C on BSR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e17",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Ano T vs C on PR.",
+   "check": "page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e18",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Ano T vs C on PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e19",
+   "task_id": "T5",
+   "arm_id": "T9",
+   "vs_arm_id": "T8",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Pol T vs C on PR.",
+   "check": "page"
+  },
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e20",
+   "task_id": "T5",
+   "arm_id": "T9",
+   "vs_arm_id": "T8",
+   "outcome_id": "o_co",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Pol T vs C on Commits.",
+   "check": "page"
+  },
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e21",
+   "task_id": "T5",
+   "arm_id": "T9",
+   "vs_arm_id": "T8",
+   "outcome_id": "o_bu",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Pol T vs C on Builds.",
+   "check": "page"
+  },
+  {
+   "quote": "difference-in-difference estimates",
+   "page": 12,
+   "estimand_id": "e22",
+   "task_id": "T5",
+   "arm_id": "T9",
+   "vs_arm_id": "T8",
+   "outcome_id": "o_bsr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Pol T vs C on BSR.",
+   "check": "page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e23",
+   "task_id": "T5",
+   "arm_id": "T9",
+   "vs_arm_id": "T8",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Pol T vs C on PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e24",
+   "task_id": "T5",
+   "arm_id": "T9",
+   "vs_arm_id": "T8",
+   "outcome_id": "o_co",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Pol T vs C on Commits.",
+   "check": "other_page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e25",
+   "task_id": "T5",
+   "arm_id": "T9",
+   "vs_arm_id": "T8",
+   "outcome_id": "o_bu",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Pol T vs C on Builds.",
+   "check": "other_page"
+  },
+  {
+   "quote": "weighted IV estimates",
+   "page": 12,
+   "estimand_id": "e26",
+   "task_id": "T5",
+   "arm_id": "T9",
+   "vs_arm_id": "T8",
+   "outcome_id": "o_bsr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "Pol T vs C on BSR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
+   "page": 14,
+   "estimand_id": "e27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_ar",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "MS T vs C on AR ITT.",
+   "check": "page"
+  },
+  {
+   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
+   "page": 14,
+   "estimand_id": "e28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_ar",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "MS T vs C on AR TOT.",
+   "check": "page"
+  },
+  {
+   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
+   "page": 14,
+   "estimand_id": "e29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_aa",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "MS T vs C on Any Approver ITT.",
+   "check": "page"
+  },
+  {
+   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
+   "page": 14,
+   "estimand_id": "e30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_aa",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "MS T vs C on Any Approver TOT.",
+   "check": "page"
+  },
+  {
+   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
+   "page": 14,
+   "estimand_id": "e31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_cr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "MS T vs C on Comments ITT.",
+   "check": "page"
+  },
+  {
+   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
+   "page": 14,
+   "estimand_id": "e32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_cr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "MS T vs C on Comments TOT.",
+   "check": "page"
+  },
+  {
+   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
+   "page": 14,
+   "estimand_id": "e33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_cf",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "MS T vs C on Conflicts ITT.",
+   "check": "page"
+  },
+  {
+   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
+   "page": 14,
+   "estimand_id": "e34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_cf",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "MS T vs C on Conflicts TOT.",
+   "check": "page"
+  },
+  {
+   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
+   "page": 14,
+   "estimand_id": "e35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_cpf",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "MS T vs C on CPF ITT.",
+   "check": "page"
+  },
+  {
+   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
+   "page": 14,
+   "estimand_id": "e36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_cpf",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "MS T vs C on CPF TOT.",
+   "check": "page"
+  },
+  {
+   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
+   "page": 14,
+   "estimand_id": "e37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hrs",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "MS T vs C on Hrs ITT.",
+   "check": "page"
+  },
+  {
+   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
+   "page": 14,
+   "estimand_id": "e38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hrs",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "MS T vs C on Hrs TOT.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": "First 29 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "MS ITT PR.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_co",
+   "subgroup": "Full sample",
+   "horizon": "First 29 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "MS ITT Commits.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_bu",
+   "subgroup": "Full sample",
+   "horizon": "First 29 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "MS ITT Builds.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_bsr",
+   "subgroup": "Full sample",
+   "horizon": "First 29 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "MS ITT BSR.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": "First 29 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "MS IV PR.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_co",
+   "subgroup": "Full sample",
+   "horizon": "First 29 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "MS IV Commits.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_bu",
+   "subgroup": "Full sample",
+   "horizon": "First 29 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "MS IV Builds.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_bsr",
+   "subgroup": "Full sample",
+   "horizon": "First 29 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "MS IV BSR.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e47",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": "First 21 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "Acc ITT PR.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e48",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_co",
+   "subgroup": "Full sample",
+   "horizon": "First 21 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "Acc ITT Commits.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e49",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_bu",
+   "subgroup": "Full sample",
+   "horizon": "First 21 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "Acc ITT Builds.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e50",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_bsr",
+   "subgroup": "Full sample",
+   "horizon": "First 21 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "Acc ITT BSR.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e51",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": "First 21 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "Acc IV PR.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e52",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_co",
+   "subgroup": "Full sample",
+   "horizon": "First 21 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "Acc IV Commits.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e53",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_bu",
+   "subgroup": "Full sample",
+   "horizon": "First 21 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "Acc IV Builds.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e54",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_bsr",
+   "subgroup": "Full sample",
+   "horizon": "First 21 weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "Acc IV BSR.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e55",
+   "task_id": "T5",
+   "arm_id": "T9",
+   "vs_arm_id": "T8",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": "Initial Phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "Pol ITT PR.",
+   "check": "page"
+  },
+  {
+   "quote": "ITT Estimates of Effect of Copilot.",
+   "page": 25,
+   "estimand_id": "e56",
+   "task_id": "T5",
+   "arm_id": "T9",
+   "vs_arm_id": "T8",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": "Initial Phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "Pol IV PR.",
+   "check": "page"
+  },
+  {
+   "quote": "Dynamic Treatment Effects",
+   "page": 27,
+   "estimand_id": "e57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": "Short Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "MS Short Term DiD.",
+   "check": "page"
+  },
+  {
+   "quote": "Dynamic Treatment Effects",
+   "page": 27,
+   "estimand_id": "e58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": "Short Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "MS Short Term WIV.",
+   "check": "page"
+  },
+  {
+   "quote": "Dynamic Treatment Effects",
+   "page": 27,
+   "estimand_id": "e59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "MS Long Term DiD.",
+   "check": "page"
+  },
+  {
+   "quote": "Dynamic Treatment Effects",
+   "page": 27,
+   "estimand_id": "e60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "MS Long Term WIV.",
+   "check": "page"
+  },
+  {
+   "quote": "Weighted IV Results for First Accenture Experiment",
+   "page": 33,
+   "estimand_id": "e61",
+   "task_id": "T4",
+   "arm_id": "T7",
+   "vs_arm_id": "T6",
+   "outcome_id": "o_pr",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "Acc1 PR WIV.",
+   "check": "page"
+  },
+  {
+   "quote": "provides weighted IV estimates of the effect of adopting Copilot",
+   "page": 18,
+   "estimand_id": "e62",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Short tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "MS WIV PR Short Tenure.",
+   "check": "page"
+  },
+  {
+   "quote": "provides weighted IV estimates of the effect of adopting Copilot",
+   "page": 18,
+   "estimand_id": "e63",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Long tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "MS WIV PR Long Tenure.",
+   "check": "page"
+  },
+  {
+   "quote": "provides weighted IV estimates of the effect of adopting Copilot",
+   "page": 18,
+   "estimand_id": "e64",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Junior level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "MS WIV PR Junior.",
+   "check": "page"
+  },
+  {
+   "quote": "provides weighted IV estimates of the effect of adopting Copilot",
+   "page": 18,
+   "estimand_id": "e65",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Senior level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "MS WIV PR Senior.",
+   "check": "page"
+  },
+  {
+   "quote": "provides weighted IV estimates of the effect of adopting Copilot",
+   "page": 18,
+   "estimand_id": "e66",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Low pre-productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "MS WIV PR Low PreProd.",
+   "check": "page"
+  },
+  {
+   "quote": "provides weighted IV estimates of the effect of adopting Copilot",
+   "page": 18,
+   "estimand_id": "e67",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "High pre-productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "MS WIV PR High PreProd.",
+   "check": "page"
+  },
+  {
+   "quote": "provides ITT estimates of the effect of adopting Copilot",
+   "page": 26,
+   "estimand_id": "e68",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Short tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "MS ITT PR Short Tenure.",
+   "check": "page"
+  },
+  {
+   "quote": "provides ITT estimates of the effect of adopting Copilot",
+   "page": 26,
+   "estimand_id": "e69",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Long tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "MS ITT PR Long Tenure.",
+   "check": "page"
+  },
+  {
+   "quote": "provides unweighted IV estimates of the effect of adopting Copilot",
+   "page": 36,
+   "estimand_id": "e70",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_pr",
+   "subgroup": "Short tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "MS IV PR Short Tenure.",
+   "check": "page"
+  }
+ ]
+}

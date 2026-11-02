@@ -1,6 +1,6 @@
 # Split extraction, a trial — Promotion or substitution? The effect of AI assistants on physician performance in online healthcare platforms (e256115cf988)
 
-Four passes run 2026-11-01 08:07 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 145,695 input and 77,649 output tokens, about $1.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:02 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 145,695 input and 77,649 output tokens, about $1.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -773,13 +773,15 @@ Event study graphs for subgroups based on disease risk.
 | T2 | T3 | T2 | Monthly consultation volume | low-risk full sample | post-treatment | robustness |  |  |  |  | 0.061*** | 0.017 | *** | Table 3, col Model 5, row Treat 3 Post |
 | T2 | T3 | T2 | Monthly consultation volume | low-risk matched sample | post-treatment | robustness |  |  |  |  | 0.083* | 0.044 | * | Table 3, col Model 6, row Treat 3 Post |
 
-### Checks: 5 failing, 43 warnings
+### Checks: 7 failing, 75 warnings
 
 - **fail** `study.preregistered` quote_not_found: quote not found in the PDF text (p. 1): "not stated"
 - **fail** `study.incentivized` quote_not_found: quote not found in the PDF text (p. 1): "not stated"
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 8478 does not appear in its quote
 - **fail** `tasks[1].arms[0].n_arm` number_not_in_quote: n_arm = 3034 does not appear in its quote
 - **fail** `tasks[1].arms[1].n_arm` number_not_in_quote: n_arm = 1776 does not appear in its quote
+- **fail** `estimates[est_E19_T6_M3]` source_cell_mismatch: effect 0.005 is not printed in the cited cell “” (Table 6, row “Treat 3 Post 3 Gender”, column “Model 3”)
+- **fail** `estimates[est_E22_T6_M6]` source_cell_mismatch: effect 0.076 is not printed in the cited cell “” (Table 6, row “Treat 3 Post 3 City”, column “Model 6”)
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.018 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 17105 is on the cited page but not in the quote
@@ -823,3 +825,52 @@ Event study graphs for subgroups based on disease risk.
 - **warn** `tasks[1].results[4].effect:se` number_on_page_not_in_quote: se = 0.017 is on the cited page but not in the quote
 - **warn** `tasks[1].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 5792 is on the cited page but not in the quote
 - **warn** `tasks[1].results[5].effect:se` number_on_page_not_in_quote: se = 0.044 is on the cited page but not in the quote
+- **warn** `exhibits[Table 2].panels[0].rows[2]` exhibit_row_unreferenced: row “HosLevel” of Table 2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 2].panels[0].rows[4]` exhibit_row_unreferenced: row “CliTitle” of Table 2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 2].panels[0].rows[6]` exhibit_row_unreferenced: row “AcaTitle” of Table 2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 2].panels[0].rows[8]` exhibit_row_unreferenced: row “CumCon a” of Table 2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 2].panels[0].rows[10]` exhibit_row_unreferenced: row “CumRev a” of Table 2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 2].panels[0].rows[12]` exhibit_row_unreferenced: row “CumArt a” of Table 2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 2].panels[0].rows[14]` exhibit_row_unreferenced: row “Constant” of Table 2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 3].panels[0].rows[2]` exhibit_row_unreferenced: row “Constant” of Table 3 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 4].panels[0].rows[2]` exhibit_row_unreferenced: row “Constant” of Table 4 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 5].panels[0].rows[0]` exhibit_row_unreferenced: row “Treat 3 Post” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[4]` exhibit_row_unreferenced: row “Treat 3 Reputation” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[6]` exhibit_row_unreferenced: row “Post 3 Reputation” of Table 5 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 5].panels[0].rows[8]` exhibit_row_unreferenced: row “Reputation” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[12]` exhibit_row_unreferenced: row “Treat 3 KnowBreadth” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[14]` exhibit_row_unreferenced: row “Post 3 KnowBreadth” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[16]` exhibit_row_unreferenced: row “KnowBreadth” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[18]` exhibit_row_unreferenced: row “Constant” of Table 5 carries coefficients but no estimate cites it
+- …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 2 of 2 aligned (2 in r2); arms 4 of 4; outcomes 2 of 2
+- estimands: 22 in both runs, 0 only here, 7 only in r2
+- estimates: 9 stable, 11 with a differing field, 2 without a counterpart in r2, 3 extra in r2
+- design cells equal: study 6/12, tasks 8/8, arms 28/32
+
+Disagreements:
+
+- `study.research_design`: the runs give 'natural_experiment' and 'observational'
+- `study.period_end_year`: the runs give 2025 and 2026
+- `study.sample_size`: the runs give 8478 and -1
+- `study.preregistered`: the runs give 'not_stated' and None
+- `study.incentivized`: the runs give 'not_stated' and 'yes'
+- `study.focus_dimension`: the runs give ('demand', 'supply') and ('supply',)
+- `tasks[0].arms[1].ai_model`: the runs give 'AI assistants, advanced conversational agents built on large language models (LLMs)' and 'LLMs'
+- `tasks[0].arms[1].ai_measure`: the runs give 'experimental_access' and 'adoption'
+- `tasks[0].results[2]`: estimate est_E2_T2_M2: run r2 gives role=main
+- `tasks[0].results[3]`: estimate est_E9_T4_M1: run r2 gives role=main
+- `tasks[0].results[4]`: estimate est_E10_T4_M2: run r2 gives n_obs=14366, effect_value=0.054, se=0.029, role=main
+- `tasks[0].results[5]`: estimate est_E11_T4_M3: run r2 gives n_obs=40348, effect_value=0.183, se=0.015, role=main
+- `tasks[0].results[7]`: estimate est_E12_T4_M4: run r2 gives n_obs=8668, effect_value=0.121, se=0.062
+- `tasks[1].arms[1].ai_model`: the runs give 'AI assistants' and 'LLMs'
+- `tasks[1].arms[1].ai_measure`: the runs give 'experimental_access' and 'adoption'
+- `tasks[1].results[0]`: estimate est_E3_T3_M1: run r2 gives role=main
+- `tasks[1].results[1]`: estimate est_E4_T3_M2: run r2 gives role=main
+- `tasks[1].results[2]`: estimate est_E5_T3_M3: run r2 gives role=main
+- `tasks[1].results[3]`: estimate est_E6_T3_M4: run r2 gives role=main
+- `tasks[1].results[4]`: estimate est_E7_T3_M5: run r2 gives role=main
+- `tasks[1].results[5]`: estimate est_E8_T3_M6: run r2 gives role=main

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Bringing Everyone to the Table: An Experimental Study of LLM-Facilitated Group Decision Making (0281d68636ec)
 
-Four passes run 2026-11-01 07:19 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 140,852 input and 75,827 output tokens, about $1.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 06:58 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 140,852 input and 75,827 output tokens, about $1.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -565,7 +565,7 @@ Scatter plot showing the average polarity ratings for individual facts across th
 | T1 | T2 |  | Facilitator was distracting | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T3 | T2 | Facilitator was distracting | full sample |  | main | ✓ |  |  |  | Δ = 0.38 |  | < 0.001 | text |
 
-### Checks: 11 failing, 10 warnings
+### Checks: 11 failing, 60 warnings
 
 - **fail** `study.period_start_year` quote_not_found: quote not found in the PDF text (p. 0): "null"
 - **fail** `study.period_end_year` quote_not_found: quote not found in the PDF text (p. 0): "null"
@@ -588,3 +588,75 @@ Scatter plot showing the average polarity ratings for individual facts across th
 - **warn** `tasks[0].results[14].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[15].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[16].finding_type` other_without_term: finding_type is other without a proposed term
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O15
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O14
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O18
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O20
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O21
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O24
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O16
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O19
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O17
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O23
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O22
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O15
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O14
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O18
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O20
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O21
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O24
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O16
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O19
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O17
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O23
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O22
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O20
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O21
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O23
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O22
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 4 of 4; outcomes 23 of 24
+- estimands: 26 in both runs, 3 only here, 2 only in r2
+- estimates: 5 stable, 7 with a differing field, 2 without a counterpart in r2, 4 extra in r2
+- design cells equal: study 10/12, tasks 3/4, arms 30/32
+
+Disagreements:
+
+- `study.focus_topic`: the runs give ('other',) and ('productivity',)
+- `study.focus_dimension`: the runs give () and ('supply',)
+- `tasks[0].soc_major_group`: the runs give 'not_applicable' and '11'
+- `tasks[0].arms[1].control_type`: the runs give None and 'placebo_tool'
+- `tasks[0].arms[2].control_type`: the runs give None and 'other'
+- `tasks[0].results[1]`: estimate E1_1: run r2 gives p_value=0.001
+- `tasks[0].results[8]`: estimate E5_1: run r2 gives p_value=0.001
+- `tasks[0].results[16]`: estimate E12_1: run r2 gives mean_ref=39.0, mean_treat=61.0
+- `tasks[0].results[18]`: estimate E13_1: run r2 gives mean_ref=31.0, mean_treat=23.0
+- `tasks[0].results[20]`: estimate E25_1: run r2 gives p_value=0.001
+- `tasks[0].results[22]`: estimate E26_1: run r2 gives p_value=0.001
+- `tasks[0].results[24]`: estimate E27_1: run r2 gives p_value=0.001

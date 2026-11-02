@@ -1,6 +1,6 @@
 # Split extraction, a trial — Who performs better? Exploring the role of generative AI in creativity and brainstorming (f4bc4448815e)
 
-Four passes run 2026-11-01 08:36 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 104,156 input and 69,755 output tokens, about $1.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-02 07:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 104,156 input and 69,755 output tokens, about $1.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -392,7 +392,7 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 | T1 | T1 | C | Impression management | full sample |  | supporting |  |  | 4.3 | 1.37 |  |  |  | Table 1, col Independent Mean, AI-Assisted Mean, row Impression Management |
 | T1 | T1 | C | Impression management | full sample |  | main | ✓ |  |  |  |  |  | 0.521 | text |
 
-### Checks: 2 failing, 27 warnings
+### Checks: 2 failing, 34 warnings
 
 - **fail** `tasks[0].results[7]` effect_outside_ci: effect_value lies outside its interval
 - **fail** `tasks[0].results[21]` effect_outside_ci: effect_value lies outside its interval
@@ -423,3 +423,35 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 - **warn** `tasks[0].results[26].measure_kind` other_without_term: measure_kind is other without a proposed term
 - **warn** `tasks[0].results[26].effect_type` other_without_term: effect_type is other without a proposed term
 - **warn** `tasks[0].results[29].effect_type` other_without_term: effect_type is other without a proposed term
+- **warn** `exhibits[Table 1].panels[0].header[2]` exhibit_column_unreferenced: column “Independent SD” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[3]` exhibit_column_unreferenced: column “AI-Assisted Mean” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[4]` exhibit_column_unreferenced: column “AI-Assisted SD” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[5]` exhibit_column_unreferenced: column “Human Mean” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[6]` exhibit_column_unreferenced: column “Human SD” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[7]` exhibit_column_unreferenced: column “AI Mean” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[8]` exhibit_column_unreferenced: column “AI SD” of Table 1 is never cited although the panel is in use
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 6 of 6
+- estimands: 18 in both runs, 0 only here, 0 only in r2
+- estimates: 0 stable, 12 with a differing field, 6 without a counterpart in r2, 6 extra in r2
+- design cells equal: study 11/12, tasks 4/4, arms 14/16
+
+Disagreements:
+
+- `study.focus_topic`: the runs give ('other', 'productivity') and ('other',)
+- `tasks[0].arms[0].sample_expertise`: the runs give 'not_applicable' and 'novice'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'not_applicable' and 'novice'
+- `tasks[0].results[1]`: estimate est_1_1: run r2 gives p_value=0.043, role=main
+- `tasks[0].results[4]`: estimate est_3_1: run r2 gives role=main
+- `tasks[0].results[7]`: estimate est_5_1: run r2 gives n_obs=None, effect_value=None
+- `tasks[0].results[9]`: estimate est_6_1: run r2 gives n_obs=None, effect_value=None
+- `tasks[0].results[11]`: estimate est_7_1: run r2 gives p_value=0.101, role=main
+- `tasks[0].results[14]`: estimate est_9_1: run r2 gives n_obs=None, effect_value=None
+- `tasks[0].results[16]`: estimate est_10_1: run r2 gives n_obs=None, effect_value=None
+- `tasks[0].results[18]`: estimate est_11_1: run r2 gives p_value=0.041, role=main
+- `tasks[0].results[21]`: estimate est_13_1: run r2 gives n_obs=None, effect_value=None
+- `tasks[0].results[23]`: estimate est_14_1: run r2 gives n_obs=None, effect_value=None
+- `tasks[0].results[25]`: estimate est_15_1: run r2 gives p_value=0.026, role=main
+- `tasks[0].results[28]`: estimate est_17_1: run r2 gives p_value=0.521, role=main

@@ -1,0 +1,939 @@
+{
+ "tasks": [
+  {
+   "quote": "Primary care provider (PCP) encounters of clinicians provisioned AI scribe access, occurring between January 5, 2024, and October 31, 2025, were included.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Primary care encounters",
+   "description": "Patient encounters conducted by primary care clinicians, including clinical documentation, note closure, and billing activities.",
+   "sample": "Primary care clinicians (attending physicians and advanced practice providers)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation) centered on first date of a clinician’s AI scribe access.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-period",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Normal workflow without access to the AI scribe.",
+   "sample": "Primary care clinicians",
+   "n": 138252,
+   "n_quote": "Pre (N=138252)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs)) were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Post-period (AI Scribe)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to an ambient AI scribe (Abridge) integrated within the Epic EHR.",
+   "sample": "Primary care clinicians",
+   "n": 176593,
+   "n_quote": "Post (N=176593)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "table_cells"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Note writing time was measured as an estimate of the active actions performed on the note including keystrokes, mouse clicks, and mouse movements",
+   "page": 4,
+   "outcome_id": "outcome_note_time",
+   "measure": "Note writing time",
+   "unit": "Mins",
+   "direction": "down",
+   "how_measured": "estimate of the active actions performed on the note including keystrokes, mouse clicks, and mouse movements",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "“pajama time” (i.e., time spent on note writing from 530PM to 7AM)",
+   "page": 4,
+   "outcome_id": "outcome_pajama_time",
+   "measure": "Pajama time",
+   "unit": "Mins",
+   "direction": "down",
+   "how_measured": "time spent on note writing from 530PM to 7AM",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "time outside of scheduled hours (i.e., note writing time outside of scheduled clinic hours, but during a normal workday, 730AM to 5PM)",
+   "page": 4,
+   "outcome_id": "outcome_tosh",
+   "measure": "Time Outside of Scheduled Hours",
+   "unit": "Mins",
+   "direction": "down",
+   "how_measured": "note writing time outside of scheduled clinic hours, but during a normal workday, 730AM to 5PM",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "note length was number of characters associated with the finalized note",
+   "page": 4,
+   "outcome_id": "outcome_note_length",
+   "measure": "Note length",
+   "unit": "Characters",
+   "direction": "neutral",
+   "how_measured": "number of characters associated with the finalized note",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "notes signed within the first 24h after the scheduled encounter",
+   "page": 4,
+   "outcome_id": "outcome_note_closed",
+   "measure": "Note closed <24h",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "indicator if note was signed within the first 24h after the scheduled encounter",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "total work RVUs associated with an encounter as reported in the final billing data.",
+   "page": 4,
+   "outcome_id": "outcome_wrvu",
+   "measure": "Total work Relative Value Units",
+   "unit": "wRVU",
+   "direction": "up",
+   "how_measured": "total work RVUs associated with an encounter as reported in the final billing data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 1 provides encounter-level pre- and post-AI scribe period summary statistics.",
+   "page": 5,
+   "estimand_id": "e_time_overall",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note writing time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "e_time_0",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_time",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note writing time, for full sample, at day 0",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_time_30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_time",
+   "subgroup": "full sample",
+   "horizon": "day 30",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note writing time, for full sample, at day 30",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_time_60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_time",
+   "subgroup": "full sample",
+   "horizon": "day 60",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note writing time, for full sample, at day 60",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_time_90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_time",
+   "subgroup": "full sample",
+   "horizon": "day 90",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note writing time, for full sample, at day 90",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_time_120",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_time",
+   "subgroup": "full sample",
+   "horizon": "day 120",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note writing time, for full sample, at day 120",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "e_time_150",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_time",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note writing time, for full sample, at day 150",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 provides encounter-level pre- and post-AI scribe period summary statistics.",
+   "page": 5,
+   "estimand_id": "e_pajama_overall",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_pajama_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Pajama time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "e_pajama_0",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_pajama_time",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Pajama time, for full sample, at day 0",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_pajama_30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_pajama_time",
+   "subgroup": "full sample",
+   "horizon": "day 30",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Pajama time, for full sample, at day 30",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_pajama_60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_pajama_time",
+   "subgroup": "full sample",
+   "horizon": "day 60",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Pajama time, for full sample, at day 60",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_pajama_90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_pajama_time",
+   "subgroup": "full sample",
+   "horizon": "day 90",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Pajama time, for full sample, at day 90",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_pajama_120",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_pajama_time",
+   "subgroup": "full sample",
+   "horizon": "day 120",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Pajama time, for full sample, at day 120",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "e_pajama_150",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_pajama_time",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Pajama time, for full sample, at day 150",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 provides encounter-level pre- and post-AI scribe period summary statistics.",
+   "page": 5,
+   "estimand_id": "e_tosh_overall",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_tosh",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Time Outside of Scheduled Hours, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "e_tosh_0",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_tosh",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Time Outside of Scheduled Hours, for full sample, at day 0",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_tosh_30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_tosh",
+   "subgroup": "full sample",
+   "horizon": "day 30",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Time Outside of Scheduled Hours, for full sample, at day 30",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_tosh_60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_tosh",
+   "subgroup": "full sample",
+   "horizon": "day 60",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Time Outside of Scheduled Hours, for full sample, at day 60",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_tosh_90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_tosh",
+   "subgroup": "full sample",
+   "horizon": "day 90",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Time Outside of Scheduled Hours, for full sample, at day 90",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_tosh_120",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_tosh",
+   "subgroup": "full sample",
+   "horizon": "day 120",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Time Outside of Scheduled Hours, for full sample, at day 120",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "e_tosh_150",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_tosh",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Time Outside of Scheduled Hours, for full sample, at day 150",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 provides encounter-level pre- and post-AI scribe period summary statistics.",
+   "page": 5,
+   "estimand_id": "e_len_overall",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_length",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note length, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "e_len_0",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_length",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note length, for full sample, at day 0",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_len_30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_length",
+   "subgroup": "full sample",
+   "horizon": "day 30",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note length, for full sample, at day 30",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_len_60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_length",
+   "subgroup": "full sample",
+   "horizon": "day 60",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note length, for full sample, at day 60",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_len_90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_length",
+   "subgroup": "full sample",
+   "horizon": "day 90",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note length, for full sample, at day 90",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_len_120",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_length",
+   "subgroup": "full sample",
+   "horizon": "day 120",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note length, for full sample, at day 120",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "e_len_150",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_length",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note length, for full sample, at day 150",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 provides encounter-level pre- and post-AI scribe period summary statistics.",
+   "page": 5,
+   "estimand_id": "e_closed_overall",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_closed",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note closed <24h, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "e_closed_0",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_closed",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note closed <24h, for full sample, at day 0",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_closed_30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_closed",
+   "subgroup": "full sample",
+   "horizon": "day 30",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note closed <24h, for full sample, at day 30",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_closed_60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_closed",
+   "subgroup": "full sample",
+   "horizon": "day 60",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note closed <24h, for full sample, at day 60",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_closed_90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_closed",
+   "subgroup": "full sample",
+   "horizon": "day 90",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note closed <24h, for full sample, at day 90",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_closed_120",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_closed",
+   "subgroup": "full sample",
+   "horizon": "day 120",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note closed <24h, for full sample, at day 120",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "e_closed_150",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_note_closed",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Note closed <24h, for full sample, at day 150",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 provides encounter-level pre- and post-AI scribe period summary statistics.",
+   "page": 5,
+   "estimand_id": "e_wrvu_overall",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_wrvu",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Total work Relative Value Units, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "e_wrvu_0",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_wrvu",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Total work Relative Value Units, for full sample, at day 0",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_wrvu_30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_wrvu",
+   "subgroup": "full sample",
+   "horizon": "day 30",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Total work Relative Value Units, for full sample, at day 30",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_wrvu_60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_wrvu",
+   "subgroup": "full sample",
+   "horizon": "day 60",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Total work Relative Value Units, for full sample, at day 60",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_wrvu_90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_wrvu",
+   "subgroup": "full sample",
+   "horizon": "day 90",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Total work Relative Value Units, for full sample, at day 90",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "estimand_id": "e_wrvu_120",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_wrvu",
+   "subgroup": "full sample",
+   "horizon": "day 120",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Total work Relative Value Units, for full sample, at day 120",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "e_wrvu_150",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_wrvu",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In task_1, arm_post versus arm_pre on Total work Relative Value Units, for full sample, at day 150",
+   "check": "page"
+  },
+  {
+   "quote": "For example, there were no gains in wRVUs for APPs across the post-period.",
+   "page": 7,
+   "estimand_id": "e_wrvu_app",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_wrvu",
+   "subgroup": "APP",
+   "horizon": "across the post-period",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In task_1, arm_post versus arm_pre on Total work Relative Value Units, for APP, at across the post-period",
+   "check": "page"
+  },
+  {
+   "quote": "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150.",
+   "page": 7,
+   "estimand_id": "e_wrvu_phys",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "outcome_wrvu",
+   "subgroup": "physician",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In task_1, arm_post versus arm_pre on Total work Relative Value Units, for physician, at day 150",
+   "check": "page"
+  }
+ ]
+}
