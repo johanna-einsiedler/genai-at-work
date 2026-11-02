@@ -221,8 +221,8 @@ def fit(a):
     chosen = [k for g, k in rng.sample(gaps[:third], min(20, third))] + [k for g, k in rng.sample(gaps[third:2 * third], min(20, third))] + [k for g, k in rng.sample(gaps[2 * third:], min(20, len(gaps) - 2 * third))]
     human = [{"pair_id": f"p{k}", "a": pairs[k][0], "b": pairs[k][1], "model": {c: res[f"p{k}"][c] for c, _, _ in DIMS}, "model_reversed": {c: res[f"p{k}r"][c] for c, _, _ in DIMS} if f"p{k}r" in res else None} for k in chosen]
     rng.shuffle(human)
-    public = [{"pair_id": h["pair_id"], "a": h["a"], "b": h["b"]} for h in human]            # the model's answers stay out of the page
-    bundle = {"dims": [{"code": c, "title": t, **rubric()[c]} for c, _, t in DIMS], "cards": cs, "human_pairs": public, "scores": scores, "model": J["model"], "built_at": __import__("datetime").datetime.now().isoformat(timespec="seconds")}
+    public = [{"pair_id": h["pair_id"], "a": h["a"], "b": h["b"]} for h in human]            # the model's answers and ranking stay out of the page (the coders judge without the model)
+    bundle = {"dims": [{"code": c, "title": t, **rubric()[c]} for c, _, t in DIMS], "cards": cs, "human_pairs": public, "scores": {}, "model": None, "built_at": __import__("datetime").datetime.now().isoformat(timespec="seconds")}
     (OUT / "scores.json").write_text(json.dumps(scores, indent=1), encoding="utf-8")
     (OUT / "human_pairs.json").write_text(json.dumps(human, indent=1), encoding="utf-8")
     cfg = json.loads((ROOT / "dashboard" / "data" / "config.json").read_text())
