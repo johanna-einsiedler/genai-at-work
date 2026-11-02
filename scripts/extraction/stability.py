@@ -70,10 +70,7 @@ def align(P, R):
     task_id = {t["_i"]: t["task_id"] for t in pes["tasks"]}; rtask_id = {t["_i"]: t["task_id"] for t in res["tasks"]}
     tid_map = {rtask_id[j]: task_id[i] for i, j in tmap.items()}                                   # run task id -> primary task id
     # arms: reference to reference, the others by label + treatment
-    amap = {}
-    pref = [a for a in pes["arms"] if a.get("is_reference")]; rref = [a for a in res["arms"] if a.get("is_reference")]
-    if pref and rref:
-        amap[pref[0]["_i"]] = rref[0]["_i"]
+    amap = greedy([a for a in pes["arms"] if a.get("is_reference")], [a for a in res["arms"] if a.get("is_reference")], lambda a: f"{a.get('label', '')} {a.get('treatment', '')}", 0.3, lambda a: a.get("arm_id"))   # a paper may have several reference arms
     amap.update(greedy([a for a in pes["arms"] if not a.get("is_reference")], [a for a in res["arms"] if not a.get("is_reference")], lambda a: f"{a.get('label', '')} {a.get('treatment', '')}", 0.5, lambda a: a.get("arm_id")))
     aid_map = {res["arms"][j]["arm_id"]: pes["arms"][i]["arm_id"] for i, j in amap.items()}
     omap = greedy(pes["outcomes"], res["outcomes"], lambda o: f"{o.get('measure', '')} {o.get('how_measured', '')}", 0.6, lambda o: o.get("outcome_id"))
