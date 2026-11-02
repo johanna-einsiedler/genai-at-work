@@ -1,0 +1,342 @@
+{
+ "tasks": [
+  {
+   "quote": "The main task was to create illustrations based on textual excerpts from novels. ... Each participant was randomly assigned two different topics from this set, one for each illustration task.",
+   "page": 8,
+   "task_id": "T1",
+   "name": "Illustration Task",
+   "description": "Creating illustrations based on textual excerpts from novels with a 2.5-hour time limit.",
+   "sample": "professional and student artists",
+   "check": "fragments"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "A randomly assigned control group (N=51) completed both tasks without AI to account for potential order effects between tasks.",
+   "page": 7,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "completed both tasks without AI",
+   "sample": "randomly assigned control group",
+   "n": 51,
+   "n_quote": "A randomly assigned control group (N=51) completed both tasks without AI to account for potential order effects between tasks.",
+   "n_page": 7,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We employed a within-subject design where the treatment group (N=168) completed their first illustration task without AI",
+   "page": 7,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group baseline",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "completed their first illustration task without AI",
+   "sample": "treatment group",
+   "n": 168,
+   "n_quote": "the treatment group (N=168) completed their first illustration task without AI",
+   "n_page": 7,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We employed a within-subject design where the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.",
+   "page": 7,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "free access to an AI tool",
+   "sample": "treatment group",
+   "n": 168,
+   "n_quote": "the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.",
+   "n_page": 7,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "From each video, we extracted static snapshots at 15-minute intervals. ... evaluated by expert judges (university professors and industry professionals) on a 0–100 scale of overall quality.",
+   "page": 9,
+   "outcome_id": "out_quality_curve",
+   "measure": "quality at 15-minute intervals",
+   "unit": "score points",
+   "direction": "up",
+   "how_measured": "evaluated by expert judges on static snapshots at 15-minute intervals",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "fragments"
+  },
+  {
+   "quote": "Panel A reports the mean minutes worked to finish each task for the treatment and control groups",
+   "page": 22,
+   "outcome_id": "out_time_spent",
+   "measure": "minutes worked to finish each task",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "time recorded from task start to completion or stopping",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Quality is the expert score at completion, normalized within judge–topic before averaging.",
+   "page": 24,
+   "outcome_id": "out_final_quality",
+   "measure": "final output quality",
+   "unit": "normalized score points",
+   "direction": "up",
+   "how_measured": "expert score at completion, normalized within judge-topic before averaging",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Panel A plots the mean change in rated quality between adjacent snapshots at each 15-minute interval for the same adopters across tasks.",
+   "page": 23,
+   "outcome_id": "out_incremental_quality",
+   "measure": "incremental quality gain",
+   "unit": "score points",
+   "direction": "up",
+   "how_measured": "change in rated quality between adjacent snapshots at each 15-minute interval",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group",
+   "page": 17,
+   "outcome_id": "out_joint_change",
+   "measure": "joint changes in time and quality",
+   "unit": "quadrant shares",
+   "direction": "neutral",
+   "how_measured": "cross-tabulation of within-creator changes in time spent and final quality",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "In the control group, creators who perform better on the first illustration also tend to perform better on the second; the slope from regressing Task-2 quality on Task-1 quality is 0.26",
+   "page": 17,
+   "outcome_id": "out_persistence",
+   "measure": "performance persistence between tasks",
+   "unit": "slope",
+   "direction": "neutral",
+   "how_measured": "slope from regressing Task-2 quality on Task-1 quality",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "We measure similarity by computing within-topic cosine similarity between Sentence-BERT embeddings of one-sentence captions generated by BLIP-2 for each illustration.",
+   "page": 16,
+   "outcome_id": "out_similarity",
+   "measure": "output similarity",
+   "unit": "cosine similarity",
+   "direction": "neutral",
+   "how_measured": "within-topic cosine similarity between Sentence-BERT embeddings of one-sentence captions generated by BLIP-2",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page",
+   "finding_type_model": "output_diversity"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Panel B reports coefficients from the DID specification with participant and task fixed effects, estimated on the pooled randomized sample (treatment and control).",
+   "page": 21,
+   "estimand_id": "est_quality_curve_did",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_quality_curve",
+   "subgroup": "pooled randomized sample",
+   "horizon": "Task 2",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Illustration Task, Treatment versus Control on quality at 15-minute intervals, for pooled randomized sample, at Task 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Panel A plots mean quality at 15-minute intervals for the same creators with and without AI using the sample of adopters.",
+   "page": 21,
+   "estimand_id": "est_quality_curve_adopters",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out_quality_curve",
+   "subgroup": "adopters",
+   "horizon": "Task 2",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Illustration Task, Treatment versus Treatment group baseline on quality at 15-minute intervals, for adopters, at Task 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The treatment effect is estimated from a task level difference-in-differences with participant fixed effects (Treatment × Task 2; intention to treat since treatment is access).",
+   "page": 22,
+   "estimand_id": "est_time_spent_did",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time_spent",
+   "subgroup": "full sample",
+   "horizon": "Task 2",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Illustration Task, Treatment versus Control on minutes worked to finish each task, for full sample, at Task 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Panel A plots the mean change in rated quality between adjacent snapshots at each 15-minute interval for the same adopters across tasks.",
+   "page": 23,
+   "estimand_id": "est_incremental_quality_adopters",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out_incremental_quality",
+   "subgroup": "adopters",
+   "horizon": "Task 2",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "per_protocol",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Illustration Task, Treatment versus Treatment group baseline on incremental quality gain, for adopters, at Task 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The treatment effect is estimated from a task level difference-in-differences with participant fixed effects (Treatment × Task 2; intent to treat since treatment is access).",
+   "page": 24,
+   "estimand_id": "est_final_quality_did",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_final_quality",
+   "subgroup": "full sample",
+   "horizon": "Task 2",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Illustration Task, Treatment versus Control on final output quality, for full sample, at Task 2.",
+   "check": "page"
+  },
+  {
+   "quote": "the average reduction in time spent is similar across baseline skill quartiles",
+   "page": 17,
+   "estimand_id": "est_time_spent_skill",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_time_spent",
+   "subgroup": "baseline skill quartiles",
+   "horizon": "Task 2",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Illustration Task, Treatment versus Control on minutes worked to finish each task, for baseline skill quartiles, at Task 2.",
+   "check": "page"
+  },
+  {
+   "quote": "quality gains from AI are larger for lower baseline performance quartiles, although these differences across quartiles are not statistically significant.",
+   "page": 17,
+   "estimand_id": "est_final_quality_skill",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_final_quality",
+   "subgroup": "baseline skill quartiles",
+   "horizon": "Task 2",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Illustration Task, Treatment versus Control on final output quality, for baseline skill quartiles, at Task 2.",
+   "check": "page"
+  },
+  {
+   "quote": "A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group",
+   "page": 17,
+   "estimand_id": "est_joint_change",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_joint_change",
+   "subgroup": "full sample",
+   "horizon": "Task 2",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Illustration Task, Treatment versus Control on joint changes in time and quality, for full sample, at Task 2.",
+   "check": "page"
+  },
+  {
+   "quote": "In the control group, creators who perform better on the first illustration also tend to perform better on the second; the slope from regressing Task-2 quality on Task-1 quality is 0.26",
+   "page": 17,
+   "estimand_id": "est_persistence",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_persistence",
+   "subgroup": "adopters",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "per_protocol",
+   "exhibits": [],
+   "statement": "In Illustration Task, Treatment versus Control on performance persistence between tasks, for adopters.",
+   "check": "page"
+  },
+  {
+   "quote": "The distribution of pairwise cosine similarities is very similar to the baseline, suggesting that collective diversity is preserved despite reduced time spent",
+   "page": 16,
+   "estimand_id": "est_similarity",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out_similarity",
+   "subgroup": "full sample",
+   "horizon": "Task 2",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In Illustration Task, Treatment versus Treatment group baseline on output similarity, for full sample, at Task 2.",
+   "check": "page"
+  }
+ ]
+}
