@@ -385,7 +385,7 @@ Chart showing adoption rate differences among teaching strategies.
 
 - tasks: 2 of 2 aligned (2 in r2); arms 5 of 5; outcomes 5 of 6
 - estimands: 5 in both runs, 1 only here, 5 only in r2
-- estimates: 2 stable, 3 with a differing field, 1 without a counterpart in r2, 0 extra in r2
+- estimates: 2 stable, 4 with a differing field, 0 without a counterpart in r2, 0 extra in r2 (1 matched by their cell under another estimand)
 - design cells equal: study 11/12, tasks 8/8, arms 40/40
 
 Disagreements:
@@ -394,3 +394,4 @@ Disagreements:
 - `tasks[0].results[1]`: estimate est_E1_1: run r2 gives n_obs=244
 - `tasks[0].results[3]`: estimate est_E2_1: run r2 gives n_obs=244
 - `tasks[0].results[5]`: estimate est_E3_1: run r2 gives effect_value=68.0
+- `tasks[0].results[9]`: estimate est_E5_1: run r2 gives n_obs=244, effect_value=53.0

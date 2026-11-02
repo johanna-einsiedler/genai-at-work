@@ -583,7 +583,7 @@ Operational diagram of the 'Insured Bot' program
 
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 7 of 7
 - estimands: 21 in both runs, 3 only here, 0 only in r2
-- estimates: 21 stable, 0 with a differing field, 3 without a counterpart in r2, 3 extra in r2
+- estimates: 21 stable, 3 with a differing field, 0 without a counterpart in r2, 0 extra in r2 (3 matched by their cell under another estimand)
 - design cells equal: study 12/12, tasks 3/4, arms 14/16
 
 Disagreements:
@@ -591,3 +591,6 @@ Disagreements:
 - `tasks[0].task_embodiment`: the runs give 'co_present' and 'remote'
 - `tasks[0].arms[0].sample_expertise`: the runs give 'mixed' and 'expert'
 - `tasks[0].arms[1].sample_expertise`: the runs give 'mixed' and 'expert'
+- `tasks[0].results[42]`: estimate est_t6_task_main: run r2 gives role=robustness
+- `tasks[0].results[43]`: estimate est_t6_contextual_main: run r2 gives role=robustness
+- `tasks[0].results[44]`: estimate est_t6_cwb_main: run r2 gives role=robustness

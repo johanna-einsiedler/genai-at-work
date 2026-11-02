@@ -848,7 +848,7 @@ Event study graphs for subgroups based on disease risk.
 
 - tasks: 2 of 2 aligned (2 in r2); arms 4 of 4; outcomes 2 of 2
 - estimands: 22 in both runs, 0 only here, 7 only in r2
-- estimates: 9 stable, 11 with a differing field, 2 without a counterpart in r2, 3 extra in r2
+- estimates: 11 stable, 11 with a differing field, 0 without a counterpart in r2, 1 extra in r2 (2 matched by their cell under another estimand)
 - design cells equal: study 6/12, tasks 8/8, arms 28/32
 
 Disagreements:

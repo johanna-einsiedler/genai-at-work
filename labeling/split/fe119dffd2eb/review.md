@@ -418,7 +418,7 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 8 of 8
 - estimands: 14 in both runs, 3 only here, 16 only in r2
-- estimates: 3 stable, 12 with a differing field, 18 without a counterpart in r2, 1 extra in r2
+- estimates: 3 stable, 15 with a differing field, 15 without a counterpart in r2, 1 extra in r2 (3 matched by their cell under another estimand)
 - design cells equal: study 11/12, tasks 4/4, arms 16/16
 
 Disagreements:
@@ -432,6 +432,9 @@ Disagreements:
 - `tasks[0].results[11]`: estimate E6_1: run r2 gives n_obs=185
 - `tasks[0].results[13]`: estimate E7_1: run r2 gives n_obs=201
 - `tasks[0].results[18]`: estimate E9_1: run r2 gives effect_value=1.34
+- `tasks[0].results[26]`: estimate E13_2: run r2 gives role=main
+- `tasks[0].results[27]`: estimate E13_3: run r2 gives role=main
+- `tasks[0].results[28]`: estimate E13_4: run r2 gives role=main
 - `tasks[0].results[31]`: estimate E14_1: run r2 gives n_obs=241, role=supporting
 - `tasks[0].results[32]`: estimate E14_2: run r2 gives role=main
 - `tasks[0].results[38]`: estimate E16_5: run r2 gives role=main

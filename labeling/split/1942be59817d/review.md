@@ -1575,7 +1575,7 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 
 - tasks: 1 of 1 aligned (2 in r2); arms 5 of 5; outcomes 8 of 11
 - estimands: 34 in both runs, 19 only here, 16 only in r2
-- estimates: 48 stable, 9 with a differing field, 10 without a counterpart in r2, 0 extra in r2 (16 matched by their cell under another estimand)
+- estimates: 51 stable, 9 with a differing field, 7 without a counterpart in r2, 0 extra in r2 (19 matched by their cell under another estimand)
 - design cells equal: study 12/12, tasks 3/4, arms 25/32
 
 Disagreements:

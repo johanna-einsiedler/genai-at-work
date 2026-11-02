@@ -2131,18 +2131,34 @@ Numbers found on the page: 6/6.
 
 - tasks: 6 of 6 aligned (6 in r2); arms 3 of 3; outcomes 30 of 31
 - estimands: 53 in both runs, 33 only here, 2 only in r2
-- estimates: 30 stable, 2 with a differing field, 65 without a counterpart in r2, 24 extra in r2
+- estimates: 38 stable, 18 with a differing field, 41 without a counterpart in r2, 2 extra in r2 (12 matched by their cell under another estimand)
 - design cells equal: study 10/12, tasks 20/24, arms 118/120
 
 Disagreements:
 
 - `study.scale`: the runs give 'micro' and 'meso'
 - `study.sample_size`: the runs give 531 and 487
-- `tasks[0].results[10]`: estimate est_Score_Coding_FS_rob4: run r2 gives n_obs=None, ci_low=0.471, ci_high=0.556
+- `tasks[0].results[7]`: estimate est_Score_Coding_FS_rob1: run r2 gives effect_value=0.491, se=0.038, ci_low=0.471, ci_high=0.556
 - `tasks[0].results[20]`: estimate est_Score_Coding_Basic_main: run r2 gives mean_ref=-0.63, role=supporting
+- `tasks[0].results[24]`: estimate est_Score_Coding_Competent_main: run r2 gives mean_ref=-0.63
+- `tasks[1].results[24]`: estimate est_Score_Stats_Competent_main: run r2 gives mean_ref=-0.32
 - `tasks[2].task_label`: the runs give 'data_analysis' and 'forecasting'
+- `tasks[2].results[24]`: estimate est_Score_Pred_Competent_main: run r2 gives mean_ref=-0.43
+- `tasks[2].results[26]`: estimate est_Score_Pred_Competent_rob1: run r2 gives role=main
 - `tasks[3].arms[1].ai_role`: the runs give 'none' and 'open_ended_assistance'
+- `tasks[3].results[1]`: estimate est_Know1_FS_main: run r2 gives mean_ref=0.73, n_obs=418, effect_value=0.049, se=0.027
+- `tasks[3].results[3]`: estimate est_Know1_Pred_main: run r2 gives n_obs=418, effect_value=0.09, se=0.055
+- `tasks[3].results[5]`: estimate est_Know2_FS_main: run r2 gives mean_ref=0.91, n_obs=399, effect_value=0.025, se=0.027
+- `tasks[3].results[9]`: estimate est_Know3_FS_main: run r2 gives mean_ref=0.8, n_obs=253, effect_value=-0.004, se=0.052
+- `tasks[3].results[13]`: estimate est_Know4_FS_main: run r2 gives mean_ref=0.78, n_obs=408, effect_value=-0.075, se=0.04
 - `tasks[4].task_label`: the runs give 'evaluation_selection' and 'forecasting'
 - `tasks[4].soc_major_group`: the runs give '15' and 'not_applicable'
 - `tasks[4].arms[1].ai_role`: the runs give 'none' and 'open_ended_assistance'
+- `tasks[4].results[1]`: estimate est_Fore1_FS_main: run r2 gives mean_ref=67.14, n_obs=431, effect_value=9.653, se=2.48
+- `tasks[4].results[3]`: estimate est_Fore2_FS_main: run r2 gives mean_ref=77.93, n_obs=465, effect_value=0.287, se=2.348
+- `tasks[4].results[5]`: estimate est_Fore3_FS_main: run r2 gives mean_ref=75.82, n_obs=454, effect_value=1.424, se=2.001
+- `tasks[4].results[7]`: estimate est_Fore4_FS_main: run r2 gives mean_ref=64.93, n_obs=451, effect_value=5.37, se=2.576
+- `tasks[4].results[9]`: estimate est_Fore5_FS_main: run r2 gives mean_ref=69.08, n_obs=464, effect_value=6.293, se=2.286
+- `tasks[4].results[11]`: estimate est_Fore6_FS_main: run r2 gives mean_ref=74.75, n_obs=473, effect_value=5.574, se=2.427
+- `tasks[4].results[13]`: estimate est_Fore7_FS_main: run r2 gives mean_ref=73.66, n_obs=475, effect_value=6.07, se=2.352
 - `tasks[5].task_label`: the runs give 'data_analysis' and 'other'

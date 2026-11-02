@@ -12,11 +12,11 @@
   "estimands_only_primary": 48,
   "estimands_only_run": 55,
   "estimates_primary": 119,
-  "estimates_stable": 21,
-  "estimates_differ": 10,
-  "estimates_missing": 88,
-  "estimates_extra_in_run": 2,
-  "estimates_other_estimand": 18,
+  "estimates_stable": 26,
+  "estimates_differ": 8,
+  "estimates_missing": 85,
+  "estimates_extra_in_run": 6,
+  "estimates_other_estimand": 25,
   "design_agreement": {
    "study": [
     10,
@@ -31,7 +31,7 @@
     80
    ]
   },
-  "share_unstable_estimates": 0.8235294117647058
+  "share_unstable_estimates": 0.7815126050420168
  },
  "alignment": {
   "tid_map": {
@@ -78,20 +78,20 @@
    "out_average_offer_rate": "out_exp"
   },
   "estimands": {
+   "est_nps": "est_nps",
+   "est_exp_interaction": "est_average_offer_rate",
    "est_sent": "est_negative_sentiment",
-   "est_surv_int": "est_stressful",
    "est_ret2_cond": "est_retention_60d_all",
    "est_ret3_cond": "est_retention_60d_cond",
-   "est_offer_unc": "est_job_offer_all",
+   "est_surv_rec": "est_recruiter_quality_index",
+   "est_surv_pos": "est_survey_positive_sentiment",
+   "est_start_cond": "est_job_started_cond",
+   "est_start_unc": "est_job_started_all",
    "est_score_walkin": "est_interview_score_walkin",
    "est_score_full": "est_interview_score_full",
    "est_accept": "est_retention_120d_cond",
-   "est_exp_interaction": "est_average_offer_rate",
-   "est_surv_rec": "est_recruiter_quality_index",
-   "est_start_cond": "est_job_started_cond",
-   "est_start_unc": "est_job_started_all",
-   "est_nps": "est_nps",
-   "est_surv_pos": "est_survey_positive_sentiment"
+   "est_surv_int": "est_stressful",
+   "est_offer_unc": "est_job_offer_all"
   },
   "estimands_only_primary": [
    "est_ret1_unc",
@@ -229,16 +229,10 @@
    "diff": {}
   },
   "est_start_unc_text": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": 766,
-    "mean_ref": 5.65,
-    "n_treat": 2691,
-    "mean_treat": 6.71,
-    "effect_value": null
-   },
-   "run_estimate": "est_job_started_all_1",
-   "other_estimand": false
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_90d_all_1",
+   "other_estimand": true
   },
   "est_start_unc_tab4": {
    "status": "numbers_differ",
@@ -259,8 +253,13 @@
    "diff": {}
   },
   "est_ret1_unc_text": {
-   "status": "missing_in_run",
-   "diff": {}
+   "status": "numbers_differ",
+   "diff": {
+    "n_ref": 675,
+    "n_treat": 2363
+   },
+   "run_estimate": "est_retention_30d_all_1",
+   "other_estimand": true
   },
   "est_ret1_unc_tab7": {
    "status": "missing_in_run",
@@ -344,8 +343,13 @@
    "diff": {}
   },
   "est_ret1_cond_text": {
-   "status": "missing_in_run",
-   "diff": {}
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": 60.6,
+    "mean_treat": 64.32
+   },
+   "run_estimate": "est_retention_30d_cond_1",
+   "other_estimand": true
   },
   "est_ret1_cond_tab7": {
    "status": "missing_in_run",
@@ -360,15 +364,8 @@
    "diff": {}
   },
   "est_ret2_cond_text": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "mean_treat": null,
-    "effect_value": 19,
-    "p_value": null
-   },
-   "run_estimate": "est_retention_60d_all_1",
-   "other_estimand": false
+   "status": "missing_in_run",
+   "diff": {}
   },
   "est_ret2_cond_tab1": {
    "status": "missing_in_run",
@@ -383,14 +380,8 @@
    "diff": {}
   },
   "est_ret3_cond_text": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 56.34,
-    "mean_treat": 59.93,
-    "p_value": 0.034
-   },
-   "run_estimate": "est_retention_60d_cond_1",
-   "other_estimand": false
+   "status": "missing_in_run",
+   "diff": {}
   },
   "est_ret3_cond_tab4": {
    "status": "missing_in_run",
@@ -421,14 +412,8 @@
    "diff": {}
   },
   "est_accept_text": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 53.26,
-    "mean_treat": 56.6,
-    "p_value": 0.05
-   },
-   "run_estimate": "est_retention_120d_cond_1",
-   "other_estimand": false
+   "status": "missing_in_run",
+   "diff": {}
   },
   "est_accept_choice_text": {
    "status": "missing_in_run",
@@ -742,32 +727,40 @@
    "diff": {}
   },
   "est_lang_ai_ass_tab2": {
-   "status": "missing_in_run",
-   "diff": {}
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_lang_score_ai_choice_vs_assigned_1",
+   "other_estimand": true
   },
   "est_lang_ai_ass_tab1": {
    "status": "missing_in_run",
    "diff": {}
   },
   "est_anal_ai_ass_tab4": {
-   "status": "missing_in_run",
-   "diff": {}
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_analytical_score_ai_choice_vs_assigned_1",
+   "other_estimand": true
   },
   "est_anal_ai_ass_tab3": {
    "status": "missing_in_run",
    "diff": {}
   },
   "est_lang_hum_ass_tab2": {
-   "status": "missing_in_run",
-   "diff": {}
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_lang_score_human_choice_vs_assigned_1",
+   "other_estimand": true
   },
   "est_lang_hum_ass_tab1": {
    "status": "missing_in_run",
    "diff": {}
   },
   "est_anal_hum_ass_tab4": {
-   "status": "missing_in_run",
-   "diff": {}
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_analytical_score_human_choice_vs_assigned_1",
+   "other_estimand": true
   },
   "est_anal_hum_ass_tab3": {
    "status": "missing_in_run",

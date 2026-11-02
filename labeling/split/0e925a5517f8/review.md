@@ -699,19 +699,25 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 
 - tasks: 1 of 1 aligned (1 in r2); arms 3 of 5; outcomes 11 of 11
 - estimands: 22 in both runs, 1 only here, 3 only in r2
-- estimates: 14 stable, 9 with a differing field, 22 without a counterpart in r2, 7 extra in r2 (1 matched by their cell under another estimand)
+- estimates: 8 stable, 15 with a differing field, 22 without a counterpart in r2, 7 extra in r2 (10 matched by their cell under another estimand)
 - design cells equal: study 12/12, tasks 4/4, arms 22/24
 
 Disagreements:
 
 - `tasks[0].arms[1].ai_model`: the runs give 'AI coding agents' and 'AI coding agents such as GitHub Copilot, Cursor, and Claude Code'
 - `tasks[0].arms[1].ai_role`: the runs give 'other' and 'open_ended_assistance'
+- `tasks[0].results[8]`: estimate est_3_supp: run r2 gives p_value=0.877, role=main
+- `tasks[0].results[14]`: estimate est_5_supp: run r2 gives p_value=0.836, role=main
 - `tasks[0].results[19]`: estimate est_7_main: run r2 gives p_value=None
-- `tasks[0].results[22]`: estimate est_8_main: run r2 gives p_value=None
+- `tasks[0].results[20]`: estimate est_7_supp: run r2 gives role=main
 - `tasks[0].results[25]`: estimate est_9_main: run r2 gives mean_ref=None, mean_treat=None
-- `tasks[0].results[30]`: estimate est_11_main: run r2 gives p_value=None
-- `tasks[0].results[36]`: estimate est_13_main: run r2 gives p_value=None
+- `tasks[0].results[28]`: estimate est_10_supp: run r2 gives role=main
+- `tasks[0].results[34]`: estimate est_12_supp: run r2 gives role=main
+- `tasks[0].results[40]`: estimate est_14_supp: run r2 gives p_value=0.006, role=main
 - `tasks[0].results[45]`: estimate est_16_main: run r2 gives p_value=None
+- `tasks[0].results[46]`: estimate est_16_supp: run r2 gives p_value=0.649, role=main
 - `tasks[0].results[51]`: estimate est_18_main: run r2 gives p_value=None
 - `tasks[0].results[57]`: estimate est_20_main: run r2 gives mean_ref=3.5, mean_treat=2.6, p_value=None
+- `tasks[0].results[58]`: estimate est_20_supp: run r2 gives p_value=0.828, role=main
 - `tasks[0].results[63]`: estimate est_22_main: run r2 gives p_value=None
+- `tasks[0].results[64]`: estimate est_22_supp: run r2 gives p_value=0.877, role=main

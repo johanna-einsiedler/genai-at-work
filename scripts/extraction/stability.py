@@ -15,6 +15,7 @@ import difflib
 import json
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -168,9 +169,16 @@ def hz(v):
     return "" if n in FULL or DEFAULT_HORIZON.match(n) else n
 
 
+def exh(v):
+    """An exhibit name as a key: NFKC (ligatures), lower case, no spaces ("T able B8" is a transcription artefact of "Table B8")."""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(v or ""))).lower()
+
+
 def src_key(e):
     s = e.get("source") or {}
-    return (norm(s.get("exhibit")), norm(s.get("panel")), norm(s.get("row")), norm(s.get("column")))
+    if not s.get("exhibit") or exh(s.get("exhibit")) == "text":
+        return ("text", str(s.get("page") or ""), "", "")                                              # a number from the prose: the page is its address
+    return (exh(s.get("exhibit")), norm(s.get("panel")), norm(s.get("row")), norm(s.get("column")))
 
 
 def compare_estimates(P, R, al):
@@ -181,8 +189,16 @@ def compare_estimates(P, R, al):
     out, extras = {}, 0
     rinv = {v: k for k, v in al["estimands"].items()}
     used = set()
-    same_val = lambda c, e: c.get("effect_value") not in (None, "") and str(c.get("effect_value")) == str(e.get("effect_value"))
-    row_key = lambda x: (norm((x.get("source") or {}).get("exhibit")), norm((x.get("source") or {}).get("row")))
+    def same_val(c, e):
+        a, b = c.get("effect_value"), e.get("effect_value")
+        if a in (None, "") or b in (None, ""):
+            return False
+        try:
+            fa, fb = float(str(a).replace(",", "")), float(str(b).replace(",", ""))
+            return abs(fa - fb) <= 1e-9 * max(1.0, abs(fa), abs(fb))
+        except ValueError:
+            return norm(a) == norm(b)
+    row_key = lambda x: (exh((x.get("source") or {}).get("exhibit")), norm((x.get("source") or {}).get("row")))
     def pick(cands, e):
         free = [c for c in cands if id(c) not in used]
         m = next((c for c in free if src_key(c) == src_key(e)), None)
@@ -198,7 +214,14 @@ def compare_estimates(P, R, al):
         m = pick(rest.get(rid_est, []) if rid_est else [], e)
         other = False
         if m is None and src_key(e)[0]:                                                              # the same cell under another estimand of the run (the grid carved differently)
-            free = [c for c in all_run if id(c) not in used and src_key(c) == src_key(e) and (same_val(c, e) or c.get("effect_value") in (None, ""))]
+            if src_key(e)[0] == "text":
+                free = [c for c in all_run if id(c) not in used and src_key(c)[0] == "text" and same_val(c, e)]
+                if len(free) > 1:
+                    free = [c for c in free if src_key(c) == src_key(e)]
+            else:
+                free = [c for c in all_run if id(c) not in used and src_key(c) == src_key(e) and (same_val(c, e) or c.get("effect_value") in (None, ""))]
+                if not free:
+                    free = [c for c in all_run if id(c) not in used and row_key(c) == row_key(e) and same_val(c, e)]  # the same row and number, the column worded differently
             if len(free) == 1:
                 m, other = free[0], True
         if m is None:

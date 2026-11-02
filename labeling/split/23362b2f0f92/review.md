@@ -1232,7 +1232,7 @@ Shows a screenshot of the survey UI with no numbers estimating an effect.
 
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 28 of 28
 - estimands: 43 in both runs, 12 only here, 0 only in r2
-- estimates: 42 stable, 7 with a differing field, 21 without a counterpart in r2, 3 extra in r2
+- estimates: 42 stable, 8 with a differing field, 20 without a counterpart in r2, 2 extra in r2 (2 matched by their cell under another estimand)
 - design cells equal: study 9/12, tasks 4/4, arms 16/16
 
 Disagreements:
@@ -1241,9 +1241,10 @@ Disagreements:
 - `study.focus_topic`: the runs give ('productivity', 'substitute_complement') and ('productivity',)
 - `study.focus_dimension`: the runs give ('demand', 'supply') and ('supply',)
 - `tasks[0].results[8]`: estimate E3_2: run r2 gives effect_value=0.432, se=0.052
-- `tasks[0].results[12]`: estimate E4_2: run r2 gives effect_value=-0.165, se=0.044
 - `tasks[0].results[16]`: estimate E5_2: run r2 gives effect_value=0.027, se=0.044
 - `tasks[0].results[26]`: estimate E9_2: run r2 gives effect_value=0.012, se=0.037
 - `tasks[0].results[28]`: estimate E10_1: run r2 gives role=robustness
 - `tasks[0].results[29]`: estimate E10_2: run r2 gives role=main
 - `tasks[0].results[64]`: estimate E26_2: run r2 gives effect_value=0.12, se=0.031
+- `tasks[0].results[67]`: estimate E27_2: run r2 gives role=main
+- `tasks[0].results[69]`: estimate E28_1: run r2 gives effect_value=0.04, se=0.027, role=robustness

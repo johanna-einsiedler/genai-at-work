@@ -597,7 +597,7 @@ Shows intersectional effects of AI use.
 
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 3 of 3
 - estimands: 24 in both runs, 7 only here, 13 only in r2
-- estimates: 17 stable, 4 with a differing field, 8 without a counterpart in r2, 0 extra in r2
+- estimates: 22 stable, 4 with a differing field, 3 without a counterpart in r2, 0 extra in r2 (5 matched by their cell under another estimand)
 - design cells equal: study 12/12, tasks 4/4, arms 16/16
 
 Disagreements:

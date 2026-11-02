@@ -2037,7 +2037,7 @@ Notes: The figure displays the distribution of test score results of applicants,
 
 - tasks: 4 of 5 aligned (4 in r2); arms 5 of 5; outcomes 28 of 35
 - estimands: 14 in both runs, 48 only here, 55 only in r2
-- estimates: 21 stable, 10 with a differing field, 88 without a counterpart in r2, 2 extra in r2 (18 matched by their cell under another estimand)
+- estimates: 26 stable, 8 with a differing field, 85 without a counterpart in r2, 6 extra in r2 (25 matched by their cell under another estimand)
 - design cells equal: study 10/12, tasks 15/16, arms 57/80
 
 Disagreements:
@@ -2055,12 +2055,10 @@ Disagreements:
 - `tasks[0].arms[3].sample_expertise`: the runs give 'mixed' and 'intermediate'
 - `tasks[0].results[1]`: estimate est_offer_unc_text: run r2 gives n_obs=None
 - `tasks[0].results[2]`: estimate est_offer_unc_tab1: run r2 gives n_obs=52367, effect_value=0.0101, se=0.0026
-- `tasks[0].results[6]`: estimate est_start_unc_text: run r2 gives n_ref=766, mean_ref=5.65, n_treat=2691, mean_treat=6.71, effect_value=None
 - `tasks[0].results[7]`: estimate est_start_unc_tab4: run r2 gives mean_ref=0.0571, n_obs=52367, effect_value=0.0102
+- `tasks[0].results[11]`: estimate est_ret1_unc_text: run r2 gives n_ref=675, n_treat=2363
 - `tasks[0].results[31]`: estimate est_start_cond_text: run r2 gives mean_ref=68.84, mean_treat=73.36
-- `tasks[0].results[41]`: estimate est_ret2_cond_text: run r2 gives mean_ref=None, mean_treat=None, effect_value=19, p_value=None
-- `tasks[0].results[46]`: estimate est_ret3_cond_text: run r2 gives mean_ref=56.34, mean_treat=59.93, p_value=0.034
-- `tasks[0].results[56]`: estimate est_accept_text: run r2 gives mean_ref=53.26, mean_treat=56.6, p_value=0.05
+- `tasks[0].results[36]`: estimate est_ret1_cond_text: run r2 gives mean_ref=60.6, mean_treat=64.32
 - `tasks[1].task_label`: the runs give 'customer_interaction' and 'other'
 - `tasks[1].arms[0].sample_population_type`: the runs give 'professionals_in_domain' and 'general_population'
 - `tasks[1].arms[0].sample_expertise`: the runs give 'novice' and 'intermediate'

@@ -1418,7 +1418,7 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 
 - tasks: 7 of 8 aligned (13 in r2); arms 20 of 20; outcomes 21 of 44
 - estimands: 9 in both runs, 26 only here, 33 only in r2
-- estimates: 4 stable, 2 with a differing field, 9 without a counterpart in r2, 1 extra in r2
+- estimates: 5 stable, 2 with a differing field, 8 without a counterpart in r2, 1 extra in r2 (1 matched by their cell under another estimand)
 - design cells equal: study 11/12, tasks 26/28, arms 48/56
 
 Disagreements:
