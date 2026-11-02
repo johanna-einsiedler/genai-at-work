@@ -334,7 +334,17 @@ def split_items(sp):
     return items
 
 
-def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, split=None, parts=None):
+def frame_units(rid):
+    """The sampled units of a paper in the validation frame: {(task_id, outcome_id, subgroup)} and the tasks they sit in."""
+    f = T.EXTRACTION / "sampling_frame.csv"
+    if not f.exists():
+        return set()
+    import csv
+    with f.open(encoding="utf-8") as fh:
+        return {(r["task_id"], r["outcome_id"], r["subgroup"]) for r in csv.DictReader(fh) if r.get("record_id") == rid and r.get("task_id") and str(r.get("sampled")) == "1"}
+
+
+def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, split=None, parts=None, only_units=None):
     """parts: the split folder (load_split) when `m` is a four-pass record imported ASSISTED — its
     result rows quote several passages (`_quote_parts`), each becomes an evidence row with the
     exhibit as its source, and the tasks' outcomes come along with their quotes.
@@ -393,8 +403,18 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
             ev(it["locate"], it["page"], "paper_metadata.evidence_items", f"item {it['n']} ({it['kind']})")
         es, rec2 = split["estimands"], split["record"]["record"]
         outs = {o["outcome_id"]: o for o in es.get("outcomes") or []}
+        keep = None                                                   # --frame: only the sampled units' estimands and estimates are shown
+        if only_units is not None:
+            unit_of = lambda x: (str(x.get("task_id")), str(x.get("outcome_id")), " ".join(str(x.get("subgroup") or "full sample").split()).lower())
+            keep = {x["estimand_id"] for x in es.get("estimands") or [] if unit_of(x) in only_units}
+            tasks_in = sorted({u[0] for u in only_units})
+            for g in meta["confidence"]:
+                meta["confidence"][g]["notes"] = (f"validation sample: define every unit of task(s) {', '.join(tasks_in)} and label them; "
+                                                  "the model's estimands and estimates listed are those of the sampled units only")
         rows = []
         for e2 in es.get("estimands") or []:
+            if keep is not None and e2["estimand_id"] not in keep:
+                continue
             k = len(rows)
             rows.append({"estimand_id": e2["estimand_id"], "task": e2["task_id"], "arm": e2["arm_id"], "vs_arm": e2["vs_arm_id"],
                          "outcome": (outs.get(e2["outcome_id"]) or {}).get("measure") or e2["outcome_id"], "subgroup": e2.get("subgroup"),
@@ -407,6 +427,8 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
         cols = {c["name"] for c in T.field("model_estimates", "study")["columns"]}
         for t in rec2.get("tasks") or []:
             for r in t.get("results") or []:
+                if keep is not None and r.get("estimand_id") not in keep:
+                    continue
                 row = {"task": t.get("task_id")}
                 for v in T.by_level("result"):
                     if v["field"] in cols:
@@ -557,7 +579,7 @@ def load_split(rid):
             "exhibits": json.loads((d / "exhibits.json").read_text(encoding="utf-8"))}
 
 
-def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_only=False, split=False, assisted=False):
+def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_only=False, split=False, assisted=False, frame=False):
     """out_dir: write somewhere else (a trial set for the interface) without touching imported.csv;
     split: the four-pass records of labeling/split/ instead of the judge's, into import_split/;
     split + assisted: the same records with tasks, arms, outcomes and results prefilled, into
@@ -585,8 +607,11 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
         if not m or m.get("status") != "done":
             continue
         _, pages = load_text(rid)
+        units = frame_units(rid) if frame else None
+        if frame and not units:
+            print(f"   {rid}: no sampled unit in the frame; skipped"); continue
         obj = (import_file(m, pool.get(rid) or {}, pages, load_summary(rid), parts=sp) if split and assisted
-               else import_file(m, pool.get(rid) or {}, pages, load_summary(rid), blind=blind, evidence_only=evidence_only, split=sp))
+               else import_file(m, pool.get(rid) or {}, pages, load_summary(rid), blind=blind, evidence_only=evidence_only, split=sp, only_units=units))
         if PS and spec:
             problems = [x for x in PS.validate_result(obj, spec) if x.get("code") not in ("missing_confidence",)]
             issues_total += len(problems)
@@ -620,6 +645,7 @@ def main() -> int:
     ap.add_argument("--evidence", action="store_true", help="the reader's passages and tables shown and highlighted, no label prefilled")
     ap.add_argument("--split", action="store_true", help="the four-pass records of labeling/split/: structure blind, the model's estimands and estimates in their stages")
     ap.add_argument("--assisted-split", action="store_true", help="the four-pass records with everything prefilled (tasks, arms, outcomes, results and their quotes), into import_pilot/ for the dashboard's release")
+    ap.add_argument("--frame", action="store_true", help="with --split: only the papers with a sampled unit in labeling/sampling_frame.csv, the model's estimands and estimates restricted to those units")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--out", help="write the import files to this folder instead, without recording them (a trial)")
     a = ap.parse_args()
@@ -648,7 +674,7 @@ def main() -> int:
             print("validation runs as part of --import; use --import --force on a scratch copy to re-check")
         if a.do_import:
             split = a.split or a.assisted_split
-            written, skipped, issues = write_imports(ids, a.blind, a.force, a.out, a.evidence, split, a.assisted_split)
+            written, skipped, issues = write_imports(ids, a.blind, a.force, a.out, a.evidence, split, a.assisted_split, frame=a.frame)
             where = Path(a.out) if a.out else IMPORT_PILOT if a.assisted_split else IMPORT_SPLIT if a.split else IMPORT
             print(f"import files: {len(written)} written ({'split, assisted' if a.assisted_split else 'split' if a.split else 'blind' if a.blind else 'evidence only' if a.evidence else 'assisted'}), {len(skipped)} already "
                   f"imported (skipped; --force to rewrite), {issues} validator issues -> {where}/")
