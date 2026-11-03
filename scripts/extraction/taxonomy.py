@@ -283,26 +283,32 @@ VARIABLES = [
     # ---- study: stage a, design
     V("scale", "study", "enum", "Scale", "the scale of the study, by the size of the human population studied",
       sheet="Scale", conf="design", required=True),
-    V("research_design", "study", "enum", "Research design", "the setting and the identification design of the paper's "
-      "main with-versus-without-AI comparison; a paper whose tasks differ in design takes the main comparison's, the "
-      "others noted in task_notes",
+    V("research_design", "study", "enum", "Research design", "the study's overall empirical design, by how AI exposure "
+      "is assigned and how the study is organised, for the paper's main with-versus-without-AI comparison; a paper "
+      "whose tasks differ in design takes the main comparison's, the others noted in task_notes; the estimator goes "
+      "in identification_strategy",
       options=[
-          {"code": "lab_rct", "label": "Lab RCT", "definition": "participants randomized in a laboratory or a controlled session"},
-          {"code": "online_rct", "label": "Online RCT", "definition": "participants recruited and randomized online: a survey platform, a web experiment"},
-          {"code": "field_rct", "label": "Field RCT", "definition": "randomization in a real workplace or market: workers, customers, firms"},
-          {"code": "pre_post_single_group", "label": "Pre/post, one group",
-           "definition": "one group measured before and after getting the AI, no untreated comparison group"},
-          {"code": "staggered_rollout_did", "label": "Staggered rollout / difference-in-differences",
-           "definition": "units get the AI at different times and the comparison is treated versus not-yet-treated"},
-          {"code": "natural_experiment", "label": "Natural experiment",
-           "definition": "access to the AI varies for reasons outside the study's control, and that variation is the comparison"},
-          {"code": "regression_discontinuity", "label": "Regression discontinuity", "definition": "access decided by a threshold on a running variable"},
-          {"code": "instrumental_variable", "label": "Instrumental variable",
-           "definition": "use of the AI instrumented by something that shifts access but not the outcome"},
-          {"code": "observational", "label": "Observational comparison",
-           "definition": "users compared with non-users, or before with after, without assignment or an instrument"},
-          {"code": "descriptive", "label": "Descriptive, no comparison", "definition": "a single arm described, no with-versus-without contrast"}],
-      conf="design", open_=True, required=True),
+          {"code": "lab_rct", "label": "Lab RCT", "definition": "participants randomly assigned to AI conditions in a controlled, in-person setting"},
+          {"code": "online_rct", "label": "Online RCT", "definition": "participants randomly assigned in an online experiment or web-based setting"},
+          {"code": "field_rct", "label": "Field RCT", "definition": "participants randomly assigned in a real workplace or market"},
+          {"code": "natural_experiment", "label": "Natural experiment", "definition": "AI exposure arises from an external event or plausibly exogenous variation outside the researchers' control: a launch, a rollout, a policy"},
+          {"code": "observational", "label": "Observational", "definition": "naturally occurring AI use or exposure analysed without experimental assignment and without an exogenous event; identification_strategy says how the comparison is made"},
+          {"code": "descriptive", "label": "Descriptive", "definition": "describes AI use or outcomes without a treatment or exposure comparison"}],
+      open_=True, conf="design", required=True),
+    V("identification_strategy", "study", "enum", "Identification strategy", "the primary method used to identify or "
+      "estimate the causal effect of AI exposure in the main comparison: the actual estimation method, not a broad "
+      "label such as natural experiment; a specific strategy over generic regression adjustment",
+      options=[
+          {"code": "random_assignment", "label": "Random assignment", "definition": "causal effects identified through randomized treatment assignment"},
+          {"code": "difference_in_differences", "label": "Difference in differences", "definition": "changes in outcomes between treated and comparison groups before and after AI exposure, staggered adoption designs included"},
+          {"code": "regression_discontinuity", "label": "Regression discontinuity", "definition": "effects identified at a treatment-assignment threshold"},
+          {"code": "instrumental_variable", "label": "Instrumental variable", "definition": "an instrument that shifts AI exposure but is assumed not to affect outcomes directly"},
+          {"code": "interrupted_time_series", "label": "Interrupted time series", "definition": "changes in outcome levels or trends after the AI's introduction, from repeated observations over time"},
+          {"code": "matching", "label": "Matching", "definition": "comparable treated and untreated groups constructed on observed characteristics"},
+          {"code": "regression_adjustment", "label": "Regression adjustment", "definition": "statistical controls for observed confounders without a more specific identification strategy"},
+          {"code": "pre_post", "label": "Pre/post", "definition": "outcomes before and after AI adoption without an untreated comparison group"},
+          {"code": "none", "label": "None", "definition": "no causal identification strategy is implemented"}],
+      open_=True, conf="design", required=True),
     V("experimental_design", "study", "enum", "Experimental design", "whether the same people did the work with "
       "and without AI or different people did", options=[{"code": "within_person", "label": "Within person", "definition": "the same people do the task with and without the AI"},
                {"code": "across_person", "label": "Across person", "definition": "different people in the arms"},
@@ -321,14 +327,14 @@ VARIABLES = [
       conf="design"),
     V("period_end_month", "study", "integer", "Data period end, month", "the month (1-12) the data end, when the paper gives "
       "it; null otherwise", ev="none"),
-    V("sample_size", "study", "integer", "Sample size", "number of human subjects in the analytic sample across "
-      "the paper's tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
+    V("sample_size", "study", "integer", "Sample size", "the analysed number of human participants behind the paper's main "
+      "estimate, across its tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
       conf="design", required=True),
     V("preregistered", "study", "enum", "Preregistered", "whether the study was preregistered (a registry, an "
       "analysis plan) as the paper states it", options=YES_NO_NS, conf="design"),
     V("incentivized", "study", "enum", "Performance incentives", "whether participants' pay, grade or "
       "advancement depended on their performance in the task (performance pay, a bonus, a graded assignment), "
-      "not merely on taking part", options=YES_NO_NS, conf="design"),
+      "not merely on taking part; if unclear, default to not_stated", options=YES_NO_NS, conf="design"),
     V("vendor_affiliated", "study", "enum", "Vendor affiliated", "whether an author is affiliated with, or the "
       "study was funded or run by, the provider of the AI tool studied (the firm that makes or sells it); read from "
       "the title page and the funding note by the coder, which the model does not see", options=YES_NO_NS, ev="none",
@@ -465,8 +471,11 @@ VARIABLES = [
     V("ai_role", "arm", "enum", "AI role", "how the AI took part in the work in this arm; none for a no-AI reference arm",
       sheet="AI role", extra=[("none", "none", "the arm did not use AI (a no-AI reference arm)")], conf="arm", open_=True,
       derive_from=["arm_description"]),
-    V("is_agentic", "arm", "boolean", "Agentic tool", "whether the tool worked on its own across files and "
-      "software; null for a no-AI reference arm", sheet="is_agentic", conf="arm"),
+    V("is_agentic", "arm", "boolean", "Agentic tool", "whether the AI autonomously executes a multi-step task or "
+      "workflow rather than merely responding or assisting: true when it independently determines and executes successive "
+      "actions toward a goal (conducting an interview, navigating software, using tools, modifying files, completing a workflow "
+      "with limited human intervention); false when it responds to individual prompts, generates content, recommends or assists "
+      "without executing a sequence of actions on its own; null for a no-AI reference arm", sheet="is_agentic", conf="arm"),
     V("ai_measure", "arm", "enum", "How AI enters", "how AI enters the study for this arm: given or withheld by the "
       "experimenters, an exposure index, adoption by firms or workers, or observed usage; null for a no-AI reference arm",
       sheet="AI measure", extra=[("experimental_access", "experimental access",
@@ -636,12 +645,13 @@ VARIABLES[_first_result:_first_result] = OUTCOME_VARS
 
 STAGES = [
     {"id": "design", "label": "Study design", "level": "study",
-     "fields": ["scale", "research_design", "experimental_design", "unit_of_analysis", "data_source",
+     "fields": ["scale", "research_design", "identification_strategy", "experimental_design", "unit_of_analysis", "data_source",
                 "period_start_year", "period_start_month", "period_end_year", "period_end_month", "sample_size",
                 "preregistered", "incentivized", "vendor_affiliated", "focus_topic", "focus_dimension"],
      "inline": [["period_start_year", "period_start_month"], ["period_end_year", "period_end_month"]],   # one line each
      "help": "Code the paper as a whole from the items on how the study was set up: its scale; the research design, "
-             "the setting and identification design of the main with-versus-without-AI comparison; whether the same people "
+             "how AI exposure is assigned in the main with-versus-without-AI comparison, and the identification strategy, the "
+             "method that estimates its effect; whether the same people "
              "worked with and without the AI or different people did; the unit the estimates are computed on; the "
              "data sources; when the data begin and end, as precisely as stated; the number of human subjects in the "
              "analytic sample; whether the study was preregistered and whether pay or grades depended on performance; "
@@ -860,8 +870,107 @@ def effective(base=None, amendments=None):
             w["help"] = v["help"]
         if v["field"] in dict(SCORE):
             w["help"] = rubric_help(v["field"], base)
-        out.append(w)
+        out.append(_redefine(w))
     return out
+
+
+# 3 Nov 2026: the authors' definitions document after the two-run comparison (labeling/split/design_disagreements.html);
+# help texts and category definitions that replace the sheet's, categories added, applied in effective()
+REDEFINED = {
+    "focus_topic": {"help": "what the findings speak to; the quote is where the paper states its question or reads its findings in "
+                            "these terms. There can be more than one: get all quotes and give every topic at least one (the same quote "
+                            "can speak to two topics); never add other beside a category that fits",
+                    "defs": {"other": "none of the categories fits: give the paper's own term in `proposed`; never beside a category that fits"}},
+    "focus_dimension": {"help": "whether the study focuses on workers (supply) or on employers' demand for labour (demand); both only when "
+                                "both are explicitly studied. Default to supply for worker-focused studies, including most AI productivity and "
+                                "collaboration experiments; never infer demand from productivity gains, economic outcomes or possible employment "
+                                "implications; demand only when employer labour demand is directly examined. Quote the paper's own statement "
+                                "of its question or findings, never a cited work",
+                        "defs": {"supply": "any study about workers: their tasks, skills, behaviour, AI use, productivity, performance, wages or "
+                                           "employment outcomes, including experiments with individuals, professionals or teams doing work tasks",
+                                 "demand": "only studies explicitly examining employers' labour requirements: job postings, vacancies, recruitment, "
+                                           "hiring patterns, skill demand, workforce expansion or reduction"}},
+    "scale": {"help": "the level at which the study examines AI's effects, by the primary unit of analysis and the level at which outcomes "
+                      "and conclusions are analysed, not by sample size or setting: a large sample of individual workers is micro; meso "
+                      "only when organisational outcomes are directly examined; macro only when aggregate labour-market or economic "
+                      "outcomes are studied; with several levels, the primary level of the empirical analysis",
+              "defs": {"micro": "effects on individuals or small teams: worker productivity, behaviour, skills, task performance, also when the "
+                                "participants work within firms or across several organisations",
+                       "meso": "effects on organisations, firms, workplaces or organisational structures: firm-level productivity, staffing, "
+                               "workflows, organisational performance",
+                       "macro": "effects on labour markets, industries, regions or entire economies: aggregate employment, wages, occupational "
+                                "demand, economy-wide productivity"}},
+    "data_source": {"help": "the data actually analysed, all that apply; not how participants were recruited or how data were collected: "
+                            "MTurk, Prolific and similar platforms used only for recruitment are neither online_freelancing_data nor "
+                            "online_platform_data",
+                    "defs": {"experimental_data": "data generated through a researcher-designed experiment or intervention",
+                             "job_postings": "job advertisements or vacancy data",
+                             "worker_household_survey": "survey data from workers, individuals or households, online surveys outside experiments included",
+                             "firm_survey": "survey data from firms or employers",
+                             "public_admin_data": "government or public administrative records, e.g. Statistics Denmark",
+                             "private_admin_data": "internal firm or private administrative records, e.g. ADP payroll, HR or hiring records",
+                             "ai_usage_data": "observed AI usage or interaction data, e.g. the Anthropic Economic Index, Google ATLAS",
+                             "online_cvs": "online professional profiles or employment histories, e.g. Revelio, LinkedIn",
+                             "online_platform_data": "observed activity or records from digital platforms, e.g. GitHub",
+                             "online_freelancing_data": "online freelance labour markets: freelancers, contracts, earnings or platform activity, e.g. Upwork, Fiverr",
+                             "other": "none of the categories fits: the paper's own term in `proposed`"}},
+    "sample_expertise": {"help": "the arm's training and experience in the domain of the task",
+                         "defs": {"expert": "trained and experienced professionals: anyone employed in the occupation the task belongs to, whatever "
+                                            "their seniority, unless the paper itself calls them junior",
+                                  "intermediate": "some training: students in the field, trainees, and staff the paper itself calls junior (junior "
+                                                  "staff from a different occupational background than the task are novice)",
+                                  "novice": "no training or experience in the task domain: the general public, crowdworkers, students outside the "
+                                            "field; a sample described as needing no specific industry or contextual knowledge is novice",
+                                  "mixed": "different levels mixed together, only when the paper itself reports different expertise levels within "
+                                           "the arm",
+                                  "not_applicable": "the task has no domain anyone could be trained in"},
+                         "add": [("not_stated", "not stated", "the paper gives no information on the experience level: it speaks of "
+                                                              "'participants' and no more")]},
+    "sample_population_type": {"help": "the kind of people the outcomes are measured on: the actual population whose outcomes are measured, not "
+                                       "everyone the study mentions. The specific category wins over the generic one; recruitment through an "
+                                       "online platform or panel takes precedence over general_population whatever the age, nationality or "
+                                       "demographic restrictions; never other merely because a sample is heterogeneous or distinctively described",
+                               "defs": {"general_population": "members of the public or of sub-populations: convenience samples, job applicants, "
+                                                              "mixed groups of adults without a shared task-relevant occupation",
+                                        "other": "only when none of the categories fits: the paper's own term in `proposed`"}},
+    "task_label": {"help": "the category the core activity of the task falls in. The label follows the purpose of the output, not its "
+                           "medium ('analyse a complaint and draft a written analysis' is problem_solving_reasoning, writing being only the "
+                           "medium; 'write a blog post' is writing), and the specific category wins over the generic one "
+                           "(persuasion_negotiation, advising_recommending, summarizing_synthesis, forecasting, customer_interaction before "
+                           "writing, data_analysis or problem_solving_reasoning); writing only when the text itself is the product"},
+    "task_embodiment": {"help": "whether the task needs physical presence: remote unless the task requires face-to-face interaction "
+                                "(co_present) or bodily work (physical)"},
+    "ai_role": {"defs": {"open_ended_assistance": "the human has open-ended access and uses it however they like; a general-purpose chatbot or "
+                                                  "agent is open_ended_assistance"}},
+    "ai_measure": {"help": "how AI exposure or use is operationalised in this arm; null for a no-AI reference arm",
+                   "defs": {"exposure": "potential exposure to AI measured through an index, score or proxy based on tasks, occupations or "
+                                        "capabilities, e.g. Eloundou et al.",
+                            "adoption": "actual AI adoption or deployment by workers, firms or organisations, naturally occurring rollouts "
+                                        "included, where adoption is not assigned by the researchers",
+                            "observed_usage": "actual intensity, frequency or patterns of AI use measured through usage logs, interactions or "
+                                              "other behavioural records",
+                            "experimental_access": "the researchers assign, provide or withhold access to AI as part of an experimental "
+                                                   "intervention, whether or not the participants use it"}},
+}
+REDEFINED_SINCE = "2026-11-03"
+
+
+def _redefine(w):
+    r = REDEFINED.get(w["field"])
+    if not r:
+        return w
+    if r.get("help"):
+        w["help"] = r["help"]
+    if w["options"]:
+        for o in w["options"]:
+            if o["code"] in r.get("defs", {}):
+                o["definition"] = r["defs"][o["code"]]
+        w["options"] = [o for o in w["options"] if o["code"] not in r.get("drop", ())]
+        for code, label, definition in r.get("add", ()):
+            if not any(o["code"] == code for o in w["options"]):
+                i = next((k for k, x in enumerate(w["options"]) if x["code"] == "other"), len(w["options"]))
+                w["options"].insert(i, {"code": code, "label": label, "definition": definition, "notes": "", "since": REDEFINED_SINCE})
+    return w
 
 
 _CACHE = {}

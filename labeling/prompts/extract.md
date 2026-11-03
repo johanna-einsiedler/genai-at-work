@@ -1,4 +1,4 @@
-<!-- extraction prompt; hash 808c759652; taxonomy schema 2638ddcb03; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 92024e76fb; taxonomy schema 6c52644521; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -26,9 +26,9 @@ The record is built in six stages, in the order a paper is read. Each stage name
 
 ### a. Study design (study)
 
-Code the paper as a whole from the items on how the study was set up: its scale; the research design, the setting and identification design of the main with-versus-without-AI comparison; whether the same people worked with and without the AI or different people did; the unit the estimates are computed on; the data sources; when the data begin and end, as precisely as stated; the number of human subjects in the analytic sample; whether the study was preregistered and whether pay or grades depended on performance; and, from the title page, whether an author is affiliated with, or the study funded by, the provider of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the others noted in task_notes. Then code what the findings speak to: the focus topics and the perspective they take (demand, supply).
+Code the paper as a whole from the items on how the study was set up: its scale; the research design, how AI exposure is assigned in the main with-versus-without-AI comparison, and the identification strategy, the method that estimates its effect; whether the same people worked with and without the AI or different people did; the unit the estimates are computed on; the data sources; when the data begin and end, as precisely as stated; the number of human subjects in the analytic sample; whether the study was preregistered and whether pay or grades depended on performance; and, from the title page, whether an author is affiliated with, or the study funded by, the provider of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the others noted in task_notes. Then code what the findings speak to: the focus topics and the perspective they take (demand, supply).
 
-Fields: `scale`, `research_design`, `experimental_design`, `unit_of_analysis`, `data_source`, `period_start_year`, `period_start_month`, `period_end_year`, `period_end_month`, `sample_size`, `preregistered`, `incentivized`, `vendor_affiliated`, `focus_topic`, `focus_dimension`
+Fields: `scale`, `research_design`, `identification_strategy`, `experimental_design`, `unit_of_analysis`, `data_source`, `period_start_year`, `period_start_month`, `period_end_year`, `period_end_month`, `sample_size`, `preregistered`, `incentivized`, `vendor_affiliated`, `focus_topic`, `focus_dimension`
 
 ### b. Define the units (task, then arms and outcomes under each)
 
@@ -73,22 +73,30 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
 ### Study (once per paper)
 
 - **`scale`** — Scale (one category; required; with its own quote; confidence group `design`)  
-  the scale of the study, by the size of the human population studied.
-    - `micro`: A study at the scale of individuals (e.g. a lab experiment, n of humans in the hundreds)
-    - `meso`: A study at the scale of organisations (e.g. firms, n of humans studied in the thousands)
-    - `macro`: A study at the scale of countries or regions (e.g. a country or region, n of humans studied in the millions)
+  the level at which the study examines AI's effects, by the primary unit of analysis and the level at which outcomes and conclusions are analysed, not by sample size or setting: a large sample of individual workers is micro; meso only when organisational outcomes are directly examined; macro only when aggregate labour-market or economic outcomes are studied; with several levels, the primary level of the empirical analysis.
+    - `micro`: effects on individuals or small teams: worker productivity, behaviour, skills, task performance, also when the participants work within firms or across several organisations
+    - `meso`: effects on organisations, firms, workplaces or organisational structures: firm-level productivity, staffing, workflows, organisational performance
+    - `macro`: effects on labour markets, industries, regions or entire economies: aggregate employment, wages, occupational demand, economy-wide productivity
 - **`research_design`** — Research design (one category; required; with its own quote; open: `other` + the paper's term allowed; confidence group `design`)  
-  the setting and the identification design of the paper's main with-versus-without-AI comparison; a paper whose tasks differ in design takes the main comparison's, the others noted in task_notes.
-    - `lab_rct`: participants randomized in a laboratory or a controlled session
-    - `online_rct`: participants recruited and randomized online: a survey platform, a web experiment
-    - `field_rct`: randomization in a real workplace or market: workers, customers, firms
-    - `pre_post_single_group` (Pre/post, one group): one group measured before and after getting the AI, no untreated comparison group
-    - `staggered_rollout_did` (Staggered rollout / difference-in-differences): units get the AI at different times and the comparison is treated versus not-yet-treated
-    - `natural_experiment`: access to the AI varies for reasons outside the study's control, and that variation is the comparison
-    - `regression_discontinuity`: access decided by a threshold on a running variable
-    - `instrumental_variable`: use of the AI instrumented by something that shifts access but not the outcome
-    - `observational` (Observational comparison): users compared with non-users, or before with after, without assignment or an instrument
-    - `descriptive` (Descriptive, no comparison): a single arm described, no with-versus-without contrast
+  the study's overall empirical design, by how AI exposure is assigned and how the study is organised, for the paper's main with-versus-without-AI comparison; a paper whose tasks differ in design takes the main comparison's, the others noted in task_notes; the estimator goes in identification_strategy.
+    - `lab_rct`: participants randomly assigned to AI conditions in a controlled, in-person setting
+    - `online_rct`: participants randomly assigned in an online experiment or web-based setting
+    - `field_rct`: participants randomly assigned in a real workplace or market
+    - `natural_experiment`: AI exposure arises from an external event or plausibly exogenous variation outside the researchers' control: a launch, a rollout, a policy
+    - `observational`: naturally occurring AI use or exposure analysed without experimental assignment and without an exogenous event; identification_strategy says how the comparison is made
+    - `descriptive`: describes AI use or outcomes without a treatment or exposure comparison
+    - `other`: none of the categories fits: give the paper's own term in `proposed`
+- **`identification_strategy`** — Identification strategy (one category; required; with its own quote; open: `other` + the paper's term allowed; confidence group `design`)  
+  the primary method used to identify or estimate the causal effect of AI exposure in the main comparison: the actual estimation method, not a broad label such as natural experiment; a specific strategy over generic regression adjustment.
+    - `random_assignment`: causal effects identified through randomized treatment assignment
+    - `difference_in_differences`: changes in outcomes between treated and comparison groups before and after AI exposure, staggered adoption designs included
+    - `regression_discontinuity`: effects identified at a treatment-assignment threshold
+    - `instrumental_variable`: an instrument that shifts AI exposure but is assumed not to affect outcomes directly
+    - `interrupted_time_series`: changes in outcome levels or trends after the AI's introduction, from repeated observations over time
+    - `matching`: comparable treated and untreated groups constructed on observed characteristics
+    - `regression_adjustment`: statistical controls for observed confounders without a more specific identification strategy
+    - `pre_post` (Pre/post): outcomes before and after AI adoption without an untreated comparison group
+    - `none`: no causal identification strategy is implemented
     - `other`: none of the categories fits: give the paper's own term in `proposed`
 - **`experimental_design`** — Experimental design (one category; with its own quote; confidence group `design`)  
   whether the same people did the work with and without AI or different people did.
@@ -104,18 +112,18 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `region_or_country`
     - `other`: none of the categories fits: give the paper's own term in `proposed`
 - **`data_source`** — Data source (several categories; with its own quote; open: `other` + the paper's term allowed; confidence group `design`)  
-  all that apply.
-    - `experimental_data`
-    - `job_postings`
-    - `worker_household_survey` (worker - household survey)
-    - `firm_survey`
-    - `public_admin_data`: e.g. Statistics Denmark
-    - `private_admin_data`: e.g. ADP payroll data
-    - `ai_usage_data`: e.g. Anthropic economic index, Google ATLAS
-    - `online_cvs`: e.g. Revelio, LinkedIn
-    - `online_platform_data`: e.g. Github
-    - `online_freelancing_data`: e.g. Upwork, Fiverrr, MTurk
-    - `other`: Any other data source
+  the data actually analysed, all that apply; not how participants were recruited or how data were collected: MTurk, Prolific and similar platforms used only for recruitment are neither online_freelancing_data nor online_platform_data.
+    - `experimental_data`: data generated through a researcher-designed experiment or intervention
+    - `job_postings`: job advertisements or vacancy data
+    - `worker_household_survey` (worker - household survey): survey data from workers, individuals or households, online surveys outside experiments included
+    - `firm_survey`: survey data from firms or employers
+    - `public_admin_data`: government or public administrative records, e.g. Statistics Denmark
+    - `private_admin_data`: internal firm or private administrative records, e.g. ADP payroll, HR or hiring records
+    - `ai_usage_data`: observed AI usage or interaction data, e.g. the Anthropic Economic Index, Google ATLAS
+    - `online_cvs`: online professional profiles or employment histories, e.g. Revelio, LinkedIn
+    - `online_platform_data`: observed activity or records from digital platforms, e.g. GitHub
+    - `online_freelancing_data`: online freelance labour markets: freelancers, contracts, earnings or platform activity, e.g. Upwork, Fiverr
+    - `other`: none of the categories fits: the paper's own term in `proposed`
 - **`period_start_year`** — Data period start, year (integer; with its own quote; confidence group `design`)  
   the year the data begin, as the paper states it.
 - **`period_start_month`** — Data period start, month (integer)  
@@ -125,14 +133,14 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
 - **`period_end_month`** — Data period end, month (integer)  
   the month (1-12) the data end, when the paper gives it; null otherwise.
 - **`sample_size`** — Sample size (integer; required; with its own quote; confidence group `design`)  
-  number of human subjects in the analytic sample across the paper's tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated.
+  the analysed number of human participants behind the paper's main estimate, across its tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated.
 - **`preregistered`** — Preregistered (one category; with its own quote; confidence group `design`)  
   whether the study was preregistered (a registry, an analysis plan) as the paper states it.
     - `yes`
     - `no`
     - `not_stated`: the paper does not say
 - **`incentivized`** — Performance incentives (one category; with its own quote; confidence group `design`)  
-  whether participants' pay, grade or advancement depended on their performance in the task (performance pay, a bonus, a graded assignment), not merely on taking part.
+  whether participants' pay, grade or advancement depended on their performance in the task (performance pay, a bonus, a graded assignment), not merely on taking part; if unclear, default to not_stated.
     - `yes`
     - `no`
     - `not_stated`: the paper does not say
@@ -142,16 +150,16 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `no`
     - `not_stated`: the paper does not say
 - **`focus_topic`** — Focus topic (several categories; with its own quote; open: `other` + the paper's term allowed)  
-  what the findings speak to; the quote is where the paper states its question or reads its findings in these terms.
+  what the findings speak to; the quote is where the paper states its question or reads its findings in these terms. There can be more than one: get all quotes and give every topic at least one (the same quote can speak to two topics); never add other beside a category that fits.
     - `inequality`: Findings are about inequality effects of AI.
     - `productivity`: Findings are about productivity effects of AI.
     - `substitute_complement`: Findings relate to the substitutions of humans by AI and/or to AI and humans complementing each other.
     - `entry_level`: Findings speak to the debate on AI affecting entry-level jobs.
-    - `other`: none of the categories fits: give the paper's own term in `proposed`
+    - `other`: none of the categories fits: give the paper's own term in `proposed`; never beside a category that fits
 - **`focus_dimension`** — Focus dimension (several categories; with its own quote)  
-  whose perspective the findings take: workers' supply of labour or firms' demand for it; quoted as focus_topic.
-    - `demand`: employer perspective
-    - `supply`: worker perspective
+  whether the study focuses on workers (supply) or on employers' demand for labour (demand); both only when both are explicitly studied. Default to supply for worker-focused studies, including most AI productivity and collaboration experiments; never infer demand from productivity gains, economic outcomes or possible employment implications; demand only when employer labour demand is directly examined. Quote the paper's own statement of its question or findings, never a cited work.
+    - `demand`: only studies explicitly examining employers' labour requirements: job postings, vacancies, recruitment, hiring patterns, skill demand, workforce expansion or reduction
+    - `supply`: any study about workers: their tasks, skills, behaviour, AI use, productivity, performance, wages or employment outcomes, including experiments with individuals, professionals or teams doing work tasks
 - **`peer_reviewed`** — Peer reviewed (one category; filled in code, not by the model)  
   filled in code from the record's venue and the predatory-journal list, not by the model.
     - `yes`
@@ -182,7 +190,7 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
 - **`task_name`** — Task name (text, one line; required; covered by the row's quote; confidence group `task`)  
   a short unique name for the task made from the paper's description: 'classification of chest X-rays', 'mid-level professional writing', 'customer support chats'.
 - **`task_label`** — Task label (one category; with its own quote; open: `other` + the paper's term allowed; confidence group `task`)  
-  the category the core activity of the task falls in.
+  the category the core activity of the task falls in. The label follows the purpose of the output, not its medium ('analyse a complaint and draft a written analysis' is problem_solving_reasoning, writing being only the medium; 'write a blog post' is writing), and the specific category wins over the generic one (persuasion_negotiation, advising_recommending, summarizing_synthesis, forecasting, customer_interaction before writing, data_analysis or problem_solving_reasoning); writing only when the text itself is the product.
     - `writing`: Producing new prose text from scratch. E.g., drafting a cover letter, press release or essay.
     - `editing_feedback` (Editing & Feedback): Improving existing text or work, or giving written feedback on it. E.g., revising a draft for clarity, giving peer feedback on an essay.
     - `summarizing_synthesis` (Summarizing & synthesis): Condensing or integrating given source material into a shorter account that stays faithful to the sources. E.g., summarizing a report, synthesizing findings from several papers.
@@ -234,7 +242,7 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
       Is there a verifiable right answer?
     - `open_ended` (open-ended): quality-rated
 - **`task_embodiment`** — Embodiment (one category; with its own quote; confidence group `task`)  
-  whether the task needs physical presence.
+  whether the task needs physical presence: remote unless the task requires face-to-face interaction (co_present) or bodily work (physical).
     - `remote` (remote - disembodied): task can be done with no need for physical presence, e.g. remotely via a computer (or phone)
     - `co_present` (Co-present): The task requires physical presence, mainly because it involves face-to-face interaction with people, but not manual work. E.g., teaching a class, conducting a patient consultation, in-store sales.
     - `physical`: The task requires bodily work or the handling of physical objects, materials or equipment.
@@ -289,21 +297,22 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
 - **`sample_population`** — Sample population (text, one line; required; with its own quote; confidence group `arm`)  
   who the people in this arm are, in the paper's own words: 'BCG consultants', 'third-year law students', 'customer support agents of a Fortune 500 firm'.
 - **`sample_population_type`** — Population type (one category; with its own quote; open: `other` + the paper's term allowed; confidence group `arm`)  
-  the kind of people the outcomes are measured on.
+  the kind of people the outcomes are measured on: the actual population whose outcomes are measured, not everyone the study mentions. The specific category wins over the generic one; recruitment through an online platform or panel takes precedence over general_population whatever the age, nationality or demographic restrictions; never other merely because a sample is heterogeneous or distinctively described.
     - `students`: university or school students
     - `crowdworkers_online_panel` (crowdworkers/online panel): Prolific, MTurk, similar platforms
-    - `general_population`: Representative or convenience samples of the public or sub-population
+    - `general_population`: members of the public or of sub-populations: convenience samples, job applicants, mixed groups of adults without a shared task-relevant occupation
     - `professionals_in_domain` (Professionals, in-domain): People working in the occupation the task comes from such as consultants on consulting tasks, radiologists on X-ray
     - `professionals_out_of_domain` (Professionals, out-of-domain): Professionals doing a task outside their field
     - `recipients` (recipients of the work): the people the work is for, when the outcomes are measured on them: patients counselled, customers served, students taught (a reversed design, see the rules)
-    - `other`
+    - `other`: only when none of the categories fits: the paper's own term in `proposed`
 - **`sample_expertise`** — Expertise (one category; with its own quote; confidence group `arm`)  
-  the arm's training and experience in the task domain.
-    - `novice`: No training or experience in the task domain.
-    - `intermediate`: Some training, such as students in the field or junior staff.
-    - `expert`: Trained and experienced professionals.
-    - `mixed`: Different levels mixed together.
-    - `not_applicable`
+  the arm's training and experience in the domain of the task.
+    - `novice`: no training or experience in the task domain: the general public, crowdworkers, students outside the field; a sample described as needing no specific industry or contextual knowledge is novice
+    - `intermediate`: some training: students in the field, trainees, and staff the paper itself calls junior (junior staff from a different occupational background than the task are novice)
+    - `expert`: trained and experienced professionals: anyone employed in the occupation the task belongs to, whatever their seniority, unless the paper itself calls them junior
+    - `mixed`: different levels mixed together, only when the paper itself reports different expertise levels within the arm
+    - `not_applicable`: the task has no domain anyone could be trained in
+    - `not_stated`: the paper gives no information on the experience level: it speaks of 'participants' and no more [added in batch 2026-11-03]
 - **`sample_representativeness`** — Representativeness (one category; with its own quote; confidence group `arm`)  
   how the arm's sample relates to a population.
     - `population_wide` (Population-wide): e.g. register data in Denmark
@@ -321,7 +330,7 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
   the exact system this arm used, with version and access route ('GPT-4 via ChatGPT Plus', 'GitHub Copilot', 'Claude Sonnet 4'); null for a no-AI reference arm or if not stated.
 - **`ai_role`** — AI role (one category; with its own quote; open: `other` + the paper's term allowed; confidence group `arm`)  
   how the AI took part in the work in this arm; none for a no-AI reference arm.
-    - `open_ended_assistance` (Open-ended assistance): The human has open-ended access and uses it however they like
+    - `open_ended_assistance` (Open-ended assistance): the human has open-ended access and uses it however they like; a general-purpose chatbot or agent is open_ended_assistance
       How was AI used to solve the task?
     - `ai_review`: The human produces the work and AI provides feedback.
     - `ai_advice`: AI gives a recommendation like a prediction or a label but human makes decision. E.g. radiology image classification or algorithmic hiring
@@ -330,13 +339,13 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `none`: the arm did not use AI (a no-AI reference arm)
     - `other`
 - **`is_agentic`** — Agentic tool (true / false; with its own quote; confidence group `arm`)  
-  whether the tool worked on its own across files and software; null for a no-AI reference arm.
+  whether the AI autonomously executes a multi-step task or workflow rather than merely responding or assisting: true when it independently determines and executes successive actions toward a goal (conducting an interview, navigating software, using tools, modifying files, completing a workflow with limited human intervention); false when it responds to individual prompts, generates content, recommends or assists without executing a sequence of actions on its own; null for a no-AI reference arm.
 - **`ai_measure`** — How AI enters (one category; with its own quote; confidence group `arm`)  
-  how AI enters the study for this arm: given or withheld by the experimenters, an exposure index, adoption by firms or workers, or observed usage; null for a no-AI reference arm.
-    - `exposure`: exposure index like Eloundu et al.
-    - `adoption`
-    - `observed_usage`: e.g. though usage data logs
-    - `experimental_access`: the study assigns or provides the AI tool (experiments)
+  how AI exposure or use is operationalised in this arm; null for a no-AI reference arm.
+    - `exposure`: potential exposure to AI measured through an index, score or proxy based on tasks, occupations or capabilities, e.g. Eloundou et al.
+    - `adoption`: actual AI adoption or deployment by workers, firms or organisations, naturally occurring rollouts included, where adoption is not assigned by the researchers
+    - `observed_usage`: actual intensity, frequency or patterns of AI use measured through usage logs, interactions or other behavioural records
+    - `experimental_access`: the researchers assign, provide or withhold access to AI as part of an experimental intervention, whether or not the participants use it
 
 ### Outcome (one per measure the task is scored on)
 

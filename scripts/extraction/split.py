@@ -839,9 +839,13 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
     out = primary / "runs" / run_tag if run_tag else primary
 
     def load_primary(name):
-        f = primary / f"{name}.json"
-        if run_tag and f.exists():
-            return json.loads(f.read_text(encoding="utf-8"))
+        """A pass not rerun: the run's own earlier output when it has one (so `--rerun d` keeps the run's own
+        exhibits, estimands and estimates), else the primary run's."""
+        if not run_tag:
+            return None
+        for f in (out / f"{name}.json", primary / f"{name}.json"):
+            if f.exists():
+                return json.loads(f.read_text(encoding="utf-8"))
         return None
     keys = {}
     t0 = time.time()
@@ -925,7 +929,7 @@ def main() -> int:
     ap.add_argument("--rid", required=True, action="append", help="a pool record id (repeatable)")
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--run", help="a tag for an independent second run (same prompt, a fresh answer), written to labeling/split/<rid>/runs/<tag>/")
-    ap.add_argument("--rerun", default="b,a,c,d", help="with --run: the passes to call again (comma list of b,a,c,d); the others load from the primary run")
+    ap.add_argument("--rerun", default="b,a,c,d", help="with --run: the passes to call again (comma list of b,a,c,d); the others load from the run's own earlier output, else from the primary run")
     ap.add_argument("--yes", action="store_true")
     a = ap.parse_args()
     rerun = tuple(x.strip() for x in a.rerun.split(",") if x.strip() in ("b", "a", "c", "d"))
