@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""A blind labelling set for the sample-size rule: a stratified random draw of scored papers, and one page that
+shows, per paper, every sentence of the text that carries an integer (cue-bearing sentences first: participants,
+N =, recruited, analysed …), nothing of the model's number, reasoning or verdict. The coder writes the analysed
+number of people, the unit, the study, whether the snippets sufficed; the labels export as JSON/CSV and are
+scored against the judge and the unit pass afterwards.
+
+    python3 -m scripts.screening.n_sample --draw [--seed 20261103]   # -> n_sample/index.html, n_sample_key.csv
+    python3 -m scripts.screening.n_sample --score labels.json         # the page's export against the key
+"""
+import argparse
+import csv
+import html
+import json
+import random
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.screening"
+
+from ..paths import PDF_DIR, ROOT, TXT_DIR  # noqa: E402
+
+T1 = ROOT / "screening" / "fulltext" / "T1"
+OUT = T1 / "n_sample"
+KEY = T1 / "n_sample_key.csv"
+E = html.escape
+STRATA = [("<100", 6), ("100-199", 6), ("200-499", 6), (">=500", 4), ("unknown", 4), ("not_people", 4)]
+CUES = ["participant", "subject", "worker", "respondent", "employee", "individual", "student", "developer", "consultant", "physician", "agent",
+        "recruit", "enrol", "randomi", "assigned", "completed", "attrition", "dropped", "excluded", "final sample", "analytic", "analysis sample",
+        "observation", "team", "firm", "compan", "session", "trial", "sample size", "sample of", "power", "people", "users", "customers", "applicants",
+        "treatment group", "control group", "treated", "condition", "arm"]
+NUM = re.compile(r"(?<![\w.,])(?:N|n)\s*=\s*(\d{1,3}(?:,\d{3})+|\d+)|(?<![\w.,/\-])(\d{1,3}(?:,\d{3})+|\d+)(?![\d,]*\.\d)(?![\w/\-])")
+CITE = re.compile(r"\bet al\b|\bdoi\b|\bpp\.|\bvol\.|\bJournal\b|\bProceedings\b|https?://|\(\d{4}\)\s*\d+\s*:\s*\d+\s*[–-]\s*\d+", re.I)   # citations and journal running heads
+BEFORE = re.compile(r"(Table|Figure|Fig\.|Section|Sec\.|Appendix|Chapter|Equation|Eq\.|Column|Panel|Model|Study|Hypothesis|H|p\.|pp\.|No\.|Step|Round|Week|Day|Wave|Version|GPT-?|Llama-?|Claude-?)\s*$", re.I)
+AFTER = re.compile(r"^\s*(%|percent|per cent|°|st\b|nd\b|rd\b|th\b|-point|-item|-minute|minutes?\b|min\b|seconds?\b|hours?\b|days?\b|weeks?\b|months?\b|years?\b|ms\b|px\b|words?\b|tokens?\b|USD|\$|€|£)", re.I)
+
+
+def num(x):
+    try:
+        v = int(float(x)); return None if v < 0 else v
+    except (TypeError, ValueError):
+        return None
+
+
+def stratum(n):
+    if n is None:
+        return "unknown"
+    return "<100" if n < 100 else "100-199" if n < 200 else "200-499" if n < 500 else ">=500"
+
+
+def pages_of(rid):
+    p = TXT_DIR / f"{rid}.txt"
+    if not p.exists():
+        return []
+    raw = p.read_text(encoding="utf-8", errors="ignore")
+    out = []
+    for blk in raw.split("=== PAGE ")[1:]:
+        n, _, body = blk.partition("===")
+        try:
+            out.append((int(n.strip()), body))
+        except ValueError:
+            continue
+    return out
+
+
+def sentences(body):
+    text = re.sub(r"-\n(?=[a-z])", "", body)                       # hyphenation
+    text = re.sub(r"\s*\n\s*", " ", text)
+    text = re.sub(r"\s{2,}", " ", text)
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z(\[“\"])", text) if s.strip()]
+
+
+def numbers_in(s):
+    """Integer mentions worth a look: value ≥ 10, not a year, not a percentage, not a table/figure/page number."""
+    out = []
+    for m in NUM.finditer(s):
+        raw = m.group(1) or m.group(2); strong = m.group(1) is not None
+        v = int(raw.replace(",", ""))
+        if v < 10 or v > 50_000_000:
+            continue
+        if not strong:
+            if 1900 <= v <= 2030 and not re.search(r"\b(of|with|from|n\s*=)\s*$", s[:m.start()], re.I):
+                continue
+            if BEFORE.search(s[max(0, m.start() - 12):m.start()]) or AFTER.match(s[m.end():m.end() + 10]):
+                continue
+            if s[max(0, m.start() - 1):m.start()] in ("[", "(") and s[m.end():m.end() + 1] in ("]", ")") and v < 400:
+                continue                                           # a citation number
+        out.append((m.start(), m.end(), v, strong))
+    return out
+
+
+def snippets(rid):
+    """Per page the sentences carrying an integer, with the cue score; citation-like sentences dropped."""
+    out = []
+    for pg, body in pages_of(rid):
+        for s in sentences(body):
+            if len(s) > 900 or CITE.search(s) or len(re.findall(r"\b(19|20)\d\d\b", s)) >= 2:
+                continue
+            nums = numbers_in(s)
+            if not nums:
+                continue
+            low = s.lower()
+            cues = [c for c in CUES if c in low]
+            score = len(cues) + (3 if any(st for *_, st in nums) else 0)
+            out.append({"page": pg, "text": s, "nums": [(a, b) for a, b, _, _ in nums], "cues": cues, "score": score})
+    return out
+
+
+def mark(sn):
+    s, out, last = sn["text"], [], 0
+    for a, b in sn["nums"]:
+        out.append(E(s[last:a])); out.append(f"<mark>{E(s[a:b])}</mark>"); last = b
+    out.append(E(s[last:]))
+    h = "".join(out)
+    for c in sorted(set(sn["cues"]), key=len, reverse=True):
+        h = re.sub(r"(?i)(?<![\w>])(" + re.escape(c) + r"[a-z]*)", r"<b>\1</b>", h)
+    return h
+
+
+CSS = """
+body{font:15px/1.45 -apple-system,Helvetica,Arial,sans-serif;color:#222;max-width:1100px;margin:22px auto;padding:0 18px}
+h1{font-size:21px;margin:0 0 6px} h2{font-size:17px;margin:0 0 4px} .muted{color:#777} .rule{background:#f6f6f2;border-left:3px solid #c9c9b8;padding:10px 14px;margin:10px 0 18px;font-size:14px}
+.paper{border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:18px 0;background:#fff} .paper.done{border-color:#7a9cd8;background:#f7faff}
+.snips{max-height:460px;overflow:auto;border:1px solid #eee;padding:6px 10px;margin:8px 0;background:#fcfcfa;font-size:13.5px}
+.sn{padding:4px 0;border-bottom:1px dotted #e8e8e8} .sn .pg{color:#999;font-size:11.5px;margin-right:8px;font-family:ui-monospace,Menlo,monospace} mark{background:#ffe9a8;padding:0 2px} .sn b{color:#2b5bb0;font-weight:600}
+details summary{cursor:pointer;color:#555;font-size:13px;margin:6px 0}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 14px;margin-top:8px;font-size:13.5px} form label{display:flex;flex-direction:column;gap:3px} form input,form select,form textarea{font:inherit;padding:4px 6px;border:1px solid #bbb;border-radius:4px}
+form .wide{grid-column:1/-1} .top{position:sticky;top:0;background:#fff;padding:8px 0;border-bottom:1px solid #ddd;z-index:2;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+button{font:inherit;padding:5px 10px;border:1px solid #888;border-radius:5px;background:#f4f4f4;cursor:pointer} a{color:#2b5bb0;text-decoration:none}
+"""
+
+JS = """
+const KEY='n_sample:'+(document.querySelector('#coder').value||'anon'); let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function key(){return 'n_sample:'+(document.querySelector('#coder').value||'anon')}
+function load(){try{st=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){st={}} document.querySelectorAll('.paper').forEach(p=>{const id=p.dataset.rid,s=st[id]||{};p.querySelectorAll('[name]').forEach(el=>{el.value=s[el.name]||''});p.classList.toggle('done',!!(s.n||s.unit))});prog()}
+function save(p){const id=p.dataset.rid,s={};p.querySelectorAll('[name]').forEach(el=>{s[el.name]=el.value});s.ts=new Date().toISOString();st[id]=s;localStorage.setItem(key(),JSON.stringify(st));p.classList.toggle('done',!!(s.n||s.unit));prog()}
+function prog(){const n=document.querySelectorAll('.paper').length,d=document.querySelectorAll('.paper.done').length;document.querySelector('#prog').textContent=d+' of '+n+' labelled'}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function exportJson(){dl('n_sample_'+(document.querySelector('#coder').value||'anon')+'.json',JSON.stringify({coder:document.querySelector('#coder').value,labels:st},null,1),'application/json')}
+function exportCsv(){const cols=['record_id','n','unit','study','from_snippets','certainty','note','ts'];const rows=[cols.join(',')];for(const [id,s] of Object.entries(st)){rows.push([id,...cols.slice(1).map(c=>'"'+String(s[c]||'').replace(/"/g,'""')+'"')].join(','))}dl('n_sample_'+(document.querySelector('#coder').value||'anon')+'.csv',rows.join('\\n'),'text/csv')}
+document.querySelectorAll('.paper').forEach(p=>p.querySelectorAll('[name]').forEach(el=>el.addEventListener('input',()=>save(p))));
+document.querySelector('#coder').addEventListener('change',load); load();
+"""
+
+
+def page(items):
+    out = [f"<!doctype html><meta charset='utf-8'><title>Sample size — blind labelling set</title><style>{CSS}</style>",
+           "<h1>Sample size: the analysed number of people, from the text's own numbers</h1>",
+           f"<p class='muted'>{len(items)} papers, a stratified random draw of the full-text pool (seed in n_sample.py). Every sentence that carries an integer is listed, page by page; sentences with a cue word (participants, N =, recruited, analysed, teams …) first, the rest folded. Nothing of the model's reading is shown.</p>",
+           "<div class='rule'><b>What to record.</b> <b>n</b>: the number of human participants whose outcomes enter the paper's main AI-versus-no-AI estimate — the analysed sample, not the number enrolled, invited or screened; across all arms of that comparison; people, never teams, firms, sessions, tasks or observations (a paper with 40 teams of 5 is n = 200 people if the text says so, else record the teams under <b>unit</b> and leave n as the people count the text supports). "
+           "<b>unit</b>: what the paper's own headline count refers to. <b>study</b>: when a paper has several studies or experiments, which one you took (the main AI-versus-no-AI comparison), in a few words. <b>from snippets</b>: whether the snippets alone settled it, or you had to open the PDF. <b>certainty</b>: sure, or unsure (say why in the note). Leave n empty and write a note when the text does not state a number.</div>",
+           "<div class='top'><label>Coder <input id='coder' placeholder='name' style='font:inherit;padding:3px 6px'></label><span id='prog' class='muted'></span><button onclick='exportJson()'>Export JSON</button><button onclick='exportCsv()'>Export CSV</button><span class='muted'>Saved in this browser as you type; export when done and send me the file.</span></div>"]
+    for i, it in enumerate(items, 1):
+        sn = it["snips"]; cue = [s for s in sn if s["score"] > 0]; rest = [s for s in sn if s["score"] == 0]
+        out.append(f"<div class='paper' data-rid='{E(it['rid'])}'><h2>{i}. {E(it['title'])}</h2><div class='muted'>{E(it['rid'])} · {it['n_pages']} pages · <a href='file://{E(str(PDF_DIR / (it['rid'] + '.pdf')))}'>open the PDF</a> · {len(cue)} cue-bearing sentences, {len(rest)} other sentences with a number</div>")
+        out.append("<div class='snips'>")
+        for s in cue:
+            out.append(f"<div class='sn'><span class='pg'>p.{s['page']}</span>{mark(s)}</div>")
+        if rest:
+            out.append(f"<details><summary>{len(rest)} other sentences with a number (years, percentages, table numbers and citations already removed)</summary>")
+            for s in rest[:150]:
+                out.append(f"<div class='sn'><span class='pg'>p.{s['page']}</span>{mark(s)}</div>")
+            if len(rest) > 150:
+                out.append(f"<div class='muted'>… {len(rest) - 150} more</div>")
+            out.append("</details>")
+        out.append("</div>")
+        out.append("<form onsubmit='return false'><label>n (people, analysed)<input name='n' inputmode='numeric'></label>"
+                   "<label>unit of the paper's count<select name='unit'><option value=''></option><option>individual</option><option>team</option><option>company_or_site</option><option>records_or_observations</option><option>other</option></select></label>"
+                   "<label>study taken<input name='study' placeholder='e.g. Study 2, the field experiment'></label>"
+                   "<label>from snippets alone?<select name='from_snippets'><option value=''></option><option>yes</option><option>no, opened the PDF</option></select></label>"
+                   "<label>certainty<select name='certainty'><option value=''></option><option>sure</option><option>unsure</option></select></label>"
+                   "<label class='wide'>note<textarea name='note' rows='2'></textarea></label></form></div>")
+    out.append(f"<script>{JS}</script>")
+    return "\n".join(out)
+
+
+def draw(a):
+    pool = {}
+    for l in (ROOT / "data" / "abstracts" / "pool.jsonl").open():
+        d = json.loads(l); pool[d["record_id"]] = d
+    rows = {r["record_id"]: r for r in (json.loads(l) for l in (T1 / "fulltext_scores.jsonl").open() if l.strip()) if r.get("status") == "done"}
+    units = {r["record_id"]: r for r in csv.DictReader((T1 / "n_unit.csv").open())} if (T1 / "n_unit.csv").exists() else {}
+    have = lambda rid: (TXT_DIR / f"{rid}.txt").exists()
+    rng = random.Random(a.seed)
+    groups = {s: [] for s, _ in STRATA}
+    for rid, r in sorted(rows.items()):
+        if not have(rid):
+            continue
+        if units.get(rid, {}).get("is_people") == "0":
+            groups["not_people"].append(rid)
+        else:
+            groups[stratum(num(r.get("t1_n")))].append(rid)
+    picked = []
+    for s, k in STRATA:
+        picked += [(rid, s) for rid in rng.sample(groups[s], min(k, len(groups[s])))]
+    rng.shuffle(picked)
+    items, keyrows = [], []
+    for rid, s in picked:
+        r, u, p = rows[rid], units.get(rid, {}), pool.get(rid, {})
+        sn = snippets(rid)
+        items.append({"rid": rid, "title": p.get("title") or r.get("title") or rid, "n_pages": len(pages_of(rid)), "snips": sn})
+        keyrows.append({"record_id": rid, "stratum": s, "title": (p.get("title") or "")[:140], "judge_n": r.get("t1_n"), "judge_quote": (r.get("t1_n_quote") or "")[:300], "judge_page": r.get("t1_n_page"),
+                        "unit": u.get("unit", ""), "unit_is_people": u.get("is_people", ""), "unit_people_n": u.get("people_n", ""), "n_snippets_cue": sum(1 for x in sn if x["score"] > 0), "n_snippets_other": sum(1 for x in sn if x["score"] == 0)})
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "index.html").write_text(page(items), encoding="utf-8")
+    with KEY.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(keyrows[0].keys())); w.writeheader(); w.writerows(keyrows)
+    print(f"{len(items)} papers -> {OUT / 'index.html'}; key -> {KEY}")
+    print("strata:", Counter(s for _, s in picked), "| pool sizes:", {s: len(g) for s, g in groups.items()})
+    print("snippets per paper (cue / other): median", sorted(k['n_snippets_cue'] for k in keyrows)[len(keyrows) // 2], "/", sorted(k['n_snippets_other'] for k in keyrows)[len(keyrows) // 2])
+
+
+def score(a):
+    key = {r["record_id"]: r for r in csv.DictReader(KEY.open())}
+    lab = json.load(open(a.score)).get("labels", {})
+    agree = cross_up = cross_down = n = exact = close = from_snips = unknown_both = 0
+    rows = []
+    for rid, s in lab.items():
+        k = key.get(rid)
+        if not k or not (s.get("n") or "").strip():
+            continue
+        try:
+            h = int(float(str(s["n"]).replace(",", "")))
+        except ValueError:
+            continue
+        j = num(k["judge_n"]); jp = num(k["unit_people_n"]) if k.get("unit_is_people") == "0" else j
+        n += 1
+        if jp is not None:
+            exact += h == jp; close += abs(h - jp) <= 0.05 * max(h, jp)
+            cross_up += (jp < a.cutoff <= h); cross_down += (h < a.cutoff <= jp)
+        from_snips += (s.get("from_snippets") or "").startswith("yes")
+        rows.append((rid, k["stratum"], h, jp, s.get("unit"), k.get("unit"), s.get("from_snippets"), s.get("certainty")))
+    print(f"{n} labelled: exact {exact}, within 5% {close}; crossings of {a.cutoff}: model under / human over {cross_up}, model over / human under {cross_down}; settled from the snippets alone: {from_snips}")
+    for r in rows:
+        print("  ", r)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--draw", action="store_true"); ap.add_argument("--seed", type=int, default=20261103); ap.add_argument("--score", metavar="LABELS_JSON"); ap.add_argument("--cutoff", type=int, default=200)
+    a = ap.parse_args()
+    if a.draw:
+        draw(a)
+    elif a.score:
+        score(a)
+    else:
+        ap.print_help()
+
+
+if __name__ == "__main__":
+    main()
