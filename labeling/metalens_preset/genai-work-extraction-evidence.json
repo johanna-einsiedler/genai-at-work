@@ -5,7 +5,7 @@
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments) — staged review v17",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 2638ddcb03; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 6c52644521; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -22,22 +22,22 @@
         "name": "scale",
         "type": "enum",
         "label": "Scale",
-        "help": "the scale of the study, by the size of the human population studied",
+        "help": "the level at which the study examines AI's effects, by the primary unit of analysis and the level at which outcomes and conclusions are analysed, not by sample size or setting: a large sample of individual workers is micro; meso only when organisational outcomes are directly examined; macro only when aggregate labour-market or economic outcomes are studied; with several levels, the primary level of the empirical analysis",
         "options": [
           {
             "value": "micro",
             "label": "Micro",
-            "help": "A study at the scale of individuals (e.g. a lab experiment, n of humans in the hundreds)"
+            "help": "effects on individuals or small teams: worker productivity, behaviour, skills, task performance, also when the participants work within firms or across several organisations"
           },
           {
             "value": "meso",
             "label": "Meso",
-            "help": "A study at the scale of organisations (e.g. firms, n of humans studied in the thousands)"
+            "help": "effects on organisations, firms, workplaces or organisational structures: firm-level productivity, staffing, workflows, organisational performance"
           },
           {
             "value": "macro",
             "label": "Macro",
-            "help": "A study at the scale of countries or regions (e.g. a country or region, n of humans studied in the millions)"
+            "help": "effects on labour markets, industries, regions or entire economies: aggregate employment, wages, occupational demand, economy-wide productivity"
           }
         ],
         "evidence": "value",
@@ -47,57 +47,93 @@
         "name": "research_design",
         "type": "enum",
         "label": "Research design",
-        "help": "the setting and the identification design of the paper's main with-versus-without-AI comparison; a paper whose tasks differ in design takes the main comparison's, the others noted in task_notes",
+        "help": "the study's overall empirical design, by how AI exposure is assigned and how the study is organised, for the paper's main with-versus-without-AI comparison; a paper whose tasks differ in design takes the main comparison's, the others noted in task_notes; the estimator goes in identification_strategy",
         "options": [
           {
             "value": "lab_rct",
             "label": "Lab RCT",
-            "help": "participants randomized in a laboratory or a controlled session"
+            "help": "participants randomly assigned to AI conditions in a controlled, in-person setting"
           },
           {
             "value": "online_rct",
             "label": "Online RCT",
-            "help": "participants recruited and randomized online: a survey platform, a web experiment"
+            "help": "participants randomly assigned in an online experiment or web-based setting"
           },
           {
             "value": "field_rct",
             "label": "Field RCT",
-            "help": "randomization in a real workplace or market: workers, customers, firms"
-          },
-          {
-            "value": "pre_post_single_group",
-            "label": "Pre/post, one group",
-            "help": "one group measured before and after getting the AI, no untreated comparison group"
-          },
-          {
-            "value": "staggered_rollout_did",
-            "label": "Staggered rollout / difference-in-differences",
-            "help": "units get the AI at different times and the comparison is treated versus not-yet-treated"
+            "help": "participants randomly assigned in a real workplace or market"
           },
           {
             "value": "natural_experiment",
             "label": "Natural experiment",
-            "help": "access to the AI varies for reasons outside the study's control, and that variation is the comparison"
+            "help": "AI exposure arises from an external event or plausibly exogenous variation outside the researchers' control: a launch, a rollout, a policy"
+          },
+          {
+            "value": "observational",
+            "label": "Observational",
+            "help": "naturally occurring AI use or exposure analysed without experimental assignment and without an exogenous event; identification_strategy says how the comparison is made"
+          },
+          {
+            "value": "descriptive",
+            "label": "Descriptive",
+            "help": "describes AI use or outcomes without a treatment or exposure comparison"
+          }
+        ],
+        "allow_other": true,
+        "evidence": "value",
+        "confidence": "design"
+      },
+      {
+        "name": "identification_strategy",
+        "type": "enum",
+        "label": "Identification strategy",
+        "help": "the primary method used to identify or estimate the causal effect of AI exposure in the main comparison: the actual estimation method, not a broad label such as natural experiment; a specific strategy over generic regression adjustment",
+        "options": [
+          {
+            "value": "random_assignment",
+            "label": "Random assignment",
+            "help": "causal effects identified through randomized treatment assignment"
+          },
+          {
+            "value": "difference_in_differences",
+            "label": "Difference in differences",
+            "help": "changes in outcomes between treated and comparison groups before and after AI exposure, staggered adoption designs included"
           },
           {
             "value": "regression_discontinuity",
             "label": "Regression discontinuity",
-            "help": "access decided by a threshold on a running variable"
+            "help": "effects identified at a treatment-assignment threshold"
           },
           {
             "value": "instrumental_variable",
             "label": "Instrumental variable",
-            "help": "use of the AI instrumented by something that shifts access but not the outcome"
+            "help": "an instrument that shifts AI exposure but is assumed not to affect outcomes directly"
           },
           {
-            "value": "observational",
-            "label": "Observational comparison",
-            "help": "users compared with non-users, or before with after, without assignment or an instrument"
+            "value": "interrupted_time_series",
+            "label": "Interrupted time series",
+            "help": "changes in outcome levels or trends after the AI's introduction, from repeated observations over time"
           },
           {
-            "value": "descriptive",
-            "label": "Descriptive, no comparison",
-            "help": "a single arm described, no with-versus-without contrast"
+            "value": "matching",
+            "label": "Matching",
+            "help": "comparable treated and untreated groups constructed on observed characteristics"
+          },
+          {
+            "value": "regression_adjustment",
+            "label": "Regression adjustment",
+            "help": "statistical controls for observed confounders without a more specific identification strategy"
+          },
+          {
+            "value": "pre_post",
+            "label": "Pre/post",
+            "help": "outcomes before and after AI adoption without an untreated comparison group"
+          },
+          {
+            "value": "none",
+            "label": "None",
+            "help": "no causal identification strategy is implemented"
           }
         ],
         "allow_other": true,
@@ -164,53 +200,57 @@
         "name": "data_source",
         "type": "multi",
         "label": "Data source",
-        "help": "all that apply",
+        "help": "the data actually analysed, all that apply; not how participants were recruited or how data were collected: MTurk, Prolific and similar platforms used only for recruitment are neither online_freelancing_data nor online_platform_data",
         "options": [
           {
             "value": "experimental_data",
-            "label": "experimental data"
+            "label": "experimental data",
+            "help": "data generated through a researcher-designed experiment or intervention"
           },
           {
             "value": "job_postings",
-            "label": "job postings"
+            "label": "job postings",
+            "help": "job advertisements or vacancy data"
           },
           {
             "value": "worker_household_survey",
-            "label": "worker - household survey"
+            "label": "worker - household survey",
+            "help": "survey data from workers, individuals or households, online surveys outside experiments included"
           },
           {
             "value": "firm_survey",
-            "label": "firm survey"
+            "label": "firm survey",
+            "help": "survey data from firms or employers"
           },
           {
             "value": "public_admin_data",
             "label": "public admin data",
-            "help": "e.g. Statistics Denmark"
+            "help": "government or public administrative records, e.g. Statistics Denmark"
           },
           {
             "value": "private_admin_data",
             "label": "private admin data",
-            "help": "e.g. ADP payroll data"
+            "help": "internal firm or private administrative records, e.g. ADP payroll, HR or hiring records"
           },
           {
             "value": "ai_usage_data",
             "label": "AI usage data",
-            "help": "e.g. Anthropic economic index, Google ATLAS"
+            "help": "observed AI usage or interaction data, e.g. the Anthropic Economic Index, Google ATLAS"
           },
           {
             "value": "online_cvs",
             "label": "online CVs",
-            "help": "e.g. Revelio, LinkedIn"
+            "help": "online professional profiles or employment histories, e.g. Revelio, LinkedIn"
           },
           {
             "value": "online_platform_data",
             "label": "online platform data",
-            "help": "e.g. Github"
+            "help": "observed activity or records from digital platforms, e.g. GitHub"
           },
           {
             "value": "online_freelancing_data",
             "label": "online freelancing data",
-            "help": "e.g. Upwork, Fiverrr, MTurk"
+            "help": "online freelance labour markets: freelancers, contracts, earnings or platform activity, e.g. Upwork, Fiverr"
           }
         ],
         "allow_other": true,
@@ -251,7 +291,7 @@
         "name": "sample_size",
         "type": "integer",
         "label": "Sample size",
-        "help": "number of human subjects in the analytic sample across the paper's tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
+        "help": "the analysed number of human participants behind the paper's main estimate, across its tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
         "evidence": "value",
         "confidence": "design"
       },
@@ -282,7 +322,7 @@
         "name": "incentivized",
         "type": "enum",
         "label": "Performance incentives",
-        "help": "whether participants' pay, grade or advancement depended on their performance in the task (performance pay, a bonus, a graded assignment), not merely on taking part",
+        "help": "whether participants' pay, grade or advancement depended on their performance in the task (performance pay, a bonus, a graded assignment), not merely on taking part; if unclear, default to not_stated",
         "options": [
           {
             "value": "yes",
@@ -327,7 +367,7 @@
         "name": "focus_topic",
         "type": "multi",
         "label": "Focus topic",
-        "help": "what the findings speak to; the quote is where the paper states its question or reads its findings in these terms",
+        "help": "what the findings speak to; the quote is where the paper states its question or reads its findings in these terms. There can be more than one: get all quotes and give every topic at least one (the same quote can speak to two topics); never add other beside a category that fits",
         "options": [
           {
             "value": "inequality",
@@ -357,17 +397,17 @@
         "name": "focus_dimension",
         "type": "multi",
         "label": "Focus dimension",
-        "help": "whose perspective the findings take: workers' supply of labour or firms' demand for it; quoted as focus_topic",
+        "help": "whether the study focuses on workers (supply) or on employers' demand for labour (demand); both only when both are explicitly studied. Default to supply for worker-focused studies, including most AI productivity and collaboration experiments; never infer demand from productivity gains, economic outcomes or possible employment implications; demand only when employer labour demand is directly examined. Quote the paper's own statement of its question or findings, never a cited work",
         "options": [
           {
             "value": "demand",
             "label": "Demand",
-            "help": "employer perspective"
+            "help": "only studies explicitly examining employers' labour requirements: job postings, vacancies, recruitment, hiring patterns, skill demand, workforce expansion or reduction"
           },
           {
             "value": "supply",
             "label": "Supply",
-            "help": "worker perspective"
+            "help": "any study about workers: their tasks, skills, behaviour, AI use, productivity, performance, wages or employment outcomes, including experiments with individuals, professionals or teams doing work tasks"
           }
         ],
         "evidence": "value"
@@ -809,7 +849,7 @@
         "name": "task_label",
         "type": "enum",
         "label": "Task label",
-        "help": "the category the core activity of the task falls in",
+        "help": "the category the core activity of the task falls in. The label follows the purpose of the output, not its medium ('analyse a complaint and draft a written analysis' is problem_solving_reasoning, writing being only the medium; 'write a blog post' is writing), and the specific category wins over the generic one (persuasion_negotiation, advising_recommending, summarizing_synthesis, forecasting, customer_interaction before writing, data_analysis or problem_solving_reasoning); writing only when the text itself is the product",
         "options": [
           {
             "value": "writing",
@@ -1037,7 +1077,7 @@
         "name": "task_embodiment",
         "type": "enum",
         "label": "Embodiment",
-        "help": "whether the task needs physical presence",
+        "help": "whether the task needs physical presence: remote unless the task requires face-to-face interaction (co_present) or bodily work (physical)",
         "options": [
           {
             "value": "remote",
@@ -1241,7 +1281,7 @@
             "name": "sample_population_type",
             "type": "enum",
             "label": "Population type",
-            "help": "the kind of people the outcomes are measured on",
+            "help": "the kind of people the outcomes are measured on: the actual population whose outcomes are measured, not everyone the study mentions. The specific category wins over the generic one; recruitment through an online platform or panel takes precedence over general_population whatever the age, nationality or demographic restrictions; never other merely because a sample is heterogeneous or distinctively described",
             "options": [
               {
                 "value": "students",
@@ -1256,7 +1296,7 @@
               {
                 "value": "general_population",
                 "label": "general population",
-                "help": "Representative or convenience samples of the public or sub-population"
+                "help": "members of the public or of sub-populations: convenience samples, job applicants, mixed groups of adults without a shared task-relevant occupation"
               },
               {
                 "value": "professionals_in_domain",
@@ -1282,31 +1322,37 @@
             "name": "sample_expertise",
             "type": "enum",
             "label": "Expertise",
-            "help": "the arm's training and experience in the task domain",
+            "help": "the arm's training and experience in the domain of the task",
             "options": [
               {
                 "value": "novice",
                 "label": "Novice",
-                "help": "No training or experience in the task domain."
+                "help": "no training or experience in the task domain: the general public, crowdworkers, students outside the field; a sample described as needing no specific industry or contextual knowledge is novice"
               },
               {
                 "value": "intermediate",
                 "label": "Intermediate",
-                "help": "Some training, such as students in the field or junior staff."
+                "help": "some training: students in the field, trainees, and staff the paper itself calls junior (junior staff from a different occupational background than the task are novice)"
               },
               {
                 "value": "expert",
                 "label": "Expert",
-                "help": "Trained and experienced professionals."
+                "help": "trained and experienced professionals: anyone employed in the occupation the task belongs to, whatever their seniority, unless the paper itself calls them junior"
               },
               {
                 "value": "mixed",
                 "label": "Mixed",
-                "help": "Different levels mixed together."
+                "help": "different levels mixed together, only when the paper itself reports different expertise levels within the arm"
               },
               {
                 "value": "not_applicable",
-                "label": "Not applicable"
+                "label": "Not applicable",
+                "help": "the task has no domain anyone could be trained in"
+              },
+              {
+                "value": "not_stated",
+                "label": "not stated",
+                "help": "the paper gives no information on the experience level: it speaks of 'participants' and no more"
               }
             ],
             "evidence": "value",
@@ -1385,7 +1431,7 @@
               {
                 "value": "open_ended_assistance",
                 "label": "Open-ended assistance",
-                "help": "The human has open-ended access and uses it however they like"
+                "help": "the human has open-ended access and uses it however they like; a general-purpose chatbot or agent is open_ended_assistance"
               },
               {
                 "value": "ai_review",
@@ -1421,7 +1467,7 @@
             "name": "is_agentic",
             "type": "boolean",
             "label": "Agentic tool",
-            "help": "whether the tool worked on its own across files and software; null for a no-AI reference arm",
+            "help": "whether the AI autonomously executes a multi-step task or workflow rather than merely responding or assisting: true when it independently determines and executes successive actions toward a goal (conducting an interview, navigating software, using tools, modifying files, completing a workflow with limited human intervention); false when it responds to individual prompts, generates content, recommends or assists without executing a sequence of actions on its own; null for a no-AI reference arm",
             "evidence": "value",
             "confidence": "arm"
           },
@@ -1429,26 +1475,27 @@
             "name": "ai_measure",
             "type": "enum",
             "label": "How AI enters",
-            "help": "how AI enters the study for this arm: given or withheld by the experimenters, an exposure index, adoption by firms or workers, or observed usage; null for a no-AI reference arm",
+            "help": "how AI exposure or use is operationalised in this arm; null for a no-AI reference arm",
             "options": [
               {
                 "value": "exposure",
                 "label": "Exposure",
-                "help": "exposure index like Eloundu et al."
+                "help": "potential exposure to AI measured through an index, score or proxy based on tasks, occupations or capabilities, e.g. Eloundou et al."
               },
               {
                 "value": "adoption",
-                "label": "Adoption"
+                "label": "Adoption",
+                "help": "actual AI adoption or deployment by workers, firms or organisations, naturally occurring rollouts included, where adoption is not assigned by the researchers"
               },
               {
                 "value": "observed_usage",
                 "label": "observed usage",
-                "help": "e.g. though usage data logs"
+                "help": "actual intensity, frequency or patterns of AI use measured through usage logs, interactions or other behavioural records"
               },
               {
                 "value": "experimental_access",
                 "label": "experimental access",
-                "help": "the study assigns or provides the AI tool (experiments)"
+                "help": "the researchers assign, provide or withhold access to AI as part of an experimental intervention, whether or not the participants use it"
               }
             ],
             "evidence": "value",
@@ -2346,6 +2393,7 @@
           "paper_fields": [
             "scale",
             "research_design",
+            "identification_strategy",
             "experimental_design",
             "unit_of_analysis",
             "data_source",
