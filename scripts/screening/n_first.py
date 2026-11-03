@@ -93,7 +93,7 @@ def one(rid, title, run, client, model, store):
         return {"record_id": rid, "run": run, "n_studies": "", "n_max": "", "over": "no_text", "certainty": "", "units": "", "basis": "", "quote": "", "page": "", "quote_check": "", "reasoning": ""}
     cache = Cache(store / f"{rid}.jsonl")
     key = f"n_first:{PHASH}" + (f":run={run}" if run != "r1" else "")
-    ans = cached_call(cache, client, key, SYSTEM, f"Title: {title}\n\n{text}", SCHEMA, model=model, max_tokens=6000)
+    ans = cached_call(cache, client, key, SYSTEM, f"Title: {title}\n\n{text}", SCHEMA, model=model, max_tokens=16000)
     u = (cache.get(key) or {}).get("usage") or {}
     studies = ans.get("studies") or []
     big = max(studies, key=lambda s: s.get("n_people", -1), default={})
@@ -121,7 +121,7 @@ def routing(rows):
         disagree = len(overs) > 1 or (len(nums) > 1 and abs(nums[0] - nums[1]) > 0.05 * max(1, max(nums)))
         uncertain = any(str(r["certainty"]) not in ("1", "1.0") for r in rs)
         not_indiv = any(r["units"] not in ("individual", "") for r in rs)
-        unknown = "unknown" in overs
+        unknown = "unknown" in overs or any(x == -1 for x in nums) or "error" in overs or "no_text" in overs
         out.append({"record_id": rid, "runs": len(rs), "over_r1": runs.get("r1", {}).get("over", ""), "over_r2": runs.get("r2", {}).get("over", ""),
                     "n_max_r1": runs.get("r1", {}).get("n_max", ""), "n_max_r2": runs.get("r2", {}).get("n_max", ""),
                     "disagree": int(disagree), "uncertain": int(uncertain), "not_individual": int(not_indiv), "unknown": int(unknown),
