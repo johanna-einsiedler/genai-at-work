@@ -560,7 +560,8 @@ def gate_table(label="tab:t1_gate"):
 
 def gate_check_table(label="tab:t1_gate_check"):
     """The blind checks of the gate: the pilot (labels_pilot.json against n_sample_key.csv) and the second set,
-    automatic exclusions with automatic passes mixed in (labels_set2.json, once filed, against n_sample_excluded_key.csv)."""
+    automatic exclusions (labels_set2.json against n_sample_excluded_key.csv; the passes the key also lists were added to
+    the page after the reader had labelled the exclusions, never seen, and are left out)."""
     import csv
     sys.path.insert(0, str(ROOT))
     from scripts.screening.n_first import upper95
@@ -569,7 +570,7 @@ def gate_check_table(label="tab:t1_gate_check"):
             ("second set", GATE / "n_sample_excluded_key.csv", GATE / "n_sample" / "labels_set2.json")]
     cols = []
     for _, key, lab in sets:
-        drawn = sum(1 for _ in csv.DictReader(key.open())) if key.exists() else 0
+        drawn = sum(1 for r in csv.DictReader(key.open()) if r.get("gate") != "passed") if key.exists() else 0
         if not lab.exists():
             cols.append({"drawn": drawn}); continue
         L = json.load(lab.open()).get("labels", {})
@@ -597,11 +598,11 @@ def gate_check_table(label="tab:t1_gate_check"):
     body = "\n".join(f"{a} & " + " & ".join(str(c.get(k, "")) for c in cols) + " \\\\" for a, k in rows)
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{8cm}rr@{}}\n"
             "\\caption{Blind checks of the sample-size gate. The reader sees every sentence of the paper that carries an integer "
-            "and nothing of the model's reading. Pilot: a stratified draw of 30 papers; second set: 60 papers the gate "
-            "excludes on its own and, mixed in unmarked, 15 it passes on its own. The routed, excluded and passed rows count "
+            "and nothing of the model's numbers or reasoning. Pilot: a stratified draw of 30 papers; second set: 60 papers "
+            "the gate excludes on its own, which the reader knew. The routed, excluded and passed rows count "
             "the papers for which the reader answered the gate; a paper whose outcome is not measured per person, team or "
-            "firm (unit not applicable) fails the per-unit criterion whatever its size. The bound is Clopper--Pearson; an "
-            "empty column is not yet labelled.}\\label{" + label + "}\\\\\n"
+            "firm (unit not applicable) fails the per-unit criterion whatever its size. The bound is "
+            "Clopper--Pearson.}\\label{" + label + "}\\\\\n"
             "\\toprule\n & pilot & second set \\\\\n\\midrule\n\\endfirsthead\n\\toprule\n & pilot & second set \\\\\n\\midrule\n\\endhead\n"
             + body + "\n\\bottomrule\n\\end{longtable}")
 
