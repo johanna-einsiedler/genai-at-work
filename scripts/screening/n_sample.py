@@ -83,6 +83,8 @@ def numbers_in(s):
         if v < 10 or v > 50_000_000:
             continue
         if not strong:
+            if re.search(r"\d\s*[–\-]\s*$", s[:m.start()]) or re.match(r"\s*[–\-]\s*\d", s[m.end():]):
+                continue                                           # two integers joined by a dash: a page range, a span, a citation
             if 1900 <= v <= 2030 and not re.search(r"\b(of|with|from|n\s*=)\s*$", s[:m.start()], re.I):
                 continue
             if BEFORE.search(s[max(0, m.start() - 12):m.start()]) or AFTER.match(s[m.end():m.end() + 10]):
@@ -136,12 +138,12 @@ button{font:inherit;padding:5px 10px;border:1px solid #888;border-radius:5px;bac
 JS = """
 const KEY='n_sample:'+(document.querySelector('#coder').value||'anon'); let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 function key(){return 'n_sample:'+(document.querySelector('#coder').value||'anon')}
-function load(){try{st=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){st={}} document.querySelectorAll('.paper').forEach(p=>{const id=p.dataset.rid,s=st[id]||{};p.querySelectorAll('[name]').forEach(el=>{el.value=s[el.name]||''});p.classList.toggle('done',!!(s.n||s.over_200))});prog()}
-function save(p){const id=p.dataset.rid,s={};p.querySelectorAll('[name]').forEach(el=>{s[el.name]=el.value});s.ts=new Date().toISOString();st[id]=s;localStorage.setItem(key(),JSON.stringify(st));p.classList.toggle('done',!!(s.n||s.over_200));prog()}
+function load(){try{st=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){st={}} document.querySelectorAll('.paper').forEach(p=>{const id=p.dataset.rid,s=st[id]||{};p.querySelectorAll('[name]').forEach(el=>{el.value=s[el.name]||''});p.classList.toggle('done',!!(s.over_200||s.sizes))});prog()}
+function save(p){const id=p.dataset.rid,s={};p.querySelectorAll('[name]').forEach(el=>{s[el.name]=el.value});s.ts=new Date().toISOString();st[id]=s;localStorage.setItem(key(),JSON.stringify(st));p.classList.toggle('done',!!(s.over_200||s.sizes));prog()}
 function prog(){const n=document.querySelectorAll('.paper').length,d=document.querySelectorAll('.paper.done').length;document.querySelector('#prog').textContent=d+' of '+n+' labelled'}
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 function exportJson(){dl('n_sample_'+(document.querySelector('#coder').value||'anon')+'.json',JSON.stringify({coder:document.querySelector('#coder').value,labels:st},null,1),'application/json')}
-function exportCsv(){const cols=['record_id','n_studies','n','over_200','unit','study','from_snippets','certainty','note','ts'];const rows=[cols.join(',')];for(const [id,s] of Object.entries(st)){rows.push([id,...cols.slice(1).map(c=>'"'+String(s[c]||'').replace(/"/g,'""')+'"')].join(','))}dl('n_sample_'+(document.querySelector('#coder').value||'anon')+'.csv',rows.join('\\n'),'text/csv')}
+function exportCsv(){const cols=['record_id','over_200','sizes','unit','certainty','from_snippets','ts'];const rows=[cols.join(',')];for(const [id,s] of Object.entries(st)){rows.push([id,...cols.slice(1).map(c=>'"'+String(s[c]||'').replace(/"/g,'""')+'"')].join(','))}dl('n_sample_'+(document.querySelector('#coder').value||'anon')+'.csv',rows.join('\\n'),'text/csv')}
 document.querySelectorAll('.paper').forEach(p=>p.querySelectorAll('[name]').forEach(el=>el.addEventListener('input',()=>save(p))));
 document.querySelector('#coder').addEventListener('change',load); load();
 """
@@ -152,9 +154,9 @@ def page(items):
            "<h1>Sample size: the analysed number of people, from the text's own numbers</h1>",
            f"<p class='muted'>{len(items)} papers, a stratified random draw of the full-text pool (seed in n_sample.py). Every sentence that carries an integer is listed, page by page; sentences with a cue word (participants, N =, recruited, analysed, teams …) first, the rest folded. Nothing of the model's reading is shown.</p>",
            "<div class='rule'><b>The question.</b> Does at least one study in this paper analyse <b>more than 200 people</b> in a comparison of people doing work with a generative AI tool against people doing it without (or against another AI condition)? "
-           "<b>What to record.</b> <b>studies</b>: how many such studies or experiments the paper reports (Study 1 and Study 2, a lab and a field experiment, a replication with new participants). "
-           "<b>n</b>: the analysed number of human participants in the <i>largest</i> of them — the people whose outcomes enter that study's main AI-versus-no-AI estimate, across all its arms; analysed, not invited, enrolled or randomised before attrition; people, never teams, firms, sessions, tasks or observations (40 teams of 5 is 200 people only if the text says so; otherwise record the paper's own count under <b>unit</b> and give the people count the text supports, or leave n empty). "
-           "<b>over 200</b>: your answer to the question. <b>unit</b>: what the paper's own headline count refers to. <b>from snippets</b>: whether the snippets alone settled it, or you had to open the PDF. <b>certainty</b>: sure, or unsure (say why in the note).</div>",
+           "<b>sample size(s)</b>: the analysed number of participants of each such study, as the text gives it (e.g. “Study 1: 120; field experiment: 340”): analysed, not invited, enrolled or randomised before attrition. "
+           "<b>unit of observation</b>: what the outcomes are measured on — individual people, teams, firms — or <b>not applicable</b> when the outcomes are not measured per person, team or firm (per record, per document, per region), which fails the per-unit criterion. "
+           "<b>uncertainty</b>: sure, or unsure. <b>from snippets</b>: whether the snippets alone settled it, or you had to open the PDF.</div>",
            "<div class='top'><label>Coder <input id='coder' placeholder='name' style='font:inherit;padding:3px 6px'></label><span id='prog' class='muted'></span><button onclick='exportJson()'>Export JSON</button><button onclick='exportCsv()'>Export CSV</button><span class='muted'>Saved in this browser as you type; export when done and send me the file.</span></div>"]
     for i, it in enumerate(items, 1):
         sn = it["snips"]; cue = [s for s in sn if s["score"] > 0]; rest = [s for s in sn if s["score"] == 0]
@@ -170,14 +172,13 @@ def page(items):
                 out.append(f"<div class='muted'>… {len(rest) - 150} more</div>")
             out.append("</details>")
         out.append("</div>")
-        out.append("<form onsubmit='return false'><label>studies with an AI comparison<input name='n_studies' inputmode='numeric' placeholder='1'></label>"
-                   "<label>n of the largest (people, analysed)<input name='n' inputmode='numeric'></label>"
+        out.append("<form onsubmit='return false'>"
                    "<label>at least one study over 200?<select name='over_200'><option value=''></option><option>yes</option><option>no</option><option>cannot tell from the text</option></select></label>"
-                   "<label>unit of the paper's count<select name='unit'><option value=''></option><option>individual</option><option>team</option><option>company_or_site</option><option>records_or_observations</option><option>other</option></select></label>"
-                   "<label>which study is the largest<input name='study' placeholder='e.g. Study 2, the field experiment'></label>"
+                   "<label class='wide'>sample size(s)<input name='sizes' placeholder='e.g. Study 1: 120; Study 2: 340'></label>"
+                   "<label>unit of observation<select name='unit'><option value=''></option><option>individual</option><option>team</option><option>firm</option><option value='not_applicable'>not applicable: not measured per person, team or firm</option></select></label>"
+                   "<label>uncertainty<select name='certainty'><option value=''></option><option>sure</option><option>unsure</option></select></label>"
                    "<label>from snippets alone?<select name='from_snippets'><option value=''></option><option>yes</option><option>no, opened the PDF</option></select></label>"
-                   "<label>certainty<select name='certainty'><option value=''></option><option>sure</option><option>unsure</option></select></label>"
-                   "<label class='wide'>note<textarea name='note' rows='2'></textarea></label></form></div>")
+                   "</form></div>")
     out.append(f"<script>{JS}</script>")
     return "\n".join(out)
 
@@ -221,24 +222,22 @@ def draw(a):
 def score(a):
     key = {r["record_id"]: r for r in csv.DictReader(KEY.open())}
     lab = json.load(open(a.score)).get("labels", {})
-    agree = cross_up = cross_down = n = exact = close = from_snips = unknown_both = 0
+    n = agree = cross_up = cross_down = from_snips = 0
     rows = []
     for rid, s in lab.items():
-        k = key.get(rid)
-        if not k or not (s.get("n") or "").strip():
+        k = key.get(rid); h = (s.get("over_200") or "").strip().lower()
+        if not k or not h or h.startswith("cannot"):
             continue
-        try:
-            h = int(float(str(s["n"]).replace(",", "")))
-        except ValueError:
-            continue
-        j = num(k["judge_n"]); jp = num(k["unit_people_n"]) if k.get("unit_is_people") == "0" else j
         n += 1
-        if jp is not None:
-            exact += h == jp; close += abs(h - jp) <= 0.05 * max(h, jp)
-            cross_up += (jp < a.cutoff <= h); cross_down += (h < a.cutoff <= jp)
+        j = num(k["judge_n"]); jp = num(k["unit_people_n"]) if k.get("unit_is_people") == "0" else j
+        model_over = None if jp is None else jp > a.cutoff
+        human_over = h.startswith("yes")
+        if model_over is not None:
+            agree += model_over == human_over
+            cross_up += (not model_over and human_over); cross_down += (model_over and not human_over)
         from_snips += (s.get("from_snippets") or "").startswith("yes")
-        rows.append((rid, k["stratum"], h, jp, s.get("unit"), k.get("unit"), s.get("from_snippets"), s.get("certainty")))
-    print(f"{n} labelled: exact {exact}, within 5% {close}; crossings of {a.cutoff}: model under / human over {cross_up}, model over / human under {cross_down}; settled from the snippets alone: {from_snips}")
+        rows.append((rid, k["stratum"], "over" if human_over else "not over", s.get("sizes"), jp, s.get("unit"), k.get("unit"), s.get("certainty"), s.get("from_snippets")))
+    print(f"{n} labelled: judge's gate agrees on {agree}; crossings of {a.cutoff}: judge under / human over {cross_up}, judge over / human under {cross_down}; settled from the snippets alone: {from_snips}")
     for r in rows:
         print("  ", r)
 

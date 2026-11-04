@@ -47,8 +47,9 @@ doing work with a generative AI tool against people doing it without (or against
   across all arms of that comparison: the analysed sample, not the number invited, screened, enrolled or randomised
   before attrition. People, never teams, firms, sessions, tasks or observations: when the paper counts in another
   unit, give the number of people if the text supports it, else -1.
-- **unit**: what the paper's own headline count refers to: individual, team, company_or_site, records_or_observations,
-  other.
+- **unit**: what the study's outcomes are measured on: individual (people), team, firm, or not_applicable when the
+  outcomes are not measured per person, team or firm (per record, per document, per region) — the per-unit criterion
+  fails then; unclear when the text does not settle it.
 - **basis**: stated (the analysed number is printed as such), inferred (added up from arm sizes, read from a table's N,
   or enrolled with attrition the text gives), guessed (nothing in the text settles it).
 - **quote**: the verbatim sentence or table row (one page, no paraphrase) that gives the number, with its **page**.
@@ -120,7 +121,7 @@ def routing(rows):
             nums = []
         disagree = len(overs) > 1 or (len(nums) > 1 and abs(nums[0] - nums[1]) > 0.05 * max(1, max(nums)))
         uncertain = any(str(r["certainty"]) not in ("1", "1.0") for r in rs)
-        not_indiv = any(r["units"] not in ("individual", "") for r in rs)
+        not_indiv = any(r["units"] not in ("individual", "") for r in rs)                              # teams and firms need a people count or the firm rule; not_applicable fails the per-unit criterion
         unknown = "unknown" in overs or any(x == -1 for x in nums) or "error" in overs or "no_text" in overs
         out.append({"record_id": rid, "runs": len(rs), "over_r1": runs.get("r1", {}).get("over", ""), "over_r2": runs.get("r2", {}).get("over", ""),
                     "n_max_r1": runs.get("r1", {}).get("n_max", ""), "n_max_r2": runs.get("r2", {}).get("n_max", ""),
@@ -148,7 +149,7 @@ def score(a):
             routed += 1; routed_wrong += (not ok)
         else:
             kept_wrong += (not ok)
-        rows.append((rid, hv, model, s.get("n"), r["n_max_r1"], r["n_max_r2"], "route" if r["route"] == "1" else "auto", "ok" if ok else "WRONG"))
+        rows.append((rid, hv, model, s.get("sizes"), r["n_max_r1"], r["n_max_r2"], s.get("unit"), "route" if r["route"] == "1" else "auto", "ok" if ok else "WRONG"))
     print(f"{n} papers with a human gate label: model agrees on {agree}; routed {routed} (of them wrong {routed_wrong}); not routed and wrong: {kept_wrong}")
     for r in rows:
         print("  ", r)
