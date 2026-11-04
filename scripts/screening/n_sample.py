@@ -24,9 +24,10 @@ if __package__ in (None, ""):
 
 from ..paths import PDF_DIR, ROOT, TXT_DIR  # noqa: E402
 
-T1 = ROOT / "screening" / "fulltext" / "T1"
-OUT = T1 / "n_sample"
-KEY = T1 / "n_sample_key.csv"
+T1 = ROOT / "screening" / "fulltext" / "T1"                      # the judge's scores (fulltext_scores.jsonl) stay here
+SS = ROOT / "screening" / "fulltext" / "sample_size"             # everything of the sample-size gate
+OUT = SS / "n_sample"
+KEY = SS / "n_sample_key.csv"
 E = html.escape
 STRATA = [("<100", 6), ("100-199", 6), ("200-499", 6), (">=500", 4), ("unknown", 4), ("not_people", 4)]
 CUES = ["participant", "subject", "worker", "respondent", "employee", "individual", "student", "developer", "consultant", "physician", "agent",
@@ -188,7 +189,7 @@ def draw(a):
     for l in (ROOT / "data" / "abstracts" / "pool.jsonl").open():
         d = json.loads(l); pool[d["record_id"]] = d
     rows = {r["record_id"]: r for r in (json.loads(l) for l in (T1 / "fulltext_scores.jsonl").open() if l.strip()) if r.get("status") == "done"}
-    units = {r["record_id"]: r for r in csv.DictReader((T1 / "n_unit.csv").open())} if (T1 / "n_unit.csv").exists() else {}
+    units = {r["record_id"]: r for r in csv.DictReader((SS / "n_unit.csv").open())} if (SS / "n_unit.csv").exists() else {}
     have = lambda rid: (TXT_DIR / f"{rid}.txt").exists()
     rng = random.Random(a.seed)
     groups = {s: [] for s, _ in STRATA}

@@ -6,12 +6,12 @@ certainty; run twice (an independent second answer under the same prompt). A pap
 two runs disagree on the gate or on the number, when either run is not certain, or when the paper's own count is
 not individuals.
 
-    python3 -m scripts.screening.n_first --rids-from screening/fulltext/T1/n_sample_key.csv --runs r1,r2 --yes
+    python3 -m scripts.screening.n_first --rids-from screening/fulltext/sample_size/n_sample_key.csv --runs r1,r2 --yes
     python3 -m scripts.screening.n_first --all --runs r1,r2 --yes            # the whole scored pool
     python3 -m scripts.screening.n_first --score n_sample_coder.json          # the page's export against the two runs
 
-Cached under screening/fulltext/T1/llm/n_first_<model>/<rid>.jsonl (key n_first:<prompt hash>[:run=<tag>]);
-written to screening/fulltext/T1/n_first.csv (one row per paper and run) and n_first_routing.csv (one per paper).
+Cached under screening/fulltext/sample_size/llm/n_first_<model>/<rid>.jsonl (key n_first:<prompt hash>[:run=<tag>]);
+written to screening/fulltext/sample_size/n_first.csv (one row per paper and run) and n_first_routing.csv (one per paper).
 """
 import argparse
 import csv
@@ -30,7 +30,8 @@ from ..extraction.llm import MODEL, Cache, cached_call, client as make_client, c
 from ..paths import ROOT, TXT_DIR  # noqa: E402
 from ..textnorm import norm  # noqa: E402
 
-T1 = ROOT / "screening" / "fulltext" / "T1"
+T1 = ROOT / "screening" / "fulltext" / "T1"                      # the judge's scores (fulltext_scores.jsonl) stay here
+SS = ROOT / "screening" / "fulltext" / "sample_size"             # everything of the sample-size gate
 CUTOFF = 200
 MAX_CHARS = 400_000
 
@@ -142,7 +143,7 @@ def routing(rows):
 
 def score(a):
     lab = json.load(open(a.score)).get("labels", {})
-    rt = {r["record_id"]: r for r in csv.DictReader((T1 / "n_first_routing.csv").open())}
+    rt = {r["record_id"]: r for r in csv.DictReader((SS / "n_first_routing.csv").open())}
     n = agree = routed = routed_wrong = kept_wrong = 0
     rows = []
     for rid, s in lab.items():
@@ -187,7 +188,7 @@ def main():
     print(f"{len(rids)} papers × {len(runs)} runs = {len(jobs)} calls (prompt {PHASH})")
     if not a.yes:
         print("pass --yes to run"); return 0
-    store = T1 / "llm" / f"n_first_{a.model}"; store.mkdir(parents=True, exist_ok=True)
+    store = SS / "llm" / f"n_first_{a.model}"; store.mkdir(parents=True, exist_ok=True)
     client = make_client(); usage = Counter(); out = []
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
         futs = {ex.submit(one, rid, (pool.get(rid) or {}).get("title", ""), run, client, a.model, store): (rid, run) for rid, run in jobs}
@@ -201,18 +202,18 @@ def main():
                 rid, run = futs[f]; out.append({"record_id": rid, "run": run, "n_studies": "", "n_max": "", "n_units_max": "", "over": "error", "certainty": "", "units": "", "basis": "", "quote": "", "page": "", "quote_check": "", "reasoning": str(e)[:200]})
             print(f"   {i}/{len(jobs)} {futs[f]}", flush=True)
     # merge with earlier rows of other papers
-    old = list(csv.DictReader((T1 / "n_first.csv").open())) if (T1 / "n_first.csv").exists() else []
+    old = list(csv.DictReader((SS / "n_first.csv").open())) if (SS / "n_first.csv").exists() else []
     done = {(r["record_id"], r["run"]) for r in out}
     rows = [r for r in old if (r["record_id"], r["run"]) not in done] + out
     rows.sort(key=lambda r: (r["record_id"], r["run"]))
-    with (T1 / "n_first.csv").open("w", newline="") as f:
+    with (SS / "n_first.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLS); w.writeheader(); w.writerows(rows)
     rt = routing(rows)
-    with (T1 / "n_first_routing.csv").open("w", newline="") as f:
+    with (SS / "n_first_routing.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rt[0].keys())); w.writeheader(); w.writerows(rt)
     print("verdicts:", Counter(r["over"] for r in out), "| routed:", sum(r["route"] for r in rt), "of", len(rt),
           "(disagree", sum(r["disagree"] for r in rt), ", uncertain", sum(r["uncertain"] for r in rt), ", not individual", sum(r["not_individual"] for r in rt), ", unknown", sum(r["unknown"] for r in rt), ")")
-    print(f"${cost(usage['input_tokens'], usage['output_tokens'], a.model):.2f} -> {T1 / 'n_first.csv'}, {T1 / 'n_first_routing.csv'}")
+    print(f"${cost(usage['input_tokens'], usage['output_tokens'], a.model):.2f} -> {SS / 'n_first.csv'}, {SS / 'n_first_routing.csv'}")
     return 0
 
 

@@ -7,8 +7,8 @@ For every scored T1 paper whose judge recorded a sample size, one short call rea
 size was quoted from (plus the quote) and says what the number counts, whether it is the analytic
 sample of human participants, and, when it is not, the number of people the text supports, with a
 quote. The rule (R5): the sample size is always people, never teams, companies, roles or
-observations. Cached under screening/fulltext/T1/llm/n_unit_<model>/; written to
-screening/fulltext/T1/n_unit.csv (record_id, t1_n, unit, is_people, people_n, people_quote,
+observations. Cached under screening/fulltext/sample_size/llm/n_unit_<model>/; written to
+screening/fulltext/sample_size/n_unit.csv (record_id, t1_n, unit, is_people, people_n, people_quote,
 people_check, note) — a layer beside fulltext_scores.csv, which stays the judge's.
 """
 import argparse
@@ -27,7 +27,8 @@ from ..extraction.llm import MODEL, Cache, cached_call, client as make_client, c
 from ..paths import ROOT, TXT_DIR  # noqa: E402
 from ..textnorm import norm  # noqa: E402
 
-T1 = ROOT / "screening" / "fulltext" / "T1"
+T1 = ROOT / "screening" / "fulltext" / "T1"                      # the judge's scores (fulltext_scores.jsonl) stay here
+SS = ROOT / "screening" / "fulltext" / "sample_size"             # everything of the sample-size gate
 SYSTEM = """# What the sample size counts
 
 A reviewer recorded a sample size for this paper from the quoted sentence below. The review's rule:
@@ -74,7 +75,7 @@ def main() -> int:
     print(f"{len(todo)} scored papers with a recorded sample size")
     if not a.yes:
         print("pass --yes to run (one short call per paper)"); return 0
-    store = T1 / "llm" / f"n_unit_{a.model}"; store.mkdir(parents=True, exist_ok=True)
+    store = SS / "llm" / f"n_unit_{a.model}"; store.mkdir(parents=True, exist_ok=True)
     client = make_client()
     usage = {"input_tokens": 0, "output_tokens": 0}
     out = []
@@ -105,11 +106,11 @@ def main() -> int:
             if i % 50 == 0:
                 print(f"   {i}/{len(todo)}", flush=True)
     out.sort(key=lambda x: x["record_id"])
-    with (T1 / "n_unit.csv").open("w", newline="") as f:
+    with (SS / "n_unit.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["record_id", "t1_n", "unit", "is_people", "people_n", "people_quote", "people_check", "note"]); w.writeheader(); w.writerows(out)
     from collections import Counter
     print("units:", dict(Counter(x["unit"] for x in out)), "| not people:", sum(1 for x in out if x["is_people"] == 0))
-    print(f"${cost(usage['input_tokens'], usage['output_tokens'], a.model):.2f} -> {T1 / 'n_unit.csv'}")
+    print(f"${cost(usage['input_tokens'], usage['output_tokens'], a.model):.2f} -> {SS / 'n_unit.csv'}")
     return 0
 
 

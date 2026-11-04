@@ -25,8 +25,9 @@ if __package__ in (None, ""):
 
 from ..paths import PDF_DIR, ROOT  # noqa: E402
 
-T1 = ROOT / "screening" / "fulltext" / "T1"
-OUT = T1 / "n_check.csv"
+T1 = ROOT / "screening" / "fulltext" / "T1"                      # the judge's scores (fulltext_scores.jsonl) stay here
+SS = ROOT / "screening" / "fulltext" / "sample_size"             # everything of the sample-size gate
+OUT = SS / "n_check.csv"
 COLS = ["record_id", "title", "pdf", "judge_n", "judge_quote", "judge_page", "unit", "unit_is_people", "unit_people_n", "unit_note", "why_drawn", "human_n", "human_unit", "human_study", "note"]
 
 
@@ -43,7 +44,7 @@ def draw(a):
         d = json.loads(l); pool[d["record_id"]] = d
     rows = [json.loads(l) for l in (T1 / "fulltext_scores.jsonl").open() if l.strip()]
     rows = {r["record_id"]: r for r in rows if r.get("status") == "done"}
-    units = {r["record_id"]: r for r in csv.DictReader((T1 / "n_unit.csv").open())} if (T1 / "n_unit.csv").exists() else {}
+    units = {r["record_id"]: r for r in csv.DictReader((SS / "n_unit.csv").open())} if (SS / "n_unit.csv").exists() else {}
     rng = random.Random(a.seed)
     dropped = [r for r in rows.values() if num(r.get("t1_n")) is not None and num(r["t1_n"]) < a.cutoff and units.get(r["record_id"], {}).get("is_people", "1") != "0"]
     near = sorted(r["record_id"] for r in dropped if num(r["t1_n"]) >= 100)
