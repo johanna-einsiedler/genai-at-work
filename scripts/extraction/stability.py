@@ -371,11 +371,24 @@ def write_review_section(rid, m, run, rec):
     f.write_text(text, encoding="utf-8")
 
 
+TEXT_FIELDS = {"ai_model"}
+
+
+def text_same(a, b):
+    """Two free-text cells name the same thing: equal after normalisation, or one contains the other."""
+    x, y = norm(a), norm(b)
+    return x == y or (bool(x) and bool(y) and (x in y or y in x))
+
+
 def majority(P, per_run):
     """Design cells over the primary and every run (3 or more readings): per cell the votes, the adopted value and
     whether the runs agree, settled (a majority with a dissent) or are unsettled (no majority)."""
     out = {"study": {}, "tasks": {}, "arms": {}}
-    def decide(prim_raw, votes_raw):
+    def decide(prim_raw, votes_raw, field=None):
+        if field in TEXT_FIELDS:                                                                     # free text: the same thing worded differently is agreement
+            vals = [value_of(prim_raw)] + [value_of(r) for _, r in votes_raw]
+            same = all(text_same(vals[0], v) for v in vals[1:])
+            return {"status": "agree" if same else "wording", "adopted": prim_raw, "from": "primary", "votes": {str(v): 1 for v in vals}, "of": len(vals)}
         vals = [(value_of(prim_raw), prim_raw, "primary")] + [(value_of(r), r, name) for name, r in votes_raw]
         c = Counter(v for v, _, _ in vals)
         top, n = c.most_common(1)[0]
@@ -389,19 +402,19 @@ def majority(P, per_run):
     for f in STUDY_FIELDS:
         votes = [(name, d["raw"]["study"][f]) for name, d in per_run if f in d["raw"]["study"]]
         if f in ps or votes:
-            out["study"][f] = decide(ps.get(f), votes)
+            out["study"][f] = decide(ps.get(f), votes, f)
     for t in P["design"].get("tasks") or []:
         tid = t.get("task_id")
         for f in TASK_FIELDS:
             votes = [(name, d["raw"]["tasks"][tid][f]) for name, d in per_run if tid in d["raw"]["tasks"] and f in d["raw"]["tasks"][tid]]
             if votes:
-                out["tasks"].setdefault(tid, {})[f] = decide(t.get(f), votes)
+                out["tasks"].setdefault(tid, {})[f] = decide(t.get(f), votes, f)
         for a in t.get("arms") or []:
             key = f"{tid}/{a.get('arm_id')}"
             for f in ARM_FIELDS:
                 votes = [(name, d["raw"]["arms"][key][f]) for name, d in per_run if key in d["raw"]["arms"] and f in d["raw"]["arms"][key]]
                 if votes:
-                    out["arms"].setdefault(key, {})[f] = decide(a.get(f), votes)
+                    out["arms"].setdefault(key, {})[f] = decide(a.get(f), votes, f)
     return out
 
 
@@ -420,7 +433,7 @@ def annotate_majority(rec_file, maj, n_runs, runs):
     was settled (runs_settled: a majority with a dissent, an uncertainty marker; runs_unsettled: no majority, for a
     coder). The two-run design warnings are replaced."""
     rec = rec_file["record"]
-    issues = [i for i in rec_file.get("issues", []) if not (i["code"] in ("runs_disagree", "runs_settled", "runs_unsettled") and ".results[" not in i["path"])]
+    issues = [i for i in rec_file.get("issues", []) if not (i["code"] in ("runs_disagree", "runs_settled", "runs_unsettled", "runs_wording") and ".results[" not in i["path"])]
     summary = Counter()
     def apply(container, cells, path):
         alt = {}; found_min = n_runs + 1
@@ -430,6 +443,9 @@ def annotate_majority(rec_file, maj, n_runs, runs):
                 continue
             others = {k: v for k, v in d["votes"].items() if k != str(value_of(d["adopted"]))} if d["adopted"] is not None else d["votes"]
             alt[f] = [[k, v] for k, v in others.items()]
+            if d["status"] == "wording":
+                issues.append({"severity": "info", "path": f"{path}.{f}", "code": "runs_wording", "message": "free text worded differently: " + " | ".join(d["votes"])})
+                continue
             if d["status"] == "settled":
                 if d["from"] != "primary":
                     set_cell(container, f, d["adopted"], d["from"])

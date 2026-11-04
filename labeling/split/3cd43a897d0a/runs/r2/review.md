@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Productivity Effects of Generative AI: Evidence from a Field Experiment with GitHub Copilot (3cd43a897d0a)
 
-Four passes run 2026-11-04 01:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 30,853 input and 9,506 output tokens, about $0.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:42 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 31,165 input and 11,286 output tokens, about $0.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -199,22 +199,23 @@ Screenshot of experimental treatment email.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 3 ✓) |
+| scale | "micro" (p. 2 ✓) |
 | research_design | "field_rct" (p. 2 ✓) |
 | identification_strategy | "instrumental_variable" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 5 ✓) |
-| data_source | ["experimental_data", "private_admin_data"] (p. 9 ✓) |
+| unit_of_analysis | "individual" (p. 8 ✓) |
+| data_source | ["experimental_data", "private_admin_data"] (p. 10 ✓) |
 | period_start_year | 2022 (p. 3 ✓) |
 | period_start_month | 7 |
 | period_end_year | 2023 (p. 8 ✓) |
 | period_end_month | 11 |
-| sample_size | 1974 (p. 3 ✓) |
-| preregistered | "not_stated" (p. 3 ✓) |
-| incentivized | "not_stated" (p. 6 ✓) |
-| focus_topic | ["productivity"] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "Two field RCTs at Microsoft and Accenture. Sample size is calculated as 1663 + 311 = 1974 based on page 3 numbers." |
+| sample_size | 2060 (p. 6 ✓) |
+| preregistered | "not_stated" (p. 2 ✓) |
+| incentivized | "not_stated" (p. 2 ✓) |
+| focus_topic | "productivity" (p. 5 ✓) |
+| focus_topic_secondary | [] (p. 5 ✓) |
+| focus_dimension | ["supply"] (p. 5 ✓) |
+| study_notes | "Sample size is the sum of Microsoft (1749) and Accenture (311) developers in the methods sections." |
 
 ### Task T1
 
@@ -226,7 +227,7 @@ Screenshot of experimental treatment email.
 | soc_major_group | "15" (p. 6 ✓) |
 | task_structure | "open_ended" (p. 6 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "Microsoft software development." |
+| task_notes | null |
 
 **Arm C**
 
@@ -265,8 +266,8 @@ Screenshot of experimental treatment email.
 | n_arm | null (p. 6 ✓) |
 | arm_description | "Option to sign up for GitHub Copilot, introduced via email with details on its potential impact on coding tasks." (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | "GitHub Copilot" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| ai_model | "GitHub Copilot" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 6 ✓) |
 | is_agentic | false (p. 4 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
@@ -278,9 +279,9 @@ Screenshot of experimental treatment email.
 | task_name | "Accenture software development" |
 | task_label | "programming" (p. 8 ✓) |
 | soc_major_group | "15" (p. 8 ✓) |
-| task_structure | "open_ended" (p. 8 ✓) |
+| task_structure | "open_ended" (p. 13 ✓) |
 | task_embodiment | "remote" (p. 8 ✓) |
-| task_notes | "Accenture software development." |
+| task_notes | null |
 
 **Arm T2**
 
@@ -319,14 +320,14 @@ Screenshot of experimental treatment email.
 | n_arm | null (p. 8 ✓) |
 | arm_description | "Option to sign up for GitHub Copilot, a training session on how to use it, and manager encouragement." (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | "GitHub Copilot" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| ai_model | "GitHub Copilot" (p. 8 ✓) |
+| ai_role | "open_ended_assistance" (p. 8 ✓) |
 | is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 8 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 4 arm(s), 24 result row(s) (6 reference-arm rows, 12 marked main). Quotes found: 92/119.
+2 task(s), 4 arm(s), 24 result row(s) (6 reference-arm rows, 12 marked main). Quotes found: 93/120.
 
 ### Result rows
 
@@ -386,7 +387,7 @@ Screenshot of experimental treatment email.
 - **fail** `tasks[1].results[9].effect` quote_not_found: quote not found in the PDF text (p. 12): "84.77*** (19.34)"
 - **fail** `tasks[1].results[10].stats` quote_not_found: quote not found in the PDF text (p. 8): "no developers in the control group were granted access to GitHub Copilot."
 - **fail** `tasks[1].results[11].effect` quote_not_found: quote not found in the PDF text (p. 12): "84.34*** (19.16) | The estimates vary from an 84% increase in builds to a 107% increase in builds."
-- **fail** `study.sample_size` number_not_in_quote: sample_size = 1974 does not appear in its quote
+- **fail** `study.sample_size` number_not_in_quote: sample_size = 2060 does not appear in its quote
 - **fail** `tasks[0].results[0].effect:effect_value` number_not_in_quote: effect_value = 17.58 does not appear in its quote
 - **fail** `tasks[0].results[0].effect:se` number_not_in_quote: se = 12.38 does not appear in its quote
 - **fail** `tasks[0].results[4].effect:effect_value` number_not_in_quote: effect_value = 10.35 does not appear in its quote

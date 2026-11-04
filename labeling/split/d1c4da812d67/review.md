@@ -1,6 +1,6 @@
 # Split extraction, a trial — "I'm Not Sure, But...": Examining the Impact of Large Language Models' Uncertainty Expression on User Reliance and Trust (d1c4da812d67)
 
-Four passes run 2026-11-04 01:00 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 199,762 input and 112,097 output tokens, about $1.74. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:36 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 200,074 input and 110,116 output tokens, about $1.72. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -895,9 +895,10 @@ Screenshots of task variations without printed estimations or axes numbers
 | sample_size | 404 (p. 6 ✓) |
 | preregistered | "yes" (p. 4 ✓) |
 | incentivized | "no" (p. 6 ✓) |
-| focus_topic | ["productivity", "other"] [proposed: overreliance and trust] (p. 2 ✓) |
+| focus_topic | "substitute_complement" (p. 2 ✓) |
+| focus_topic_secondary | [] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study investigates the effect of LLMs expressing uncertainty (first-person vs. general perspective) on user reliance, trust, and accuracy in medical information-seeking tasks." |
+| study_notes | "The study examines how expressing uncertainty in LLM responses affects user reliance and trust." |
 
 ### Task T1
 
@@ -906,10 +907,10 @@ Screenshots of task variations without printed estimations or axes numbers
 | task_id | "T1" |
 | task_name | "Information-seeking tasks" |
 | task_label | "information_search" (p. 4 ✓) |
-| soc_major_group | "not_applicable" (p. 5 ✓) |
+| soc_major_group | "not_applicable" (p. 4 ✓) |
 | task_structure | "closed" (p. 4 ✓) |
 | task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | "Participants answered 8 difficult medical questions with either no AI, a standard AI, or an AI expressing uncertainty." |
+| task_notes | null |
 
 **Arm C**
 
@@ -947,11 +948,11 @@ Screenshots of task variations without printed estimations or axes numbers
 | countries | ["United States"] (p. 6 ✓) |
 | n_arm | 104 (p. 6 ✓) |
 | arm_description | "Participants see AI responses without any expression of uncertainty." (p. 4 ✓) |
-| arm_notes | "Acts as an AI baseline for uncertainty expression conditions." |
-| ai_model | "Microsoft's Copilot in Bing" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "AI system A" (p. 17 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -969,10 +970,10 @@ Screenshots of task variations without printed estimations or axes numbers
 | n_arm | 92 (p. 6 ✓) |
 | arm_description | "Participants see AI responses and half of the time these responses include uncertainty expressed in the first person." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Microsoft's Copilot in Bing" (p. 5 ✓) |
+| ai_model | "AI system A" (p. 17 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T3**
 
@@ -990,10 +991,10 @@ Screenshots of task variations without printed estimations or axes numbers
 | n_arm | 94 (p. 6 ✓) |
 | arm_description | "Participants see AI responses and half of the time these responses include uncertainty expressed in a general perspective." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Microsoft's Copilot in Bing" (p. 5 ✓) |
+| ai_model | "AI system A" (p. 17 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T4**
 
@@ -1010,11 +1011,11 @@ Screenshots of task variations without printed estimations or axes numbers
 | countries | ["United States"] (p. 6 ✓) |
 | n_arm | null (p. 8 ✓) |
 | arm_description | "Instances within the Uncertain1st condition where the AI response does not express uncertainty." (p. 8 ✓) |
-| arm_notes | "Within-subjects baseline for the Uncertain1st arm." |
-| ai_model | "Microsoft's Copilot in Bing" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "AI system A" (p. 17 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T5**
 
@@ -1031,11 +1032,11 @@ Screenshots of task variations without printed estimations or axes numbers
 | countries | ["United States"] (p. 6 ✓) |
 | n_arm | null (p. 8 ✓) |
 | arm_description | "Instances within the Uncertain1st condition where the AI response expresses uncertainty in the first person." (p. 8 ✓) |
-| arm_notes | "Within-subjects treatment for the Uncertain1st arm." |
-| ai_model | "Microsoft's Copilot in Bing" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "AI system A" (p. 17 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T6**
 
@@ -1052,11 +1053,11 @@ Screenshots of task variations without printed estimations or axes numbers
 | countries | ["United States"] (p. 6 ✓) |
 | n_arm | null (p. 8 ✓) |
 | arm_description | "Instances within the UncertainGeneral condition where the AI response does not express uncertainty." (p. 8 ✓) |
-| arm_notes | "Within-subjects baseline for the UncertainGeneral arm." |
-| ai_model | "Microsoft's Copilot in Bing" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "AI system A" (p. 17 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T7**
 
@@ -1073,15 +1074,15 @@ Screenshots of task variations without printed estimations or axes numbers
 | countries | ["United States"] (p. 6 ✓) |
 | n_arm | null (p. 8 ✓) |
 | arm_description | "Instances within the UncertainGeneral condition where the AI response expresses uncertainty in a general perspective." (p. 8 ✓) |
-| arm_notes | "Within-subjects treatment for the UncertainGeneral arm." |
-| ai_model | "Microsoft's Copilot in Bing" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "AI system A" (p. 17 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 8 arm(s), 121 result row(s) (54 reference-arm rows, 121 marked main). Quotes found: 305/305.
+1 task(s), 8 arm(s), 121 result row(s) (54 reference-arm rows, 121 marked main). Quotes found: 306/306.
 
 ### Result rows
 
@@ -1281,19 +1282,11 @@ Screenshots of task variations without printed estimations or axes numbers
 - tasks: 1 of 1 aligned (1 in r2); arms 8 of 8; outcomes 13 of 13
 - estimands: 52 in both runs, 21 only here, 7 only in r2
 - estimates: 4 stable, 48 with a differing field, 15 without a counterpart in r2, 9 extra in r2 (5 matched by their cell under another estimand)
-- design cells equal: study 12/13, tasks 4/4, arms 56/64
+- design cells equal: study 13/14, tasks 4/4, arms 54/64
+- design cells over 0 runs and the primary: 70 agree, 5 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.focus_topic`: the runs give ('other', 'productivity') and ('substitute_complement',)
-- `tasks[0].arms[0].control_type`: the runs give 'no_ai_concurrent' and None
-- `tasks[0].arms[1].ai_model`: the runs give "Microsoft's Copilot in Bing" and 'Microsoft’s Copilot in Bing'
-- `tasks[0].arms[2].ai_model`: the runs give "Microsoft's Copilot in Bing" and 'Microsoft’s Copilot in Bing'
-- `tasks[0].arms[3].ai_model`: the runs give "Microsoft's Copilot in Bing" and 'Microsoft’s Copilot in Bing'
-- `tasks[0].arms[4].ai_model`: the runs give "Microsoft's Copilot in Bing" and 'Microsoft’s Copilot in Bing'
-- `tasks[0].arms[5].ai_model`: the runs give "Microsoft's Copilot in Bing" and 'Microsoft’s Copilot in Bing'
-- `tasks[0].arms[6].ai_model`: the runs give "Microsoft's Copilot in Bing" and 'Microsoft’s Copilot in Bing'
-- `tasks[0].arms[7].ai_model`: the runs give "Microsoft's Copilot in Bing" and 'Microsoft’s Copilot in Bing'
 - `tasks[0].results[1]`: estimate est_E1: run r2 gives n_ref=104, mean_ref=80.9, sd_ref=5.5, n_treat=114, mean_treat=58.4, sd_treat=8.5
 - `tasks[0].results[3]`: estimate est_E2: run r2 gives n_ref=104, n_treat=92
 - `tasks[0].results[4]`: estimate est_E3: run r2 gives n_ref=104, n_treat=94
@@ -1342,3 +1335,8 @@ Disagreements:
 - `tasks[0].results[102]`: estimate est_E59: run r2 gives n_ref=104, n_treat=94
 - `tasks[0].results[106]`: estimate est_E61: run r2 gives n_ref=92, n_treat=92
 - `tasks[0].results[108]`: estimate est_E62: run r2 gives n_ref=94, n_treat=94
+- `study.focus_topic`: 'other' by 2 of 3 readings; also substitute_complement (1)
+- `tasks[0].soc_major_group`: 'not_applicable' by 2 of 3 readings; also 29 (1)
+- `tasks[0].arms[0].control_type`: 'no_ai_concurrent' by 2 of 3 readings; also None (1)
+- `tasks[0].arms[4].control_type`: 'other_ai' by 2 of 3 readings; also other (1)
+- `tasks[0].arms[6].control_type`: 'other_ai' by 2 of 3 readings; also other (1)

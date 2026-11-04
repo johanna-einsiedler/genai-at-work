@@ -6,15 +6,15 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "6c52644521",
- "extracted_at": "2026-11-04 01:19",
+ "schema_hash": "b5d92dfcbc",
+ "extracted_at": "2026-11-04 05:54",
  "abstract_withheld": true,
  "n_tasks": 3,
  "n_arms": 6,
  "n_results": 126,
- "quotes_total": 295,
- "quotes_failed": 0,
- "issues_fail": 1,
+ "quotes_total": 296,
+ "quotes_failed": 1,
+ "issues_fail": 2,
  "issues_warn": 145,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 55,
@@ -22,51 +22,51 @@
   "ratio": 0.5272727272727272
  },
  "usage": {
-  "input_tokens": 67344,
-  "output_tokens": 6598,
-  "thinking_tokens": 6700
+  "input_tokens": 67656,
+  "output_tokens": 7323,
+  "thinking_tokens": 2264
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "evaluated the quality of their answers and the time they took to answer",
-    "page": 3,
-    "model_quote": "evaluate the quality of their answers and the time they took to answer",
-    "_check": "snapped"
+    "quote": "The experimental studies that underpin this narrative show that generative AI both increases and homogenizes individual-level productivity for specific tasks",
+    "page": 2,
+    "_check": "page"
    },
    "research_design": {
     "value": "online_rct",
-    "quote": "For our pre-registered online experiment, we recruited 1,041 respondents",
+    "quote": "For our pre-registered online experiment, we recruited 1,041 respondents who had ChatGPT accounts through the survey company YouGov.",
     "page": 9,
     "proposed": null,
     "_check": "other_page"
    },
    "identification_strategy": {
-    "value": "random_assignment",
-    "quote": "Since treatment allocation is random and demographic attributes are balanced between the two groups",
+    "value": "instrumental_variable",
+    "quote": "We estimated the local average treatment effect (LATE) of using generative AI with a two-stage least squares(2SLS)procedure. Thus, weregressedproductivity Pi onself-reportedcompliancewiththetreatment instructions Ci, instrumented for with treatment assignmentTi.",
     "page": 11,
     "proposed": null,
     "_check": "other_page"
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "The sample was split into a treatment group (N = 504) which was encouraged to use ChatGPT and a control group (N = 537)",
+    "quote": "The sample was split into a treatment group (N = 504) which was encouraged to use ChatGPT and a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
     "page": 9,
     "_check": "other_page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "We obtained two measures of respondents’ performance on the tasks.",
-    "page": 11,
+    "quote": "we recruited a sample of 1,041 working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+    "page": 2,
     "proposed": null,
-    "_check": "other_page"
+    "model_quote": "we recruited a sample of 1,041 working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized to use ChatGPT and a control group.",
+    "_check": "snapped"
    },
    "data_source": {
     "value": [
      "experimental_data"
     ],
-    "quote": "For our pre-registered online experiment, we recruited 1,041 respondents who had ChatGPT accounts through the survey company YouGov.",
+    "quote": "For our pre-registered online experiment, we recruited 1,041 respondents",
     "page": 9,
     "proposed": null,
     "_check": "other_page"
@@ -87,7 +87,7 @@
    "period_end_month": 7,
    "sample_size": {
     "value": 1041,
-    "quote": "we recruited a sample of 1,041 working-age UK residents",
+    "quote": "we recruited a sample of 1,041 working-age UKresidentswithaChatGPTaccount",
     "page": 2,
     "_check": "page"
    },
@@ -104,12 +104,18 @@
     "_check": "other_page"
    },
    "focus_topic": {
-    "value": [
-     "inequality",
-     "productivity"
-    ],
-    "quote": "they increase productivity in non-routine cognitive tasks, and these gains mostly accrue to those with lower levels of productivity.",
+    "value": "productivity",
+    "quote": "we do not know for which tasks generative AI most enhances productivity and how these tasks map onto occupations",
     "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [
+     "inequality"
+    ],
+    "quote": "Thus, in a pattern reminiscent of Simpson’s paradox, generative AI tools at their current level of capability appear to largely replicate existing inequalities between groups",
+    "page": 3,
     "proposed": null,
     "_check": "page"
    },
@@ -117,15 +123,15 @@
     "value": [
      "supply"
     ],
-    "quote": "it will disproportionately impact more educated and professional workers who engage in non-routine cognitive tasks",
-    "page": 2,
+    "quote": "This approach allows us to study the effects of AI use on productivity not only within, but also between a) tasks and b) socio-demographic groups.",
+    "page": 3,
     "_check": "page"
    },
    "study_notes": null,
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "The study clearly details the scale, experimental setup, unit of analysis, and sample size in its methods section."
+     "notes": "Clear descriptions of the online RCT and the IV identification strategy used to compute LATE effects."
     }
    }
   },
@@ -135,7 +141,7 @@
     "task_name": "Email Task",
     "task_label": {
      "value": "editing_feedback",
-     "quote": "Improve email addressing a hypothetical workplace dispute",
+     "quote": "In the first task, participants were presented with an email addressing a hypothetical workplace dispute and were asked to make any improvements they deemed appropriate. The email included deliberate grammatical and spelling errors and was written in a harsh, unprofessional tone.",
      "page": 10,
      "proposed": null,
      "_check": "other_page"
@@ -149,7 +155,7 @@
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "We evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
+     "quote": "We obtained two measures of respondents’ performance on the tasks. First, we evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
      "page": 11,
      "_check": "other_page"
     },
@@ -160,38 +166,38 @@
      "_check": "other_page"
     },
     "knowledge_education": {
-     "value": "Professional communication, diligence, knowledge of spelling and grammar",
+     "value": "Participants needed knowledge of professional communication, diligence, and knowledge of spelling and grammar.",
      "quote": "Professional communication, diligence, knowledge of spelling and grammar",
      "page": 10,
      "_check": "other_page"
     },
     "goal_path_specification": {
-     "value": "The objective was to correct deliberate grammatical and spelling errors and make the tone of the email more constructive.",
+     "value": "Respondents had to identify grammatical and spelling errors in the provided draft email and improve its tone to be more constructive.",
      "quote": "The evaluation criteria consider whether the errors have been corrected and whether the tone of the email has been made more constructive.",
      "page": 10,
      "_check": "other_page"
     },
     "interdependence": {
-     "value": "The task involved revising a single email text with no intermediate feedback mechanism during the work.",
-     "quote": "make any improvements they deemed appropriate.",
+     "value": "A single step task consisting of editing a short email.",
+     "quote": "In the first task, participants were presented with an email addressing a hypothetical workplace dispute and were asked to make any improvements they deemed appropriate.",
      "page": 10,
      "_check": "other_page"
     },
     "resources_context": {
-     "value": "Participants were provided with the draft email to edit.",
-     "quote": "The email included deliberate grammatical and spelling errors and was written in a harsh, unprofessional tone.",
+     "value": "The participants were provided with a short draft email containing errors.",
+     "quote": "participants were presented with an email addressing a hypothetical workplace dispute",
      "page": 10,
      "_check": "other_page"
     },
-    "task_notes": null,
+    "task_notes": "Low complexity task.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task components are comprehensively tabulated in Table 1."
+      "notes": "Well described task characteristics."
      },
      "complexity": {
       "level": "high",
-      "notes": "The knowledge and process requirements are adequately described in the paper."
+      "notes": "Complexity levels are explicitly discussed in the paper."
      }
     },
     "outcomes": [
@@ -243,27 +249,26 @@
       },
       "sample_population": {
        "value": "UK working-age population with a ChatGPT account",
-       "quote": "working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+       "quote": "working-age UKresidentswithaChatGPTaccount",
        "page": 2,
-       "model_quote": "UK working-age residents with a ChatGPT account",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "sample of the UK working-age population.",
-       "page": 10,
+       "quote": "approximates the demographic composition of the UK working-age population",
+       "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "not only knowledge workers are likely to be familiar with the kind of task",
-       "page": 10,
+       "quote": "approximates the demographic composition of the UK working-age population",
+       "page": 9,
        "_check": "other_page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "YouGov could not at the time provide a fully representative sample of ChatGPT users.",
+       "quote": "Despite their best efforts, YouGov could not at the time provide a fully representative sample of ChatGPT users.",
        "page": 9,
        "_check": "other_page"
       },
@@ -271,7 +276,7 @@
        "value": [
         "United Kingdom"
        ],
-       "quote": "working-age UK residents",
+       "quote": "UKresidentswithaChatGPTaccount",
        "page": 2,
        "_check": "page"
       },
@@ -290,33 +295,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "instructed to complete the survey without using ChatGPT",
+       "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
        "page": 9,
        "_check": "other_page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "instructed to complete the survey without using ChatGPT",
+       "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
        "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "instructed to complete the survey without using ChatGPT",
+       "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
        "page": 9,
        "_check": "other_page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "instructed to complete the survey without using ChatGPT",
+       "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
        "page": 9,
        "_check": "other_page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Information about the control arm is explicitly stated."
+        "notes": "Clear descriptions for the reference arm."
        }
       }
      },
@@ -332,27 +337,26 @@
       },
       "sample_population": {
        "value": "UK working-age population with a ChatGPT account",
-       "quote": "working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+       "quote": "working-age UKresidentswithaChatGPTaccount",
        "page": 2,
-       "model_quote": "UK working-age residents with a ChatGPT account",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "sample of the UK working-age population.",
-       "page": 10,
+       "quote": "approximates the demographic composition of the UK working-age population",
+       "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "not only knowledge workers are likely to be familiar with the kind of task",
-       "page": 10,
+       "quote": "approximates the demographic composition of the UK working-age population",
+       "page": 9,
        "_check": "other_page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "YouGov could not at the time provide a fully representative sample of ChatGPT users.",
+       "quote": "Despite their best efforts, YouGov could not at the time provide a fully representative sample of ChatGPT users.",
        "page": 9,
        "_check": "other_page"
       },
@@ -360,7 +364,7 @@
        "value": [
         "United Kingdom"
        ],
-       "quote": "working-age UK residents",
+       "quote": "UKresidentswithaChatGPTaccount",
        "page": 2,
        "_check": "page"
       },
@@ -378,34 +382,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": "ChatGPT",
-       "quote": "instructed to use ChatGPT (treatment group)",
+       "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
        "page": 9,
        "_check": "other_page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "instructed to use ChatGPT (treatment group)",
+       "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
        "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "instructed to use ChatGPT (treatment group)",
+       "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
        "page": 9,
        "_check": "other_page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "",
-       "page": 2,
-       "model_quote": "randomly allocated them to a treatment group that is incentivized to use ChatGPT",
-       "_check": "snapped"
+       "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
+       "page": 9,
+       "_check": "other_page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment arm characteristics are explicit."
+        "notes": "Clear descriptions for the treatment arm."
        }
       }
      }
@@ -3166,7 +3169,7 @@
     "task_name": "Assessment Task",
     "task_label": {
      "value": "evaluation_selection",
-     "quote": "Evaluate persuasiveness of two texts presenting opposing views",
+     "quote": "In the second task, respondents evaluated the persuasiveness of two texts of about 500 words, each presenting opposing views on the merits of a universal basic income.",
      "page": 10,
      "proposed": null,
      "_check": "other_page"
@@ -3180,7 +3183,7 @@
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "We evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
+     "quote": "We obtained two measures of respondents’ performance on the tasks. First, we evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
      "page": 11,
      "_check": "other_page"
     },
@@ -3191,39 +3194,38 @@
      "_check": "other_page"
     },
     "knowledge_education": {
-     "value": "Appraisal of conflicting information, persuasive reasoning",
+     "value": "Participants needed skills in appraisal of conflicting information and persuasive reasoning.",
      "quote": "Appraisal of conflicting information, persuasive reasoning",
      "page": 10,
      "_check": "other_page"
     },
     "goal_path_specification": {
-     "value": "Participants evaluated which text was more persuasive and provided a well-reasoned assessment of the texts.",
-     "quote": "The answers were graded based on whether they provided a well-reasoned and comprehensive assessment.",
+     "value": "Respondents had to provide a well-reasoned and comprehensive assessment evaluating the persuasiveness of two texts.",
+     "quote": "The answers were graded based on whether they provided a well-reasoned and comprehensive assessment. It was immaterial which text was chosen as the more persuasive one",
      "page": 10,
      "_check": "other_page"
     },
     "interdependence": {
-     "value": "The task was a single self-contained assessment step without feedback from external sources.",
-     "quote": "evaluated the persuasiveness of two texts of about 500 words",
-     "page": 11,
-     "model_quote": "evaluate the persuasiveness of two texts of about 500 words",
-     "_check": "snapped"
-    },
-    "resources_context": {
-     "value": "Participants were given two short texts with opposing arguments regarding a universal basic income.",
-     "quote": "two texts of about 500 words, each presenting opposing views on the merits of a universal basic income.",
+     "value": "A single step task consisting of providing an evaluation text.",
+     "quote": "In the second task, respondents evaluated the persuasiveness of two texts of about 500 words, each presenting opposing views",
      "page": 10,
      "_check": "other_page"
     },
-    "task_notes": null,
+    "resources_context": {
+     "value": "Participants were provided with two texts of about 500 words presenting opposing views.",
+     "quote": "evaluated the persuasiveness of two texts of about 500 words, each presenting opposing views on the merits of a universal basic income.",
+     "page": 10,
+     "_check": "other_page"
+    },
+    "task_notes": "Medium complexity task, with high ambiguity.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task components are comprehensively tabulated in Table 1."
+      "notes": "Well described task characteristics."
      },
      "complexity": {
       "level": "high",
-      "notes": "The knowledge and process requirements are adequately described in the paper."
+      "notes": "Complexity levels are explicitly discussed in the paper."
      }
     },
     "outcomes": [
@@ -3275,27 +3277,26 @@
       },
       "sample_population": {
        "value": "UK working-age population with a ChatGPT account",
-       "quote": "working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+       "quote": "working-age UKresidentswithaChatGPTaccount",
        "page": 2,
-       "model_quote": "UK working-age residents with a ChatGPT account",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "sample of the UK working-age population.",
-       "page": 10,
+       "quote": "approximates the demographic composition of the UK working-age population",
+       "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "not only knowledge workers are likely to be familiar with the kind of task",
-       "page": 10,
+       "quote": "approximates the demographic composition of the UK working-age population",
+       "page": 9,
        "_check": "other_page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "YouGov could not at the time provide a fully representative sample of ChatGPT users.",
+       "quote": "Despite their best efforts, YouGov could not at the time provide a fully representative sample of ChatGPT users.",
        "page": 9,
        "_check": "other_page"
       },
@@ -3303,7 +3304,7 @@
        "value": [
         "United Kingdom"
        ],
-       "quote": "working-age UK residents",
+       "quote": "UKresidentswithaChatGPTaccount",
        "page": 2,
        "_check": "page"
       },
@@ -3322,33 +3323,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "instructed to complete the survey without using ChatGPT",
+       "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
        "page": 9,
        "_check": "other_page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "instructed to complete the survey without using ChatGPT",
+       "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
        "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "instructed to complete the survey without using ChatGPT",
+       "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
        "page": 9,
        "_check": "other_page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "instructed to complete the survey without using ChatGPT",
+       "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
        "page": 9,
        "_check": "other_page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Information about the control arm is explicitly stated."
+        "notes": "Clear descriptions for the reference arm."
        }
       }
      },
@@ -3364,27 +3365,26 @@
       },
       "sample_population": {
        "value": "UK working-age population with a ChatGPT account",
-       "quote": "working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+       "quote": "working-age UKresidentswithaChatGPTaccount",
        "page": 2,
-       "model_quote": "UK working-age residents with a ChatGPT account",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "sample of the UK working-age population.",
-       "page": 10,
+       "quote": "approximates the demographic composition of the UK working-age population",
+       "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "not only knowledge workers are likely to be familiar with the kind of task",
-       "page": 10,
+       "quote": "approximates the demographic composition of the UK working-age population",
+       "page": 9,
        "_check": "other_page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "YouGov could not at the time provide a fully representative sample of ChatGPT users.",
+       "quote": "Despite their best efforts, YouGov could not at the time provide a fully representative sample of ChatGPT users.",
        "page": 9,
        "_check": "other_page"
       },
@@ -3392,7 +3392,7 @@
        "value": [
         "United Kingdom"
        ],
-       "quote": "working-age UK residents",
+       "quote": "UKresidentswithaChatGPTaccount",
        "page": 2,
        "_check": "page"
       },
@@ -3410,34 +3410,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": "ChatGPT",
-       "quote": "instructed to use ChatGPT (treatment group)",
+       "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
        "page": 9,
        "_check": "other_page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "instructed to use ChatGPT (treatment group)",
+       "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
        "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "instructed to use ChatGPT (treatment group)",
+       "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
        "page": 9,
        "_check": "other_page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "",
-       "page": 2,
-       "model_quote": "randomly allocated them to a treatment group that is incentivized to use ChatGPT",
-       "_check": "snapped"
+       "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
+       "page": 9,
+       "_check": "other_page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment arm characteristics are explicit."
+        "notes": "Clear descriptions for the treatment arm."
        }
       }
      }
@@ -6202,7 +6201,7 @@
     "task_name": "Comprehension Task",
     "task_label": {
      "value": "problem_solving_reasoning",
-     "quote": "Answer questions about a complex text",
+     "quote": "In the final task we asked participants to answer three short questions about a complex text on the economic history of Ireland.",
      "page": 10,
      "proposed": null,
      "_check": "other_page"
@@ -6216,7 +6215,7 @@
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "We evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
+     "quote": "We obtained two measures of respondents’ performance on the tasks. First, we evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
      "page": 11,
      "_check": "other_page"
     },
@@ -6227,38 +6226,38 @@
      "_check": "other_page"
     },
     "knowledge_education": {
-     "value": "Dealing with complex information, precision",
+     "value": "Participants needed precision and skills in dealing with complex information.",
      "quote": "Dealing with complex information, precision",
      "page": 10,
      "_check": "other_page"
     },
     "goal_path_specification": {
-     "value": "Participants needed to deduce and correctly distill the relevant information to answer three reading comprehension questions.",
+     "value": "Respondents had to correctly distill relevant information from a complex text to answer three short questions.",
      "quote": "The grading criteria evaluate whether respondents correctly distilled the relevant information from the text.",
      "page": 10,
      "_check": "other_page"
     },
     "interdependence": {
-     "value": "Answering the three questions was a single self-contained task without mid-task feedback.",
-     "quote": "answer three short questions",
+     "value": "Answering three short questions regarding a text.",
+     "quote": "answer three short questions about a complex text",
      "page": 10,
      "_check": "other_page"
     },
     "resources_context": {
-     "value": "Participants were given a reading comprehension passage.",
-     "quote": "a complex text on the economic history of Ireland.",
+     "value": "Participants were provided with a complex text on the economic history of Ireland, adapted from a practice test.",
+     "quote": "complex text on the economic history of Ireland. The text and questions are adapted from a publicly available LSAT practice test",
      "page": 10,
-     "_check": "other_page"
+     "_check": "not_found"
     },
-    "task_notes": null,
+    "task_notes": "High complexity task.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task components are comprehensively tabulated in Table 1."
+      "notes": "Well described task characteristics."
      },
      "complexity": {
       "level": "high",
-      "notes": "The knowledge and process requirements are adequately described in the paper."
+      "notes": "Complexity levels are explicitly discussed in the paper."
      }
     },
     "outcomes": [
@@ -6310,27 +6309,26 @@
       },
       "sample_population": {
        "value": "UK working-age population with a ChatGPT account",
-       "quote": "working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+       "quote": "working-age UKresidentswithaChatGPTaccount",
        "page": 2,
-       "model_quote": "UK working-age residents with a ChatGPT account",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "sample of the UK working-age population.",
-       "page": 10,
+       "quote": "approximates the demographic composition of the UK working-age population",
+       "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "not only knowledge workers are likely to be familiar with the kind of task",
-       "page": 10,
+       "quote": "approximates the demographic composition of the UK working-age population",
+       "page": 9,
        "_check": "other_page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "YouGov could not at the time provide a fully representative sample of ChatGPT users.",
+       "quote": "Despite their best efforts, YouGov could not at the time provide a fully representative sample of ChatGPT users.",
        "page": 9,
        "_check": "other_page"
       },
@@ -6338,7 +6336,7 @@
        "value": [
         "United Kingdom"
        ],
-       "quote": "working-age UK residents",
+       "quote": "UKresidentswithaChatGPTaccount",
        "page": 2,
        "_check": "page"
       },
@@ -6357,33 +6355,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "instructed to complete the survey without using ChatGPT",
+       "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
        "page": 9,
        "_check": "other_page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "instructed to complete the survey without using ChatGPT",
+       "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
        "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "instructed to complete the survey without using ChatGPT",
+       "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
        "page": 9,
        "_check": "other_page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "instructed to complete the survey without using ChatGPT",
+       "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
        "page": 9,
        "_check": "other_page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Information about the control arm is explicitly stated."
+        "notes": "Clear descriptions for the reference arm."
        }
       }
      },
@@ -6399,27 +6397,26 @@
       },
       "sample_population": {
        "value": "UK working-age population with a ChatGPT account",
-       "quote": "working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+       "quote": "working-age UKresidentswithaChatGPTaccount",
        "page": 2,
-       "model_quote": "UK working-age residents with a ChatGPT account",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "sample of the UK working-age population.",
-       "page": 10,
+       "quote": "approximates the demographic composition of the UK working-age population",
+       "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "not only knowledge workers are likely to be familiar with the kind of task",
-       "page": 10,
+       "quote": "approximates the demographic composition of the UK working-age population",
+       "page": 9,
        "_check": "other_page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "YouGov could not at the time provide a fully representative sample of ChatGPT users.",
+       "quote": "Despite their best efforts, YouGov could not at the time provide a fully representative sample of ChatGPT users.",
        "page": 9,
        "_check": "other_page"
       },
@@ -6427,7 +6424,7 @@
        "value": [
         "United Kingdom"
        ],
-       "quote": "working-age UK residents",
+       "quote": "UKresidentswithaChatGPTaccount",
        "page": 2,
        "_check": "page"
       },
@@ -6445,34 +6442,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": "ChatGPT",
-       "quote": "instructed to use ChatGPT (treatment group)",
+       "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
        "page": 9,
        "_check": "other_page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "instructed to use ChatGPT (treatment group)",
+       "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
        "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "instructed to use ChatGPT (treatment group)",
+       "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
        "page": 9,
        "_check": "other_page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "",
-       "page": 2,
-       "model_quote": "randomly allocated them to a treatment group that is incentivized to use ChatGPT",
-       "_check": "snapped"
+       "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
+       "page": 9,
+       "_check": "other_page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment arm characteristics are explicit."
+        "notes": "Clear descriptions for the treatment arm."
        }
       }
      }
@@ -9233,38 +9229,38 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "evaluated the quality of their answers and the time they took to answer",
-   "page": 3,
-   "check": "snapped",
-   "model_quote": "evaluate the quality of their answers and the time they took to answer"
+   "quote": "The experimental studies that underpin this narrative show that generative AI both increases and homogenizes individual-level productivity for specific tasks",
+   "page": 2,
+   "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "For our pre-registered online experiment, we recruited 1,041 respondents",
+   "quote": "For our pre-registered online experiment, we recruited 1,041 respondents who had ChatGPT accounts through the survey company YouGov.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "study.identification_strategy",
-   "quote": "Since treatment allocation is random and demographic attributes are balanced between the two groups",
+   "quote": "We estimated the local average treatment effect (LATE) of using generative AI with a two-stage least squares(2SLS)procedure. Thus, weregressedproductivity Pi onself-reportedcompliancewiththetreatment instructions Ci, instrumented for with treatment assignmentTi.",
    "page": 11,
    "check": "other_page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "The sample was split into a treatment group (N = 504) which was encouraged to use ChatGPT and a control group (N = 537)",
+   "quote": "The sample was split into a treatment group (N = 504) which was encouraged to use ChatGPT and a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "We obtained two measures of respondents’ performance on the tasks.",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we recruited a sample of 1,041 working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+   "page": 2,
+   "check": "snapped",
+   "model_quote": "we recruited a sample of 1,041 working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized to use ChatGPT and a control group."
   },
   {
    "path": "study.data_source",
-   "quote": "For our pre-registered online experiment, we recruited 1,041 respondents who had ChatGPT accounts through the survey company YouGov.",
+   "quote": "For our pre-registered online experiment, we recruited 1,041 respondents",
    "page": 9,
    "check": "other_page"
   },
@@ -9282,7 +9278,7 @@
   },
   {
    "path": "study.sample_size",
-   "quote": "we recruited a sample of 1,041 working-age UK residents",
+   "quote": "we recruited a sample of 1,041 working-age UKresidentswithaChatGPTaccount",
    "page": 2,
    "check": "page"
   },
@@ -9300,19 +9296,25 @@
   },
   {
    "path": "study.focus_topic",
-   "quote": "they increase productivity in non-routine cognitive tasks, and these gains mostly accrue to those with lower levels of productivity.",
+   "quote": "we do not know for which tasks generative AI most enhances productivity and how these tasks map onto occupations",
    "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "Thus, in a pattern reminiscent of Simpson’s paradox, generative AI tools at their current level of capability appear to largely replicate existing inequalities between groups",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "it will disproportionately impact more educated and professional workers who engage in non-routine cognitive tasks",
-   "page": 2,
+   "quote": "This approach allows us to study the effects of AI use on productivity not only within, but also between a) tasks and b) socio-demographic groups.",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "Improve email addressing a hypothetical workplace dispute",
+   "quote": "In the first task, participants were presented with an email addressing a hypothetical workplace dispute and were asked to make any improvements they deemed appropriate. The email included deliberate grammatical and spelling errors and was written in a harsh, unprofessional tone.",
    "page": 10,
    "check": "other_page"
   },
@@ -9325,7 +9327,7 @@
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "We evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
+   "quote": "We obtained two measures of respondents’ performance on the tasks. First, we evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
    "page": 11,
    "check": "other_page"
   },
@@ -9349,13 +9351,13 @@
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "make any improvements they deemed appropriate.",
+   "quote": "In the first task, participants were presented with an email addressing a hypothetical workplace dispute and were asked to make any improvements they deemed appropriate.",
    "page": 10,
    "check": "other_page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "The email included deliberate grammatical and spelling errors and was written in a harsh, unprofessional tone.",
+   "quote": "participants were presented with an email addressing a hypothetical workplace dispute",
    "page": 10,
    "check": "other_page"
   },
@@ -9367,32 +9369,31 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+   "quote": "working-age UKresidentswithaChatGPTaccount",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "UK working-age residents with a ChatGPT account"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "sample of the UK working-age population.",
-   "page": 10,
+   "quote": "approximates the demographic composition of the UK working-age population",
+   "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "not only knowledge workers are likely to be familiar with the kind of task",
-   "page": 10,
+   "quote": "approximates the demographic composition of the UK working-age population",
+   "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "YouGov could not at the time provide a fully representative sample of ChatGPT users.",
+   "quote": "Despite their best efforts, YouGov could not at the time provide a fully representative sample of ChatGPT users.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "working-age UK residents",
+   "quote": "UKresidentswithaChatGPTaccount",
    "page": 2,
    "check": "page"
   },
@@ -9410,56 +9411,55 @@
   },
   {
    "path": "tasks[0].arms[0].ai_model",
-   "quote": "instructed to complete the survey without using ChatGPT",
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "instructed to complete the survey without using ChatGPT",
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
-   "quote": "instructed to complete the survey without using ChatGPT",
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
-   "quote": "instructed to complete the survey without using ChatGPT",
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+   "quote": "working-age UKresidentswithaChatGPTaccount",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "UK working-age residents with a ChatGPT account"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "sample of the UK working-age population.",
-   "page": 10,
+   "quote": "approximates the demographic composition of the UK working-age population",
+   "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "not only knowledge workers are likely to be familiar with the kind of task",
-   "page": 10,
+   "quote": "approximates the demographic composition of the UK working-age population",
+   "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "YouGov could not at the time provide a fully representative sample of ChatGPT users.",
+   "quote": "Despite their best efforts, YouGov could not at the time provide a fully representative sample of ChatGPT users.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "working-age UK residents",
+   "quote": "UKresidentswithaChatGPTaccount",
    "page": 2,
    "check": "page"
   },
@@ -9471,32 +9471,31 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "instructed to use ChatGPT (treatment group)",
+   "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "instructed to use ChatGPT (treatment group)",
+   "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "instructed to use ChatGPT (treatment group)",
+   "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "",
-   "page": 2,
-   "check": "snapped",
-   "model_quote": "randomly allocated them to a treatment group that is incentivized to use ChatGPT"
+   "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
+   "page": 9,
+   "check": "other_page"
   },
   {
    "path": "tasks[1].task_label",
-   "quote": "Evaluate persuasiveness of two texts presenting opposing views",
+   "quote": "In the second task, respondents evaluated the persuasiveness of two texts of about 500 words, each presenting opposing views on the merits of a universal basic income.",
    "page": 10,
    "check": "other_page"
   },
@@ -9509,7 +9508,7 @@
   },
   {
    "path": "tasks[1].task_structure",
-   "quote": "We evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
+   "quote": "We obtained two measures of respondents’ performance on the tasks. First, we evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
    "page": 11,
    "check": "other_page"
   },
@@ -9527,20 +9526,19 @@
   },
   {
    "path": "tasks[1].goal_path_specification",
-   "quote": "The answers were graded based on whether they provided a well-reasoned and comprehensive assessment.",
+   "quote": "The answers were graded based on whether they provided a well-reasoned and comprehensive assessment. It was immaterial which text was chosen as the more persuasive one",
    "page": 10,
    "check": "other_page"
   },
   {
    "path": "tasks[1].interdependence",
-   "quote": "evaluated the persuasiveness of two texts of about 500 words",
-   "page": 11,
-   "check": "snapped",
-   "model_quote": "evaluate the persuasiveness of two texts of about 500 words"
+   "quote": "In the second task, respondents evaluated the persuasiveness of two texts of about 500 words, each presenting opposing views",
+   "page": 10,
+   "check": "other_page"
   },
   {
    "path": "tasks[1].resources_context",
-   "quote": "two texts of about 500 words, each presenting opposing views on the merits of a universal basic income.",
+   "quote": "evaluated the persuasiveness of two texts of about 500 words, each presenting opposing views on the merits of a universal basic income.",
    "page": 10,
    "check": "other_page"
   },
@@ -9552,32 +9550,31 @@
   },
   {
    "path": "tasks[1].arms[0].sample_population",
-   "quote": "working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+   "quote": "working-age UKresidentswithaChatGPTaccount",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "UK working-age residents with a ChatGPT account"
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[0].sample_population_type",
-   "quote": "sample of the UK working-age population.",
-   "page": 10,
+   "quote": "approximates the demographic composition of the UK working-age population",
+   "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[0].sample_expertise",
-   "quote": "not only knowledge workers are likely to be familiar with the kind of task",
-   "page": 10,
+   "quote": "approximates the demographic composition of the UK working-age population",
+   "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[0].sample_representativeness",
-   "quote": "YouGov could not at the time provide a fully representative sample of ChatGPT users.",
+   "quote": "Despite their best efforts, YouGov could not at the time provide a fully representative sample of ChatGPT users.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[0].countries",
-   "quote": "working-age UK residents",
+   "quote": "UKresidentswithaChatGPTaccount",
    "page": 2,
    "check": "page"
   },
@@ -9595,56 +9592,55 @@
   },
   {
    "path": "tasks[1].arms[0].ai_model",
-   "quote": "instructed to complete the survey without using ChatGPT",
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[0].ai_role",
-   "quote": "instructed to complete the survey without using ChatGPT",
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[0].is_agentic",
-   "quote": "instructed to complete the survey without using ChatGPT",
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[0].ai_measure",
-   "quote": "instructed to complete the survey without using ChatGPT",
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[1].sample_population",
-   "quote": "working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+   "quote": "working-age UKresidentswithaChatGPTaccount",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "UK working-age residents with a ChatGPT account"
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[1].sample_population_type",
-   "quote": "sample of the UK working-age population.",
-   "page": 10,
+   "quote": "approximates the demographic composition of the UK working-age population",
+   "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[1].sample_expertise",
-   "quote": "not only knowledge workers are likely to be familiar with the kind of task",
-   "page": 10,
+   "quote": "approximates the demographic composition of the UK working-age population",
+   "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[1].sample_representativeness",
-   "quote": "YouGov could not at the time provide a fully representative sample of ChatGPT users.",
+   "quote": "Despite their best efforts, YouGov could not at the time provide a fully representative sample of ChatGPT users.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[1].countries",
-   "quote": "working-age UK residents",
+   "quote": "UKresidentswithaChatGPTaccount",
    "page": 2,
    "check": "page"
   },
@@ -9656,32 +9652,31 @@
   },
   {
    "path": "tasks[1].arms[1].ai_model",
-   "quote": "instructed to use ChatGPT (treatment group)",
+   "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[1].ai_role",
-   "quote": "instructed to use ChatGPT (treatment group)",
+   "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[1].is_agentic",
-   "quote": "instructed to use ChatGPT (treatment group)",
+   "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[1].arms[1].ai_measure",
-   "quote": "",
-   "page": 2,
-   "check": "snapped",
-   "model_quote": "randomly allocated them to a treatment group that is incentivized to use ChatGPT"
+   "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
+   "page": 9,
+   "check": "other_page"
   },
   {
    "path": "tasks[2].task_label",
-   "quote": "Answer questions about a complex text",
+   "quote": "In the final task we asked participants to answer three short questions about a complex text on the economic history of Ireland.",
    "page": 10,
    "check": "other_page"
   },
@@ -9694,7 +9689,7 @@
   },
   {
    "path": "tasks[2].task_structure",
-   "quote": "We evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
+   "quote": "We obtained two measures of respondents’ performance on the tasks. First, we evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme",
    "page": 11,
    "check": "other_page"
   },
@@ -9718,15 +9713,15 @@
   },
   {
    "path": "tasks[2].interdependence",
-   "quote": "answer three short questions",
+   "quote": "answer three short questions about a complex text",
    "page": 10,
    "check": "other_page"
   },
   {
    "path": "tasks[2].resources_context",
-   "quote": "a complex text on the economic history of Ireland.",
+   "quote": "complex text on the economic history of Ireland. The text and questions are adapted from a publicly available LSAT practice test",
    "page": 10,
-   "check": "other_page"
+   "check": "not_found"
   },
   {
    "path": "tasks[2].arms[0].control_type",
@@ -9736,32 +9731,31 @@
   },
   {
    "path": "tasks[2].arms[0].sample_population",
-   "quote": "working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+   "quote": "working-age UKresidentswithaChatGPTaccount",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "UK working-age residents with a ChatGPT account"
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[0].sample_population_type",
-   "quote": "sample of the UK working-age population.",
-   "page": 10,
+   "quote": "approximates the demographic composition of the UK working-age population",
+   "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[0].sample_expertise",
-   "quote": "not only knowledge workers are likely to be familiar with the kind of task",
-   "page": 10,
+   "quote": "approximates the demographic composition of the UK working-age population",
+   "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[0].sample_representativeness",
-   "quote": "YouGov could not at the time provide a fully representative sample of ChatGPT users.",
+   "quote": "Despite their best efforts, YouGov could not at the time provide a fully representative sample of ChatGPT users.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[0].countries",
-   "quote": "working-age UK residents",
+   "quote": "UKresidentswithaChatGPTaccount",
    "page": 2,
    "check": "page"
   },
@@ -9779,56 +9773,55 @@
   },
   {
    "path": "tasks[2].arms[0].ai_model",
-   "quote": "instructed to complete the survey without using ChatGPT",
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[0].ai_role",
-   "quote": "instructed to complete the survey without using ChatGPT",
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[0].is_agentic",
-   "quote": "instructed to complete the survey without using ChatGPT",
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[0].ai_measure",
-   "quote": "instructed to complete the survey without using ChatGPT",
+   "quote": "a control group (N = 537) which was instructed to complete the survey without using ChatGPT.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[1].sample_population",
-   "quote": "working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized",
+   "quote": "working-age UKresidentswithaChatGPTaccount",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "UK working-age residents with a ChatGPT account"
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[1].sample_population_type",
-   "quote": "sample of the UK working-age population.",
-   "page": 10,
+   "quote": "approximates the demographic composition of the UK working-age population",
+   "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[1].sample_expertise",
-   "quote": "not only knowledge workers are likely to be familiar with the kind of task",
-   "page": 10,
+   "quote": "approximates the demographic composition of the UK working-age population",
+   "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[1].sample_representativeness",
-   "quote": "YouGov could not at the time provide a fully representative sample of ChatGPT users.",
+   "quote": "Despite their best efforts, YouGov could not at the time provide a fully representative sample of ChatGPT users.",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[1].countries",
-   "quote": "working-age UK residents",
+   "quote": "UKresidentswithaChatGPTaccount",
    "page": 2,
    "check": "page"
   },
@@ -9840,28 +9833,27 @@
   },
   {
    "path": "tasks[2].arms[1].ai_model",
-   "quote": "instructed to use ChatGPT (treatment group)",
+   "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[1].ai_role",
-   "quote": "instructed to use ChatGPT (treatment group)",
+   "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[1].is_agentic",
-   "quote": "instructed to use ChatGPT (treatment group)",
+   "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[2].arms[1].ai_measure",
-   "quote": "",
-   "page": 2,
-   "check": "snapped",
-   "model_quote": "randomly allocated them to a treatment group that is incentivized to use ChatGPT"
+   "quote": "a treatment group (N = 504) which was encouraged to use ChatGPT",
+   "page": 9,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].results[0].stats",
@@ -11017,6 +11009,12 @@
   }
  ],
  "issues": [
+  {
+   "path": "tasks[2].resources_context",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"complex text on the economic history of Ireland. The text and questions are adapted from a publicly available LSAT pract\""
+  },
   {
    "path": "tasks[0].results[1].effect:n_obs",
    "code": "number_on_page_not_in_quote",

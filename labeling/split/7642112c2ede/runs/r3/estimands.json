@@ -1,0 +1,527 @@
+{
+ "tasks": [
+  {
+   "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect",
+   "page": 59,
+   "task_id": "T1",
+   "name": "GitHub user activity before and during ChatGPT ban",
+   "description": "Daily GitHub commit and repository event types analyzed over a four-week period to assess collaboration, code quality, and code efficiency.",
+   "sample": "10,520 individual GitHub users (Italian and German) in Python repositories",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect",
+   "page": 59,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "German developers",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Unrestricted access to ChatGPT (unaffected by ban)",
+   "sample": "German GitHub users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect",
+   "page": 59,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Italian developers",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT ban (loss of access)",
+   "sample": "Italian GitHub users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "For RQ1 for example, it would be the log-transformed collaboration activity-level, defined by its entity (user) and time period.",
+   "page": 30,
+   "outcome_id": "O1",
+   "measure": "Collaboration (l_collab)",
+   "unit": "log daily events",
+   "direction": "up",
+   "how_measured": "Log-transformed collaboration activity-level defined by user and time period based on GitHub event types.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "regarding code quality, we can conclude a positive change in the parameter, which implies that more errors have been made after the ban, meaning that the code quality decreased.",
+   "page": 44,
+   "outcome_id": "O2",
+   "measure": "Code quality (l_error)",
+   "unit": "log daily error commits",
+   "direction": "down",
+   "how_measured": "Log-transformed daily GitHub error commits.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "other_page"
+  },
+  {
+   "quote": "With an increase of the total events, we can assume that code efficiency decreased during the ban, if we consider that l_totalEvents is measured by the sum of different event types, which include IssueEvents.",
+   "page": 44,
+   "outcome_id": "O3",
+   "measure": "Code efficiency (l_totalEvents)",
+   "unit": "log daily total events",
+   "direction": "down",
+   "how_measured": "Log-transformed daily GitHub total efficiency events.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.",
+   "page": 44,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Individual Users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Individual Users.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.",
+   "page": 44,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Individual Users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Individual Users.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.",
+   "page": 44,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Individual Users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Individual Users.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.",
+   "page": 44,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Organizations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Organizations.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.",
+   "page": 44,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Organizations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Organizations.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.",
+   "page": 44,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Organizations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Organizations.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Weekend & Holidays",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Weekend & Holidays.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Weekend & Holidays",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Weekend & Holidays.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Weekend & Holidays",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Weekend & Holidays.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.",
+   "page": 51,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Organization Users on Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Organization Users on Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.",
+   "page": 51,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Organization Users on Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Organization Users on Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.",
+   "page": 51,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Organization Users on Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Organization Users on Business days.",
+   "check": "page"
+  },
+  {
+   "quote": "To confirm such a hypothesis, we are utilizing the dynamic DID regression introduced in section 2.4",
+   "page": 46,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Organizations",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Organizations, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "To confirm such a hypothesis, we are utilizing the dynamic DID regression introduced in section 2.4",
+   "page": 46,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Organizations",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Organizations, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "To confirm such a hypothesis, we are utilizing the dynamic DID regression introduced in section 2.4",
+   "page": 46,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Organizations",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Organizations, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the shown coefficient values and significance do present causal effects now that we have eliminated a big part of the previously demonstrated heterogeneity, we run three dynamic DID regressions",
+   "page": 49,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Business days",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Business days, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the shown coefficient values and significance do present causal effects now that we have eliminated a big part of the previously demonstrated heterogeneity, we run three dynamic DID regressions",
+   "page": 49,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Business days",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Business days, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the shown coefficient values and significance do present causal effects now that we have eliminated a big part of the previously demonstrated heterogeneity, we run three dynamic DID regressions",
+   "page": 49,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Business days",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Business days, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.",
+   "page": 52,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Organization Users on Business days",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Collaboration (l_collab), for Organization Users on Business days, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.",
+   "page": 52,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Organization Users on Business days",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code quality (l_error), for Organization Users on Business days, at daily relative to the ban's start.",
+   "check": "page"
+  },
+  {
+   "quote": "Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.",
+   "page": 52,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Organization Users on Business days",
+   "horizon": "daily relative to the ban's start",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In GitHub user activity before and during ChatGPT ban, Italian developers versus German developers on Code efficiency (l_totalEvents), for Organization Users on Business days, at daily relative to the ban's start.",
+   "check": "page"
+  }
+ ]
+}

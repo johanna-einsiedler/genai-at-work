@@ -19,19 +19,25 @@
   "estimates_other_estimand": 25,
   "design_agreement": {
    "study": [
-    10,
-    13
+    9,
+    14
    ],
    "tasks": [
-    14,
+    11,
     16
    ],
    "arms": [
-    60,
+    67,
     80
    ]
   },
-  "share_unstable_estimates": 0.7815126050420168
+  "share_unstable_estimates": 0.7815126050420168,
+  "design_majority": {
+   "agree": 116,
+   "settled": 15,
+   "unsettled": 15,
+   "wording": 8
+  }
  },
  "alignment": {
   "tid_map": {
@@ -78,20 +84,20 @@
    "out_average_offer_rate": "out_exp"
   },
   "estimands": {
+   "est_surv_pos": "est_survey_positive_sentiment",
    "est_surv_int": "est_stressful",
+   "est_nps": "est_nps",
    "est_offer_unc": "est_job_offer_all",
+   "est_start_cond": "est_job_started_cond",
+   "est_start_unc": "est_job_started_all",
    "est_score_walkin": "est_interview_score_walkin",
    "est_score_full": "est_interview_score_full",
-   "est_exp_interaction": "est_average_offer_rate",
-   "est_sent": "est_negative_sentiment",
-   "est_nps": "est_nps",
    "est_surv_rec": "est_recruiter_quality_index",
-   "est_surv_pos": "est_survey_positive_sentiment",
+   "est_sent": "est_negative_sentiment",
    "est_ret2_cond": "est_retention_60d_all",
    "est_ret3_cond": "est_retention_60d_cond",
-   "est_accept": "est_retention_120d_cond",
-   "est_start_cond": "est_job_started_cond",
-   "est_start_unc": "est_job_started_all"
+   "est_exp_interaction": "est_average_offer_rate",
+   "est_accept": "est_retention_120d_cond"
   },
   "estimands_only_primary": [
    "est_ret1_unc",
@@ -800,7 +806,9 @@
     ],
     [
      "experimental_data",
-     "private_admin_data"
+     "firm_survey",
+     "private_admin_data",
+     "worker_household_survey"
     ]
    ],
    "period_start_year": [
@@ -820,24 +828,28 @@
     "yes"
    ],
    "incentivized": [
-    "yes",
-    "not_stated"
+    "no",
+    "yes"
    ],
    "focus_topic": [
+    "productivity",
+    "substitute_complement"
+   ],
+   "focus_topic_secondary": [
     [
-     "productivity",
      "substitute_complement"
     ],
     [
+     "entry_level",
      "productivity"
     ]
    ],
    "focus_dimension": [
     [
-     "demand",
      "supply"
     ],
     [
+     "demand",
      "supply"
     ]
    ]
@@ -845,11 +857,11 @@
   "tasks": {
    "T1": {
     "task_label": [
-     "other",
-     "persuasion_negotiation"
+     "evaluation_selection",
+     "other"
     ],
     "soc_major_group": [
-     "43",
+     "not_applicable",
      "43"
     ],
     "task_structure": [
@@ -864,11 +876,11 @@
    "T2": {
     "task_label": [
      "customer_interaction",
-     "persuasion_negotiation"
+     "evaluation_selection"
     ],
     "soc_major_group": [
      "43",
-     "43"
+     "13"
     ],
     "task_structure": [
      "open_ended",
@@ -908,7 +920,7 @@
     ],
     "task_structure": [
      "open_ended",
-     "open_ended"
+     "closed"
     ],
     "task_embodiment": [
      "remote",
@@ -928,7 +940,7 @@
     ],
     "sample_expertise": [
      "novice",
-     "intermediate"
+     "novice"
     ],
     "sample_representativeness": [
      "non_representative_sample",
@@ -962,7 +974,7 @@
     ],
     "sample_expertise": [
      "novice",
-     "intermediate"
+     "novice"
     ],
     "sample_representativeness": [
      "non_representative_sample",
@@ -974,7 +986,7 @@
     ],
     "ai_role": [
      "ai_only",
-     "other"
+     "ai_only"
     ],
     "is_agentic": [
      true,
@@ -996,7 +1008,7 @@
     ],
     "sample_expertise": [
      "novice",
-     "intermediate"
+     "novice"
     ],
     "sample_representativeness": [
      "non_representative_sample",
@@ -1030,7 +1042,7 @@
     ],
     "sample_expertise": [
      "novice",
-     "intermediate"
+     "novice"
     ],
     "sample_representativeness": [
      "non_representative_sample",
@@ -1042,7 +1054,7 @@
     ],
     "ai_role": [
      "ai_only",
-     "other"
+     "ai_only"
     ],
     "is_agentic": [
      true,
@@ -1055,16 +1067,16 @@
    },
    "T2/C": {
     "control_type": [
-     "no_ai_concurrent",
+     "no_ai_prior",
      "no_ai_concurrent"
     ],
     "sample_population_type": [
-     "general_population",
-     "general_population"
+     "professionals_in_domain",
+     "professionals_in_domain"
     ],
     "sample_expertise": [
      "novice",
-     "intermediate"
+     "expert"
     ],
     "sample_representativeness": [
      "non_representative_sample",
@@ -1093,12 +1105,12 @@
      null
     ],
     "sample_population_type": [
-     "general_population",
-     "general_population"
+     "professionals_in_domain",
+     "professionals_in_domain"
     ],
     "sample_expertise": [
      "novice",
-     "intermediate"
+     "expert"
     ],
     "sample_representativeness": [
      "non_representative_sample",
@@ -1109,11 +1121,11 @@
      null
     ],
     "ai_role": [
-     "none",
-     "other"
+     "other",
+     "ai_only"
     ],
     "is_agentic": [
-     null,
+     false,
      true
     ],
     "ai_measure": [
@@ -1200,7 +1212,7 @@
     ],
     "sample_expertise": [
      "novice",
-     "intermediate"
+     "novice"
     ],
     "sample_representativeness": [
      "non_representative_sample",
@@ -1234,7 +1246,7 @@
     ],
     "sample_expertise": [
      "novice",
-     "intermediate"
+     "novice"
     ],
     "sample_representativeness": [
      "non_representative_sample",
@@ -1245,11 +1257,11 @@
      null
     ],
     "ai_role": [
-     "none",
-     "other"
+     "other",
+     "ai_only"
     ],
     "is_agentic": [
-     null,
+     false,
      true
     ],
     "ai_measure": [
@@ -1258,5 +1270,15 @@
     ]
    }
   }
+ },
+ "runs": [
+  "r2",
+  "r3"
+ ],
+ "design_majority": {
+  "agree": 116,
+  "settled": 15,
+  "unsettled": 15,
+  "wording": 8
  }
 }

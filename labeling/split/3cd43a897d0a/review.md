@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Productivity Effects of Generative AI: Evidence from a Field Experiment with GitHub Copilot (3cd43a897d0a)
 
-Four passes run 2026-11-04 00:53 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 69,742 input and 60,070 output tokens, about $0.86. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:30 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 70,054 input and 59,247 output tokens, about $0.85. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -244,34 +244,35 @@ Screenshot of an email.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
+| scale | "micro" (p. 3 ✓) |
 | research_design | "field_rct" (p. 2 ✓) |
 | identification_strategy | "instrumental_variable" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 8 ✓) |
-| data_source | ["private_admin_data", "online_platform_data"] (p. 10 ✓) |
-| period_start_year | 2022 (p. 8 ✓) |
-| period_start_month | 7 |
+| unit_of_analysis | "individual" (p. 3 ✓) |
+| data_source | ["experimental_data", "private_admin_data"] (p. 10 ✓) |
+| period_start_year | 2022 (p. 3 ✓) |
+| period_start_month | null |
 | period_end_year | 2023 (p. 8 ✓) |
-| period_end_month | 11 |
+| period_end_month | null |
 | sample_size | 1974 (p. 3 ✓) |
-| preregistered | "not_stated" (p. 5 ✓) |
-| incentivized | "not_stated" (p. 6 ✓) |
-| focus_topic | ["productivity"] (p. 3 ✓) |
+| preregistered | "not_stated" (p. 1 ✗) |
+| incentivized | "not_stated" (p. 1 ✗) |
+| focus_topic | "productivity" (p. 2 ✓) |
+| focus_topic_secondary | [] (p. 1 ✗) |
 | focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The study employs an encouragement design, leading to the use of instrumental variables (IV) due to imperfect compliance." |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Software development tasks" |
+| task_name | "Software development tasks at Microsoft" |
 | task_label | "programming" (p. 6 ✓) |
-| soc_major_group | "15" (p. 6 ✓) |
+| soc_major_group | "15" (p. 2 ✓) |
 | task_structure | "open_ended" (p. 6 ✓) |
-| task_embodiment | "remote" (p. 10 ✓) |
-| task_notes | "Microsoft experiment." |
+| task_embodiment | "remote" (p. 6 ✓) |
+| task_notes | null |
 
 **Arm C**
 
@@ -281,18 +282,18 @@ Screenshot of an email.
 | arm_label | "Control group (Microsoft)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
-| sample_population | "developers within Microsoft" (p. 6 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "mixed" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["unspecified"] (p. 6 ✓) |
+| sample_population | "software developers at Microsoft" (p. 7 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 7 ✓) |
+| sample_expertise | "expert" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["online, unspecified"] (p. 7 ✓) |
 | n_arm | null (p. 6 ✓) |
 | arm_description | "No access to GitHub Copilot (initially)" (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 5 ✓) |
-| ai_role | "none" (p. 5 ✓) |
-| is_agentic | null (p. 5 ✓) |
-| ai_measure | null (p. 5 ✓) |
+| ai_model | null (p. 6 ✓) |
+| ai_role | "none" (p. 6 ✓) |
+| is_agentic | null (p. 6 ✓) |
+| ai_measure | null (p. 6 ✓) |
 
 **Arm T1**
 
@@ -302,18 +303,18 @@ Screenshot of an email.
 | arm_label | "Treated group (Microsoft)" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
-| sample_population | "developers within Microsoft" (p. 6 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "mixed" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["unspecified"] (p. 6 ✓) |
+| sample_population | "software developers at Microsoft" (p. 7 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 7 ✓) |
+| sample_expertise | "expert" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["online, unspecified"] (p. 7 ✓) |
 | n_arm | null (p. 6 ✓) |
 | arm_description | "Opportunity to sign up for GitHub Copilot" (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | "GitHub Copilot" (p. 4 ✓) |
+| ai_model | "GitHub Copilot" (p. 6 ✓) |
 | ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 6 ✓) |
 
 ### Task T2
 
@@ -321,11 +322,11 @@ Screenshot of an email.
 |---|---|
 | task_id | "T2" |
 | task_name | "Software development tasks at Accenture" |
-| task_label | "programming" (p. 8 ✓) |
+| task_label | "programming" (p. 9 ✓) |
 | soc_major_group | "15" (p. 8 ✓) |
-| task_structure | "open_ended" (p. 8 ✓) |
+| task_structure | "open_ended" (p. 9 ✓) |
 | task_embodiment | "remote" (p. 8 ✓) |
-| task_notes | "Accenture experiment." |
+| task_notes | null |
 
 **Arm T2**
 
@@ -335,9 +336,9 @@ Screenshot of an email.
 | arm_label | "Control group (Accenture)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 8 ✗) |
-| sample_population | "software developers at Accenture" (p. 5 ✓) |
+| sample_population | "software developers at Accenture" (p. 8 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 8 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
+| sample_expertise | "expert" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["Southeast Asia"] (p. 8 ✓) |
 | n_arm | null (p. 8 ✗) |
@@ -364,14 +365,14 @@ Screenshot of an email.
 | n_arm | null (p. 8 ✓) |
 | arm_description | "Eligible to sign up for GitHub Copilot and attended a training session" (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | "GitHub Copilot" (p. 4 ✓) |
+| ai_model | "GitHub Copilot" (p. 8 ✓) |
 | ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 8 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 4 arm(s), 36 result row(s) (12 reference-arm rows, 24 marked main). Quotes found: 93/137.
+2 task(s), 4 arm(s), 36 result row(s) (12 reference-arm rows, 24 marked main). Quotes found: 91/138.
 
 ### Result rows
 
@@ -414,8 +415,11 @@ Screenshot of an email.
 | T2 | T2 |  | Number of successful builds | full sample | pre-experiment phase | reference | ✓ |  | 1.17 |  |  |  |  | Table 2, col Control Mean, Treated Mean, P-Value, row Number of successful builds |
 | T2 | T3 | T2 | Number of successful builds | full sample | pre-experiment phase | main | ✓ |  | 0.74 |  |  |  | 0.395 | Table 2, col Control Mean, Treated Mean, P-Value, row Number of successful builds |
 
-### Checks: 59 failing, 25 warnings
+### Checks: 62 failing, 25 warnings
 
+- **fail** `study.preregistered` quote_not_found: quote not found in the PDF text (p. 1): "not_stated"
+- **fail** `study.incentivized` quote_not_found: quote not found in the PDF text (p. 1): "not_stated"
+- **fail** `study.focus_topic_secondary` quote_not_found: quote not found in the PDF text (p. 1): "not_stated"
 - **fail** `tasks[1].arms[0].control_type` quote_not_found: quote not found in the PDF text (p. 8): "Moreover, in this experiment, there was perfect compliance for the control group, i.e., no developers in the control gro"
 - **fail** `tasks[1].arms[0].n_arm` quote_not_found: quote not found in the PDF text (p. 8): "Moreover, in this experiment, there was perfect compliance for the control group, i.e., no developers in the control gro"
 - **fail** `tasks[1].arms[0].arm_description` quote_not_found: quote not found in the PDF text (p. 8): "Moreover, in this experiment, there was perfect compliance for the control group, i.e., no developers in the control gro"
@@ -506,13 +510,11 @@ Screenshot of an email.
 - tasks: 2 of 2 aligned (2 in r2); arms 4 of 4; outcomes 5 of 5
 - estimands: 5 in both runs, 9 only here, 3 only in r2
 - estimates: 0 stable, 12 with a differing field, 12 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/13, tasks 8/8, arms 30/32
+- design cells equal: study 13/14, tasks 8/8, arms 32/32
+- design cells over 0 runs and the primary: 53 agree, 1 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.data_source`: the runs give ('online_platform_data', 'private_admin_data') and ('experimental_data', 'private_admin_data')
-- `tasks[0].arms[0].sample_expertise`: the runs give 'mixed' and 'expert'
-- `tasks[0].arms[1].sample_expertise`: the runs give 'mixed' and 'expert'
 - `tasks[0].results[0]`: estimate est_ms_pr_iv1: run r2 gives effect_value=17.58, se=12.38
 - `tasks[0].results[1]`: estimate est_ms_pr_iv2: run r2 gives se=7.23, role=robustness
 - `tasks[0].results[3]`: estimate est_ms_pr_slate: run r2 gives se=11.23
@@ -525,3 +527,4 @@ Disagreements:
 - `tasks[1].results[4]`: estimate est_acc_commits_iv1: run r2 gives se=27.6
 - `tasks[1].results[5]`: estimate est_acc_commits_iv2: run r2 gives effect_value=6.94, se=17.2, role=robustness
 - `tasks[1].results[7]`: estimate est_acc_commits_slate: run r2 gives effect_value=1.05, se=20.3
+- `study.sample_size`: 1974 by 2 of 3 readings; also 2060 (1)

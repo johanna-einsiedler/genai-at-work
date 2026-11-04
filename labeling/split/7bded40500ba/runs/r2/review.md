@@ -1,6 +1,6 @@
 # Split extraction, a trial — Longitudinal effects of ambient AI scribe use on documentation burden and financial productivity in primary care: A quasi-experimental study (7bded40500ba)
 
-Four passes run 2026-11-04 01:15 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 30,790 input and 5,573 output tokens, about $0.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:48 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 31,102 input and 8,248 output tokens, about $0.16. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -439,10 +439,10 @@ No numerical text layered onto image in PDF.
 | field | value |
 |---|---|
 | scale | "micro" (p. 3 ✓) |
-| research_design | "natural_experiment" (p. 4 ✓) |
+| research_design | "natural_experiment" [proposed: quasi-experimental] (p. 4 ✓) |
 | identification_strategy | "interrupted_time_series" (p. 4 ✓) |
 | experimental_design | "within_person" (p. 4 ✓) |
-| unit_of_analysis | "other" [proposed: encounter] (p. 3 ✓) |
+| unit_of_analysis | "other" [proposed: encounter] (p. 4 ✓) |
 | data_source | ["private_admin_data"] (p. 4 ✓) |
 | period_start_year | 2024 (p. 4 ✓) |
 | period_start_month | 1 |
@@ -451,9 +451,10 @@ No numerical text layered onto image in PDF.
 | sample_size | 220 (p. 5 ✓) |
 | preregistered | "not_stated" (p. 4 ✓) |
 | incentivized | "not_stated" (p. 4 ✓) |
-| focus_topic | ["productivity"] (p. 3 ✓) |
+| focus_topic | "productivity" (p. 3 ✓) |
+| focus_topic_secondary | [] (p. 3 ✓) |
 | focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The estimates are reported at the patient-encounter level using an interrupted time series design across 220 clinicians. The total number of patient encounters analyzed was 314,845." |
+| study_notes | "Quasi-experimental study using interrupted time series on the introduction of an AI scribe." |
 
 ### Task T1
 
@@ -461,11 +462,11 @@ No numerical text layered onto image in PDF.
 |---|---|
 | task_id | "T1" |
 | task_name | "Primary care encounters" |
-| task_label | "summarizing_synthesis" (p. 3 ✓) |
+| task_label | "writing" (p. 3 ✓) |
 | soc_major_group | "29" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 3 ✓) |
 | task_embodiment | "co_present" (p. 4 ✓) |
-| task_notes | "The task consists of the patient encounter and subsequent documentation and billing, with the AI tool specifically aiding in the drafting of the clinical note." |
+| task_notes | "Patient encounters in primary care, focusing on note writing and closure." |
 
 **Arm C**
 
@@ -475,14 +476,14 @@ No numerical text layered onto image in PDF.
 | arm_label | "Pre-period" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 4 ✓) |
-| sample_population | "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))" (p. 4 ✓) |
+| sample_population | "Primary care clinicians" (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 4 ✓) |
 | sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 138252 (p. 12 ✓) |
 | arm_description | "Normal workflow without access to the AI scribe." (p. 4 ✓) |
-| arm_notes | "Although the dataset contains 138,252 pre-period encounters, the number of individual clinicians in the study is 220." |
+| arm_notes | null |
 | ai_model | null (p. 4 ✓) |
 | ai_role | "none" (p. 4 ✓) |
 | is_agentic | null (p. 4 ✓) |
@@ -496,14 +497,14 @@ No numerical text layered onto image in PDF.
 | arm_label | "Post-period (AI Scribe)" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))" (p. 4 ✓) |
+| sample_population | "Primary care clinicians" (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 4 ✓) |
 | sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 176593 (p. 12 ✓) |
 | arm_description | "Access to an ambient AI scribe (Abridge) integrated within the Epic EHR." (p. 4 ✓) |
-| arm_notes | "Analyzed under an intent-to-treat framework based on the date they were provisioned access." |
+| arm_notes | null |
 | ai_model | "Abridge" (p. 4 ✓) |
 | ai_role | "human_review" (p. 3 ✓) |
 | is_agentic | false (p. 3 ✓) |
@@ -511,7 +512,7 @@ No numerical text layered onto image in PDF.
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 51 result row(s) (19 reference-arm rows, 26 marked main). Quotes found: 127/128.
+1 task(s), 2 arm(s), 51 result row(s) (19 reference-arm rows, 26 marked main). Quotes found: 129/129.
 
 ### Result rows
 
@@ -569,9 +570,8 @@ No numerical text layered onto image in PDF.
 | T1 | T1 | C | Total work Relative Value Units | physician | day 150 | main | ✓ |  |  |  | 3 |  |  | text |
 | T1 | T1 | C | Total work Relative Value Units | physician | day 150 | supporting |  |  |  |  | 6 |  |  | text |
 
-### Checks: 1 failing, 64 warnings
+### Checks: 0 failing, 64 warnings
 
-- **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 4): "Patient encounters conducted by primary care clinicians, including clinical documentation, note closure, and billing act"
 - **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 138252 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 176593 is on the cited page but not in the quote
 - **warn** `tasks[0].results[8].stats:n` number_on_page_not_in_quote: n = 138252 is on the cited page but not in the quote

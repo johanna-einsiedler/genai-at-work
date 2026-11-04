@@ -1,6 +1,6 @@
 # Split extraction, a trial — AIDev: Studying AI Coding Agents on GitHub (0e925a5517f8)
 
-Four passes run 2026-11-04 00:49 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 71,094 input and 84,310 output tokens, about $1.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:26 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 71,406 input and 81,010 output tokens, about $1.11. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -410,20 +410,21 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 |---|---|
 | scale | "micro" (p. 3 ✓) |
 | research_design | "observational" (p. 3 ✓) |
-| identification_strategy | "difference_in_differences" (p. 3 ✓) |
+| identification_strategy | "difference_in_differences" (p. 5 ✓) |
 | experimental_design | "within_person" (p. 3 ✓) |
 | unit_of_analysis | "individual" (p. 3 ✓) |
 | data_source | ["online_platform_data"] (p. 3 ✓) |
-| period_start_year | null (p. 4 ✓) |
+| period_start_year | null (p. 3 ✓) |
 | period_start_month | null |
-| period_end_year | null (p. 4 ✓) |
+| period_end_year | null (p. 3 ✓) |
 | period_end_month | null |
 | sample_size | 897 (p. 4 ✓) |
-| preregistered | "not_stated" (p. 3 ✓) |
-| incentivized | "not_stated" (p. 3 ✓) |
-| focus_topic | ["productivity"] (p. 2 ✓) |
+| preregistered | "not_stated" (p. 4 ✓) |
+| incentivized | "not_stated" (p. 4 ✓) |
+| focus_topic | "productivity" (p. 2 ✓) |
+| focus_topic_secondary | [] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study analyzes a total of 897 developer-repository pairs (669 treatment, 228 control) from the AIDev dataset." |
+| study_notes | "The paper uses a quasi-experimental DiD approach with GitHub repository data to see if adopting an AI coding agent changes human developers' coding, testing, and reviewing behavior." |
 
 ### Task T1
 
@@ -431,11 +432,11 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 |---|---|
 | task_id | "T1" |
 | task_name | "Software development on GitHub" |
-| task_label | "programming" (p. 2 ✓) |
+| task_label | "programming" (p. 11 ✓) |
 | soc_major_group | "15" (p. 1 ✓) |
 | task_structure | "open_ended" (p. 2 ✓) |
-| task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "Observational analysis based on software development trace data." |
+| task_embodiment | "remote" (p. 3 ✓) |
+| task_notes | "Developers are contributing to open-source or proprietary GitHub repositories, involving coding, testing, and code review." |
 
 **Arm C**
 
@@ -445,15 +446,15 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 | arm_label | "Pre-adoption period" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 3 ✓) |
-| sample_population | "Developers in repositories that adopted AI agents" (p. 3 ✓) |
+| sample_population | "Developers in repositories that adopted AI agents." (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "not_stated" (p. 3 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 2 ✓) |
+| countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | 669 (p. 4 ✓) |
 | arm_description | "Development prior to the adoption of AI coding agents." (p. 3 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 1 ✓) |
+| arm_notes | "Pre-treatment period for developers in treated repositories." |
+| ai_model | null (p. 3 ✓) |
 | ai_role | "none" (p. 3 ✓) |
 | is_agentic | null (p. 3 ✓) |
 | ai_measure | null (p. 3 ✓) |
@@ -466,18 +467,18 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 | arm_label | "Post-adoption period" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "Developers in repositories that adopted AI agents" (p. 3 ✓) |
+| sample_population | "Developers in repositories that adopted AI agents." (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "not_stated" (p. 3 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 2 ✓) |
+| countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | 669 (p. 4 ✓) |
 | arm_description | "Working in a repository after the adoption of AI coding agents." (p. 3 ✓) |
-| arm_notes | null |
+| arm_notes | "Post-treatment period for developers in treated repositories." |
 | ai_model | null (p. 1 ✓) |
-| ai_role | "other" [proposed: AI teammate] (p. 1 ✓) |
-| is_agentic | true (p. 3 ✓) |
-| ai_measure | "adoption" (p. 3 ✓) |
+| ai_role | "open_ended_assistance" (p. 10 ✓) |
+| is_agentic | true (p. 1 ✓) |
+| ai_measure | "adoption" (p. 2 ✓) |
 
 **Arm T2**
 
@@ -487,14 +488,14 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 | arm_label | "Control group (No agents)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 3 ✓) |
-| sample_population | "Developers in repositories with no agent activity" (p. 3 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "not_stated" (p. 3 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 3 ✓) |
+| sample_population | "Developers in repositories with no agent activity." (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 228 (p. 4 ✓) |
 | arm_description | "Working in a repository without AI coding agent activity." (p. 3 ✓) |
-| arm_notes | null |
+| arm_notes | "A concurrent control group constructed by splitting repository history at median PR date." |
 | ai_model | null (p. 3 ✓) |
 | ai_role | "none" (p. 3 ✓) |
 | is_agentic | null (p. 3 ✓) |
@@ -508,17 +509,17 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 | arm_label | "Low AI agent exposure" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 4 ✓) |
-| sample_population | "Developers in repositories with below-median agent activity" (p. 6 ✓) |
+| sample_population | "Developers in repositories with below-median agent activity." (p. 6 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "not_stated" (p. 6 ✓) |
+| sample_expertise | "expert" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["online, unspecified"] (p. 6 ✓) |
 | n_arm | null (p. 4 ✓) |
 | arm_description | "Low exposure to AI agents (≤14 agent PRs)." (p. 4 ✓) |
-| arm_notes | null |
+| arm_notes | "A subgroup of treated repositories used to measure dose-response." |
 | ai_model | null (p. 6 ✓) |
-| ai_role | "other" [proposed: AI teammate] (p. 1 ✓) |
-| is_agentic | true (p. 3 ✓) |
+| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| is_agentic | true (p. 6 ✓) |
 | ai_measure | "observed_usage" (p. 6 ✓) |
 
 **Arm T4**
@@ -529,22 +530,22 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 | arm_label | "High AI agent exposure" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "Developers in repositories with above-median agent activity" (p. 6 ✓) |
+| sample_population | "Developers in repositories with above-median agent activity." (p. 6 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "not_stated" (p. 6 ✓) |
+| sample_expertise | "expert" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["online, unspecified"] (p. 6 ✓) |
 | n_arm | null (p. 4 ✓) |
 | arm_description | "High exposure to AI agents (>14 agent PRs)." (p. 4 ✓) |
-| arm_notes | null |
+| arm_notes | "A subgroup of treated repositories used to measure dose-response." |
 | ai_model | null (p. 6 ✓) |
-| ai_role | "other" [proposed: AI teammate] (p. 1 ✓) |
-| is_agentic | true (p. 3 ✓) |
+| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| is_agentic | true (p. 6 ✓) |
 | ai_measure | "observed_usage" (p. 6 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 5 arm(s), 68 result row(s) (23 reference-arm rows, 46 marked main). Quotes found: 193/194.
+1 task(s), 5 arm(s), 68 result row(s) (23 reference-arm rows, 46 marked main). Quotes found: 195/195.
 
 ### Result rows
 
@@ -619,9 +620,8 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 | T1 | T1 | T2 | Approval Rate | full sample |  | main | ✓ |  |  |  | +0.05 |  | 0.877 | Table 4, col DiD, row Approval Rate |
 | T1 | T1 | T2 | Approval Rate | full sample |  | supporting |  |  |  |  |  |  | 0.877 | Table 5, col p DiD, row Approval Rate |
 
-### Checks: 14 failing, 99 warnings
+### Checks: 13 failing, 99 warnings
 
-- **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 1): "Developers contributing to GitHub repositories by writing code, testing, and reviewing code."
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 897 does not appear in its quote
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **fail** `tasks[0].results[1].effect_type` not_in_options: 'other (rank-biserial correlation)' is not a category of effect_type
@@ -691,10 +691,10 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 - **warn** `exhibits[Table 4].panels[0].header[4]` exhibit_column_unreferenced: column “pad j” of Table 4 is never cited although the panel is in use
 - **warn** `exhibits[Table 4].panels[0].header[5]` exhibit_column_unreferenced: column “r” of Table 4 is never cited although the panel is in use
 - **warn** `exhibits[Table 4].panels[0].header[6]` exhibit_column_unreferenced: column “Agent-Sp.” of Table 4 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_4
 - …
 
 ## Stability across runs (primary vs r2)
@@ -702,16 +702,11 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 - tasks: 1 of 1 aligned (1 in r2); arms 3 of 5; outcomes 11 of 11
 - estimands: 22 in both runs, 1 only here, 3 only in r2
 - estimates: 8 stable, 15 with a differing field, 22 without a counterpart in r2, 7 extra in r2 (10 matched by their cell under another estimand)
-- design cells equal: study 12/13, tasks 4/4, arms 19/24
+- design cells equal: study 13/14, tasks 4/4, arms 23/24
+- design cells over 0 runs and the primary: 55 agree, 1 settled by a majority (uncertainty marker), 1 unsettled (for a coder)
 
 Disagreements:
 
-- `study.focus_topic`: the runs give ('productivity',) and ('other',)
-- `tasks[0].arms[0].sample_expertise`: the runs give 'not_stated' and 'expert'
-- `tasks[0].arms[1].sample_expertise`: the runs give 'not_stated' and 'expert'
-- `tasks[0].arms[1].ai_model`: the runs give None and 'AI coding agents'
-- `tasks[0].arms[1].ai_role`: the runs give 'other' and 'open_ended_assistance'
-- `tasks[0].arms[2].sample_expertise`: the runs give 'not_stated' and 'expert'
 - `tasks[0].results[8]`: estimate est_3_supp: run r2 gives p_value=0.877, role=main
 - `tasks[0].results[14]`: estimate est_5_supp: run r2 gives p_value=0.836, role=main
 - `tasks[0].results[19]`: estimate est_7_main: run r2 gives p_value=None
@@ -727,3 +722,5 @@ Disagreements:
 - `tasks[0].results[58]`: estimate est_20_supp: run r2 gives p_value=0.828, role=main
 - `tasks[0].results[63]`: estimate est_22_main: run r2 gives p_value=None
 - `tasks[0].results[64]`: estimate est_22_supp: run r2 gives p_value=0.877, role=main
+- `study.incentivized`: 'not_stated' by 2 of 3 readings; also no (1)
+- `tasks[0].arms[3].control_type`: 2 readings, no majority: other_ai (1), other (1)

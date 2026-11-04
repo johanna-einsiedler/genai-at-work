@@ -19,19 +19,23 @@
   "estimates_other_estimand": 0,
   "design_agreement": {
    "study": [
-    13,
-    13
+    12,
+    14
    ],
    "tasks": [
     12,
     12
    ],
    "arms": [
-    42,
+    36,
     48
    ]
   },
-  "share_unstable_estimates": 0.7333333333333333
+  "share_unstable_estimates": 0.7333333333333333,
+  "design_majority": {
+   "agree": 60,
+   "settled": 14
+  }
  },
  "alignment": {
   "tid_map": {
@@ -49,26 +53,6 @@
    "cv": "O3"
   },
   "estimands": {
-   "E1": "e1",
-   "E3": "e3",
-   "E5": "e5",
-   "E19": "e12",
-   "E21": "e14",
-   "E37": "e18",
-   "E39": "e20",
-   "E45": "e22",
-   "E47": "e24",
-   "E11": "e8",
-   "E13": "e10",
-   "E27": "e16",
-   "E29": "e26",
-   "E31": "e28",
-   "E166": "e7",
-   "E167": "e30",
-   "E168": "e31",
-   "E169": "e32",
-   "E170": "e33",
-   "E171": "e34",
    "E50": "e36",
    "E52": "e38",
    "E54": "e40",
@@ -83,26 +67,6 @@
    "E76": "e51",
    "E78": "e61",
    "E80": "e63",
-   "E98": "e70",
-   "E100": "e72",
-   "E102": "e74",
-   "E116": "e81",
-   "E118": "e83",
-   "E134": "e87",
-   "E136": "e89",
-   "E142": "e91",
-   "E144": "e93",
-   "E108": "e77",
-   "E110": "e79",
-   "E124": "e85",
-   "E126": "e95",
-   "E128": "e97",
-   "E178": "e75",
-   "E179": "e98",
-   "E180": "e99",
-   "E181": "e100",
-   "E182": "e101",
-   "E183": "e102",
    "E49": "e35",
    "E51": "e37",
    "E53": "e39",
@@ -117,6 +81,26 @@
    "E75": "e50",
    "E77": "e60",
    "E79": "e62",
+   "E172": "e41",
+   "E173": "e64",
+   "E174": "e65",
+   "E175": "e66",
+   "E176": "e67",
+   "E177": "e68",
+   "E98": "e70",
+   "E100": "e72",
+   "E102": "e74",
+   "E116": "e81",
+   "E118": "e83",
+   "E134": "e87",
+   "E136": "e89",
+   "E142": "e91",
+   "E144": "e93",
+   "E108": "e77",
+   "E110": "e79",
+   "E124": "e85",
+   "E126": "e95",
+   "E128": "e97",
    "E2": "e2",
    "E4": "e4",
    "E6": "e6",
@@ -145,12 +129,32 @@
    "E123": "e84",
    "E125": "e94",
    "E127": "e96",
-   "E172": "e41",
-   "E173": "e64",
-   "E174": "e65",
-   "E175": "e66",
-   "E176": "e67",
-   "E177": "e68"
+   "E1": "e1",
+   "E3": "e3",
+   "E5": "e5",
+   "E19": "e12",
+   "E21": "e14",
+   "E37": "e18",
+   "E39": "e20",
+   "E45": "e22",
+   "E47": "e24",
+   "E11": "e8",
+   "E13": "e10",
+   "E27": "e16",
+   "E29": "e26",
+   "E31": "e28",
+   "E166": "e7",
+   "E167": "e30",
+   "E168": "e31",
+   "E169": "e32",
+   "E170": "e33",
+   "E171": "e34",
+   "E178": "e75",
+   "E179": "e98",
+   "E180": "e99",
+   "E181": "e100",
+   "E182": "e101",
+   "E183": "e102"
   },
   "estimands_only_primary": [
    "E7",
@@ -884,7 +888,7 @@
    ],
    "identification_strategy": [
     "random_assignment",
-    "random_assignment"
+    "instrumental_variable"
    ],
    "experimental_design": [
     "across_person",
@@ -896,7 +900,8 @@
    ],
    "data_source": [
     [
-     "experimental_data"
+     "experimental_data",
+     "worker_household_survey"
     ],
     [
      "experimental_data"
@@ -923,13 +928,15 @@
     "yes"
    ],
    "focus_topic": [
+    "productivity",
+    "productivity"
+   ],
+   "focus_topic_secondary": [
     [
-     "inequality",
-     "productivity"
+     "inequality"
     ],
     [
-     "inequality",
-     "productivity"
+     "inequality"
     ]
    ],
    "focus_dimension": [
@@ -1012,7 +1019,7 @@
      "novice"
     ],
     "sample_representativeness": [
-     "non_representative_sample",
+     "representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
@@ -1046,7 +1053,7 @@
      "novice"
     ],
     "sample_representativeness": [
-     "non_representative_sample",
+     "representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
@@ -1080,7 +1087,7 @@
      "novice"
     ],
     "sample_representativeness": [
-     "non_representative_sample",
+     "representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
@@ -1114,7 +1121,7 @@
      "novice"
     ],
     "sample_representativeness": [
-     "non_representative_sample",
+     "representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
@@ -1148,7 +1155,7 @@
      "novice"
     ],
     "sample_representativeness": [
-     "non_representative_sample",
+     "representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
@@ -1182,7 +1189,7 @@
      "novice"
     ],
     "sample_representativeness": [
-     "non_representative_sample",
+     "representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
@@ -1203,5 +1210,13 @@
     ]
    }
   }
+ },
+ "runs": [
+  "r2",
+  "r3"
+ ],
+ "design_majority": {
+  "agree": 60,
+  "settled": 14
  }
 }

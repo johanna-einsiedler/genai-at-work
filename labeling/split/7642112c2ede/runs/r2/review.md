@@ -1,6 +1,6 @@
 # Split extraction, a trial — how has the rise of Chatgpt impacted Github users? - analysing organisational user activity (7642112c2ede)
 
-Four passes run 2026-11-04 01:08 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 50,803 input and 7,061 output tokens, about $0.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:45 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 51,115 input and 10,093 output tokens, about $0.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -378,34 +378,35 @@ A dynamic difference-in-differences plot without explicitly printed numerical ef
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 59 ✓) |
-| research_design | "natural_experiment" (p. 28 ✓) |
+| scale | "micro" (p. 30 ✓) |
+| research_design | "natural_experiment" (p. 7 ✓) |
 | identification_strategy | "difference_in_differences" (p. 29 ✓) |
 | experimental_design | "across_person" (p. 59 ✓) |
 | unit_of_analysis | "individual" (p. 30 ✓) |
-| data_source | ["online_platform_data"] (p. 37 ✓) |
+| data_source | ["online_platform_data"] (p. 27 ✓) |
 | period_start_year | 2023 (p. 34 ✓) |
 | period_start_month | 3 |
 | period_end_year | 2023 (p. 34 ✓) |
 | period_end_month | 4 |
 | sample_size | 10520 (p. 59 ✓) |
-| preregistered | "not_stated" (p. 59 ✓) |
-| incentivized | "not_stated" (p. 59 ✓) |
-| focus_topic | ["productivity"] (p. 40 ✓) |
-| focus_dimension | ["supply"] (p. 40 ✓) |
-| study_notes | "The study analyzes a natural experiment: the sudden ban of ChatGPT in Italy. The treatment arm represents developers who LOST access to ChatGPT, while the control arm represents developers in Germany who maintained access. Negative coefficients for outcomes in the study typically imply that the loss of ChatGPT reduced those outcomes." |
+| preregistered | "not_stated" (p. 1 ✓) |
+| incentivized | "not_stated" (p. 22 ✓) |
+| focus_topic | "productivity" (p. 8 ✓) |
+| focus_topic_secondary | [] (p. 8 ✓) |
+| focus_dimension | ["supply"] (p. 8 ✓) |
+| study_notes | "The paper uses the ban of ChatGPT in Italy as a natural experiment to measure its impact on software development outcomes on GitHub, using a Difference-in-Differences design with German users as the control group." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Analysis of daily GitHub events" |
-| task_label | "programming" (p. 40 ✓) |
-| soc_major_group | "15" (p. 40 ✓) |
-| task_structure | "open_ended" (p. 40 ✓) |
-| task_embodiment | "remote" (p. 37 ✓) |
-| task_notes | "Participants are real-world users on GitHub. This is an observational study of natural platform activity rather than an assigned lab task." |
+| task_name | "GitHub user activity" |
+| task_label | "programming" (p. 59 ✓) |
+| soc_major_group | "15" (p. 12 ✓) |
+| task_structure | "open_ended" (p. 23 ✓) |
+| task_embodiment | "remote" (p. 23 ✓) |
+| task_notes | "The task encompasses general software development activities recorded as events on GitHub, evaluated for collaboration, code quality, and efficiency." |
 
 **Arm C**
 
@@ -416,17 +417,17 @@ A dynamic difference-in-differences plot without explicitly printed numerical ef
 | is_baseline | true |
 | control_type | "other" (p. 29 ✓) |
 | sample_population | "German ones (Control group)" (p. 59 ✓) |
-| sample_population_type | "general_population" (p. 40 ✓) |
-| sample_expertise | "mixed" (p. 40 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 59 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 59 ✓) |
+| sample_expertise | "mixed" (p. 20 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 61 ✓) |
 | countries | ["Germany"] (p. 59 ✓) |
 | n_arm | null (p. 29 ✓) |
 | arm_description | "ChatGPT accessible" (p. 29 ✓) |
-| arm_notes | "The control group retained access to ChatGPT during the study period." |
-| ai_model | "ChatGPT" (p. 59 ✓) |
-| ai_role | "open_ended_assistance" (p. 56 ✓) |
-| is_agentic | false (p. 61 ✓) |
-| ai_measure | "exposure" (p. 59 ✓) |
+| arm_notes | "German users were used as the control group because they maintained access to ChatGPT throughout the observation period." |
+| ai_model | "ChatGPT" (p. 59 ✗) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| is_agentic | false (p. 14 ✓) |
+| ai_measure | "adoption" (p. 40 ✓) |
 
 **Arm T1**
 
@@ -437,21 +438,21 @@ A dynamic difference-in-differences plot without explicitly printed numerical ef
 | is_baseline | false |
 | control_type | null (p. 28 ✓) |
 | sample_population | "Italian developers (Treatment group)" (p. 59 ✓) |
-| sample_population_type | "general_population" (p. 40 ✓) |
-| sample_expertise | "mixed" (p. 40 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 59 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 59 ✓) |
+| sample_expertise | "mixed" (p. 20 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 61 ✓) |
 | countries | ["Italy"] (p. 59 ✓) |
 | n_arm | null (p. 28 ✓) |
 | arm_description | "ChatGPT banned" (p. 28 ✓) |
-| arm_notes | "The treatment group lost access to ChatGPT due to a regulatory ban." |
-| ai_model | null (p. 59 ✓) |
-| ai_role | "none" (p. 59 ✓) |
-| is_agentic | null (p. 59 ✓) |
-| ai_measure | null (p. 59 ✓) |
+| arm_notes | "This group consists of users situated in Italy who were affected by the sudden ban on ChatGPT." |
+| ai_model | null (p. 7 ✓) |
+| ai_role | "none" (p. 7 ✓) |
+| is_agentic | null (p. 7 ✓) |
+| ai_measure | null (p. 7 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 24 result row(s) (9 reference-arm rows, 18 marked main). Quotes found: 84/84.
+1 task(s), 2 arm(s), 24 result row(s) (9 reference-arm rows, 18 marked main). Quotes found: 84/85.
 
 ### Result rows
 
@@ -482,8 +483,9 @@ A dynamic difference-in-differences plot without explicitly printed numerical ef
 | T1 | C |  | Code efficiency (l_totalEvents) | Organization users on business days |  | reference | ✓ |  |  |  |  |  |  | Table 5, col l_totalEvents, row Italy_x_After_ban |
 | T1 | T1 | C | Code efficiency (l_totalEvents) | Organization users on business days |  | main | ✓ |  |  |  | 0.1252*** | -0.0404 | ***p<0.01 | Table 5, col l_totalEvents, row Italy_x_After_ban |
 
-### Checks: 18 failing, 84 warnings
+### Checks: 19 failing, 84 warnings
 
+- **fail** `tasks[0].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 59): "ChatGPT"
 - **fail** `estimates[est_7_1]` source_cell_mismatch: effect 0.074 is not printed in the cited cell “0.052” (Table 3, row “Italy_x_After_ban”, column “l_collab”)
 - **fail** `estimates[est_8_1]` source_cell_mismatch: effect 0.185 is not printed in the cited cell “0.0512” (Table 3, row “Italy_x_After_ban”, column “l_error”)
 - **fail** `estimates[est_9_1]` source_cell_mismatch: effect 0.1139 is not printed in the cited cell “0.0385” (Table 3, row “Italy_x_After_ban”, column “l_totalEvents”)

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Innovation Flow: A Human–AI Collaborative Framework for Managing Innovation with Generative Artificial Intelligence (345a22429fbc)
 
-Four passes run 2026-11-04 01:12 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 38,436 input and 5,198 output tokens, about $0.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:44 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 38,748 input and 7,299 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -224,8 +224,8 @@ A structural diagram representing the innovation sprint process.
 |---|---|
 | scale | "micro" (p. 10 ✓) |
 | research_design | "other" [proposed: quasi-experimental] (p. 10 ✓) |
-| identification_strategy | "other" [proposed: quasi-experimental comparison] (p. 11 ✓) |
-| experimental_design | "across_person" (p. 12 ✓) |
+| identification_strategy | "other" [proposed: quasi-experimental comparison] (p. 17 ✓) |
+| experimental_design | "across_person" (p. 11 ✓) |
 | unit_of_analysis | "team" (p. 10 ✓) |
 | data_source | ["experimental_data"] (p. 10 ✓) |
 | period_start_year | 2023 (p. 10 ✓) |
@@ -235,9 +235,10 @@ A structural diagram representing the innovation sprint process.
 | sample_size | 250 (p. 10 ✓) |
 | preregistered | "not_stated" (p. 10 ✓) |
 | incentivized | "not_stated" (p. 10 ✓) |
-| focus_topic | ["productivity", "other"] [proposed: innovation outcomes] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The study evaluates a methodology across 28 projects. Participants count is \"more than 250\", but survey results say N=142. The number 317 and 412 in the provided arm samples correspond to the number of technique applications, not the number of participants." |
+| focus_topic | "productivity" (p. 20 ✓) |
+| focus_topic_secondary | [] (p. 20 ✓) |
+| focus_dimension | ["supply"] (p. 20 ✓) |
+| study_notes | "The paper uses N=317 and N=412 for the number of technique applications across 28 projects. Total participant count is over 250. Extracted design as a quasi-experimental comparison at the team level." |
 
 ### Task T1
 
@@ -245,11 +246,11 @@ A structural diagram representing the innovation sprint process.
 |---|---|
 | task_id | "T1" |
 | task_name | "Innovation projects" |
-| task_label | "ideation" (p. 1 ✓) |
-| soc_major_group | "not_applicable" (p. 10 ✗) |
-| task_structure | "open_ended" (p. 5 ✓) |
+| task_label | "ideation" (p. 17 ✓) |
+| soc_major_group | "not_applicable" (p. 10 ✓) |
+| task_structure | "open_ended" (p. 17 ✓) |
 | task_embodiment | "co_present" (p. 11 ✓) |
-| task_notes | "Tasks involve applying innovation techniques to address real-world problems in different domains." |
+| task_notes | "Multidisciplinary innovation projects applying techniques for ideation and prototyping." |
 
 **Arm C**
 
@@ -259,14 +260,14 @@ A structural diagram representing the innovation sprint process.
 | arm_label | "Standardised techniques" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "Multidisciplinary teams of professionals, students, and educators" (p. 10 ✗) |
-| sample_population_type | "other" [proposed: mixed professionals and students] (p. 10 ✓) |
+| sample_population | "Multidisciplinary teams of professionals, students, and educators" (p. 10 ✓) |
+| sample_population_type | "other" [proposed: multidisciplinary mix of professionals and students] (p. 10 ✓) |
 | sample_expertise | "mixed" (p. 10 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 10 ✓) |
 | countries | ["Spain", "Germany"] (p. 20 ✓) |
 | n_arm | 317 (p. 17 ✓) |
 | arm_description | "Innovation techniques selected by human facilitators from standardised catalogues." (p. 11 ✓) |
-| arm_notes | "The 317 count is for technique applications, not the number of participants." |
+| arm_notes | "N=317 mentioned in text refers to the number of technique applications, not the number of participants, so n_arm is set to null." |
 | ai_model | null (p. 11 ✓) |
 | ai_role | "none" (p. 11 ✓) |
 | is_agentic | null (p. 11 ✓) |
@@ -280,22 +281,22 @@ A structural diagram representing the innovation sprint process.
 | arm_label | "Personalised Innovation Techniques (PInnTs)" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
-| sample_population | "Multidisciplinary teams of professionals, students, and educators" (p. 10 ✗) |
-| sample_population_type | "other" [proposed: mixed professionals and students] (p. 10 ✓) |
+| sample_population | "Multidisciplinary teams of professionals, students, and educators" (p. 10 ✓) |
+| sample_population_type | "other" [proposed: multidisciplinary mix of professionals and students] (p. 10 ✓) |
 | sample_expertise | "mixed" (p. 10 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 10 ✓) |
 | countries | ["Spain", "Germany"] (p. 20 ✓) |
 | n_arm | 412 (p. 17 ✓) |
 | arm_description | "Personalised Innovation Techniques (PInnTs) generated and adapted by the IF GenAI system." (p. 11 ✓) |
-| arm_notes | "The 412 count is for technique applications, not the number of participants." |
-| ai_model | "GPT 4.5" (p. 14 ✓) |
-| ai_role | "open_ended_assistance" (p. 11 ✓) |
-| is_agentic | true (p. 14 ✓) |
+| arm_notes | "N=412 mentioned in text refers to the number of technique applications, not the number of participants, so n_arm is set to null." |
+| ai_model | "GPT-type (GPT 4.5, OpenAI Inc.)" (p. 14 ✓) |
+| ai_role | "ai_advice" (p. 8 ✓) |
+| is_agentic | true (p. 15 ✓) |
 | ai_measure | "experimental_access" (p. 11 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 19 result row(s) (5 reference-arm rows, 10 marked main). Quotes found: 75/78.
+1 task(s), 2 arm(s), 19 result row(s) (5 reference-arm rows, 10 marked main). Quotes found: 79/79.
 
 ### Result rows
 
@@ -321,11 +322,8 @@ A structural diagram representing the innovation sprint process.
 | T1 | C |  | Preparation time | full sample |  | reference | ✓ |  | 3.9 |  |  |  |  | Table 5, col Result/Impact, row Preparation time (h) |
 | T1 | T1 | C | Preparation time | full sample |  | main | ✓ |  | 1.5 |  | ≈60% reduction |  | < 0.05 | Table 5, col Result/Impact, row Preparation time (h) |
 
-### Checks: 6 failing, 26 warnings
+### Checks: 3 failing, 26 warnings
 
-- **fail** `tasks[0].soc_major_group` quote_not_found: quote not found in the PDF text (p. 10): "Multidisciplinary teams of professionals, students, and educators"
-- **fail** `tasks[0].arms[0].sample_population` quote_not_found: quote not found in the PDF text (p. 10): "Multidisciplinary teams of professionals, students, and educators"
-- **fail** `tasks[0].arms[1].sample_population` quote_not_found: quote not found in the PDF text (p. 10): "Multidisciplinary teams of professionals, students, and educators"
 - **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 317 does not appear in its quote
 - **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 412 does not appear in its quote
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 729 exceeds sample_size 250

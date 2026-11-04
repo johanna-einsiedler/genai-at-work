@@ -1,6 +1,6 @@
 # Split extraction, a trial — Shifting Work Patterns with Generative AI (2eef8259dbde)
 
-Four passes run 2026-11-04 00:52 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 160,250 input and 118,953 output tokens, about $1.75. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:29 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 160,562 input and 120,837 output tokens, about $1.77. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1122,22 +1122,23 @@ Note: These plots show the coefficients from regressions similar to Equation (1)
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
+| scale | "micro" (p. 1 ✓) |
 | research_design | "field_rct" (p. 1 ✓) |
 | identification_strategy | "random_assignment" (p. 1 ✓) |
 | experimental_design | "across_person" (p. 1 ✓) |
-| unit_of_analysis | "individual" (p. 7 ✓) |
-| data_source | ["experimental_data", "private_admin_data"] (p. 2 ✓) |
-| period_start_year | 2023 (p. 1 ✓) |
-| period_start_month | 9 |
+| unit_of_analysis | "individual" (p. 1 ✓) |
+| data_source | ["private_admin_data"] (p. 2 ✓) |
+| period_start_year | 2023 (p. 18 ✓) |
+| period_start_month | 5 |
 | period_end_year | 2024 (p. 1 ✓) |
 | period_end_month | 10 |
 | sample_size | 7137 (p. 3 ✓) |
-| preregistered | "not_stated" (p. 3 ✓) |
+| preregistered | "not_stated" (p. 18 ✓) |
 | incentivized | "not_stated" (p. 3 ✓) |
-| focus_topic | ["productivity"] (p. 1 ✓) |
-| focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | "A cross-industry field experiment with 66 large firms evaluating the impact of Microsoft 365 Copilot on knowledge workers' daily activities through telemetry data." |
+| focus_topic | "productivity" (p. 1 ✓) |
+| focus_topic_secondary | [] (p. 2 ✓) |
+| focus_dimension | ["supply"] (p. 2 ✓) |
+| study_notes | "Cross-industry field experiment with 66 large firms, utilizing random assignment of Microsoft 365 Copilot licenses to 7,137 knowledge workers. Evaluates individual-level work behavior changes utilizing Microsoft product telemetry data." |
 
 ### Task T1
 
@@ -1145,11 +1146,11 @@ Note: These plots show the coefficients from regressions similar to Equation (1)
 |---|---|
 | task_id | "T1" |
 | task_name | "Daily knowledge work" |
-| task_label | "other" [proposed: general office and knowledge work] (p. 1 ✓) |
+| task_label | "other" [proposed: Daily knowledge work] (p. 1 ✓) |
 | soc_major_group | "not_applicable" (p. 1 ✓) |
-| task_structure | "open_ended" (p. 1 ✓) |
-| task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "Workers conducted their regular daily jobs involving email, meetings, and document editing in Microsoft 365." |
+| task_structure | "open_ended" (p. 3 ✓) |
+| task_embodiment | "remote" (p. 2 ✓) |
+| task_notes | "Task consists of the workers' regular daily job duties using Microsoft 365, including email management, Microsoft Teams meetings, and Microsoft Word document creation." |
 
 **Arm C**
 
@@ -1159,10 +1160,10 @@ Note: These plots show the coefficients from regressions similar to Equation (1)
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 1 ✓) |
-| sample_population | "Workers randomly assigned to the control group." (p. 1 ✓) |
+| sample_population | "controls" (p. 1 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
-| sample_expertise | "expert" (p. 1 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["United States", "Europe"] (p. 18 ✓) |
 | n_arm | 3453 (p. 24 ✓) |
 | arm_description | "Continued working with their current technologies without access to Microsoft 365 Copilot." (p. 1 ✓) |
@@ -1180,22 +1181,22 @@ Note: These plots show the coefficients from regressions similar to Equation (1)
 | arm_label | "Treatment (Copilot)" |
 | is_baseline | false |
 | control_type | null (p. 1 ✓) |
-| sample_population | "Workers randomly assigned to receive Copilot licenses." (p. 1 ✓) |
+| sample_population | "Treated workers" (p. 1 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
-| sample_expertise | "expert" (p. 1 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["United States", "Europe"] (p. 18 ✓) |
 | n_arm | 3684 (p. 24 ✓) |
 | arm_description | "Access to Microsoft 365 Copilot, an integrated generative AI tool." (p. 1 ✓) |
 | arm_notes | null |
 | ai_model | "Microsoft 365 Copilot" (p. 1 ✓) |
-| ai_role | "open_ended_assistance" (p. 2 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
 | is_agentic | false (p. 2 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 90 result row(s) (27 reference-arm rows, 63 marked main). Quotes found: 198/198.
+1 task(s), 2 arm(s), 90 result row(s) (27 reference-arm rows, 63 marked main). Quotes found: 199/199.
 
 ### Result rows
 
@@ -1397,7 +1398,8 @@ Note: These plots show the coefficients from regressions similar to Equation (1)
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 27 of 27
 - estimands: 31 in both runs, 32 only here, 5 only in r2
 - estimates: 36 stable, 19 with a differing field, 8 without a counterpart in r2, 2 extra in r2 (27 matched by their cell under another estimand)
-- design cells equal: study 13/13, tasks 4/4, arms 16/16
+- design cells equal: study 13/14, tasks 4/4, arms 16/16
+- design cells over 0 runs and the primary: 33 agree, 1 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
@@ -1420,3 +1422,4 @@ Disagreements:
 - `tasks[0].results[86]`: estimate est_e_o26_td2_iv: run r2 gives role=robustness
 - `tasks[0].results[88]`: estimate est_e_o27_td2_ols: run r2 gives role=robustness
 - `tasks[0].results[89]`: estimate est_e_o27_td2_iv: run r2 gives role=robustness
+- `study.data_source`: ('private_admin_data',) by 2 of 3 readings; also ('ai_usage_data', 'experimental_data', 'private_admin_data') (1)

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Who performs better? Exploring the role of generative AI in creativity and brainstorming (f4bc4448815e)
 
-Four passes run 2026-11-04 01:12 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 39,097 input and 7,651 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:49 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 39,409 input and 4,864 output tokens, about $0.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -282,21 +282,22 @@ A schematic diagram showing workflow and stages; it contains no numerical estima
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 6 ✓) |
+| scale | "micro" (p. 4 ✓) |
 | research_design | "lab_rct" (p. 4 ✓) |
 | identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
-| unit_of_analysis | "individual" (p. 5 ✓) |
+| unit_of_analysis | "individual" (p. 4 ✓) |
 | data_source | ["experimental_data"] (p. 4 ✓) |
-| period_start_year | null (p. 4 ✓) |
+| period_start_year | null (p. 8 ✓) |
 | period_start_month | null |
-| period_end_year | null (p. 4 ✓) |
+| period_end_year | null (p. 8 ✓) |
 | period_end_month | null |
 | sample_size | 212 (p. 4 ✓) |
 | preregistered | "yes" (p. 9 ✓) |
 | incentivized | "yes" (p. 4 ✓) |
-| focus_topic | ["productivity"] (p. 6 ✓) |
-| focus_dimension | ["supply"] (p. 6 ✓) |
+| focus_topic | "productivity" (p. 1 ✓) |
+| focus_topic_secondary | [] (p. 1 ✓) |
+| focus_dimension | ["supply"] (p. 1 ✓) |
 | study_notes | null |
 
 ### Task T1
@@ -355,7 +356,7 @@ A schematic diagram showing workflow and stages; it contains no numerical estima
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 36 result row(s) (18 reference-arm rows, 36 marked main). Quotes found: 99/99.
+1 task(s), 2 arm(s), 36 result row(s) (18 reference-arm rows, 36 marked main). Quotes found: 100/100.
 
 ### Result rows
 

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Does Generative AI Narrow Education-Based Productivity Gaps? Evidence from a Randomized Experiment (4c7d93af3d88)
 
-Four passes run 2026-11-04 01:13 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 67,692 input and 5,783 output tokens, about $0.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:49 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 68,004 input and 8,146 output tokens, about $0.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -961,20 +961,21 @@ Notes: This figure plots the scores obtained by the independent researcher using
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 3 ✓) |
+| scale | "micro" (p. 1 ✓) |
 | research_design | "online_rct" (p. 2 ✓) |
-| identification_strategy | "random_assignment" (p. 2 ✓) |
+| identification_strategy | "random_assignment" (p. 8 ✓) |
 | experimental_design | "across_person" (p. 8 ✓) |
-| unit_of_analysis | "individual" (p. 3 ✓) |
-| data_source | ["experimental_data"] (p. 6 ✓) |
-| period_start_year | 2025 (p. 6 ✓) |
+| unit_of_analysis | "individual" (p. 8 ✓) |
+| data_source | ["worker_household_survey", "experimental_data"] (p. 7 ✓) |
+| period_start_year | 2025 (p. 7 ✓) |
 | period_start_month | 9 |
-| period_end_year | 2025 (p. 6 ✓) |
+| period_end_year | 2025 (p. 7 ✓) |
 | period_end_month | 11 |
-| sample_size | 1174 (p. 7 ✓) |
-| preregistered | "yes" (p. 7 ✓) |
-| incentivized | "yes" (p. 6 ✓) |
-| focus_topic | ["inequality", "productivity"] (p. 2 ✓) |
+| sample_size | 1174 (p. 8 ✓) |
+| preregistered | "yes" (p. 3 ✓) |
+| incentivized | "yes" (p. 7 ✓) |
+| focus_topic | "inequality" (p. 2 ✓) |
+| focus_topic_secondary | ["productivity"] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
 | study_notes | null |
 
@@ -983,11 +984,11 @@ Notes: This figure plots the scores obtained by the independent researcher using
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Business problem-solving task" |
+| task_name | "business problem-solving task" |
 | task_label | "problem_solving_reasoning" (p. 3 ✓) |
 | soc_major_group | "11" (p. 45 ✓) |
 | task_structure | "open_ended" (p. 9 ✓) |
-| task_embodiment | "remote" (p. 7 ✓) |
+| task_embodiment | "remote" (p. 8 ✓) |
 | task_notes | null |
 
 **Arm C**
@@ -998,18 +999,18 @@ Notes: This figure plots the scores obtained by the independent researcher using
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 7 ✗) |
-| sample_population | "low- and high-education individuals aged 25 to 45" (p. 7 ✓) |
-| sample_population_type | "general_population" (p. 7 ✓) |
-| sample_expertise | "novice" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
+| sample_population | "individuals aged 25 to 45" (p. 8 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
+| sample_expertise | "novice" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["Argentina"] (p. 3 ✓) |
 | n_arm | 612 (p. 38 ✓) |
 | arm_description | "Completed the task without access to the AI assistant." (p. 7 ✗) |
 | arm_notes | null |
-| ai_model | null (p. 7 ✗) |
-| ai_role | "none" (p. 7 ✗) |
-| is_agentic | null (p. 7 ✗) |
-| ai_measure | null (p. 7 ✗) |
+| ai_model | null (p. 9 ✓) |
+| ai_role | "none" (p. 9 ✓) |
+| is_agentic | null (p. 9 ✓) |
+| ai_measure | null (p. 9 ✓) |
 
 **Arm T1**
 
@@ -1019,22 +1020,22 @@ Notes: This figure plots the scores obtained by the independent researcher using
 | arm_label | "Treatment" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "low- and high-education individuals aged 25 to 45" (p. 7 ✓) |
-| sample_population_type | "general_population" (p. 7 ✓) |
-| sample_expertise | "novice" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
+| sample_population | "individuals aged 25 to 45" (p. 8 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
+| sample_expertise | "novice" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["Argentina"] (p. 3 ✓) |
 | n_arm | 562 (p. 38 ✓) |
 | arm_description | "Completed the task with access to an OpenAI GPT-4.1-based AI assistant embedded in the experiment interface." (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | "OpenAI’s GPT-4.1-based AI assistant" (p. 8 ✓) |
-| ai_role | "open_ended_assistance" (p. 8 ✓) |
-| is_agentic | false (p. 8 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "OpenAI’s GPT-4.1" (p. 3 ✓) |
+| ai_role | "open_ended_assistance" (p. 9 ✓) |
+| is_agentic | false (p. 9 ✓) |
+| ai_measure | "experimental_access" (p. 8 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 68 result row(s) (31 reference-arm rows, 62 marked main). Quotes found: 134/150.
+1 task(s), 2 arm(s), 68 result row(s) (31 reference-arm rows, 62 marked main). Quotes found: 139/151.
 
 ### Result rows
 
@@ -1109,14 +1110,10 @@ Notes: This figure plots the scores obtained by the independent researcher using
 | T1 | C |  | Probability of reporting task as very easy or easy | Full sample | task | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Probability of reporting task as very easy or easy | Full sample | task | main | ✓ |  |  |  | 7 percentage points |  | 10% | text |
 
-### Checks: 37 failing, 100 warnings
+### Checks: 33 failing, 100 warnings
 
 - **fail** `tasks[0].arms[0].control_type` quote_not_found: quote not found in the PDF text (p. 7): "those in the control group completed the same task without access to the assistant."
 - **fail** `tasks[0].arms[0].arm_description` quote_not_found: quote not found in the PDF text (p. 7): "those in the control group completed the same task without access to the assistant."
-- **fail** `tasks[0].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 7): "while those in the control group completed the same task without access to the assistant."
-- **fail** `tasks[0].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 7): "while those in the control group completed the same task without access to the assistant."
-- **fail** `tasks[0].arms[0].is_agentic` quote_not_found: quote not found in the PDF text (p. 7): "while those in the control group completed the same task without access to the assistant."
-- **fail** `tasks[0].arms[0].ai_measure` quote_not_found: quote not found in the PDF text (p. 7): "while those in the control group completed the same task without access to the assistant."
 - **fail** `tasks[0].results[6].stats` quote_not_found: quote not found in the PDF text (p. 7): "those in the control group completed the same task without access to the assistant."
 - **fail** `tasks[0].results[13].stats` quote_not_found: quote not found in the PDF text (p. 7): "those in the control group completed the same task without access to the assistant."
 - **fail** `tasks[0].results[19].stats` quote_not_found: quote not found in the PDF text (p. 7): "those in the control group completed the same task without access to the assistant."

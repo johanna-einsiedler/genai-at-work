@@ -1,6 +1,6 @@
 # Split extraction, a trial — The impact of large language models on collaborative learning processes and outcomes in higher education for English translation (6d27b84170f5)
 
-Four passes run 2026-11-04 00:56 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 130,393 input and 66,490 output tokens, about $1.06. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:29 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 130,705 input and 64,622 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -372,12 +372,12 @@ Cells found on the page: 16/16 (table_cells).
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 12 ✓) |
-| research_design | "lab_rct" (p. 13 ✓) |
+| scale | "micro" (p. 5 ✓) |
+| research_design | "lab_rct" (p. 12 ✓) |
 | identification_strategy | "random_assignment" (p. 12 ✓) |
 | experimental_design | "across_person" (p. 12 ✓) |
-| unit_of_analysis | "individual" (p. 12 ✓) |
-| data_source | ["experimental_data"] (p. 12 ✓) |
+| unit_of_analysis | "team" (p. 12 ✓) |
+| data_source | ["experimental_data"] (p. 13 ✓) |
 | period_start_year | null (p. 13 ✓) |
 | period_start_month | null |
 | period_end_year | null (p. 13 ✓) |
@@ -385,8 +385,9 @@ Cells found on the page: 16/16 (table_cells).
 | sample_size | 372 (p. 12 ✓) |
 | preregistered | "not_stated" (p. 12 ✓) |
 | incentivized | "not_stated" (p. 12 ✓) |
-| focus_topic | ["productivity"] (p. 5 ✓) |
-| focus_dimension | ["supply"] (p. 5 ✓) |
+| focus_topic | "productivity" (p. 18 ✓) |
+| focus_topic_secondary | [] (p. 18 ✓) |
+| focus_dimension | ["supply"] (p. 18 ✓) |
 | study_notes | null |
 
 ### Task T1
@@ -411,12 +412,12 @@ Cells found on the page: 16/16 (table_cells).
 | control_type | "no_ai_concurrent" (p. 12 ✓) |
 | sample_population | "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English" (p. 11 ✓) |
 | sample_population_type | "students" (p. 11 ✓) |
-| sample_expertise | "intermediate" (p. 11 ✗) |
+| sample_expertise | "intermediate" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 11 ✓) |
 | countries | ["China"] (p. 2 ✓) |
 | n_arm | 62 (p. 12 ✓) |
 | arm_description | "Traditional human-human collaboration using standard tools like online dictionaries and terminology databases." (p. 12 ✓) |
-| arm_notes | null |
+| arm_notes | "62 three-person teams (186 individuals)." |
 | ai_model | null (p. 12 ✓) |
 | ai_role | "none" (p. 12 ✓) |
 | is_agentic | null (p. 12 ✓) |
@@ -432,20 +433,20 @@ Cells found on the page: 16/16 (table_cells).
 | control_type | null (p. 12 ✓) |
 | sample_population | "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English" (p. 11 ✓) |
 | sample_population_type | "students" (p. 11 ✓) |
-| sample_expertise | "intermediate" (p. 11 ✗) |
+| sample_expertise | "intermediate" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 11 ✓) |
 | countries | ["China"] (p. 2 ✓) |
 | n_arm | 62 (p. 12 ✓) |
 | arm_description | "Human-human-AI collaboration using standard tools plus a shared LLM (ChatGPT-4) account acting as a third collaborator." (p. 12 ✓) |
-| arm_notes | null |
+| arm_notes | "62 three-person teams (186 individuals)." |
 | ai_model | "GPT-4o (May 2024)" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 12 ✓) |
+| ai_role | "open_ended_assistance" (p. 24 ✓) |
 | is_agentic | false (p. 15 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 32 result row(s) (10 reference-arm rows, 20 marked main). Quotes found: 97/99.
+1 task(s), 2 arm(s), 32 result row(s) (10 reference-arm rows, 20 marked main). Quotes found: 100/100.
 
 ### Result rows
 
@@ -484,10 +485,8 @@ Cells found on the page: 16/16 (table_cells).
 | T1 | T1 | C | Perceived Collaboration Efficiency | Second-year graduate |  | main | ✓ |  | 4.95 | 0.65 |  |  |  | Table 6, row Second-year graduate |
 | T1 | T1 | C | Perceived Collaboration Efficiency | Second-year graduate |  | robustness |  |  | 4.95 | 0.65 |  |  |  | Table 4, row Second-year graduate |
 
-### Checks: 2 failing, 38 warnings
+### Checks: 0 failing, 38 warnings
 
-- **fail** `tasks[0].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 11): "who had successfully completed at least one semester of specialized coursework in ”Written Translation” or ”Business Eng"
-- **fail** `tasks[0].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 11): "who had successfully completed at least one semester of specialized coursework in ”Written Translation” or ”Business Eng"
 - **warn** `tasks[0].results[6].effect_type` other_without_term: effect_type is other without a proposed term
 - **warn** `tasks[0].results[7].effect_type` other_without_term: effect_type is other without a proposed term
 - **warn** `estimates[est_2_b]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': None, 'row': 'Perceived Collaboration Efficiency', 'page': 57}
@@ -532,9 +531,12 @@ Cells found on the page: 16/16 (table_cells).
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 4 of 4
 - estimands: 10 in both runs, 0 only here, 4 only in r2
 - estimates: 9 stable, 1 with a differing field, 12 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/13, tasks 4/4, arms 16/16
+- design cells equal: study 13/14, tasks 3/4, arms 16/16
+- design cells over 0 runs and the primary: 31 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.unit_of_analysis`: the runs give 'individual' and 'team'
 - `tasks[0].results[1]`: estimate est_1_a: run r2 gives effect_value=0.12
+- `study.focus_topic`: 'other' by 2 of 3 readings; also productivity (1)
+- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('productivity',) (1)
+- `tasks[0].task_embodiment`: 'remote' by 2 of 3 readings; also co_present (1)

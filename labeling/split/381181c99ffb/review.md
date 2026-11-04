@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI-Powered Lawyering: AI Reasoning Models, Retrieval Augmented Generation, and the Future of Legal Practice (381181c99ffb)
 
-Four passes run 2026-11-04 00:57 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 180,206 input and 150,918 output tokens, about $2.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:33 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 180,518 input and 153,116 output tokens, about $2.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1701,11 +1701,11 @@ Numbers found on the page: 1/1.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
+| scale | "micro" (p. 3 ✓) |
 | research_design | "online_rct" (p. 7 ✓) |
 | identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "within_person" (p. 7 ✓) |
-| unit_of_analysis | "individual" (p. 8 ✓) |
+| unit_of_analysis | "individual" (p. 4 ✓) |
 | data_source | ["experimental_data"] (p. 6 ✓) |
 | period_start_year | 2024 (p. 7 ✓) |
 | period_start_month | 10 |
@@ -1714,9 +1714,10 @@ Numbers found on the page: 1/1.
 | sample_size | 137 (p. 7 ✓) |
 | preregistered | "yes" (p. 9 ✓) |
 | incentivized | "no" (p. 27 ✓) |
-| focus_topic | ["productivity"] (p. 3 ✓) |
+| focus_topic | "productivity" (p. 3 ✓) |
+| focus_topic_secondary | [] (p. 3 ✓) |
 | focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "The study evaluates six legal tasks under a randomized, within-subject design where participants completed subsets of tasks across three conditions (No AI, Vincent AI, o1-preview). Task t_all is an aggregated analysis of the six tasks." |
+| study_notes | null |
 
 ### Task T1
 
@@ -1738,10 +1739,10 @@ Numbers found on the page: 1/1.
 | arm_label | "No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks without any AI assistance." (p. 4 ✓) |
@@ -1759,18 +1760,18 @@ Numbers found on the page: 1/1.
 | arm_label | "Vincent AI" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks with access to the mid-2024 version of Vincent AI, a specialized RAG legal AI tool." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -1780,18 +1781,18 @@ Numbers found on the page: 1/1.
 | arm_label | "o1-preview" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks with access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | "o1-preview" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ### Task T2
 
@@ -1799,7 +1800,7 @@ Numbers found on the page: 1/1.
 |---|---|
 | task_id | "T2" |
 | task_name | "Draft legal memo" |
-| task_label | "writing" (p. 7 ✓) |
+| task_label | "problem_solving_reasoning" (p. 7 ✓) |
 | soc_major_group | "23" (p. 7 ✓) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
@@ -1813,10 +1814,10 @@ Numbers found on the page: 1/1.
 | arm_label | "No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks without any AI assistance." (p. 4 ✓) |
@@ -1834,18 +1835,18 @@ Numbers found on the page: 1/1.
 | arm_label | "Vincent AI" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks with access to the mid-2024 version of Vincent AI, a specialized RAG legal AI tool." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -1855,18 +1856,18 @@ Numbers found on the page: 1/1.
 | arm_label | "o1-preview" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks with access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | "o1-preview" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ### Task T3
 
@@ -1888,10 +1889,10 @@ Numbers found on the page: 1/1.
 | arm_label | "No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks without any AI assistance." (p. 4 ✓) |
@@ -1909,18 +1910,18 @@ Numbers found on the page: 1/1.
 | arm_label | "Vincent AI" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks with access to the mid-2024 version of Vincent AI, a specialized RAG legal AI tool." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -1930,18 +1931,18 @@ Numbers found on the page: 1/1.
 | arm_label | "o1-preview" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks with access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | "o1-preview" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ### Task T4
 
@@ -1949,81 +1950,6 @@ Numbers found on the page: 1/1.
 |---|---|
 | task_id | "T4" |
 | task_name | "Draft NDA" |
-| task_label | "other" [proposed: transactional drafting from template] (p. 7 ✓) |
-| soc_major_group | "23" (p. 7 ✓) |
-| task_structure | "open_ended" (p. 7 ✓) |
-| task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | null |
-
-**Arm C**
-
-| field | value |
-|---|---|
-| arm_id | "C" |
-| arm_label | "No AI" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | 137 (p. 7 ✓) |
-| arm_description | "Completed the tasks without any AI assistance." (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 7 ✓) |
-| ai_role | "none" (p. 7 ✓) |
-| is_agentic | null (p. 7 ✓) |
-| ai_measure | null (p. 7 ✓) |
-
-**Arm T1**
-
-| field | value |
-|---|---|
-| arm_id | "T1" |
-| arm_label | "Vincent AI" |
-| is_baseline | false |
-| control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | 137 (p. 7 ✓) |
-| arm_description | "Completed the tasks with access to the mid-2024 version of Vincent AI, a specialized RAG legal AI tool." (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
-
-**Arm T2**
-
-| field | value |
-|---|---|
-| arm_id | "T2" |
-| arm_label | "o1-preview" |
-| is_baseline | false |
-| control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | 137 (p. 7 ✓) |
-| arm_description | "Completed the tasks with access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | "o1-preview" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
-
-### Task T5
-
-| field | value |
-|---|---|
-| task_id | "T5" |
-| task_name | "Draft motion to consolidate" |
 | task_label | "writing" (p. 7 ✓) |
 | soc_major_group | "23" (p. 7 ✓) |
 | task_structure | "open_ended" (p. 7 ✓) |
@@ -2038,10 +1964,10 @@ Numbers found on the page: 1/1.
 | arm_label | "No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks without any AI assistance." (p. 4 ✓) |
@@ -2059,18 +1985,18 @@ Numbers found on the page: 1/1.
 | arm_label | "Vincent AI" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks with access to the mid-2024 version of Vincent AI, a specialized RAG legal AI tool." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -2080,18 +2006,93 @@ Numbers found on the page: 1/1.
 | arm_label | "o1-preview" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks with access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | "o1-preview" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
+
+### Task T5
+
+| field | value |
+|---|---|
+| task_id | "T5" |
+| task_name | "Draft motion to consolidate" |
+| task_label | "persuasion_negotiation" (p. 7 ✓) |
+| soc_major_group | "23" (p. 7 ✓) |
+| task_structure | "open_ended" (p. 7 ✓) |
+| task_embodiment | "remote" (p. 7 ✓) |
+| task_notes | null |
+
+**Arm C**
+
+| field | value |
+|---|---|
+| arm_id | "C" |
+| arm_label | "No AI" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
+| countries | ["United States"] (p. 4 ✓) |
+| n_arm | 137 (p. 7 ✓) |
+| arm_description | "Completed the tasks without any AI assistance." (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | null (p. 7 ✓) |
+| ai_role | "none" (p. 7 ✓) |
+| is_agentic | null (p. 7 ✓) |
+| ai_measure | null (p. 7 ✓) |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "Vincent AI" |
+| is_baseline | false |
+| control_type | null (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
+| countries | ["United States"] (p. 4 ✓) |
+| n_arm | 137 (p. 7 ✓) |
+| arm_description | "Completed the tasks with access to the mid-2024 version of Vincent AI, a specialized RAG legal AI tool." (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
+
+**Arm T2**
+
+| field | value |
+|---|---|
+| arm_id | "T2" |
+| arm_label | "o1-preview" |
+| is_baseline | false |
+| control_type | null (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
+| countries | ["United States"] (p. 4 ✓) |
+| n_arm | 137 (p. 7 ✓) |
+| arm_description | "Completed the tasks with access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | "o1-preview" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 6 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ### Task T6
 
@@ -2113,10 +2114,10 @@ Numbers found on the page: 1/1.
 | arm_label | "No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks without any AI assistance." (p. 4 ✓) |
@@ -2134,18 +2135,18 @@ Numbers found on the page: 1/1.
 | arm_label | "Vincent AI" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks with access to the mid-2024 version of Vincent AI, a specialized RAG legal AI tool." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -2155,18 +2156,18 @@ Numbers found on the page: 1/1.
 | arm_label | "o1-preview" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks with access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | "o1-preview" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ### Task T7
 
@@ -2174,11 +2175,11 @@ Numbers found on the page: 1/1.
 |---|---|
 | task_id | "T7" |
 | task_name | "All tasks pooled" |
-| task_label | "other" [proposed: pooled tasks] (p. 8 ✓) |
+| task_label | "other" [proposed: all tasks pooled] (p. 8 ✓) |
 | soc_major_group | "23" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | "Pooled analysis of the 6 legal tasks." |
+| task_notes | null |
 
 **Arm C**
 
@@ -2188,10 +2189,10 @@ Numbers found on the page: 1/1.
 | arm_label | "No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks without any AI assistance." (p. 4 ✓) |
@@ -2209,18 +2210,18 @@ Numbers found on the page: 1/1.
 | arm_label | "Vincent AI" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks with access to the mid-2024 version of Vincent AI, a specialized RAG legal AI tool." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -2230,22 +2231,22 @@ Numbers found on the page: 1/1.
 | arm_label | "o1-preview" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "second- and third-year law students, as well as Master of Laws (LL.M.) students" (p. 6 ✓) |
-| sample_population_type | "students" (p. 6 ✓) |
-| sample_expertise | "intermediate" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Completed the tasks with access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | "o1-preview" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-7 task(s), 21 arm(s), 167 result row(s) (54 reference-arm rows, 162 marked main). Quotes found: 601/601.
+7 task(s), 21 arm(s), 167 result row(s) (54 reference-arm rows, 162 marked main). Quotes found: 602/602.
 
 ### Result rows
 
@@ -2716,7 +2717,8 @@ Numbers found on the page: 1/1.
 - tasks: 7 of 7 aligned (8 in r2); arms 3 of 3; outcomes 15 of 15
 - estimands: 120 in both runs, 18 only here, 12 only in r2
 - estimates: 55 stable, 53 with a differing field, 5 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 13/13, tasks 26/28, arms 168/168
+- design cells equal: study 14/14, tasks 26/28, arms 168/168
+- design cells over 0 runs and the primary: 207 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
@@ -2728,7 +2730,6 @@ Disagreements:
 - `tasks[0].results[18]`: estimate e_t9_t1_o_1: run r2 gives mean_ref=None, sd_ref=None
 - `tasks[0].results[21]`: estimate e_t10_t1_o_1: run r2 gives mean_ref=None, sd_ref=None
 - `tasks[0].results[24]`: estimate e_t12_t1_o_1: run r2 gives mean_ref=None, sd_ref=None
-- `tasks[1].task_label`: the runs give 'writing' and 'problem_solving_reasoning'
 - `tasks[1].results[2]`: estimate e_t4_t2_o_1: run r2 gives mean_ref=None, sd_ref=None
 - `tasks[1].results[5]`: estimate e_t5_t2_o_1: run r2 gives mean_ref=None, sd_ref=None
 - `tasks[1].results[8]`: estimate e_t6_t2_o_1: run r2 gives mean_ref=None, sd_ref=None
@@ -2745,7 +2746,6 @@ Disagreements:
 - `tasks[2].results[17]`: estimate e_t9_t3_o_1: run r2 gives mean_ref=None, sd_ref=None
 - `tasks[2].results[20]`: estimate e_t10_t3_o_1: run r2 gives mean_ref=None, sd_ref=None
 - `tasks[2].results[23]`: estimate e_t12_t3_o_1: run r2 gives mean_ref=None, sd_ref=None
-- `tasks[3].task_label`: the runs give 'other' and 'editing_feedback'
 - `tasks[3].results[2]`: estimate e_t4_t4_o_1: run r2 gives mean_ref=None, sd_ref=None
 - `tasks[3].results[5]`: estimate e_t5_t4_o_1: run r2 gives mean_ref=None, sd_ref=None
 - `tasks[3].results[8]`: estimate e_t6_t4_o_1: run r2 gives mean_ref=None, sd_ref=None
@@ -2776,3 +2776,6 @@ Disagreements:
 - `tasks[6].results[18]`: estimate e_t3_clar_o1_1: run r2 gives mean_ref=None, sd_ref=None
 - `tasks[6].results[21]`: estimate e_t3_prof_o1_1: run r2 gives mean_ref=None, sd_ref=None
 - `tasks`: 7 tasks in the primary run, 8 in run r2
+- `study.experimental_design`: 'within_person' by 2 of 3 readings; also across_person (1)
+- `tasks[1].task_label`: 'writing' by 2 of 3 readings; also problem_solving_reasoning (1)
+- `tasks[4].task_label`: 'writing' by 2 of 3 readings; also persuasion_negotiation (1)

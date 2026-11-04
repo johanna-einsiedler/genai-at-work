@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI as a cognitive collaborator: Assimilation and accommodation in human–machine teaming for innovation (2302b8237300)
 
-Four passes run 2026-11-04 01:04 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 38,289 input and 10,627 output tokens, about $0.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:40 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 38,601 input and 12,824 output tokens, about $0.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -317,22 +317,23 @@ Conceptual framework diagram showing theoretical pathways between AI use, collab
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 1 ✓) |
+| scale | "micro" (p. 4 ✓) |
 | research_design | "field_rct" (p. 2 ✓) |
-| identification_strategy | "random_assignment" (p. 5 ✓) |
-| experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 5 ✓) |
-| data_source | ["experimental_data"] (p. 5 ✓) |
-| period_start_year | null (p. 5 ✓) |
+| identification_strategy | "random_assignment" (p. 2 ✓) |
+| experimental_design | "across_person" (p. 2 ✓) |
+| unit_of_analysis | "individual" (p. 4 ✓) |
+| data_source | ["experimental_data"] (p. 2 ✓) |
+| period_start_year | null (p. 4 ✓) |
 | period_start_month | null |
-| period_end_year | null (p. 5 ✓) |
+| period_end_year | null (p. 4 ✓) |
 | period_end_month | null |
-| sample_size | 371 (p. 2 ✓) |
-| preregistered | "not_stated" (p. 2 ✓) |
-| incentivized | "not_stated" (p. 2 ✓) |
-| focus_topic | ["productivity", "substitute_complement"] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | null |
+| sample_size | 371 (p. 4 ✓) |
+| preregistered | "not_stated" (p. 4 ✓) |
+| incentivized | "not_stated" (p. 4 ✓) |
+| focus_topic | "productivity" (p. 2 ✓) |
+| focus_topic_secondary | [] (p. 2 ✓) |
+| focus_dimension | ["supply"] (p. 4 ✓) |
+| study_notes | "The study looks at both individuals and teams working with GenAI in a 2x2 design." |
 
 ### Task T1
 
@@ -340,11 +341,11 @@ Conceptual framework diagram showing theoretical pathways between AI use, collab
 |---|---|
 | task_id | "T1" |
 | task_name | "Innovation challenge" |
-| task_label | "ideation" (p. 5 ✓) |
-| soc_major_group | "not_applicable" (p. 5 ✓) |
-| task_structure | "open_ended" (p. 5 ✓) |
-| task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | null |
+| task_label | "ideation" (p. 4 ✓) |
+| soc_major_group | "13" (p. 4 ✗) |
+| task_structure | "open_ended" (p. 4 ✓) |
+| task_embodiment | "remote" (p. 4 ✓) |
+| task_notes | "Participants completed a complex open-ended innovation challenge either individually or in teams." |
 
 **Arm C**
 
@@ -354,18 +355,18 @@ Conceptual framework diagram showing theoretical pathways between AI use, collab
 | arm_label | "Individual No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "mid-career professionals from various industries" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| sample_population | "mid-career professionals" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["South Korea"] (p. 2 ✓) |
 | n_arm | 92 (p. 6 ✓) |
 | arm_description | "Participants worked individually on the innovation challenge without access to GenAI." (p. 2 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 6 ✓) |
-| ai_role | "none" (p. 6 ✓) |
-| is_agentic | null (p. 6 ✓) |
-| ai_measure | null (p. 6 ✓) |
+| arm_notes | "Reference arm for individuals." |
+| ai_model | null (p. 5 ✓) |
+| ai_role | "none" (p. 5 ✓) |
+| is_agentic | null (p. 5 ✓) |
+| ai_measure | null (p. 5 ✓) |
 
 **Arm T1**
 
@@ -375,18 +376,18 @@ Conceptual framework diagram showing theoretical pathways between AI use, collab
 | arm_label | "Team No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "mid-career professionals from various industries" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| sample_population | "mid-career professionals" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["South Korea"] (p. 2 ✓) |
 | n_arm | 95 (p. 6 ✓) |
 | arm_description | "Participants worked in dyads on the innovation challenge without access to GenAI." (p. 2 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 6 ✓) |
-| ai_role | "none" (p. 6 ✓) |
-| is_agentic | null (p. 6 ✓) |
-| ai_measure | null (p. 6 ✓) |
+| arm_notes | "Reference arm for teams." |
+| ai_model | null (p. 5 ✓) |
+| ai_role | "none" (p. 5 ✓) |
+| is_agentic | null (p. 5 ✓) |
+| ai_measure | null (p. 5 ✓) |
 
 **Arm T2**
 
@@ -396,18 +397,18 @@ Conceptual framework diagram showing theoretical pathways between AI use, collab
 | arm_label | "Individual AI" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "mid-career professionals from various industries" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| sample_population | "mid-career professionals" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["South Korea"] (p. 2 ✓) |
 | n_arm | 90 (p. 6 ✓) |
 | arm_description | "Participants worked individually with access to GenAI (GPT-4) after a training module." (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4" (p. 5 ✓) |
-| ai_role | "open_ended_assistance" (p. 5 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| arm_notes | "Treatment arm for individuals." |
+| ai_model | "GPT-4" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T3**
 
@@ -417,18 +418,18 @@ Conceptual framework diagram showing theoretical pathways between AI use, collab
 | arm_label | "Team AI" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "mid-career professionals from various industries" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| sample_population | "mid-career professionals" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["South Korea"] (p. 2 ✓) |
 | n_arm | 94 (p. 6 ✓) |
 | arm_description | "Participants worked in dyads with access to GenAI (GPT-4) after a training module." (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4" (p. 5 ✓) |
-| ai_role | "open_ended_assistance" (p. 5 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| arm_notes | "Treatment arm for teams." |
+| ai_model | "GPT-4" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T4**
 
@@ -438,18 +439,18 @@ Conceptual framework diagram showing theoretical pathways between AI use, collab
 | arm_label | "Pooled No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "mid-career professionals from various industries" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| sample_population | "mid-career professionals" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["South Korea"] (p. 2 ✓) |
 | n_arm | null (p. 2 ✓) |
 | arm_description | "Participants worked on the innovation challenge without access to GenAI (pooled across individual and team conditions)." (p. 2 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 6 ✗) |
-| ai_role | "none" (p. 6 ✗) |
-| is_agentic | null (p. 6 ✗) |
-| ai_measure | null (p. 6 ✗) |
+| arm_notes | "Pooled baseline arm." |
+| ai_model | null (p. 4 ✓) |
+| ai_role | "none" (p. 4 ✓) |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
 
 **Arm T5**
 
@@ -459,22 +460,22 @@ Conceptual framework diagram showing theoretical pathways between AI use, collab
 | arm_label | "Pooled GenAI" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "mid-career professionals from various industries" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| sample_population | "mid-career professionals" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["South Korea"] (p. 2 ✓) |
 | n_arm | null (p. 2 ✓) |
 | arm_description | "Participants worked on the innovation challenge with access to GenAI (pooled across individual and team conditions)." (p. 2 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4" (p. 5 ✓) |
-| ai_role | "open_ended_assistance" (p. 5 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| arm_notes | "Pooled treatment arm." |
+| ai_model | "GPT-4" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 6 arm(s), 28 result row(s) (12 reference-arm rows, 24 marked main). Quotes found: 133/137.
+1 task(s), 6 arm(s), 28 result row(s) (12 reference-arm rows, 24 marked main). Quotes found: 137/138.
 
 ### Result rows
 
@@ -509,12 +510,9 @@ Conceptual framework diagram showing theoretical pathways between AI use, collab
 | T1 | T4 |  | Cross-functional knowledge integration | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Direct Effect of GenAI, row Integration |
 | T1 | T5 | T4 | Cross-functional knowledge integration | full sample |  | main | ✓ |  |  |  | .31** |  | ** | Table 4, col Direct Effect of GenAI, row Integration |
 
-### Checks: 5 failing, 71 warnings
+### Checks: 2 failing, 71 warnings
 
-- **fail** `tasks[0].arms[4].ai_model` quote_not_found: quote not found in the PDF text (p. 6): "participants in non-AI conditions"
-- **fail** `tasks[0].arms[4].ai_role` quote_not_found: quote not found in the PDF text (p. 6): "participants in non-AI conditions"
-- **fail** `tasks[0].arms[4].is_agentic` quote_not_found: quote not found in the PDF text (p. 6): "participants in non-AI conditions"
-- **fail** `tasks[0].arms[4].ai_measure` quote_not_found: quote not found in the PDF text (p. 6): "participants in non-AI conditions"
+- **fail** `tasks[0].soc_major_group` quote_not_found: quote not found in the PDF text (p. 4): "planning and strategy, research and development, marketing"
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
 - **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
@@ -549,31 +547,31 @@ Conceptual framework diagram showing theoretical pathways between AI use, collab
 - **warn** `exhibits[Table 4].panels[0].header[4]` exhibit_column_unreferenced: column “Bootstrapped 95 % CI” of Table 4 is never cited although the panel is in use
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T4 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T4 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T4 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T4 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T4 on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T4 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T4 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T4 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T4 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T4 on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T4 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T4 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T4 on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T4 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T4 on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T4 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T5 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T4 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T4 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T4 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T4 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T5 vs C on O1
 - …

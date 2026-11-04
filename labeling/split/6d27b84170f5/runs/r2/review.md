@@ -1,6 +1,6 @@
 # Split extraction, a trial — The impact of large language models on collaborative learning processes and outcomes in higher education for English translation (6d27b84170f5)
 
-Four passes run 2026-11-04 01:14 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 44,909 input and 9,520 output tokens, about $0.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:47 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 45,221 input and 12,147 output tokens, about $0.24. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -338,8 +338,8 @@ Cognitive load trajectory graph with no exact printed labels in text layer.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 5 ✓) |
-| research_design | "lab_rct" (p. 12 ✓) |
+| scale | "micro" (p. 12 ✓) |
+| research_design | "lab_rct" (p. 13 ✓) |
 | identification_strategy | "random_assignment" (p. 12 ✓) |
 | experimental_design | "across_person" (p. 12 ✓) |
 | unit_of_analysis | "team" (p. 12 ✓) |
@@ -351,9 +351,10 @@ Cognitive load trajectory graph with no exact printed labels in text layer.
 | sample_size | 372 (p. 12 ✓) |
 | preregistered | "not_stated" |
 | incentivized | "not_stated" |
-| focus_topic | ["productivity"] (p. 5 ✓) |
+| focus_topic | "other" [proposed: collaborative learning processes and outcomes] (p. 5 ✓) |
+| focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 5 ✓) |
-| study_notes | null |
+| study_notes | "372 students randomized into 124 teams of 3." |
 
 ### Task T1
 
@@ -362,10 +363,10 @@ Cognitive load trajectory graph with no exact printed labels in text layer.
 | task_id | "T1" |
 | task_name | "Collaborative business translation task" |
 | task_label | "translation" (p. 13 ✓) |
-| soc_major_group | "27" (p. 11 ✓) |
-| task_structure | "open_ended" (p. 14 ✓) |
-| task_embodiment | "remote" (p. 13 ✓) |
-| task_notes | null |
+| soc_major_group | "27" (p. 13 ✓) |
+| task_structure | "open_ended" (p. 15 ✓) |
+| task_embodiment | "co_present" (p. 13 ✓) |
+| task_notes | "Teams of three students collaboratively translate a 500-word business text within a 90-minute time limit." |
 
 **Arm C**
 
@@ -382,9 +383,9 @@ Cognitive load trajectory graph with no exact printed labels in text layer.
 | countries | ["China"] (p. 2 ✓) |
 | n_arm | 62 (p. 12 ✓) |
 | arm_description | "permitted to use only standard tools such as online dictionaries and terminology databases" (p. 12 ✓) |
-| arm_notes | null |
+| arm_notes | "62 teams of 3 students." |
 | ai_model | null |
-| ai_role | "none" |
+| ai_role | "none" (p. 12 ✓) |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -403,15 +404,15 @@ Cognitive load trajectory graph with no exact printed labels in text layer.
 | countries | ["China"] (p. 2 ✓) |
 | n_arm | 62 (p. 12 ✓) |
 | arm_description | "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account" (p. 12 ✓) |
-| arm_notes | null |
+| arm_notes | "62 teams of 3 students." |
 | ai_model | "GPT-4o (May 2024)" (p. 15 ✓) |
 | ai_role | "open_ended_assistance" (p. 12 ✓) |
-| is_agentic | false (p. 15 ✓) |
+| is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 24 result row(s) (12 reference-arm rows, 24 marked main). Quotes found: 71/73.
+1 task(s), 2 arm(s), 24 result row(s) (12 reference-arm rows, 24 marked main). Quotes found: 72/74.
 
 ### Result rows
 

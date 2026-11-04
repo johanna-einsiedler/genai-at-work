@@ -6,25 +6,25 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "6c52644521",
- "extracted_at": "2026-11-04 00:49",
+ "schema_hash": "b5d92dfcbc",
+ "extracted_at": "2026-11-04 05:26",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 5,
  "n_results": 68,
- "quotes_total": 194,
- "quotes_failed": 1,
+ "quotes_total": 195,
+ "quotes_failed": 0,
  "issues_fail": 14,
- "issues_warn": 99,
+ "issues_warn": 93,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 11,
   "referenced": 11,
   "ratio": 1.0
  },
  "usage": {
-  "input_tokens": 71094,
-  "output_tokens": 36319,
-  "thinking_tokens": 47991
+  "input_tokens": 71406,
+  "output_tokens": 36276,
+  "thinking_tokens": 44734
  },
  "record": {
   "study": {
@@ -43,14 +43,14 @@
    },
    "identification_strategy": {
     "value": "difference_in_differences",
-    "quote": "complemented with a DiD analysis [6] to better distinguish agent-related changes",
-    "page": 3,
+    "quote": "Difference-in-Differences analysis",
+    "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "within_person",
-    "quote": "allowing each developer to serve as their own baseline",
+    "quote": "longitudinal within-subject quasi-experimental design",
     "page": 3,
     "_check": "page"
    },
@@ -72,41 +72,46 @@
    },
    "period_start_year": {
     "value": null,
-    "quote": "Observation window 7 months before/after first agent PR",
-    "page": 4,
+    "quote": "Our analysis is based on the AIDev dataset",
+    "page": 3,
     "_check": "page"
    },
    "period_start_month": null,
    "period_end_year": {
     "value": null,
-    "quote": "Observation window 7 months before/after first agent PR",
-    "page": 4,
+    "quote": "Our analysis is based on the AIDev dataset",
+    "page": 3,
     "_check": "page"
    },
    "period_end_month": null,
    "sample_size": {
     "value": 897,
-    "quote": "669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories",
+    "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.",
     "page": 4,
     "_check": "page"
    },
    "preregistered": {
     "value": "not_stated",
-    "quote": "Our analysis is based on the AIDev dataset",
-    "page": 3,
+    "quote": "Our final dataset comprises 669 developer–repository pairs",
+    "page": 4,
     "_check": "page"
    },
    "incentivized": {
     "value": "not_stated",
-    "quote": "Our analysis is based on the AIDev dataset",
-    "page": 3,
+    "quote": "Our final dataset comprises 669 developer–repository pairs",
+    "page": 4,
     "_check": "page"
    },
    "focus_topic": {
-    "value": [
-     "productivity"
-    ],
-    "quote": "reshape developers’ coding effort, testing practices, and code review behavior",
+    "value": "productivity",
+    "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
     "page": 2,
     "proposed": null,
     "_check": "page"
@@ -115,15 +120,27 @@
     "value": [
      "supply"
     ],
-    "quote": "reshape developers’ coding effort, testing practices, and code review behavior",
+    "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
     "page": 2,
     "_check": "page"
    },
-   "study_notes": "The study analyzes a total of 897 developer-repository pairs (669 treatment, 228 control) from the AIDev dataset.",
+   "study_notes": "The paper uses a quasi-experimental DiD approach with GitHub repository data to see if adopting an AI coding agent changes human developers' coding, testing, and reviewing behavior.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear descriptions of the DiD setup, within-subject tracking, and dataset used."
+     "notes": "Research design and identification strategy are clearly stated as difference-in-differences on developer-level data."
+    }
+   },
+   "_runs": {
+    "found": 2,
+    "of": 3,
+    "alt": {
+     "incentivized": [
+      [
+       "no",
+       1
+      ]
+     ]
     }
    }
   },
@@ -133,63 +150,63 @@
     "task_name": "Software development on GitHub",
     "task_label": {
      "value": "programming",
-     "quote": "how they code, test, and review software",
-     "page": 2,
+     "quote": "developers code, test, and review",
+     "page": 11,
      "proposed": null,
-     "model_quote": "how developers code, test, and review software",
-     "_check": "snapped"
+     "_check": "page",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "15",
-     "quote": "everyday software development workflows",
+     "quote": "software development workflows",
      "page": 1,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "software quality depends not only on generated artifacts, but also on how developers review, test, document",
+     "quote": "coding effort, testing practices, and code review behavior",
      "page": 2,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "everyday software development workflows",
-     "page": 1,
+     "quote": "repositories that exhibit sustained agent activity",
+     "page": 3,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Requires knowledge of software development, programming languages, and GitHub repository workflows including pull requests and reviews.",
-     "quote": "Developers contributing to GitHub repositories by writing code, testing, and reviewing code.",
-     "page": 1,
-     "_check": "not_found"
-    },
-    "goal_path_specification": {
-     "value": "The goal is to produce, test, and review code changes; the path involves standard development workflows where developers must decide how to properly implement, test, and evaluate the changes.",
-     "quote": "software quality depends not only on generated artifacts, but also on how developers review, test, document, and maintain oversight during development.",
-     "page": 2,
-     "_check": "page"
-    },
-    "interdependence": {
-     "value": "Writing, testing, and reviewing code are interdependent steps in software engineering where errors often surface in subsequent phases.",
-     "quote": "how developers review, test, document, and maintain oversight during development.",
-     "page": 2,
-     "_check": "page"
-    },
-    "resources_context": {
-     "value": "Developers require access to the specific GitHub repository and its codebase to write relevant code and tests.",
+     "value": "Professional software development experience on GitHub, familiarity with pull requests, testing, and reviewing code.",
      "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
      "page": 3,
      "_check": "page"
     },
-    "task_notes": "Observational analysis based on software development trace data.",
+    "goal_path_specification": {
+     "value": "Open-ended software engineering work where developers manage features, write tests, and review PRs.",
+     "quote": "how developers review, test, document, and maintain oversight during development.",
+     "page": 2,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Changes are interdependent within a repository; developers co-change tests and production code and participate in reviews.",
+     "quote": "co-change between production and test files is a meaningful indicator of testing discipline",
+     "page": 3,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "GitHub repositories with production code, test files, pull requests, and review comments.",
+     "quote": "103 treatment repositories with 148 control repositories that contain no agent activity.",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_notes": "Developers are contributing to open-source or proprietary GitHub repositories, involving coding, testing, and code review.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task spans typical software development lifecycle activities measured via PRs."
+      "notes": "Task and arms clearly defined in the text."
      },
      "complexity": {
       "level": "high",
-      "notes": "Clear context of open-source software development with standard professional complexity."
+      "notes": "Programming on GitHub requires clear expertise and multi-file interaction."
      }
     },
     "outcomes": [
@@ -328,27 +345,27 @@
        "_check": "fragments"
       },
       "sample_population": {
-       "value": "Developers in repositories that adopted AI agents",
-       "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
-       "page": 3,
+       "value": "Developers in repositories that adopted AI agents.",
+       "quote": "669 developer–repository pairs from 103 treatment repositories",
+       "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+       "quote": "developers who contributed at least five merged PRs",
        "page": 3,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "not_stated",
-       "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+       "value": "expert",
+       "quote": "developers who contributed at least five merged PRs",
        "page": 3,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+       "quote": "Our analysis is based on the AIDev dataset",
        "page": 3,
        "_check": "page"
       },
@@ -356,8 +373,8 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "across 103 repositories using the AIDev dataset",
-       "page": 2,
+       "quote": "Our analysis is based on the AIDev dataset",
+       "page": 3,
        "_check": "page"
       },
       "n_arm": {
@@ -372,49 +389,42 @@
        "page": 3,
        "_check": "fragments"
       },
-      "arm_notes": null,
+      "arm_notes": "Pre-treatment period for developers in treated repositories.",
       "ai_model": {
        "value": null,
-       "quote": "AI coding agents such as GitHub Copilot, Cursor, and Claude Code",
-       "page": 1,
+       "quote": "earliest repository-level evidence of autonomous AI-agent participation",
+       "page": 3,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "partition repository history into balanced pre- and post-periods",
+       "quote": "pre- and post-periods",
        "page": 3,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "partition repository history into balanced pre- and post-periods",
+       "quote": "earliest repository-level evidence of autonomous AI-agent participation",
        "page": 3,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "partition repository history into balanced pre- and post-periods",
+       "quote": "earliest repository-level evidence of autonomous AI-agent participation",
        "page": 3,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Pre-period of the within-subjects design correctly identified."
+        "notes": "Clearly described as the pre-adoption period of the treatment group."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {
-        "sample_expertise": [
-         [
-          "expert",
-          1
-         ]
-        ]
-       }
+       "found": 3,
+       "of": 3,
+       "alt": {}
       }
      },
      {
@@ -429,27 +439,27 @@
        "_check": "fragments"
       },
       "sample_population": {
-       "value": "Developers in repositories that adopted AI agents",
-       "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
-       "page": 3,
+       "value": "Developers in repositories that adopted AI agents.",
+       "quote": "669 developer–repository pairs from 103 treatment repositories",
+       "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+       "quote": "developers who contributed at least five merged PRs",
        "page": 3,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "not_stated",
-       "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+       "value": "expert",
+       "quote": "developers who contributed at least five merged PRs",
        "page": 3,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+       "quote": "Our analysis is based on the AIDev dataset",
        "page": 3,
        "_check": "page"
       },
@@ -457,8 +467,8 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "across 103 repositories using the AIDev dataset",
-       "page": 2,
+       "quote": "Our analysis is based on the AIDev dataset",
+       "page": 3,
        "_check": "page"
       },
       "n_arm": {
@@ -473,7 +483,7 @@
        "page": 3,
        "_check": "fragments"
       },
-      "arm_notes": null,
+      "arm_notes": "Post-treatment period for developers in treated repositories.",
       "ai_model": {
        "value": null,
        "quote": "AI coding agents such as GitHub Copilot, Cursor, and Claude Code",
@@ -481,50 +491,37 @@
        "_check": "page"
       },
       "ai_role": {
-       "value": "other",
-       "quote": "agents now act as semi-autonomous collaborators that submit pull requests (PRs",
-       "page": 1,
-       "proposed": "AI teammate",
-       "model_quote": "AI agents now act as semi-autonomous collaborators that submit pull requests (PRs)",
-       "_check": "snapped"
+       "value": "open_ended_assistance",
+       "quote": "collaborating with AI agents",
+       "page": 10,
+       "proposed": null,
+       "_check": "page"
       },
       "is_agentic": {
        "value": true,
-       "quote": "autonomous AI-agent participation",
-       "page": 3,
+       "quote": "agents now act as semi-autonomous collaborators that submit pull requests (PRs)",
+       "page": 1,
        "_check": "page"
       },
       "ai_measure": {
        "value": "adoption",
-       "quote": "define the adoption point as the timestamp of the first observable agent-authored pull request",
-       "page": 3,
+       "quote": "observable adoption of AI coding agents",
+       "page": 2,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Post-period correctly identified as the main treatment arm."
+        "notes": "The AI tool is agentic and acts as a collaborator in the repositories."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
-        "sample_expertise": [
-         [
-          "expert",
-          1
-         ]
-        ],
         "ai_model": [
          [
           "AI coding agents",
-          1
-         ]
-        ],
-        "ai_role": [
-         [
-          "open_ended_assistance",
           1
          ]
         ]
@@ -543,36 +540,36 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Developers in repositories with no agent activity",
-       "quote": "identify 148 repositories with no agent activity and apply the same developer criteria",
-       "page": 3,
+       "value": "Developers in repositories with no agent activity.",
+       "quote": "228 pairs from 148 control repositories",
+       "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "identify 148 repositories with no agent activity and apply the same developer criteria",
-       "page": 3,
+       "quote": "228 pairs from 148 control repositories",
+       "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "not_stated",
-       "quote": "identify 148 repositories with no agent activity and apply the same developer criteria",
-       "page": 3,
+       "value": "expert",
+       "quote": "228 pairs from 148 control repositories",
+       "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "identify 148 repositories with no agent activity and apply the same developer criteria",
-       "page": 3,
+       "quote": "228 pairs from 148 control repositories",
+       "page": 4,
        "_check": "page"
       },
       "countries": {
        "value": [
         "online, unspecified"
        ],
-       "quote": "identify 148 repositories with no agent activity and apply the same developer criteria",
-       "page": 3,
+       "quote": "228 pairs from 148 control repositories",
+       "page": 4,
        "_check": "page"
       },
       "n_arm": {
@@ -587,49 +584,42 @@
        "page": 3,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "A concurrent control group constructed by splitting repository history at median PR date.",
       "ai_model": {
        "value": null,
-       "quote": "contain no agent activity",
+       "quote": "control repositories that contain no agent activity",
        "page": 3,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "contain no agent activity",
+       "quote": "control repositories that contain no agent activity",
        "page": 3,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "contain no agent activity",
+       "quote": "control repositories that contain no agent activity",
        "page": 3,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "contain no agent activity",
+       "quote": "control repositories that contain no agent activity",
        "page": 3,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "External control group explicitly defined for DiD comparison."
+        "notes": "Clearly described concurrent control group."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {
-        "sample_expertise": [
-         [
-          "expert",
-          1
-         ]
-        ]
-       }
+       "found": 3,
+       "of": 3,
+       "alt": {}
       }
      },
      {
@@ -644,7 +634,7 @@
        "_check": "fragments"
       },
       "sample_population": {
-       "value": "Developers in repositories with below-median agent activity",
+       "value": "Developers in repositories with below-median agent activity.",
        "quote": "repositories with lower versus higher levels of agent-authored PR activity",
        "page": 6,
        "_check": "page"
@@ -657,7 +647,7 @@
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "not_stated",
+       "value": "expert",
        "quote": "repositories with lower versus higher levels of agent-authored PR activity",
        "page": 6,
        "_check": "page"
@@ -688,7 +678,7 @@
        "page": 4,
        "_check": "fragments"
       },
-      "arm_notes": null,
+      "arm_notes": "A subgroup of treated repositories used to measure dose-response.",
       "ai_model": {
        "value": null,
        "quote": "low exposure: ≤14 agent PRs",
@@ -696,35 +686,45 @@
        "_check": "page"
       },
       "ai_role": {
-       "value": "other",
-       "quote": "agents now act as semi-autonomous collaborators that submit pull requests (PRs",
-       "page": 1,
-       "proposed": "AI teammate",
-       "model_quote": "AI agents now act as semi-autonomous collaborators that submit pull requests (PRs)",
-       "_check": "snapped"
+       "value": "open_ended_assistance",
+       "quote": "low exposure: ≤14 agent PRs",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
       },
       "is_agentic": {
        "value": true,
-       "quote": "autonomous AI-agent participation",
-       "page": 3,
+       "quote": "low exposure: ≤14 agent PRs",
+       "page": 6,
        "_check": "page"
       },
       "ai_measure": {
        "value": "observed_usage",
-       "quote": "repositories with lower versus higher levels of agent-authored PR activity",
+       "quote": "low exposure: ≤14 agent PRs",
        "page": 6,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "medium",
-        "notes": "Low exposure group acting as dose reference arm."
+        "notes": "Number of participants in this specific split is not provided."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "control_type": [
+         [
+          "other_ai",
+          1
+         ],
+         [
+          "other",
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -739,7 +739,7 @@
        "_check": "fragments"
       },
       "sample_population": {
-       "value": "Developers in repositories with above-median agent activity",
+       "value": "Developers in repositories with above-median agent activity.",
        "quote": "high exposure: >14",
        "page": 6,
        "_check": "page"
@@ -752,7 +752,7 @@
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "not_stated",
+       "value": "expert",
        "quote": "high exposure: >14",
        "page": 6,
        "_check": "page"
@@ -783,7 +783,7 @@
        "page": 4,
        "_check": "fragments"
       },
-      "arm_notes": null,
+      "arm_notes": "A subgroup of treated repositories used to measure dose-response.",
       "ai_model": {
        "value": null,
        "quote": "high exposure: >14",
@@ -791,34 +791,33 @@
        "_check": "page"
       },
       "ai_role": {
-       "value": "other",
-       "quote": "agents now act as semi-autonomous collaborators that submit pull requests (PRs",
-       "page": 1,
-       "proposed": "AI teammate",
-       "model_quote": "AI agents now act as semi-autonomous collaborators that submit pull requests (PRs)",
-       "_check": "snapped"
+       "value": "open_ended_assistance",
+       "quote": "high exposure: >14",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
       },
       "is_agentic": {
        "value": true,
-       "quote": "autonomous AI-agent participation",
-       "page": 3,
+       "quote": "high exposure: >14",
+       "page": 6,
        "_check": "page"
       },
       "ai_measure": {
        "value": "observed_usage",
-       "quote": "repositories with lower versus higher levels of agent-authored PR activity",
+       "quote": "high exposure: >14",
        "page": 6,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "medium",
-        "notes": "Treatment group in dose-response analysis properly classified."
+        "notes": "Number of participants in this specific split is not provided."
        }
       },
       "_runs": {
-       "found": 1,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {}
       }
      }
@@ -5771,9 +5770,19 @@
      }
     ],
     "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    },
+    "task_label_d": "programming",
+    "task_label_runs": {
      "found": 2,
      "of": 2,
-     "alt": {}
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
     }
    }
   ],
@@ -5781,11 +5790,9 @@
    "found": 2,
    "of": 2,
    "alt": {
-    "focus_topic": [
+    "incentivized": [
      [
-      [
-       "other"
-      ],
+      "no",
       1
      ]
     ]
@@ -5807,13 +5814,13 @@
   },
   {
    "path": "study.identification_strategy",
-   "quote": "complemented with a DiD analysis [6] to better distinguish agent-related changes",
-   "page": 3,
+   "quote": "Difference-in-Differences analysis",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "allowing each developer to serve as their own baseline",
+   "quote": "longitudinal within-subject quasi-experimental design",
    "page": 3,
    "check": "page"
   },
@@ -5831,92 +5838,97 @@
   },
   {
    "path": "study.period_start_year",
-   "quote": "Observation window 7 months before/after first agent PR",
-   "page": 4,
+   "quote": "Our analysis is based on the AIDev dataset",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "study.period_end_year",
-   "quote": "Observation window 7 months before/after first agent PR",
-   "page": 4,
+   "quote": "Our analysis is based on the AIDev dataset",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "study.sample_size",
-   "quote": "669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories",
+   "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "study.preregistered",
-   "quote": "Our analysis is based on the AIDev dataset",
-   "page": 3,
+   "quote": "Our final dataset comprises 669 developer–repository pairs",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "Our analysis is based on the AIDev dataset",
-   "page": 3,
+   "quote": "Our final dataset comprises 669 developer–repository pairs",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "reshape developers’ coding effort, testing practices, and code review behavior",
+   "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
    "page": 2,
    "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "reshape developers’ coding effort, testing practices, and code review behavior",
+   "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "how they code, test, and review software",
-   "page": 2,
-   "check": "snapped",
-   "model_quote": "how developers code, test, and review software"
+   "quote": "developers code, test, and review",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "everyday software development workflows",
+   "quote": "software development workflows",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "software quality depends not only on generated artifacts, but also on how developers review, test, document",
+   "quote": "coding effort, testing practices, and code review behavior",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "everyday software development workflows",
-   "page": 1,
+   "quote": "repositories that exhibit sustained agent activity",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "Developers contributing to GitHub repositories by writing code, testing, and reviewing code.",
-   "page": 1,
-   "check": "not_found"
-  },
-  {
-   "path": "tasks[0].goal_path_specification",
-   "quote": "software quality depends not only on generated artifacts, but also on how developers review, test, document, and maintain oversight during development.",
-   "page": 2,
+   "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+   "page": 3,
    "check": "page"
   },
   {
-   "path": "tasks[0].interdependence",
+   "path": "tasks[0].goal_path_specification",
    "quote": "how developers review, test, document, and maintain oversight during development.",
    "page": 2,
    "check": "page"
   },
   {
+   "path": "tasks[0].interdependence",
+   "quote": "co-change between production and test files is a meaningful indicator of testing discipline",
+   "page": 3,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].resources_context",
-   "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+   "quote": "103 treatment repositories with 148 control repositories that contain no agent activity.",
    "page": 3,
    "check": "page"
   },
@@ -5928,32 +5940,32 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
-   "page": 3,
+   "quote": "669 developer–repository pairs from 103 treatment repositories",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+   "quote": "developers who contributed at least five merged PRs",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+   "quote": "developers who contributed at least five merged PRs",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+   "quote": "Our analysis is based on the AIDev dataset",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "across 103 repositories using the AIDev dataset",
-   "page": 2,
+   "quote": "Our analysis is based on the AIDev dataset",
+   "page": 3,
    "check": "page"
   },
   {
@@ -5970,25 +5982,25 @@
   },
   {
    "path": "tasks[0].arms[0].ai_model",
-   "quote": "AI coding agents such as GitHub Copilot, Cursor, and Claude Code",
-   "page": 1,
+   "quote": "earliest repository-level evidence of autonomous AI-agent participation",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "partition repository history into balanced pre- and post-periods",
+   "quote": "pre- and post-periods",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
-   "quote": "partition repository history into balanced pre- and post-periods",
+   "quote": "earliest repository-level evidence of autonomous AI-agent participation",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
-   "quote": "partition repository history into balanced pre- and post-periods",
+   "quote": "earliest repository-level evidence of autonomous AI-agent participation",
    "page": 3,
    "check": "page"
   },
@@ -6000,32 +6012,32 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
-   "page": 3,
+   "quote": "669 developer–repository pairs from 103 treatment repositories",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+   "quote": "developers who contributed at least five merged PRs",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+   "quote": "developers who contributed at least five merged PRs",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+   "quote": "Our analysis is based on the AIDev dataset",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "across 103 repositories using the AIDev dataset",
-   "page": 2,
+   "quote": "Our analysis is based on the AIDev dataset",
+   "page": 3,
    "check": "page"
   },
   {
@@ -6048,21 +6060,20 @@
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "agents now act as semi-autonomous collaborators that submit pull requests (PRs",
-   "page": 1,
-   "check": "snapped",
-   "model_quote": "AI agents now act as semi-autonomous collaborators that submit pull requests (PRs)"
+   "quote": "collaborating with AI agents",
+   "page": 10,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "autonomous AI-agent participation",
-   "page": 3,
+   "quote": "agents now act as semi-autonomous collaborators that submit pull requests (PRs)",
+   "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "define the adoption point as the timestamp of the first observable agent-authored pull request",
-   "page": 3,
+   "quote": "observable adoption of AI coding agents",
+   "page": 2,
    "check": "page"
   },
   {
@@ -6073,32 +6084,32 @@
   },
   {
    "path": "tasks[0].arms[2].sample_population",
-   "quote": "identify 148 repositories with no agent activity and apply the same developer criteria",
-   "page": 3,
+   "quote": "228 pairs from 148 control repositories",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "identify 148 repositories with no agent activity and apply the same developer criteria",
-   "page": 3,
+   "quote": "228 pairs from 148 control repositories",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_expertise",
-   "quote": "identify 148 repositories with no agent activity and apply the same developer criteria",
-   "page": 3,
+   "quote": "228 pairs from 148 control repositories",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_representativeness",
-   "quote": "identify 148 repositories with no agent activity and apply the same developer criteria",
-   "page": 3,
+   "quote": "228 pairs from 148 control repositories",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].countries",
-   "quote": "identify 148 repositories with no agent activity and apply the same developer criteria",
-   "page": 3,
+   "quote": "228 pairs from 148 control repositories",
+   "page": 4,
    "check": "page"
   },
   {
@@ -6115,25 +6126,25 @@
   },
   {
    "path": "tasks[0].arms[2].ai_model",
-   "quote": "contain no agent activity",
+   "quote": "control repositories that contain no agent activity",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].ai_role",
-   "quote": "contain no agent activity",
+   "quote": "control repositories that contain no agent activity",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].is_agentic",
-   "quote": "contain no agent activity",
+   "quote": "control repositories that contain no agent activity",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].ai_measure",
-   "quote": "contain no agent activity",
+   "quote": "control repositories that contain no agent activity",
    "page": 3,
    "check": "page"
   },
@@ -6193,20 +6204,19 @@
   },
   {
    "path": "tasks[0].arms[3].ai_role",
-   "quote": "agents now act as semi-autonomous collaborators that submit pull requests (PRs",
-   "page": 1,
-   "check": "snapped",
-   "model_quote": "AI agents now act as semi-autonomous collaborators that submit pull requests (PRs)"
+   "quote": "low exposure: ≤14 agent PRs",
+   "page": 6,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[3].is_agentic",
-   "quote": "autonomous AI-agent participation",
-   "page": 3,
+   "quote": "low exposure: ≤14 agent PRs",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].ai_measure",
-   "quote": "repositories with lower versus higher levels of agent-authored PR activity",
+   "quote": "low exposure: ≤14 agent PRs",
    "page": 6,
    "check": "page"
   },
@@ -6266,20 +6276,19 @@
   },
   {
    "path": "tasks[0].arms[4].ai_role",
-   "quote": "agents now act as semi-autonomous collaborators that submit pull requests (PRs",
-   "page": 1,
-   "check": "snapped",
-   "model_quote": "AI agents now act as semi-autonomous collaborators that submit pull requests (PRs)"
+   "quote": "high exposure: >14",
+   "page": 6,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[4].is_agentic",
-   "quote": "autonomous AI-agent participation",
-   "page": 3,
+   "quote": "high exposure: >14",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[4].ai_measure",
-   "quote": "repositories with lower versus higher levels of agent-authored PR activity",
+   "quote": "high exposure: >14",
    "page": 6,
    "check": "page"
   },
@@ -6964,12 +6973,6 @@
  ],
  "issues": [
   {
-   "path": "tasks[0].knowledge_education",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 1): \"Developers contributing to GitHub repositories by writing code, testing, and reviewing code.\""
-  },
-  {
    "path": "study.sample_size",
    "code": "number_not_in_quote",
    "severity": "fail",
@@ -7387,30 +7390,6 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_4"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_7"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_1"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs T3 on out_9"
   },
   {
@@ -7423,25 +7402,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_2"
+   "message": "task T1: no estimand for T1 vs T3 on out_1"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_11"
+   "message": "task T1: no estimand for T1 vs T3 on out_4"
   },
   {
    "severity": "info",
@@ -7453,25 +7420,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_3"
+   "message": "task T1: no estimand for T1 vs T3 on out_3"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_4"
+   "message": "task T1: no estimand for T1 vs T3 on out_2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_7"
+   "message": "task T1: no estimand for T1 vs T3 on out_11"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_1"
+   "message": "task T1: no estimand for T1 vs T3 on out_8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T3 on out_7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T3 on out_10"
   },
   {
    "severity": "info",
@@ -7489,25 +7468,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_2"
+   "message": "task T1: no estimand for T4 vs C on out_1"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_11"
+   "message": "task T1: no estimand for T4 vs C on out_4"
   },
   {
    "severity": "info",
@@ -7519,25 +7486,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_3"
+   "message": "task T1: no estimand for T4 vs C on out_3"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_4"
+   "message": "task T1: no estimand for T4 vs C on out_2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_7"
+   "message": "task T1: no estimand for T4 vs C on out_11"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_1"
+   "message": "task T1: no estimand for T4 vs C on out_8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C on out_7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C on out_10"
   },
   {
    "severity": "info",
@@ -7555,25 +7534,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_2"
+   "message": "task T1: no estimand for T4 vs T2 on out_1"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_11"
+   "message": "task T1: no estimand for T4 vs T2 on out_4"
   },
   {
    "severity": "info",
@@ -7585,19 +7552,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_3"
+   "message": "task T1: no estimand for T4 vs T2 on out_3"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_7"
+   "message": "task T1: no estimand for T4 vs T2 on out_2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_1"
+   "message": "task T1: no estimand for T4 vs T2 on out_11"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs T2 on out_8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs T2 on out_7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs T2 on out_10"
   },
   {
    "severity": "info",
@@ -7615,19 +7600,25 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs T3 on out_1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs T3 on out_6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs T3 on out_3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T4 vs T3 on out_2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_8"
   },
   {
    "severity": "info",
@@ -7639,43 +7630,19 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_6"
+   "message": "task T1: no estimand for T4 vs T3 on out_8"
   },
   {
-   "severity": "warn",
-   "path": "study.focus_topic",
-   "code": "runs_disagree",
-   "message": "the runs give ('productivity',) and ('other',)"
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs T3 on out_7"
   },
   {
-   "severity": "warn",
-   "path": "tasks[0].arms[0].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'not_stated' and 'expert'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[1].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'not_stated' and 'expert'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[1].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give None and 'AI coding agents'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[1].ai_role",
-   "code": "runs_disagree",
-   "message": "the runs give 'other' and 'open_ended_assistance'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[2].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'not_stated' and 'expert'"
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs T3 on out_10"
   },
   {
    "severity": "warn",
@@ -7898,6 +7865,24 @@
    "path": "tasks[0].results[67]",
    "code": "not_in_all_runs",
    "message": "estimate est_23_supp has no counterpart in run r2"
+  },
+  {
+   "severity": "info",
+   "path": "study.incentivized",
+   "code": "runs_settled",
+   "message": "'not_stated' by 2 of 3 readings; also no (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: None | AI coding agents"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[0].arms[3].control_type",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: other_ai (1), other (1)"
   }
  ],
  "stability": {
@@ -7921,17 +7906,27 @@
   "share_unstable_estimates": 0.8222222222222222,
   "design_agreement": {
    "study": [
-    12,
-    13
+    13,
+    14
    ],
    "tasks": [
     4,
     4
    ],
    "arms": [
-    19,
+    23,
     24
    ]
+  },
+  "design_majority": {
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "agree": 55,
+   "settled": 1,
+   "wording": 1,
+   "unsettled": 1
   }
  }
 }

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Innovation Flow: A Human–AI Collaborative Framework for Managing Innovation with Generative Artificial Intelligence (345a22429fbc)
 
-Four passes run 2026-11-04 00:54 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 100,649 input and 51,862 output tokens, about $0.82. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:27 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 100,961 input and 51,043 output tokens, about $0.81. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -234,9 +234,9 @@ A flow diagram illustrating collaborative interaction without specific numeric e
 |---|---|
 | scale | "micro" (p. 10 ✓) |
 | research_design | "other" [proposed: quasi-experimental] (p. 10 ✓) |
-| identification_strategy | "other" [proposed: quasi-experimental comparison] (p. 11 ✓) |
+| identification_strategy | "none" (p. 17 ✓) |
 | experimental_design | "across_person" (p. 11 ✓) |
-| unit_of_analysis | "team" (p. 10 ✓) |
+| unit_of_analysis | "other" [proposed: technique application] (p. 12 ✓) |
 | data_source | ["experimental_data"] (p. 10 ✓) |
 | period_start_year | 2023 (p. 10 ✓) |
 | period_start_month | null |
@@ -245,21 +245,22 @@ A flow diagram illustrating collaborative interaction without specific numeric e
 | sample_size | 250 (p. 10 ✓) |
 | preregistered | "not_stated" (p. 10 ✓) |
 | incentivized | "not_stated" (p. 10 ✓) |
-| focus_topic | ["productivity"] (p. 18 ✓) |
-| focus_dimension | ["supply"] (p. 10 ✓) |
-| study_notes | "The study evaluates the Innovation Flow (IF) framework, deploying GenAI to generate Personalised Innovation Techniques (PInnTs) across 28 projects. Sample size of 250 is overall; survey respondents were 142." |
+| focus_topic | "productivity" (p. 3 ✓) |
+| focus_topic_secondary | [] (p. 3 ✓) |
+| focus_dimension | ["supply"] (p. 3 ✓) |
+| study_notes | "The study uses quasi-experimental methods comparing GenAI-generated personalized innovation techniques against standardized human-facilitated techniques. Outcomes are reported at the technique application level." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Innovation project tasks — Applying innovation techniques during workshops, project phases, or university sprints to solve project challenges in various sectors." |
-| task_label | "ideation" (p. 17 ✓) |
+| task_name | "Applying innovation techniques" |
+| task_label | "ideation" (p. 11 ✓) |
 | soc_major_group | "not_applicable" (p. 10 ✓) |
-| task_structure | "open_ended" (p. 17 ✓) |
+| task_structure | "open_ended" (p. 11 ✓) |
 | task_embodiment | "co_present" (p. 11 ✓) |
-| task_notes | "Participants executed innovation techniques on real-world projects." |
+| task_notes | "The task consists of multidisciplinary teams engaging in innovation workshops or sprints to solve problems using specific innovation techniques." |
 
 **Arm C**
 
@@ -269,14 +270,14 @@ A flow diagram illustrating collaborative interaction without specific numeric e
 | arm_label | "Non-Personalised" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "Multidisciplinary teams ranging from 4 to 12 members, including professionals, students, and educators." (p. 10 ✓) |
+| sample_population | "multidisciplinary teams ranging from 4 to 12 members, including professionals, students, and educators" (p. 10 ✓) |
 | sample_population_type | "other" [proposed: mixed professionals and students] (p. 10 ✓) |
 | sample_expertise | "mixed" (p. 10 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 10 ✓) |
 | countries | ["Spain", "Germany"] (p. 20 ✓) |
 | n_arm | 317 (p. 17 ✓) |
 | arm_description | "Standardised innovation techniques selected by human facilitators from catalogues." (p. 11 ✓) |
-| arm_notes | "The paper does not state the number of people per arm, only the number of technique applications (317)." |
+| arm_notes | "The 317 reported for the control arm refers to technique applications, not the number of people." |
 | ai_model | null (p. 11 ✓) |
 | ai_role | "none" (p. 11 ✓) |
 | is_agentic | null (p. 11 ✓) |
@@ -290,22 +291,22 @@ A flow diagram illustrating collaborative interaction without specific numeric e
 | arm_label | "Personalised" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
-| sample_population | "Multidisciplinary teams ranging from 4 to 12 members, including professionals, students, and educators." (p. 10 ✓) |
+| sample_population | "multidisciplinary teams ranging from 4 to 12 members, including professionals, students, and educators" (p. 10 ✓) |
 | sample_population_type | "other" [proposed: mixed professionals and students] (p. 10 ✓) |
 | sample_expertise | "mixed" (p. 10 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 10 ✓) |
 | countries | ["Spain", "Germany"] (p. 20 ✓) |
 | n_arm | 412 (p. 17 ✓) |
 | arm_description | "Personalised Innovation Techniques (PInnTs) generated and adapted by the IF GenAI system." (p. 11 ✓) |
-| arm_notes | "The paper does not state the number of people per arm, only the number of technique applications (412)." |
-| ai_model | "GPT-type (GPT 4.5" (p. 14 ✓) |
+| arm_notes | "The 412 reported for the treatment arm refers to technique applications, not the number of people." |
+| ai_model | "GPT-type (GPT 4.5, OpenAI Inc.)" (p. 14 ✓) |
 | ai_role | "open_ended_assistance" (p. 11 ✓) |
 | is_agentic | true (p. 15 ✓) |
 | ai_measure | "experimental_access" (p. 11 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 22 result row(s) (5 reference-arm rows, 10 marked main). Quotes found: 84/84.
+1 task(s), 2 arm(s), 22 result row(s) (5 reference-arm rows, 10 marked main). Quotes found: 85/85.
 
 ### Result rows
 
@@ -370,12 +371,15 @@ A flow diagram illustrating collaborative interaction without specific numeric e
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 5 of 5
 - estimands: 5 in both runs, 0 only here, 0 only in r2
 - estimates: 11 stable, 3 with a differing field, 3 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/13, tasks 4/4, arms 15/16
+- design cells equal: study 12/14, tasks 4/4, arms 15/16
+- design cells over 0 runs and the primary: 29 agree, 4 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.focus_topic`: the runs give ('productivity',) and ('other', 'productivity')
-- `tasks[0].arms[1].ai_model`: the runs give 'GPT-type (GPT 4.5' and 'GPT 4.5'
 - `tasks[0].results[10]`: estimate E3_2: run r2 gives role=main
 - `tasks[0].results[19]`: estimate E4_4: run r2 gives n_obs=142
 - `tasks[0].results[21]`: estimate E5_1: run r2 gives n_obs=142, effect_value=60, p_value=None
+- `study.identification_strategy`: 'other' by 2 of 3 readings; also none (1)
+- `study.unit_of_analysis`: 'team' by 2 of 3 readings; also other (1)
+- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('other',) (1)
+- `tasks[0].arms[1].ai_role`: 'open_ended_assistance' by 2 of 3 readings; also ai_advice (1)

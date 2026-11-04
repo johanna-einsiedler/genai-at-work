@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI Can Help Workers Gain New Technical Capabilities Without Gaining Knowledge (af044e33a478)
 
-Four passes run 2026-11-04 01:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 139,115 input and 151,522 output tokens, about $2.10. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:34 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 139,427 input and 157,679 output tokens, about $2.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1442,7 +1442,7 @@ Numbers found on the page: 6/6.
 |---|---|
 | scale | "micro" (p. 4 ✓) |
 | research_design | "online_rct" (p. 2 ✓) |
-| identification_strategy | "random_assignment" (p. 2 ✓) |
+| identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 2 ✓) |
 | unit_of_analysis | "individual" (p. 2 ✓) |
 | data_source | ["experimental_data"] (p. 4 ✓) |
@@ -1453,21 +1453,22 @@ Numbers found on the page: 6/6.
 | sample_size | 487 (p. 4 ✓) |
 | preregistered | "yes" (p. 4 ✓) |
 | incentivized | "not_stated" (p. 4 ✓) |
-| focus_topic | ["productivity"] (p. 3 ✓) |
+| focus_topic | "productivity" (p. 3 ✓) |
+| focus_topic_secondary | ["substitute_complement"] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The study tests the effects of AI access on non-technical workers (consultants) completing data science tasks, measured against a benchmark of data scientists." |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Coding task" |
-| task_label | "programming" (p. 4 ✓) |
+| task_name | "write Python code to clean and answer questions about two datasets" |
+| task_label | "programming" (p. 16 ✓) |
 | soc_major_group | "15" (p. 4 ✓) |
-| task_structure | "closed" (p. 5 ✓) |
+| task_structure | "closed" (p. 18 ✓) |
 | task_embodiment | "remote" (p. 16 ✓) |
-| task_notes | "A coding problem where most consultants had limited Python knowledge." |
+| task_notes | null |
 
 **Arm C**
 
@@ -1477,18 +1478,18 @@ Numbers found on the page: 6/6.
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "consultants at the BCG, a global management consulting firm." (p. 2 ✓) |
-| sample_population_type | "professionals_out_of_domain" (p. 2 ✓) |
+| sample_population | "BCG consultants" (p. 4 ✓) |
+| sample_population_type | "professionals_out_of_domain" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Africa", "Asia Pacific", "Central or South America", "Europe", "Middle East", "North America"] (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 493 (p. 6 ✓) |
 | arm_description | "Received training on using Stack Overflow, Google, and other common non-AI resources." (p. 2 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 2 ✓) |
-| ai_role | "none" (p. 2 ✓) |
-| is_agentic | null (p. 2 ✓) |
-| ai_measure | null (p. 2 ✓) |
+| ai_model | null (p. 4 ✗) |
+| ai_role | "none" (p. 4 ✗) |
+| is_agentic | null (p. 4 ✗) |
+| ai_measure | null (p. 4 ✗) |
 
 **Arm T1**
 
@@ -1498,11 +1499,11 @@ Numbers found on the page: 6/6.
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "consultants at the BCG, a global management consulting firm." (p. 2 ✓) |
-| sample_population_type | "professionals_out_of_domain" (p. 2 ✓) |
+| sample_population | "BCG consultants" (p. 4 ✓) |
+| sample_population_type | "professionals_out_of_domain" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Africa", "Asia Pacific", "Central or South America", "Europe", "Middle East", "North America"] (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 493 (p. 6 ✓) |
 | arm_description | "Received access to and training in ChatGPT (GPT-4) and encouraged to use it during the tasks." (p. 2 ✓) |
 | arm_notes | null |
@@ -1520,29 +1521,29 @@ Numbers found on the page: 6/6.
 | is_baseline | true |
 | control_type | "expert_benchmark" (p. 4 ✓) |
 | sample_population | "BCG data scientists" (p. 4 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "expert" (p. 2 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["online, unspecified"] (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 44 (p. 4 ✓) |
 | arm_description | "Regular data scientists who completed the tasks without using AI." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 2 ✓) |
-| ai_role | "none" (p. 2 ✓) |
-| is_agentic | null (p. 2 ✓) |
-| ai_measure | null (p. 2 ✓) |
+| ai_model | null (p. 4 ✓) |
+| ai_role | "none" (p. 4 ✓) |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
 
 ### Task T2
 
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Statistical understanding task" |
-| task_label | "data_analysis" (p. 5 ✓) |
-| soc_major_group | "15" (p. 4 ✓) |
-| task_structure | "closed" (p. 5 ✓) |
+| task_name | "statistical understanding, fact-checking GenAI's statistical analysis, and interpreting machine learning models" |
+| task_label | "problem_solving_reasoning" (p. 16 ✓) |
+| soc_major_group | "15" (p. 5 ✓) |
+| task_structure | "closed" (p. 17 ✓) |
 | task_embodiment | "remote" (p. 17 ✓) |
-| task_notes | "Task involves statistical interpretation and debugging." |
+| task_notes | null |
 
 **Arm C**
 
@@ -1552,18 +1553,18 @@ Numbers found on the page: 6/6.
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "consultants at the BCG, a global management consulting firm." (p. 2 ✓) |
-| sample_population_type | "professionals_out_of_domain" (p. 2 ✓) |
+| sample_population | "BCG consultants" (p. 4 ✓) |
+| sample_population_type | "professionals_out_of_domain" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Africa", "Asia Pacific", "Central or South America", "Europe", "Middle East", "North America"] (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 493 (p. 6 ✓) |
 | arm_description | "Received training on using Stack Overflow, Google, and other common non-AI resources." (p. 2 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 2 ✓) |
-| ai_role | "none" (p. 2 ✓) |
-| is_agentic | null (p. 2 ✓) |
-| ai_measure | null (p. 2 ✓) |
+| ai_model | null (p. 4 ✗) |
+| ai_role | "none" (p. 4 ✗) |
+| is_agentic | null (p. 4 ✗) |
+| ai_measure | null (p. 4 ✗) |
 
 **Arm T1**
 
@@ -1573,11 +1574,11 @@ Numbers found on the page: 6/6.
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "consultants at the BCG, a global management consulting firm." (p. 2 ✓) |
-| sample_population_type | "professionals_out_of_domain" (p. 2 ✓) |
+| sample_population | "BCG consultants" (p. 4 ✓) |
+| sample_population_type | "professionals_out_of_domain" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Africa", "Asia Pacific", "Central or South America", "Europe", "Middle East", "North America"] (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 493 (p. 6 ✓) |
 | arm_description | "Received access to and training in ChatGPT (GPT-4) and encouraged to use it during the tasks." (p. 2 ✓) |
 | arm_notes | null |
@@ -1595,29 +1596,29 @@ Numbers found on the page: 6/6.
 | is_baseline | true |
 | control_type | "expert_benchmark" (p. 4 ✓) |
 | sample_population | "BCG data scientists" (p. 4 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "expert" (p. 2 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["online, unspecified"] (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 44 (p. 4 ✓) |
 | arm_description | "Regular data scientists who completed the tasks without using AI." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 2 ✓) |
-| ai_role | "none" (p. 2 ✓) |
-| is_agentic | null (p. 2 ✓) |
-| ai_measure | null (p. 2 ✓) |
+| ai_model | null (p. 4 ✓) |
+| ai_role | "none" (p. 4 ✓) |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
 
 ### Task T3
 
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "Prediction task" |
+| task_name | "create a predictive model using historical data on international football games" |
 | task_label | "forecasting" (p. 5 ✓) |
-| soc_major_group | "15" (p. 4 ✓) |
-| task_structure | "open_ended" (p. 19 ✓) |
+| soc_major_group | "15" (p. 5 ✓) |
+| task_structure | "open_ended" (p. 17 ✗) |
 | task_embodiment | "remote" (p. 17 ✓) |
-| task_notes | "An open-ended quantitative modeling task." |
+| task_notes | null |
 
 **Arm C**
 
@@ -1627,18 +1628,18 @@ Numbers found on the page: 6/6.
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "consultants at the BCG, a global management consulting firm." (p. 2 ✓) |
-| sample_population_type | "professionals_out_of_domain" (p. 2 ✓) |
+| sample_population | "BCG consultants" (p. 4 ✓) |
+| sample_population_type | "professionals_out_of_domain" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Africa", "Asia Pacific", "Central or South America", "Europe", "Middle East", "North America"] (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 493 (p. 6 ✓) |
 | arm_description | "Received training on using Stack Overflow, Google, and other common non-AI resources." (p. 2 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 2 ✓) |
-| ai_role | "none" (p. 2 ✓) |
-| is_agentic | null (p. 2 ✓) |
-| ai_measure | null (p. 2 ✓) |
+| ai_model | null (p. 4 ✗) |
+| ai_role | "none" (p. 4 ✗) |
+| is_agentic | null (p. 4 ✗) |
+| ai_measure | null (p. 4 ✗) |
 
 **Arm T1**
 
@@ -1648,11 +1649,11 @@ Numbers found on the page: 6/6.
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "consultants at the BCG, a global management consulting firm." (p. 2 ✓) |
-| sample_population_type | "professionals_out_of_domain" (p. 2 ✓) |
+| sample_population | "BCG consultants" (p. 4 ✓) |
+| sample_population_type | "professionals_out_of_domain" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Africa", "Asia Pacific", "Central or South America", "Europe", "Middle East", "North America"] (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 493 (p. 6 ✓) |
 | arm_description | "Received access to and training in ChatGPT (GPT-4) and encouraged to use it during the tasks." (p. 2 ✓) |
 | arm_notes | null |
@@ -1670,29 +1671,29 @@ Numbers found on the page: 6/6.
 | is_baseline | true |
 | control_type | "expert_benchmark" (p. 4 ✓) |
 | sample_population | "BCG data scientists" (p. 4 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "expert" (p. 2 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["online, unspecified"] (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 44 (p. 4 ✓) |
 | arm_description | "Regular data scientists who completed the tasks without using AI." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 2 ✓) |
-| ai_role | "none" (p. 2 ✓) |
-| is_agentic | null (p. 2 ✓) |
-| ai_measure | null (p. 2 ✓) |
+| ai_model | null (p. 4 ✓) |
+| ai_role | "none" (p. 4 ✓) |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
 
 ### Task T4
 
 | field | value |
 |---|---|
 | task_id | "T4" |
-| task_name | "Post-experiment knowledge test" |
-| task_label | "problem_solving_reasoning" (p. 4 ✓) |
-| soc_major_group | "15" (p. 8 ✓) |
-| task_structure | "closed" (p. 8 ✓) |
+| task_name | "answer technical questions related to data science and coding without the help of ChatGPT" |
+| task_label | "problem_solving_reasoning" (p. 4 ✗) |
+| soc_major_group | "15" (p. 4 ✗) |
+| task_structure | "closed" (p. 10 ✓) |
 | task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | "A test to measure learning and retention after the tasks." |
+| task_notes | null |
 
 **Arm C**
 
@@ -1702,18 +1703,18 @@ Numbers found on the page: 6/6.
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "consultants at the BCG, a global management consulting firm." (p. 2 ✓) |
-| sample_population_type | "professionals_out_of_domain" (p. 2 ✓) |
+| sample_population | "BCG consultants" (p. 4 ✓) |
+| sample_population_type | "professionals_out_of_domain" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Africa", "Asia Pacific", "Central or South America", "Europe", "Middle East", "North America"] (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 493 (p. 6 ✓) |
 | arm_description | "Received training on using Stack Overflow, Google, and other common non-AI resources." (p. 2 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 2 ✓) |
-| ai_role | "none" (p. 2 ✓) |
-| is_agentic | null (p. 2 ✓) |
-| ai_measure | null (p. 2 ✓) |
+| ai_model | null (p. 4 ✗) |
+| ai_role | "none" (p. 4 ✗) |
+| is_agentic | null (p. 4 ✗) |
+| ai_measure | null (p. 4 ✗) |
 
 **Arm T1**
 
@@ -1723,11 +1724,11 @@ Numbers found on the page: 6/6.
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "consultants at the BCG, a global management consulting firm." (p. 2 ✓) |
-| sample_population_type | "professionals_out_of_domain" (p. 2 ✓) |
+| sample_population | "BCG consultants" (p. 4 ✓) |
+| sample_population_type | "professionals_out_of_domain" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Africa", "Asia Pacific", "Central or South America", "Europe", "Middle East", "North America"] (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 493 (p. 6 ✓) |
 | arm_description | "Received access to and training in ChatGPT (GPT-4) and encouraged to use it during the tasks." (p. 2 ✓) |
 | arm_notes | null |
@@ -1741,12 +1742,12 @@ Numbers found on the page: 6/6.
 | field | value |
 |---|---|
 | task_id | "T5" |
-| task_name | "ChatGPT capabilities forecasting" |
+| task_name | "predict the likelihood of GPT-4 correctly answering a series of prompts" |
 | task_label | "forecasting" (p. 5 ✓) |
-| soc_major_group | "not_applicable" (p. 4 ✓) |
-| task_structure | "closed" (p. 4 ✓) |
+| soc_major_group | "not_applicable" (p. 9 ✓) |
+| task_structure | "open_ended" (p. 8 ✗) |
 | task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | "A test measuring workers' confidence in ChatGPT capabilities." |
+| task_notes | null |
 
 **Arm C**
 
@@ -1756,18 +1757,18 @@ Numbers found on the page: 6/6.
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "consultants at the BCG, a global management consulting firm." (p. 2 ✓) |
-| sample_population_type | "professionals_out_of_domain" (p. 2 ✓) |
+| sample_population | "BCG consultants" (p. 4 ✓) |
+| sample_population_type | "professionals_out_of_domain" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Africa", "Asia Pacific", "Central or South America", "Europe", "Middle East", "North America"] (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 493 (p. 6 ✓) |
 | arm_description | "Received training on using Stack Overflow, Google, and other common non-AI resources." (p. 2 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 2 ✓) |
-| ai_role | "none" (p. 2 ✓) |
-| is_agentic | null (p. 2 ✓) |
-| ai_measure | null (p. 2 ✓) |
+| ai_model | null (p. 4 ✗) |
+| ai_role | "none" (p. 4 ✗) |
+| is_agentic | null (p. 4 ✗) |
+| ai_measure | null (p. 4 ✗) |
 
 **Arm T1**
 
@@ -1777,11 +1778,11 @@ Numbers found on the page: 6/6.
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "consultants at the BCG, a global management consulting firm." (p. 2 ✓) |
-| sample_population_type | "professionals_out_of_domain" (p. 2 ✓) |
+| sample_population | "BCG consultants" (p. 4 ✓) |
+| sample_population_type | "professionals_out_of_domain" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Africa", "Asia Pacific", "Central or South America", "Europe", "Middle East", "North America"] (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 493 (p. 6 ✓) |
 | arm_description | "Received access to and training in ChatGPT (GPT-4) and encouraged to use it during the tasks." (p. 2 ✓) |
 | arm_notes | null |
@@ -1795,12 +1796,12 @@ Numbers found on the page: 6/6.
 | field | value |
 |---|---|
 | task_id | "T6" |
-| task_name | "Assigned data science tasks" |
-| task_label | "data_analysis" (p. 2 ✓) |
-| soc_major_group | "15" (p. 4 ✓) |
-| task_structure | "open_ended" (p. 2 ✓) |
-| task_embodiment | "remote" (p. 2 ✓) |
-| task_notes | "An aggregate designation for the primary intervention tasks." |
+| task_name | "submit answers for the assigned data science tasks" |
+| task_label | "other" [proposed: completion] (p. 6 ✓) |
+| soc_major_group | "15" (p. 4 ✗) |
+| task_structure | "closed" (p. 6 ✓) |
+| task_embodiment | "remote" (p. 4 ✗) |
+| task_notes | null |
 
 **Arm C**
 
@@ -1810,18 +1811,18 @@ Numbers found on the page: 6/6.
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "consultants at the BCG, a global management consulting firm." (p. 2 ✓) |
-| sample_population_type | "professionals_out_of_domain" (p. 2 ✓) |
+| sample_population | "BCG consultants" (p. 4 ✓) |
+| sample_population_type | "professionals_out_of_domain" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Africa", "Asia Pacific", "Central or South America", "Europe", "Middle East", "North America"] (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 493 (p. 6 ✓) |
 | arm_description | "Received training on using Stack Overflow, Google, and other common non-AI resources." (p. 2 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 2 ✓) |
-| ai_role | "none" (p. 2 ✓) |
-| is_agentic | null (p. 2 ✓) |
-| ai_measure | null (p. 2 ✓) |
+| ai_model | null (p. 4 ✗) |
+| ai_role | "none" (p. 4 ✗) |
+| is_agentic | null (p. 4 ✗) |
+| ai_measure | null (p. 4 ✗) |
 
 **Arm T1**
 
@@ -1831,11 +1832,11 @@ Numbers found on the page: 6/6.
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "consultants at the BCG, a global management consulting firm." (p. 2 ✓) |
-| sample_population_type | "professionals_out_of_domain" (p. 2 ✓) |
+| sample_population | "BCG consultants" (p. 4 ✓) |
+| sample_population_type | "professionals_out_of_domain" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Africa", "Asia Pacific", "Central or South America", "Europe", "Middle East", "North America"] (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 493 (p. 6 ✓) |
 | arm_description | "Received access to and training in ChatGPT (GPT-4) and encouraged to use it during the tasks." (p. 2 ✓) |
 | arm_notes | null |
@@ -1846,7 +1847,7 @@ Numbers found on the page: 6/6.
 
 ## The assembled record and its checks
 
-6 task(s), 15 arm(s), 154 result row(s) (57 reference-arm rows, 117 marked main). Quotes found: 490/492.
+6 task(s), 15 arm(s), 154 result row(s) (57 reference-arm rows, 117 marked main). Quotes found: 460/493.
 
 ### Result rows
 
@@ -2007,10 +2008,41 @@ Numbers found on the page: 6/6.
 | T6 | C |  | Task 2 Submitted | full sample |  | reference | ✓ |  | 0.83 |  |  |  |  | Table B5, col (2), row GenAI Treatment Assigned (Trt) |
 | T6 | T1 | C | Task 2 Submitted | full sample |  | main | ✓ |  |  |  | 0.043 | 0.03 |  | Table B5, col (2), row GenAI Treatment Assigned (Trt) |
 
-### Checks: 55 failing, 333 warnings
+### Checks: 86 failing, 333 warnings
 
-- **fail** `tasks[3].knowledge_education` quote_not_found: quote not found in the PDF text (p. 4): "a series of technical questions related to data science and coding"
-- **fail** `tasks[4].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 8): "pose seven questions (or prompts) and ask the workers to report their opinions on the likelihood of ChatGPT correctly an"
+- **fail** `tasks[0].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[0].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[0].arms[0].is_agentic` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[0].arms[0].ai_measure` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[1].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[1].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[1].arms[0].is_agentic` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[1].arms[0].ai_measure` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[2].task_structure` quote_not_found: quote not found in the PDF text (p. 17): "task is more 'open ended', requiring participants to choose their method to build the model"
+- **fail** `tasks[2].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 17): "task is more 'open ended', requiring participants to choose their method to build the model"
+- **fail** `tasks[2].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[2].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[2].arms[0].is_agentic` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[2].arms[0].ai_measure` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[3].task_label` quote_not_found: quote not found in the PDF text (p. 4): "A series of technical questions related to data science and coding"
+- **fail** `tasks[3].soc_major_group` quote_not_found: quote not found in the PDF text (p. 4): "questions related to data science and coding"
+- **fail** `tasks[3].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[3].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[3].arms[0].is_agentic` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[3].arms[0].ai_measure` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[4].task_structure` quote_not_found: quote not found in the PDF text (p. 8): "report their opinions on the likelihood of ChatGPT correctly answering the questions"
+- **fail** `tasks[4].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[4].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[4].arms[0].is_agentic` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[4].arms[0].ai_measure` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[5].soc_major_group` quote_not_found: quote not found in the PDF text (p. 4): "assigned two of the three main data science tasks."
+- **fail** `tasks[5].task_embodiment` quote_not_found: quote not found in the PDF text (p. 4): "assigned two of the three main data science tasks."
+- **fail** `tasks[5].knowledge_education` quote_not_found: quote not found in the PDF text (p. 4): "assigned two of the three main data science tasks."
+- **fail** `tasks[5].resources_context` quote_not_found: quote not found in the PDF text (p. 4): "assigned two of the three main data science tasks."
+- **fail** `tasks[5].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[5].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[5].arms[0].is_agentic` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
+- **fail** `tasks[5].arms[0].ai_measure` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
 - **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 0.78 does not appear in its quote
 - **fail** `tasks[0].results[3].stats:mean` number_not_in_quote: mean = 78.48 does not appear in its quote
 - **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = -0.63 does not appear in its quote
@@ -2131,32 +2163,22 @@ Numbers found on the page: 6/6.
 - tasks: 6 of 6 aligned (6 in r2); arms 3 of 3; outcomes 30 of 31
 - estimands: 53 in both runs, 33 only here, 2 only in r2
 - estimates: 38 stable, 18 with a differing field, 41 without a counterpart in r2, 2 extra in r2 (12 matched by their cell under another estimand)
-- design cells equal: study 12/13, tasks 24/24, arms 108/120
+- design cells equal: study 13/14, tasks 22/24, arms 120/120
+- design cells over 0 runs and the primary: 143 agree, 15 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.focus_topic`: the runs give ('productivity',) and ('productivity', 'substitute_complement')
-- `tasks[0].arms[0].sample_expertise`: the runs give 'novice' and 'mixed'
-- `tasks[0].arms[1].sample_expertise`: the runs give 'novice' and 'mixed'
 - `tasks[0].results[7]`: estimate est_Score_Coding_FS_rob1: run r2 gives effect_value=0.491, se=0.038, ci_low=0.471, ci_high=0.556
 - `tasks[0].results[20]`: estimate est_Score_Coding_Basic_main: run r2 gives mean_ref=-0.63, role=supporting
 - `tasks[0].results[24]`: estimate est_Score_Coding_Competent_main: run r2 gives mean_ref=-0.63
-- `tasks[1].arms[0].sample_expertise`: the runs give 'novice' and 'mixed'
-- `tasks[1].arms[1].sample_expertise`: the runs give 'novice' and 'mixed'
 - `tasks[1].results[24]`: estimate est_Score_Stats_Competent_main: run r2 gives mean_ref=-0.32
-- `tasks[2].arms[0].sample_expertise`: the runs give 'novice' and 'mixed'
-- `tasks[2].arms[1].sample_expertise`: the runs give 'novice' and 'mixed'
 - `tasks[2].results[24]`: estimate est_Score_Pred_Competent_main: run r2 gives mean_ref=-0.43
 - `tasks[2].results[26]`: estimate est_Score_Pred_Competent_rob1: run r2 gives role=main
-- `tasks[3].arms[0].sample_expertise`: the runs give 'novice' and 'mixed'
-- `tasks[3].arms[1].sample_expertise`: the runs give 'novice' and 'mixed'
 - `tasks[3].results[1]`: estimate est_Know1_FS_main: run r2 gives mean_ref=0.73, n_obs=418, effect_value=0.049, se=0.027
 - `tasks[3].results[3]`: estimate est_Know1_Pred_main: run r2 gives n_obs=418, effect_value=0.09, se=0.055
 - `tasks[3].results[5]`: estimate est_Know2_FS_main: run r2 gives mean_ref=0.91, n_obs=399, effect_value=0.025, se=0.027
 - `tasks[3].results[9]`: estimate est_Know3_FS_main: run r2 gives mean_ref=0.8, n_obs=253, effect_value=-0.004, se=0.052
 - `tasks[3].results[13]`: estimate est_Know4_FS_main: run r2 gives mean_ref=0.78, n_obs=408, effect_value=-0.075, se=0.04
-- `tasks[4].arms[0].sample_expertise`: the runs give 'novice' and 'mixed'
-- `tasks[4].arms[1].sample_expertise`: the runs give 'novice' and 'mixed'
 - `tasks[4].results[1]`: estimate est_Fore1_FS_main: run r2 gives mean_ref=67.14, n_obs=431, effect_value=9.653, se=2.48
 - `tasks[4].results[3]`: estimate est_Fore2_FS_main: run r2 gives mean_ref=77.93, n_obs=465, effect_value=0.287, se=2.348
 - `tasks[4].results[5]`: estimate est_Fore3_FS_main: run r2 gives mean_ref=75.82, n_obs=454, effect_value=1.424, se=2.001
@@ -2164,5 +2186,18 @@ Disagreements:
 - `tasks[4].results[9]`: estimate est_Fore5_FS_main: run r2 gives mean_ref=69.08, n_obs=464, effect_value=6.293, se=2.286
 - `tasks[4].results[11]`: estimate est_Fore6_FS_main: run r2 gives mean_ref=74.75, n_obs=473, effect_value=5.574, se=2.427
 - `tasks[4].results[13]`: estimate est_Fore7_FS_main: run r2 gives mean_ref=73.66, n_obs=475, effect_value=6.07, se=2.352
-- `tasks[5].arms[0].sample_expertise`: the runs give 'novice' and 'mixed'
-- `tasks[5].arms[1].sample_expertise`: the runs give 'novice' and 'mixed'
+- `study.sample_size`: 487 by 2 of 3 readings; also 531 (1)
+- `tasks[0].arms[0].control_type`: 'placebo_tool' by 2 of 3 readings; also no_ai_concurrent (1)
+- `tasks[1].task_label`: 'data_analysis' by 2 of 3 readings; also problem_solving_reasoning (1)
+- `tasks[1].task_structure`: 'closed' by 2 of 3 readings; also open_ended (1)
+- `tasks[1].arms[0].control_type`: 'placebo_tool' by 2 of 3 readings; also no_ai_concurrent (1)
+- `tasks[2].arms[0].control_type`: 'placebo_tool' by 2 of 3 readings; also no_ai_concurrent (1)
+- `tasks[3].arms[0].control_type`: 'placebo_tool' by 2 of 3 readings; also no_ai_concurrent (1)
+- `tasks[3].arms[1].ai_role`: 'open_ended_assistance' by 2 of 3 readings; also none (1)
+- `tasks[4].soc_major_group`: 'not_applicable' by 2 of 3 readings; also 15 (1)
+- `tasks[4].task_structure`: 'closed' by 2 of 3 readings; also open_ended (1)
+- `tasks[4].arms[0].control_type`: 'placebo_tool' by 2 of 3 readings; also no_ai_concurrent (1)
+- `tasks[4].arms[1].ai_role`: 'open_ended_assistance' by 2 of 3 readings; also none (1)
+- `tasks[5].task_label`: 'other' by 2 of 3 readings; also data_analysis (1)
+- `tasks[5].task_structure`: 'closed' by 2 of 3 readings; also open_ended (1)
+- `tasks[5].arms[0].control_type`: 'placebo_tool' by 2 of 3 readings; also no_ai_concurrent (1)

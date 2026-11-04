@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative artificial intelligence produces differential academic outcomes across socioeconomic, linguistic, and disability contexts (c3dd2c565d1b)
 
-Four passes run 2026-11-04 01:10 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 40,530 input and 7,157 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:47 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 40,842 input and 8,019 output tokens, about $0.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -469,11 +469,11 @@ A chart visualizing compounded effects across multiple equity-relevant dimension
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 1 ✓) |
+| scale | "micro" (p. 5 ✓) |
 | research_design | "online_rct" (p. 8 ✓) |
 | identification_strategy | "random_assignment" (p. 7 ✓) |
 | experimental_design | "within_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 5 ✓) |
+| unit_of_analysis | "individual" (p. 7 ✓) |
 | data_source | ["experimental_data"] (p. 5 ✓) |
 | period_start_year | 2024 (p. 7 ✓) |
 | period_start_month | 9 |
@@ -481,22 +481,23 @@ A chart visualizing compounded effects across multiple equity-relevant dimension
 | period_end_month | 2 |
 | sample_size | 240 (p. 5 ✓) |
 | preregistered | "yes" (p. 5 ✓) |
-| incentivized | "not_stated" (p. 7 ✓) |
-| focus_topic | ["inequality"] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 5 ✓) |
-| study_notes | "The study features a within-subject design investigating the differential outcomes of ChatGPT access across diverse equity dimensions." |
+| incentivized | "no" (p. 7 ✓) |
+| focus_topic | "inequality" (p. 4 ✓) |
+| focus_topic_secondary | ["productivity"] (p. 4 ✓) |
+| focus_dimension | ["supply"] (p. 7 ✓) |
+| study_notes | "The study investigates differential effects across SES, language status, and disability status in a counterbalanced within-subjects design." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Academic writing tasks" |
+| task_name | "Academic writing tasks focused on education policy topics" |
 | task_label | "writing" (p. 7 ✓) |
 | soc_major_group | "not_applicable" (p. 7 ✓) |
 | task_structure | "open_ended" (p. 8 ✓) |
 | task_embodiment | "remote" (p. 8 ✓) |
-| task_notes | "Counterbalanced within-subjects design task for comparing performance with and without generative AI assistance." |
+| task_notes | "Students wrote essays on education policy topics under two conditions (with and without AI) in a counterbalanced order." |
 
 **Arm C**
 
@@ -506,14 +507,14 @@ A chart visualizing compounded effects across multiple equity-relevant dimension
 | arm_label | "Without AI" |
 | is_baseline | true |
 | control_type | "placebo_tool" (p. 7 ✓) |
-| sample_population | "university students from eight countries" (p. 5 ✓) |
+| sample_population | "University students" (p. 5 ✓) |
 | sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 5 ✓) |
+| sample_expertise | "intermediate" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Africa", "Mexico", "Norway", "India", "Qatar", "United States", "United Kingdom", "Australia"] (p. 5 ✓) |
 | n_arm | 240 (p. 5 ✓) |
 | arm_description | "Standard word-processing software with basic spell-check tools but without access to generative AI systems." (p. 7 ✓) |
-| arm_notes | null |
+| arm_notes | "Within-subjects design, all 240 participants completed both conditions." |
 | ai_model | null (p. 7 ✓) |
 | ai_role | "none" (p. 7 ✓) |
 | is_agentic | null (p. 7 ✓) |
@@ -527,22 +528,22 @@ A chart visualizing compounded effects across multiple equity-relevant dimension
 | arm_label | "With ChatGPT access" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "university students from eight countries" (p. 5 ✓) |
+| sample_population | "University students" (p. 5 ✓) |
 | sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 5 ✓) |
+| sample_expertise | "intermediate" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Africa", "Mexico", "Norway", "India", "Qatar", "United States", "United Kingdom", "Australia"] (p. 5 ✓) |
 | n_arm | 240 (p. 5 ✓) |
 | arm_description | "Unrestricted access to ChatGPT-4 (GPT-4 model) through a custom interface that logged all prompts and responses." (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT-4" (p. 7 ✓) |
+| ai_model | "ChatGPT-4 (GPT-4 model, version as of October 2024)" (p. 7 ✓) |
 | ai_role | "open_ended_assistance" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 7 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 55 result row(s) (27 reference-arm rows, 55 marked main). Quotes found: 128/128.
+1 task(s), 2 arm(s), 55 result row(s) (27 reference-arm rows, 55 marked main). Quotes found: 129/129.
 
 ### Result rows
 

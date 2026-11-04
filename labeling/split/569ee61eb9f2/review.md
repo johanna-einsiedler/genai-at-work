@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers (569ee61eb9f2)
 
-Four passes run 2026-11-04 00:55 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 149,123 input and 150,193 output tokens, about $2.10. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:32 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 149,435 input and 146,074 output tokens, about $2.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1973,34 +1973,35 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
+| scale | "micro" (p. 1 ✓) |
 | research_design | "field_rct" (p. 2 ✓) |
-| identification_strategy | "instrumental_variable" (p. 2 ✓) |
+| identification_strategy | "random_assignment" (p. 2 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
 | unit_of_analysis | "individual" (p. 10 ✓) |
 | data_source | ["private_admin_data"] (p. 6 ✓) |
 | period_start_year | 2022 (p. 5 ✓) |
-| period_start_month | 1 |
+| period_start_month | null |
 | period_end_year | 2024 (p. 5 ✓) |
-| period_end_month | 4 |
+| period_end_month | null |
 | sample_size | 5120 (p. 5 ✓) |
 | preregistered | "no" (p. 28 ✓) |
-| incentivized | "not_stated" (p. 5 ✓) |
-| focus_topic | ["productivity"] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "Three experiments (Microsoft, Accenture, Anonymous Company), pooled results, and an abandoned Accenture experiment." |
+| incentivized | "not_stated" (p. 2 ✓) |
+| focus_topic | "productivity" (p. 1 ✓) |
+| focus_topic_secondary | [] (p. 1 ✓) |
+| focus_dimension | ["supply"] (p. 1 ✓) |
+| study_notes | "The paper pools data from three field experiments." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "software development at Microsoft" |
+| task_name | "Software development experiment at Microsoft" |
 | task_label | "programming" (p. 5 ✓) |
 | soc_major_group | "15" (p. 5 ✓) |
-| task_structure | "open_ended" (p. 6 ✓) |
+| task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Software development at Microsoft." |
+| task_notes | null |
 
 **Arm C**
 
@@ -2041,7 +2042,7 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | arm_notes | null |
 | ai_model | "GitHub Copilot" (p. 5 ✓) |
 | ai_role | "open_ended_assistance" (p. 5 ✓) |
-| is_agentic | false (p. 4 ✓) |
+| is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ### Task T2
@@ -2049,12 +2050,12 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "software development at Accenture" |
+| task_name | "Software development experiment at Accenture" |
 | task_label | "programming" (p. 29 ✓) |
-| soc_major_group | "15" (p. 5 ✓) |
-| task_structure | "open_ended" (p. 6 ✓) |
+| soc_major_group | "15" (p. 29 ✓) |
+| task_structure | "open_ended" (p. 29 ✓) |
 | task_embodiment | "remote" (p. 29 ✓) |
-| task_notes | "Software development at Accenture." |
+| task_notes | null |
 
 **Arm T2**
 
@@ -2064,7 +2065,7 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | arm_label | "Accenture Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
-| sample_population | "Accenture ofﬁces located in Southeast Asia" (p. 6 ✓) |
+| sample_population | "Accenture offices located in Southeast Asia" (p. 6 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 6 ✓) |
 | sample_expertise | "expert" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
@@ -2072,10 +2073,10 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | n_arm | null (p. 6 ✓) |
 | arm_description | "No initial access to Copilot" (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 5 ✓) |
-| ai_role | "none" (p. 5 ✓) |
-| is_agentic | null (p. 5 ✓) |
-| ai_measure | null (p. 5 ✓) |
+| ai_model | null (p. 6 ✓) |
+| ai_role | "none" (p. 6 ✓) |
+| is_agentic | null (p. 6 ✓) |
+| ai_measure | null (p. 6 ✓) |
 
 **Arm T3**
 
@@ -2085,7 +2086,7 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | arm_label | "Accenture Treatment" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
-| sample_population | "Accenture ofﬁces located in Southeast Asia" (p. 6 ✓) |
+| sample_population | "Accenture offices located in Southeast Asia" (p. 6 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 6 ✓) |
 | sample_expertise | "expert" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
@@ -2095,7 +2096,7 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | arm_notes | null |
 | ai_model | "GitHub Copilot" (p. 6 ✓) |
 | ai_role | "open_ended_assistance" (p. 6 ✓) |
-| is_agentic | false (p. 4 ✓) |
+| is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 6 ✓) |
 
 ### Task T3
@@ -2103,12 +2104,12 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "software development at Anonymous Company" |
+| task_name | "Staggered rollout experiment at Anonymous Company" |
 | task_label | "programming" (p. 29 ✓) |
-| soc_major_group | "15" (p. 5 ✓) |
-| task_structure | "open_ended" (p. 6 ✓) |
+| soc_major_group | "15" (p. 29 ✓) |
+| task_structure | "open_ended" (p. 29 ✓) |
 | task_embodiment | "remote" (p. 29 ✓) |
-| task_notes | "Software development at Anonymous Company." |
+| task_notes | null |
 
 **Arm T4**
 
@@ -2118,7 +2119,7 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | arm_label | "Anonymous Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
-| sample_population | "developers who were all eventually invited to use Copilot" (p. 6 ✓) |
+| sample_population | "developers" (p. 6 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 6 ✓) |
 | sample_expertise | "expert" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
@@ -2126,10 +2127,10 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | n_arm | null (p. 6 ✓) |
 | arm_description | "Later access to Copilot" (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 5 ✓) |
-| ai_role | "none" (p. 5 ✓) |
-| is_agentic | null (p. 5 ✓) |
-| ai_measure | null (p. 5 ✓) |
+| ai_model | null (p. 6 ✓) |
+| ai_role | "none" (p. 6 ✓) |
+| is_agentic | null (p. 6 ✓) |
+| ai_measure | null (p. 6 ✓) |
 
 **Arm T5**
 
@@ -2139,7 +2140,7 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | arm_label | "Anonymous Treatment" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "developers who were all eventually invited to use Copilot" (p. 6 ✓) |
+| sample_population | "developers" (p. 6 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 6 ✓) |
 | sample_expertise | "expert" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
@@ -2147,22 +2148,22 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | n_arm | null (p. 5 ✓) |
 | arm_description | "Earlier access to Copilot" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | "GitHub Copilot" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 6 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 6 ✓) |
+| ai_model | "GitHub Copilot" (p. 9 ✓) |
+| ai_role | "open_ended_assistance" (p. 9 ✓) |
+| is_agentic | false (p. 9 ✓) |
+| ai_measure | "experimental_access" (p. 9 ✓) |
 
 ### Task T4
 
 | field | value |
 |---|---|
 | task_id | "T4" |
-| task_name | "software development combined" |
-| task_label | "programming" (p. 5 ✓) |
-| soc_major_group | "15" (p. 5 ✓) |
+| task_name | "Combined sample across the three field experiments" |
+| task_label | "programming" (p. 6 ✓) |
+| soc_major_group | "15" (p. 6 ✓) |
 | task_structure | "open_ended" (p. 6 ✓) |
-| task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Pooled analysis of the three main experiments." |
+| task_embodiment | "remote" (p. 6 ✓) |
+| task_notes | "A meta-analytic pooling task." |
 
 **Arm T6**
 
@@ -2172,11 +2173,11 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | arm_label | "Pooled Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 12 ✓) |
-| sample_population | "software developers at Microsoft, Accenture, and Anonymous Company" (p. 5 ✓) |
+| sample_population | "software developers" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["United States", "Southeast Asia", "online, unspecified"] (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | null (p. 12 ✓) |
 | arm_description | "No initial access to Copilot combined" (p. 12 ✓) |
 | arm_notes | null |
@@ -2193,17 +2194,17 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | arm_label | "Pooled Treatment" |
 | is_baseline | false |
 | control_type | null (p. 12 ✓) |
-| sample_population | "software developers at Microsoft, Accenture, and Anonymous Company" (p. 5 ✓) |
+| sample_population | "software developers" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["United States", "Southeast Asia", "online, unspecified"] (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | null (p. 12 ✓) |
 | arm_description | "Access to Copilot combined" (p. 12 ✓) |
 | arm_notes | null |
 | ai_model | "GitHub Copilot" (p. 5 ✓) |
 | ai_role | "open_ended_assistance" (p. 5 ✓) |
-| is_agentic | false (p. 4 ✓) |
+| is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ### Task T5
@@ -2211,12 +2212,12 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | field | value |
 |---|---|
 | task_id | "T5" |
-| task_name | "first software development experiment at Accenture" |
+| task_name | "First abandoned experiment at Accenture" |
 | task_label | "programming" (p. 32 ✓) |
 | soc_major_group | "15" (p. 32 ✓) |
 | task_structure | "open_ended" (p. 32 ✓) |
 | task_embodiment | "remote" (p. 32 ✓) |
-| task_notes | "Abandoned first experiment at Accenture." |
+| task_notes | "Abandoned experiment due to layoffs." |
 
 **Arm T8**
 
@@ -2226,7 +2227,7 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | arm_label | "Accenture 1 Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 32 ✓) |
-| sample_population | "Accenture ofﬁces located in Southeast Asia" (p. 32 ✓) |
+| sample_population | "Accenture offices located in Southeast Asia" (p. 32 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 32 ✓) |
 | sample_expertise | "expert" (p. 32 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 32 ✓) |
@@ -2247,7 +2248,7 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | arm_label | "Accenture 1 Treatment" |
 | is_baseline | false |
 | control_type | null (p. 32 ✓) |
-| sample_population | "Accenture ofﬁces located in Southeast Asia" (p. 32 ✓) |
+| sample_population | "Accenture offices located in Southeast Asia" (p. 32 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 32 ✓) |
 | sample_expertise | "expert" (p. 32 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 32 ✓) |
@@ -2255,14 +2256,14 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | n_arm | null (p. 32 ✓) |
 | arm_description | "Access to Copilot" (p. 32 ✓) |
 | arm_notes | null |
-| ai_model | "GitHub Copilot" (p. 33 ✓) |
-| ai_role | "open_ended_assistance" (p. 33 ✓) |
-| is_agentic | false (p. 4 ✓) |
+| ai_model | "GitHub Copilot" (p. 32 ✓) |
+| ai_role | "open_ended_assistance" (p. 32 ✓) |
+| is_agentic | false (p. 32 ✓) |
 | ai_measure | "experimental_access" (p. 32 ✓) |
 
 ## The assembled record and its checks
 
-5 task(s), 10 arm(s), 157 result row(s) (43 reference-arm rows, 157 marked main). Quotes found: 444/444.
+5 task(s), 10 arm(s), 157 result row(s) (43 reference-arm rows, 157 marked main). Quotes found: 445/445.
 
 ### Result rows
 
@@ -2567,13 +2568,11 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 - tasks: 5 of 5 aligned (5 in r2); arms 10 of 10; outcomes 10 of 10
 - estimands: 68 in both runs, 150 only here, 2 only in r2
 - estimates: 35 stable, 56 with a differing field, 23 without a counterpart in r2, 2 extra in r2 (47 matched by their cell under another estimand)
-- design cells equal: study 10/13, tasks 20/20, arms 79/80
+- design cells equal: study 10/14, tasks 20/20, arms 80/80
+- design cells over 0 runs and the primary: 110 agree, 4 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.data_source`: the runs give ('private_admin_data',) and ('experimental_data', 'private_admin_data')
-- `study.preregistered`: the runs give 'no' and 'yes'
-- `study.focus_topic`: the runs give ('productivity',) and ('inequality', 'productivity')
 - `tasks[0].results[1]`: estimate e_t1_did_o1: run r2 gives role=supporting
 - `tasks[0].results[4]`: estimate e_t1_did_o2: run r2 gives role=supporting
 - `tasks[0].results[7]`: estimate e_t1_did_o3: run r2 gives role=supporting
@@ -2614,7 +2613,6 @@ Disagreements:
 - `tasks[1].results[17]`: estimate e_t2_iv_o3: run r2 gives role=robustness
 - `tasks[1].results[18]`: estimate e_t2_didp_o4: run r2 gives role=robustness
 - `tasks[1].results[19]`: estimate e_t2_iv_o4: run r2 gives role=robustness
-- `tasks[2].arms[0].control_type`: the runs give 'no_ai_prior' and 'no_ai_concurrent'
 - `tasks[2].results[1]`: estimate e_t3_did_o1: run r2 gives role=supporting
 - `tasks[2].results[3]`: estimate e_t3_didp_o1: run r2 gives role=robustness
 - `tasks[2].results[4]`: estimate e_t3_iv_o1: run r2 gives role=robustness
@@ -2631,3 +2629,7 @@ Disagreements:
 - `tasks[3].results[18]`: estimate e_t4_didp_o4: run r2 gives role=robustness
 - `tasks[3].results[19]`: estimate e_t4_iv_o4: run r2 gives role=robustness
 - `tasks[4].results[1]`: estimate e_t5_wiv_o1: run r2 gives n_obs=204
+- `study.identification_strategy`: 'instrumental_variable' by 2 of 3 readings; also random_assignment (1)
+- `study.data_source`: ('experimental_data', 'private_admin_data') by 2 of 3 readings; also ('private_admin_data',) (1)
+- `study.sample_size`: 5120 by 2 of 3 readings; also 4867 (1)
+- `study.focus_topic_secondary`: ('inequality',) by 2 of 3 readings; also () (1)

@@ -6,38 +6,39 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "6c52644521",
- "extracted_at": "2026-11-04 00:52",
+ "schema_hash": "b5d92dfcbc",
+ "extracted_at": "2026-11-04 05:25",
  "abstract_withheld": true,
  "n_tasks": 8,
  "n_arms": 20,
  "n_results": 30,
- "quotes_total": 362,
- "quotes_failed": 10,
- "issues_fail": 13,
- "issues_warn": 33,
+ "quotes_total": 363,
+ "quotes_failed": 0,
+ "issues_fail": 15,
+ "issues_warn": 22,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
   "ratio": null
  },
  "usage": {
-  "input_tokens": 154107,
-  "output_tokens": 58222,
-  "thinking_tokens": 73914
+  "input_tokens": 154419,
+  "output_tokens": 60346,
+  "thinking_tokens": 68223
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "improved the performance of ophthalmologists in diagnosis and report writing and enhanced patient compliance",
-    "page": 8,
-    "_check": "page"
+    "quote": "validating the real-world clinical utility of EyeFM copilot, with a focus on disease screening and management outcomes",
+    "page": 3,
+    "model_quote": "evaluating the real-world clinical utility of EyeFM copilot, with a focus on disease screening and management outcomes",
+    "_check": "snapped"
    },
    "research_design": {
     "value": "field_rct",
-    "quote": "we conducted a double-masked RCT in the scenario of fundus disease screening among a high-risk population.",
-    "page": 5,
+    "quote": "we conducted a double-masked RCT (ChiCTR2500095518) validating the real-world clinical utility of EyeFM copilot",
+    "page": 3,
     "proposed": null,
     "_check": "page"
    },
@@ -50,14 +51,14 @@
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "stratified in a randomized manner into the intervention group (perform screening with EyeFM copilot) or the control group (standard screening by ophthalmologists alone)",
-    "page": 13,
+    "quote": "allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot",
+    "page": 2,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "All outcomes were analyzed at individual level.",
-    "page": 13,
+    "quote": "All participants received screening reports and were analyzed for primary outcomes and secondary outcomes",
+    "page": 2,
     "proposed": null,
     "_check": "page"
    },
@@ -65,29 +66,29 @@
     "value": [
      "experimental_data"
     ],
-    "quote": "we conducted a double-masked RCT in the scenario of fundus disease screening among a high-risk population.",
-    "page": 5,
+    "quote": "668 were enrolled as participants and randomly allocated into control and intervention groups",
+    "page": 2,
     "proposed": null,
     "_check": "page"
    },
    "period_start_year": {
     "value": 2025,
-    "quote": "from 15 January to 21 March 2025",
+    "quote": "The trial was conducted at Shanghai Health and Medical Centre from 15 January to 21 March 2025",
     "page": 13,
     "_check": "page"
    },
    "period_start_month": 1,
    "period_end_year": {
     "value": 2025,
-    "quote": "from 15 January to 21 March 2025",
+    "quote": "The trial was conducted at Shanghai Health and Medical Centre from 15 January to 21 March 2025",
     "page": 13,
     "_check": "page"
    },
    "period_end_month": 3,
    "sample_size": {
     "value": 668,
-    "quote": "A total of 668 participants were included in the trial.",
-    "page": 5,
+    "quote": "668 were enrolled as participants",
+    "page": 2,
     "_check": "page"
    },
    "preregistered": {
@@ -98,98 +99,116 @@
    },
    "incentivized": {
     "value": "not_stated",
-    "quote": "not stated",
-    "page": 1,
-    "_check": "not_found"
+    "quote": "participants attending ocular screening at the center with risk factors of retinal diseases",
+    "page": 13,
+    "_check": "page"
    },
    "focus_topic": {
-    "value": [
-     "substitute_complement",
-     "productivity"
-    ],
-    "quote": "AI should function as an augmentative tool to enhance, rather than replace, the expertise of clinicians",
-    "page": 1,
+    "value": "productivity",
+    "quote": "ophthalmologists with EyeFM copilot showed improved diagnostic and reporting performance across multiple tasks",
+    "page": 10,
     "proposed": null,
-    "_check": "page"
+    "_check": "elsewhere"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "ophthalmologists with EyeFM copilot showed improved diagnostic and reporting performance across multiple tasks",
+    "page": 10,
+    "proposed": null,
+    "_check": "elsewhere"
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "improved the performance of ophthalmologists in diagnosis and report writing",
-    "page": 8,
+    "quote": "assess the combined performance of clinicians working collaboratively with AI as a copilot",
+    "page": 1,
     "_check": "page"
    },
-   "study_notes": null,
+   "study_notes": "The paper presents multiple tasks across a multi-stage validation including a multi-country reader study, real-world observational pre-post studies, and a randomized controlled trial. The study variables capture the overall field RCT.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear descriptions of RCT methodology and sample sizes."
+     "notes": "The RCT design is explicitly described as a double-masked RCT."
+    }
+   },
+   "_runs": {
+    "found": 2,
+    "of": 3,
+    "alt": {
+     "period_start_year": [
+      [
+       "2024",
+       1
+      ]
+     ]
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "head-to-head comparison for 300 pairs of VQA with ophthalmologists",
+    "task_name": "vision question answering (VQA)",
     "task_label": {
-     "value": "problem_solving_reasoning",
-     "quote": "head-to-head comparison for 300 pairs of VQA with ophthalmologists",
-     "page": 5,
+     "value": "advising_recommending",
+     "quote": "The VQA task consists of 15 questions ... including disease definitions, etiology, visual impact, prevention measures",
+     "page": 12,
      "proposed": null,
-     "_check": "elsewhere"
+     "_check": "fragments",
+     "settled_by": "r2",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "29",
-     "quote": "Two junior ophthalmologists and two senior ophthalmologists",
-     "page": 11,
-     "_check": "other_page"
+     "quote": "head-to-head comparison for 300 pairs of VQA with ophthalmologists",
+     "page": 3,
+     "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
      "quote": "Evaluation utilized five-class Likert scales on quality, empathy and potential harm.",
-     "page": 11,
-     "_check": "other_page"
+     "page": 12,
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "head-to-head comparison for 300 pairs of VQA",
-     "page": 5,
-     "_check": "elsewhere"
+     "quote": "head-to-head comparison for 300 pairs of VQA with ophthalmologists",
+     "page": 3,
+     "_check": "page"
     },
     "knowledge_education": {
-     "value": "Medical knowledge in ophthalmology.",
-     "quote": "medical knowledge in ophthalmology",
-     "page": 11,
-     "_check": "not_found"
+     "value": "Clinical ophthalmology knowledge to answer patient questions regarding diseases, etiology, prognosis and management.",
+     "quote": "disease definitions, etiology, visual impact, prevention measures, further examinations, treatment options, prognosis, complications and post-test instructions",
+     "page": 12,
+     "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Provide answers to questions based on images.",
-     "quote": "answer questions based on images",
-     "page": 11,
-     "_check": "not_found"
+     "value": "Generate open-ended answers to provided visual-based clinical questions.",
+     "quote": "The VQA task consists of 15 questions",
+     "page": 12,
+     "_check": "page"
     },
     "interdependence": {
-     "value": "Independent questions.",
-     "quote": "independent questions",
-     "page": 11,
-     "_check": "not_found"
+     "value": "Independent question answering cases.",
+     "quote": "Twenty cases were randomly chosen from our hospital-derived cohort for FFA image VQA.",
+     "page": 12,
+     "_check": "page"
     },
     "resources_context": {
-     "value": "FFA image.",
-     "quote": "FFA image",
-     "page": 11,
-     "_check": "empty"
+     "value": "Fundus images without further context.",
+     "quote": "Twenty cases were randomly chosen from our hospital-derived cohort for FFA image VQA.",
+     "page": 12,
+     "_check": "page"
     },
-    "task_notes": null,
+    "task_notes": "A head-to-head reader study comparing answers generated by the AI alone versus human ophthalmologists on image-based questions.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear descriptions."
+      "notes": "Task and metrics clearly outlined."
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Inferred from description."
+      "level": "high",
+      "notes": "The nature of the VQA task is standard."
      }
     },
     "outcomes": [
@@ -219,36 +238,36 @@
       },
       "sample_population": {
        "value": "Two junior ophthalmologists and two senior ophthalmologists",
-       "quote": "Two junior ophthalmologists and two senior ophthalmologists",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison",
+       "page": 12,
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
        "quote": "Two junior ophthalmologists and two senior ophthalmologists",
-       "page": 11,
+       "page": 12,
        "proposed": null,
-       "_check": "other_page"
+       "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
        "quote": "Two junior ophthalmologists and two senior ophthalmologists",
-       "page": 11,
-       "_check": "other_page"
+       "page": 12,
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "invited to participate",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "Two junior ophthalmologists and two senior ophthalmologists",
+       "page": 12,
+       "_check": "page"
       },
       "countries": {
        "value": [
-        "online, unspecified"
+        "China"
        ],
-       "quote": "randomly chosen",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "Twenty cases were randomly chosen from our hospital-derived cohort",
+       "page": 12,
+       "_check": "page"
       },
       "n_arm": {
        "value": 1200,
@@ -265,39 +284,52 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "participate in the head-to-head comparison",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison with EyeFM.",
+       "page": 12,
+       "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "participate in the head-to-head comparison",
-       "page": 11,
+       "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison with EyeFM.",
+       "page": 12,
        "proposed": null,
-       "_check": "other_page"
+       "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "participate in the head-to-head comparison",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison with EyeFM.",
+       "page": 12,
+       "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "participate in the head-to-head comparison",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison with EyeFM.",
+       "page": 12,
+       "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear description of ophthalmologists."
+        "notes": "Clearly described as human experts."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "control_type": [
+         [
+          "no_ai_concurrent",
+          1
+         ]
+        ],
+        "sample_expertise": [
+         [
+          "expert",
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -313,36 +345,36 @@
       },
       "sample_population": {
        "value": "AI model",
-       "quote": "head-to-head comparison with EyeFM",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "EyeFM-generated answers",
+       "page": 3,
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "other",
-       "quote": "head-to-head comparison with EyeFM",
-       "page": 11,
-       "proposed": "AI model",
-       "_check": "other_page"
+       "quote": "EyeFM-generated answers",
+       "page": 3,
+       "proposed": "AI model alone",
+       "_check": "page"
       },
       "sample_expertise": {
        "value": "not_applicable",
-       "quote": "head-to-head comparison with EyeFM",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "EyeFM-generated answers",
+       "page": 3,
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "head-to-head comparison with EyeFM",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "EyeFM-generated answers",
+       "page": 3,
+       "_check": "page"
       },
       "countries": {
        "value": [
-        "online, unspecified"
+        "China"
        ],
-       "quote": "head-to-head comparison with EyeFM",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "Twenty cases were randomly chosen from our hospital-derived cohort",
+       "page": 12,
+       "_check": "page"
       },
       "n_arm": {
        "value": 300,
@@ -359,39 +391,46 @@
       "arm_notes": null,
       "ai_model": {
        "value": "EyeFM",
-       "quote": "head-to-head comparison with EyeFM",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "EyeFM-generated answers",
+       "page": 3,
+       "_check": "page"
       },
       "ai_role": {
        "value": "ai_only",
-       "quote": "head-to-head comparison with EyeFM",
-       "page": 11,
+       "quote": "EyeFM-generated answers",
+       "page": 3,
        "proposed": null,
-       "_check": "other_page"
+       "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "head-to-head comparison with EyeFM",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers",
+       "page": 3,
+       "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "head-to-head comparison with EyeFM",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers",
+       "page": 3,
+       "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear AI arm."
+        "notes": "This arm is the AI model producing output directly."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "not_applicable",
+          1
+         ]
+        ]
+       }
       }
      }
     ],
@@ -551,71 +590,89 @@
     ],
     "_runs": {
      "found": 2,
+     "of": 3,
+     "alt": {
+      "task_label": [
+       [
+        "advising_recommending",
+        1
+       ]
+      ]
+     }
+    },
+    "task_label_d": "problem_solving_reasoning",
+    "task_label_runs": {
+     "found": 2,
      "of": 2,
-     "alt": {}
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 0.8
     }
    },
    {
     "task_id": "T2",
-    "task_name": "multicountry reader study for common diseases",
+    "task_name": "Multicountry reader study for common diseases",
     "task_label": {
      "value": "classification_detection",
-     "quote": "multicountry reader study for common diseases",
-     "page": 11,
+     "quote": "conduct vision-threatening eye disease screening (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) for each CFP",
+     "page": 12,
      "proposed": null,
-     "_check": "other_page"
+     "_check": "page",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "29",
      "quote": "32 ophthalmologists from six countries",
-     "page": 11,
-     "_check": "other_page"
+     "page": 12,
+     "_check": "page"
     },
     "task_structure": {
      "value": "closed",
-     "quote": "Ground truth label was assessed through the ICD-10 codes",
-     "page": 11,
-     "_check": "other_page"
+     "quote": "Ground truth label was assessed through the ICD-10 codes and reviewed by three ophthalmologists independently.",
+     "page": 12,
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "multicountry reader study for common diseases",
-     "page": 11,
-     "_check": "other_page"
+     "quote": "dataset used in this experiment included 400 CFPs and 200 paired OCTs",
+     "page": 12,
+     "_check": "page"
     },
     "knowledge_education": {
-     "value": "Retinal image reading experience.",
-     "quote": "retinal image reading experience",
-     "page": 11,
-     "_check": "other_page"
+     "value": "Diagnostic capability in ophthalmology to detect retinal diseases from imaging.",
+     "quote": "conduct vision-threatening eye disease screening (including referable diabetic retinopathy, glaucoma suspect and AMD suspect)",
+     "page": 12,
+     "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Conduct vision-threatening eye disease screening.",
-     "quote": "conduct vision-threatening eye disease screening",
-     "page": 11,
-     "_check": "other_page"
+     "value": "Determine disease presence against ground truth labels.",
+     "quote": "give a diagnosis to the same 200 eyes for three rounds",
+     "page": 12,
+     "_check": "page"
     },
     "interdependence": {
-     "value": "Independent cases.",
-     "quote": "independent cases",
-     "page": 11,
-     "_check": "not_found"
+     "value": "Series of independent retinal image reads.",
+     "quote": "give a diagnosis to the same 200 eyes for three rounds",
+     "page": 12,
+     "_check": "page"
     },
     "resources_context": {
-     "value": "CFPs.",
-     "quote": "CFPs",
-     "page": 11,
-     "_check": "empty"
+     "value": "CFP and paired OCT images.",
+     "quote": "included 400 CFPs and 200 paired OCTs randomly chosen",
+     "page": 12,
+     "_check": "page"
     },
-    "task_notes": null,
+    "task_notes": "Within-subject randomized reader study across different AI assistance types and AI models.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear."
+      "notes": "Detailed description in the methods."
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Inferred."
+      "level": "high",
+      "notes": "Standard image interpretation."
      }
     },
     "outcomes": [
@@ -732,29 +789,30 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "32 ophthalmologists from six countries",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
-       "_check": "other_page"
+       "value": "32 ophthalmologists",
+       "quote": "we invited 32 ophthalmologists from six countries",
+       "page": 12,
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
+       "quote": "we invited 32 ophthalmologists from six countries",
+       "page": 12,
        "proposed": null,
-       "_check": "other_page"
+       "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
+       "page": 12,
+       "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited",
+       "_check": "snapped"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "we invited 32 ophthalmologists from six countries",
+       "page": 12,
+       "_check": "page"
       },
       "countries": {
        "value": [
@@ -765,8 +823,8 @@
         "Denmark",
         "Equatorial Guinea"
        ],
-       "quote": "United States... China... India... Malaysia... Denmark... Equatorial Guinea",
-       "page": 11,
+       "quote": "The Ohio State University Wexner Medical Center, United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. ... Odense University Hospital, Denmark. ... Malabo Regional Hospital, Equatorial Guinea.",
+       "page": 12,
        "_check": "fragments"
       },
       "n_arm": {
@@ -784,39 +842,46 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot",
-       "page": 3,
+       "quote": "ophthalmologists conducting reader study with or without EyeFM aided",
+       "page": 5,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot",
-       "page": 3,
+       "quote": "ophthalmologists conducting reader study with or without EyeFM aided",
+       "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot",
-       "page": 3,
+       "quote": "ophthalmologists conducting reader study with or without EyeFM aided",
+       "page": 5,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot",
-       "page": 3,
+       "quote": "ophthalmologists conducting reader study with or without EyeFM aided",
+       "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Clear descriptions for the unassisted control."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "sample_expertise": [
+         [
+          "expert",
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -831,29 +896,30 @@
        "_check": "fragments"
       },
       "sample_population": {
-       "value": "32 ophthalmologists from six countries",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
-       "_check": "other_page"
+       "value": "32 ophthalmologists",
+       "quote": "we invited 32 ophthalmologists from six countries",
+       "page": 12,
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
+       "quote": "we invited 32 ophthalmologists from six countries",
+       "page": 12,
        "proposed": null,
-       "_check": "other_page"
+       "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
+       "page": 12,
+       "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited",
+       "_check": "snapped"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "we invited 32 ophthalmologists from six countries",
+       "page": 12,
+       "_check": "page"
       },
       "countries": {
        "value": [
@@ -864,8 +930,8 @@
         "Denmark",
         "Equatorial Guinea"
        ],
-       "quote": "United States... China... India... Malaysia... Denmark... Equatorial Guinea",
-       "page": 11,
+       "quote": "The Ohio State University Wexner Medical Center, United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. ... Odense University Hospital, Denmark. ... Malabo Regional Hospital, Equatorial Guinea.",
+       "page": 12,
        "_check": "fragments"
       },
       "n_arm": {
@@ -883,39 +949,50 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "reading OCT directly",
+       "quote": "this sensitivity was still lower than reading OCT directly",
        "page": 5,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "reading OCT directly",
+       "quote": "this sensitivity was still lower than reading OCT directly",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "reading OCT directly",
+       "quote": "this sensitivity was still lower than reading OCT directly",
        "page": 5,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "reading OCT directly",
+       "quote": "this sensitivity was still lower than reading OCT directly",
        "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
-        "level": "high",
-        "notes": "Clear."
+        "level": "medium",
+        "notes": "Considered a non-AI aid condition based on providing the gold-standard OCT images for reading."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "sample_expertise": [
+         [
+          "mixed",
+          1
+         ],
+         [
+          "expert",
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -930,29 +1007,30 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "32 ophthalmologists from six countries",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
-       "_check": "other_page"
+       "value": "32 ophthalmologists",
+       "quote": "we invited 32 ophthalmologists from six countries",
+       "page": 12,
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
+       "quote": "we invited 32 ophthalmologists from six countries",
+       "page": 12,
        "proposed": null,
-       "_check": "other_page"
+       "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
+       "page": 12,
+       "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited",
+       "_check": "snapped"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "we invited 32 ophthalmologists from six countries",
+       "page": 12,
+       "_check": "page"
       },
       "countries": {
        "value": [
@@ -963,8 +1041,8 @@
         "Denmark",
         "Equatorial Guinea"
        ],
-       "quote": "United States... China... India... Malaysia... Denmark... Equatorial Guinea",
-       "page": 11,
+       "quote": "The Ohio State University Wexner Medical Center, United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. ... Odense University Hospital, Denmark. ... Malabo Regional Hospital, Equatorial Guinea.",
+       "page": 12,
        "_check": "fragments"
       },
       "n_arm": {
@@ -982,39 +1060,50 @@
       "arm_notes": null,
       "ai_model": {
        "value": "EyeFM original version",
-       "quote": "assistance of the EyeFM original version",
+       "quote": "ophthalmologists with the assistance of the EyeFM original version",
        "page": 8,
        "_check": "page"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "assistance of the EyeFM original version",
-       "page": 8,
+       "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease and diabetic retinopathy lesion segmentation result",
+       "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "assistance of the EyeFM original version",
-       "page": 8,
+       "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease",
+       "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "assistance of the EyeFM original version",
-       "page": 8,
+       "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease",
+       "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Clear AI treatment condition."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "sample_expertise": [
+         [
+          "mixed",
+          1
+         ],
+         [
+          "expert",
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -1029,29 +1118,30 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "32 ophthalmologists from six countries",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
-       "_check": "other_page"
+       "value": "32 ophthalmologists",
+       "quote": "we invited 32 ophthalmologists from six countries",
+       "page": 12,
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
+       "quote": "we invited 32 ophthalmologists from six countries",
+       "page": 12,
        "proposed": null,
-       "_check": "other_page"
+       "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
+       "page": 12,
+       "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited",
+       "_check": "snapped"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "32 ophthalmologists from six countries",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "we invited 32 ophthalmologists from six countries",
+       "page": 12,
+       "_check": "page"
       },
       "countries": {
        "value": [
@@ -1062,8 +1152,8 @@
         "Denmark",
         "Equatorial Guinea"
        ],
-       "quote": "United States... China... India... Malaysia... Denmark... Equatorial Guinea",
-       "page": 11,
+       "quote": "The Ohio State University Wexner Medical Center, United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. ... Odense University Hospital, Denmark. ... Malabo Regional Hospital, Equatorial Guinea.",
+       "page": 12,
        "_check": "fragments"
       },
       "n_arm": {
@@ -1081,39 +1171,50 @@
       "arm_notes": null,
       "ai_model": {
        "value": "EyeFM human-in-the-loop version",
-       "quote": "assistance of EyeFM human-in-the-loop version",
+       "quote": "ophthalmologists with the assistance of EyeFM human-in-the-loop version",
        "page": 8,
        "_check": "page"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "assistance of EyeFM human-in-the-loop version",
-       "page": 8,
+       "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease",
+       "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "assistance of EyeFM human-in-the-loop version",
-       "page": 8,
+       "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease",
+       "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "assistance of EyeFM human-in-the-loop version",
-       "page": 8,
+       "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease",
+       "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Another distinct AI treatment variant."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "sample_expertise": [
+         [
+          "mixed",
+          1
+         ],
+         [
+          "expert",
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -1137,7 +1238,7 @@
        "value": "other",
        "quote": "performance of the EyeFM original model",
        "page": 5,
-       "proposed": "AI model",
+       "proposed": "AI model alone",
        "_check": "page"
       },
       "sample_expertise": {
@@ -1154,11 +1255,16 @@
       },
       "countries": {
        "value": [
-        "online, unspecified"
+        "United States",
+        "China",
+        "India",
+        "Malaysia",
+        "Denmark",
+        "Equatorial Guinea"
        ],
-       "quote": "performance of the EyeFM original model",
-       "page": 5,
-       "_check": "page"
+       "quote": "The Ohio State University Wexner Medical Center, United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. ... Odense University Hospital, Denmark. ... Malabo Regional Hospital, Equatorial Guinea.",
+       "page": 12,
+       "_check": "fragments"
       },
       "n_arm": {
        "value": null,
@@ -1174,7 +1280,7 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "EyeFM original model",
+       "value": "EyeFM original version",
        "quote": "performance of the EyeFM original model",
        "page": 5,
        "_check": "page"
@@ -1201,13 +1307,24 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Model alone comparison."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ],
+         [
+          "not_applicable",
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -1223,36 +1340,41 @@
       },
       "sample_population": {
        "value": "AI model",
-       "quote": "EyeFM human-in-the-loop",
+       "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "other",
-       "quote": "EyeFM human-in-the-loop",
+       "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
        "page": 5,
-       "proposed": "AI model",
+       "proposed": "AI model alone",
        "_check": "page"
       },
       "sample_expertise": {
        "value": "not_applicable",
-       "quote": "EyeFM human-in-the-loop",
+       "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
        "page": 5,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "EyeFM human-in-the-loop",
+       "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
        "page": 5,
        "_check": "page"
       },
       "countries": {
        "value": [
-        "online, unspecified"
+        "United States",
+        "China",
+        "India",
+        "Malaysia",
+        "Denmark",
+        "Equatorial Guinea"
        ],
-       "quote": "EyeFM human-in-the-loop",
-       "page": 5,
-       "_check": "page"
+       "quote": "The Ohio State University Wexner Medical Center, United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. ... Odense University Hospital, Denmark. ... Malabo Regional Hospital, Equatorial Guinea.",
+       "page": 12,
+       "_check": "fragments"
       },
       "n_arm": {
        "value": null,
@@ -1268,40 +1390,51 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "EyeFM human-in-the-loop",
-       "quote": "EyeFM human-in-the-loop",
+       "value": "EyeFM human-in-the-loop version",
+       "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
        "page": 5,
        "_check": "page"
       },
       "ai_role": {
        "value": "ai_only",
-       "quote": "EyeFM human-in-the-loop",
+       "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "EyeFM human-in-the-loop",
+       "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
        "page": 5,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "EyeFM human-in-the-loop",
+       "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
        "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Model alone comparison."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ],
+         [
+          "not_applicable",
+          1
+         ]
+        ]
+       }
       }
      }
     ],
@@ -1864,9 +1997,19 @@
      }
     ],
     "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    },
+    "task_label_d": "classification_detection",
+    "task_label_runs": {
      "found": 2,
      "of": 2,
-     "alt": {}
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
     }
    },
    {
@@ -1874,62 +2017,64 @@
     "task_name": "Reader study for rare disease",
     "task_label": {
      "value": "classification_detection",
-     "quote": "Reader study for rare disease",
-     "page": 11,
+     "quote": "give the top two possible diagnoses in an open-ended question way",
+     "page": 12,
      "proposed": null,
-     "_check": "other_page"
+     "_check": "page",
+     "settled_by": "r2",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "29",
-     "quote": "six ophthalmologists (three junior and three senior)",
-     "page": 11,
-     "_check": "other_page"
+     "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
+     "page": 12,
+     "_check": "page"
     },
     "task_structure": {
      "value": "closed",
-     "quote": "give diagnoses",
-     "page": 11,
-     "_check": "other_page"
+     "quote": "evaluate whether the diagnosis was the same as the ground truth diagnosis",
+     "page": 12,
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "Reader study for rare disease",
-     "page": 11,
-     "_check": "other_page"
+     "quote": "give diagnoses with or without EyeFM copilot",
+     "page": 12,
+     "_check": "page"
     },
     "knowledge_education": {
-     "value": "Medical knowledge of rare eye diseases.",
-     "quote": "give diagnoses",
-     "page": 11,
-     "_check": "other_page"
+     "value": "In-depth medical knowledge to identify and correctly name rare ocular diseases from images and records.",
+     "quote": "give the top two possible diagnoses in an open-ended question way for 40 cases",
+     "page": 12,
+     "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Give diagnoses with or without EyeFM copilot.",
-     "quote": "give diagnoses",
-     "page": 11,
-     "_check": "other_page"
+     "value": "Formulate a differential diagnosis list (top two) matching the known rare disease truth.",
+     "quote": "evaluate whether the diagnosis was the same as the ground truth diagnosis",
+     "page": 12,
+     "_check": "page"
     },
     "interdependence": {
-     "value": "Independent cases.",
-     "quote": "give diagnoses",
-     "page": 11,
-     "_check": "other_page"
+     "value": "Independent case evaluations.",
+     "quote": "open-ended question way for 40 cases",
+     "page": 12,
+     "_check": "page"
     },
     "resources_context": {
-     "value": "CFP and medical record information.",
-     "quote": "give diagnoses",
-     "page": 11,
-     "_check": "other_page"
+     "value": "Medical records including history and admission exams along with CFP.",
+     "quote": "ophthalmic medical record information (including demographic information, history of present illness, admission examination result, history of past illness and family history) and CFP",
+     "page": 12,
+     "_check": "page"
     },
     "task_notes": null,
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear."
+      "notes": "Explicit details available."
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Inferred."
+      "level": "high",
+      "notes": "Clear description of required inputs."
      }
     },
     "outcomes": [
@@ -1959,26 +2104,26 @@
       },
       "sample_population": {
        "value": "six ophthalmologists (three junior and three senior)",
-       "quote": "six ophthalmologists (three junior and three senior)",
+       "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
        "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "six ophthalmologists (three junior and three senior)",
+       "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "six ophthalmologists (three junior and three senior)",
+       "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
        "page": 12,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "six ophthalmologists (three junior and three senior)",
+       "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
        "page": 12,
        "_check": "page"
       },
@@ -1986,9 +2131,9 @@
        "value": [
         "China"
        ],
-       "quote": "PUMCH and SSPH",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "Reader study for rare disease was conducted in PUMCH and SSPH",
+       "page": 12,
+       "_check": "page"
       },
       "n_arm": {
        "value": null,
@@ -2005,39 +2150,50 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "without EyeFM copilot",
+       "quote": "give diagnoses with or without EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "without EyeFM copilot",
+       "quote": "give diagnoses with or without EyeFM copilot",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "without EyeFM copilot",
+       "quote": "give diagnoses with or without EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "without EyeFM copilot",
+       "quote": "give diagnoses with or without EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "No AI control correctly described."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "sample_expertise": [
+         [
+          "mixed",
+          1
+         ],
+         [
+          "expert",
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -2053,26 +2209,26 @@
       },
       "sample_population": {
        "value": "six ophthalmologists (three junior and three senior)",
-       "quote": "six ophthalmologists (three junior and three senior)",
+       "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
        "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "six ophthalmologists (three junior and three senior)",
+       "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "six ophthalmologists (three junior and three senior)",
+       "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
        "page": 12,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "six ophthalmologists (three junior and three senior)",
+       "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
        "page": 12,
        "_check": "page"
       },
@@ -2080,9 +2236,9 @@
        "value": [
         "China"
        ],
-       "quote": "PUMCH and SSPH",
-       "page": 11,
-       "_check": "other_page"
+       "quote": "Reader study for rare disease was conducted in PUMCH and SSPH",
+       "page": 12,
+       "_check": "page"
       },
       "n_arm": {
        "value": null,
@@ -2099,110 +2255,139 @@
       "arm_notes": null,
       "ai_model": {
        "value": "EyeFM copilot",
-       "quote": "with EyeFM copilot",
+       "quote": "give diagnoses with or without EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "with EyeFM copilot",
+       "quote": "EyeFM copilot was provided as open-ended text output about its top five likely diagnoses",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "with EyeFM copilot",
+       "quote": "EyeFM copilot was provided as open-ended text output about its top five likely diagnoses",
        "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "with EyeFM copilot",
+       "quote": "EyeFM copilot was provided as open-ended text output about its top five likely diagnoses",
        "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Treatment arm for rare disease clearly described."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "sample_expertise": [
+         [
+          "mixed",
+          1
+         ],
+         [
+          "expert",
+          1
+         ]
+        ]
+       }
       }
      }
     ],
     "results": [],
     "_runs": {
      "found": 2,
+     "of": 3,
+     "alt": {
+      "task_label": [
+       [
+        "problem_solving_reasoning",
+        1
+       ]
+      ]
+     }
+    },
+    "task_label_d": "classification_detection",
+    "task_label_runs": {
+     "found": 2,
      "of": 2,
-     "alt": {}
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 0.85
     }
    },
    {
     "task_id": "T4",
-    "task_name": "reader study for image report",
+    "task_name": "Reader study for image report writing",
     "task_label": {
-     "value": "writing",
-     "quote": "reader study for image report",
-     "page": 11,
+     "value": "problem_solving_reasoning",
+     "quote": "image reports written by ophthalmologists",
+     "page": 5,
      "proposed": null,
-     "_check": "other_page"
+     "_check": "page",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "29",
-     "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+     "quote": "invited 12 ophthalmologists (six junior and six senior)",
      "page": 12,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "reader study for image report",
-     "page": 11,
-     "_check": "other_page"
+     "quote": "Quality of image reports was measured in four axes ... graded into three classes",
+     "page": 5,
+     "_check": "fragments"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "reader study for image report",
-     "page": 11,
-     "_check": "other_page"
+     "quote": "write FFA reports",
+     "page": 12,
+     "_check": "page"
     },
     "knowledge_education": {
-     "value": "Medical knowledge of ophthalmology.",
-     "quote": "reader study for image report",
-     "page": 11,
-     "_check": "other_page"
+     "value": "Ophthalmological expertise to interpret images and properly format a clinical report.",
+     "quote": "write FFA reports",
+     "page": 12,
+     "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Write FFA reports.",
-     "quote": "reader study for image report",
-     "page": 11,
-     "_check": "other_page"
+     "value": "Draft a clinical FFA report matching expert standard on multiple quality axes.",
+     "quote": "Consensus reports written by the expert panel were used as benchmark.",
+     "page": 12,
+     "_check": "page"
     },
     "interdependence": {
-     "value": "Independent reports.",
-     "quote": "reader study for image report",
-     "page": 11,
-     "_check": "other_page"
+     "value": "Independent report drafting.",
+     "quote": "write FFA reports",
+     "page": 12,
+     "_check": "page"
     },
     "resources_context": {
-     "value": "FFA images.",
-     "quote": "reader study for image report",
-     "page": 11,
-     "_check": "other_page"
+     "value": "Clinical cases and imaging.",
+     "quote": "Forty cases were randomly chosen from our hospital-derived retrospective cohort",
+     "page": 12,
+     "_check": "page"
     },
     "task_notes": null,
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear."
+      "notes": "Clear writing task."
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Inferred."
+      "level": "high",
+      "notes": "Report writing."
      }
     },
     "outcomes": [
@@ -2242,27 +2427,27 @@
        "_check": "fragments"
       },
       "sample_population": {
-       "value": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
-       "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+       "value": "12 ophthalmologists (six junior and six senior)",
+       "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
        "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+       "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+       "quote": "12 ophthalmologists (six junior and six senior)",
        "page": 12,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+       "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
        "page": 12,
        "_check": "page"
       },
@@ -2270,7 +2455,7 @@
        "value": [
         "China"
        ],
-       "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+       "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
        "page": 12,
        "_check": "page"
       },
@@ -2289,39 +2474,50 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "were left unaided",
+       "quote": "the other 20 were left unaided",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "were left unaided",
+       "quote": "the other 20 were left unaided",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "were left unaided",
+       "quote": "the other 20 were left unaided",
        "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "were left unaided",
+       "quote": "the other 20 were left unaided",
        "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Unaided report writing."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "sample_expertise": [
+         [
+          "mixed",
+          1
+         ],
+         [
+          "expert",
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -2336,27 +2532,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
-       "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+       "value": "12 ophthalmologists (six junior and six senior)",
+       "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
        "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+       "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+       "quote": "12 ophthalmologists (six junior and six senior)",
        "page": 12,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+       "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
        "page": 12,
        "_check": "page"
       },
@@ -2364,7 +2560,7 @@
        "value": [
         "China"
        ],
-       "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+       "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
        "page": 12,
        "_check": "page"
       },
@@ -2382,7 +2578,7 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "EyeFM",
+       "value": "EyeFM-generated reports",
        "quote": "provided with EyeFM-generated reports as facilitation",
        "page": 12,
        "_check": "page"
@@ -2409,13 +2605,34 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Draft report generation aligns with advice/review."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "sample_expertise": [
+         [
+          "mixed",
+          1
+         ],
+         [
+          "expert",
+          1
+         ]
+        ],
+        "ai_role": [
+         [
+          "ai_advice",
+          1
+         ],
+         [
+          "human_review",
+          1
+         ]
+        ]
+       }
       }
      }
     ],
@@ -2556,9 +2773,24 @@
      }
     ],
     "_runs": {
-     "found": 2,
-     "of": 2,
+     "found": 3,
+     "of": 3,
      "alt": {}
+    },
+    "task_label_d": "writing",
+    "task_label_runs": {
+     "found": 2,
+     "of": 3,
+     "alt": {
+      "task_label": [
+       [
+        "writing",
+        1
+       ]
+      ]
+     },
+     "settled_by": "third run",
+     "confidence": 0.7
     }
    },
    {
@@ -2566,10 +2798,11 @@
     "task_name": "Real-world study in primary care center",
     "task_label": {
      "value": "classification_detection",
-     "quote": "Real-world study in primary care center",
-     "page": 5,
+     "quote": "eye examination provided by junior PCPs or ophthalmologists for eye disease detection",
+     "page": 6,
      "proposed": null,
-     "_check": "not_found"
+     "_check": "page",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "29",
@@ -2579,49 +2812,49 @@
     },
     "task_structure": {
      "value": "closed",
-     "quote": "Real-world study in primary care center",
-     "page": 5,
-     "_check": "not_found"
+     "quote": "reference standard of diagnosis was the clinical diagnosis from senior ophthalmologists",
+     "page": 12,
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "co_present",
-     "quote": "Real-world study in primary care center",
-     "page": 5,
-     "_check": "not_found"
+     "quote": "patients with known diabetes undergoing retinal examination by junior eyecare providers in the two centers",
+     "page": 12,
+     "_check": "page"
     },
     "knowledge_education": {
-     "value": "Primary care medical training.",
-     "quote": "One junior primary care provider",
-     "page": 12,
+     "value": "Medical diagnostic skills by a primary care provider.",
+     "quote": "eye examination provided by junior PCPs",
+     "page": 6,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Undergoing retinal examination by junior eyecare providers.",
-     "quote": "undergoing retinal examination by junior eyecare providers",
-     "page": 12,
+     "value": "Examine real-world patients and identify eye diseases from standard CFP.",
+     "quote": "eye disease detection",
+     "page": 6,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Independent encounters.",
-     "quote": "undergoing retinal examination by junior eyecare providers",
-     "page": 12,
+     "value": "Independent patient examinations.",
+     "quote": "eye examination provided by junior PCPs",
+     "page": 6,
      "_check": "page"
     },
     "resources_context": {
-     "value": "CFPs.",
-     "quote": "undergoing retinal examination by junior eyecare providers",
-     "page": 12,
+     "value": "Live patient examinations and CFP.",
+     "quote": "undergoing CFP examination",
+     "page": 6,
      "_check": "page"
     },
-    "task_notes": null,
+    "task_notes": "A real-world prospective study where patients examined in January served as the unassisted arm, and patients in February as the AI arm.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear."
+      "notes": "Pre-post setup clearly laid out."
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Inferred."
+      "level": "high",
+      "notes": "In-clinic detection."
      }
     },
     "outcomes": [
@@ -2650,21 +2883,21 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "One junior primary care provider",
-       "quote": "One junior primary care provider",
+       "value": "junior primary care provider",
+       "quote": "One junior primary care provider and three junior ophthalmologists participated",
        "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
-       "value": "professionals_out_of_domain",
+       "value": "professionals_in_domain",
        "quote": "One junior primary care provider",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "novice",
-       "quote": "One junior primary care provider",
+       "value": "intermediate",
+       "quote": "junior primary care provider",
        "page": 12,
        "_check": "page"
       },
@@ -2678,7 +2911,7 @@
        "value": [
         "China"
        ],
-       "quote": "Haikou Orthopaedics and Diabetes Hospital, China",
+       "quote": "conducted in a primary care center (Haikou Orthopaedics and Diabetes Hospital, China)",
        "page": 12,
        "_check": "page"
       },
@@ -2697,52 +2930,39 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "diagnosis by junior eyecare providers alone",
+       "quote": "receiving diagnosis by junior eyecare providers alone (without EyeFM copilot)",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "diagnosis by junior eyecare providers alone",
+       "quote": "receiving diagnosis by junior eyecare providers alone (without EyeFM copilot)",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "diagnosis by junior eyecare providers alone",
+       "quote": "receiving diagnosis by junior eyecare providers alone (without EyeFM copilot)",
        "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "diagnosis by junior eyecare providers alone",
+       "quote": "receiving diagnosis by junior eyecare providers alone (without EyeFM copilot)",
        "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Pre-period control group."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {
-        "sample_population_type": [
-         [
-          "professionals_in_domain",
-          1
-         ]
-        ],
-        "sample_expertise": [
-         [
-          "intermediate",
-          1
-         ]
-        ]
-       }
+       "found": 3,
+       "of": 3,
+       "alt": {}
       }
      },
      {
@@ -2757,21 +2977,21 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "One junior primary care provider",
+       "value": "junior primary care provider",
        "quote": "One junior primary care provider",
        "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
-       "value": "professionals_out_of_domain",
+       "value": "professionals_in_domain",
        "quote": "One junior primary care provider",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "novice",
-       "quote": "One junior primary care provider",
+       "value": "intermediate",
+       "quote": "junior primary care provider",
        "page": 12,
        "_check": "page"
       },
@@ -2785,7 +3005,7 @@
        "value": [
         "China"
        ],
-       "quote": "Haikou Orthopaedics and Diabetes Hospital, China",
+       "quote": "conducted in a primary care center (Haikou Orthopaedics and Diabetes Hospital, China)",
        "page": 12,
        "_check": "page"
       },
@@ -2804,58 +3024,69 @@
       "arm_notes": null,
       "ai_model": {
        "value": "EyeFM copilot",
-       "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+       "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+       "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+       "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+       "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Treated time period."
        }
       },
       "_runs": {
-       "found": 1,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {}
       }
      }
     ],
     "results": [],
     "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    },
+    "task_label_d": "classification_detection",
+    "task_label_runs": {
      "found": 2,
      "of": 2,
-     "alt": {}
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
     }
    },
    {
     "task_id": "T6",
-    "task_name": "participants at tertiary care center receiving CFP examination",
+    "task_name": "Real-world study in tertiary care center (CFP)",
     "task_label": {
      "value": "classification_detection",
-     "quote": "participants at tertiary care center receiving CFP examination",
+     "quote": "receiving CFP examination by junior ophthalmologists",
      "page": 6,
      "proposed": null,
-     "_check": "page"
+     "_check": "page",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "29",
@@ -2865,49 +3096,49 @@
     },
     "task_structure": {
      "value": "closed",
-     "quote": "participants at tertiary care center receiving CFP examination",
-     "page": 6,
+     "quote": "reference standard of diagnosis was the clinical diagnosis from senior ophthalmologists",
+     "page": 12,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "co_present",
-     "quote": "participants at tertiary care center receiving CFP examination",
-     "page": 6,
+     "quote": "undergoing retinal examination by junior eyecare providers in the two centers",
+     "page": 12,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Ophthalmology training.",
-     "quote": "three junior ophthalmologists",
-     "page": 12,
+     "value": "Ophthalmological diagnostic knowledge by a junior resident.",
+     "quote": "receiving CFP examination by junior ophthalmologists",
+     "page": 6,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Undergoing retinal examination by junior eyecare providers.",
-     "quote": "undergoing retinal examination by junior eyecare providers",
-     "page": 12,
+     "value": "Examine real-world patients and identify eye diseases from standard CFP.",
+     "quote": "receiving CFP examination by junior ophthalmologists",
+     "page": 6,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Independent encounters.",
-     "quote": "undergoing retinal examination by junior eyecare providers",
-     "page": 12,
+     "value": "Independent patient examinations.",
+     "quote": "receiving CFP examination by junior ophthalmologists",
+     "page": 6,
      "_check": "page"
     },
     "resources_context": {
-     "value": "CFPs.",
-     "quote": "undergoing retinal examination by junior eyecare providers",
-     "page": 12,
+     "value": "Live patient examinations and CFP.",
+     "quote": "receiving CFP examination by junior ophthalmologists",
+     "page": 6,
      "_check": "page"
     },
     "task_notes": null,
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear."
+      "notes": "Tertiary center setup."
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Inferred."
+      "level": "high",
+      "notes": "In-clinic detection."
      }
     },
     "outcomes": [
@@ -2937,13 +3168,13 @@
       },
       "sample_population": {
        "value": "three junior ophthalmologists",
-       "quote": "three junior ophthalmologists",
+       "quote": "three junior ophthalmologists participated",
        "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "three junior ophthalmologists",
+       "quote": "three junior ophthalmologists participated",
        "page": 12,
        "proposed": null,
        "_check": "page"
@@ -2964,7 +3195,7 @@
        "value": [
         "China"
        ],
-       "quote": "Shanghai Health and Medical Centre, China",
+       "quote": "tertiary care center (Shanghai Health and Medical Centre, China)",
        "page": 12,
        "_check": "page"
       },
@@ -2983,38 +3214,38 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "diagnosis by junior eyecare providers alone",
+       "quote": "receiving diagnosis by junior eyecare providers alone",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "diagnosis by junior eyecare providers alone",
+       "quote": "receiving diagnosis by junior eyecare providers alone",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "diagnosis by junior eyecare providers alone",
+       "quote": "receiving diagnosis by junior eyecare providers alone",
        "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "diagnosis by junior eyecare providers alone",
+       "quote": "receiving diagnosis by junior eyecare providers alone",
        "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Pre-period."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
+       "of": 3,
        "alt": {
         "control_type": [
          [
@@ -3044,13 +3275,13 @@
       },
       "sample_population": {
        "value": "three junior ophthalmologists",
-       "quote": "three junior ophthalmologists",
+       "quote": "three junior ophthalmologists participated",
        "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "three junior ophthalmologists",
+       "quote": "three junior ophthalmologists participated",
        "page": 12,
        "proposed": null,
        "_check": "page"
@@ -3071,7 +3302,7 @@
        "value": [
         "China"
        ],
-       "quote": "Shanghai Health and Medical Centre, China",
+       "quote": "tertiary care center (Shanghai Health and Medical Centre, China)",
        "page": 12,
        "_check": "page"
       },
@@ -3090,38 +3321,38 @@
       "arm_notes": null,
       "ai_model": {
        "value": "EyeFM copilot",
-       "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+       "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+       "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+       "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+       "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Treated period."
        }
       },
       "_runs": {
-       "found": 1,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {}
       }
      }
@@ -3129,7 +3360,7 @@
     "results": [],
     "_runs": {
      "found": 2,
-     "of": 2,
+     "of": 3,
      "alt": {
       "task_embodiment": [
        [
@@ -3138,17 +3369,28 @@
        ]
       ]
      }
+    },
+    "task_label_d": "classification_detection",
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
     }
    },
    {
     "task_id": "T7",
-    "task_name": "participants at tertiary care center undergoing both CFP and OCT examination",
+    "task_name": "Real-world study in tertiary care center (CFP + OCT)",
     "task_label": {
      "value": "classification_detection",
-     "quote": "participants at tertiary care center undergoing both CFP and OCT examination",
+     "quote": "undergoing both CFP and OCT examination by junior ophthalmologists",
      "page": 6,
      "proposed": null,
-     "_check": "page"
+     "_check": "page",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "29",
@@ -3158,49 +3400,49 @@
     },
     "task_structure": {
      "value": "closed",
-     "quote": "participants at tertiary care center undergoing both CFP and OCT examination",
-     "page": 6,
+     "quote": "reference standard of diagnosis was the clinical diagnosis from senior ophthalmologists",
+     "page": 12,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "co_present",
-     "quote": "participants at tertiary care center undergoing both CFP and OCT examination",
-     "page": 6,
+     "quote": "undergoing retinal examination by junior eyecare providers",
+     "page": 12,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Ophthalmology training.",
-     "quote": "three junior ophthalmologists",
-     "page": 12,
+     "value": "Ophthalmological diagnostic knowledge.",
+     "quote": "undergoing both CFP and OCT examination by junior ophthalmologists",
+     "page": 6,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Undergoing retinal examination by junior eyecare providers.",
-     "quote": "undergoing retinal examination by junior eyecare providers",
-     "page": 12,
+     "value": "Examine real-world patients using both CFP and OCT images to identify disease.",
+     "quote": "undergoing both CFP and OCT examination",
+     "page": 6,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Independent encounters.",
-     "quote": "undergoing retinal examination by junior eyecare providers",
-     "page": 12,
+     "value": "Independent patient examinations.",
+     "quote": "undergoing both CFP and OCT examination",
+     "page": 6,
      "_check": "page"
     },
     "resources_context": {
-     "value": "CFP and OCT.",
-     "quote": "undergoing retinal examination by junior eyecare providers",
-     "page": 12,
+     "value": "Live patients and both CFP and OCT images.",
+     "quote": "undergoing both CFP and OCT examination",
+     "page": 6,
      "_check": "page"
     },
-    "task_notes": null,
+    "task_notes": "Subset of patients that underwent both types of examination.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear."
+      "notes": "Secondary variant of the tertiary study."
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Inferred."
+      "level": "high",
+      "notes": "Clear context."
      }
     },
     "outcomes": [
@@ -3263,13 +3505,13 @@
       },
       "sample_population": {
        "value": "three junior ophthalmologists",
-       "quote": "three junior ophthalmologists",
+       "quote": "three junior ophthalmologists participated",
        "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "three junior ophthalmologists",
+       "quote": "three junior ophthalmologists participated",
        "page": 12,
        "proposed": null,
        "_check": "page"
@@ -3290,7 +3532,7 @@
        "value": [
         "China"
        ],
-       "quote": "Shanghai Health and Medical Centre, China",
+       "quote": "tertiary care center (Shanghai Health and Medical Centre, China)",
        "page": 12,
        "_check": "page"
       },
@@ -3309,38 +3551,38 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "diagnosis by junior eyecare providers alone",
+       "quote": "receiving diagnosis by junior eyecare providers alone",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "diagnosis by junior eyecare providers alone",
+       "quote": "receiving diagnosis by junior eyecare providers alone",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "diagnosis by junior eyecare providers alone",
+       "quote": "receiving diagnosis by junior eyecare providers alone",
        "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "diagnosis by junior eyecare providers alone",
+       "quote": "receiving diagnosis by junior eyecare providers alone",
        "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Pre-period."
        }
       },
       "_runs": {
-       "found": 1,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {}
       }
      },
@@ -3357,13 +3599,13 @@
       },
       "sample_population": {
        "value": "three junior ophthalmologists",
-       "quote": "three junior ophthalmologists",
+       "quote": "three junior ophthalmologists participated",
        "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "three junior ophthalmologists",
+       "quote": "three junior ophthalmologists participated",
        "page": 12,
        "proposed": null,
        "_check": "page"
@@ -3384,7 +3626,7 @@
        "value": [
         "China"
        ],
-       "quote": "Shanghai Health and Medical Centre, China",
+       "quote": "tertiary care center (Shanghai Health and Medical Centre, China)",
        "page": 12,
        "_check": "page"
       },
@@ -3403,38 +3645,38 @@
       "arm_notes": null,
       "ai_model": {
        "value": "EyeFM copilot",
-       "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+       "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+       "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+       "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+       "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
        "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Treated period."
        }
       },
       "_runs": {
-       "found": 1,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {}
       }
      }
@@ -3859,72 +4101,87 @@
      }
     ],
     "_runs": {
-     "found": 1,
-     "of": 2,
+     "found": 3,
+     "of": 3,
      "alt": {}
+    },
+    "task_label_d": "classification_detection",
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
     }
    },
    {
     "task_id": "T8",
-    "task_name": "Double-masked RCT in the scenario of fundus disease screening",
+    "task_name": "Double-masked RCT for clinical evidence of EyeFM copilot",
     "task_label": {
-     "value": "classification_detection",
-     "quote": "Double-masked RCT in the scenario of fundus disease screening",
-     "page": 5,
+     "value": "advising_recommending",
+     "quote": "retinal disease screening among a high-risk population",
+     "page": 1,
      "proposed": null,
-     "_check": "page"
+     "model_quote": "fundus disease screening among a high-risk population",
+     "_check": "snapped",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "29",
-     "quote": "Sixteen ophthalmologists",
+     "quote": "Sixteen ophthalmologists received training",
      "page": 13,
      "_check": "page"
     },
     "task_structure": {
      "value": "closed",
-     "quote": "Double-masked RCT in the scenario of fundus disease screening",
-     "page": 5,
-     "_check": "page"
+     "quote": "correct diagnosis rate, defined as the rate of participants having correct diagnosis",
+     "page": 13,
+     "model_quote": "correct diagnosis rate was defined as the rate of participants having correct diagnosis",
+     "_check": "snapped"
     },
     "task_embodiment": {
      "value": "co_present",
-     "quote": "Double-masked RCT in the scenario of fundus disease screening",
-     "page": 5,
-     "_check": "page"
+     "quote": "clinical copilot in retinal disease screening among a high-risk population",
+     "page": 1,
+     "model_quote": "clinical scenario of fundus disease screening among a high-risk population",
+     "_check": "snapped"
     },
     "knowledge_education": {
-     "value": "Ophthalmology training.",
-     "quote": "Sixteen ophthalmologists",
+     "value": "Professional clinical knowledge of ophthalmology to interpret images, diagnose conditions and draft standard referral and management guidelines.",
+     "quote": "retinal disease screening among a high-risk population",
+     "page": 1,
+     "model_quote": "fundus disease screening among a high-risk population",
+     "_check": "snapped"
+    },
+    "goal_path_specification": {
+     "value": "Diagnose patients and provide proper management and referral suggestions in a standardized report.",
+     "quote": "The output of EyeFM includes open-ended text about (1) lesion description for the fundus image, (2) diagnosis decision, (3) referral decision and (4) suggestion (including examination and management).",
      "page": 13,
      "_check": "page"
     },
-    "goal_path_specification": {
-     "value": "Fundus disease screening from ophthalmologists.",
-     "quote": "fundus disease screening from ophthalmologists",
-     "page": 2,
-     "_check": "page"
-    },
     "interdependence": {
-     "value": "Independent screening.",
-     "quote": "fundus disease screening from ophthalmologists",
-     "page": 2,
+     "value": "Independent clinical patient consultations.",
+     "quote": "668 participants were randomly assigned to each ophthalmologist",
+     "page": 13,
      "_check": "page"
     },
     "resources_context": {
-     "value": "CFPs and basic clinical information.",
-     "quote": "fundus disease screening from ophthalmologists",
-     "page": 2,
+     "value": "In-clinic patient consultation including basic clinical information and CFP.",
+     "quote": "The input data for each case include (1) CFP and (2) text about basic clinical information, including sex, age, systemic disease history, ophthalmic major complaint (if any) and autorefractive result.",
+     "page": 13,
      "_check": "page"
     },
-    "task_notes": null,
+    "task_notes": "Main experiment of the paper examining the clinical outcomes, diagnosis accuracy, report standardization, and subsequent patient compliance.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear."
+      "notes": "The primary RCT design details are unambiguous."
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Inferred."
+      "level": "high",
+      "notes": "Clinical work is well characterized."
      }
     },
     "outcomes": [
@@ -4074,27 +4331,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Sixteen ophthalmologists",
-       "quote": "Sixteen ophthalmologists",
+       "value": "ophthalmologists",
+       "quote": "Sixteen ophthalmologists received training",
        "page": 13,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "Sixteen ophthalmologists",
+       "quote": "Sixteen ophthalmologists received training",
        "page": 13,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "Sixteen ophthalmologists",
+       "quote": "stratified in a randomized manner into the intervention group ... or the control group ... according to clinical experience",
        "page": 13,
-       "_check": "page"
+       "_check": "fragments"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "Sixteen ophthalmologists",
+       "quote": "Sixteen ophthalmologists received training",
        "page": 13,
        "_check": "page"
       },
@@ -4102,7 +4359,7 @@
        "value": [
         "China"
        ],
-       "quote": "Shanghai Health and Medical Centre",
+       "quote": "The trial was conducted at Shanghai Health and Medical Centre",
        "page": 13,
        "_check": "page"
       },
@@ -4121,48 +4378,56 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "standard screening by ophthalmologists alone",
+       "quote": "control group (standard screening by ophthalmologists alone)",
        "page": 13,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "standard screening by ophthalmologists alone",
+       "quote": "control group (standard screening by ophthalmologists alone)",
        "page": 13,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "standard screening by ophthalmologists alone",
+       "quote": "control group (standard screening by ophthalmologists alone)",
        "page": 13,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "standard screening by ophthalmologists alone",
+       "quote": "control group (standard screening by ophthalmologists alone)",
        "page": 13,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Standard control description."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 1,
+       "of": 3,
        "alt": {
         "sample_population_type": [
          [
-          "recipients",
+          "general_population",
           1
          ]
         ],
         "sample_expertise": [
          [
+          "mixed",
+          1
+         ],
+         [
           "novice",
+          1
+         ],
+         [
+          "expert",
           1
          ]
         ]
@@ -4181,27 +4446,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Sixteen ophthalmologists",
-       "quote": "Sixteen ophthalmologists",
+       "value": "ophthalmologists",
+       "quote": "Sixteen ophthalmologists received training",
        "page": 13,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "Sixteen ophthalmologists",
+       "quote": "Sixteen ophthalmologists received training",
        "page": 13,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "Sixteen ophthalmologists",
+       "quote": "stratified in a randomized manner into the intervention group ... or the control group ... according to clinical experience",
        "page": 13,
-       "_check": "page"
+       "_check": "fragments"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "Sixteen ophthalmologists",
+       "quote": "Sixteen ophthalmologists received training",
        "page": 13,
        "_check": "page"
       },
@@ -4209,7 +4474,7 @@
        "value": [
         "China"
        ],
-       "quote": "Shanghai Health and Medical Centre",
+       "quote": "The trial was conducted at Shanghai Health and Medical Centre",
        "page": 13,
        "_check": "page"
       },
@@ -4228,54 +4493,56 @@
       "arm_notes": null,
       "ai_model": {
        "value": "EyeFM copilot",
-       "quote": "perform screening with EyeFM copilot",
+       "quote": "intervention group (perform screening with EyeFM copilot)",
        "page": 13,
        "_check": "page"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "perform screening with EyeFM copilot",
+       "quote": "The output of EyeFM includes open-ended text about (1) lesion description ... (2) diagnosis decision, (3) referral decision and (4) suggestion",
        "page": 13,
        "proposed": null,
-       "_check": "page"
+       "_check": "fragments"
       },
       "is_agentic": {
        "value": false,
-       "quote": "perform screening with EyeFM copilot",
+       "quote": "The output of EyeFM includes open-ended text about (1) lesion description ... (2) diagnosis decision, (3) referral decision and (4) suggestion",
        "page": 13,
-       "_check": "page"
+       "_check": "fragments"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "perform screening with EyeFM copilot",
+       "quote": "intervention group (perform screening with EyeFM copilot)",
        "page": 13,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear."
+        "notes": "Main AI intervention condition."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 1,
+       "of": 3,
        "alt": {
         "sample_population_type": [
          [
-          "recipients",
+          "general_population",
           1
          ]
         ],
         "sample_expertise": [
          [
+          "mixed",
+          1
+         ],
+         [
           "novice",
           1
-         ]
-        ],
-        "ai_model": [
+         ],
          [
-          "EyeFM",
+          "expert",
           1
          ]
         ]
@@ -5133,38 +5400,40 @@
      }
     ],
     "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    },
+    "task_label_d": "classification_detection",
+    "task_label_runs": {
      "found": 2,
      "of": 2,
-     "alt": {}
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 0.65
     }
    }
   ],
   "_runs": {
    "found": 2,
    "of": 2,
-   "alt": {
-    "focus_topic": [
-     [
-      [
-       "productivity"
-      ],
-      1
-     ]
-    ]
-   }
+   "alt": {}
   }
  },
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "improved the performance of ophthalmologists in diagnosis and report writing and enhanced patient compliance",
-   "page": 8,
-   "check": "page"
+   "quote": "validating the real-world clinical utility of EyeFM copilot, with a focus on disease screening and management outcomes",
+   "page": 3,
+   "check": "snapped",
+   "model_quote": "evaluating the real-world clinical utility of EyeFM copilot, with a focus on disease screening and management outcomes"
   },
   {
    "path": "study.research_design",
-   "quote": "we conducted a double-masked RCT in the scenario of fundus disease screening among a high-risk population.",
-   "page": 5,
+   "quote": "we conducted a double-masked RCT (ChiCTR2500095518) validating the real-world clinical utility of EyeFM copilot",
+   "page": 3,
    "check": "page"
   },
   {
@@ -5175,38 +5444,38 @@
   },
   {
    "path": "study.experimental_design",
-   "quote": "stratified in a randomized manner into the intervention group (perform screening with EyeFM copilot) or the control group (standard screening by ophthalmologists alone)",
-   "page": 13,
+   "quote": "allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "All outcomes were analyzed at individual level.",
-   "page": 13,
+   "quote": "All participants received screening reports and were analyzed for primary outcomes and secondary outcomes",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "study.data_source",
-   "quote": "we conducted a double-masked RCT in the scenario of fundus disease screening among a high-risk population.",
-   "page": 5,
+   "quote": "668 were enrolled as participants and randomly allocated into control and intervention groups",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "study.period_start_year",
-   "quote": "from 15 January to 21 March 2025",
+   "quote": "The trial was conducted at Shanghai Health and Medical Centre from 15 January to 21 March 2025",
    "page": 13,
    "check": "page"
   },
   {
    "path": "study.period_end_year",
-   "quote": "from 15 January to 21 March 2025",
+   "quote": "The trial was conducted at Shanghai Health and Medical Centre from 15 January to 21 March 2025",
    "page": 13,
    "check": "page"
   },
   {
    "path": "study.sample_size",
-   "quote": "A total of 668 participants were included in the trial.",
-   "page": 5,
+   "quote": "668 were enrolled as participants",
+   "page": 2,
    "check": "page"
   },
   {
@@ -5217,69 +5486,75 @@
   },
   {
    "path": "study.incentivized",
-   "quote": "not stated",
-   "page": 1,
-   "check": "not_found"
-  },
-  {
-   "path": "study.focus_topic",
-   "quote": "AI should function as an augmentative tool to enhance, rather than replace, the expertise of clinicians",
-   "page": 1,
+   "quote": "participants attending ocular screening at the center with risk factors of retinal diseases",
+   "page": 13,
    "check": "page"
   },
   {
+   "path": "study.focus_topic",
+   "quote": "ophthalmologists with EyeFM copilot showed improved diagnostic and reporting performance across multiple tasks",
+   "page": 10,
+   "check": "elsewhere"
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "ophthalmologists with EyeFM copilot showed improved diagnostic and reporting performance across multiple tasks",
+   "page": 10,
+   "check": "elsewhere"
+  },
+  {
    "path": "study.focus_dimension",
-   "quote": "improved the performance of ophthalmologists in diagnosis and report writing",
-   "page": 8,
+   "quote": "assess the combined performance of clinicians working collaboratively with AI as a copilot",
+   "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "head-to-head comparison for 300 pairs of VQA with ophthalmologists",
-   "page": 5,
-   "check": "elsewhere"
+   "quote": "The VQA task consists of 15 questions ... including disease definitions, etiology, visual impact, prevention measures",
+   "page": 12,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "Two junior ophthalmologists and two senior ophthalmologists",
-   "page": 11,
-   "check": "other_page"
+   "quote": "head-to-head comparison for 300 pairs of VQA with ophthalmologists",
+   "page": 3,
+   "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
    "quote": "Evaluation utilized five-class Likert scales on quality, empathy and potential harm.",
-   "page": 11,
-   "check": "other_page"
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "head-to-head comparison for 300 pairs of VQA",
-   "page": 5,
-   "check": "elsewhere"
+   "quote": "head-to-head comparison for 300 pairs of VQA with ophthalmologists",
+   "page": 3,
+   "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "medical knowledge in ophthalmology",
-   "page": 11,
-   "check": "not_found"
+   "quote": "disease definitions, etiology, visual impact, prevention measures, further examinations, treatment options, prognosis, complications and post-test instructions",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "answer questions based on images",
-   "page": 11,
-   "check": "not_found"
+   "quote": "The VQA task consists of 15 questions",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "independent questions",
-   "page": 11,
-   "check": "not_found"
+   "quote": "Twenty cases were randomly chosen from our hospital-derived cohort for FFA image VQA.",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "FFA image",
-   "page": 11,
-   "check": "empty"
+   "quote": "Twenty cases were randomly chosen from our hospital-derived cohort for FFA image VQA.",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].control_type",
@@ -5289,33 +5564,33 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "Two junior ophthalmologists and two senior ophthalmologists",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
    "quote": "Two junior ophthalmologists and two senior ophthalmologists",
-   "page": 11,
-   "check": "other_page"
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
    "quote": "Two junior ophthalmologists and two senior ophthalmologists",
-   "page": 11,
-   "check": "other_page"
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "invited to participate",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Two junior ophthalmologists and two senior ophthalmologists",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "randomly chosen",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Twenty cases were randomly chosen from our hospital-derived cohort",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].n_arm",
@@ -5331,27 +5606,27 @@
   },
   {
    "path": "tasks[0].arms[0].ai_model",
-   "quote": "participate in the head-to-head comparison",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison with EyeFM.",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "participate in the head-to-head comparison",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison with EyeFM.",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
-   "quote": "participate in the head-to-head comparison",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison with EyeFM.",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
-   "quote": "participate in the head-to-head comparison",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison with EyeFM.",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].control_type",
@@ -5361,33 +5636,33 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "head-to-head comparison with EyeFM",
-   "page": 11,
-   "check": "other_page"
+   "quote": "EyeFM-generated answers",
+   "page": 3,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "head-to-head comparison with EyeFM",
-   "page": 11,
-   "check": "other_page"
+   "quote": "EyeFM-generated answers",
+   "page": 3,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "head-to-head comparison with EyeFM",
-   "page": 11,
-   "check": "other_page"
+   "quote": "EyeFM-generated answers",
+   "page": 3,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "head-to-head comparison with EyeFM",
-   "page": 11,
-   "check": "other_page"
+   "quote": "EyeFM-generated answers",
+   "page": 3,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "head-to-head comparison with EyeFM",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Twenty cases were randomly chosen from our hospital-derived cohort",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].n_arm",
@@ -5403,75 +5678,75 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "head-to-head comparison with EyeFM",
-   "page": 11,
-   "check": "other_page"
+   "quote": "EyeFM-generated answers",
+   "page": 3,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "head-to-head comparison with EyeFM",
-   "page": 11,
-   "check": "other_page"
+   "quote": "EyeFM-generated answers",
+   "page": 3,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "head-to-head comparison with EyeFM",
-   "page": 11,
-   "check": "other_page"
+   "quote": "head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers",
+   "page": 3,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "head-to-head comparison with EyeFM",
-   "page": 11,
-   "check": "other_page"
+   "quote": "head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers",
+   "page": 3,
+   "check": "page"
   },
   {
    "path": "tasks[1].task_label",
-   "quote": "multicountry reader study for common diseases",
-   "page": 11,
-   "check": "other_page"
+   "quote": "conduct vision-threatening eye disease screening (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) for each CFP",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].soc_major_group",
    "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].task_structure",
-   "quote": "Ground truth label was assessed through the ICD-10 codes",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Ground truth label was assessed through the ICD-10 codes and reviewed by three ophthalmologists independently.",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].task_embodiment",
-   "quote": "multicountry reader study for common diseases",
-   "page": 11,
-   "check": "other_page"
+   "quote": "dataset used in this experiment included 400 CFPs and 200 paired OCTs",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].knowledge_education",
-   "quote": "retinal image reading experience",
-   "page": 11,
-   "check": "other_page"
+   "quote": "conduct vision-threatening eye disease screening (including referable diabetic retinopathy, glaucoma suspect and AMD suspect)",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].goal_path_specification",
-   "quote": "conduct vision-threatening eye disease screening",
-   "page": 11,
-   "check": "other_page"
+   "quote": "give a diagnosis to the same 200 eyes for three rounds",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].interdependence",
-   "quote": "independent cases",
-   "page": 11,
-   "check": "not_found"
+   "quote": "give a diagnosis to the same 200 eyes for three rounds",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].resources_context",
-   "quote": "CFPs",
-   "page": 11,
-   "check": "empty"
+   "quote": "included 400 CFPs and 200 paired OCTs randomly chosen",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[0].control_type",
@@ -5481,32 +5756,33 @@
   },
   {
    "path": "tasks[1].arms[0].sample_population",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we invited 32 ophthalmologists from six countries",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[0].sample_population_type",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we invited 32 ophthalmologists from six countries",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[0].sample_expertise",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
+   "page": 12,
+   "check": "snapped",
+   "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited"
   },
   {
    "path": "tasks[1].arms[0].sample_representativeness",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we invited 32 ophthalmologists from six countries",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[0].countries",
-   "quote": "United States... China... India... Malaysia... Denmark... Equatorial Guinea",
-   "page": 11,
+   "quote": "The Ohio State University Wexner Medical Center, United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. ... Odense University Hospital, Denmark. ... Malabo Regional Hospital, Equatorial Guinea.",
+   "page": 12,
    "check": "fragments"
   },
   {
@@ -5523,26 +5799,26 @@
   },
   {
    "path": "tasks[1].arms[0].ai_model",
-   "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot",
-   "page": 3,
+   "quote": "ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].ai_role",
-   "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot",
-   "page": 3,
+   "quote": "ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].is_agentic",
-   "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot",
-   "page": 3,
+   "quote": "ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].ai_measure",
-   "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot",
-   "page": 3,
+   "quote": "ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
    "check": "page"
   },
   {
@@ -5553,32 +5829,33 @@
   },
   {
    "path": "tasks[1].arms[1].sample_population",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we invited 32 ophthalmologists from six countries",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[1].sample_population_type",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we invited 32 ophthalmologists from six countries",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[1].sample_expertise",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
+   "page": 12,
+   "check": "snapped",
+   "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited"
   },
   {
    "path": "tasks[1].arms[1].sample_representativeness",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we invited 32 ophthalmologists from six countries",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[1].countries",
-   "quote": "United States... China... India... Malaysia... Denmark... Equatorial Guinea",
-   "page": 11,
+   "quote": "The Ohio State University Wexner Medical Center, United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. ... Odense University Hospital, Denmark. ... Malabo Regional Hospital, Equatorial Guinea.",
+   "page": 12,
    "check": "fragments"
   },
   {
@@ -5595,25 +5872,25 @@
   },
   {
    "path": "tasks[1].arms[1].ai_model",
-   "quote": "reading OCT directly",
+   "quote": "this sensitivity was still lower than reading OCT directly",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].ai_role",
-   "quote": "reading OCT directly",
+   "quote": "this sensitivity was still lower than reading OCT directly",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].is_agentic",
-   "quote": "reading OCT directly",
+   "quote": "this sensitivity was still lower than reading OCT directly",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].ai_measure",
-   "quote": "reading OCT directly",
+   "quote": "this sensitivity was still lower than reading OCT directly",
    "page": 5,
    "check": "page"
   },
@@ -5625,32 +5902,33 @@
   },
   {
    "path": "tasks[1].arms[2].sample_population",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we invited 32 ophthalmologists from six countries",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[2].sample_population_type",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we invited 32 ophthalmologists from six countries",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[2].sample_expertise",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
+   "page": 12,
+   "check": "snapped",
+   "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited"
   },
   {
    "path": "tasks[1].arms[2].sample_representativeness",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we invited 32 ophthalmologists from six countries",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[2].countries",
-   "quote": "United States... China... India... Malaysia... Denmark... Equatorial Guinea",
-   "page": 11,
+   "quote": "The Ohio State University Wexner Medical Center, United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. ... Odense University Hospital, Denmark. ... Malabo Regional Hospital, Equatorial Guinea.",
+   "page": 12,
    "check": "fragments"
   },
   {
@@ -5667,26 +5945,26 @@
   },
   {
    "path": "tasks[1].arms[2].ai_model",
-   "quote": "assistance of the EyeFM original version",
+   "quote": "ophthalmologists with the assistance of the EyeFM original version",
    "page": 8,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[2].ai_role",
-   "quote": "assistance of the EyeFM original version",
-   "page": 8,
+   "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease and diabetic retinopathy lesion segmentation result",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[2].is_agentic",
-   "quote": "assistance of the EyeFM original version",
-   "page": 8,
+   "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[2].ai_measure",
-   "quote": "assistance of the EyeFM original version",
-   "page": 8,
+   "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease",
+   "page": 12,
    "check": "page"
   },
   {
@@ -5697,32 +5975,33 @@
   },
   {
    "path": "tasks[1].arms[3].sample_population",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we invited 32 ophthalmologists from six countries",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[3].sample_population_type",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we invited 32 ophthalmologists from six countries",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[3].sample_expertise",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
+   "page": 12,
+   "check": "snapped",
+   "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited"
   },
   {
    "path": "tasks[1].arms[3].sample_representativeness",
-   "quote": "32 ophthalmologists from six countries",
-   "page": 11,
-   "check": "other_page"
+   "quote": "we invited 32 ophthalmologists from six countries",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[3].countries",
-   "quote": "United States... China... India... Malaysia... Denmark... Equatorial Guinea",
-   "page": 11,
+   "quote": "The Ohio State University Wexner Medical Center, United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. ... Odense University Hospital, Denmark. ... Malabo Regional Hospital, Equatorial Guinea.",
+   "page": 12,
    "check": "fragments"
   },
   {
@@ -5739,26 +6018,26 @@
   },
   {
    "path": "tasks[1].arms[3].ai_model",
-   "quote": "assistance of EyeFM human-in-the-loop version",
+   "quote": "ophthalmologists with the assistance of EyeFM human-in-the-loop version",
    "page": 8,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[3].ai_role",
-   "quote": "assistance of EyeFM human-in-the-loop version",
-   "page": 8,
+   "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[3].is_agentic",
-   "quote": "assistance of EyeFM human-in-the-loop version",
-   "page": 8,
+   "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[3].ai_measure",
-   "quote": "assistance of EyeFM human-in-the-loop version",
-   "page": 8,
+   "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease",
+   "page": 12,
    "check": "page"
   },
   {
@@ -5793,9 +6072,9 @@
   },
   {
    "path": "tasks[1].arms[4].countries",
-   "quote": "performance of the EyeFM original model",
-   "page": 5,
-   "check": "page"
+   "quote": "The Ohio State University Wexner Medical Center, United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. ... Odense University Hospital, Denmark. ... Malabo Regional Hospital, Equatorial Guinea.",
+   "page": 12,
+   "check": "fragments"
   },
   {
    "path": "tasks[1].arms[4].n_arm",
@@ -5841,33 +6120,33 @@
   },
   {
    "path": "tasks[1].arms[5].sample_population",
-   "quote": "EyeFM human-in-the-loop",
+   "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[5].sample_population_type",
-   "quote": "EyeFM human-in-the-loop",
+   "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[5].sample_expertise",
-   "quote": "EyeFM human-in-the-loop",
+   "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[5].sample_representativeness",
-   "quote": "EyeFM human-in-the-loop",
+   "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[5].countries",
-   "quote": "EyeFM human-in-the-loop",
-   "page": 5,
-   "check": "page"
+   "quote": "The Ohio State University Wexner Medical Center, United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. ... Odense University Hospital, Denmark. ... Malabo Regional Hospital, Equatorial Guinea.",
+   "page": 12,
+   "check": "fragments"
   },
   {
    "path": "tasks[1].arms[5].n_arm",
@@ -5883,75 +6162,75 @@
   },
   {
    "path": "tasks[1].arms[5].ai_model",
-   "quote": "EyeFM human-in-the-loop",
+   "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[5].ai_role",
-   "quote": "EyeFM human-in-the-loop",
+   "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[5].is_agentic",
-   "quote": "EyeFM human-in-the-loop",
+   "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[5].ai_measure",
-   "quote": "EyeFM human-in-the-loop",
+   "quote": "EyeFM human-in-the-loop (dot with 95% CI)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[2].task_label",
-   "quote": "Reader study for rare disease",
-   "page": 11,
-   "check": "other_page"
+   "quote": "give the top two possible diagnoses in an open-ended question way",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[2].soc_major_group",
-   "quote": "six ophthalmologists (three junior and three senior)",
-   "page": 11,
-   "check": "other_page"
+   "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[2].task_structure",
-   "quote": "give diagnoses",
-   "page": 11,
-   "check": "other_page"
+   "quote": "evaluate whether the diagnosis was the same as the ground truth diagnosis",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[2].task_embodiment",
-   "quote": "Reader study for rare disease",
-   "page": 11,
-   "check": "other_page"
+   "quote": "give diagnoses with or without EyeFM copilot",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[2].knowledge_education",
-   "quote": "give diagnoses",
-   "page": 11,
-   "check": "other_page"
+   "quote": "give the top two possible diagnoses in an open-ended question way for 40 cases",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[2].goal_path_specification",
-   "quote": "give diagnoses",
-   "page": 11,
-   "check": "other_page"
+   "quote": "evaluate whether the diagnosis was the same as the ground truth diagnosis",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[2].interdependence",
-   "quote": "give diagnoses",
-   "page": 11,
-   "check": "other_page"
+   "quote": "open-ended question way for 40 cases",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[2].resources_context",
-   "quote": "give diagnoses",
-   "page": 11,
-   "check": "other_page"
+   "quote": "ophthalmic medical record information (including demographic information, history of present illness, admission examination result, history of past illness and family history) and CFP",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[0].control_type",
@@ -5961,33 +6240,33 @@
   },
   {
    "path": "tasks[2].arms[0].sample_population",
-   "quote": "six ophthalmologists (three junior and three senior)",
+   "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].sample_population_type",
-   "quote": "six ophthalmologists (three junior and three senior)",
+   "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].sample_expertise",
-   "quote": "six ophthalmologists (three junior and three senior)",
+   "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].sample_representativeness",
-   "quote": "six ophthalmologists (three junior and three senior)",
+   "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].countries",
-   "quote": "PUMCH and SSPH",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Reader study for rare disease was conducted in PUMCH and SSPH",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[0].n_arm",
@@ -6003,25 +6282,25 @@
   },
   {
    "path": "tasks[2].arms[0].ai_model",
-   "quote": "without EyeFM copilot",
+   "quote": "give diagnoses with or without EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].ai_role",
-   "quote": "without EyeFM copilot",
+   "quote": "give diagnoses with or without EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].is_agentic",
-   "quote": "without EyeFM copilot",
+   "quote": "give diagnoses with or without EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].ai_measure",
-   "quote": "without EyeFM copilot",
+   "quote": "give diagnoses with or without EyeFM copilot",
    "page": 12,
    "check": "page"
   },
@@ -6033,33 +6312,33 @@
   },
   {
    "path": "tasks[2].arms[1].sample_population",
-   "quote": "six ophthalmologists (three junior and three senior)",
+   "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].sample_population_type",
-   "quote": "six ophthalmologists (three junior and three senior)",
+   "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].sample_expertise",
-   "quote": "six ophthalmologists (three junior and three senior)",
+   "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].sample_representativeness",
-   "quote": "six ophthalmologists (three junior and three senior)",
+   "quote": "six ophthalmologists (three junior and three senior) to give diagnoses",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].countries",
-   "quote": "PUMCH and SSPH",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Reader study for rare disease was conducted in PUMCH and SSPH",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[1].n_arm",
@@ -6075,75 +6354,75 @@
   },
   {
    "path": "tasks[2].arms[1].ai_model",
-   "quote": "with EyeFM copilot",
+   "quote": "give diagnoses with or without EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].ai_role",
-   "quote": "with EyeFM copilot",
+   "quote": "EyeFM copilot was provided as open-ended text output about its top five likely diagnoses",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].is_agentic",
-   "quote": "with EyeFM copilot",
+   "quote": "EyeFM copilot was provided as open-ended text output about its top five likely diagnoses",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].ai_measure",
-   "quote": "with EyeFM copilot",
+   "quote": "EyeFM copilot was provided as open-ended text output about its top five likely diagnoses",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].task_label",
-   "quote": "reader study for image report",
-   "page": 11,
-   "check": "other_page"
+   "quote": "image reports written by ophthalmologists",
+   "page": 5,
+   "check": "page"
   },
   {
    "path": "tasks[3].soc_major_group",
-   "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+   "quote": "invited 12 ophthalmologists (six junior and six senior)",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].task_structure",
-   "quote": "reader study for image report",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Quality of image reports was measured in four axes ... graded into three classes",
+   "page": 5,
+   "check": "fragments"
   },
   {
    "path": "tasks[3].task_embodiment",
-   "quote": "reader study for image report",
-   "page": 11,
-   "check": "other_page"
+   "quote": "write FFA reports",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[3].knowledge_education",
-   "quote": "reader study for image report",
-   "page": 11,
-   "check": "other_page"
+   "quote": "write FFA reports",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[3].goal_path_specification",
-   "quote": "reader study for image report",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Consensus reports written by the expert panel were used as benchmark.",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[3].interdependence",
-   "quote": "reader study for image report",
-   "page": 11,
-   "check": "other_page"
+   "quote": "write FFA reports",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[3].resources_context",
-   "quote": "reader study for image report",
-   "page": 11,
-   "check": "other_page"
+   "quote": "Forty cases were randomly chosen from our hospital-derived retrospective cohort",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[3].arms[0].control_type",
@@ -6153,31 +6432,31 @@
   },
   {
    "path": "tasks[3].arms[0].sample_population",
-   "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+   "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].sample_population_type",
-   "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+   "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].sample_expertise",
-   "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+   "quote": "12 ophthalmologists (six junior and six senior)",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].sample_representativeness",
-   "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+   "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].countries",
-   "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+   "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
    "page": 12,
    "check": "page"
   },
@@ -6195,25 +6474,25 @@
   },
   {
    "path": "tasks[3].arms[0].ai_model",
-   "quote": "were left unaided",
+   "quote": "the other 20 were left unaided",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].ai_role",
-   "quote": "were left unaided",
+   "quote": "the other 20 were left unaided",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].is_agentic",
-   "quote": "were left unaided",
+   "quote": "the other 20 were left unaided",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].ai_measure",
-   "quote": "were left unaided",
+   "quote": "the other 20 were left unaided",
    "page": 12,
    "check": "page"
   },
@@ -6225,31 +6504,31 @@
   },
   {
    "path": "tasks[3].arms[1].sample_population",
-   "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+   "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[1].sample_population_type",
-   "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+   "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[1].sample_expertise",
-   "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+   "quote": "12 ophthalmologists (six junior and six senior)",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[1].sample_representativeness",
-   "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+   "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[1].countries",
-   "quote": "12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+   "quote": "invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
    "page": 12,
    "check": "page"
   },
@@ -6291,9 +6570,9 @@
   },
   {
    "path": "tasks[4].task_label",
-   "quote": "Real-world study in primary care center",
-   "page": 5,
-   "check": "not_found"
+   "quote": "eye examination provided by junior PCPs or ophthalmologists for eye disease detection",
+   "page": 6,
+   "check": "page"
   },
   {
    "path": "tasks[4].soc_major_group",
@@ -6303,38 +6582,38 @@
   },
   {
    "path": "tasks[4].task_structure",
-   "quote": "Real-world study in primary care center",
-   "page": 5,
-   "check": "not_found"
+   "quote": "reference standard of diagnosis was the clinical diagnosis from senior ophthalmologists",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[4].task_embodiment",
-   "quote": "Real-world study in primary care center",
-   "page": 5,
-   "check": "not_found"
+   "quote": "patients with known diabetes undergoing retinal examination by junior eyecare providers in the two centers",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "tasks[4].knowledge_education",
-   "quote": "One junior primary care provider",
-   "page": 12,
+   "quote": "eye examination provided by junior PCPs",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[4].goal_path_specification",
-   "quote": "undergoing retinal examination by junior eyecare providers",
-   "page": 12,
+   "quote": "eye disease detection",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[4].interdependence",
-   "quote": "undergoing retinal examination by junior eyecare providers",
-   "page": 12,
+   "quote": "eye examination provided by junior PCPs",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[4].resources_context",
-   "quote": "undergoing retinal examination by junior eyecare providers",
-   "page": 12,
+   "quote": "undergoing CFP examination",
+   "page": 6,
    "check": "page"
   },
   {
@@ -6345,7 +6624,7 @@
   },
   {
    "path": "tasks[4].arms[0].sample_population",
-   "quote": "One junior primary care provider",
+   "quote": "One junior primary care provider and three junior ophthalmologists participated",
    "page": 12,
    "check": "page"
   },
@@ -6357,7 +6636,7 @@
   },
   {
    "path": "tasks[4].arms[0].sample_expertise",
-   "quote": "One junior primary care provider",
+   "quote": "junior primary care provider",
    "page": 12,
    "check": "page"
   },
@@ -6369,7 +6648,7 @@
   },
   {
    "path": "tasks[4].arms[0].countries",
-   "quote": "Haikou Orthopaedics and Diabetes Hospital, China",
+   "quote": "conducted in a primary care center (Haikou Orthopaedics and Diabetes Hospital, China)",
    "page": 12,
    "check": "page"
   },
@@ -6387,25 +6666,25 @@
   },
   {
    "path": "tasks[4].arms[0].ai_model",
-   "quote": "diagnosis by junior eyecare providers alone",
+   "quote": "receiving diagnosis by junior eyecare providers alone (without EyeFM copilot)",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[0].ai_role",
-   "quote": "diagnosis by junior eyecare providers alone",
+   "quote": "receiving diagnosis by junior eyecare providers alone (without EyeFM copilot)",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[0].is_agentic",
-   "quote": "diagnosis by junior eyecare providers alone",
+   "quote": "receiving diagnosis by junior eyecare providers alone (without EyeFM copilot)",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[0].ai_measure",
-   "quote": "diagnosis by junior eyecare providers alone",
+   "quote": "receiving diagnosis by junior eyecare providers alone (without EyeFM copilot)",
    "page": 12,
    "check": "page"
   },
@@ -6429,7 +6708,7 @@
   },
   {
    "path": "tasks[4].arms[1].sample_expertise",
-   "quote": "One junior primary care provider",
+   "quote": "junior primary care provider",
    "page": 12,
    "check": "page"
   },
@@ -6441,7 +6720,7 @@
   },
   {
    "path": "tasks[4].arms[1].countries",
-   "quote": "Haikou Orthopaedics and Diabetes Hospital, China",
+   "quote": "conducted in a primary care center (Haikou Orthopaedics and Diabetes Hospital, China)",
    "page": 12,
    "check": "page"
   },
@@ -6459,31 +6738,31 @@
   },
   {
    "path": "tasks[4].arms[1].ai_model",
-   "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+   "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[1].ai_role",
-   "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+   "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[1].is_agentic",
-   "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+   "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[1].ai_measure",
-   "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+   "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[5].task_label",
-   "quote": "participants at tertiary care center receiving CFP examination",
+   "quote": "receiving CFP examination by junior ophthalmologists",
    "page": 6,
    "check": "page"
   },
@@ -6495,38 +6774,38 @@
   },
   {
    "path": "tasks[5].task_structure",
-   "quote": "participants at tertiary care center receiving CFP examination",
-   "page": 6,
+   "quote": "reference standard of diagnosis was the clinical diagnosis from senior ophthalmologists",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[5].task_embodiment",
-   "quote": "participants at tertiary care center receiving CFP examination",
-   "page": 6,
+   "quote": "undergoing retinal examination by junior eyecare providers in the two centers",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[5].knowledge_education",
-   "quote": "three junior ophthalmologists",
-   "page": 12,
+   "quote": "receiving CFP examination by junior ophthalmologists",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[5].goal_path_specification",
-   "quote": "undergoing retinal examination by junior eyecare providers",
-   "page": 12,
+   "quote": "receiving CFP examination by junior ophthalmologists",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[5].interdependence",
-   "quote": "undergoing retinal examination by junior eyecare providers",
-   "page": 12,
+   "quote": "receiving CFP examination by junior ophthalmologists",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[5].resources_context",
-   "quote": "undergoing retinal examination by junior eyecare providers",
-   "page": 12,
+   "quote": "receiving CFP examination by junior ophthalmologists",
+   "page": 6,
    "check": "page"
   },
   {
@@ -6537,13 +6816,13 @@
   },
   {
    "path": "tasks[5].arms[0].sample_population",
-   "quote": "three junior ophthalmologists",
+   "quote": "three junior ophthalmologists participated",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[5].arms[0].sample_population_type",
-   "quote": "three junior ophthalmologists",
+   "quote": "three junior ophthalmologists participated",
    "page": 12,
    "check": "page"
   },
@@ -6561,7 +6840,7 @@
   },
   {
    "path": "tasks[5].arms[0].countries",
-   "quote": "Shanghai Health and Medical Centre, China",
+   "quote": "tertiary care center (Shanghai Health and Medical Centre, China)",
    "page": 12,
    "check": "page"
   },
@@ -6579,25 +6858,25 @@
   },
   {
    "path": "tasks[5].arms[0].ai_model",
-   "quote": "diagnosis by junior eyecare providers alone",
+   "quote": "receiving diagnosis by junior eyecare providers alone",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[5].arms[0].ai_role",
-   "quote": "diagnosis by junior eyecare providers alone",
+   "quote": "receiving diagnosis by junior eyecare providers alone",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[5].arms[0].is_agentic",
-   "quote": "diagnosis by junior eyecare providers alone",
+   "quote": "receiving diagnosis by junior eyecare providers alone",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[5].arms[0].ai_measure",
-   "quote": "diagnosis by junior eyecare providers alone",
+   "quote": "receiving diagnosis by junior eyecare providers alone",
    "page": 12,
    "check": "page"
   },
@@ -6609,13 +6888,13 @@
   },
   {
    "path": "tasks[5].arms[1].sample_population",
-   "quote": "three junior ophthalmologists",
+   "quote": "three junior ophthalmologists participated",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[5].arms[1].sample_population_type",
-   "quote": "three junior ophthalmologists",
+   "quote": "three junior ophthalmologists participated",
    "page": 12,
    "check": "page"
   },
@@ -6633,7 +6912,7 @@
   },
   {
    "path": "tasks[5].arms[1].countries",
-   "quote": "Shanghai Health and Medical Centre, China",
+   "quote": "tertiary care center (Shanghai Health and Medical Centre, China)",
    "page": 12,
    "check": "page"
   },
@@ -6651,31 +6930,31 @@
   },
   {
    "path": "tasks[5].arms[1].ai_model",
-   "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+   "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[5].arms[1].ai_role",
-   "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+   "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[5].arms[1].is_agentic",
-   "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+   "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[5].arms[1].ai_measure",
-   "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+   "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[6].task_label",
-   "quote": "participants at tertiary care center undergoing both CFP and OCT examination",
+   "quote": "undergoing both CFP and OCT examination by junior ophthalmologists",
    "page": 6,
    "check": "page"
   },
@@ -6687,38 +6966,38 @@
   },
   {
    "path": "tasks[6].task_structure",
-   "quote": "participants at tertiary care center undergoing both CFP and OCT examination",
-   "page": 6,
+   "quote": "reference standard of diagnosis was the clinical diagnosis from senior ophthalmologists",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[6].task_embodiment",
-   "quote": "participants at tertiary care center undergoing both CFP and OCT examination",
-   "page": 6,
+   "quote": "undergoing retinal examination by junior eyecare providers",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[6].knowledge_education",
-   "quote": "three junior ophthalmologists",
-   "page": 12,
+   "quote": "undergoing both CFP and OCT examination by junior ophthalmologists",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[6].goal_path_specification",
-   "quote": "undergoing retinal examination by junior eyecare providers",
-   "page": 12,
+   "quote": "undergoing both CFP and OCT examination",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[6].interdependence",
-   "quote": "undergoing retinal examination by junior eyecare providers",
-   "page": 12,
+   "quote": "undergoing both CFP and OCT examination",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[6].resources_context",
-   "quote": "undergoing retinal examination by junior eyecare providers",
-   "page": 12,
+   "quote": "undergoing both CFP and OCT examination",
+   "page": 6,
    "check": "page"
   },
   {
@@ -6729,13 +7008,13 @@
   },
   {
    "path": "tasks[6].arms[0].sample_population",
-   "quote": "three junior ophthalmologists",
+   "quote": "three junior ophthalmologists participated",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[6].arms[0].sample_population_type",
-   "quote": "three junior ophthalmologists",
+   "quote": "three junior ophthalmologists participated",
    "page": 12,
    "check": "page"
   },
@@ -6753,7 +7032,7 @@
   },
   {
    "path": "tasks[6].arms[0].countries",
-   "quote": "Shanghai Health and Medical Centre, China",
+   "quote": "tertiary care center (Shanghai Health and Medical Centre, China)",
    "page": 12,
    "check": "page"
   },
@@ -6771,25 +7050,25 @@
   },
   {
    "path": "tasks[6].arms[0].ai_model",
-   "quote": "diagnosis by junior eyecare providers alone",
+   "quote": "receiving diagnosis by junior eyecare providers alone",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[6].arms[0].ai_role",
-   "quote": "diagnosis by junior eyecare providers alone",
+   "quote": "receiving diagnosis by junior eyecare providers alone",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[6].arms[0].is_agentic",
-   "quote": "diagnosis by junior eyecare providers alone",
+   "quote": "receiving diagnosis by junior eyecare providers alone",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[6].arms[0].ai_measure",
-   "quote": "diagnosis by junior eyecare providers alone",
+   "quote": "receiving diagnosis by junior eyecare providers alone",
    "page": 12,
    "check": "page"
   },
@@ -6801,13 +7080,13 @@
   },
   {
    "path": "tasks[6].arms[1].sample_population",
-   "quote": "three junior ophthalmologists",
+   "quote": "three junior ophthalmologists participated",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[6].arms[1].sample_population_type",
-   "quote": "three junior ophthalmologists",
+   "quote": "three junior ophthalmologists participated",
    "page": 12,
    "check": "page"
   },
@@ -6825,7 +7104,7 @@
   },
   {
    "path": "tasks[6].arms[1].countries",
-   "quote": "Shanghai Health and Medical Centre, China",
+   "quote": "tertiary care center (Shanghai Health and Medical Centre, China)",
    "page": 12,
    "check": "page"
   },
@@ -6843,74 +7122,78 @@
   },
   {
    "path": "tasks[6].arms[1].ai_model",
-   "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+   "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[6].arms[1].ai_role",
-   "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+   "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[6].arms[1].is_agentic",
-   "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+   "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[6].arms[1].ai_measure",
-   "quote": "diagnosis by junior eyecare providers with EyeFM copilot",
+   "quote": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[7].task_label",
-   "quote": "Double-masked RCT in the scenario of fundus disease screening",
-   "page": 5,
-   "check": "page"
+   "quote": "retinal disease screening among a high-risk population",
+   "page": 1,
+   "check": "snapped",
+   "model_quote": "fundus disease screening among a high-risk population"
   },
   {
    "path": "tasks[7].soc_major_group",
-   "quote": "Sixteen ophthalmologists",
+   "quote": "Sixteen ophthalmologists received training",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[7].task_structure",
-   "quote": "Double-masked RCT in the scenario of fundus disease screening",
-   "page": 5,
-   "check": "page"
+   "quote": "correct diagnosis rate, defined as the rate of participants having correct diagnosis",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "correct diagnosis rate was defined as the rate of participants having correct diagnosis"
   },
   {
    "path": "tasks[7].task_embodiment",
-   "quote": "Double-masked RCT in the scenario of fundus disease screening",
-   "page": 5,
-   "check": "page"
+   "quote": "clinical copilot in retinal disease screening among a high-risk population",
+   "page": 1,
+   "check": "snapped",
+   "model_quote": "clinical scenario of fundus disease screening among a high-risk population"
   },
   {
    "path": "tasks[7].knowledge_education",
-   "quote": "Sixteen ophthalmologists",
+   "quote": "retinal disease screening among a high-risk population",
+   "page": 1,
+   "check": "snapped",
+   "model_quote": "fundus disease screening among a high-risk population"
+  },
+  {
+   "path": "tasks[7].goal_path_specification",
+   "quote": "The output of EyeFM includes open-ended text about (1) lesion description for the fundus image, (2) diagnosis decision, (3) referral decision and (4) suggestion (including examination and management).",
    "page": 13,
    "check": "page"
   },
   {
-   "path": "tasks[7].goal_path_specification",
-   "quote": "fundus disease screening from ophthalmologists",
-   "page": 2,
-   "check": "page"
-  },
-  {
    "path": "tasks[7].interdependence",
-   "quote": "fundus disease screening from ophthalmologists",
-   "page": 2,
+   "quote": "668 participants were randomly assigned to each ophthalmologist",
+   "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[7].resources_context",
-   "quote": "fundus disease screening from ophthalmologists",
-   "page": 2,
+   "quote": "The input data for each case include (1) CFP and (2) text about basic clinical information, including sex, age, systemic disease history, ophthalmic major complaint (if any) and autorefractive result.",
+   "page": 13,
    "check": "page"
   },
   {
@@ -6921,31 +7204,31 @@
   },
   {
    "path": "tasks[7].arms[0].sample_population",
-   "quote": "Sixteen ophthalmologists",
+   "quote": "Sixteen ophthalmologists received training",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[7].arms[0].sample_population_type",
-   "quote": "Sixteen ophthalmologists",
+   "quote": "Sixteen ophthalmologists received training",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[7].arms[0].sample_expertise",
-   "quote": "Sixteen ophthalmologists",
+   "quote": "stratified in a randomized manner into the intervention group ... or the control group ... according to clinical experience",
    "page": 13,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[7].arms[0].sample_representativeness",
-   "quote": "Sixteen ophthalmologists",
+   "quote": "Sixteen ophthalmologists received training",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[7].arms[0].countries",
-   "quote": "Shanghai Health and Medical Centre",
+   "quote": "The trial was conducted at Shanghai Health and Medical Centre",
    "page": 13,
    "check": "page"
   },
@@ -6963,25 +7246,25 @@
   },
   {
    "path": "tasks[7].arms[0].ai_model",
-   "quote": "standard screening by ophthalmologists alone",
+   "quote": "control group (standard screening by ophthalmologists alone)",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[7].arms[0].ai_role",
-   "quote": "standard screening by ophthalmologists alone",
+   "quote": "control group (standard screening by ophthalmologists alone)",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[7].arms[0].is_agentic",
-   "quote": "standard screening by ophthalmologists alone",
+   "quote": "control group (standard screening by ophthalmologists alone)",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[7].arms[0].ai_measure",
-   "quote": "standard screening by ophthalmologists alone",
+   "quote": "control group (standard screening by ophthalmologists alone)",
    "page": 13,
    "check": "page"
   },
@@ -6993,31 +7276,31 @@
   },
   {
    "path": "tasks[7].arms[1].sample_population",
-   "quote": "Sixteen ophthalmologists",
+   "quote": "Sixteen ophthalmologists received training",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[7].arms[1].sample_population_type",
-   "quote": "Sixteen ophthalmologists",
+   "quote": "Sixteen ophthalmologists received training",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[7].arms[1].sample_expertise",
-   "quote": "Sixteen ophthalmologists",
+   "quote": "stratified in a randomized manner into the intervention group ... or the control group ... according to clinical experience",
    "page": 13,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[7].arms[1].sample_representativeness",
-   "quote": "Sixteen ophthalmologists",
+   "quote": "Sixteen ophthalmologists received training",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[7].arms[1].countries",
-   "quote": "Shanghai Health and Medical Centre",
+   "quote": "The trial was conducted at Shanghai Health and Medical Centre",
    "page": 13,
    "check": "page"
   },
@@ -7035,25 +7318,25 @@
   },
   {
    "path": "tasks[7].arms[1].ai_model",
-   "quote": "perform screening with EyeFM copilot",
+   "quote": "intervention group (perform screening with EyeFM copilot)",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[7].arms[1].ai_role",
-   "quote": "perform screening with EyeFM copilot",
+   "quote": "The output of EyeFM includes open-ended text about (1) lesion description ... (2) diagnosis decision, (3) referral decision and (4) suggestion",
    "page": 13,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[7].arms[1].is_agentic",
-   "quote": "perform screening with EyeFM copilot",
+   "quote": "The output of EyeFM includes open-ended text about (1) lesion description ... (2) diagnosis decision, (3) referral decision and (4) suggestion",
    "page": 13,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[7].arms[1].ai_measure",
-   "quote": "perform screening with EyeFM copilot",
+   "quote": "intervention group (perform screening with EyeFM copilot)",
    "page": 13,
    "check": "page"
   },
@@ -7330,66 +7613,6 @@
  ],
  "issues": [
   {
-   "path": "study.incentivized",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 1): \"not stated\""
-  },
-  {
-   "path": "tasks[0].knowledge_education",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 11): \"medical knowledge in ophthalmology\""
-  },
-  {
-   "path": "tasks[0].goal_path_specification",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 11): \"answer questions based on images\""
-  },
-  {
-   "path": "tasks[0].interdependence",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 11): \"independent questions\""
-  },
-  {
-   "path": "tasks[0].resources_context",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 11): \"FFA image\""
-  },
-  {
-   "path": "tasks[1].interdependence",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 11): \"independent cases\""
-  },
-  {
-   "path": "tasks[1].resources_context",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 11): \"CFPs\""
-  },
-  {
-   "path": "tasks[4].task_label",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 5): \"Real-world study in primary care center\""
-  },
-  {
-   "path": "tasks[4].task_structure",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 5): \"Real-world study in primary care center\""
-  },
-  {
-   "path": "tasks[4].task_embodiment",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 5): \"Real-world study in primary care center\""
-  },
-  {
    "path": "tasks[6].results[0].stats:n",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
@@ -7471,13 +7694,25 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T4 vs T2 on o_2a_time"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T4 vs T2 on o_2a_spec_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T2 on o_2a_time"
+   "message": "task T2: no estimand for T4 vs T3 on o_2a_sens_gla"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T4 vs T3 on o_2a_spec_gla"
   },
   {
    "severity": "info",
@@ -7495,7 +7730,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T3 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T4 vs T3 on o_2a_spec_amd"
   },
   {
    "severity": "info",
@@ -7513,19 +7748,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T3 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T4 vs T6 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T3 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T4 vs T6 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T4 vs T6 on o_2a_spec_gla"
   },
   {
    "severity": "info",
@@ -7537,7 +7772,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_time"
+   "message": "task T2: no estimand for T4 vs T6 on o_2a_sens_dme"
   },
   {
    "severity": "info",
@@ -7549,7 +7784,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T4 vs T6 on o_2a_spec_amd"
   },
   {
    "severity": "info",
@@ -7567,19 +7802,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T5 vs T2 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T5 vs T2 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T5 vs T2 on o_2a_spec_gla"
   },
   {
    "severity": "info",
@@ -7591,7 +7826,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_time"
+   "message": "task T2: no estimand for T5 vs T2 on o_2a_sens_dme"
   },
   {
    "severity": "info",
@@ -7603,7 +7838,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T5 vs T2 on o_2a_spec_amd"
   },
   {
    "severity": "info",
@@ -7621,19 +7856,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T5 vs T3 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T5 vs T3 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T5 vs T3 on o_2a_spec_gla"
   },
   {
    "severity": "info",
@@ -7645,7 +7880,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_time"
+   "message": "task T2: no estimand for T5 vs T3 on o_2a_sens_dme"
   },
   {
    "severity": "info",
@@ -7657,7 +7892,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T5 vs T3 on o_2a_spec_amd"
   },
   {
    "severity": "info",
@@ -7675,19 +7910,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T5 vs T6 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T5 vs T6 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T5 vs T6 on o_2a_spec_gla"
   },
   {
    "severity": "info",
@@ -7699,7 +7934,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_time"
+   "message": "task T2: no estimand for T5 vs T6 on o_2a_sens_dme"
   },
   {
    "severity": "info",
@@ -7711,7 +7946,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T5 vs T6 on o_2a_spec_amd"
   },
   {
    "severity": "info",
@@ -7729,19 +7964,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T7 vs T2 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T7 vs T2 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T7 vs T2 on o_2a_spec_gla"
   },
   {
    "severity": "info",
@@ -7753,7 +7988,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_time"
+   "message": "task T2: no estimand for T7 vs T2 on o_2a_sens_dme"
   },
   {
    "severity": "info",
@@ -7765,7 +8000,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T7 vs T2 on o_2a_spec_amd"
   },
   {
    "severity": "info",
@@ -7783,19 +8018,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T7 vs T3 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T7 vs T3 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T7 vs T3 on o_2a_spec_gla"
   },
   {
    "severity": "info",
@@ -7807,7 +8042,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_time"
+   "message": "task T2: no estimand for T7 vs T3 on o_2a_sens_dme"
   },
   {
    "severity": "info",
@@ -7819,7 +8054,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T7 vs T3 on o_2a_spec_amd"
   },
   {
    "severity": "info",
@@ -7837,19 +8072,13 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T7 vs T6 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_spec_gla"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T7 vs T6 on o_2a_spec_gla"
   },
   {
    "severity": "info",
@@ -7861,13 +8090,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on o_2a_time"
+   "message": "task T2: no estimand for T7 vs T6 on o_2a_sens_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs T6 on o_2a_sens_amd"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs T6 on o_2a_spec_amd"
   },
   {
    "severity": "info",
@@ -7880,24 +8115,6 @@
    "path": "estimands[T2]",
    "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs T6 on o_2a_sens_dr"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on o_2a_spec_amd"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on o_2a_spec_gla"
-  },
-  {
-   "severity": "warn",
-   "path": "study.focus_topic",
-   "code": "runs_disagree",
-   "message": "the runs give ('productivity', 'substitute_complement') and ('productivity',)"
   },
   {
    "severity": "warn",
@@ -7931,36 +8148,6 @@
   },
   {
    "severity": "warn",
-   "path": "tasks[4].arms[0].sample_population_type",
-   "code": "runs_disagree",
-   "message": "the runs give 'professionals_out_of_domain' and 'professionals_in_domain'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[4].arms[0].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'novice' and 'intermediate'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[5].task_embodiment",
-   "code": "runs_disagree",
-   "message": "the runs give 'co_present' and 'remote'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[5].arms[0].control_type",
-   "code": "runs_disagree",
-   "message": "the runs give 'no_ai_prior' and 'no_ai_concurrent'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[5].arms[0].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'intermediate' and 'mixed'"
-  },
-  {
-   "severity": "warn",
    "path": "tasks[6]",
    "code": "not_in_all_runs",
    "message": "task T7 has no counterpart in run r2"
@@ -7985,36 +8172,6 @@
   },
   {
    "severity": "warn",
-   "path": "tasks[7].arms[0].sample_population_type",
-   "code": "runs_disagree",
-   "message": "the runs give 'professionals_in_domain' and 'recipients'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[7].arms[0].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'mixed' and 'novice'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[7].arms[1].sample_population_type",
-   "code": "runs_disagree",
-   "message": "the runs give 'professionals_in_domain' and 'recipients'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[7].arms[1].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'mixed' and 'novice'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[7].arms[1].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give 'EyeFM copilot' and 'EyeFM'"
-  },
-  {
-   "severity": "warn",
    "path": "tasks[7].results[5]",
    "code": "not_in_all_runs",
    "message": "estimate est_3_diag_combined has no counterpart in run r2"
@@ -8030,6 +8187,144 @@
    "path": "tasks",
    "code": "task_count_differs",
    "message": "8 tasks in the primary run, 13 in run r2"
+  },
+  {
+   "severity": "info",
+   "path": "study.period_start_year",
+   "code": "runs_settled",
+   "message": "2025 by 2 of 3 readings; also 2024 (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[0].control_type",
+   "code": "runs_settled",
+   "message": "'expert_benchmark' by 2 of 3 readings; also no_ai_concurrent (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[0].sample_expertise",
+   "code": "runs_settled",
+   "message": "'mixed' by 2 of 3 readings; also expert (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'non_representative_sample' by 2 of 3 readings; also not_applicable (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[0].sample_expertise",
+   "code": "runs_settled",
+   "message": "'mixed' by 2 of 3 readings; also expert (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[1].arms[1].sample_expertise",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: mixed (1), expert (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[1].arms[2].sample_expertise",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: mixed (1), expert (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[1].arms[3].sample_expertise",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: mixed (1), expert (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[1].arms[4].sample_representativeness",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: non_representative_sample (1), not_applicable (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[1].arms[5].sample_representativeness",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: non_representative_sample (1), not_applicable (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[2].arms[0].sample_expertise",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: mixed (1), expert (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[2].arms[1].sample_expertise",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: mixed (1), expert (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[3].arms[0].sample_expertise",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: mixed (1), expert (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[3].arms[1].sample_expertise",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: mixed (1), expert (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[3].arms[1].ai_role",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: ai_advice (1), human_review (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[5].task_embodiment",
+   "code": "runs_settled",
+   "message": "'co_present' by 2 of 3 readings; also remote (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[5].arms[0].control_type",
+   "code": "runs_settled",
+   "message": "'no_ai_prior' by 2 of 3 readings; also no_ai_concurrent (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[5].arms[0].sample_expertise",
+   "code": "runs_settled",
+   "message": "'intermediate' by 2 of 3 readings; also mixed (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[7].arms[0].sample_population_type",
+   "code": "runs_settled",
+   "message": "'professionals_in_domain' by 2 of 3 readings; also general_population (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[7].arms[0].sample_expertise",
+   "code": "runs_unsettled",
+   "message": "3 readings, no majority: mixed (1), novice (1), expert (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[7].arms[1].sample_population_type",
+   "code": "runs_settled",
+   "message": "'professionals_in_domain' by 2 of 3 readings; also general_population (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[7].arms[1].sample_expertise",
+   "code": "runs_unsettled",
+   "message": "3 readings, no majority: mixed (1), novice (1), expert (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].task_label",
+   "code": "task_label_by_third_run",
+   "message": "problem_solving_reasoning by 2 of 3 runs (writing, problem_solving_reasoning, problem_solving_reasoning)"
   }
  ],
  "stability": {
@@ -8053,17 +8348,26 @@
   "share_unstable_estimates": 0.6666666666666666,
   "design_agreement": {
    "study": [
-    12,
-    13
+    14,
+    14
    ],
    "tasks": [
-    27,
+    25,
     28
    ],
    "arms": [
-    47,
+    49,
     56
    ]
+  },
+  "design_majority": {
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "agree": 182,
+   "settled": 12,
+   "unsettled": 12
   }
  }
 }

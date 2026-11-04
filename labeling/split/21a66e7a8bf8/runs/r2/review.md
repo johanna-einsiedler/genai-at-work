@@ -1,6 +1,6 @@
 # Split extraction, a trial — Partnering with Generative AI: Experimental Evaluation of Model-Led and Human-Led Interaction in Human-AI Co-Creation (21a66e7a8bf8)
 
-Four passes run 2026-11-04 01:09 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 59,582 input and 19,933 output tokens, about $0.36. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:45 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 59,894 input and 13,956 output tokens, about $0.29. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -894,7 +894,7 @@ Numbers found on the page: 12/12.
 | research_design | "online_rct" (p. 5 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 3 ✓) |
+| unit_of_analysis | "individual" (p. 5 ✓) |
 | data_source | ["experimental_data"] (p. 5 ✓) |
 | period_start_year | null (p. 5 ✓) |
 | period_start_month | null |
@@ -903,9 +903,10 @@ Numbers found on the page: 12/12.
 | sample_size | 1126 (p. 3 ✓) |
 | preregistered | "yes" (p. 5 ✓) |
 | incentivized | "not_stated" (p. 5 ✓) |
-| focus_topic | ["substitute_complement", "productivity"] (p. 1 ✓) |
-| focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The paper presents two experiments on human-AI co-creation using two tasks (AUT and product ideation). The N=486 and N=640 samples are combined in the total sample size 1126." |
+| focus_topic | "substitute_complement" (p. 1 ✓) |
+| focus_topic_secondary | ["productivity"] (p. 1 ✓) |
+| focus_dimension | ["supply"] (p. 1 ✓) |
+| study_notes | "The paper reports two studies testing different human-AI interaction modes (human-led vs model-led)." |
 
 ### Task T1
 
@@ -917,7 +918,7 @@ Numbers found on the page: 12/12.
 | soc_major_group | "not_applicable" (p. 3 ✓) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Task 1 evaluates the Alternative Uses Test with car features." |
+| task_notes | "Participants performed an adaptation of the Alternative Uses Test (AUT)." |
 
 **Arm C**
 
@@ -927,7 +928,7 @@ Numbers found on the page: 12/12.
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 7 ✓) |
-| sample_population | "participants from the U.K. were recruited via the platform Prolific" (p. 7 ✓) |
+| sample_population | "participants from the U.K." (p. 7 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
 | sample_expertise | "novice" (p. 7 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
@@ -948,7 +949,7 @@ Numbers found on the page: 12/12.
 | arm_label | "Vanilla LLM" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "participants from the U.K. were recruited via the platform Prolific" (p. 7 ✓) |
+| sample_population | "participants from the U.K." (p. 7 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
 | sample_expertise | "novice" (p. 7 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
@@ -959,7 +960,7 @@ Numbers found on the page: 12/12.
 | ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
 | ai_role | "open_ended_assistance" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 7 ✓) |
 
 **Arm T2**
 
@@ -969,7 +970,7 @@ Numbers found on the page: 12/12.
 | arm_label | "Model-led LLM" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
-| sample_population | "participants from the U.K. were recruited via the platform Prolific" (p. 7 ✓) |
+| sample_population | "participants from the U.K." (p. 7 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
 | sample_expertise | "novice" (p. 7 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
@@ -978,9 +979,9 @@ Numbers found on the page: 12/12.
 | arm_description | "GPT-4.1 used a one-shot prompt to proactively rewrite and expand the user's initial idea." (p. 6 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "human_review" (p. 3 ✓) |
+| ai_role | "human_review" (p. 6 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 6 ✓) |
 
 **Arm T3**
 
@@ -990,7 +991,7 @@ Numbers found on the page: 12/12.
 | arm_label | "Suggestion-mode LLM" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
-| sample_population | "participants from the U.K. were recruited via the platform Prolific" (p. 7 ✓) |
+| sample_population | "participants from the U.K." (p. 7 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
 | sample_expertise | "novice" (p. 7 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
@@ -999,9 +1000,9 @@ Numbers found on the page: 12/12.
 | arm_description | "GPT-4.1 generated three alternative ideas in the first phase and three elaboration suggestions in the second phase." (p. 6 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "ai_advice" (p. 3 ✓) |
+| ai_role | "ai_review" (p. 6 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 6 ✓) |
 
 **Arm T4**
 
@@ -1011,7 +1012,7 @@ Numbers found on the page: 12/12.
 | arm_label | "Question-mode LLM" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "participants from the U.K. were recruited via the platform Prolific" (p. 7 ✓) |
+| sample_population | "participants from the U.K." (p. 7 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
 | sample_expertise | "novice" (p. 7 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
@@ -1020,9 +1021,9 @@ Numbers found on the page: 12/12.
 | arm_description | "GPT-4.1 generated alternative ideas using analogies and asked targeted questions to help the user elaborate." (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "ai_advice" (p. 3 ✓) |
+| ai_role | "ai_review" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 7 ✓) |
 
 ### Task T2
 
@@ -1033,8 +1034,8 @@ Numbers found on the page: 12/12.
 | task_label | "ideation" (p. 10 ✓) |
 | soc_major_group | "not_applicable" (p. 10 ✓) |
 | task_structure | "open_ended" (p. 11 ✓) |
-| task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Product ideation validation study." |
+| task_embodiment | "remote" (p. 10 ✓) |
+| task_notes | "Validation study with product ideation task, assessing commercial viability." |
 
 **Arm T5**
 
@@ -1052,10 +1053,10 @@ Numbers found on the page: 12/12.
 | n_arm | null (p. 11 ✓) |
 | arm_description | "No AI support provided." (p. 11 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 5 ✓) |
-| ai_role | "none" (p. 5 ✓) |
-| is_agentic | null (p. 5 ✓) |
-| ai_measure | null (p. 5 ✓) |
+| ai_model | null (p. 19 ✓) |
+| ai_role | "none" (p. 19 ✓) |
+| is_agentic | null (p. 19 ✓) |
+| ai_measure | null (p. 19 ✓) |
 
 **Arm T6**
 
@@ -1073,10 +1074,10 @@ Numbers found on the page: 12/12.
 | n_arm | null (p. 13 ✓) |
 | arm_description | "Standard GPT-4 interaction without specific prompts." (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 13 ✓) |
-| is_agentic | false (p. 13 ✓) |
-| ai_measure | "experimental_access" (p. 11 ✓) |
+| ai_model | "GPT-4.1 via the OpenAI API" (p. 20 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
+| ai_measure | "experimental_access" (p. 19 ✓) |
 
 **Arm T7**
 
@@ -1094,10 +1095,10 @@ Numbers found on the page: 12/12.
 | n_arm | null (p. 13 ✓) |
 | arm_description | "GPT-4.1 used a single prompt to generate an improved idea based on the user's short initial idea." (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "human_review" (p. 13 ✓) |
-| is_agentic | false (p. 13 ✓) |
-| ai_measure | "experimental_access" (p. 11 ✓) |
+| ai_model | "GPT-4.1 via the OpenAI API" (p. 20 ✓) |
+| ai_role | "human_review" (p. 20 ✓) |
+| is_agentic | false (p. 20 ✓) |
+| ai_measure | "experimental_access" (p. 20 ✓) |
 
 **Arm T8**
 
@@ -1115,10 +1116,10 @@ Numbers found on the page: 12/12.
 | n_arm | null (p. 11 ✓) |
 | arm_description | "GPT-4.1 offered alternative ideas, allowed the user to select, and then automatically elaborated on the selection." (p. 11 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "human_review" (p. 13 ✓) |
-| is_agentic | false (p. 11 ✓) |
-| ai_measure | "experimental_access" (p. 11 ✓) |
+| ai_model | "GPT-4.1 via the OpenAI API" (p. 20 ✓) |
+| ai_role | "human_review" (p. 20 ✓) |
+| is_agentic | false (p. 20 ✓) |
+| ai_measure | "experimental_access" (p. 20 ✓) |
 
 **Arm T9**
 
@@ -1136,10 +1137,10 @@ Numbers found on the page: 12/12.
 | n_arm | null (p. 13 ✓) |
 | arm_description | "GPT-4.1 provided suggestions to inspire the user's idea." (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "ai_advice" (p. 13 ✓) |
-| is_agentic | false (p. 13 ✓) |
-| ai_measure | "experimental_access" (p. 11 ✓) |
+| ai_model | "GPT-4.1 via the OpenAI API" (p. 20 ✓) |
+| ai_role | "ai_review" (p. 20 ✓) |
+| is_agentic | false (p. 20 ✓) |
+| ai_measure | "experimental_access" (p. 20 ✓) |
 
 **Arm T10**
 
@@ -1157,14 +1158,14 @@ Numbers found on the page: 12/12.
 | n_arm | null (p. 13 ✓) |
 | arm_description | "GPT-4.1 asked questions to help the user rethink and elaborate their idea." (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "ai_advice" (p. 13 ✓) |
-| is_agentic | false (p. 13 ✓) |
-| ai_measure | "experimental_access" (p. 11 ✓) |
+| ai_model | "GPT-4.1 via the OpenAI API" (p. 20 ✓) |
+| ai_role | "ai_review" (p. 20 ✓) |
+| is_agentic | false (p. 20 ✓) |
+| ai_measure | "experimental_access" (p. 20 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 11 arm(s), 53 result row(s) (17 reference-arm rows, 53 marked main). Quotes found: 250/250.
+2 task(s), 11 arm(s), 53 result row(s) (17 reference-arm rows, 53 marked main). Quotes found: 251/251.
 
 ### Result rows
 
@@ -1288,6 +1289,6 @@ Numbers found on the page: 12/12.
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O3
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T6 vs T5 on O6
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T6 vs T5 on O4
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T6 vs T5 on O3
 - …

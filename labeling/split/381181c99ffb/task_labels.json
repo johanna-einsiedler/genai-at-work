@@ -1,0 +1,241 @@
+{
+ "prompt": "c2a07a9c54",
+ "model": "gemini-3.1-pro-preview",
+ "tasks": {
+  "T1": {
+   "runs": {
+    "r1": {
+     "task_label": "writing",
+     "task_label_also": [
+      "advising_recommending",
+      "summarizing_synthesis"
+     ],
+     "confidence": 0.6,
+     "reason": "The core activity is drafting an email (prose text from scratch) to explain legal precedents to a client, although it borders on legal advising and summarizing legal cases."
+    },
+    "r2": {
+     "task_label": "writing",
+     "task_label_also": [
+      "advising_recommending",
+      "summarizing_synthesis"
+     ],
+     "confidence": 0.8,
+     "reason": "The core activity is producing a new prose text (an email) to explain legal precedents to a client."
+    }
+   },
+   "adopted": "writing",
+   "settled_by": "two runs",
+   "confidence": 0.7,
+   "also": [
+    "advising_recommending",
+    "summarizing_synthesis"
+   ],
+   "task_label_d": "writing"
+  },
+  "T2": {
+   "runs": {
+    "r1": {
+     "task_label": "advising_recommending",
+     "task_label_also": [
+      "problem_solving_reasoning",
+      "writing",
+      "summarizing_synthesis"
+     ],
+     "confidence": 0.7,
+     "reason": "The task requires drafting a legal memo, which essentially provides legal advice and analysis tailored to a specific situation, prioritizing the advising category over the medium of writing."
+    },
+    "r2": {
+     "task_label": "advising_recommending",
+     "task_label_also": [
+      "problem_solving_reasoning",
+      "summarizing_synthesis",
+      "writing"
+     ],
+     "confidence": 0.8,
+     "reason": "Drafting a legal memo involves applying case law to a specific set of facts to provide tailored legal advice or recommendations to a partner."
+    }
+   },
+   "adopted": "advising_recommending",
+   "settled_by": "two runs",
+   "confidence": 0.75,
+   "also": [
+    "problem_solving_reasoning",
+    "summarizing_synthesis",
+    "writing"
+   ],
+   "task_label_d": "writing"
+  },
+  "T3": {
+   "runs": {
+    "r1": {
+     "task_label": "problem_solving_reasoning",
+     "task_label_also": [
+      "writing",
+      "advising_recommending"
+     ],
+     "confidence": 1,
+     "reason": "The prompt explicitly specifies that analyzing a complaint and drafting a written analysis is an example of problem_solving_reasoning, as writing is just the medium."
+    },
+    "r2": {
+     "task_label": "problem_solving_reasoning",
+     "task_label_also": [
+      "writing",
+      "advising_recommending"
+     ],
+     "confidence": 1.0,
+     "reason": "The prompt's instructions explicitly use this exact task ('analyse a complaint and draft a written analysis') as the example for the problem_solving_reasoning category."
+    }
+   },
+   "adopted": "problem_solving_reasoning",
+   "settled_by": "two runs",
+   "confidence": 1.0,
+   "also": [
+    "advising_recommending",
+    "writing"
+   ],
+   "task_label_d": "problem_solving_reasoning"
+  },
+  "T4": {
+   "runs": {
+    "r1": {
+     "task_label": "writing",
+     "task_label_also": [
+      "problem_solving_reasoning",
+      "editing_feedback"
+     ],
+     "confidence": 0.8,
+     "reason": "The core activity is drafting a legal document (an NDA), which involves producing and adapting legal text for a specific client."
+    },
+    "r2": {
+     "task_label": "writing",
+     "task_label_also": [
+      "editing_feedback",
+      "problem_solving_reasoning"
+     ],
+     "confidence": 0.8,
+     "reason": "Drafting an NDA from a template involves producing a customized legal document, which is primarily a writing task that also requires editing and legal reasoning."
+    }
+   },
+   "adopted": "writing",
+   "settled_by": "two runs",
+   "confidence": 0.8,
+   "also": [
+    "editing_feedback",
+    "problem_solving_reasoning"
+   ],
+   "task_label_d": "other"
+  },
+  "T5": {
+   "runs": {
+    "r1": {
+     "task_label": "persuasion_negotiation",
+     "task_label_also": [
+      "writing",
+      "problem_solving_reasoning"
+     ],
+     "confidence": 0.8,
+     "reason": "Drafting a legal motion is fundamentally an exercise in persuasion, aimed at convincing the court to make a specific decision (consolidation), even though the medium is a written document."
+    },
+    "r2": {
+     "task_label": "writing",
+     "task_label_also": [
+      "persuasion_negotiation",
+      "problem_solving_reasoning"
+     ],
+     "confidence": 0.8,
+     "reason": "The core activity is drafting a new legal document (a motion) from scratch, which is primarily a writing task, though it involves legal reasoning and persuasion."
+    },
+    "r3": {
+     "task_label": "writing",
+     "task_label_also": [
+      "persuasion_negotiation",
+      "problem_solving_reasoning"
+     ],
+     "confidence": 0.8,
+     "reason": "The core activity is drafting a new legal document (a motion) from scratch, though it heavily involves legal reasoning and persuasion."
+    }
+   },
+   "adopted": "writing",
+   "settled_by": "third run",
+   "confidence": 0.8,
+   "also": [
+    "persuasion_negotiation",
+    "problem_solving_reasoning",
+    "writing"
+   ],
+   "task_label_d": "writing"
+  },
+  "T6": {
+   "runs": {
+    "r1": {
+     "task_label": "persuasion_negotiation",
+     "task_label_also": [
+      "writing",
+      "problem_solving_reasoning"
+     ],
+     "confidence": 1,
+     "reason": "The core activity is drafting a persuasive letter to argue a legal position, which directly matches the persuasion_negotiation category and takes precedence over general writing."
+    },
+    "r2": {
+     "task_label": "persuasion_negotiation",
+     "task_label_also": [
+      "writing",
+      "problem_solving_reasoning"
+     ],
+     "confidence": 1,
+     "reason": "The core activity is drafting a persuasive letter, which aims to change another party's beliefs or decisions regarding the enforceability of a legal covenant, making persuasion the primary goal."
+    }
+   },
+   "adopted": "persuasion_negotiation",
+   "settled_by": "two runs",
+   "confidence": 1.0,
+   "also": [
+    "problem_solving_reasoning",
+    "writing"
+   ],
+   "task_label_d": "persuasion_negotiation"
+  },
+  "T7": {
+   "runs": {
+    "r1": {
+     "task_label": "other",
+     "task_label_also": [
+      "writing",
+      "advising_recommending",
+      "problem_solving_reasoning"
+     ],
+     "confidence": 0.5,
+     "reason": "The card represents a statistical pooling of six diverse legal tasks (such as drafting memos and NDAs), making it an aggregate category rather than a single distinct activity."
+    },
+    "r2": {
+     "task_label": "advising_recommending",
+     "task_label_also": [
+      "writing",
+      "problem_solving_reasoning"
+     ],
+     "confidence": 0.5,
+     "reason": "The tasks are pooled, but they broadly represent legal tasks such as writing memos and drafting NDAs, which primarily involve providing legal advice and producing written legal documents."
+    },
+    "r3": {
+     "task_label": "other",
+     "task_label_also": [
+      "writing",
+      "problem_solving_reasoning",
+      "advising_recommending"
+     ],
+     "confidence": 0.5,
+     "reason": "The card represents a statistical pooling of six different legal tasks, making it impossible to assign a single core activity."
+    }
+   },
+   "adopted": "other",
+   "settled_by": "third run",
+   "confidence": 0.5,
+   "also": [
+    "advising_recommending",
+    "problem_solving_reasoning",
+    "writing"
+   ],
+   "task_label_d": "other"
+  }
+ }
+}

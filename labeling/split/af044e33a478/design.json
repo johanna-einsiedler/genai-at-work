@@ -8,21 +8,21 @@
   },
   "research_design": {
    "value": "online_rct",
-   "quote": "we run a randomized controlled trial (RCT) involving 986 consultants at the BCG",
+   "quote": "We run a randomized controlled trial (RCT) involving 986 consultants at the BCG",
    "page": 2,
    "proposed": null,
    "_check": "page"
   },
   "identification_strategy": {
    "value": "random_assignment",
-   "quote": "Participants are randomly assigned to either a treatment group",
-   "page": 2,
+   "quote": "After the registration survey, workers were randomly assigned to either a treatment group or a control group.",
+   "page": 4,
    "proposed": null,
    "_check": "page"
   },
   "experimental_design": {
    "value": "across_person",
-   "quote": "randomly assigned to either a treatment group, which receives access to and training in ChatGPT, or a control group",
+   "quote": "participants are randomly assigned to either a treatment group, which receives access to and training in ChatGPT, or a control group",
    "page": 2,
    "_check": "page"
   },
@@ -70,16 +70,24 @@
   },
   "incentivized": {
    "value": "not_stated",
-   "quote": "All current BCG consultants were sent an email inviting them to participate in a study on upskilling and GenAI.",
+   "quote": "inviting them to participate in a study on upskilling and GenAI",
    "page": 4,
-   "_check": "page"
+   "model_quote": "invited to participate in a study on upskilling and GenAI.",
+   "_check": "snapped"
   },
   "focus_topic": {
-   "value": [
-    "productivity"
-   ],
+   "value": "productivity",
    "quote": "We contribute to the new literature on the effects of GenAI on worker productivity and performance.",
    "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "substitute_complement"
+   ],
+   "quote": "a gap in understanding how GenAI can be used to help workers acquire the new skills necessary to adapt",
+   "page": 2,
    "proposed": null,
    "_check": "page"
   },
@@ -87,73 +95,72 @@
    "value": [
     "supply"
    ],
-   "quote": "We contribute to the new literature on the effects of GenAI on worker productivity and performance.",
+   "quote": "effects of GenAI on worker productivity and performance",
    "page": 3,
    "_check": "page"
   },
-  "study_notes": "The study tests the effects of AI access on non-technical workers (consultants) completing data science tasks, measured against a benchmark of data scientists.",
+  "study_notes": null,
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Experimental details are clearly described."
+    "notes": "Clear descriptions of RCT design and sample sizes."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Coding task",
+   "task_name": "write Python code to clean and answer questions about two datasets",
    "task_label": {
     "value": "programming",
-    "quote": "write and submit Python code to clean and answer questions",
-    "page": 4,
+    "quote": "The coding task is designed to test the ability of a worker to write functioning Python code.",
+    "page": 16,
     "proposed": null,
-    "model_quote": "write and submit Python code to clean and answer questions about two datasets.",
-    "_check": "snapped"
+    "_check": "page"
    },
    "soc_major_group": {
     "value": "15",
-    "quote": "representative of those tasks often undertaken by data scientists.",
+    "quote": "The first task was a coding task testing workers' ability to write code in Python.",
     "page": 4,
     "_check": "page"
    },
    "task_structure": {
     "value": "closed",
-    "quote": "For the coding task, there was a conservatively defined correct answer, which received a “1,” while any other answer received a ‘0.’",
-    "page": 5,
+    "quote": "There is one distinct correct answer for the coding assignment. Correctness is a binary measure",
+    "page": 18,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "download and install Colab, Google’s integrated development environment (IDE)",
+    "quote": "download and install Colab, Google's integrated development environment (IDE)",
     "page": 16,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Participants needed to understand the basics of data cleaning and how to write Python code.",
-    "quote": "These workers were likely to know the basics of data cleaning using tools like Microsoft Excel and Alteryx for their roles as consultants.",
-    "page": 4,
-    "_check": "other_page"
+    "value": "The coding task is designed to test the ability of a worker to write functioning Python code. Workers are asked to clean, merge, and filter two datasets.",
+    "quote": "The coding task is designed to test the ability of a worker to write functioning Python code. Workers are asked to clean, merge, and filter two datasets.",
+    "page": 16,
+    "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Participants had to write Python code to read datasets, split features, handle missing data, and calculate metrics.",
-    "quote": "asked to clean, merge, and filter two datasets. [...] We provide participants with detailed guidelines and tips",
-    "page": 16,
-    "_check": "fragments"
-   },
-   "interdependence": {
-    "value": "The task was divided into distinct sequential steps for data cleaning, correction, and filtering.",
+    "value": "We divide the task into ten distinct steps, as described in the coding task rubric",
     "quote": "We divide the task into ten distinct steps, as described in the coding task rubric",
     "page": 16,
     "_check": "page"
    },
+   "interdependence": {
+    "value": "There is one distinct correct answer for the coding assignment... 10 steps, where each step is necessary to obtain the correct score.",
+    "quote": "There is one distinct correct answer for the coding assignment... 10 steps, where each step is necessary to obtain the correct score.",
+    "page": 18,
+    "_check": "fragments"
+   },
    "resources_context": {
-    "value": "Workers used Google Colab IDE and were provided datasets.",
-    "quote": "download and install Colab, Google’s integrated development environment (IDE)",
+    "value": "download and install Colab, Google's integrated development environment (IDE)",
+    "quote": "download and install Colab, Google's integrated development environment (IDE)",
     "page": 16,
     "_check": "page"
    },
-   "task_notes": "A coding problem where most consultants had limited Python knowledge.",
+   "task_notes": null,
    "arms": [
     {
      "arm_id": "C",
@@ -161,20 +168,20 @@
      "is_baseline": true,
      "control_type": {
       "value": "placebo_tool",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
+      "quote": "the control group received training on leveraging Google and commonly used websites such as Stack Overflow",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "consultants at the BCG, a global management consulting firm.",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "value": "BCG consultants",
+      "quote": "consultants of BCG, a global managerial consulting firm",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_out_of_domain",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "problems were outside the expected skill set of knowledge workers",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
@@ -186,63 +193,58 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "consultants of BCG",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "Africa",
-       "Asia Pacific",
-       "Central or South America",
-       "Europe",
-       "Middle East",
-       "North America"
+       "online, unspecified"
       ],
-      "quote": "Office in Africa [...] Office in Asia Pacific [...] Office in Central or South America [...] Office in Europe or Middle East [...] Office in North America",
-      "page": 21,
-      "_check": "fragments"
+      "quote": "global management consulting firm",
+      "page": 2,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 493,
-      "quote": "Total workers allocated 983 493 493",
+      "value": 133,
+      "quote": "completed coding task... Control (N) 133",
       "page": 6
      },
      "arm_description": {
-      "value": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2
+      "value": "received training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy.",
+      "quote": "the control group received training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy.",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "ai_role": {
       "value": "none",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
       "proposed": null,
-      "_check": "page"
+      "_check": "not_found"
      },
      "is_agentic": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "ai_measure": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     },
@@ -252,20 +254,20 @@
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "a treatment group, which receives access to and training in ChatGPT",
-      "page": 2,
+      "quote": "The treatment group received training on ChatGPT prompting",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "consultants at the BCG, a global management consulting firm.",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "value": "BCG consultants",
+      "quote": "consultants of BCG, a global managerial consulting firm",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_out_of_domain",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "problems were outside the expected skill set of knowledge workers",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
@@ -277,37 +279,32 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "consultants of BCG",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "Africa",
-       "Asia Pacific",
-       "Central or South America",
-       "Europe",
-       "Middle East",
-       "North America"
+       "online, unspecified"
       ],
-      "quote": "Office in Africa [...] Office in Asia Pacific [...] Office in Central or South America [...] Office in Europe or Middle East [...] Office in North America",
-      "page": 21,
-      "_check": "fragments"
+      "quote": "global management consulting firm",
+      "page": 2,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 493,
-      "quote": "Total workers allocated 983 493 493",
+      "value": 167,
+      "quote": "completed coding task... Treatment (N) 167",
       "page": 6
      },
      "arm_description": {
-      "value": "a treatment group, which receives access to and training in ChatGPT",
-      "quote": "a treatment group, which receives access to and training in ChatGPT",
-      "page": 2
+      "value": "The treatment group received training on ChatGPT prompting for technical problems",
+      "quote": "The treatment group received training on ChatGPT prompting for technical problems",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": "GPT-4",
-      "quote": "Treated workers have access to ChatGPT’s latest model, GPT-4",
+      "quote": "Treated workers have access to ChatGPT's latest model, GPT-4, and are encouraged to use it",
       "page": 2,
       "_check": "page"
      },
@@ -328,12 +325,13 @@
       "value": "experimental_access",
       "quote": "receives access to and training in ChatGPT",
       "page": 2,
-      "_check": "page"
+      "model_quote": "received access to and training in ChatGPT",
+      "_check": "snapped"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     },
@@ -343,8 +341,8 @@
      "is_baseline": true,
      "control_type": {
       "value": "expert_benchmark",
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
+      "quote": "The output from the 44 data scientists who participated served as the benchmark",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
@@ -355,16 +353,16 @@
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI) who regularly perform these types of tasks.",
-      "page": 2,
+      "quote": "44 data scientists who participated",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "data scientists... who regularly perform these types of tasks.",
-      "page": 2,
-      "_check": "fragments"
+      "quote": "regularly perform these types of tasks",
+      "page": 3,
+      "_check": "other_page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
@@ -376,8 +374,8 @@
       "value": [
        "online, unspecified"
       ],
-      "quote": "44 data scientists who participated",
-      "page": 4,
+      "quote": "global management consulting firm",
+      "page": 2,
       "_check": "page"
      },
      "n_arm": {
@@ -386,40 +384,44 @@
       "page": 4
      },
      "arm_description": {
-      "value": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2
+      "value": "completed the tasks used in the experiment without using AI.",
+      "quote": "completed the tasks used in the experiment without using AI.",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
-      "_check": "page"
+      "quote": "complete the tasks used in the experiment without using AI",
+      "page": 4,
+      "model_quote": "completed the tasks used in the experiment without using AI.",
+      "_check": "snapped"
      },
      "ai_role": {
       "value": "none",
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
+      "quote": "complete the tasks used in the experiment without using AI",
+      "page": 4,
       "proposed": null,
-      "_check": "page"
+      "model_quote": "completed the tasks used in the experiment without using AI.",
+      "_check": "snapped"
      },
      "is_agentic": {
       "value": null,
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
-      "_check": "page"
+      "quote": "complete the tasks used in the experiment without using AI",
+      "page": 4,
+      "model_quote": "completed the tasks used in the experiment without using AI.",
+      "_check": "snapped"
      },
      "ai_measure": {
       "value": null,
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
-      "_check": "page"
+      "quote": "complete the tasks used in the experiment without using AI",
+      "page": 4,
+      "model_quote": "completed the tasks used in the experiment without using AI.",
+      "_check": "snapped"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     }
@@ -427,67 +429,67 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task well defined."
+     "notes": ""
     },
     "complexity": {
      "level": "high",
-     "notes": "Task structure clear."
+     "notes": ""
     }
    }
   },
   {
    "task_id": "T2",
-   "task_name": "Statistical understanding task",
+   "task_name": "statistical understanding, fact-checking GenAI's statistical analysis, and interpreting machine learning models",
    "task_label": {
-    "value": "data_analysis",
-    "quote": "measured statistical understanding, the ability to fact-check GenAI’s statistical analysis recommendations, and the ability to interpret the output of machine learning models.",
-    "page": 5,
+    "value": "problem_solving_reasoning",
+    "quote": "assess participants' ability to understand and apply statistical knowledge.",
+    "page": 16,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "15",
-    "quote": "representative of those tasks often undertaken by data scientists.",
-    "page": 4,
+    "quote": "second task measured statistical understanding, the ability to fact-check GenAI's statistical analysis recommendations",
+    "page": 5,
     "_check": "page"
    },
    "task_structure": {
     "value": "closed",
-    "quote": "The statistical understanding task included multiple-choice questions with both correct and incorrect answers and open-ended questions.",
-    "page": 5,
-    "_check": "page"
+    "quote": "The responses to these questions include a mix of open-ended and multiple-choice answers... graded against the rubric",
+    "page": 17,
+    "_check": "fragments"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "The responses to these questions include a mix of open-ended and multiple-choice answers.",
+    "quote": "not to copy and paste the questions or images into ChatGPT or Google.",
     "page": 17,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Ability to understand and interpret statistical results and machine learning models.",
-    "quote": "ability to understand and apply statistical knowledge.",
+    "value": "assess participants' ability to understand and apply statistical knowledge.",
+    "quote": "assess participants' ability to understand and apply statistical knowledge.",
     "page": 16,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Participants evaluated AI recommendations in given scenarios via a mix of open-ended and multiple-choice questions.",
-    "quote": "guided through a series of potential statistical analysis recommendations and other erroneous GenAI outputs",
+    "value": "mix of open-ended and multiple-choice answers... graded against the rubric",
+    "quote": "The responses to these questions include a mix of open-ended and multiple-choice answers... graded against the rubric",
+    "page": 17,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "guided through a series of potential statistical analysis recommendations",
+    "quote": "guided through a series of potential statistical analysis recommendations",
     "page": 16,
     "_check": "page"
    },
-   "interdependence": {
-    "value": "Task involved multiple scenarios consisting of different questions.",
-    "quote": "The questions are framed around the following three scenarios:",
-    "page": 17,
-    "_check": "page"
-   },
    "resources_context": {
-    "value": "Data samples, statistical plots and scenarios provided within the survey environment.",
-    "quote": "Given a data sample that contains financial and demographic information",
+    "value": "not to copy and paste the questions or images into ChatGPT or Google.",
+    "quote": "not to copy and paste the questions or images into ChatGPT or Google.",
     "page": 17,
     "_check": "page"
    },
-   "task_notes": "Task involves statistical interpretation and debugging.",
+   "task_notes": null,
    "arms": [
     {
      "arm_id": "C",
@@ -495,20 +497,20 @@
      "is_baseline": true,
      "control_type": {
       "value": "placebo_tool",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
+      "quote": "the control group received training on leveraging Google and commonly used websites such as Stack Overflow",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "consultants at the BCG, a global management consulting firm.",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "value": "BCG consultants",
+      "quote": "consultants of BCG, a global managerial consulting firm",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_out_of_domain",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "problems were outside the expected skill set of knowledge workers",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
@@ -520,63 +522,58 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "consultants of BCG",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "Africa",
-       "Asia Pacific",
-       "Central or South America",
-       "Europe",
-       "Middle East",
-       "North America"
+       "online, unspecified"
       ],
-      "quote": "Office in Africa [...] Office in Asia Pacific [...] Office in Central or South America [...] Office in Europe or Middle East [...] Office in North America",
-      "page": 21,
-      "_check": "fragments"
+      "quote": "global management consulting firm",
+      "page": 2,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 493,
-      "quote": "Total workers allocated 983 493 493",
+      "value": 154,
+      "quote": "completed statistics task... Control (N) 154",
       "page": 6
      },
      "arm_description": {
-      "value": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2
+      "value": "received training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy.",
+      "quote": "the control group received training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy.",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "ai_role": {
       "value": "none",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
       "proposed": null,
-      "_check": "page"
+      "_check": "not_found"
      },
      "is_agentic": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "ai_measure": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     },
@@ -586,20 +583,20 @@
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "a treatment group, which receives access to and training in ChatGPT",
-      "page": 2,
+      "quote": "The treatment group received training on ChatGPT prompting",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "consultants at the BCG, a global management consulting firm.",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "value": "BCG consultants",
+      "quote": "consultants of BCG, a global managerial consulting firm",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_out_of_domain",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "problems were outside the expected skill set of knowledge workers",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
@@ -611,37 +608,32 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "consultants of BCG",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "Africa",
-       "Asia Pacific",
-       "Central or South America",
-       "Europe",
-       "Middle East",
-       "North America"
+       "online, unspecified"
       ],
-      "quote": "Office in Africa [...] Office in Asia Pacific [...] Office in Central or South America [...] Office in Europe or Middle East [...] Office in North America",
-      "page": 21,
-      "_check": "fragments"
+      "quote": "global management consulting firm",
+      "page": 2,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 493,
-      "quote": "Total workers allocated 983 493 493",
+      "value": 175,
+      "quote": "completed statistics task... Treatment (N) 175",
       "page": 6
      },
      "arm_description": {
-      "value": "a treatment group, which receives access to and training in ChatGPT",
-      "quote": "a treatment group, which receives access to and training in ChatGPT",
-      "page": 2
+      "value": "The treatment group received training on ChatGPT prompting for technical problems",
+      "quote": "The treatment group received training on ChatGPT prompting for technical problems",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": "GPT-4",
-      "quote": "Treated workers have access to ChatGPT’s latest model, GPT-4",
+      "quote": "Treated workers have access to ChatGPT's latest model, GPT-4, and are encouraged to use it",
       "page": 2,
       "_check": "page"
      },
@@ -662,12 +654,13 @@
       "value": "experimental_access",
       "quote": "receives access to and training in ChatGPT",
       "page": 2,
-      "_check": "page"
+      "model_quote": "received access to and training in ChatGPT",
+      "_check": "snapped"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     },
@@ -677,8 +670,8 @@
      "is_baseline": true,
      "control_type": {
       "value": "expert_benchmark",
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
+      "quote": "The output from the 44 data scientists who participated served as the benchmark",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
@@ -689,16 +682,16 @@
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI) who regularly perform these types of tasks.",
-      "page": 2,
+      "quote": "44 data scientists who participated",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "data scientists... who regularly perform these types of tasks.",
-      "page": 2,
-      "_check": "fragments"
+      "quote": "regularly perform these types of tasks",
+      "page": 3,
+      "_check": "other_page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
@@ -710,8 +703,8 @@
       "value": [
        "online, unspecified"
       ],
-      "quote": "44 data scientists who participated",
-      "page": 4,
+      "quote": "global management consulting firm",
+      "page": 2,
       "_check": "page"
      },
      "n_arm": {
@@ -720,40 +713,44 @@
       "page": 4
      },
      "arm_description": {
-      "value": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2
+      "value": "completed the tasks used in the experiment without using AI.",
+      "quote": "completed the tasks used in the experiment without using AI.",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
-      "_check": "page"
+      "quote": "complete the tasks used in the experiment without using AI",
+      "page": 4,
+      "model_quote": "completed the tasks used in the experiment without using AI.",
+      "_check": "snapped"
      },
      "ai_role": {
       "value": "none",
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
+      "quote": "complete the tasks used in the experiment without using AI",
+      "page": 4,
       "proposed": null,
-      "_check": "page"
+      "model_quote": "completed the tasks used in the experiment without using AI.",
+      "_check": "snapped"
      },
      "is_agentic": {
       "value": null,
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
-      "_check": "page"
+      "quote": "complete the tasks used in the experiment without using AI",
+      "page": 4,
+      "model_quote": "completed the tasks used in the experiment without using AI.",
+      "_check": "snapped"
      },
      "ai_measure": {
       "value": null,
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
-      "_check": "page"
+      "quote": "complete the tasks used in the experiment without using AI",
+      "page": 4,
+      "model_quote": "completed the tasks used in the experiment without using AI.",
+      "_check": "snapped"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     }
@@ -761,70 +758,67 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task clearly described."
+     "notes": ""
     },
     "complexity": {
      "level": "high",
-     "notes": "Complexity criteria visible."
+     "notes": ""
     }
    }
   },
   {
    "task_id": "T3",
-   "task_name": "Prediction task",
+   "task_name": "create a predictive model using historical data on international football games",
    "task_label": {
     "value": "forecasting",
-    "quote": "create a predictive model using historical data on international football games to develop an investment strategy.",
+    "quote": "The third task was a prediction task, which required workers to create a predictive model",
     "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "15",
-    "quote": "representative of those tasks often undertaken by data scientists.",
-    "page": 4,
+    "quote": "create a predictive model using historical data",
+    "page": 5,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "designed to have numerous possible answers, some of which are better than others. We use the answers submitted by the data scientists as the baseline/benchmark",
-    "page": 19,
-    "_check": "page"
+    "quote": "task is more 'open ended', requiring participants to choose their method to build the model",
+    "page": 17,
+    "_check": "not_found"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "Unlike the coding and statistical knowledge tasks, this task is more “open ended”, requiring participants to",
-    "page": 17,
-    "model_quote": "Unlike the coding and statistical knowledge tasks, this task is more “open ended”, requiring participants to choose their method",
-    "_check": "snapped"
-   },
-   "knowledge_education": {
-    "value": "Participants needed predictive modeling and quantitative analysis skills.",
-    "quote": "testing participants’ ability to understand predictive modeling and correctly identify when and how to apply machine learning models",
-    "page": 5,
-    "model_quote": "test participants’ ability to understand predictive modeling and correctly identify when and how to apply machine learning models.",
-    "_check": "snapped"
-   },
-   "goal_path_specification": {
-    "value": "Participants were required to create a predictive model from historical soccer data and compute predictability metrics.",
-    "quote": "choose their method to build the model and identify an appropriate outcome to measure predictability",
-    "page": 18,
-    "model_quote": "requiring participants to choose their method to build the model and identify an appropriate outcome to measure predictability.",
-    "_check": "snapped"
-   },
-   "interdependence": {
-    "value": "Participants had to first build a model and then assess its predictability over matches.",
-    "quote": "build a predictive model based on historical data [...] quantify the predictability of each match",
-    "page": 17,
-    "_check": "fragments"
-   },
-   "resources_context": {
-    "value": "Participants received historical dataset of soccer matches.",
-    "quote": "We provide a dataset containing information about soccer matches",
+    "quote": "dataset containing information about soccer matches",
     "page": 17,
     "_check": "page"
    },
-   "task_notes": "An open-ended quantitative modeling task.",
+   "knowledge_education": {
+    "value": "conduct quantitative analysis and build a predictive model based on historical data.",
+    "quote": "conduct quantitative analysis and build a predictive model based on historical data.",
+    "page": 17,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "more 'open ended', requiring participants to choose their method to build the model",
+    "quote": "task is more 'open ended', requiring participants to choose their method to build the model",
+    "page": 17,
+    "_check": "not_found"
+   },
+   "interdependence": {
+    "value": "textual description of the methodology they employ to solve the problem and a tabular format of their results",
+    "quote": "textual description of the methodology they employ to solve the problem and a tabular format of their results",
+    "page": 17,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "dataset containing information about soccer matches",
+    "quote": "dataset containing information about soccer matches",
+    "page": 17,
+    "_check": "page"
+   },
+   "task_notes": null,
    "arms": [
     {
      "arm_id": "C",
@@ -832,20 +826,20 @@
      "is_baseline": true,
      "control_type": {
       "value": "placebo_tool",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
+      "quote": "the control group received training on leveraging Google and commonly used websites such as Stack Overflow",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "consultants at the BCG, a global management consulting firm.",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "value": "BCG consultants",
+      "quote": "consultants of BCG, a global managerial consulting firm",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_out_of_domain",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "problems were outside the expected skill set of knowledge workers",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
@@ -857,63 +851,58 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "consultants of BCG",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "Africa",
-       "Asia Pacific",
-       "Central or South America",
-       "Europe",
-       "Middle East",
-       "North America"
+       "online, unspecified"
       ],
-      "quote": "Office in Africa [...] Office in Asia Pacific [...] Office in Central or South America [...] Office in Europe or Middle East [...] Office in North America",
-      "page": 21,
-      "_check": "fragments"
+      "quote": "global management consulting firm",
+      "page": 2,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 493,
-      "quote": "Total workers allocated 983 493 493",
+      "value": 136,
+      "quote": "completed predictions task... Control (N) 136",
       "page": 6
      },
      "arm_description": {
-      "value": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2
+      "value": "received training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy.",
+      "quote": "the control group received training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy.",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "ai_role": {
       "value": "none",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
       "proposed": null,
-      "_check": "page"
+      "_check": "not_found"
      },
      "is_agentic": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "ai_measure": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     },
@@ -923,20 +912,20 @@
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "a treatment group, which receives access to and training in ChatGPT",
-      "page": 2,
+      "quote": "The treatment group received training on ChatGPT prompting",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "consultants at the BCG, a global management consulting firm.",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "value": "BCG consultants",
+      "quote": "consultants of BCG, a global managerial consulting firm",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_out_of_domain",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "problems were outside the expected skill set of knowledge workers",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
@@ -948,37 +937,32 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "consultants of BCG",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "Africa",
-       "Asia Pacific",
-       "Central or South America",
-       "Europe",
-       "Middle East",
-       "North America"
+       "online, unspecified"
       ],
-      "quote": "Office in Africa [...] Office in Asia Pacific [...] Office in Central or South America [...] Office in Europe or Middle East [...] Office in North America",
-      "page": 21,
-      "_check": "fragments"
+      "quote": "global management consulting firm",
+      "page": 2,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 493,
-      "quote": "Total workers allocated 983 493 493",
+      "value": 162,
+      "quote": "completed predictions task... Treatment (N) 162",
       "page": 6
      },
      "arm_description": {
-      "value": "a treatment group, which receives access to and training in ChatGPT",
-      "quote": "a treatment group, which receives access to and training in ChatGPT",
-      "page": 2
+      "value": "The treatment group received training on ChatGPT prompting for technical problems",
+      "quote": "The treatment group received training on ChatGPT prompting for technical problems",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": "GPT-4",
-      "quote": "Treated workers have access to ChatGPT’s latest model, GPT-4",
+      "quote": "Treated workers have access to ChatGPT's latest model, GPT-4, and are encouraged to use it",
       "page": 2,
       "_check": "page"
      },
@@ -999,12 +983,13 @@
       "value": "experimental_access",
       "quote": "receives access to and training in ChatGPT",
       "page": 2,
-      "_check": "page"
+      "model_quote": "received access to and training in ChatGPT",
+      "_check": "snapped"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     },
@@ -1014,8 +999,8 @@
      "is_baseline": true,
      "control_type": {
       "value": "expert_benchmark",
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
+      "quote": "The output from the 44 data scientists who participated served as the benchmark",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
@@ -1026,16 +1011,16 @@
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI) who regularly perform these types of tasks.",
-      "page": 2,
+      "quote": "44 data scientists who participated",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "data scientists... who regularly perform these types of tasks.",
-      "page": 2,
-      "_check": "fragments"
+      "quote": "regularly perform these types of tasks",
+      "page": 3,
+      "_check": "other_page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
@@ -1047,8 +1032,8 @@
       "value": [
        "online, unspecified"
       ],
-      "quote": "44 data scientists who participated",
-      "page": 4,
+      "quote": "global management consulting firm",
+      "page": 2,
       "_check": "page"
      },
      "n_arm": {
@@ -1057,40 +1042,44 @@
       "page": 4
      },
      "arm_description": {
-      "value": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2
+      "value": "completed the tasks used in the experiment without using AI.",
+      "quote": "completed the tasks used in the experiment without using AI.",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
-      "_check": "page"
+      "quote": "complete the tasks used in the experiment without using AI",
+      "page": 4,
+      "model_quote": "completed the tasks used in the experiment without using AI.",
+      "_check": "snapped"
      },
      "ai_role": {
       "value": "none",
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
+      "quote": "complete the tasks used in the experiment without using AI",
+      "page": 4,
       "proposed": null,
-      "_check": "page"
+      "model_quote": "completed the tasks used in the experiment without using AI.",
+      "_check": "snapped"
      },
      "is_agentic": {
       "value": null,
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
-      "_check": "page"
+      "quote": "complete the tasks used in the experiment without using AI",
+      "page": 4,
+      "model_quote": "completed the tasks used in the experiment without using AI.",
+      "_check": "snapped"
      },
      "ai_measure": {
       "value": null,
-      "quote": "benchmark set by the performance of data scientists (who perform the tasks without access to GenAI)",
-      "page": 2,
-      "_check": "page"
+      "quote": "complete the tasks used in the experiment without using AI",
+      "page": 4,
+      "model_quote": "completed the tasks used in the experiment without using AI.",
+      "_check": "snapped"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     }
@@ -1098,35 +1087,35 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task clearly described."
+     "notes": ""
     },
     "complexity": {
      "level": "high",
-     "notes": "Complexity structure visible."
+     "notes": ""
     }
    }
   },
   {
    "task_id": "T4",
-   "task_name": "Post-experiment knowledge test",
+   "task_name": "answer technical questions related to data science and coding without the help of ChatGPT",
    "task_label": {
     "value": "problem_solving_reasoning",
-    "quote": "a series of technical questions related to the tasks that all participants had to answer without the help of ChatGPT.",
+    "quote": "A series of technical questions related to data science and coding",
     "page": 4,
     "proposed": null,
-    "_check": "page"
+    "_check": "not_found"
    },
    "soc_major_group": {
     "value": "15",
-    "quote": "questions on topics related to their tasks",
-    "page": 8,
-    "_check": "page"
+    "quote": "questions related to data science and coding",
+    "page": 4,
+    "_check": "not_found"
    },
    "task_structure": {
     "value": "closed",
-    "quote": "questions on topics related to their tasks",
-    "page": 8,
-    "_check": "page"
+    "quote": "questions... with the format of the answer... Share correctly answer, binary",
+    "page": 10,
+    "_check": "fragments"
    },
    "task_embodiment": {
     "value": "remote",
@@ -1135,30 +1124,30 @@
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Participants needed knowledge obtained during the experiment or prior ML knowledge to answer multiple-choice questions.",
-    "quote": "a series of technical questions related to data science and coding",
+    "value": "technical questions related to the tasks",
+    "quote": "technical questions related to the tasks",
     "page": 4,
-    "_check": "not_found"
+    "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Participants answered multiple-choice questions without GenAI assistance.",
-    "quote": "all participants had to answer without the help of ChatGPT.",
+    "value": "answer without the help of ChatGPT.",
+    "quote": "answer without the help of ChatGPT.",
     "page": 4,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Questions were independent items on a survey.",
-    "quote": "five questions on topics related to their tasks.",
-    "page": 8,
+    "value": "series of technical questions",
+    "quote": "series of technical questions",
+    "page": 4,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Conducted within the survey environment without GenAI access.",
-    "quote": "Workers in both groups are instructed not to use ChatGPT to answer these questions.",
-    "page": 8,
+    "value": "without the help of ChatGPT.",
+    "quote": "without the help of ChatGPT.",
+    "page": 4,
     "_check": "page"
    },
-   "task_notes": "A test to measure learning and retention after the tasks.",
+   "task_notes": null,
    "arms": [
     {
      "arm_id": "C",
@@ -1166,20 +1155,20 @@
      "is_baseline": true,
      "control_type": {
       "value": "placebo_tool",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
+      "quote": "the control group received training on leveraging Google and commonly used websites such as Stack Overflow",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "consultants at the BCG, a global management consulting firm.",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "value": "BCG consultants",
+      "quote": "consultants of BCG, a global managerial consulting firm",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_out_of_domain",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "problems were outside the expected skill set of knowledge workers",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
@@ -1191,63 +1180,58 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "consultants of BCG",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "Africa",
-       "Asia Pacific",
-       "Central or South America",
-       "Europe",
-       "Middle East",
-       "North America"
+       "online, unspecified"
       ],
-      "quote": "Office in Africa [...] Office in Asia Pacific [...] Office in Central or South America [...] Office in Europe or Middle East [...] Office in North America",
-      "page": 21,
-      "_check": "fragments"
+      "quote": "global management consulting firm",
+      "page": 2,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 493,
-      "quote": "Total workers allocated 983 493 493",
+      "value": 227,
+      "quote": "completed second task... Control (N) 227",
       "page": 6
      },
      "arm_description": {
-      "value": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2
+      "value": "received training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy.",
+      "quote": "the control group received training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy.",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "ai_role": {
       "value": "none",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
       "proposed": null,
-      "_check": "page"
+      "_check": "not_found"
      },
      "is_agentic": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "ai_measure": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm clearly detailed."
+       "notes": ""
       }
      }
     },
@@ -1257,20 +1241,20 @@
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "a treatment group, which receives access to and training in ChatGPT",
-      "page": 2,
+      "quote": "The treatment group received training on ChatGPT prompting",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "consultants at the BCG, a global management consulting firm.",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "value": "BCG consultants",
+      "quote": "consultants of BCG, a global managerial consulting firm",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_out_of_domain",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "problems were outside the expected skill set of knowledge workers",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
@@ -1282,37 +1266,32 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "consultants of BCG",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "Africa",
-       "Asia Pacific",
-       "Central or South America",
-       "Europe",
-       "Middle East",
-       "North America"
+       "online, unspecified"
       ],
-      "quote": "Office in Africa [...] Office in Asia Pacific [...] Office in Central or South America [...] Office in Europe or Middle East [...] Office in North America",
-      "page": 21,
-      "_check": "fragments"
+      "quote": "global management consulting firm",
+      "page": 2,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 493,
-      "quote": "Total workers allocated 983 493 493",
+      "value": 260,
+      "quote": "completed second task... Treatment (N) 260",
       "page": 6
      },
      "arm_description": {
-      "value": "a treatment group, which receives access to and training in ChatGPT",
-      "quote": "a treatment group, which receives access to and training in ChatGPT",
-      "page": 2
+      "value": "The treatment group received training on ChatGPT prompting for technical problems",
+      "quote": "The treatment group received training on ChatGPT prompting for technical problems",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": "GPT-4",
-      "quote": "Treated workers have access to ChatGPT’s latest model, GPT-4",
+      "quote": "Treated workers have access to ChatGPT's latest model, GPT-4, and are encouraged to use it",
       "page": 2,
       "_check": "page"
      },
@@ -1333,12 +1312,13 @@
       "value": "experimental_access",
       "quote": "receives access to and training in ChatGPT",
       "page": 2,
-      "_check": "page"
+      "model_quote": "received access to and training in ChatGPT",
+      "_check": "snapped"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm clearly detailed."
+       "notes": ""
       }
      }
     }
@@ -1346,67 +1326,68 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task clearly detailed."
+     "notes": ""
     },
     "complexity": {
      "level": "high",
-     "notes": "Complexity criteria visible."
+     "notes": ""
     }
    }
   },
   {
    "task_id": "T5",
-   "task_name": "ChatGPT capabilities forecasting",
+   "task_name": "predict the likelihood of GPT-4 correctly answering a series of prompts",
    "task_label": {
     "value": "forecasting",
-    "quote": "predict the likelihood of GPT-4 correctly answering a series of prompts.",
+    "quote": "asked to predict the likelihood of GPT-4 correctly answering a series of prompts",
     "page": 5,
     "proposed": null,
     "_check": "table_cells"
    },
    "soc_major_group": {
     "value": "not_applicable",
-    "quote": "predict whether or not GPT-4 could correctly answer them.",
-    "page": 4,
-    "_check": "page"
+    "quote": "B11. the likelihood of ChatGPT correctly answering",
+    "page": 9,
+    "model_quote": "predict the likelihood of GPT-4 correctly answering",
+    "_check": "snapped"
    },
    "task_structure": {
-    "value": "closed",
-    "quote": "predict whether or not GPT-4 could correctly answer them.",
-    "page": 4,
-    "_check": "page"
-   },
-   "task_embodiment": {
-    "value": "remote",
-    "quote": "predict whether or not GPT-4 could correctly answer them.",
-    "page": 4,
-    "_check": "page"
-   },
-   "knowledge_education": {
-    "value": "Understanding of ChatGPT's capabilities and limits to forecast its performance.",
-    "quote": "predict the likelihood of GPT-4 correctly answering a series of prompts.",
-    "page": 5,
-    "_check": "table_cells"
-   },
-   "goal_path_specification": {
-    "value": "Participants were given 7 prompts and rated the likelihood that ChatGPT could answer them.",
-    "quote": "pose seven questions (or prompts) and ask the workers to report their opinions on the likelihood of ChatGPT correctly answering the questions",
+    "value": "open_ended",
+    "quote": "report their opinions on the likelihood of ChatGPT correctly answering the questions",
     "page": 8,
     "_check": "not_found"
    },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "pre-experiment survey... and postexperiment survey",
+    "page": 4,
+    "_check": "fragments"
+   },
+   "knowledge_education": {
+    "value": "predict whether or not GPT-4 could correctly answer them",
+    "quote": "predict whether or not GPT-4 could correctly answer them",
+    "page": 4,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "How likely is GPT-4 to solve this problem correctly?",
+    "quote": "How likely is GPT-4 to solve this problem correctly?",
+    "page": 6,
+    "_check": "page"
+   },
    "interdependence": {
-    "value": "Questions were independent.",
-    "quote": "pose seven questions (or prompts)",
-    "page": 8,
+    "value": "series of problems",
+    "quote": "series of problems",
+    "page": 6,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Prompts were presented within the survey.",
-    "quote": "pose seven questions (or prompts)",
-    "page": 8,
+    "value": "pre- and postexperiment surveys",
+    "quote": "pre- and postexperiment surveys",
+    "page": 6,
     "_check": "page"
    },
-   "task_notes": "A test measuring workers' confidence in ChatGPT capabilities.",
+   "task_notes": null,
    "arms": [
     {
      "arm_id": "C",
@@ -1414,20 +1395,20 @@
      "is_baseline": true,
      "control_type": {
       "value": "placebo_tool",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
+      "quote": "the control group received training on leveraging Google and commonly used websites such as Stack Overflow",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "consultants at the BCG, a global management consulting firm.",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "value": "BCG consultants",
+      "quote": "consultants of BCG, a global managerial consulting firm",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_out_of_domain",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "problems were outside the expected skill set of knowledge workers",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
@@ -1439,63 +1420,58 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "consultants of BCG",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "Africa",
-       "Asia Pacific",
-       "Central or South America",
-       "Europe",
-       "Middle East",
-       "North America"
+       "online, unspecified"
       ],
-      "quote": "Office in Africa [...] Office in Asia Pacific [...] Office in Central or South America [...] Office in Europe or Middle East [...] Office in North America",
-      "page": 21,
-      "_check": "fragments"
+      "quote": "global management consulting firm",
+      "page": 2,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 493,
-      "quote": "Total workers allocated 983 493 493",
+      "value": 227,
+      "quote": "completed second task... Control (N) 227",
       "page": 6
      },
      "arm_description": {
-      "value": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2
+      "value": "received training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy.",
+      "quote": "the control group received training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy.",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "ai_role": {
       "value": "none",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
       "proposed": null,
-      "_check": "page"
+      "_check": "not_found"
      },
      "is_agentic": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "ai_measure": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     },
@@ -1505,20 +1481,20 @@
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "a treatment group, which receives access to and training in ChatGPT",
-      "page": 2,
+      "quote": "The treatment group received training on ChatGPT prompting",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "consultants at the BCG, a global management consulting firm.",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "value": "BCG consultants",
+      "quote": "consultants of BCG, a global managerial consulting firm",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_out_of_domain",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "problems were outside the expected skill set of knowledge workers",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
@@ -1530,37 +1506,32 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "consultants of BCG",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "Africa",
-       "Asia Pacific",
-       "Central or South America",
-       "Europe",
-       "Middle East",
-       "North America"
+       "online, unspecified"
       ],
-      "quote": "Office in Africa [...] Office in Asia Pacific [...] Office in Central or South America [...] Office in Europe or Middle East [...] Office in North America",
-      "page": 21,
-      "_check": "fragments"
+      "quote": "global management consulting firm",
+      "page": 2,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 493,
-      "quote": "Total workers allocated 983 493 493",
+      "value": 260,
+      "quote": "completed second task... Treatment (N) 260",
       "page": 6
      },
      "arm_description": {
-      "value": "a treatment group, which receives access to and training in ChatGPT",
-      "quote": "a treatment group, which receives access to and training in ChatGPT",
-      "page": 2
+      "value": "The treatment group received training on ChatGPT prompting for technical problems",
+      "quote": "The treatment group received training on ChatGPT prompting for technical problems",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": "GPT-4",
-      "quote": "Treated workers have access to ChatGPT’s latest model, GPT-4",
+      "quote": "Treated workers have access to ChatGPT's latest model, GPT-4, and are encouraged to use it",
       "page": 2,
       "_check": "page"
      },
@@ -1581,12 +1552,13 @@
       "value": "experimental_access",
       "quote": "receives access to and training in ChatGPT",
       "page": 2,
-      "_check": "page"
+      "model_quote": "received access to and training in ChatGPT",
+      "_check": "snapped"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     }
@@ -1594,74 +1566,68 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task clearly described."
+     "notes": ""
     },
     "complexity": {
      "level": "high",
-     "notes": "Task complexity is straightforward."
+     "notes": ""
     }
    }
   },
   {
    "task_id": "T6",
-   "task_name": "Assigned data science tasks",
+   "task_name": "submit answers for the assigned data science tasks",
    "task_label": {
-    "value": "data_analysis",
-    "quote": "Each participant is randomly assigned two of three 90-minute tasks",
-    "page": 2,
-    "proposed": null,
-    "model_quote": "Each participant was randomly assigned two of the three 90-minute tasks.",
-    "_check": "snapped"
+    "value": "other",
+    "quote": "whether or not workers completed each task",
+    "page": 6,
+    "proposed": "completion",
+    "_check": "page"
    },
    "soc_major_group": {
     "value": "15",
-    "quote": "representative of those tasks often undertaken by data scientists.",
+    "quote": "assigned two of the three main data science tasks.",
     "page": 4,
-    "_check": "page"
+    "_check": "not_found"
    },
    "task_structure": {
-    "value": "open_ended",
-    "quote": "Each participant is randomly assigned two of three 90-minute tasks",
-    "page": 2,
-    "model_quote": "Each participant was randomly assigned two of the three 90-minute tasks.",
-    "_check": "snapped"
+    "value": "closed",
+    "quote": "whether or not workers completed each task",
+    "page": 6,
+    "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "Each participant is randomly assigned two of three 90-minute tasks",
-    "page": 2,
-    "model_quote": "Each participant was randomly assigned two of the three 90-minute tasks.",
-    "_check": "snapped"
+    "quote": "assigned two of the three main data science tasks.",
+    "page": 4,
+    "_check": "not_found"
    },
    "knowledge_education": {
-    "value": "Combination of required data science, Python, and probability skills depending on the task assigned.",
-    "quote": "Each participant is randomly assigned two of three 90-minute tasks",
-    "page": 2,
-    "model_quote": "Each participant was randomly assigned two of the three 90-minute tasks.",
-    "_check": "snapped"
+    "value": "assigned two of the three main data science tasks.",
+    "quote": "assigned two of the three main data science tasks.",
+    "page": 4,
+    "_check": "not_found"
    },
    "goal_path_specification": {
-    "value": "Participants completed two randomly assigned data science tasks from a pool of three.",
-    "quote": "Each participant is randomly assigned two of three 90-minute tasks",
-    "page": 2,
-    "model_quote": "Each participant was randomly assigned two of the three 90-minute tasks.",
-    "_check": "snapped"
+    "value": "submit any answer",
+    "quote": "submitting any answer to each question.",
+    "page": 23,
+    "_check": "page"
    },
    "interdependence": {
-    "value": "Two distinct data science tasks to complete.",
-    "quote": "Each participant is randomly assigned two of three 90-minute tasks",
-    "page": 2,
-    "model_quote": "Each participant was randomly assigned two of the three 90-minute tasks.",
+    "value": "two of the three main data science tasks.",
+    "quote": "on the three data science tasks",
+    "page": 5,
+    "model_quote": "two of the three main data science tasks.",
     "_check": "snapped"
    },
    "resources_context": {
-    "value": "Provided datasets and development environments depending on assignments.",
-    "quote": "Each participant is randomly assigned two of three 90-minute tasks",
-    "page": 2,
-    "model_quote": "Each participant was randomly assigned two of the three 90-minute tasks.",
-    "_check": "snapped"
+    "value": "assigned two of the three main data science tasks.",
+    "quote": "assigned two of the three main data science tasks.",
+    "page": 4,
+    "_check": "not_found"
    },
-   "task_notes": "An aggregate designation for the primary intervention tasks.",
+   "task_notes": null,
    "arms": [
     {
      "arm_id": "C",
@@ -1669,20 +1635,20 @@
      "is_baseline": true,
      "control_type": {
       "value": "placebo_tool",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
+      "quote": "the control group received training on leveraging Google and commonly used websites such as Stack Overflow",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "consultants at the BCG, a global management consulting firm.",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "value": "BCG consultants",
+      "quote": "consultants of BCG, a global managerial consulting firm",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_out_of_domain",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "problems were outside the expected skill set of knowledge workers",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
@@ -1694,63 +1660,58 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "consultants of BCG",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "Africa",
-       "Asia Pacific",
-       "Central or South America",
-       "Europe",
-       "Middle East",
-       "North America"
+       "online, unspecified"
       ],
-      "quote": "Office in Africa [...] Office in Asia Pacific [...] Office in Central or South America [...] Office in Europe or Middle East [...] Office in North America",
-      "page": 21,
-      "_check": "fragments"
+      "quote": "global management consulting firm",
+      "page": 2,
+      "_check": "page"
      },
      "n_arm": {
       "value": 493,
-      "quote": "Total workers allocated 983 493 493",
+      "quote": "Total workers allocated... Control (N) 493",
       "page": 6
      },
      "arm_description": {
-      "value": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2
+      "value": "received training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy.",
+      "quote": "the control group received training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy.",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "ai_role": {
       "value": "none",
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
       "proposed": null,
-      "_check": "page"
+      "_check": "not_found"
      },
      "is_agentic": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "ai_measure": {
       "value": null,
-      "quote": "a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.",
-      "page": 2,
-      "_check": "page"
+      "quote": "completed the tasks without using AI.",
+      "page": 4,
+      "_check": "not_found"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     },
@@ -1760,20 +1721,20 @@
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "a treatment group, which receives access to and training in ChatGPT",
-      "page": 2,
+      "quote": "The treatment group received training on ChatGPT prompting",
+      "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "consultants at the BCG, a global management consulting firm.",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "value": "BCG consultants",
+      "quote": "consultants of BCG, a global managerial consulting firm",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_out_of_domain",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "problems were outside the expected skill set of knowledge workers",
+      "page": 4,
       "proposed": null,
       "_check": "page"
      },
@@ -1785,37 +1746,32 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "986 consultants at the BCG, a global management consulting firm.",
-      "page": 2,
+      "quote": "consultants of BCG",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "Africa",
-       "Asia Pacific",
-       "Central or South America",
-       "Europe",
-       "Middle East",
-       "North America"
+       "online, unspecified"
       ],
-      "quote": "Office in Africa [...] Office in Asia Pacific [...] Office in Central or South America [...] Office in Europe or Middle East [...] Office in North America",
-      "page": 21,
-      "_check": "fragments"
+      "quote": "global management consulting firm",
+      "page": 2,
+      "_check": "page"
      },
      "n_arm": {
       "value": 493,
-      "quote": "Total workers allocated 983 493 493",
+      "quote": "Total workers allocated... Treatment (N) 493",
       "page": 6
      },
      "arm_description": {
-      "value": "a treatment group, which receives access to and training in ChatGPT",
-      "quote": "a treatment group, which receives access to and training in ChatGPT",
-      "page": 2
+      "value": "The treatment group received training on ChatGPT prompting for technical problems",
+      "quote": "The treatment group received training on ChatGPT prompting for technical problems",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": "GPT-4",
-      "quote": "Treated workers have access to ChatGPT’s latest model, GPT-4",
+      "quote": "Treated workers have access to ChatGPT's latest model, GPT-4, and are encouraged to use it",
       "page": 2,
       "_check": "page"
      },
@@ -1836,12 +1792,13 @@
       "value": "experimental_access",
       "quote": "receives access to and training in ChatGPT",
       "page": 2,
-      "_check": "page"
+      "model_quote": "received access to and training in ChatGPT",
+      "_check": "snapped"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm explicitly detailed."
+       "notes": ""
       }
      }
     }
@@ -1849,11 +1806,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Aggregate description."
+     "notes": ""
     },
     "complexity": {
      "level": "high",
-     "notes": "Complexity covered by other tasks."
+     "notes": ""
     }
    }
   }

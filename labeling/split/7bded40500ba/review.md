@@ -1,6 +1,6 @@
 # Split extraction, a trial — Longitudinal effects of ambient AI scribe use on documentation burden and financial productivity in primary care: A quasi-experimental study (7bded40500ba)
 
-Four passes run 2026-11-04 00:57 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 71,838 input and 65,890 output tokens, about $0.93. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:30 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 72,150 input and 67,292 output tokens, about $0.95. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -323,22 +323,23 @@ Numbers found on the page: 8/8.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
+| scale | "micro" (p. 3 ✓) |
 | research_design | "natural_experiment" (p. 4 ✓) |
 | identification_strategy | "interrupted_time_series" (p. 4 ✓) |
 | experimental_design | "within_person" (p. 4 ✓) |
-| unit_of_analysis | "individual" (p. 3 ✓) |
+| unit_of_analysis | "other" [proposed: encounter] (p. 4 ✓) |
 | data_source | ["private_admin_data"] (p. 4 ✓) |
 | period_start_year | 2024 (p. 4 ✓) |
 | period_start_month | 1 |
 | period_end_year | 2025 (p. 4 ✓) |
 | period_end_month | 10 |
 | sample_size | 220 (p. 5 ✓) |
-| preregistered | "not_stated" (p. 4 ✓) |
-| incentivized | "not_stated" (p. 4 ✓) |
-| focus_topic | ["productivity"] (p. 3 ✓) |
+| preregistered | "not_stated" (p. 3 ✓) |
+| incentivized | "not_stated" (p. 3 ✓) |
+| focus_topic | "productivity" (p. 3 ✓) |
+| focus_topic_secondary | [] (p. 3 ✓) |
 | focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "A longitudinal quasi-experimental study of an ambient AI scribe (Abridge) rollout among primary care clinicians." |
+| study_notes | "Staggered rollout of an AI scribe across clinics analyzed with an interrupted time series design." |
 
 ### Task T1
 
@@ -348,9 +349,9 @@ Numbers found on the page: 8/8.
 | task_name | "Patient encounter documentation" |
 | task_label | "writing" (p. 3 ✓) |
 | soc_major_group | "29" (p. 4 ✓) |
-| task_structure | "open_ended" (p. 4 ✓) |
+| task_structure | "open_ended" (p. 3 ✓) |
 | task_embodiment | "co_present" (p. 4 ✓) |
-| task_notes | "Clinicians perform patient encounters and write notes." |
+| task_notes | "Clinicians documented patient encounters in outpatient clinics, with and without an ambient AI scribe." |
 
 **Arm C**
 
@@ -360,7 +361,7 @@ Numbers found on the page: 8/8.
 | arm_label | "Pre-period" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 4 ✓) |
-| sample_population | "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))" (p. 4 ✓) |
+| sample_population | "Primary care clinicians" (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 4 ✓) |
 | sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
@@ -368,10 +369,10 @@ Numbers found on the page: 8/8.
 | n_arm | 138252 (p. 12 ✓) |
 | arm_description | "Standard electronic health record documentation without AI scribe access." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 4 ✓) |
-| ai_role | "none" (p. 4 ✓) |
-| is_agentic | null (p. 4 ✓) |
-| ai_measure | null (p. 4 ✓) |
+| ai_model | null (p. 6 ✓) |
+| ai_role | "none" (p. 6 ✓) |
+| is_agentic | null (p. 6 ✓) |
+| ai_measure | null (p. 6 ✓) |
 
 **Arm T1**
 
@@ -381,7 +382,7 @@ Numbers found on the page: 8/8.
 | arm_label | "Post-period" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))" (p. 4 ✓) |
+| sample_population | "Primary care clinicians" (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 4 ✓) |
 | sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
@@ -389,14 +390,14 @@ Numbers found on the page: 8/8.
 | n_arm | 176593 (p. 12 ✓) |
 | arm_description | "Provisioned access to an ambient AI scribe (Abridge Inc) integrated within the Epic EHR." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "ambient AI scribe (Abridge Inc)" (p. 4 ✓) |
+| ai_model | "Abridge Inc" (p. 4 ✓) |
 | ai_role | "human_review" (p. 3 ✓) |
 | is_agentic | false (p. 3 ✓) |
 | ai_measure | "adoption" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 51 result row(s) (19 reference-arm rows, 38 marked main). Quotes found: 128/128.
+1 task(s), 2 arm(s), 51 result row(s) (19 reference-arm rows, 38 marked main). Quotes found: 129/129.
 
 ### Result rows
 
@@ -514,14 +515,11 @@ Numbers found on the page: 8/8.
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 6 of 6
 - estimands: 20 in both runs, 0 only here, 24 only in r2
 - estimates: 22 stable, 10 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/13, tasks 3/4, arms 14/16
+- design cells equal: study 14/14, tasks 4/4, arms 14/16
+- design cells over 0 runs and the primary: 32 agree, 2 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.unit_of_analysis`: the runs give 'individual' and 'other'
-- `tasks[0].task_label`: the runs give 'writing' and 'summarizing_synthesis'
-- `tasks[0].arms[1].ai_model`: the runs give 'ambient AI scribe (Abridge Inc)' and 'Abridge'
-- `tasks[0].arms[1].ai_measure`: the runs give 'adoption' and 'experimental_access'
 - `tasks[0].results[25]`: estimate E9_1: run r2 gives ci_low=1.13, ci_high=1.53
 - `tasks[0].results[28]`: estimate E10_1: run r2 gives ci_low=0.84, ci_high=1.02
 - `tasks[0].results[37]`: estimate E14_1: run r2 gives effect_value=3
@@ -532,3 +530,5 @@ Disagreements:
 - `tasks[0].results[46]`: estimate E18_1: run r2 gives mean_ref=8900, sd_ref=8050, mean_treat=9140, sd_treat=7480, role=supporting
 - `tasks[0].results[48]`: estimate E19_1: run r2 gives role=supporting
 - `tasks[0].results[50]`: estimate E20_1: run r2 gives role=supporting
+- `study.research_design`: 'natural_experiment' by 2 of 3 readings; also observational (1)
+- `tasks[0].arms[1].ai_measure`: 'adoption' by 2 of 3 readings; also experimental_access (1)

@@ -1,0 +1,507 @@
+{
+ "tasks": [
+  {
+   "quote": "Primary care provider (PCP) encounters of clinicians provisioned AI scribe access, occurring between January 5, 2024, and October 31, 2025, were included.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Patient encounter documentation",
+   "description": "Primary care clinicians documenting patient encounters in outpatient clinics during a 48-week period.",
+   "sample": "220 clinicians (attending physicians and advanced practice providers)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation)",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-period",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Standard electronic health record documentation without AI scribe access.",
+   "sample": "Primary care clinicians in the 24 weeks prior to AI scribe implementation.",
+   "n": 138252,
+   "n_quote": "Pre (N=138252)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs)) were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Post-period",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Provisioned access to an ambient AI scribe (Abridge Inc) integrated within the Epic EHR.",
+   "sample": "Primary care clinicians in the 24 weeks post AI scribe implementation.",
+   "n": 176593,
+   "n_quote": "Post (N=176593)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "table_cells"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Note writing time was measured as an estimate of the active actions performed on the note including keystrokes, mouse clicks, and mouse movements",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "Note writing time",
+   "unit": "mins",
+   "direction": "down",
+   "how_measured": "Measured as an estimate of the active actions performed on the note including keystrokes, mouse clicks, and mouse movements with pre-determined timeouts.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "“pajama time” (i.e., time spent on note writing from 530PM to 7AM)",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Pajama time",
+   "unit": "mins",
+   "direction": "down",
+   "how_measured": "Time spent on note writing from 530PM to 7AM.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "time outside of scheduled hours (i.e., note writing time outside of scheduled clinic hours, but during a normal workday, 730AM to 5PM)",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Time Outside of Scheduled Hours",
+   "unit": "mins",
+   "direction": "down",
+   "how_measured": "Note writing time outside of scheduled clinic hours, but during a normal workday, 730AM to 5PM.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "note length was number of characters associated with the finalized note",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Note length",
+   "unit": "characters",
+   "direction": "neutral",
+   "how_measured": "Number of characters associated with the finalized note.",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "notes signed within the first 24h after the scheduled encounter",
+   "page": 4,
+   "outcome_id": "O5",
+   "measure": "Note closed <24h",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "Notes signed within the first 24h after the scheduled encounter.",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "total work RVUs associated with an encounter as reported in the final billing data",
+   "page": 4,
+   "outcome_id": "O6",
+   "measure": "Total work Relative Value Units",
+   "unit": "wRVU",
+   "direction": "up",
+   "how_measured": "Total work RVUs associated with an encounter as reported in the final billing data.",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "At day zero, compared to the pre-period, there was evidence of an immediate 7% decrease on average in note writing time",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note writing time for the full sample at day 0.",
+   "check": "page"
+  },
+  {
+   "quote": "which continued decrease to 15% below expected time varying trends prior to the AI scribe introduction... by day 150.",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note writing time for the full sample at day 150.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Compared to the pre-period, there was no evidence of a change in pajama time at day zero",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on pajama time for the full sample at day 0.",
+   "check": "page"
+  },
+  {
+   "quote": "however, at day 150 we found evidence of a 18% decrease in pajama time",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on pajama time for the full sample at day 150.",
+   "check": "page"
+  },
+  {
+   "quote": "There was no evidence of a change in TOSH at day zero",
+   "page": 6,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on Time Outside of Scheduled Hours for the full sample at day 0.",
+   "check": "page"
+  },
+  {
+   "quote": "however, at day 150 we found evidence of a 13% decrease in TOSH",
+   "page": 6,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on Time Outside of Scheduled Hours for the full sample at day 150.",
+   "check": "page"
+  },
+  {
+   "quote": "There was evidence of increase in note length by 5%... at day zero;",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note length for the full sample at day 0.",
+   "check": "fragments"
+  },
+  {
+   "quote": "with no evidence of note length differences compared to the pre-period by day 150",
+   "page": 6,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note length for the full sample at day 150.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, at day zero, note closures within 24h were 31% higher",
+   "page": 6,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note closed <24h for the full sample at day 0.",
+   "check": "page"
+  },
+  {
+   "quote": "By day 150, there was no evidence of differences in note closures within 24h compared to the pre-period",
+   "page": 6,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note closed <24h for the full sample at day 150.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150 in the post period",
+   "page": 6,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "day 0",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on wRVU for the full sample at day 0.",
+   "check": "page"
+  },
+  {
+   "quote": "Finally, there was evidence of a 2% increase total wRVU at day 150",
+   "page": 6,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on wRVU for the full sample at day 150.",
+   "check": "page"
+  },
+  {
+   "quote": "For example, there were no gains in wRVUs for APPs across the post-period.",
+   "page": 7,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "APPs",
+   "horizon": "across the post-period",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In clinical note writing, the post-period versus the pre-period on wRVU for APPs across the post-period.",
+   "check": "page"
+  },
+  {
+   "quote": "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150.",
+   "page": 7,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "physicians",
+   "horizon": "day 150",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In clinical note writing, the post-period versus the pre-period on wRVU for physicians at day 150.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time... average TOSH... and pajama time... were marginally lower, compared to the pre-period.",
+   "page": 5,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "overall",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note writing time for the full sample overall.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time... average TOSH... and pajama time... were marginally lower, compared to the pre-period.",
+   "page": 5,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "overall",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on pajama time for the full sample overall.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time... average TOSH... and pajama time... were marginally lower, compared to the pre-period.",
+   "page": 5,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "overall",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on Time Outside of Scheduled Hours for the full sample overall.",
+   "check": "fragments"
+  },
+  {
+   "quote": "average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)], percentage of notes closed within the first 24 hours [84.2% vs. 84.3%], and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher.",
+   "page": 6,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "overall",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note length for the full sample overall.",
+   "check": "page"
+  },
+  {
+   "quote": "average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)], percentage of notes closed within the first 24 hours [84.2% vs. 84.3%], and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher.",
+   "page": 6,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "overall",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on note closed <24h for the full sample overall.",
+   "check": "page"
+  },
+  {
+   "quote": "average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)], percentage of notes closed within the first 24 hours [84.2% vs. 84.3%], and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher.",
+   "page": 6,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "overall",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "not_applicable",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In clinical note writing, the post-period versus the pre-period on wRVU for the full sample overall.",
+   "check": "page"
+  }
+ ]
+}

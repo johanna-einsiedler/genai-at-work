@@ -1,6 +1,6 @@
 # Split extraction, a trial — AIDev: Studying AI Coding Agents on GitHub (0e925a5517f8)
 
-Four passes run 2026-11-04 01:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 30,273 input and 5,984 output tokens, about $0.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:38 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 30,585 input and 6,760 output tokens, about $0.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -412,11 +412,12 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 | period_end_year | null (p. 4 ✓) |
 | period_end_month | null |
 | sample_size | 897 (p. 4 ✓) |
-| preregistered | "not_stated" (p. 4 ✓) |
-| incentivized | "not_stated" (p. 4 ✓) |
-| focus_topic | ["other"] [proposed: developer behavior] (p. 2 ✓) |
+| preregistered | "not_stated" (p. 1 ✓) |
+| incentivized | "no" (p. 3 ✓) |
+| focus_topic | "productivity" (p. 2 ✓) |
+| focus_topic_secondary | [] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study uses the AIDev dataset to examine developers' coding, testing, and code review behavior before and after the introduction of AI agents to GitHub repositories, comparing them with developers in control repositories." |
+| study_notes | "The paper uses an observational DiD design on GitHub repositories, comparing developers pre- and post-adoption of AI coding agents against a control group of developers in repositories without agents." |
 
 ### Task T1
 
@@ -426,8 +427,8 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 | task_name | "Software Development (Coding, Testing, Reviewing)" |
 | task_label | "programming" (p. 2 ✓) |
 | soc_major_group | "15" (p. 2 ✓) |
-| task_structure | "open_ended" (p. 3 ✓) |
-| task_embodiment | "remote" (p. 3 ✓) |
+| task_structure | "open_ended" (p. 2 ✓) |
+| task_embodiment | "remote" (p. 2 ✓) |
 | task_notes | null |
 
 **Arm C**
@@ -438,10 +439,10 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 | arm_label | "Pre-adoption (Treatment Developers)" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 3 ✓) |
-| sample_population | "treatment repositories" (p. 4 ✓) |
+| sample_population | "developers" (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 4 ✓) |
 | sample_expertise | "expert" (p. 3 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | 669 (p. 4 ✓) |
 | arm_description | "Development before AI agent adoption" (p. 3 ✓) |
@@ -459,17 +460,17 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 | arm_label | "Post-adoption (Treatment Developers)" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "treatment repositories" (p. 4 ✓) |
+| sample_population | "developers" (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 4 ✓) |
 | sample_expertise | "expert" (p. 3 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | 669 (p. 4 ✓) |
 | arm_description | "Sustained collaboration with AI coding agents" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "AI coding agents" (p. 2 ✓) |
-| ai_role | "open_ended_assistance" (p. 1 ✓) |
-| is_agentic | true (p. 3 ✓) |
+| ai_model | "AI coding agents" (p. 1 ✓) |
+| ai_role | "open_ended_assistance" (p. 2 ✓) |
+| is_agentic | true (p. 1 ✓) |
 | ai_measure | "adoption" (p. 2 ✓) |
 
 **Arm T2**
@@ -480,22 +481,22 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 | arm_label | "Control Group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 3 ✓) |
-| sample_population | "control repositories" (p. 4 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_population | "control developers" (p. 2 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
 | sample_expertise | "expert" (p. 3 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | 228 (p. 4 ✓) |
 | arm_description | "Development in repositories without AI agents" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 2 ✓) |
-| ai_role | "none" (p. 2 ✓) |
-| is_agentic | null (p. 2 ✓) |
-| ai_measure | null (p. 2 ✓) |
+| ai_model | null (p. 3 ✓) |
+| ai_role | "none" (p. 3 ✓) |
+| is_agentic | null (p. 3 ✓) |
+| ai_measure | null (p. 3 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 59 result row(s) (25 reference-arm rows, 50 marked main). Quotes found: 150/150.
+1 task(s), 3 arm(s), 59 result row(s) (25 reference-arm rows, 50 marked main). Quotes found: 151/151.
 
 ### Result rows
 

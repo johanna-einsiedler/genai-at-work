@@ -1,6 +1,6 @@
 # Split extraction, a trial — Experimental evidence on the productivity effects of generative artificial intelligence (7c28763e769d)
 
-Four passes run 2026-11-04 01:15 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 31,900 input and 7,121 output tokens, about $0.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:50 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 32,212 input and 9,071 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -291,7 +291,7 @@ Numbers found on the page: 10/10.
 | research_design | "online_rct" (p. 1 ✓) |
 | identification_strategy | "random_assignment" (p. 1 ✓) |
 | experimental_design | "within_person" (p. 2 ✓) |
-| unit_of_analysis | "individual" (p. 1 ✓) |
+| unit_of_analysis | "individual" (p. 2 ✓) |
 | data_source | ["experimental_data"] (p. 1 ✓) |
 | period_start_year | 2023 (p. 1 ✓) |
 | period_start_month | 1 |
@@ -300,7 +300,8 @@ Numbers found on the page: 10/10.
 | sample_size | 453 (p. 1 ✓) |
 | preregistered | "yes" (p. 1 ✓) |
 | incentivized | "yes" (p. 1 ✓) |
-| focus_topic | ["productivity", "inequality"] (p. 1 ✓) |
+| focus_topic | "productivity" (p. 1 ✓) |
+| focus_topic_secondary | ["inequality"] (p. 1 ✓) |
 | focus_dimension | ["supply"] (p. 1 ✓) |
 | study_notes | null |
 
@@ -313,8 +314,8 @@ Numbers found on the page: 10/10.
 | task_label | "writing" (p. 1 ✓) |
 | soc_major_group | "not_applicable" (p. 1 ✓) |
 | task_structure | "open_ended" (p. 1 ✓) |
-| task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | null |
+| task_embodiment | "remote" (p. 5 ✓) |
+| task_notes | "The task consists of writing tasks spanning multiple professional domains, so 'not_applicable' is used for SOC major group." |
 
 **Arm C**
 
@@ -355,12 +356,12 @@ Numbers found on the page: 10/10.
 | arm_notes | null |
 | ai_model | "GPT-3.5" (p. 1 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
-| is_agentic | false (p. 1 ✓) |
+| is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 23 result row(s) (11 reference-arm rows, 22 marked main). Quotes found: 80/80.
+1 task(s), 2 arm(s), 23 result row(s) (11 reference-arm rows, 22 marked main). Quotes found: 81/81.
 
 ### Result rows
 

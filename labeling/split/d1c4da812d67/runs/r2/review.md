@@ -1,6 +1,6 @@
 # Split extraction, a trial — "I'm Not Sure, But...": Examining the Impact of Large Language Models' Uncertainty Expression on User Reliance and Trust (d1c4da812d67)
 
-Four passes run 2026-11-04 01:11 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 61,166 input and 12,981 output tokens, about $0.28. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:48 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 61,478 input and 15,845 output tokens, about $0.31. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -763,7 +763,7 @@ A visual presentation of mean outcomes across conditions and instances. No expli
 | research_design | "online_rct" (p. 4 ✓) |
 | identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
-| unit_of_analysis | "individual" (p. 2 ✓) |
+| unit_of_analysis | "individual" (p. 4 ✓) |
 | data_source | ["experimental_data"] (p. 6 ✓) |
 | period_start_year | 2023 (p. 6 ✓) |
 | period_start_month | 9 |
@@ -772,9 +772,10 @@ A visual presentation of mean outcomes across conditions and instances. No expli
 | sample_size | 404 (p. 6 ✓) |
 | preregistered | "yes" (p. 4 ✓) |
 | incentivized | "no" (p. 6 ✓) |
-| focus_topic | ["substitute_complement"] (p. 2 ✓) |
+| focus_topic | "other" [proposed: reliance and trust] (p. 4 ✓) |
+| focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The paper includes both between-subjects (conditions C, T1, T2, T3) and within-subjects (uncertain vs not uncertain AI responses in T1 and T2, mapped to arms T4/T5 and T6/T7) experimental designs." |
+| study_notes | "The study also includes within-subject analysis of instances with and without uncertainty in T1 and T2." |
 
 ### Task T1
 
@@ -782,11 +783,11 @@ A visual presentation of mean outcomes across conditions and instances. No expli
 |---|---|
 | task_id | "T1" |
 | task_name | "Medical information-seeking task" |
-| task_label | "information_search" (p. 4 ✓) |
-| soc_major_group | "not_applicable" (p. 4 ✓) |
+| task_label | "information_search" (p. 2 ✓) |
+| soc_major_group | "not_applicable" (p. 5 ✓) |
 | task_structure | "closed" (p. 4 ✓) |
-| task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "The tasks are answering medical questions with or without AI assistance, allowing for external internet searches if desired. Note that T4/T5 and T6/T7 arms refer to within-subjects comparisons of instances within the T1 and T2 arms respectively." |
+| task_embodiment | "remote" (p. 4 ✓) |
+| task_notes | null |
 
 **Arm C**
 
@@ -796,18 +797,18 @@ A visual presentation of mean outcomes across conditions and instances. No expli
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 4 ✓) |
-| sample_population | "U.S.-based MTurk workers" (p. 5 ✓) |
+| sample_population | "U.S.-based MTurk workers" (p. 6 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 5 ✓) |
+| countries | ["USA"] (p. 6 ✓) |
 | n_arm | 104 (p. 6 ✓) |
 | arm_description | "AI responses without any expression of uncertainty" (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Microsoft’s Copilot in Bing" (p. 5 ✓) |
+| ai_model | "Copilot in Bing" (p. 6 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 18 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T1**
 
@@ -817,18 +818,18 @@ A visual presentation of mean outcomes across conditions and instances. No expli
 | arm_label | "Uncertain1st" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "U.S.-based MTurk workers" (p. 5 ✓) |
+| sample_population | "U.S.-based MTurk workers" (p. 6 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 5 ✓) |
+| countries | ["USA"] (p. 6 ✓) |
 | n_arm | 92 (p. 6 ✓) |
 | arm_description | "AI responses, half of which include uncertainty expressed in the first person" (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Microsoft’s Copilot in Bing" (p. 5 ✓) |
+| ai_model | "Copilot in Bing" (p. 6 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 18 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -838,18 +839,18 @@ A visual presentation of mean outcomes across conditions and instances. No expli
 | arm_label | "UncertainGeneral" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "U.S.-based MTurk workers" (p. 5 ✓) |
+| sample_population | "U.S.-based MTurk workers" (p. 6 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 5 ✓) |
+| countries | ["USA"] (p. 6 ✓) |
 | n_arm | 94 (p. 6 ✓) |
 | arm_description | "AI responses, half of which include uncertainty expressed in a general perspective" (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Microsoft’s Copilot in Bing" (p. 5 ✓) |
+| ai_model | "Copilot in Bing" (p. 6 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 18 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T3**
 
@@ -859,11 +860,11 @@ A visual presentation of mean outcomes across conditions and instances. No expli
 | arm_label | "No-AI" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "U.S.-based MTurk workers" (p. 5 ✓) |
+| sample_population | "U.S.-based MTurk workers" (p. 6 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 5 ✓) |
+| countries | ["USA"] (p. 6 ✓) |
 | n_arm | 114 (p. 6 ✓) |
 | arm_description | "No access to the AI system" (p. 4 ✓) |
 | arm_notes | null |
@@ -880,18 +881,18 @@ A visual presentation of mean outcomes across conditions and instances. No expli
 | arm_label | "Uncertain1st Not Uncertain" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 4 ✓) |
-| sample_population | "U.S.-based MTurk workers" (p. 5 ✓) |
+| sample_population | "Participants in the Uncertain1st condition" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 5 ✓) |
+| countries | ["USA"] (p. 6 ✓) |
 | n_arm | 92 (p. 6 ✓) |
 | arm_description | "Instances with AI answers that are not uncertain within the Uncertain1st condition" (p. 4 ✓) |
-| arm_notes | "This represents the subset of instances in the Uncertain1st condition where AI outputs do not contain expressions of uncertainty." |
-| ai_model | "Microsoft’s Copilot in Bing" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "Copilot in Bing" (p. 6 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 18 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T5**
 
@@ -901,18 +902,18 @@ A visual presentation of mean outcomes across conditions and instances. No expli
 | arm_label | "Uncertain1st Uncertain" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "U.S.-based MTurk workers" (p. 5 ✓) |
+| sample_population | "Participants in the Uncertain1st condition" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 5 ✓) |
+| countries | ["USA"] (p. 6 ✓) |
 | n_arm | 92 (p. 6 ✓) |
 | arm_description | "Instances with AI answers that are uncertain within the Uncertain1st condition" (p. 4 ✓) |
-| arm_notes | "This represents the subset of instances in the Uncertain1st condition where AI outputs express uncertainty." |
-| ai_model | "Microsoft’s Copilot in Bing" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "Copilot in Bing" (p. 6 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 18 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T6**
 
@@ -922,18 +923,18 @@ A visual presentation of mean outcomes across conditions and instances. No expli
 | arm_label | "UncertainGeneral Not Uncertain" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 4 ✓) |
-| sample_population | "U.S.-based MTurk workers" (p. 5 ✓) |
+| sample_population | "Participants in the UncertainGeneral condition" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 5 ✓) |
+| countries | ["USA"] (p. 6 ✓) |
 | n_arm | 94 (p. 6 ✓) |
 | arm_description | "Instances with AI answers that are not uncertain within the UncertainGeneral condition" (p. 4 ✓) |
-| arm_notes | "This represents the subset of instances in the UncertainGeneral condition where AI outputs do not contain expressions of uncertainty." |
-| ai_model | "Microsoft’s Copilot in Bing" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "Copilot in Bing" (p. 6 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 18 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T7**
 
@@ -943,18 +944,18 @@ A visual presentation of mean outcomes across conditions and instances. No expli
 | arm_label | "UncertainGeneral Uncertain" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "U.S.-based MTurk workers" (p. 5 ✓) |
+| sample_population | "Participants in the UncertainGeneral condition" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 5 ✓) |
+| countries | ["USA"] (p. 6 ✓) |
 | n_arm | 94 (p. 6 ✓) |
 | arm_description | "Instances with AI answers that are uncertain within the UncertainGeneral condition" (p. 4 ✓) |
-| arm_notes | "This represents the subset of instances in the UncertainGeneral condition where AI outputs express uncertainty." |
-| ai_model | "Microsoft’s Copilot in Bing" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "Copilot in Bing" (p. 6 ✓) |
 | ai_role | "ai_advice" (p. 4 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 18 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ## The assembled record and its checks
 

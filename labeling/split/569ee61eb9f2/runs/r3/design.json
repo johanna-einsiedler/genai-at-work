@@ -1,0 +1,1304 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "investigates how generative AI affects the productivity of knowledge workers",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "field_rct",
+   "quote": "We analyze three large-scale randomized controlled trials in real-world environments.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "instrumental_variable",
+   "quote": "Because of imperfect compliance, our preferred estimates use treatment status as an instrument for usage",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "one group of developers (the treated group) was randomly assigned to be able to access GitHub Copilot, whereas the other group (the control group) did not",
+   "page": 5,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "For each experiment, we observe data at the developer-week level.",
+   "page": 10,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data",
+    "private_admin_data"
+   ],
+   "quote": "These experiments were run as part of the ordinary course of business at these companies to decide whether or how extensively to adopt these technologies, and the companies kindly shared the resulting data with us.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2022,
+   "quote": "Jan 2022–Apr 2024",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_start_month": 1,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "Jan 2022–Apr 2024",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_end_month": 4,
+  "sample_size": {
+   "value": 5120,
+   "quote": "1,746 developers... 320 developers... 3,054 developers",
+   "page": 5,
+   "_check": "fragments"
+  },
+  "preregistered": {
+   "value": "no",
+   "quote": "Because these experiments were run by the companies in collaboration with Microsoft and we only analyzed the data, they were not pre-registered.",
+   "page": 28,
+   "_check": "page"
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "These experiments were run as part of the ordinary course of business at these companies",
+   "page": 2,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "investigates how generative AI affects the productivity of knowledge workers",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "inequality"
+   ],
+   "quote": "A central question is whether AI offers greater beneﬁts to low-productivity or high1In addition, it is",
+   "page": 2,
+   "proposed": null,
+   "model_quote": "A central question is whether AI offers greater benefits to low-productivity or high-productivity workers.",
+   "_check": "snapped"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "investigates how generative AI affects the productivity of knowledge workers",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "Three field experiments investigating the effect of GitHub Copilot on software developer productivity. An IV strategy is used to estimate the LATE due to imperfect compliance and adoption over time.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clear descriptions of RCTs in field settings with IV estimation."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "software development at Microsoft",
+   "task_label": {
+    "value": "programming",
+    "quote": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services.",
+    "page": 5,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "The developers work on building a wide range of software",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "A pull request will lead to a code review, often by a more senior software developer.",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "The developers work on building a wide range of software within Microsoft",
+    "page": 5,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires advanced software engineering skills, deep understanding of programming languages, and ability to navigate massive proprietary enterprise codebases.",
+    "quote": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing",
+    "page": 5,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Developers implement features or fix bugs where the path forward is complex with multiple valid approaches that require code review and testing.",
+    "quote": "A pull request can be thought of as a unit of work for software developers... A pull request will lead to a code review",
+    "page": 6,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "Highly interdependent work where code must be integrated into a larger project, pass automated builds and tests, and undergo peer review to avoid merge conflicts and bugs.",
+    "quote": "If this review is passed, the code will be merged and thereby become part of the larger software project.",
+    "page": 6,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to Microsoft's internal codebases, version control software, build pipelines, and documentation.",
+    "quote": "All three participating organizations use the version control software GitHub.",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_notes": "Field experiment at Microsoft.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Microsoft Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "whereas the other group (the control group) did not have access for eight (Microsoft) ... months.",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "developers primarily located in the United States",
+      "quote": "involving 1,746 developers primarily located in the United States.",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "involving 1,746 developers primarily located in the United States.",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "The developers work on building a wide range of software within Microsoft",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "involving 1,746 developers primarily located in the United States.",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "developers primarily located in the United States",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "Of these developers, 50.4% were randomly selected to receive access to GitHub Copilot.",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
+      "quote": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Control group participants did not receive any communication as part of the study",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "whereas the other group (the control group) did not have access",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "whereas the other group (the control group) did not have access",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "whereas the other group (the control group) did not have access",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear description of the control condition."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Microsoft Treatment",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "Participants in the treated group were informed by email about the opportunity to sign up for GitHub Copilot.",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "developers primarily located in the United States",
+      "quote": "involving 1,746 developers primarily located in the United States.",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "involving 1,746 developers primarily located in the United States.",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "The developers work on building a wide range of software within Microsoft",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "involving 1,746 developers primarily located in the United States.",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "developers primarily located in the United States",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "Of these developers, 50.4% were randomly selected to receive access to GitHub Copilot.",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Participants in the treated group were informed by email about the opportunity to sign up for GitHub Copilot.",
+      "quote": "Participants in the treated group were informed by email about the opportunity to sign up for GitHub Copilot.",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "Participants in the treated group were informed by email about the opportunity to sign up for GitHub Copilot.",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "AI assistants for software development offer intelligent code suggestions and autocompletion within integrated development environments.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "As developers write code or plain text comments, Copilot analyzes the context and generates relevant code snippets, comments, and documentation.",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants in the treated group were informed by email about the opportunity to sign up for GitHub Copilot.",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Explicit assignment of access to GitHub Copilot."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clear task characteristics based on general software development."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Enterprise software development."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "software development at Accenture",
+   "task_label": {
+    "value": "programming",
+    "quote": "Accenture is a service-based company that specializes in resolving client issues and providing support for pre-existing applications",
+    "page": 29,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "Accenture is a service-based company that specializes in resolving client issues and providing support for pre-existing applications",
+    "page": 29,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "A pull request will lead to a code review",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "The Accenture experiment started in the last week of July 2023 and included a number of Accenture offices located in Southeast Asia.",
+    "page": 6,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires advanced software engineering skills, deep understanding of programming languages, and ability to navigate codebase.",
+    "quote": "The Accenture experiment started in the last week of July 2023 and included a number of Accenture offices",
+    "page": 6,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Developers implement features or fix bugs where the path forward is complex with multiple valid approaches that require code review and testing.",
+    "quote": "A pull request can be thought of as a unit of work for software developers... A pull request will lead to a code review",
+    "page": 6,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "Highly interdependent work where code must be integrated into a larger project, pass automated builds and tests, and undergo peer review to avoid merge conflicts and bugs.",
+    "quote": "If this review is passed, the code will be merged and thereby become part of the larger software project.",
+    "page": 6,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to internal codebases, version control software, build pipelines, and documentation.",
+    "quote": "All three participating organizations use the version control software GitHub.",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_notes": "Field experiment at Accenture.",
+   "arms": [
+    {
+     "arm_id": "T2",
+     "arm_label": "Accenture Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "developers at Accenture offices located in Southeast Asia",
+      "quote": "included a number of Accenture offices located in Southeast Asia. Randomization occurred at the developer level, with 61.3% of the 320 developers assigned to the treatment group.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "included a number of Accenture offices located in Southeast Asia.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "included a number of Accenture offices located in Southeast Asia.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "included a number of Accenture offices located in Southeast Asia.",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Accenture offices located in Southeast Asia.",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "with 61.3% of the 320 developers assigned to the treatment group.",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
+      "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Accenture control explicitly stated."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Accenture Treatment",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "developers at Accenture offices located in Southeast Asia",
+      "quote": "included a number of Accenture offices located in Southeast Asia. Randomization occurred at the developer level, with 61.3% of the 320 developers assigned to the treatment group.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "included a number of Accenture offices located in Southeast Asia.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "included a number of Accenture offices located in Southeast Asia.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "included a number of Accenture offices located in Southeast Asia.",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Accenture offices located in Southeast Asia.",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "with 61.3% of the 320 developers assigned to the treatment group.",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session",
+      "quote": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "AI assistants for software development offer intelligent code suggestions and autocompletion within integrated development environments.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "As developers write code or plain text comments, Copilot analyzes the context and generates relevant code snippets, comments, and documentation.",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Accenture treatment explicitly stated."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clear task details."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Software development tasks."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "software development at Anonymous Company",
+   "task_label": {
+    "value": "programming",
+    "quote": "anonymous Fortune 100 electronics manufacturing company",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "anonymous Fortune 100 electronics manufacturing company",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "A pull request will lead to a code review",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "anonymous Fortune 100 electronics manufacturing company",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires advanced software engineering skills, deep understanding of programming languages, and ability to navigate codebase.",
+    "quote": "anonymous Fortune 100 electronics manufacturing company",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Developers implement features or fix bugs where the path forward is complex with multiple valid approaches that require code review and testing.",
+    "quote": "A pull request can be thought of as a unit of work for software developers... A pull request will lead to a code review",
+    "page": 6,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "Highly interdependent work where code must be integrated into a larger project, pass automated builds and tests, and undergo peer review to avoid merge conflicts and bugs.",
+    "quote": "If this review is passed, the code will be merged and thereby become part of the larger software project.",
+    "page": 6,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to internal codebases, version control software, build pipelines, and documentation.",
+    "quote": "All three participating organizations use the version control software GitHub.",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_notes": "Staggered rollout.",
+   "arms": [
+    {
+     "arm_id": "T4",
+     "arm_label": "Anonymous Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "all users gained access to the tool over two months, but access dates were randomized, with some teams gaining access six weeks before others",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "developers at an anonymous Fortune 100 electronics manufacturing company",
+      "quote": "anonymous Fortune 100 electronics manufacturing company",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "anonymous Fortune 100 electronics manufacturing company",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "anonymous Fortune 100 electronics manufacturing company",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "anonymous Fortune 100 electronics manufacturing company",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "anonymous Fortune 100 electronics manufacturing company",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "all users gained access to the tool over two months, but access dates were randomized, with some teams gaining access six weeks before others",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "all users gained access to the tool over two months, but access dates were randomized, with some teams gaining access six weeks before others.",
+      "quote": "all users gained access to the tool over two months, but access dates were randomized, with some teams gaining access six weeks before others.",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "all users gained access to the tool over two months, but access dates were randomized, with some teams gaining access six weeks before others.",
+      "page": 6,
+      "_check": "other_page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "all users gained access to the tool over two months, but access dates were randomized, with some teams gaining access six weeks before others.",
+      "page": 6,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "all users gained access to the tool over two months, but access dates were randomized, with some teams gaining access six weeks before others.",
+      "page": 6,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "all users gained access to the tool over two months, but access dates were randomized, with some teams gaining access six weeks before others.",
+      "page": 6,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Staggered rollout description."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "Anonymous Treatment",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "The invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023.",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "developers at an anonymous Fortune 100 electronics manufacturing company",
+      "quote": "anonymous Fortune 100 electronics manufacturing company",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "anonymous Fortune 100 electronics manufacturing company",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "anonymous Fortune 100 electronics manufacturing company",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "anonymous Fortune 100 electronics manufacturing company",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "anonymous Fortune 100 electronics manufacturing company",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "The invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023.",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "The invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023.",
+      "quote": "The invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023.",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "The invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023.",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "AI assistants for software development offer intelligent code suggestions and autocompletion within integrated development environments.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "As developers write code or plain text comments, Copilot analyzes the context and generates relevant code snippets, comments, and documentation.",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "The invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023.",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment staggered explicitly."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clear descriptions."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Software development tasks."
+    }
+   }
+  },
+  {
+   "task_id": "T4",
+   "task_name": "Pooled software development tasks",
+   "task_label": {
+    "value": "programming",
+    "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+    "page": 12,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+    "page": 12,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "A pull request will lead to a code review",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+    "page": 12,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires advanced software engineering skills, deep understanding of programming languages, and ability to navigate codebase.",
+    "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+    "page": 12,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Developers implement features or fix bugs where the path forward is complex with multiple valid approaches that require code review and testing.",
+    "quote": "A pull request can be thought of as a unit of work for software developers... A pull request will lead to a code review",
+    "page": 6,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "Highly interdependent work where code must be integrated into a larger project, pass automated builds and tests, and undergo peer review to avoid merge conflicts and bugs.",
+    "quote": "If this review is passed, the code will be merged and thereby become part of the larger software project.",
+    "page": 6,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to internal codebases, version control software, build pipelines, and documentation.",
+    "quote": "All three participating organizations use the version control software GitHub.",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_notes": "Pooled estimates taking the precision-weighted average across the three separate experiments.",
+   "arms": [
+    {
+     "arm_id": "T6",
+     "arm_label": "Pooled Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "software developers",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12
+     },
+     "arm_description": {
+      "value": "Pooled control estimates taking the precision-weighted average across the three separate estimates.",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Averaged effects."
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "Pooled Treatment",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "software developers",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12
+     },
+     "arm_description": {
+      "value": "Pooled treatment estimates taking the precision-weighted average across the three separate estimates.",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "AI assistants for software development offer intelligent code suggestions and autocompletion within integrated development environments.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "As developers write code or plain text comments, Copilot analyzes the context and generates relevant code snippets, comments, and documentation.",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
+      "page": 12,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Averaged effects."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clear task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Software engineering."
+    }
+   }
+  },
+  {
+   "task_id": "T5",
+   "task_name": "First abandoned experiment at Accenture",
+   "task_label": {
+    "value": "programming",
+    "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+    "page": 32,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+    "page": 32,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "A pull request will lead to a code review",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+    "page": 32,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires advanced software engineering skills, deep understanding of programming languages, and ability to navigate codebase.",
+    "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+    "page": 32,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Developers implement features or fix bugs where the path forward is complex with multiple valid approaches that require code review and testing.",
+    "quote": "A pull request can be thought of as a unit of work for software developers... A pull request will lead to a code review",
+    "page": 6,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "Highly interdependent work where code must be integrated into a larger project, pass automated builds and tests, and undergo peer review to avoid merge conflicts and bugs.",
+    "quote": "If this review is passed, the code will be merged and thereby become part of the larger software project.",
+    "page": 6,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to internal codebases, version control software, build pipelines, and documentation.",
+    "quote": "All three participating organizations use the version control software GitHub.",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_notes": "Experiment was abandoned after mass layoffs.",
+   "arms": [
+    {
+     "arm_id": "T8",
+     "arm_label": "Accenture 1 Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "we lack adoption data for the control group until October ’23.",
+      "page": 32,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "developers at Accenture offices located in Southeast Asia",
+      "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+      "page": 32,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+      "page": 32,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+      "page": 32,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+      "page": 32,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Accenture offices located in Southeast Asia.",
+      "page": 32,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "we can thus subset to the 204 developers who were not let go for our analysis",
+      "page": 32
+     },
+     "arm_description": {
+      "value": "We lack adoption data for the control group until October ’23. Without this adoption data, any analysis is potentially biased.",
+      "quote": "we lack adoption data for the control group until October ’23. Without this adoption data, any analysis is potentially biased.",
+      "page": 32
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "we lack adoption data for the control group until October ’23.",
+      "page": 32,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "we lack adoption data for the control group until October ’23.",
+      "page": 32,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "we lack adoption data for the control group until October ’23.",
+      "page": 32,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "we lack adoption data for the control group until October ’23.",
+      "page": 32,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Accenture 1 control explicitly described in appendix."
+      }
+     }
+    },
+    {
+     "arm_id": "T9",
+     "arm_label": "Accenture 1 Treatment",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "This experiment was abandoned by the company after Accenture laid off 19,000 employees that same month",
+      "page": 32,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "developers at Accenture offices located in Southeast Asia",
+      "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+      "page": 32,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+      "page": 32,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+      "page": 32,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+      "page": 32,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Accenture offices located in Southeast Asia.",
+      "page": 32,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "we can thus subset to the 204 developers who were not let go for our analysis",
+      "page": 32
+     },
+     "arm_description": {
+      "value": "This experiment was abandoned by the company after Accenture laid off 19,000 employees that same month",
+      "quote": "This experiment was abandoned by the company after Accenture laid off 19,000 employees that same month",
+      "page": 32
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "imputing that nobody in the Control group adopts Copilot until October ’23",
+      "page": 32,
+      "model_quote": "we impute that nobody in the Control group adopts Copilot until October ’23",
+      "_check": "snapped"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "AI assistants for software development offer intelligent code suggestions and autocompletion within integrated development environments.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "As developers write code or plain text comments, Copilot analyzes the context and generates relevant code snippets, comments, and documentation.",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia.",
+      "page": 32,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Accenture 1 treatment explicitly described in appendix."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clear descriptions."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Software development tasks."
+    }
+   }
+  }
+ ]
+}

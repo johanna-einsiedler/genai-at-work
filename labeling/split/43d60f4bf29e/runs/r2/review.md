@@ -1,6 +1,6 @@
 # Split extraction, a trial — Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality (43d60f4bf29e)
 
-Four passes run 2026-11-04 01:13 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 53,107 input and 13,000 output tokens, about $0.26. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:46 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 53,419 input and 12,871 output tokens, about $0.26. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -833,22 +833,23 @@ Scatter plots illustrating the percentage change treatment effect magnitudes for
 | period_start_year | 2023 (p. 6 ✓) |
 | period_start_month | 4 |
 | period_end_year | 2023 (p. 6 ✓) |
-| period_end_month | 4 |
+| period_end_month | null |
 | sample_size | 758 (p. 5 ✓) |
 | preregistered | "yes" (p. 5 ✓) |
 | incentivized | "yes" (p. 7 ✓) |
-| focus_topic | ["productivity", "inequality"] (p. 10 ✓) |
-| focus_dimension | ["supply"] (p. 5 ✓) |
-| study_notes | null |
+| focus_topic | "productivity" (p. 3 ✓) |
+| focus_topic_secondary | [] (p. 3 ✓) |
+| focus_dimension | ["supply"] (p. 3 ✓) |
+| study_notes | "The study was conducted with BCG consultants and involved two tasks: one inside the frontier (T1) and one outside the frontier (T2)." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Conceptualize and develop new products" |
+| task_name | "Inside the frontier — Conceptualize and develop new products including beverage concepts and a comprehensive footwear idea." |
 | task_label | "ideation" (p. 7 ✓) |
-| soc_major_group | "13" (p. 5 ✓) |
+| soc_major_group | "13" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
 | task_notes | null |
@@ -863,7 +864,7 @@ Scatter plots illustrating the percentage change treatment effect magnitudes for
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | 130 (p. 6 ✓) |
@@ -884,7 +885,7 @@ Scatter plots illustrating the percentage change treatment effect magnitudes for
 | control_type | null (p. 6 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | 129 (p. 6 ✓) |
@@ -905,7 +906,7 @@ Scatter plots illustrating the percentage change treatment effect magnitudes for
 | control_type | null (p. 6 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | 126 (p. 6 ✓) |
@@ -921,9 +922,9 @@ Scatter plots illustrating the percentage change treatment effect magnitudes for
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Business problem-solving analyzing distribution channels and brand performance" |
+| task_name | "Outside the frontier — Business problem-solving tasks using quantitative data and interviews to analyze distribution channels and brand performance." |
 | task_label | "problem_solving_reasoning" (p. 5 ✓) |
-| soc_major_group | "13" (p. 5 ✓) |
+| soc_major_group | "13" (p. 4 ✓) |
 | task_structure | "closed" (p. 12 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
 | task_notes | null |
@@ -938,7 +939,7 @@ Scatter plots illustrating the percentage change treatment effect magnitudes for
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | 129 (p. 6 ✓) |
@@ -959,7 +960,7 @@ Scatter plots illustrating the percentage change treatment effect magnitudes for
 | control_type | null (p. 6 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | 119 (p. 6 ✓) |
@@ -980,7 +981,7 @@ Scatter plots illustrating the percentage change treatment effect magnitudes for
 | control_type | null (p. 6 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | 125 (p. 6 ✓) |
@@ -993,7 +994,7 @@ Scatter plots illustrating the percentage change treatment effect magnitudes for
 
 ## The assembled record and its checks
 
-2 task(s), 6 arm(s), 112 result row(s) (22 reference-arm rows, 55 marked main). Quotes found: 295/303.
+2 task(s), 6 arm(s), 112 result row(s) (22 reference-arm rows, 55 marked main). Quotes found: 304/304.
 
 ### Result rows
 
@@ -1112,16 +1113,8 @@ Scatter plots illustrating the percentage change treatment effect magnitudes for
 | T2 | T4 |  | Subjective Coherence Quality | correct answers | experimental task | reference | ✓ |  |  |  |  |  |  | Table 9, col (4) Subjective Coherence Quality, row GPT  GPT + overview |
 | T2 | T5 | T4 | Subjective Coherence Quality | correct answers | experimental task | main | ✓ |  |  |  |  |  | 0.007 | Table 9, col (4) Subjective Coherence Quality, row GPT  GPT + overview |
 
-### Checks: 23 failing, 244 warnings
+### Checks: 15 failing, 244 warnings
 
-- **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 7): "MBA-level business strategy and marketing knowledge to segment markets and draft press releases."
-- **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 7): "Generate ideas for a new product and devise a comprehensive plan for its market debut. Path is open with no single corre"
-- **fail** `tasks[0].interdependence` quote_not_found: quote not found in the PDF text (p. 7): "18 subtasks spanning creativity, analytical thinking, writing proficiency, and persuasiveness. Sequential steps in produ"
-- **fail** `tasks[0].resources_context` quote_not_found: quote not found in the PDF text (p. 7): "Background knowledge of business concepts, no specific data files provided for the shoe design task beyond the instructi"
-- **fail** `tasks[1].knowledge_education` quote_not_found: quote not found in the PDF text (p. 12): "Business analysis, ability to synthesize quantitative data and qualitative interview notes."
-- **fail** `tasks[1].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 12): "Pinpoint which brand held the most potential for growth based on data and interviews. There is a single correct answer."
-- **fail** `tasks[1].interdependence` quote_not_found: quote not found in the PDF text (p. 11): "Analyzing data and interviews simultaneously. Missing the subtle cue in the interview leads to the wrong conclusion."
-- **fail** `tasks[1].resources_context` quote_not_found: quote not found in the PDF text (p. 11): "Provided with a spreadsheet of quantitative data and a file of interview notes."
 - **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 4.375 does not appear in its quote
 - **fail** `tasks[0].results[13].stats:mean` number_not_in_quote: mean = 7.098 does not appear in its quote
 - **fail** `tasks[0].results[18].stats:mean` number_not_in_quote: mean = 0.824 does not appear in its quote

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Optimizing Vocational English Writing Teaching with Computer-Assisted Feedback: A Big Data Platform Approach (b735897a5d58)
 
-Four passes run 2026-11-04 01:02 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 60,977 input and 60,419 output tokens, about $0.85. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:37 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 61,289 input and 60,303 output tokens, about $0.85. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -196,12 +196,12 @@ Chart showing adoption rate differences among teaching strategies.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
+| scale | "micro" (p. 6 ✓) |
 | research_design | "field_rct" (p. 4 ✓) |
 | identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
 | unit_of_analysis | "individual" (p. 4 ✓) |
-| data_source | ["experimental_data", "job_postings"] (p. 4 ✓) |
+| data_source | ["experimental_data"] (p. 4 ✓) |
 | period_start_year | 2023 (p. 4 ✓) |
 | period_start_month | 9 |
 | period_end_year | 2024 (p. 4 ✓) |
@@ -209,9 +209,10 @@ Chart showing adoption rate differences among teaching strategies.
 | sample_size | 244 (p. 4 ✓) |
 | preregistered | "not_stated" (p. 4 ✓) |
 | incentivized | "not_stated" (p. 4 ✓) |
-| focus_topic | ["productivity", "other"] [proposed: learning outcomes] (p. 6 ✓) |
+| focus_topic | "productivity" (p. 6 ✓) |
+| focus_topic_secondary | [] (p. 6 ✓) |
 | focus_dimension | ["supply"] (p. 6 ✓) |
-| study_notes | "The study consists of two main parts: a 16-week RCT evaluating a platform for vocational English writing among university students, and an algorithmic benchmark test against Grammarly." |
+| study_notes | null |
 
 ### Task T1
 
@@ -220,10 +221,10 @@ Chart showing adoption rate differences among teaching strategies.
 | task_id | "T1" |
 | task_name | "Vocational English writing course" |
 | task_label | "writing" (p. 4 ✓) |
-| soc_major_group | "13" (p. 4 ✓) |
-| task_structure | "open_ended" (p. 3 ✓) |
+| soc_major_group | "not_applicable" (p. 4 ✓) |
+| task_structure | "open_ended" (p. 4 ✓) |
 | task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | "T1 evaluates both the students' writing competency improvements and the teachers' grading efficiency." |
+| task_notes | null |
 
 **Arm C**
 
@@ -233,11 +234,11 @@ Chart showing adoption rate differences among teaching strategies.
 | arm_label | "Control Group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "Control Group" (p. 4 ✓) |
+| sample_population | "third-year Business English majors" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
 | sample_expertise | "intermediate" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["China"] (p. 2 ✓) |
+| countries | ["China"] (p. 1 ✓) |
 | n_arm | 118 (p. 4 ✓) |
 | arm_description | "traditional manual correction mode without technical support" (p. 4 ✓) |
 | arm_notes | null |
@@ -254,16 +255,16 @@ Chart showing adoption rate differences among teaching strategies.
 | arm_label | "Experimental Group" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "Experimental Group" (p. 4 ✓) |
+| sample_population | "third-year Business English majors" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
 | sample_expertise | "intermediate" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["China"] (p. 2 ✓) |
+| countries | ["China"] (p. 1 ✓) |
 | n_arm | 126 (p. 4 ✓) |
 | arm_description | "VocWriteBench platform with intelligent feedback and strategy recommendation" (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | "VocWriteBench platform" (p. 4 ✓) |
-| ai_role | "ai_review" (p. 2 ✓) |
+| ai_role | "ai_review" (p. 4 ✓) |
 | is_agentic | false (p. 4 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
@@ -275,11 +276,11 @@ Chart showing adoption rate differences among teaching strategies.
 | arm_label | "Pre-intervention baseline" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 4 ✓) |
-| sample_population | "Experimental Group (pre-test)" (p. 4 ✓) |
+| sample_population | "third-year Business English majors" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
 | sample_expertise | "intermediate" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["China"] (p. 2 ✓) |
+| countries | ["China"] (p. 1 ✓) |
 | n_arm | 126 (p. 4 ✓) |
 | arm_description | "Students' baseline state before the 16-week intervention" (p. 4 ✓) |
 | arm_notes | null |
@@ -298,7 +299,7 @@ Chart showing adoption rate differences among teaching strategies.
 | soc_major_group | "not_applicable" (p. 5 ✓) |
 | task_structure | "closed" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Algorithmic evaluation comparing ProWritingBERT against Grammarly on a test set." |
+| task_notes | "AI benchmark task on a test corpus; no human subjects." |
 
 **Arm T3**
 
@@ -308,16 +309,16 @@ Chart showing adoption rate differences among teaching strategies.
 | arm_label | "Grammarly" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 5 ✓) |
-| sample_population | "test set of 2,000 professional writing errors" (p. 5 ✓) |
-| sample_population_type | "other" [proposed: dataset] (p. 5 ✓) |
+| sample_population | "test set of professional writing errors" (p. 5 ✓) |
+| sample_population_type | "other" [proposed: corpus] (p. 5 ✓) |
 | sample_expertise | "not_applicable" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["online, unspecified"] (p. 5 ✓) |
+| countries | ["unspecified"] (p. 5 ✓) |
 | n_arm | 2000 (p. 5 ✓) |
 | arm_description | "Grammarly's general error correction model" (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "Grammarly" (p. 5 ✓) |
-| ai_role | "ai_only" (p. 5 ✓) |
+| ai_role | "ai_review" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
@@ -329,22 +330,22 @@ Chart showing adoption rate differences among teaching strategies.
 | arm_label | "ProWritingBERT" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "test set of 2,000 professional writing errors" (p. 5 ✓) |
-| sample_population_type | "other" [proposed: dataset] (p. 5 ✓) |
+| sample_population | "test set of professional writing errors" (p. 5 ✓) |
+| sample_population_type | "other" [proposed: corpus] (p. 5 ✓) |
 | sample_expertise | "not_applicable" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["online, unspecified"] (p. 5 ✓) |
+| countries | ["unspecified"] (p. 5 ✓) |
 | n_arm | 2000 (p. 5 ✓) |
 | arm_description | "domain-tuned BERT model (ProWritingBERT)" (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "ProWritingBERT" (p. 5 ✓) |
-| ai_role | "ai_only" (p. 5 ✓) |
+| ai_role | "ai_review" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 5 arm(s), 12 result row(s) (6 reference-arm rows, 12 marked main). Quotes found: 107/107.
+2 task(s), 5 arm(s), 12 result row(s) (6 reference-arm rows, 12 marked main). Quotes found: 108/108.
 
 ### Result rows
 
@@ -379,21 +380,24 @@ Chart showing adoption rate differences among teaching strategies.
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O1
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O5
 
 ## Stability across runs (primary vs r2)
 
 - tasks: 2 of 2 aligned (2 in r2); arms 5 of 5; outcomes 5 of 6
 - estimands: 5 in both runs, 1 only here, 5 only in r2
 - estimates: 2 stable, 4 with a differing field, 0 without a counterpart in r2, 0 extra in r2 (1 matched by their cell under another estimand)
-- design cells equal: study 12/13, tasks 8/8, arms 39/40
+- design cells equal: study 13/14, tasks 8/8, arms 38/40
+- design cells over 0 runs and the primary: 58 agree, 4 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.focus_topic`: the runs give ('other', 'productivity') and ('productivity',)
-- `tasks[0].arms[1].ai_model`: the runs give 'VocWriteBench platform' and 'VocWriteBench'
 - `tasks[0].results[1]`: estimate est_E1_1: run r2 gives n_obs=244
 - `tasks[0].results[3]`: estimate est_E2_1: run r2 gives n_obs=244
 - `tasks[0].results[5]`: estimate est_E3_1: run r2 gives effect_value=68.0
 - `tasks[0].results[9]`: estimate est_E5_1: run r2 gives n_obs=244, effect_value=53.0
+- `study.research_design`: 'field_rct' by 2 of 3 readings; also lab_rct (1)
+- `tasks[0].soc_major_group`: 'not_applicable' by 2 of 3 readings; also 13 (1)
+- `tasks[1].arms[0].ai_role`: 'ai_only' by 2 of 3 readings; also ai_review (1)
+- `tasks[1].arms[1].ai_role`: 'ai_only' by 2 of 3 readings; also ai_review (1)

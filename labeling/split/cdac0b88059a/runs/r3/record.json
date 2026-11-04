@@ -1,0 +1,4827 @@
+{
+ "record_id": "cdac0b88059a",
+ "title": "Generative AI at Work",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "6c23d30a34",
+ "run": "r3",
+ "schema_hash": "b5d92dfcbc",
+ "extracted_at": "2026-11-04 06:27",
+ "abstract_withheld": true,
+ "n_tasks": 1,
+ "n_arms": 2,
+ "n_results": 46,
+ "quotes_total": 122,
+ "quotes_failed": 1,
+ "issues_fail": 16,
+ "issues_warn": 56,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 9,
+  "referenced": 8,
+  "ratio": 0.8888888888888888
+ },
+ "usage": {
+  "input_tokens": 52441,
+  "output_tokens": 3225,
+  "thinking_tokens": 5361
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "We find that access to AI assistance increases the productivity of agents by 14%",
+    "page": 3,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "natural_experiment",
+    "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "difference_in_differences",
+    "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression",
+    "page": 13,
+    "proposed": null,
+    "_check": "elsewhere"
+   },
+   "experimental_design": {
+    "value": "within_person",
+    "quote": "we also include controls for time-invariant agent-level fixed effectsαi",
+    "page": 15,
+    "model_quote": "we include controls for time-invariant agent-level fixed effects",
+    "_check": "snapped"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "we construct several key variables, all aggregated to the agent-month level, which is our primary level of analysis.",
+    "page": 12,
+    "proposed": null,
+    "_check": "elsewhere"
+   },
+   "data_source": {
+    "value": [
+     "private_admin_data"
+    ],
+    "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": 2020,
+    "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "period_start_month": 11,
+   "period_end_year": {
+    "value": 2021,
+    "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "period_end_month": 2,
+   "sample_size": {
+    "value": 5179,
+    "quote": "using data from 5,179 customer support agents.",
+    "page": 2,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "using data from 5,179 customer support agents.",
+    "page": 2,
+    "_check": "page"
+   },
+   "incentivized": {
+    "value": "yes",
+    "quote": "Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
+    "page": 10,
+    "_check": "elsewhere"
+   },
+   "focus_topic": {
+    "value": "productivity",
+    "quote": "We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [
+     "inequality",
+     "substitute_complement"
+    ],
+    "quote": "we find that these gains accrue disproportionately to less-experienced and lower-skill workers.",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "we find that these gains accrue disproportionately to less-experienced and lower-skill workers.",
+    "page": 3,
+    "_check": "page"
+   },
+   "study_notes": "The paper relies on a staggered rollout of the AI tool across 5,179 customer service agents to estimate causal effects in a difference-in-differences design.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Research design and identification strategy clearly detailed by the authors in section 3.3."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Customer support chats",
+    "task_label": {
+     "value": "customer_interaction",
+     "quote": "answering technical support questions from US-based small business owners.",
+     "page": 9,
+     "proposed": null,
+     "_check": "elsewhere"
+    },
+    "soc_major_group": {
+     "value": "43",
+     "quote": "answering technical support questions from US-based small business owners.",
+     "page": 9,
+     "_check": "elsewhere"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
+     "page": 12,
+     "model_quote": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
+     "_check": "snapped"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States",
+     "page": 9,
+     "_check": "elsewhere"
+    },
+    "knowledge_education": {
+     "value": "Agents had to have detailed product knowledge and customer service skills.",
+     "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
+     "page": 12,
+     "model_quote": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
+     "_check": "snapped"
+    },
+    "goal_path_specification": {
+     "value": "Agents must identify the underlying technical issue based on the customer's problem description, requiring diagnosis.",
+     "quote": "an AI/agent must identify which types of underlying problems are most likely to lead a customer to be unable to log in and think about which solutions typically resolve these problems",
+     "page": 9,
+     "_check": "elsewhere"
+    },
+    "interdependence": {
+     "value": "Agents work individually on their own customer service chats.",
+     "quote": "Agents work individually, and the quality of their output does not directly affect others.",
+     "page": 10,
+     "_check": "elsewhere"
+    },
+    "resources_context": {
+     "value": "Agents utilize internal documentation regarding the firm's software.",
+     "quote": "links to the data firm’s internal documentation for relevant technical issues.",
+     "page": 10,
+     "_check": "elsewhere"
+    },
+    "task_notes": "Agents manage customer support requests; they can handle multiple chats simultaneously.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task and setting features are consistently and explicitly documented."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Role and actions required are well described in Section 2."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "Resolutions per hour",
+      "how_measured": "calculated by dividing successfully resolved chats by hours worked",
+      "outcome_unit": "chats per hour",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "throughput",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "Average handle time",
+      "how_measured": "timer in chat software tracking the average duration of customer chats",
+      "outcome_unit": "minutes",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O3",
+      "outcome_name": "Chats per hour",
+      "how_measured": "calculated from chat logs incorporating multitasking",
+      "outcome_unit": "chats per hour",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "throughput",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O4",
+      "outcome_name": "Resolution rate",
+      "how_measured": "firm tracking of whether the chat was successfully resolved",
+      "outcome_unit": "share of chats",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O5",
+      "outcome_name": "Customer satisfaction (NPS)",
+      "how_measured": "post-call customer surveys",
+      "outcome_unit": "score",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "recipient"
+     },
+     {
+      "outcome_id": "O6",
+      "outcome_name": "Customer sentiment",
+      "how_measured": "sentiment analysis using SiEBERT LLM on customer text",
+      "outcome_unit": "index score (-1 to 1)",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "recipient"
+     },
+     {
+      "outcome_id": "O7",
+      "outcome_name": "Agent sentiment",
+      "how_measured": "sentiment analysis using SiEBERT LLM on agent text",
+      "outcome_unit": "index score (-1 to 1)",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O8",
+      "outcome_name": "Chat escalation",
+      "how_measured": "text analysis of chats for requests to speak to a manager",
+      "outcome_unit": "share of chats",
+      "outcome_direction": "down",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O9",
+      "outcome_name": "Worker attrition",
+      "how_measured": "firm employment records",
+      "outcome_unit": "likelihood",
+      "outcome_direction": "down",
+      "outcome_type": "labour_market",
+      "outcome_finding": "employment_hiring",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O10",
+      "outcome_name": "AI adherence",
+      "how_measured": "share of AI recommendations followed, identified by clicking to copy or typing similar text",
+      "outcome_unit": "share of recommendations",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O11",
+      "outcome_name": "Within-worker textual change",
+      "how_measured": "cosine similarity of conversational text embeddings using all-MiniLM-L6-v2",
+      "outcome_unit": "cosine similarity",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O12",
+      "outcome_name": "Text similarity between high- and low-skill workers",
+      "how_measured": "cosine similarity of conversational text embeddings using all-MiniLM-L6-v2",
+      "outcome_unit": "cosine similarity",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "performance_dispersion",
+      "outcome_measure_kind": "dispersion",
+      "outcome_measured_on": "output"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Without AI assistance",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "customer support agents",
+       "quote": "The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+       "page": 11,
+       "_check": "elsewhere"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+       "page": 11,
+       "proposed": null,
+       "_check": "elsewhere"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+       "page": 11,
+       "_check": "elsewhere"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "working for a Fortune 500 software firm that provides business process software.",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "Philippines",
+        "United States"
+       ],
+       "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States",
+       "page": 9,
+       "_check": "elsewhere"
+      },
+      "n_arm": {
+       "value": 3523,
+       "quote": "3,523",
+       "page": 53,
+       "_check": "table_cells"
+      },
+      "arm_description": {
+       "value": "Agents perform their job without access to the generative AI tool.",
+       "quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+       "page": 13,
+       "_check": "page"
+      },
+      "arm_notes": "These are the 'never treated' concurrent agents in the staggered rollout design.",
+      "ai_model": {
+       "value": null,
+       "quote": "agents who are never given access to the AI tool during our sample period",
+       "page": 11,
+       "_check": "elsewhere"
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "agents who are never given access to the AI tool during our sample period",
+       "page": 11,
+       "proposed": null,
+       "_check": "elsewhere"
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "agents who are never given access to the AI tool during our sample period",
+       "page": 11,
+       "_check": "elsewhere"
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "agents who are never given access to the AI tool during our sample period",
+       "page": 11,
+       "_check": "elsewhere"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Information clearly specified in the text and Table 1."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "With AI assistance",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "customer support agents",
+       "quote": "The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+       "page": 11,
+       "_check": "elsewhere"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+       "page": 11,
+       "proposed": null,
+       "_check": "elsewhere"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+       "page": 11,
+       "_check": "elsewhere"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "working for a Fortune 500 software firm that provides business process software.",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "Philippines",
+        "United States"
+       ],
+       "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States",
+       "page": 9,
+       "_check": "elsewhere"
+      },
+      "n_arm": {
+       "value": 1636,
+       "quote": "1,636",
+       "page": 53,
+       "_check": "table_cells"
+      },
+      "arm_description": {
+       "value": "Agents have access to a generative AI system that provides real-time suggestions for how to respond and links to internal technical documentation.",
+       "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+       "page": 13,
+       "_check": "page"
+      },
+      "arm_notes": "Sample consists of agents post-adoption.",
+      "ai_model": {
+       "value": "Generative Pre-trained Transformer (GPT)",
+       "quote": "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "human_review",
+       "quote": "The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
+       "page": 11,
+       "proposed": null,
+       "_check": "elsewhere"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
+       "page": 11,
+       "_check": "elsewhere"
+      },
+      "ai_measure": {
+       "value": "adoption",
+       "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
+       "page": 4,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Treatment arm's sample and tool setup are explicit."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 2, col (1) Res./Hr, row Post AI X Ever Treated",
+      "outcome": "O1",
+      "estimate": "E1_T2_C1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 2.121,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "reference arm",
+      "stats_quote": "0.468*** | In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.",
+      "stats_page": 16,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E1_T2_C1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "0.468***",
+        54
+       ],
+       [
+        "In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 2, col (1) Res./Hr, row Post AI X Ever Treated",
+      "outcome": "O1",
+      "estimate": "E1_T2_C1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 13225,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.468***",
+      "effect_value": 0.468,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "resolutions per hour",
+      "se": 0.0542,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "result_notes": "robustness: Year Month FE, Location FE",
+      "stats_quote": "0.468*** | In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.",
+      "stats_page": 16,
+      "effect_quote": "0.468*** | In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.",
+      "effect_page": 16,
+      "estimate_id": "E1_T2_C1",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "0.468***",
+        54
+       ],
+       [
+        "In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 2, col (2) Res./Hr, row Post AI X Ever Treated",
+      "outcome": "O1",
+      "estimate": "E1_T2_C2",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 12328,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.371***",
+      "effect_value": 0.371,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "resolutions per hour",
+      "se": 0.052,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "result_notes": "robustness: Year Month FE, Location FE, Agent FE",
+      "stats_quote": "0.371***",
+      "stats_page": 54,
+      "effect_quote": "0.371***",
+      "effect_page": 54,
+      "estimate_id": "E1_T2_C2",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "0.371***",
+        54
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 2, col (3) Res./Hr, row Post AI X Ever Treated",
+      "outcome": "O1",
+      "estimate": "E1_T2_C3",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 12328,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.301***",
+      "effect_value": 0.301,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "resolutions per hour",
+      "se": 0.0498,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "result_notes": "supporting: Year Month FE, Location FE, Agent FE, Agent Tenure FE",
+      "stats_quote": "0.301*** | As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%.",
+      "stats_page": 16,
+      "effect_quote": "0.301*** | As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%.",
+      "effect_page": 16,
+      "estimate_id": "E1_T2_C3",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "0.301***",
+        54
+       ],
+       [
+        "As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%.",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 2, col (4) Log(Res./Hr), row Post AI X Ever Treated",
+      "outcome": "O1",
+      "estimate": "E1_T2_C4",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 12776,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.221***",
+      "effect_value": 0.221,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.0211,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "result_notes": "robustness: Log, Year Month FE, Location FE",
+      "stats_quote": "0.221***",
+      "stats_page": 54,
+      "effect_quote": "0.221***",
+      "effect_page": 54,
+      "estimate_id": "E1_T2_C4",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "0.221***",
+        54
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 2, col (5) Log(Res./Hr), row Post AI X Ever Treated",
+      "outcome": "O1",
+      "estimate": "E1_T2_C5",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 11904,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.180***",
+      "effect_value": 0.18,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.0188,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "result_notes": "robustness: Log, Year Month FE, Location FE, Agent FE",
+      "stats_quote": "0.180***",
+      "stats_page": 54,
+      "effect_quote": "0.180***",
+      "effect_page": 54,
+      "estimate_id": "E1_T2_C5",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "0.180***",
+        54
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 2, col (6) Log(Res./Hr), row Post AI X Ever Treated",
+      "outcome": "O1",
+      "estimate": "E1_T2_C6",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 11904,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.138***",
+      "effect_value": 0.138,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.0199,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": true,
+      "result_notes": "main: Log, Year Month FE, Location FE, Agent FE, Agent Tenure FE — The preferred specification cited in the abstract as the main productivity effect (14%).",
+      "stats_quote": "0.138*** | We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
+      "stats_page": 3,
+      "effect_quote": "0.138*** | We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
+      "effect_page": 54,
+      "estimate_id": "E1_T2_C6",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.138***",
+        54
+       ],
+       [
+        "We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent",
+      "estimated": false,
+      "source": "Table A.1, col Point Estimate, row TWFE-OLS",
+      "outcome": "O1",
+      "estimate": "E1_TA1_R1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A.1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.137",
+      "effect_value": 0.137,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.014,
+      "ci_low": 0.108,
+      "ci_high": 0.165,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "robustness: TWFE-OLS",
+      "stats_quote": "0.137",
+      "stats_page": 67,
+      "effect_quote": "0.137",
+      "effect_page": 67,
+      "estimate_id": "E1_TA1_R1",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "0.137",
+        67
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent",
+      "estimated": false,
+      "source": "Table A.1, col Point Estimate, row Borusyak-Jaravel-Spiess",
+      "outcome": "O1",
+      "estimate": "E1_TA1_R2",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A.1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.257",
+      "effect_value": 0.257,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.028,
+      "ci_low": 0.203,
+      "ci_high": 0.311,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "robustness: Borusyak-Jaravel-Spiess",
+      "stats_quote": "0.257",
+      "stats_page": 67,
+      "effect_quote": "0.257",
+      "effect_page": 67,
+      "estimate_id": "E1_TA1_R2",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "0.257",
+        67
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent",
+      "estimated": false,
+      "source": "Table A.1, col Point Estimate, row Callaway-Sant’Anna",
+      "outcome": "O1",
+      "estimate": "E1_TA1_R3",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A.1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.239",
+      "effect_value": 0.239,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.025,
+      "ci_low": 0.189,
+      "ci_high": 0.289,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "robustness: Callaway-Sant’Anna",
+      "stats_quote": "0.239",
+      "stats_page": 67,
+      "effect_quote": "0.239",
+      "effect_page": 67,
+      "estimate_id": "E1_TA1_R3",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "0.239",
+        67
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent",
+      "estimated": false,
+      "source": "Table A.1, col Point Estimate, row DeChaisemartin-D’Haultfoeuille",
+      "outcome": "O1",
+      "estimate": "E1_TA1_R4",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A.1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.116",
+      "effect_value": 0.116,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.021,
+      "ci_low": 0.075,
+      "ci_high": 0.156,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "robustness: DeChaisemartin-D’Haultfoeuille",
+      "stats_quote": "0.116",
+      "stats_page": 67,
+      "effect_quote": "0.116",
+      "effect_page": 67,
+      "estimate_id": "E1_TA1_R4",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "0.116",
+        67
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent",
+      "estimated": false,
+      "source": "Table A.1, col Point Estimate, row Sun-Abraham",
+      "outcome": "O1",
+      "estimate": "E1_TA1_R5",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A.1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.237",
+      "effect_value": 0.237,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.037,
+      "ci_low": 0.165,
+      "ci_high": 0.308,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "robustness: Sun-Abraham",
+      "stats_quote": "0.237",
+      "stats_page": 67,
+      "effect_quote": "0.237",
+      "effect_page": 67,
+      "estimate_id": "E1_TA1_R5",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "0.237",
+        67
+       ]
+      ]
+     },
+     {
+      "measure": "Average handle time",
+      "measure_unit": "minutes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 3, col (1) AHT, row Post AI X Ever Treated",
+      "outcome": "O2",
+      "estimate": "E2_T3_C1",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 40.65,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "-3.750*** | Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).",
+      "stats_page": 16,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E2_T3_C1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "-3.750***",
+        55
+       ],
+       [
+        "Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Average handle time",
+      "measure_unit": "minutes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 3, col (1) AHT, row Post AI X Ever Treated",
+      "outcome": "O2",
+      "estimate": "E2_T3_C1",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 21885,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-3.750***",
+      "effect_value": -3.75,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "minutes",
+      "se": 0.476,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": true,
+      "result_notes": "main: Year Month FE, Location FE, Agent FE, Agent Tenure FE — This is the primary specification for average handle time cited directly in the text.",
+      "stats_quote": "-3.750*** | Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).",
+      "stats_page": 16,
+      "effect_quote": "-3.750*** | Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).",
+      "effect_page": 16,
+      "estimate_id": "E2_T3_C1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "-3.750***",
+        55
+       ],
+       [
+        "Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Average handle time",
+      "measure_unit": "minutes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 3, col (5) Log(AHT), row Post AI X Ever Treated",
+      "outcome": "O2",
+      "estimate": "E2_T3_C5",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 21885,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.0851***",
+      "effect_value": -0.0851,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.011,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "result_notes": "supporting: Log, Year Month FE, Location FE, Agent FE, Agent Tenure FE",
+      "stats_quote": "-0.0851***",
+      "stats_page": 55,
+      "effect_quote": "-0.0851***",
+      "effect_page": 55,
+      "estimate_id": "E2_T3_C5",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "-0.0851***",
+        55
+       ]
+      ]
+     },
+     {
+      "measure": "Chats per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 3, col (2) Calls/Hr, row Post AI X Ever Treated",
+      "outcome": "O3",
+      "estimate": "E3_T3_C2",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 2.557,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "0.366*** | Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
+      "stats_page": 16,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E3_T3_C2",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "0.366***",
+        55
+       ],
+       [
+        "Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Chats per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 3, col (2) Calls/Hr, row Post AI X Ever Treated",
+      "outcome": "O3",
+      "estimate": "E3_T3_C2",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 21885,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.366***",
+      "effect_value": 0.366,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "chats per hour",
+      "se": 0.0363,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": true,
+      "result_notes": "main: Year Month FE, Location FE, Agent FE, Agent Tenure FE — Cited in text for chats per hour.",
+      "stats_quote": "0.366*** | Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
+      "stats_page": 16,
+      "effect_quote": "0.366*** | Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
+      "effect_page": 16,
+      "estimate_id": "E3_T3_C2",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.366***",
+        55
+       ],
+       [
+        "Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Chats per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 3, col (6) Log(Calls/Hr), row Post AI X Ever Treated",
+      "outcome": "O3",
+      "estimate": "E3_T3_C6",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 21885,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.149***",
+      "effect_value": 0.149,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.0142,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "result_notes": "supporting: Log, Year Month FE, Location FE, Agent FE, Agent Tenure FE",
+      "stats_quote": "0.149***",
+      "stats_page": 55,
+      "effect_quote": "0.149***",
+      "effect_page": 55,
+      "estimate_id": "E3_T3_C6",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "0.149***",
+        55
+       ]
+      ]
+     },
+     {
+      "measure": "Resolution rate",
+      "measure_unit": "share of chats",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 3, col (3) Res. Rate, row Post AI X Ever Treated",
+      "outcome": "O4",
+      "estimate": "E4_T3_C3",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.821,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "0.0128* | Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.",
+      "stats_page": 16,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E4_T3_C3",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "0.0128*",
+        55
+       ],
+       [
+        "Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Resolution rate",
+      "measure_unit": "share of chats",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 3, col (3) Res. Rate, row Post AI X Ever Treated",
+      "outcome": "O4",
+      "estimate": "E4_T3_C3",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 12328,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.0128*",
+      "effect_value": 0.0128,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "share of chats",
+      "se": 0.00717,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "result_notes": "main: Year Month FE, Location FE, Agent FE, Agent Tenure FE — Cited in text for resolution rates.",
+      "stats_quote": "0.0128* | Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.",
+      "stats_page": 16,
+      "effect_quote": "0.0128* | Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.",
+      "effect_page": 16,
+      "estimate_id": "E4_T3_C3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.0128*",
+        55
+       ],
+       [
+        "Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Resolution rate",
+      "measure_unit": "share of chats",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 3, col (7) Log(Res. Rate), row Post AI X Ever Treated",
+      "outcome": "O4",
+      "estimate": "E4_T3_C7",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 11904,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.00973*",
+      "effect_value": 0.00973,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.00529,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": false,
+      "result_notes": "supporting: Log, Year Month FE, Location FE, Agent FE, Agent Tenure FE",
+      "stats_quote": "0.00973*",
+      "stats_page": 55,
+      "effect_quote": "0.00973*",
+      "effect_page": 55,
+      "estimate_id": "E4_T3_C7",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "0.00973*",
+        55
+       ]
+      ]
+     },
+     {
+      "measure": "Customer satisfaction (NPS)",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 3, col (4) NPS, row Post AI X Ever Treated",
+      "outcome": "O5",
+      "estimate": "E5_T3_C4",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 79.58,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "-0.128",
+      "stats_page": 55,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E5_T3_C4",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "-0.128",
+        55
+       ]
+      ]
+     },
+     {
+      "measure": "Customer satisfaction (NPS)",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 3, col (4) NPS, row Post AI X Ever Treated",
+      "outcome": "O5",
+      "estimate": "E5_T3_C4",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 12578,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.128",
+      "effect_value": -0.128,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "score",
+      "se": 0.66,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Year Month FE, Location FE, Agent FE, Agent Tenure FE — Primary estimate provided for the net promoter score.",
+      "stats_quote": "-0.128",
+      "stats_page": 55,
+      "effect_quote": "-0.128",
+      "effect_page": 55,
+      "estimate_id": "E5_T3_C4",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "-0.128",
+        55
+       ]
+      ]
+     },
+     {
+      "measure": "Customer satisfaction (NPS)",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 3, col (8) Log(NPS), row Post AI X Ever Treated",
+      "outcome": "O5",
+      "estimate": "E5_T3_C8",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 12188,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.000406",
+      "effect_value": -0.000406,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.00915,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "result_notes": "supporting: Log, Year Month FE, Location FE, Agent FE, Agent Tenure FE",
+      "stats_quote": "-0.000406",
+      "stats_page": 55,
+      "effect_quote": "-0.000406",
+      "effect_page": 55,
+      "estimate_id": "E5_T3_C8",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "-0.000406",
+        55
+       ]
+      ]
+     },
+     {
+      "measure": "Customer sentiment",
+      "measure_unit": "index score (-1 to 1)",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 4, col (1) Mean(Customer Sentiment), row Post AI X Ever Treated",
+      "outcome": "O6",
+      "estimate": "E6_T4_C1",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.141,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "0.177*** | This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.",
+      "stats_page": 27,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E6_T4_C1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "0.177***",
+        56
+       ],
+       [
+        "This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.",
+        25
+       ]
+      ]
+     },
+     {
+      "measure": "Customer sentiment",
+      "measure_unit": "index score (-1 to 1)",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 4, col (1) Mean(Customer Sentiment), row Post AI X Ever Treated",
+      "outcome": "O6",
+      "estimate": "E6_T4_C1",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 21218,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.177***",
+      "effect_value": 0.177,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "index score",
+      "se": 0.0133,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": true,
+      "result_notes": "main: Year Month FE, Location FE, Agent FE, Agent Tenure FE — Primary estimate provided for customer sentiment in main text table.",
+      "stats_quote": "0.177*** | This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.",
+      "stats_page": 27,
+      "effect_quote": "0.177*** | This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.",
+      "effect_page": 27,
+      "estimate_id": "E6_T4_C1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.177***",
+        56
+       ],
+       [
+        "This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.",
+        25
+       ]
+      ]
+     },
+     {
+      "measure": "Agent sentiment",
+      "measure_unit": "index score (-1 to 1)",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 4, col (2) Mean(Agent Sentiment), row Post AI X Ever Treated",
+      "outcome": "O7",
+      "estimate": "E7_T4_C2",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.896,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "0.0198*** | Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
+      "stats_page": 27,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E7_T4_C2",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "0.0198***",
+        56
+       ],
+       [
+        "Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
+        25
+       ]
+      ]
+     },
+     {
+      "measure": "Agent sentiment",
+      "measure_unit": "index score (-1 to 1)",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "agent location",
+      "estimated": false,
+      "source": "Table 4, col (2) Mean(Agent Sentiment), row Post AI X Ever Treated",
+      "outcome": "O7",
+      "estimate": "E7_T4_C2",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 21218,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.0198***",
+      "effect_value": 0.0198,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "index score",
+      "se": 0.00315,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": true,
+      "result_notes": "main: Year Month FE, Location FE, Agent FE, Agent Tenure FE — Primary estimate provided for agent sentiment in main text table.",
+      "stats_quote": "0.0198*** | Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
+      "stats_page": 27,
+      "effect_quote": "0.0198*** | Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
+      "effect_page": 27,
+      "estimate_id": "E7_T4_C2",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "0.0198***",
+        56
+       ],
+       [
+        "Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
+        25
+       ]
+      ]
+     },
+     {
+      "measure": "Chat escalation",
+      "measure_unit": "share of chats",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O8",
+      "estimate": "E8_Text_1",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E8_Text_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Chat escalation",
+      "measure_unit": "share of chats",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O8",
+      "estimate": "E8_Text_1",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "25%",
+      "effect_value": -25,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Event study — Only quantitative estimate provided for this estimand.",
+      "stats_quote": "Relative to a baseline rate of approximately 6 percentage points, these coefficients suggest that AI assistance generates an almost 25% decline in customer requests to speak to a manager.",
+      "stats_page": 26,
+      "effect_quote": "Relative to a baseline rate of approximately 6 percentage points, these coefficients suggest that AI assistance generates an almost 25% decline in customer requests to speak to a manager.",
+      "effect_page": 26,
+      "estimate_id": "E8_Text_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Relative to a baseline rate of approximately 6 percentage points, these coefficients suggest that AI assistance generates an almost 25% decline in customer requests to speak to a manager.",
+        26
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "pre-AI skill quintile 1 (lowest)",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E9_Text_1",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E9_Text_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "pre-AI skill quintile 1 (lowest)",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E9_Text_1",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": ".29",
+      "effect_value": 0.29,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences for lowest skill quintile — Only numerical estimate provided for the lowest skill quintile subgroup.",
+      "stats_quote": "In Panel A, we show that the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.",
+      "stats_page": 15,
+      "effect_quote": "In Panel A, we show that the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.",
+      "effect_page": 15,
+      "estimate_id": "E9_Text_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "In Panel A, we show that the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.",
+        15
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "0 months tenure",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E22_Text_1",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E22_Text_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "0 months tenure",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E22_Text_1",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": ".38",
+      "effect_value": 0.38,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences for least experienced agents — Only numerical estimate provided for the 0 months tenure subgroup.",
+      "stats_quote": "Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance).",
+      "stats_page": 16,
+      "effect_quote": "Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance).",
+      "effect_page": 16,
+      "estimate_id": "E22_Text_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance).",
+        16
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "initial adherence quintile 1 (lowest)",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E33_Text_1",
+      "estimand_id": "E33",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E33_Text_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "initial adherence quintile 1 (lowest)",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E33_Text_1",
+      "estimand_id": "E33",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "10%",
+      "effect_value": 10,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences for lowest initial adherence quintile — Only numerical estimate provided for the lowest initial adherence quintile.",
+      "stats_quote": "We find a steady and monotonic increase in returns by agent adherence: among agents in the lowest quintile, we still see a 10% gain in productivity",
+      "stats_page": 18,
+      "effect_quote": "We find a steady and monotonic increase in returns by agent adherence: among agents in the lowest quintile, we still see a 10% gain in productivity",
+      "effect_page": 18,
+      "estimate_id": "E33_Text_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "We find a steady and monotonic increase in returns by agent adherence: among agents in the lowest quintile, we still see a 10% gain in productivity",
+        18
+       ]
+      ]
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "initial adherence quintile 5 (highest)",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E34_Text_1",
+      "estimand_id": "E34",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E34_Text_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Resolutions per hour",
+      "measure_unit": "chats per hour",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "throughput",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "initial adherence quintile 5 (highest)",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E34_Text_1",
+      "estimand_id": "E34",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "25%",
+      "effect_value": 25,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences for highest initial adherence quintile — Only numerical estimate provided for the highest initial adherence quintile.",
+      "stats_quote": "but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.",
+      "stats_page": 18,
+      "effect_quote": "but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.",
+      "effect_page": 18,
+      "estimate_id": "E34_Text_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.",
+        18
+       ]
+      ]
+     },
+     {
+      "measure": "Average handle time",
+      "measure_unit": "minutes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "post-deployment non-outage periods",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E37_Text_1",
+      "estimand_id": "E37",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E37_Text_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Average handle time",
+      "measure_unit": "minutes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "post-deployment non-outage periods",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E37_Text_1",
+      "estimand_id": "E37",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "10% to 15%",
+      "effect_value": -12.5,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Chat level analysis for non-outage periods — Only numerical estimate provided for post-deployment non-outage periods.",
+      "stats_quote": "Consistent with our main results, we see an immediate decline in the duration of individual chats by approximately 10% to 15%.",
+      "stats_page": 21,
+      "effect_quote": "Consistent with our main results, we see an immediate decline in the duration of individual chats by approximately 10% to 15%.",
+      "effect_page": 21,
+      "estimate_id": "E37_Text_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Consistent with our main results, we see an immediate decline in the duration of individual chats by approximately 10% to 15%.",
+        21
+       ]
+      ]
+     },
+     {
+      "measure": "Average handle time",
+      "measure_unit": "minutes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "post-deployment outage periods",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E38_Text_1",
+      "estimand_id": "E38",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E38_Text_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Average handle time",
+      "measure_unit": "minutes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "post-deployment outage periods",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E38_Text_1",
+      "estimand_id": "E38",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "15% to 25%",
+      "effect_value": -20,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Chat level analysis for outage periods — Only numerical estimate provided for post-deployment outage periods.",
+      "stats_quote": "We first note that our estimates are noisy and their magnitude appears larger than for non-outage periods (15% to 25% declines in chat duration).",
+      "stats_page": 21,
+      "effect_quote": "We first note that our estimates are noisy and their magnitude appears larger than for non-outage periods (15% to 25% declines in chat duration).",
+      "effect_page": 21,
+      "estimate_id": "E38_Text_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "We first note that our estimates are noisy and their magnitude appears larger than for non-outage periods (15% to 25% declines in chat duration).",
+        21
+       ]
+      ]
+     },
+     {
+      "measure": "Text similarity between high- and low-skill workers",
+      "measure_unit": "cosine similarity",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "performance_dispersion",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "dispersion",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O12",
+      "estimate": "E41_Text_1",
+      "estimand_id": "E41",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.55,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.",
+      "stats_page": 23,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E41_Text_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.",
+        23
+       ]
+      ]
+     },
+     {
+      "measure": "Text similarity between high- and low-skill workers",
+      "measure_unit": "cosine similarity",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "performance_dispersion",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "dispersion",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "post-deployment",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O12",
+      "estimate": "E41_Text_1",
+      "estimand_id": "E41",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.61,
+      "sd": null,
+      "effect_reported": "0.06",
+      "effect_value": 0.06,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "cosine similarity",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Mean text similarity comparison — Only quantitative estimate provided for the text similarity gap.",
+      "stats_quote": "The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.",
+      "stats_page": 23,
+      "effect_quote": "The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.",
+      "effect_page": 23,
+      "estimate_id": "E41_Text_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.",
+        23
+       ]
+      ]
+     },
+     {
+      "measure": "Worker attrition",
+      "measure_unit": "likelihood",
+      "outcome_class": "labour_market",
+      "finding_type": {
+       "value": "employment_hiring",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "0 months tenure",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O9",
+      "estimate": "E42_Text_1",
+      "estimand_id": "E42",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 25,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.",
+      "stats_page": 26,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E42_Text_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.",
+        26
+       ]
+      ]
+     },
+     {
+      "measure": "Worker attrition",
+      "measure_unit": "likelihood",
+      "outcome_class": "labour_market",
+      "finding_type": {
+       "value": "employment_hiring",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "0 months tenure",
+      "horizon": "post-deployment",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O9",
+      "estimate": "E42_Text_1",
+      "estimand_id": "E42",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "10 percentage points",
+      "effect_value": -10,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "main: Difference-in-differences for new agents attrition — Only numerical estimate provided for the attrition rate of new agents.",
+      "stats_quote": "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.",
+      "stats_page": 26,
+      "effect_quote": "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.",
+      "effect_page": 26,
+      "estimate_id": "E42_Text_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.",
+        26
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "We find that access to AI assistance increases the productivity of agents by 14%",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression",
+   "page": 13,
+   "check": "elsewhere"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "we also include controls for time-invariant agent-level fixed effectsαi",
+   "page": 15,
+   "check": "snapped",
+   "model_quote": "we include controls for time-invariant agent-level fixed effects"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "we construct several key variables, all aggregated to the agent-month level, which is our primary level of analysis.",
+   "page": 12,
+   "check": "elsewhere"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "using data from 5,179 customer support agents.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistered",
+   "quote": "using data from 5,179 customer support agents.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "Agents are paid an hourly wage and bonuses based on their performance relative to other agents.",
+   "page": 10,
+   "check": "elsewhere"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "we find that these gains accrue disproportionately to less-experienced and lower-skill workers.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "we find that these gains accrue disproportionately to less-experienced and lower-skill workers.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "answering technical support questions from US-based small business owners.",
+   "page": 9,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "answering technical support questions from US-based small business owners.",
+   "page": 9,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
+   "page": 12,
+   "check": "snapped",
+   "model_quote": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States",
+   "page": 9,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
+   "page": 12,
+   "check": "snapped",
+   "model_quote": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "an AI/agent must identify which types of underlying problems are most likely to lead a customer to be unable to log in and think about which solutions typically resolve these problems",
+   "page": 9,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "Agents work individually, and the quality of their output does not directly affect others.",
+   "page": 10,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "links to the data firm’s internal documentation for relevant technical issues.",
+   "page": 10,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "working for a Fortune 500 software firm that provides business process software.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States",
+   "page": 9,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "3,523",
+   "page": 53,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_model",
+   "quote": "agents who are never given access to the AI tool during our sample period",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "agents who are never given access to the AI tool during our sample period",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[0].is_agentic",
+   "quote": "agents who are never given access to the AI tool during our sample period",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_measure",
+   "quote": "agents who are never given access to the AI tool during our sample period",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "The deployment was largely uniform across both the data firm’s own customer service agents and its outsourced agents.",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "working for a Fortune 500 software firm that provides business process software.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States",
+   "page": 9,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "1,636",
+   "page": 53,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents. Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "0.468*** | In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "0.468*** | In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12."
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "0.468*** | In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "0.468*** | In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12."
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "0.468*** | In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "0.468*** | In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12."
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "0.371***",
+   "page": 54,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[2].effect",
+   "quote": "0.371***",
+   "page": 54,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "0.301*** | As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%.",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "0.301*** | As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%."
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "0.301*** | As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%.",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "0.301*** | As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%."
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "0.221***",
+   "page": 54,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[4].effect",
+   "quote": "0.221***",
+   "page": 54,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "0.180***",
+   "page": 54,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "0.180***",
+   "page": 54,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "0.138*** | We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
+   "page": 3,
+   "check": "snapped",
+   "model_quote": "0.138*** | We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour."
+  },
+  {
+   "path": "tasks[0].results[6].effect",
+   "quote": "0.138*** | We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
+   "page": 54,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "0.137",
+   "page": 67,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "0.137",
+   "page": 67,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "0.257",
+   "page": 67,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[8].effect",
+   "quote": "0.257",
+   "page": 67,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "0.239",
+   "page": 67,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "0.239",
+   "page": 67,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "0.116",
+   "page": 67,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[10].effect",
+   "quote": "0.116",
+   "page": 67,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "0.237",
+   "page": 67,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "0.237",
+   "page": 67,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "-3.750*** | Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "-3.750*** | Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better)."
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "-3.750*** | Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "-3.750*** | Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better)."
+  },
+  {
+   "path": "tasks[0].results[13].effect",
+   "quote": "-3.750*** | Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "-3.750*** | Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better)."
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "-0.0851***",
+   "page": 55,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[14].effect",
+   "quote": "-0.0851***",
+   "page": 55,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "0.366*** | Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "0.366*** | Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour."
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "0.366*** | Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "0.366*** | Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour."
+  },
+  {
+   "path": "tasks[0].results[16].effect",
+   "quote": "0.366*** | Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "0.366*** | Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour."
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "0.149***",
+   "page": 55,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[17].effect",
+   "quote": "0.149***",
+   "page": 55,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[18].stats",
+   "quote": "0.0128* | Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "0.0128* | Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level."
+  },
+  {
+   "path": "tasks[0].results[19].stats",
+   "quote": "0.0128* | Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "0.0128* | Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level."
+  },
+  {
+   "path": "tasks[0].results[19].effect",
+   "quote": "0.0128* | Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.",
+   "page": 16,
+   "check": "snapped",
+   "model_quote": "0.0128* | Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level."
+  },
+  {
+   "path": "tasks[0].results[20].stats",
+   "quote": "0.00973*",
+   "page": 55,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[20].effect",
+   "quote": "0.00973*",
+   "page": 55,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "-0.128",
+   "page": 55,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "-0.128",
+   "page": 55,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[22].effect",
+   "quote": "-0.128",
+   "page": 55,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[23].stats",
+   "quote": "-0.000406",
+   "page": 55,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[23].effect",
+   "quote": "-0.000406",
+   "page": 55,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "0.177*** | This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.",
+   "page": 27,
+   "check": "snapped",
+   "model_quote": "0.177*** | This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation."
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "0.177*** | This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.",
+   "page": 27,
+   "check": "snapped",
+   "model_quote": "0.177*** | This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation."
+  },
+  {
+   "path": "tasks[0].results[25].effect",
+   "quote": "0.177*** | This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.",
+   "page": 27,
+   "check": "snapped",
+   "model_quote": "0.177*** | This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation."
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "0.0198*** | Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
+   "page": 27,
+   "check": "snapped",
+   "model_quote": "0.0198*** | Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation."
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "0.0198*** | Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
+   "page": 27,
+   "check": "snapped",
+   "model_quote": "0.0198*** | Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation."
+  },
+  {
+   "path": "tasks[0].results[27].effect",
+   "quote": "0.0198*** | Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
+   "page": 27,
+   "check": "snapped",
+   "model_quote": "0.0198*** | Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation."
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "Relative to a baseline rate of approximately 6 percentage points, these coefficients suggest that AI assistance generates an almost 25% decline in customer requests to speak to a manager.",
+   "page": 26,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[29].effect",
+   "quote": "Relative to a baseline rate of approximately 6 percentage points, these coefficients suggest that AI assistance generates an almost 25% decline in customer requests to speak to a manager.",
+   "page": 26,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].stats",
+   "quote": "In Panel A, we show that the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.",
+   "page": 15,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[31].effect",
+   "quote": "In Panel A, we show that the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.",
+   "page": 15,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[33].stats",
+   "quote": "Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance).",
+   "page": 16,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[33].effect",
+   "quote": "Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance).",
+   "page": 16,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[35].stats",
+   "quote": "We find a steady and monotonic increase in returns by agent adherence: among agents in the lowest quintile, we still see a 10% gain in productivity",
+   "page": 18,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[35].effect",
+   "quote": "We find a steady and monotonic increase in returns by agent adherence: among agents in the lowest quintile, we still see a 10% gain in productivity",
+   "page": 18,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[37].stats",
+   "quote": "but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.",
+   "page": 18,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[37].effect",
+   "quote": "but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.",
+   "page": 18,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[38].stats",
+   "quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[39].stats",
+   "quote": "Consistent with our main results, we see an immediate decline in the duration of individual chats by approximately 10% to 15%.",
+   "page": 21,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[39].effect",
+   "quote": "Consistent with our main results, we see an immediate decline in the duration of individual chats by approximately 10% to 15%.",
+   "page": 21,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[40].stats",
+   "quote": "Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[41].stats",
+   "quote": "We first note that our estimates are noisy and their magnitude appears larger than for non-outage periods (15% to 25% declines in chat duration).",
+   "page": 21,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[41].effect",
+   "quote": "We first note that our estimates are noisy and their magnitude appears larger than for non-outage periods (15% to 25% declines in chat duration).",
+   "page": 21,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[42].stats",
+   "quote": "The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.",
+   "page": 23,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[43].stats",
+   "quote": "The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.",
+   "page": 23,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[43].effect",
+   "quote": "The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.",
+   "page": 23,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[44].stats",
+   "quote": "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.",
+   "page": 26,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[45].stats",
+   "quote": "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.",
+   "page": 26,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[45].effect",
+   "quote": "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.",
+   "page": 26,
+   "check": "elsewhere"
+  }
+ ],
+ "issues": [
+  {
+   "path": "tasks[0].results[6].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 54): \"0.138*** | We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number o\""
+  },
+  {
+   "path": "tasks[0].results[1].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 13225 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[1].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.0542 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[2].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 12328 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[2].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.052 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[3].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 12328 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[3].effect:se",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "se = 0.0498 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[4].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 12776 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[4].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.0211 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[5].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 11904 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[5].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.0188 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[6].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 11904 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[6].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.0199 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[7].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.014 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[7].effect:ci_low",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "ci_low = 0.108 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[7].effect:ci_high",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "ci_high = 0.165 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[8].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.028 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[8].effect:ci_low",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "ci_low = 0.203 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[8].effect:ci_high",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "ci_high = 0.311 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[9].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.025 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[9].effect:ci_low",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "ci_low = 0.189 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[9].effect:ci_high",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "ci_high = 0.289 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[10].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.021 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[10].effect:ci_low",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "ci_low = 0.075 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[10].effect:ci_high",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "ci_high = 0.156 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.037 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:ci_low",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "ci_low = 0.165 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:ci_high",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "ci_high = 0.308 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[12].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 40.65 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[13].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 21885 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[13].effect:se",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "se = 0.476 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[14].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 21885 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[14].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.011 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[15].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 2.557 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[16].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 21885 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[16].effect:se",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "se = 0.0363 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[17].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 21885 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[17].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.0142 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[18].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 0.821 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[19].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 12328 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[19].effect:se",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "se = 0.00717 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[20].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 11904 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[20].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.00529 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[21].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 79.58 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[22].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 12578 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[22].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.66 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[23].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 12188 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[23].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.00915 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[24].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 0.141 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[25].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 21218 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[25].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.0133 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[26].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 0.896 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[27].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 21218 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[27].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.00315 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[39].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = -12.5 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[41].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = -20 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[43].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = 0.06 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[28].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[29].finding_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "finding_type is other without a proposed term"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_T2_C1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2.121 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_T2_C2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_T2_C3]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E2_T3_C1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 40.65 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E3_T3_C2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2.557 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_T3_C3]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.821 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5_T3_C4]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 79.58 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_T4_C1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.141 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_T4_C2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.896 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 2].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Ever Treated” of Table 2 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.1].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Lower Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.1].panels[0].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Upper Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E37_Text_1]",
+   "code": "effect_reported_mismatch",
+   "message": "effect_value -12.5 is not in effect_reported “10% to 15%”"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E38_Text_1]",
+   "code": "effect_reported_mismatch",
+   "message": "effect_value -20 is not in effect_reported “15% to 25%”"
+  }
+ ]
+}

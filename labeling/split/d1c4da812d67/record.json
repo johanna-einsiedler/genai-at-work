@@ -6,25 +6,25 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "6c52644521",
- "extracted_at": "2026-11-04 01:00",
+ "schema_hash": "b5d92dfcbc",
+ "extracted_at": "2026-11-04 05:36",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 8,
  "n_results": 121,
- "quotes_total": 305,
+ "quotes_total": 306,
  "quotes_failed": 0,
  "issues_fail": 3,
- "issues_warn": 166,
+ "issues_warn": 157,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
   "ratio": null
  },
  "usage": {
-  "input_tokens": 199762,
-  "output_tokens": 59730,
-  "thinking_tokens": 52367
+  "input_tokens": 200074,
+  "output_tokens": 59902,
+  "thinking_tokens": 50214
  },
  "record": {
   "study": {
@@ -43,20 +43,20 @@
    },
    "identification_strategy": {
     "value": "random_assignment",
-    "quote": "participants are randomly placed into one of four experimental conditions:",
+    "quote": "participants are randomly placed into one of four experimental conditions",
     "page": 4,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "We designed a between-subjects experiment with some within-subjects comparisons, which we conducted on Qualtrics.",
+    "quote": "We designed a between-subjects experiment",
     "page": 4,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "participants answer a total of eight questions",
+    "quote": "Participants complete a set of information-seeking tasks.",
     "page": 4,
     "proposed": null,
     "_check": "page"
@@ -98,33 +98,50 @@
    },
    "incentivized": {
     "value": "no",
-    "quote": "Participants were paid $5 USD.",
+    "quote": "Participants were paid $5 USD. The payment was determined based on the expected experiment duration",
     "page": 6,
     "_check": "page"
    },
    "focus_topic": {
-    "value": [
-     "productivity",
-     "other"
-    ],
-    "quote": "we measure the impact of these experimental conditions on factors including participants’ accuracy, the amount of time they take, their reliance on the system’s responses versus other sources of information, and their self-reported trust in the system.",
+    "value": "other",
+    "quote": "we study how people perceive and act upon an LLM’s expression of uncertainty when seeking medical information using a fictional LLM-infused search engine.",
     "page": 2,
-    "proposed": "overreliance and trust",
+    "proposed": null,
+    "_check": "page",
+    "settled_by": "r2"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "we study how people perceive and act upon an LLM’s expression of uncertainty when seeking medical information using a fictional LLM-infused search engine.",
+    "page": 2,
+    "proposed": null,
     "_check": "page"
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "we study how people perceive and act upon an LLM’s expression of uncertainty when seeking medical information",
+    "quote": "we study how people perceive and act upon an LLM’s expression of uncertainty when seeking medical information using a fictional LLM-infused search engine.",
     "page": 2,
     "_check": "page"
    },
-   "study_notes": "The study investigates the effect of LLMs expressing uncertainty (first-person vs. general perspective) on user reliance, trust, and accuracy in medical information-seeking tasks.",
+   "study_notes": "The study examines how expressing uncertainty in LLM responses affects user reliance and trust.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear descriptions of RCT design, sample size, and pre-registration."
+     "notes": "Clear descriptions of RCT design on MTurk."
+    }
+   },
+   "_runs": {
+    "found": 2,
+    "of": 3,
+    "alt": {
+     "focus_topic": [
+      [
+       "substitute_complement",
+       1
+      ]
+     ]
     }
    }
   },
@@ -134,62 +151,63 @@
     "task_name": "Information-seeking tasks",
     "task_label": {
      "value": "information_search",
-     "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain",
+     "quote": "complete a set of information-seeking tasks. Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain",
      "page": 4,
      "proposed": null,
-     "_check": "page"
+     "_check": "page",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "most lay people should not know the answer",
-     "page": 5,
+     "quote": "complete a set of information-seeking tasks. Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain",
+     "page": 4,
      "_check": "page"
     },
     "task_structure": {
      "value": "closed",
-     "quote": "Each task involves determining the correct yes-or-no answer",
+     "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain",
      "page": 4,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "We designed a between-subjects experiment with some within-subjects comparisons, which we conducted on Qualtrics.",
+     "quote": "we conducted on Qualtrics",
      "page": 4,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Participants did not require specific medical training but needed to know how to search for information online and read AI responses.",
-     "quote": "most lay people should not know the answer; (2) the question and answer should not directly show up when using popular search engines",
+     "value": "The task involves answering yes/no factual medical questions using AI or internet search. Lay people are not expected to know the answers beforehand, so domain knowledge is not required.",
+     "quote": "most lay people should not know the answer",
      "page": 5,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "The goal is clear: find the correct yes/no answer. Participants were given an AI response and could use other internet resources.",
-     "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question",
+     "value": "Participants just read the question and either rely on the AI's response or search online. The route to the answer is obvious.",
+     "quote": "determining the correct yes-or-no answer to a challenging, factual question",
      "page": 4,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Each question is independent, consisting of discrete 8 trials without feedback.",
-     "quote": "participants answer a total of eight questions",
+     "value": "The tasks are independent from each other. Answering one question does not depend on previous ones.",
+     "quote": "You will complete 8 tasks in total.",
      "page": 4,
-     "_check": "page"
+     "_check": "elsewhere"
     },
     "resources_context": {
-     "value": "Participants could use the provided AI system answers, linked sources within it, or their own internet search.",
-     "quote": "They are told they can use any resources they want as in natural settings.",
-     "page": 4,
+     "value": "Participants can use any resources they want, such as the internet, books, friends, or family, but everything they need can be found online.",
+     "quote": "you can also use other resources (e.g., internet, books, friends and family)",
+     "page": 17,
      "_check": "page"
     },
-    "task_notes": "Participants answered 8 difficult medical questions with either no AI, a standard AI, or an AI expressing uncertainty.",
+    "task_notes": null,
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Information-seeking tasks clearly defined."
+      "notes": "Task setup is well described."
      },
      "complexity": {
       "level": "high",
-      "notes": "Factual questions using remote interaction structure."
+      "notes": "Information search tasks for lay users online."
      }
     },
     "outcomes": [
@@ -351,13 +369,13 @@
       },
       "sample_population": {
        "value": "U.S.-based MTurk workers",
-       "quote": "recruit 432... U.S.-based MTurk workers",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
-       "_check": "fragments"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "proposed": null,
        "_check": "page"
@@ -370,7 +388,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "_check": "page"
       },
@@ -397,42 +415,42 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "Participants are not told about the AI system and do not see AI responses.",
+       "quote": "No-AI: Participants are not told about the AI system and do not see AI responses.",
        "page": 4,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "Participants are not told about the AI system and do not see AI responses.",
+       "quote": "No-AI: Participants are not told about the AI system and do not see AI responses.",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "Participants are not told about the AI system and do not see AI responses.",
+       "quote": "No-AI: Participants are not told about the AI system and do not see AI responses.",
        "page": 4,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "Participants are not told about the AI system and do not see AI responses.",
+       "quote": "No-AI: Participants are not told about the AI system and do not see AI responses.",
        "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Fully documented baseline arm."
+        "notes": "Clear description of the No-AI condition."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
+       "of": 3,
        "alt": {
         "control_type": [
          [
-          null,
+          "None",
           1
          ]
         ]
@@ -452,13 +470,13 @@
       },
       "sample_population": {
        "value": "U.S.-based MTurk workers",
-       "quote": "recruit 432... U.S.-based MTurk workers",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
-       "_check": "fragments"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "proposed": null,
        "_check": "page"
@@ -471,7 +489,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "_check": "page"
       },
@@ -495,43 +513,48 @@
        "page": 4,
        "_check": "page"
       },
-      "arm_notes": "Acts as an AI baseline for uncertainty expression conditions.",
+      "arm_notes": null,
       "ai_model": {
-       "value": "Microsoft's Copilot in Bing",
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "value": "AI system A",
+       "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+       "page": 17,
+       "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT.",
+       "_check": "snapped"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+       "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+       "page": 4,
+       "_check": "fragments"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "We randomly vary whether participants have access to the system’s responses",
-       "page": 2,
+       "quote": "Participants are randomly placed into one of four experimental conditions",
+       "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly described AI condition."
+        "notes": "Clear description of the baseline AI condition."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
         "ai_model": [
+         [
+          "Copilot in Bing",
+          1
+         ],
          [
           "Microsoft’s Copilot in Bing",
           1
@@ -553,13 +576,13 @@
       },
       "sample_population": {
        "value": "U.S.-based MTurk workers",
-       "quote": "recruit 432... U.S.-based MTurk workers",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
-       "_check": "fragments"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "proposed": null,
        "_check": "page"
@@ -572,7 +595,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "_check": "page"
       },
@@ -598,41 +621,46 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "Microsoft's Copilot in Bing",
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "value": "AI system A",
+       "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+       "page": 17,
+       "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT.",
+       "_check": "snapped"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+       "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+       "page": 4,
+       "_check": "fragments"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "We randomly vary whether participants have access to the system’s responses",
-       "page": 2,
+       "quote": "Participants are randomly placed into one of four experimental conditions",
+       "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment arm well defined."
+        "notes": "Clear description of the treatment conditions."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
         "ai_model": [
+         [
+          "Copilot in Bing",
+          1
+         ],
          [
           "Microsoft’s Copilot in Bing",
           1
@@ -654,13 +682,13 @@
       },
       "sample_population": {
        "value": "U.S.-based MTurk workers",
-       "quote": "recruit 432... U.S.-based MTurk workers",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
-       "_check": "fragments"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "proposed": null,
        "_check": "page"
@@ -673,7 +701,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "_check": "page"
       },
@@ -699,41 +727,46 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "Microsoft's Copilot in Bing",
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "value": "AI system A",
+       "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+       "page": 17,
+       "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT.",
+       "_check": "snapped"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+       "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+       "page": 4,
+       "_check": "fragments"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "We randomly vary whether participants have access to the system’s responses",
-       "page": 2,
+       "quote": "Participants are randomly placed into one of four experimental conditions",
+       "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment arm well defined."
+        "notes": "Clear description of the treatment conditions."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
         "ai_model": [
+         [
+          "Copilot in Bing",
+          1
+         ],
          [
           "Microsoft’s Copilot in Bing",
           1
@@ -751,17 +784,18 @@
        "quote": "For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
        "page": 8,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "settled_by": "r2"
       },
       "sample_population": {
        "value": "U.S.-based MTurk workers",
-       "quote": "recruit 432... U.S.-based MTurk workers",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
-       "_check": "fragments"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "proposed": null,
        "_check": "page"
@@ -774,7 +808,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "_check": "page"
       },
@@ -798,43 +832,54 @@
        "page": 8,
        "_check": "page"
       },
-      "arm_notes": "Within-subjects baseline for the Uncertain1st arm.",
+      "arm_notes": null,
       "ai_model": {
-       "value": "Microsoft's Copilot in Bing",
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "value": "AI system A",
+       "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+       "page": 17,
+       "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT.",
+       "_check": "snapped"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+       "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+       "page": 4,
+       "_check": "fragments"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "We randomly vary whether participants have access to the system’s responses",
-       "page": 2,
+       "quote": "Participants are randomly placed into one of four experimental conditions",
+       "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
-        "level": "high",
-        "notes": "Within-subjects split."
+        "level": "medium",
+        "notes": "Within-condition subset analysis instance-level counts not reported."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
+       "of": 3,
        "alt": {
+        "control_type": [
+         [
+          "other",
+          1
+         ]
+        ],
         "ai_model": [
+         [
+          "Copilot in Bing",
+          1
+         ],
          [
           "Microsoft’s Copilot in Bing",
           1
@@ -856,13 +901,13 @@
       },
       "sample_population": {
        "value": "U.S.-based MTurk workers",
-       "quote": "recruit 432... U.S.-based MTurk workers",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
-       "_check": "fragments"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "proposed": null,
        "_check": "page"
@@ -875,7 +920,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "_check": "page"
       },
@@ -899,43 +944,48 @@
        "page": 8,
        "_check": "page"
       },
-      "arm_notes": "Within-subjects treatment for the Uncertain1st arm.",
+      "arm_notes": null,
       "ai_model": {
-       "value": "Microsoft's Copilot in Bing",
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "value": "AI system A",
+       "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+       "page": 17,
+       "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT.",
+       "_check": "snapped"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+       "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+       "page": 4,
+       "_check": "fragments"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "We randomly vary whether participants have access to the system’s responses",
-       "page": 2,
+       "quote": "Participants are randomly placed into one of four experimental conditions",
+       "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
-        "level": "high",
-        "notes": "Within-subjects split."
+        "level": "medium",
+        "notes": "Within-condition subset analysis instance-level counts not reported."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
         "ai_model": [
+         [
+          "Copilot in Bing",
+          1
+         ],
          [
           "Microsoft’s Copilot in Bing",
           1
@@ -953,17 +1003,18 @@
        "quote": "For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
        "page": 8,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "settled_by": "r2"
       },
       "sample_population": {
        "value": "U.S.-based MTurk workers",
-       "quote": "recruit 432... U.S.-based MTurk workers",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
-       "_check": "fragments"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "proposed": null,
        "_check": "page"
@@ -976,7 +1027,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "_check": "page"
       },
@@ -1000,43 +1051,54 @@
        "page": 8,
        "_check": "page"
       },
-      "arm_notes": "Within-subjects baseline for the UncertainGeneral arm.",
+      "arm_notes": null,
       "ai_model": {
-       "value": "Microsoft's Copilot in Bing",
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "value": "AI system A",
+       "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+       "page": 17,
+       "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT.",
+       "_check": "snapped"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+       "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+       "page": 4,
+       "_check": "fragments"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "We randomly vary whether participants have access to the system’s responses",
-       "page": 2,
+       "quote": "Participants are randomly placed into one of four experimental conditions",
+       "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
-        "level": "high",
-        "notes": "Within-subjects split."
+        "level": "medium",
+        "notes": "Within-condition subset analysis instance-level counts not reported."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
+       "of": 3,
        "alt": {
+        "control_type": [
+         [
+          "other",
+          1
+         ]
+        ],
         "ai_model": [
+         [
+          "Copilot in Bing",
+          1
+         ],
          [
           "Microsoft’s Copilot in Bing",
           1
@@ -1058,13 +1120,13 @@
       },
       "sample_population": {
        "value": "U.S.-based MTurk workers",
-       "quote": "recruit 432... U.S.-based MTurk workers",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
-       "_check": "fragments"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "proposed": null,
        "_check": "page"
@@ -1077,7 +1139,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+       "quote": "U.S.-based MTurk workers",
        "page": 6,
        "_check": "page"
       },
@@ -1101,43 +1163,48 @@
        "page": 8,
        "_check": "page"
       },
-      "arm_notes": "Within-subjects treatment for the UncertainGeneral arm.",
+      "arm_notes": null,
       "ai_model": {
-       "value": "Microsoft's Copilot in Bing",
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "value": "AI system A",
+       "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+       "page": 17,
+       "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT.",
+       "_check": "snapped"
       },
       "ai_role": {
        "value": "ai_advice",
-       "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+       "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-       "page": 5,
-       "_check": "page"
+       "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+       "page": 4,
+       "_check": "fragments"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "We randomly vary whether participants have access to the system’s responses",
-       "page": 2,
+       "quote": "Participants are randomly placed into one of four experimental conditions",
+       "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
-        "level": "high",
-        "notes": "Within-subjects split."
+        "level": "medium",
+        "notes": "Within-condition subset analysis instance-level counts not reported."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
         "ai_model": [
+         [
+          "Copilot in Bing",
+          1
+         ],
          [
           "Microsoft’s Copilot in Bing",
           1
@@ -10425,8 +10492,25 @@
     ],
     "_runs": {
      "found": 2,
+     "of": 3,
+     "alt": {
+      "soc_major_group": [
+       [
+        "29",
+        1
+       ]
+      ]
+     }
+    },
+    "task_label_d": "information_search",
+    "task_label_runs": {
+     "found": 2,
      "of": 2,
-     "alt": {}
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
     }
    }
   ],
@@ -10436,9 +10520,7 @@
    "alt": {
     "focus_topic": [
      [
-      [
-       "substitute_complement"
-      ],
+      "other",
       1
      ]
     ]
@@ -10460,19 +10542,19 @@
   },
   {
    "path": "study.identification_strategy",
-   "quote": "participants are randomly placed into one of four experimental conditions:",
+   "quote": "participants are randomly placed into one of four experimental conditions",
    "page": 4,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "We designed a between-subjects experiment with some within-subjects comparisons, which we conducted on Qualtrics.",
+   "quote": "We designed a between-subjects experiment",
    "page": 4,
    "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "participants answer a total of eight questions",
+   "quote": "Participants complete a set of information-seeking tasks.",
    "page": 4,
    "check": "page"
   },
@@ -10508,68 +10590,74 @@
   },
   {
    "path": "study.incentivized",
-   "quote": "Participants were paid $5 USD.",
+   "quote": "Participants were paid $5 USD. The payment was determined based on the expected experiment duration",
    "page": 6,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "we measure the impact of these experimental conditions on factors including participants’ accuracy, the amount of time they take, their reliance on the system’s responses versus other sources of information, and their self-reported trust in the system.",
+   "quote": "we study how people perceive and act upon an LLM’s expression of uncertainty when seeking medical information using a fictional LLM-infused search engine.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "we study how people perceive and act upon an LLM’s expression of uncertainty when seeking medical information using a fictional LLM-infused search engine.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "we study how people perceive and act upon an LLM’s expression of uncertainty when seeking medical information",
+   "quote": "we study how people perceive and act upon an LLM’s expression of uncertainty when seeking medical information using a fictional LLM-infused search engine.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain",
+   "quote": "complete a set of information-seeking tasks. Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "most lay people should not know the answer",
-   "page": 5,
+   "quote": "complete a set of information-seeking tasks. Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "Each task involves determining the correct yes-or-no answer",
+   "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "We designed a between-subjects experiment with some within-subjects comparisons, which we conducted on Qualtrics.",
+   "quote": "we conducted on Qualtrics",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "most lay people should not know the answer; (2) the question and answer should not directly show up when using popular search engines",
+   "quote": "most lay people should not know the answer",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question",
+   "quote": "determining the correct yes-or-no answer to a challenging, factual question",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "participants answer a total of eight questions",
+   "quote": "You will complete 8 tasks in total.",
    "page": 4,
-   "check": "page"
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "They are told they can use any resources they want as in natural settings.",
-   "page": 4,
+   "quote": "you can also use other resources (e.g., internet, books, friends and family)",
+   "page": 17,
    "check": "page"
   },
   {
@@ -10580,13 +10668,13 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "recruit 432... U.S.-based MTurk workers",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -10598,7 +10686,7 @@
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -10622,25 +10710,25 @@
   },
   {
    "path": "tasks[0].arms[0].ai_model",
-   "quote": "Participants are not told about the AI system and do not see AI responses.",
+   "quote": "No-AI: Participants are not told about the AI system and do not see AI responses.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "Participants are not told about the AI system and do not see AI responses.",
+   "quote": "No-AI: Participants are not told about the AI system and do not see AI responses.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
-   "quote": "Participants are not told about the AI system and do not see AI responses.",
+   "quote": "No-AI: Participants are not told about the AI system and do not see AI responses.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
-   "quote": "Participants are not told about the AI system and do not see AI responses.",
+   "quote": "No-AI: Participants are not told about the AI system and do not see AI responses.",
    "page": 4,
    "check": "page"
   },
@@ -10652,13 +10740,13 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "recruit 432... U.S.-based MTurk workers",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -10670,7 +10758,7 @@
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -10694,26 +10782,27 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+   "page": 17,
+   "check": "snapped",
+   "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT."
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+   "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+   "page": 4,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "We randomly vary whether participants have access to the system’s responses",
-   "page": 2,
+   "quote": "Participants are randomly placed into one of four experimental conditions",
+   "page": 4,
    "check": "page"
   },
   {
@@ -10724,13 +10813,13 @@
   },
   {
    "path": "tasks[0].arms[2].sample_population",
-   "quote": "recruit 432... U.S.-based MTurk workers",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -10742,7 +10831,7 @@
   },
   {
    "path": "tasks[0].arms[2].sample_representativeness",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -10766,26 +10855,27 @@
   },
   {
    "path": "tasks[0].arms[2].ai_model",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+   "page": 17,
+   "check": "snapped",
+   "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT."
   },
   {
    "path": "tasks[0].arms[2].ai_role",
-   "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+   "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].is_agentic",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+   "page": 4,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[2].ai_measure",
-   "quote": "We randomly vary whether participants have access to the system’s responses",
-   "page": 2,
+   "quote": "Participants are randomly placed into one of four experimental conditions",
+   "page": 4,
    "check": "page"
   },
   {
@@ -10796,13 +10886,13 @@
   },
   {
    "path": "tasks[0].arms[3].sample_population",
-   "quote": "recruit 432... U.S.-based MTurk workers",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[3].sample_population_type",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -10814,7 +10904,7 @@
   },
   {
    "path": "tasks[0].arms[3].sample_representativeness",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -10838,26 +10928,27 @@
   },
   {
    "path": "tasks[0].arms[3].ai_model",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+   "page": 17,
+   "check": "snapped",
+   "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT."
   },
   {
    "path": "tasks[0].arms[3].ai_role",
-   "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+   "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].is_agentic",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+   "page": 4,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[3].ai_measure",
-   "quote": "We randomly vary whether participants have access to the system’s responses",
-   "page": 2,
+   "quote": "Participants are randomly placed into one of four experimental conditions",
+   "page": 4,
    "check": "page"
   },
   {
@@ -10868,13 +10959,13 @@
   },
   {
    "path": "tasks[0].arms[4].sample_population",
-   "quote": "recruit 432... U.S.-based MTurk workers",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[4].sample_population_type",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -10886,7 +10977,7 @@
   },
   {
    "path": "tasks[0].arms[4].sample_representativeness",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -10910,26 +11001,27 @@
   },
   {
    "path": "tasks[0].arms[4].ai_model",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+   "page": 17,
+   "check": "snapped",
+   "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT."
   },
   {
    "path": "tasks[0].arms[4].ai_role",
-   "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+   "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[4].is_agentic",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+   "page": 4,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[4].ai_measure",
-   "quote": "We randomly vary whether participants have access to the system’s responses",
-   "page": 2,
+   "quote": "Participants are randomly placed into one of four experimental conditions",
+   "page": 4,
    "check": "page"
   },
   {
@@ -10940,13 +11032,13 @@
   },
   {
    "path": "tasks[0].arms[5].sample_population",
-   "quote": "recruit 432... U.S.-based MTurk workers",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[5].sample_population_type",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -10958,7 +11050,7 @@
   },
   {
    "path": "tasks[0].arms[5].sample_representativeness",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -10982,26 +11074,27 @@
   },
   {
    "path": "tasks[0].arms[5].ai_model",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+   "page": 17,
+   "check": "snapped",
+   "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT."
   },
   {
    "path": "tasks[0].arms[5].ai_role",
-   "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+   "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[5].is_agentic",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+   "page": 4,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[5].ai_measure",
-   "quote": "We randomly vary whether participants have access to the system’s responses",
-   "page": 2,
+   "quote": "Participants are randomly placed into one of four experimental conditions",
+   "page": 4,
    "check": "page"
   },
   {
@@ -11012,13 +11105,13 @@
   },
   {
    "path": "tasks[0].arms[6].sample_population",
-   "quote": "recruit 432... U.S.-based MTurk workers",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[6].sample_population_type",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -11030,7 +11123,7 @@
   },
   {
    "path": "tasks[0].arms[6].sample_representativeness",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -11054,26 +11147,27 @@
   },
   {
    "path": "tasks[0].arms[6].ai_model",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+   "page": 17,
+   "check": "snapped",
+   "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT."
   },
   {
    "path": "tasks[0].arms[6].ai_role",
-   "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+   "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[6].is_agentic",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+   "page": 4,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[6].ai_measure",
-   "quote": "We randomly vary whether participants have access to the system’s responses",
-   "page": 2,
+   "quote": "Participants are randomly placed into one of four experimental conditions",
+   "page": 4,
    "check": "page"
   },
   {
@@ -11084,13 +11178,13 @@
   },
   {
    "path": "tasks[0].arms[7].sample_population",
-   "quote": "recruit 432... U.S.-based MTurk workers",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[7].sample_population_type",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -11102,7 +11196,7 @@
   },
   {
    "path": "tasks[0].arms[7].sample_representativeness",
-   "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
+   "quote": "U.S.-based MTurk workers",
    "page": 6,
    "check": "page"
   },
@@ -11126,26 +11220,27 @@
   },
   {
    "path": "tasks[0].arms[7].ai_model",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "A that uses similar technology to OpenAI’s ChatGPT",
+   "page": 17,
+   "check": "snapped",
+   "model_quote": "AI system A that uses similar technology to OpenAI’s ChatGPT."
   },
   {
    "path": "tasks[0].arms[7].ai_role",
-   "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
+   "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[7].is_agentic",
-   "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
-   "page": 5,
-   "check": "page"
+   "quote": "Each task involves determining the correct yes-or-no answer... with or without access to responses from a fictional LLM-infused search engine",
+   "page": 4,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[7].ai_measure",
-   "quote": "We randomly vary whether participants have access to the system’s responses",
-   "page": 2,
+   "quote": "Participants are randomly placed into one of four experimental conditions",
+   "page": 4,
    "check": "page"
   },
   {
@@ -12870,6 +12965,30 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O11"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T2 vs C on O9"
   },
   {
@@ -12882,37 +13001,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T2 vs C on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O13"
   },
   {
    "severity": "info",
@@ -12924,25 +13013,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O7"
+   "message": "task T1: no estimand for T2 vs C on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O4"
+   "message": "task T1: no estimand for T2 vs C on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O11"
+   "message": "task T1: no estimand for T2 vs C on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T2 vs T4 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T4 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T4 on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T4 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T4 on O11"
   },
   {
    "severity": "info",
@@ -12960,37 +13079,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T4 on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T4 on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T2 vs T4 on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T4 on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T4 on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T4 on O13"
   },
   {
    "severity": "info",
@@ -13002,25 +13091,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T4 on O7"
+   "message": "task T1: no estimand for T2 vs T4 on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T4 on O4"
+   "message": "task T1: no estimand for T2 vs T4 on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T4 on O11"
+   "message": "task T1: no estimand for T2 vs T4 on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T4 on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T2 vs T6 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T6 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T6 on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T6 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T6 on O11"
   },
   {
    "severity": "info",
@@ -13038,37 +13157,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T6 on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T6 on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T2 vs T6 on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T6 on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T6 on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T6 on O13"
   },
   {
    "severity": "info",
@@ -13080,25 +13169,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T6 on O7"
+   "message": "task T1: no estimand for T2 vs T6 on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T6 on O4"
+   "message": "task T1: no estimand for T2 vs T6 on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T6 on O11"
+   "message": "task T1: no estimand for T2 vs T6 on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T6 on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T3 vs C on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O11"
   },
   {
    "severity": "info",
@@ -13116,37 +13235,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T3 vs C on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O13"
   },
   {
    "severity": "info",
@@ -13158,25 +13247,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O7"
+   "message": "task T1: no estimand for T3 vs C on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O4"
+   "message": "task T1: no estimand for T3 vs C on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O11"
+   "message": "task T1: no estimand for T3 vs C on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T3 vs T4 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T4 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T4 on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T4 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T4 on O11"
   },
   {
    "severity": "info",
@@ -13194,37 +13313,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T4 on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T4 on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T3 vs T4 on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T4 on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T4 on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T4 on O13"
   },
   {
    "severity": "info",
@@ -13236,25 +13325,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T4 on O7"
+   "message": "task T1: no estimand for T3 vs T4 on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T4 on O4"
+   "message": "task T1: no estimand for T3 vs T4 on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T4 on O11"
+   "message": "task T1: no estimand for T3 vs T4 on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T4 on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T3 vs T6 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T6 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T6 on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T6 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T6 on O11"
   },
   {
    "severity": "info",
@@ -13272,37 +13391,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T6 on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T6 on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T3 vs T6 on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T6 on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T6 on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T6 on O13"
   },
   {
    "severity": "info",
@@ -13314,25 +13403,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T6 on O7"
+   "message": "task T1: no estimand for T3 vs T6 on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T6 on O4"
+   "message": "task T1: no estimand for T3 vs T6 on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T6 on O11"
+   "message": "task T1: no estimand for T3 vs T6 on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T6 on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T5 vs C on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on O11"
   },
   {
    "severity": "info",
@@ -13350,37 +13469,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T5 vs C on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on O13"
   },
   {
    "severity": "info",
@@ -13392,25 +13481,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on O7"
+   "message": "task T1: no estimand for T5 vs C on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on O4"
+   "message": "task T1: no estimand for T5 vs C on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on O11"
+   "message": "task T1: no estimand for T5 vs C on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T5 vs T1 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs T1 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs T1 on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs T1 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs T1 on O11"
   },
   {
    "severity": "info",
@@ -13428,37 +13547,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T1 on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T1 on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T5 vs T1 on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T1 on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T1 on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T1 on O13"
   },
   {
    "severity": "info",
@@ -13470,31 +13559,25 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T1 on O7"
+   "message": "task T1: no estimand for T5 vs T1 on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T1 on O4"
+   "message": "task T1: no estimand for T5 vs T1 on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T1 on O11"
+   "message": "task T1: no estimand for T5 vs T1 on O8"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T4 on O12"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T4 on O10"
+   "message": "task T1: no estimand for T5 vs T1 on O10"
   },
   {
    "severity": "info",
@@ -13512,7 +13595,43 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs T4 on O12"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs T4 on O10"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T5 vs T6 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs T6 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs T6 on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs T6 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs T6 on O11"
   },
   {
    "severity": "info",
@@ -13530,37 +13649,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T6 on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T6 on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T5 vs T6 on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T6 on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T6 on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T6 on O13"
   },
   {
    "severity": "info",
@@ -13572,25 +13661,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T6 on O7"
+   "message": "task T1: no estimand for T5 vs T6 on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T6 on O4"
+   "message": "task T1: no estimand for T5 vs T6 on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T6 on O11"
+   "message": "task T1: no estimand for T5 vs T6 on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs T6 on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T7 vs C on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs C on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs C on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs C on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs C on O11"
   },
   {
    "severity": "info",
@@ -13608,37 +13727,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs C on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs C on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T7 vs C on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs C on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs C on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs C on O13"
   },
   {
    "severity": "info",
@@ -13650,25 +13739,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs C on O7"
+   "message": "task T1: no estimand for T7 vs C on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs C on O4"
+   "message": "task T1: no estimand for T7 vs C on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs C on O11"
+   "message": "task T1: no estimand for T7 vs C on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs C on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T7 vs T1 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs T1 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs T1 on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs T1 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs T1 on O11"
   },
   {
    "severity": "info",
@@ -13686,37 +13805,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T1 on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T1 on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T7 vs T1 on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T1 on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T1 on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T1 on O13"
   },
   {
    "severity": "info",
@@ -13728,25 +13817,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T1 on O7"
+   "message": "task T1: no estimand for T7 vs T1 on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T1 on O4"
+   "message": "task T1: no estimand for T7 vs T1 on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T1 on O11"
+   "message": "task T1: no estimand for T7 vs T1 on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs T1 on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T7 vs T4 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs T4 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs T4 on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs T4 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs T4 on O11"
   },
   {
    "severity": "info",
@@ -13764,37 +13883,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T4 on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T4 on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T7 vs T4 on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T4 on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T4 on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T4 on O13"
   },
   {
    "severity": "info",
@@ -13806,31 +13895,25 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T4 on O7"
+   "message": "task T1: no estimand for T7 vs T4 on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T4 on O4"
+   "message": "task T1: no estimand for T7 vs T4 on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T4 on O11"
+   "message": "task T1: no estimand for T7 vs T4 on O8"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T6 on O12"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T7 vs T6 on O10"
+   "message": "task T1: no estimand for T7 vs T4 on O10"
   },
   {
    "severity": "info",
@@ -13845,58 +13928,16 @@
    "message": "task T1: no estimand for T7 vs T6 on O11"
   },
   {
-   "severity": "warn",
-   "path": "study.focus_topic",
-   "code": "runs_disagree",
-   "message": "the runs give ('other', 'productivity') and ('substitute_complement',)"
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs T6 on O12"
   },
   {
-   "severity": "warn",
-   "path": "tasks[0].arms[0].control_type",
-   "code": "runs_disagree",
-   "message": "the runs give 'no_ai_concurrent' and None"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[1].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give \"Microsoft's Copilot in Bing\" and 'Microsoft’s Copilot in Bing'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[2].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give \"Microsoft's Copilot in Bing\" and 'Microsoft’s Copilot in Bing'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[3].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give \"Microsoft's Copilot in Bing\" and 'Microsoft’s Copilot in Bing'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[4].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give \"Microsoft's Copilot in Bing\" and 'Microsoft’s Copilot in Bing'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[5].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give \"Microsoft's Copilot in Bing\" and 'Microsoft’s Copilot in Bing'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[6].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give \"Microsoft's Copilot in Bing\" and 'Microsoft’s Copilot in Bing'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[7].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give \"Microsoft's Copilot in Bing\" and 'Microsoft’s Copilot in Bing'"
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T7 vs T6 on O10"
   },
   {
    "severity": "warn",
@@ -14275,6 +14316,78 @@
    "path": "tasks[0].results[112]",
    "code": "not_in_all_runs",
    "message": "estimate est_E64 has no counterpart in run r2"
+  },
+  {
+   "severity": "info",
+   "path": "study.focus_topic",
+   "code": "runs_settled",
+   "message": "'other' by 2 of 3 readings; also substitute_complement (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].soc_major_group",
+   "code": "runs_settled",
+   "message": "'not_applicable' by 2 of 3 readings; also 29 (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[0].control_type",
+   "code": "runs_settled",
+   "message": "'no_ai_concurrent' by 2 of 3 readings; also None (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI system A | Copilot in Bing | Microsoft’s Copilot in Bing"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[2].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI system A | Copilot in Bing | Microsoft’s Copilot in Bing"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[3].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI system A | Copilot in Bing | Microsoft’s Copilot in Bing"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[4].control_type",
+   "code": "runs_settled",
+   "message": "'other_ai' by 2 of 3 readings; also other (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[4].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI system A | Copilot in Bing | Microsoft’s Copilot in Bing"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[5].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI system A | Copilot in Bing | Microsoft’s Copilot in Bing"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[6].control_type",
+   "code": "runs_settled",
+   "message": "'other_ai' by 2 of 3 readings; also other (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[6].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI system A | Copilot in Bing | Microsoft’s Copilot in Bing"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[7].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI system A | Copilot in Bing | Microsoft’s Copilot in Bing"
   }
  ],
  "stability": {
@@ -14298,17 +14411,26 @@
   "share_unstable_estimates": 0.9402985074626866,
   "design_agreement": {
    "study": [
-    12,
-    13
+    13,
+    14
    ],
    "tasks": [
     4,
     4
    ],
    "arms": [
-    56,
+    54,
     64
    ]
+  },
+  "design_majority": {
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "agree": 70,
+   "settled": 5,
+   "wording": 7
   }
  }
 }

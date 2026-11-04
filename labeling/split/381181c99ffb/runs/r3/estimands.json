@@ -1,0 +1,2863 @@
+{
+ "tasks": [
+  {
+   "quote": "Task One: Draft an email for a client (60-min time limit).",
+   "page": 7,
+   "task_id": "T1",
+   "name": "Draft client email",
+   "description": "Draft an email for a client explaining legal precedents.",
+   "sample": "Law students",
+   "check": "page"
+  },
+  {
+   "quote": "Task Two: Draft a legal memo for a partner (240-min time limit).",
+   "page": 7,
+   "task_id": "T2",
+   "name": "Draft legal memo",
+   "description": "Draft a legal memo for a partner.",
+   "sample": "Law students",
+   "check": "page"
+  },
+  {
+   "quote": "Task Three: Analyze a complaint and draft a written analysis (120-min time limit).",
+   "page": 7,
+   "task_id": "T3",
+   "name": "Analysis of complaint",
+   "description": "Analyze a complaint and draft a written analysis.",
+   "sample": "Law students",
+   "check": "page"
+  },
+  {
+   "quote": "Task Four: Draft a nondisclosure agreement (NDA) for a client (180-min time limit).",
+   "page": 7,
+   "task_id": "T4",
+   "name": "Draft NDA",
+   "description": "Draft a nondisclosure agreement (NDA) for a client.",
+   "sample": "Law students",
+   "check": "page"
+  },
+  {
+   "quote": "Task Five: Draft a motion to consolidate (150-min time limit).",
+   "page": 7,
+   "task_id": "T5",
+   "name": "Draft motion to consolidate",
+   "description": "Draft a motion to consolidate.",
+   "sample": "Law students",
+   "check": "page"
+  },
+  {
+   "quote": "Task Six: Draft a persuasive letter addressing the enforceability of a covenant not to compete (150-min time limit).",
+   "page": 7,
+   "task_id": "T6",
+   "name": "Draft persuasive letter",
+   "description": "Draft a persuasive letter addressing enforceability.",
+   "sample": "Law students",
+   "check": "page"
+  },
+  {
+   "quote": "By pooling the data, however, we can also estimate treatment effects for AI access overall (across tasks and outcomes)",
+   "page": 8,
+   "task_id": "T7",
+   "name": "All tasks pooled",
+   "description": "All six legal tasks pooled for aggregate analysis.",
+   "sample": "Law students",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "For two tasks, participants received no AI assistance",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7"
+   ],
+   "label": "No AI",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Completed the tasks without any AI assistance.",
+   "sample": "Law students",
+   "n": 137,
+   "n_quote": "137 completed at least one task.",
+   "n_page": 7,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "for two, they had access to the mid-2024 version of Vincent AI, a leading tool that integrates RAG and automated prompting assistance",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7"
+   ],
+   "label": "Vincent AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Completed the tasks with access to the mid-2024 version of Vincent AI, a specialized RAG legal AI tool.",
+   "sample": "Law students",
+   "n": 137,
+   "n_quote": "137 completed at least one task.",
+   "n_page": 7,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "and for the remaining two, they worked with an early AI reasoning model (o1-preview).",
+   "page": 4,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7"
+   ],
+   "label": "o1-preview",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Completed the tasks with access to an early AI reasoning model (o1-preview).",
+   "sample": "Law students",
+   "n": 137,
+   "n_quote": "137 completed at least one task.",
+   "n_page": 7,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Total score is the sum of all five quality attributes for a given task.",
+   "page": 11,
+   "outcome_id": "o_qual",
+   "measure": "Total Score",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "sum of five quality attribute scores",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Accuracy (the precision and usefulness of the research)",
+   "page": 7,
+   "outcome_id": "o_acc",
+   "measure": "Accuracy",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "graded on a 1-7 scale",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Analysis (the depth and insightfulness of the reasoning)",
+   "page": 7,
+   "outcome_id": "o_anal",
+   "measure": "Analysis",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "graded on a 1-7 scale",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Organization (the structure of the work product)",
+   "page": 7,
+   "outcome_id": "o_org",
+   "measure": "Organization",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "graded on a 1-7 scale",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Clarity (the quality and persuasiveness of the writing)",
+   "page": 7,
+   "outcome_id": "o_clar",
+   "measure": "Clarity",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "graded on a 1-7 scale",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "Professionalism (the extent to which directions were followed)",
+   "page": 7,
+   "outcome_id": "o_prof",
+   "measure": "Professionalism",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "graded on a 1-7 scale",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "We define efficiency as the fraction of the task’s allotted time spent completing the task",
+   "page": 8,
+   "outcome_id": "o_time",
+   "measure": "Time spent",
+   "unit": "fraction",
+   "direction": "down",
+   "how_measured": "share of allotted time used",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "task-level productivity as the sum of the five quality attribute scores divided by the fraction of allotted time spent.",
+   "page": 8,
+   "outcome_id": "o_prod",
+   "measure": "Productivity",
+   "unit": "score per time",
+   "direction": "up",
+   "how_measured": "quality index divided by time",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "hallucinations, which we define as citations to entirely fabricated sources or to real sources cited based on a fundamentally inaccurate understanding",
+   "page": 17,
+   "outcome_id": "o_hal",
+   "measure": "Hallucinations",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "count of submissions with at least one hallucination",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "questions assessing perceived quality impact, speed impact, satisfaction, improvement, future use, and helpfulness.",
+   "page": 4,
+   "outcome_id": "o_sq",
+   "measure": "Perceived quality impact",
+   "unit": "rating",
+   "direction": "up",
+   "how_measured": "1-5 survey scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "not_found"
+  },
+  {
+   "quote": "questions assessing perceived quality impact, speed impact, satisfaction, improvement, future use, and helpfulness.",
+   "page": 4,
+   "outcome_id": "o_ss",
+   "measure": "Perceived speed impact",
+   "unit": "rating",
+   "direction": "up",
+   "how_measured": "1-5 survey scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "not_found"
+  },
+  {
+   "quote": "questions assessing perceived quality impact, speed impact, satisfaction, improvement, future use, and helpfulness.",
+   "page": 4,
+   "outcome_id": "o_ssat",
+   "measure": "Satisfaction",
+   "unit": "rating",
+   "direction": "up",
+   "how_measured": "1-5 survey scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "not_found"
+  },
+  {
+   "quote": "questions assessing perceived quality impact, speed impact, satisfaction, improvement, future use, and helpfulness.",
+   "page": 4,
+   "outcome_id": "o_simp",
+   "measure": "Perceived improvement",
+   "unit": "rating",
+   "direction": "up",
+   "how_measured": "1-5 survey scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "not_found"
+  },
+  {
+   "quote": "questions assessing perceived quality impact, speed impact, satisfaction, improvement, future use, and helpfulness.",
+   "page": 4,
+   "outcome_id": "o_sfut",
+   "measure": "Intended future use",
+   "unit": "rating",
+   "direction": "up",
+   "how_measured": "1-5 survey scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "not_found"
+  },
+  {
+   "quote": "questions assessing perceived quality impact, speed impact, satisfaction, improvement, future use, and helpfulness.",
+   "page": 4,
+   "outcome_id": "o_shelp",
+   "measure": "Perceived helpfulness",
+   "unit": "rating",
+   "direction": "up",
+   "how_measured": "1-5 survey scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "not_found"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "We report these findings in Table 2. Weighting all tasks and attributes equally, we find that both tools improve work-product quality",
+   "page": 9,
+   "estimand_id": "e_t2_vincent",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In all tasks pooled, Vincent AI vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these findings in Table 2. Weighting all tasks and attributes equally, we find that both tools improve work-product quality",
+   "page": 9,
+   "estimand_id": "e_t2_o1",
+   "task_id": "T7",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In all tasks pooled, o1-preview vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports the effect of AI access on each quality attribute pooled across all six tasks",
+   "page": 9,
+   "estimand_id": "e_t3_acc_vincent",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In all tasks pooled, Vincent AI vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports the effect of AI access on each quality attribute pooled across all six tasks",
+   "page": 9,
+   "estimand_id": "e_t3_acc_o1",
+   "task_id": "T7",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In all tasks pooled, o1-preview vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports the effect of AI access on each quality attribute pooled across all six tasks",
+   "page": 9,
+   "estimand_id": "e_t3_anal_vincent",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In all tasks pooled, Vincent AI vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports the effect of AI access on each quality attribute pooled across all six tasks",
+   "page": 9,
+   "estimand_id": "e_t3_anal_o1",
+   "task_id": "T7",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In all tasks pooled, o1-preview vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports the effect of AI access on each quality attribute pooled across all six tasks",
+   "page": 9,
+   "estimand_id": "e_t3_org_vincent",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In all tasks pooled, Vincent AI vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports the effect of AI access on each quality attribute pooled across all six tasks",
+   "page": 9,
+   "estimand_id": "e_t3_org_o1",
+   "task_id": "T7",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In all tasks pooled, o1-preview vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports the effect of AI access on each quality attribute pooled across all six tasks",
+   "page": 9,
+   "estimand_id": "e_t3_clar_vincent",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In all tasks pooled, Vincent AI vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports the effect of AI access on each quality attribute pooled across all six tasks",
+   "page": 9,
+   "estimand_id": "e_t3_clar_o1",
+   "task_id": "T7",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In all tasks pooled, o1-preview vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports the effect of AI access on each quality attribute pooled across all six tasks",
+   "page": 9,
+   "estimand_id": "e_t3_prof_vincent",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In all tasks pooled, Vincent AI vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports the effect of AI access on each quality attribute pooled across all six tasks",
+   "page": 9,
+   "estimand_id": "e_t3_prof_o1",
+   "task_id": "T7",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In all tasks pooled, o1-preview vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the effect of AI access on overall performance within each task pooled across the five quality dimensions",
+   "page": 9,
+   "estimand_id": "e_t4_t1_v",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 1"
+   ],
+   "statement": "In Draft client email, Vincent AI vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the effect of AI access on overall performance within each task pooled across the five quality dimensions",
+   "page": 9,
+   "estimand_id": "e_t4_t1_o",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 1"
+   ],
+   "statement": "In Draft client email, o1-preview vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the effect of AI access on overall performance within each task pooled across the five quality dimensions",
+   "page": 9,
+   "estimand_id": "e_t4_t2_v",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In Draft legal memo, Vincent AI vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the effect of AI access on overall performance within each task pooled across the five quality dimensions",
+   "page": 9,
+   "estimand_id": "e_t4_t2_o",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In Draft legal memo, o1-preview vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the effect of AI access on overall performance within each task pooled across the five quality dimensions",
+   "page": 9,
+   "estimand_id": "e_t4_t3_v",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Analysis of complaint, Vincent AI vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the effect of AI access on overall performance within each task pooled across the five quality dimensions",
+   "page": 9,
+   "estimand_id": "e_t4_t3_o",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Analysis of complaint, o1-preview vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the effect of AI access on overall performance within each task pooled across the five quality dimensions",
+   "page": 9,
+   "estimand_id": "e_t4_t4_v",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 4"
+   ],
+   "statement": "In Draft NDA, Vincent AI vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the effect of AI access on overall performance within each task pooled across the five quality dimensions",
+   "page": 9,
+   "estimand_id": "e_t4_t4_o",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 4"
+   ],
+   "statement": "In Draft NDA, o1-preview vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the effect of AI access on overall performance within each task pooled across the five quality dimensions",
+   "page": 9,
+   "estimand_id": "e_t4_t5_v",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 5"
+   ],
+   "statement": "In Draft motion to consolidate, Vincent AI vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the effect of AI access on overall performance within each task pooled across the five quality dimensions",
+   "page": 9,
+   "estimand_id": "e_t4_t5_o",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 5"
+   ],
+   "statement": "In Draft motion to consolidate, o1-preview vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the effect of AI access on overall performance within each task pooled across the five quality dimensions",
+   "page": 9,
+   "estimand_id": "e_t4_t6_v",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Draft persuasive letter, Vincent AI vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the effect of AI access on overall performance within each task pooled across the five quality dimensions",
+   "page": 9,
+   "estimand_id": "e_t4_t6_o",
+   "task_id": "T6",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Draft persuasive letter, o1-preview vs No AI on Total Score for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t5_t1_v",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Draft client email, Vincent AI vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t5_t1_o",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Draft client email, o1-preview vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t5_t2_v",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Draft legal memo, Vincent AI vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t5_t2_o",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Draft legal memo, o1-preview vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t5_t3_v",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Analysis of complaint, Vincent AI vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t5_t3_o",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Analysis of complaint, o1-preview vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t5_t4_v",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Draft NDA, Vincent AI vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t5_t4_o",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Draft NDA, o1-preview vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t5_t5_v",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Draft motion to consolidate, Vincent AI vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t5_t5_o",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Draft motion to consolidate, o1-preview vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t5_t6_v",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Draft persuasive letter, Vincent AI vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t5_t6_o",
+   "task_id": "T6",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Draft persuasive letter, o1-preview vs No AI on Accuracy for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t6_t1_v",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Draft client email, Vincent AI vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t6_t1_o",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Draft client email, o1-preview vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t6_t2_v",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Draft legal memo, Vincent AI vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t6_t2_o",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Draft legal memo, o1-preview vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t6_t3_v",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Analysis of complaint, Vincent AI vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t6_t3_o",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Analysis of complaint, o1-preview vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t6_t4_v",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Draft NDA, Vincent AI vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t6_t4_o",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Draft NDA, o1-preview vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t6_t5_v",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Draft motion to consolidate, Vincent AI vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t6_t5_o",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Draft motion to consolidate, o1-preview vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t6_t6_v",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Draft persuasive letter, Vincent AI vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t6_t6_o",
+   "task_id": "T6",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_anal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Draft persuasive letter, o1-preview vs No AI on Analysis for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t7_t1_v",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Draft client email, Vincent AI vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t7_t1_o",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Draft client email, o1-preview vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t7_t2_v",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Draft legal memo, Vincent AI vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t7_t2_o",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Draft legal memo, o1-preview vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t7_t3_v",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Analysis of complaint, Vincent AI vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t7_t3_o",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Analysis of complaint, o1-preview vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t7_t4_v",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Draft NDA, Vincent AI vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t7_t4_o",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Draft NDA, o1-preview vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t7_t5_v",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Draft motion to consolidate, Vincent AI vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t7_t5_o",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Draft motion to consolidate, o1-preview vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t7_t6_v",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Draft persuasive letter, Vincent AI vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t7_t6_o",
+   "task_id": "T6",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_org",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Draft persuasive letter, o1-preview vs No AI on Organization for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t8_t1_v",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Draft client email, Vincent AI vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t8_t1_o",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Draft client email, o1-preview vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t8_t2_v",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Draft legal memo, Vincent AI vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t8_t2_o",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Draft legal memo, o1-preview vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t8_t3_v",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Analysis of complaint, Vincent AI vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t8_t3_o",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Analysis of complaint, o1-preview vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t8_t4_v",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Draft NDA, Vincent AI vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t8_t4_o",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Draft NDA, o1-preview vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t8_t5_v",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Draft motion to consolidate, Vincent AI vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t8_t5_o",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Draft motion to consolidate, o1-preview vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t8_t6_v",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Draft persuasive letter, Vincent AI vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t8_t6_o",
+   "task_id": "T6",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_clar",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Draft persuasive letter, o1-preview vs No AI on Clarity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t9_t1_v",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Draft client email, Vincent AI vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t9_t1_o",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Draft client email, o1-preview vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t9_t2_v",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Draft legal memo, Vincent AI vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t9_t2_o",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Draft legal memo, o1-preview vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t9_t3_v",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Analysis of complaint, Vincent AI vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t9_t3_o",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Analysis of complaint, o1-preview vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t9_t4_v",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Draft NDA, Vincent AI vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t9_t4_o",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Draft NDA, o1-preview vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t9_t5_v",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Draft motion to consolidate, Vincent AI vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t9_t5_o",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Draft motion to consolidate, o1-preview vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t9_t6_v",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Draft persuasive letter, Vincent AI vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine treatment effects at the most disaggregated level—each combination of legal task and quality attribute.",
+   "page": 12,
+   "estimand_id": "e_t9_t6_o",
+   "task_id": "T6",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prof",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Draft persuasive letter, o1-preview vs No AI on Professionalism for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these results in Table 10. Across nearly all tasks, access to AI tools substantially reduces the percentage",
+   "page": 17,
+   "estimand_id": "e_t10_t1_v",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 10",
+    "Figure 8"
+   ],
+   "statement": "In Draft client email, Vincent AI vs No AI on Time spent for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these results in Table 10. Across nearly all tasks, access to AI tools substantially reduces the percentage",
+   "page": 17,
+   "estimand_id": "e_t10_t1_o",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 10",
+    "Figure 8"
+   ],
+   "statement": "In Draft client email, o1-preview vs No AI on Time spent for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these results in Table 10. Across nearly all tasks, access to AI tools substantially reduces the percentage",
+   "page": 17,
+   "estimand_id": "e_t10_t2_v",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 10",
+    "Figure 9"
+   ],
+   "statement": "In Draft legal memo, Vincent AI vs No AI on Time spent for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these results in Table 10. Across nearly all tasks, access to AI tools substantially reduces the percentage",
+   "page": 17,
+   "estimand_id": "e_t10_t2_o",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 10",
+    "Figure 9"
+   ],
+   "statement": "In Draft legal memo, o1-preview vs No AI on Time spent for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these results in Table 10. Across nearly all tasks, access to AI tools substantially reduces the percentage",
+   "page": 17,
+   "estimand_id": "e_t10_t3_v",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 10",
+    "Figure 10"
+   ],
+   "statement": "In Analysis of complaint, Vincent AI vs No AI on Time spent for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these results in Table 10. Across nearly all tasks, access to AI tools substantially reduces the percentage",
+   "page": 17,
+   "estimand_id": "e_t10_t3_o",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 10",
+    "Figure 10"
+   ],
+   "statement": "In Analysis of complaint, o1-preview vs No AI on Time spent for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these results in Table 10. Across nearly all tasks, access to AI tools substantially reduces the percentage",
+   "page": 17,
+   "estimand_id": "e_t10_t4_v",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 10",
+    "Figure 11"
+   ],
+   "statement": "In Draft NDA, Vincent AI vs No AI on Time spent for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these results in Table 10. Across nearly all tasks, access to AI tools substantially reduces the percentage",
+   "page": 17,
+   "estimand_id": "e_t10_t4_o",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 10",
+    "Figure 11"
+   ],
+   "statement": "In Draft NDA, o1-preview vs No AI on Time spent for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these results in Table 10. Across nearly all tasks, access to AI tools substantially reduces the percentage",
+   "page": 17,
+   "estimand_id": "e_t10_t5_v",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 10",
+    "Figure 12"
+   ],
+   "statement": "In Draft motion to consolidate, Vincent AI vs No AI on Time spent for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these results in Table 10. Across nearly all tasks, access to AI tools substantially reduces the percentage",
+   "page": 17,
+   "estimand_id": "e_t10_t5_o",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 10",
+    "Figure 12"
+   ],
+   "statement": "In Draft motion to consolidate, o1-preview vs No AI on Time spent for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these results in Table 10. Across nearly all tasks, access to AI tools substantially reduces the percentage",
+   "page": 17,
+   "estimand_id": "e_t10_t6_v",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 10",
+    "Figure 13"
+   ],
+   "statement": "In Draft persuasive letter, Vincent AI vs No AI on Time spent for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We report these results in Table 10. Across nearly all tasks, access to AI tools substantially reduces the percentage",
+   "page": 17,
+   "estimand_id": "e_t10_t6_o",
+   "task_id": "T6",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 10",
+    "Figure 13"
+   ],
+   "statement": "In Draft persuasive letter, o1-preview vs No AI on Time spent for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 12 presents estimates from specifications that include participant fixed effects, isolating the effect of AI access on productivity",
+   "page": 18,
+   "estimand_id": "e_t12_t1_v",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Draft client email, Vincent AI vs No AI on Productivity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 12 presents estimates from specifications that include participant fixed effects, isolating the effect of AI access on productivity",
+   "page": 18,
+   "estimand_id": "e_t12_t1_o",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Draft client email, o1-preview vs No AI on Productivity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 12 presents estimates from specifications that include participant fixed effects, isolating the effect of AI access on productivity",
+   "page": 18,
+   "estimand_id": "e_t12_t2_v",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Draft legal memo, Vincent AI vs No AI on Productivity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 12 presents estimates from specifications that include participant fixed effects, isolating the effect of AI access on productivity",
+   "page": 18,
+   "estimand_id": "e_t12_t2_o",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Draft legal memo, o1-preview vs No AI on Productivity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 12 presents estimates from specifications that include participant fixed effects, isolating the effect of AI access on productivity",
+   "page": 18,
+   "estimand_id": "e_t12_t3_v",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Analysis of complaint, Vincent AI vs No AI on Productivity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 12 presents estimates from specifications that include participant fixed effects, isolating the effect of AI access on productivity",
+   "page": 18,
+   "estimand_id": "e_t12_t3_o",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Analysis of complaint, o1-preview vs No AI on Productivity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 12 presents estimates from specifications that include participant fixed effects, isolating the effect of AI access on productivity",
+   "page": 18,
+   "estimand_id": "e_t12_t4_v",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Draft NDA, Vincent AI vs No AI on Productivity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 12 presents estimates from specifications that include participant fixed effects, isolating the effect of AI access on productivity",
+   "page": 18,
+   "estimand_id": "e_t12_t4_o",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Draft NDA, o1-preview vs No AI on Productivity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 12 presents estimates from specifications that include participant fixed effects, isolating the effect of AI access on productivity",
+   "page": 18,
+   "estimand_id": "e_t12_t5_v",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Draft motion to consolidate, Vincent AI vs No AI on Productivity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 12 presents estimates from specifications that include participant fixed effects, isolating the effect of AI access on productivity",
+   "page": 18,
+   "estimand_id": "e_t12_t5_o",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Draft motion to consolidate, o1-preview vs No AI on Productivity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 12 presents estimates from specifications that include participant fixed effects, isolating the effect of AI access on productivity",
+   "page": 18,
+   "estimand_id": "e_t12_t6_v",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Draft persuasive letter, Vincent AI vs No AI on Productivity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 12 presents estimates from specifications that include participant fixed effects, isolating the effect of AI access on productivity",
+   "page": 18,
+   "estimand_id": "e_t12_t6_o",
+   "task_id": "T6",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Draft persuasive letter, o1-preview vs No AI on Productivity for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Figure 7, indicate that while hallucinations are rare with these tools, they do occur.",
+   "page": 17,
+   "estimand_id": "e_f7_t1_v",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Draft client email, Vincent AI vs No AI on Hallucinations for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Figure 7, indicate that while hallucinations are rare with these tools, they do occur.",
+   "page": 17,
+   "estimand_id": "e_f7_t1_o",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Draft client email, o1-preview vs No AI on Hallucinations for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Figure 7, indicate that while hallucinations are rare with these tools, they do occur.",
+   "page": 17,
+   "estimand_id": "e_f7_t2_v",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Draft legal memo, Vincent AI vs No AI on Hallucinations for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Figure 7, indicate that while hallucinations are rare with these tools, they do occur.",
+   "page": 17,
+   "estimand_id": "e_f7_t2_o",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Draft legal memo, o1-preview vs No AI on Hallucinations for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Figure 7, indicate that while hallucinations are rare with these tools, they do occur.",
+   "page": 17,
+   "estimand_id": "e_f7_t3_v",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Analysis of complaint, Vincent AI vs No AI on Hallucinations for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Figure 7, indicate that while hallucinations are rare with these tools, they do occur.",
+   "page": 17,
+   "estimand_id": "e_f7_t3_o",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Analysis of complaint, o1-preview vs No AI on Hallucinations for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Figure 7, indicate that while hallucinations are rare with these tools, they do occur.",
+   "page": 17,
+   "estimand_id": "e_f7_t4_v",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Draft NDA, Vincent AI vs No AI on Hallucinations for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Figure 7, indicate that while hallucinations are rare with these tools, they do occur.",
+   "page": 17,
+   "estimand_id": "e_f7_t4_o",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Draft NDA, o1-preview vs No AI on Hallucinations for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Figure 7, indicate that while hallucinations are rare with these tools, they do occur.",
+   "page": 17,
+   "estimand_id": "e_f7_t5_v",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Draft motion to consolidate, Vincent AI vs No AI on Hallucinations for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Figure 7, indicate that while hallucinations are rare with these tools, they do occur.",
+   "page": 17,
+   "estimand_id": "e_f7_t5_o",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Draft motion to consolidate, o1-preview vs No AI on Hallucinations for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Figure 7, indicate that while hallucinations are rare with these tools, they do occur.",
+   "page": 17,
+   "estimand_id": "e_f7_t6_v",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Draft persuasive letter, Vincent AI vs No AI on Hallucinations for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Figure 7, indicate that while hallucinations are rare with these tools, they do occur.",
+   "page": 17,
+   "estimand_id": "e_f7_t6_o",
+   "task_id": "T6",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_hal",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Draft persuasive letter, o1-preview vs No AI on Hallucinations for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 14 through 17 plot two outcomes—productivity and quality—averaged across the two tasks each participant completed",
+   "page": 22,
+   "estimand_id": "e_f14",
+   "task_id": "T7",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "by first-year law school GPA",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In All tasks pooled, o1-preview vs No AI on Productivity for by first-year law school GPA",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 14 through 17 plot two outcomes—productivity and quality—averaged across the two tasks each participant completed",
+   "page": 22,
+   "estimand_id": "e_f16",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_prod",
+   "subgroup": "by first-year law school GPA",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 16"
+   ],
+   "statement": "In All tasks pooled, Vincent AI vs No AI on Productivity for by first-year law school GPA",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 14 through 17 plot two outcomes—productivity and quality—averaged across the two tasks each participant completed",
+   "page": 22,
+   "estimand_id": "e_f15",
+   "task_id": "T7",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "by first-year law school GPA",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 15"
+   ],
+   "statement": "In All tasks pooled, o1-preview vs No AI on Total Score for by first-year law school GPA",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 14 through 17 plot two outcomes—productivity and quality—averaged across the two tasks each participant completed",
+   "page": 22,
+   "estimand_id": "e_f17",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "by first-year law school GPA",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 17"
+   ],
+   "statement": "In All tasks pooled, Vincent AI vs No AI on Total Score for by first-year law school GPA",
+   "check": "page"
+  },
+  {
+   "quote": "Figures 18 and 19 illustrate this approach for o1-preview and Vincent AI, respectively.",
+   "page": 24,
+   "estimand_id": "e_f18",
+   "task_id": "T7",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "by No-AI baseline score",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 18"
+   ],
+   "statement": "In All tasks pooled, o1-preview vs No AI on Total Score for by No-AI baseline score",
+   "check": "page"
+  },
+  {
+   "quote": "Figures 18 and 19 illustrate this approach for o1-preview and Vincent AI, respectively.",
+   "page": 24,
+   "estimand_id": "e_f19",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o_qual",
+   "subgroup": "by No-AI baseline score",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 19"
+   ],
+   "statement": "In All tasks pooled, Vincent AI vs No AI on Total Score for by No-AI baseline score",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 20 displays the average responses to several survey questions, each of which we designed to elicit a distinct dimension",
+   "page": 25,
+   "estimand_id": "e_f20_sq",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_sq",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 20"
+   ],
+   "statement": "In All tasks pooled, Vincent AI vs o1-preview on Perceived quality impact for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 20 displays the average responses to several survey questions, each of which we designed to elicit a distinct dimension",
+   "page": 25,
+   "estimand_id": "e_f20_ss",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_ss",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 20"
+   ],
+   "statement": "In All tasks pooled, Vincent AI vs o1-preview on Perceived speed impact for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 20 displays the average responses to several survey questions, each of which we designed to elicit a distinct dimension",
+   "page": 25,
+   "estimand_id": "e_f20_ssat",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_ssat",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 20"
+   ],
+   "statement": "In All tasks pooled, Vincent AI vs o1-preview on Satisfaction for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 20 displays the average responses to several survey questions, each of which we designed to elicit a distinct dimension",
+   "page": 25,
+   "estimand_id": "e_f20_simp",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_simp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 20"
+   ],
+   "statement": "In All tasks pooled, Vincent AI vs o1-preview on Perceived improvement for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 20 displays the average responses to several survey questions, each of which we designed to elicit a distinct dimension",
+   "page": 25,
+   "estimand_id": "e_f20_sfut",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_sfut",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 20"
+   ],
+   "statement": "In All tasks pooled, Vincent AI vs o1-preview on Intended future use for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 20 displays the average responses to several survey questions, each of which we designed to elicit a distinct dimension",
+   "page": 25,
+   "estimand_id": "e_f20_shelp",
+   "task_id": "T7",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_shelp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 20"
+   ],
+   "statement": "In All tasks pooled, Vincent AI vs o1-preview on Perceived helpfulness for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 21 displays the average overall helpfulness ratings of the two AI tools, computed for each task",
+   "page": 25,
+   "estimand_id": "e_f21_t1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_shelp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 21"
+   ],
+   "statement": "In Draft client email, Vincent AI vs o1-preview on Perceived helpfulness for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 21 displays the average overall helpfulness ratings of the two AI tools, computed for each task",
+   "page": 25,
+   "estimand_id": "e_f21_t2",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_shelp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 21"
+   ],
+   "statement": "In Draft legal memo, Vincent AI vs o1-preview on Perceived helpfulness for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 21 displays the average overall helpfulness ratings of the two AI tools, computed for each task",
+   "page": 25,
+   "estimand_id": "e_f21_t3",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_shelp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 21"
+   ],
+   "statement": "In Analysis of complaint, Vincent AI vs o1-preview on Perceived helpfulness for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 21 displays the average overall helpfulness ratings of the two AI tools, computed for each task",
+   "page": 25,
+   "estimand_id": "e_f21_t4",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_shelp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 21"
+   ],
+   "statement": "In Draft NDA, Vincent AI vs o1-preview on Perceived helpfulness for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 21 displays the average overall helpfulness ratings of the two AI tools, computed for each task",
+   "page": 25,
+   "estimand_id": "e_f21_t5",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_shelp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 21"
+   ],
+   "statement": "In Draft motion to consolidate, Vincent AI vs o1-preview on Perceived helpfulness for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 21 displays the average overall helpfulness ratings of the two AI tools, computed for each task",
+   "page": 25,
+   "estimand_id": "e_f21_t6",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "o_shelp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 21"
+   ],
+   "statement": "In Draft persuasive letter, Vincent AI vs o1-preview on Perceived helpfulness for full sample",
+   "check": "page"
+  }
+ ]
+}

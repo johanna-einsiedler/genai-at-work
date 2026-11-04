@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI in Performance Management: AI as a Tool for Instant Assessments and Feedback in the Flow of Employee Transactions (8f5f0d2e244d)
 
-Four passes run 2026-11-04 00:57 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 99,891 input and 66,886 output tokens, about $1.00. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:33 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 100,203 input and 65,479 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -402,30 +402,31 @@ Operational diagram of the 'Insured Bot' program
 | research_design | "field_rct" (p. 5 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 4 ✓) |
-| data_source | ["experimental_data"] (p. 5 ✓) |
-| period_start_year | null (p. 6 ✓) |
+| unit_of_analysis | "individual" (p. 5 ✓) |
+| data_source | ["experimental_data", "private_admin_data"] (p. 7 ✓) |
+| period_start_year | null (p. 4 ✓) |
 | period_start_month | null |
-| period_end_year | null (p. 6 ✓) |
+| period_end_year | null (p. 4 ✓) |
 | period_end_month | null |
 | sample_size | 247 (p. 5 ✓) |
 | preregistered | "not_stated" (p. 4 ✓) |
 | incentivized | "no" (p. 10 ✓) |
-| focus_topic | ["productivity"] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "Field RCT evaluating the impact of an AI chatbot on insurance sales managers' performance." |
+| focus_topic | "productivity" (p. 4 ✓) |
+| focus_topic_secondary | [] (p. 4 ✓) |
+| focus_dimension | ["supply"] (p. 4 ✓) |
+| study_notes | "Field RCT evaluating the 3-month impact of an AI-based chatbot intervention on insurance service managers across 3 firms." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Managing insurance sales, including processing requests, concluding contracts, and attracting clients over a three-month period." |
+| task_name | "Insurance sales management" |
 | task_label | "customer_interaction" (p. 7 ✓) |
 | soc_major_group | "41" (p. 5 ✓) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "co_present" (p. 7 ✓) |
-| task_notes | "Managers in the experimental group used the chatbot to assist in these tasks." |
+| task_notes | "Managers handled incoming and outbound client interactions for insurance policies." |
 
 **Arm C**
 
@@ -435,11 +436,11 @@ Operational diagram of the 'Insured Bot' program
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "insurance service managers" (p. 5 ✓) |
+| sample_population | "insurance service managers from three multinational networked insurance companies" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Europe"] (p. 5 ✓) |
+| countries | ["Europe, unspecified"] (p. 5 ✓) |
 | n_arm | 123 (p. 5 ✓) |
 | arm_description | "Continued to work as usual without the AI chatbot intervention." (p. 5 ✓) |
 | arm_notes | null |
@@ -456,22 +457,22 @@ Operational diagram of the 'Insured Bot' program
 | arm_label | "Experimental group" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "insurance service managers" (p. 5 ✓) |
+| sample_population | "insurance service managers from three multinational networked insurance companies" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Europe"] (p. 5 ✓) |
+| countries | ["Europe, unspecified"] (p. 5 ✓) |
 | n_arm | 124 (p. 5 ✓) |
 | arm_description | "Intervention of an AI-based chatbot ('Insured Bot') in their workflow for three months." (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "Insured Bot" (p. 6 ✓) |
 | ai_role | "open_ended_assistance" (p. 6 ✓) |
-| is_agentic | false (p. 7 ✓) |
+| is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 45 result row(s) (21 reference-arm rows, 45 marked main). Quotes found: 114/114.
+1 task(s), 2 arm(s), 45 result row(s) (21 reference-arm rows, 45 marked main). Quotes found: 115/115.
 
 ### Result rows
 
@@ -585,12 +586,13 @@ Operational diagram of the 'Insured Bot' program
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 7 of 7
 - estimands: 21 in both runs, 3 only here, 0 only in r2
 - estimates: 21 stable, 3 with a differing field, 0 without a counterpart in r2, 0 extra in r2 (3 matched by their cell under another estimand)
-- design cells equal: study 12/13, tasks 3/4, arms 16/16
+- design cells equal: study 13/14, tasks 3/4, arms 16/16
+- design cells over 0 runs and the primary: 32 agree, 2 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.data_source`: the runs give ('experimental_data',) and ('experimental_data', 'private_admin_data')
-- `tasks[0].task_embodiment`: the runs give 'co_present' and 'remote'
 - `tasks[0].results[42]`: estimate est_t6_task_main: run r2 gives role=robustness
 - `tasks[0].results[43]`: estimate est_t6_contextual_main: run r2 gives role=robustness
 - `tasks[0].results[44]`: estimate est_t6_cwb_main: run r2 gives role=robustness
+- `study.data_source`: ('experimental_data', 'private_admin_data') by 2 of 3 readings; also ('experimental_data',) (1)
+- `tasks[0].task_label`: 'customer_interaction' by 2 of 3 readings; also persuasion_negotiation (1)

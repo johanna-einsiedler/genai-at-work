@@ -1,6 +1,6 @@
 # Split extraction, a trial — Tracing AI Assistance and AI Agents in Survey Research (12a1cd676850)
 
-Four passes run 2026-11-04 00:51 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 397,111 input and 161,038 output tokens, about $2.73. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:27 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 397,423 input and 160,128 output tokens, about $2.72. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1783,22 +1783,23 @@ Numbers found on the page: 2/2.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 3 ✓) |
+| scale | "micro" (p. 1 ✓) |
 | research_design | "online_rct" (p. 9 ✓) |
-| identification_strategy | "random_assignment" (p. 3 ✓) |
-| experimental_design | "across_person" (p. 3 ✓) |
-| unit_of_analysis | "individual" (p. 3 ✓) |
+| identification_strategy | "random_assignment" (p. 10 ✓) |
+| experimental_design | "across_person" (p. 11 ✓) |
+| unit_of_analysis | "individual" (p. 10 ✓) |
 | data_source | ["experimental_data"] (p. 9 ✓) |
-| period_start_year | null (p. 26 ✓) |
+| period_start_year | null (p. 9 ✓) |
 | period_start_month | null |
-| period_end_year | null (p. 26 ✓) |
+| period_end_year | null (p. 9 ✓) |
 | period_end_month | null |
 | sample_size | 1718 (p. 26 ✓) |
 | preregistered | "yes" (p. 11 ✓) |
-| incentivized | "not_stated" (p. 26 ✓) |
-| focus_topic | ["other"] [proposed: survey data quality and response authorship] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 6 ✓) |
-| study_notes | "The paper uses an embedded experiment to detect AI assistance and AI agents in open-ended survey tasks." |
+| incentivized | "yes" (p. 26 ✓) |
+| focus_topic | "other" [proposed: Survey data quality and detection of AI-assisted responses] (p. 4 ✗) |
+| focus_topic_secondary | [] (p. 4 ✗) |
+| focus_dimension | ["supply"] (p. 16 ✓) |
+| study_notes | "The study tests a framework to detect AI usage among human survey respondents using an embedded AI writing assistant. It also benchmarks detection against synthetic AI agents completing the survey." |
 
 ### Task T1
 
@@ -1806,11 +1807,11 @@ Numbers found on the page: 2/2.
 |---|---|
 | task_id | "T1" |
 | task_name | "Open-ended summary task" |
-| task_label | "summarizing_synthesis" (p. 30 ✓) |
-| soc_major_group | "not_applicable" (p. 30 ✓) |
-| task_structure | "open_ended" (p. 30 ✓) |
-| task_embodiment | "remote" (p. 30 ✓) |
-| task_notes | "Respondents were asked to write a summary of a randomly assigned short article." |
+| task_label | "summarizing_synthesis" (p. 10 ✓) |
+| soc_major_group | "not_applicable" (p. 10 ✓) |
+| task_structure | "open_ended" (p. 10 ✓) |
+| task_embodiment | "remote" (p. 10 ✓) |
+| task_notes | "Participants read short articles and summarized them." |
 
 **Arm C**
 
@@ -1849,10 +1850,10 @@ Numbers found on the page: 2/2.
 | n_arm | 436 (p. 12 ✓) |
 | arm_description | "Optional embedded AI writing assistant" (p. 11 ✓) |
 | arm_notes | null |
-| ai_model | "OpenAI API" (p. 10 ✓) |
-| ai_role | "open_ended_assistance" (p. 30 ✓) |
-| is_agentic | false (p. 30 ✓) |
-| ai_measure | "experimental_access" (p. 10 ✓) |
+| ai_model | "gpt-4o-mini" (p. 41 ✓) |
+| ai_role | "open_ended_assistance" (p. 11 ✓) |
+| is_agentic | false (p. 11 ✓) |
+| ai_measure | "experimental_access" (p. 11 ✓) |
 
 **Arm T2**
 
@@ -1870,10 +1871,10 @@ Numbers found on the page: 2/2.
 | n_arm | 416 (p. 12 ✓) |
 | arm_description | "Embedded AI writing assistant with long-term automation framing (employer intent)" (p. 12 ✓) |
 | arm_notes | null |
-| ai_model | "OpenAI API" (p. 10 ✓) |
-| ai_role | "open_ended_assistance" (p. 30 ✓) |
-| is_agentic | false (p. 30 ✓) |
-| ai_measure | "experimental_access" (p. 10 ✓) |
+| ai_model | "gpt-4o-mini" (p. 41 ✓) |
+| ai_role | "open_ended_assistance" (p. 26 ✓) |
+| is_agentic | false (p. 26 ✓) |
+| ai_measure | "experimental_access" (p. 26 ✓) |
 
 **Arm T3**
 
@@ -1891,10 +1892,10 @@ Numbers found on the page: 2/2.
 | n_arm | 438 (p. 12 ✓) |
 | arm_description | "Low-quality embedded AI writing assistant" (p. 12 ✓) |
 | arm_notes | null |
-| ai_model | "OpenAI API" (p. 10 ✓) |
-| ai_role | "open_ended_assistance" (p. 30 ✓) |
-| is_agentic | false (p. 30 ✓) |
-| ai_measure | "experimental_access" (p. 10 ✓) |
+| ai_model | "gpt-4o-mini" (p. 41 ✓) |
+| ai_role | "open_ended_assistance" (p. 26 ✓) |
+| is_agentic | false (p. 26 ✓) |
+| ai_measure | "experimental_access" (p. 26 ✓) |
 
 **Arm T4**
 
@@ -1905,7 +1906,7 @@ Numbers found on the page: 2/2.
 | is_baseline | false |
 | control_type | null (p. 14 ✓) |
 | sample_population | "scripted browser-based agent" (p. 13 ✓) |
-| sample_population_type | "other" [proposed: synthetic survey agent] (p. 13 ✓) |
+| sample_population_type | "other" [proposed: synthetic AI agents] (p. 13 ✓) |
 | sample_expertise | "not_applicable" (p. 13 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 13 ✓) |
 | countries | ["online, unspecified"] (p. 13 ✓) |
@@ -1914,8 +1915,8 @@ Numbers found on the page: 2/2.
 | arm_notes | null |
 | ai_model | "gpt-4o-mini" (p. 13 ✓) |
 | ai_role | "ai_only" (p. 13 ✓) |
-| is_agentic | true (p. 17 ✓) |
-| ai_measure | "experimental_access" (p. 18 ✓) |
+| is_agentic | true (p. 13 ✓) |
+| ai_measure | "experimental_access" (p. 13 ✓) |
 
 **Arm T5**
 
@@ -1926,7 +1927,7 @@ Numbers found on the page: 2/2.
 | is_baseline | false |
 | control_type | null (p. 20 ✓) |
 | sample_population | "open-weight Qwen3-4B-Instruct-2507-4bit model" (p. 45 ✓) |
-| sample_population_type | "other" [proposed: synthetic survey agent] (p. 45 ✓) |
+| sample_population_type | "other" [proposed: synthetic AI agents] (p. 45 ✓) |
 | sample_expertise | "not_applicable" (p. 45 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 45 ✓) |
 | countries | ["online, unspecified"] (p. 45 ✓) |
@@ -1934,13 +1935,13 @@ Numbers found on the page: 2/2.
 | arm_description | "Scripted browser-based agent using Qwen3 4B" (p. 20 ✓) |
 | arm_notes | null |
 | ai_model | "Qwen3-4B-Instruct-2507-4bit" (p. 45 ✓) |
-| ai_role | "ai_only" (p. 17 ✓) |
-| is_agentic | true (p. 17 ✓) |
-| ai_measure | "experimental_access" (p. 18 ✓) |
+| ai_role | "ai_only" (p. 45 ✓) |
+| is_agentic | true (p. 45 ✓) |
+| ai_measure | "experimental_access" (p. 45 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 6 arm(s), 111 result row(s) (30 reference-arm rows, 94 marked main). Quotes found: 285/285.
+1 task(s), 6 arm(s), 111 result row(s) (30 reference-arm rows, 94 marked main). Quotes found: 284/286.
 
 ### Result rows
 
@@ -2058,8 +2059,10 @@ Numbers found on the page: 2/2.
 | T1 | T1 | C | Similarity to AI baseline | Low prior AI familiarity |  | main | ✓ |  |  |  | 0.125 |  |  | text |
 | T1 | T1 | C | Similarity to AI baseline | Low prior AI familiarity |  | main | ✓ |  |  |  | 0.236 |  |  | text |
 
-### Checks: 49 failing, 322 warnings
+### Checks: 51 failing, 322 warnings
 
+- **fail** `study.focus_topic` quote_not_found: quote not found in the PDF text (p. 4): "response authorship as an ongoing measurement problem for survey research"
+- **fail** `study.focus_topic_secondary` quote_not_found: quote not found in the PDF text (p. 4): "response authorship as an ongoing measurement problem for survey research"
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 2677 exceeds sample_size 1718
 - **fail** `tasks[0].results[79]` duplicate_main: a second main row for the same estimand
 - **fail** `tasks[0].results[80]` duplicate_main: a second main row for the same estimand
@@ -2176,11 +2179,5 @@ Numbers found on the page: 2/2.
 - tasks: 1 of 1 aligned (1 in r2); arms 6 of 6; outcomes 17 of 20
 - estimands: 147 in both runs, 21 only here, 26 only in r2
 - estimates: 43 stable, 0 with a differing field, 38 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 13/13, tasks 4/4, arms 44/48
-
-Disagreements:
-
-- `tasks[0].arms[1].ai_model`: the runs give 'OpenAI API' and 'gpt-4o-mini'
-- `tasks[0].arms[2].ai_model`: the runs give 'OpenAI API' and 'gpt-4o-mini'
-- `tasks[0].arms[3].ai_model`: the runs give 'OpenAI API' and 'gpt-4o-mini'
-- `tasks[0].arms[5].ai_model`: the runs give 'Qwen3-4B-Instruct-2507-4bit' and 'Qwen3 4B'
+- design cells equal: study 14/14, tasks 4/4, arms 45/48
+- design cells over 0 runs and the primary: 63 agree, 0 settled by a majority (uncertainty marker), 0 unsettled (for a coder)

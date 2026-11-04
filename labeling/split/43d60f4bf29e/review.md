@@ -1,6 +1,6 @@
 # Split extraction, a trial — Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality (43d60f4bf29e)
 
-Four passes run 2026-11-04 00:55 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 171,054 input and 109,749 output tokens, about $1.66. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:28 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 171,366 input and 110,254 output tokens, about $1.67. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -818,34 +818,35 @@ Displays the treatment effect size in percentage change for several metrics in t
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 5 ✓) |
+| scale | "micro" (p. 4 ✓) |
 | research_design | "other" [proposed: laboratory-in-the-field experiment] (p. 3 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 6 ✓) |
 | unit_of_analysis | "individual" (p. 5 ✓) |
 | data_source | ["experimental_data"] (p. 5 ✓) |
 | period_start_year | 2023 (p. 6 ✓) |
-| period_start_month | 4 |
-| period_end_year | 2023 (p. 5 ✓) |
+| period_start_month | null |
+| period_end_year | 2023 (p. 6 ✓) |
 | period_end_month | null |
 | sample_size | 758 (p. 5 ✓) |
 | preregistered | "yes" (p. 5 ✓) |
 | incentivized | "yes" (p. 7 ✓) |
-| focus_topic | ["productivity"] (p. 4 ✓) |
-| focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The study tests the effects of AI on knowledge workers via an 'inside the frontier' task and an 'outside the frontier' task." |
+| focus_topic | "productivity" (p. 4 ✓) |
+| focus_topic_secondary | ["substitute_complement"] (p. 3 ✓) |
+| focus_dimension | ["supply"] (p. 4 ✓) |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Inside the frontier experimental task" |
-| task_label | "other" [proposed: mixed knowledge work tasks] (p. 7 ✓) |
-| soc_major_group | "13" (p. 3 ✓) |
+| task_name | "Conceptualizing a footwear idea for niche markets and delineating every step involved from prototype description to market segmentation to entering the market" |
+| task_label | "other" [proposed: mixed knowledge tasks] (p. 7 ✓) |
+| soc_major_group | "13" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "Participants completed a baseline task before being treated and proceeding to the 18 experimental subtasks." |
+| task_notes | null |
 
 **Arm C**
 
@@ -857,9 +858,9 @@ Displays the treatment effect size in percentage change for several metrics in t
 | control_type | "no_ai_concurrent" (p. 7 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 130 (p. 6 ✓) |
 | arm_description | "Proceeded without AI support." (p. 7 ✓) |
 | arm_notes | null |
@@ -878,9 +879,9 @@ Displays the treatment effect size in percentage change for several metrics in t
 | control_type | null (p. 7 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 129 (p. 6 ✓) |
 | arm_description | "Assistance of an AI tool based on GPT-4." (p. 7 ✓) |
 | arm_notes | null |
@@ -899,9 +900,9 @@ Displays the treatment effect size in percentage change for several metrics in t
 | control_type | null (p. 7 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 126 (p. 6 ✓) |
 | arm_description | "Assistance of an AI tool based on GPT-4 and received a supplementary prompt engineering overview." (p. 7 ✓) |
 | arm_notes | null |
@@ -915,12 +916,12 @@ Displays the treatment effect size in percentage change for several metrics in t
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Outside the frontier experimental task" |
-| task_label | "advising_recommending" (p. 11 ✓) |
-| soc_major_group | "13" (p. 3 ✓) |
+| task_name | "Analyzing brand performance using insights from interviews and financial data to pinpoint which brand holds the most potential for growth and suggest actions to improve it." |
+| task_label | "problem_solving_reasoning" (p. 5 ✓) |
+| soc_major_group | "13" (p. 5 ✓) |
 | task_structure | "closed" (p. 12 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "This task was designed such that simple AI prompting would yield the wrong strategic answer unless actively guided by human insights." |
+| task_notes | null |
 
 **Arm T3**
 
@@ -932,9 +933,9 @@ Displays the treatment effect size in percentage change for several metrics in t
 | control_type | "no_ai_concurrent" (p. 7 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 129 (p. 6 ✓) |
 | arm_description | "Proceeded without AI support." (p. 7 ✓) |
 | arm_notes | null |
@@ -953,9 +954,9 @@ Displays the treatment effect size in percentage change for several metrics in t
 | control_type | null (p. 7 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 119 (p. 6 ✓) |
 | arm_description | "Assistance of an AI tool based on GPT-4." (p. 7 ✓) |
 | arm_notes | null |
@@ -974,9 +975,9 @@ Displays the treatment effect size in percentage change for several metrics in t
 | control_type | null (p. 7 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 125 (p. 6 ✓) |
 | arm_description | "Assistance of an AI tool based on GPT-4 and received a supplementary prompt engineering overview." (p. 7 ✓) |
 | arm_notes | null |
@@ -987,7 +988,7 @@ Displays the treatment effect size in percentage change for several metrics in t
 
 ## The assembled record and its checks
 
-2 task(s), 6 arm(s), 112 result row(s) (22 reference-arm rows, 55 marked main). Quotes found: 303/303.
+2 task(s), 6 arm(s), 112 result row(s) (22 reference-arm rows, 55 marked main). Quotes found: 304/304.
 
 ### Result rows
 
@@ -1192,13 +1193,11 @@ Displays the treatment effect size in percentage change for several metrics in t
 - tasks: 2 of 2 aligned (2 in r2); arms 6 of 6; outcomes 9 of 9
 - estimands: 33 in both runs, 0 only here, 0 only in r2
 - estimates: 29 stable, 61 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 11/13, tasks 6/8, arms 48/48
+- design cells equal: study 12/14, tasks 7/8, arms 48/48
+- design cells over 0 runs and the primary: 67 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.research_design`: the runs give 'other' and 'field_rct'
-- `study.focus_topic`: the runs give ('productivity',) and ('inequality', 'productivity')
-- `tasks[0].task_label`: the runs give 'other' and 'ideation'
 - `tasks[0].results[2]`: estimate E1_2: run r2 gives role=supporting
 - `tasks[0].results[3]`: estimate E1_3: run r2 gives role=supporting
 - `tasks[0].results[4]`: estimate E1_4: run r2 gives p_value=0.0, role=robustness
@@ -1237,7 +1236,6 @@ Disagreements:
 - `tasks[0].results[61]`: estimate E32_3: run r2 gives role=supporting
 - `tasks[0].results[64]`: estimate E33_2: run r2 gives role=supporting
 - `tasks[0].results[65]`: estimate E33_3: run r2 gives role=supporting
-- `tasks[1].task_label`: the runs give 'advising_recommending' and 'problem_solving_reasoning'
 - `tasks[1].results[2]`: estimate E13_2: run r2 gives role=supporting
 - `tasks[1].results[3]`: estimate E13_3: run r2 gives role=supporting
 - `tasks[1].results[4]`: estimate E13_4: run r2 gives role=robustness
@@ -1261,3 +1259,6 @@ Disagreements:
 - `tasks[1].results[31]`: estimate E20_2: run r2 gives role=supporting
 - `tasks[1].results[32]`: estimate E20_3: run r2 gives p_value=0.0, role=robustness
 - `tasks[1].results[35]`: estimate E21_2: run r2 gives role=supporting
+- `study.research_design`: 'field_rct' by 2 of 3 readings; also other (1)
+- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('substitute_complement',) (1)
+- `tasks[0].task_label`: 'ideation' by 2 of 3 readings; also other (1)

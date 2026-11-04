@@ -1,6 +1,6 @@
 # Split extraction, a trial — Collaborating with AI Agents: Field Experiments on Teamwork, Productivity, and Performance (23362b2f0f92)
 
-Four passes run 2026-11-04 00:53 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 160,162 input and 111,689 output tokens, about $1.66. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:26 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 160,474 input and 113,818 output tokens, about $1.69. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -942,11 +942,11 @@ Shows a screenshot of the survey UI with no numbers estimating an effect.
 | field | value |
 |---|---|
 | scale | "micro" (p. 4 ✓) |
-| research_design | "online_rct" (p. 4 ✓) |
-| identification_strategy | "random_assignment" (p. 14 ✓) |
-| experimental_design | "across_person" (p. 11 ✓) |
+| research_design | "online_rct" (p. 3 ✗) |
+| identification_strategy | "random_assignment" (p. 4 ✓) |
+| experimental_design | "across_person" (p. 4 ✓) |
 | unit_of_analysis | "individual" (p. 19 ✓) |
-| data_source | ["experimental_data"] (p. 3 ✓) |
+| data_source | ["experimental_data", "online_platform_data"] (p. 4 ✓) |
 | period_start_year | 2024 (p. 15 ✓) |
 | period_start_month | 10 |
 | period_end_year | 2025 (p. 19 ✓) |
@@ -954,9 +954,10 @@ Shows a screenshot of the survey UI with no numbers estimating an effect.
 | sample_size | 2234 (p. 15 ✓) |
 | preregistered | "yes" (p. 11 ✓) |
 | incentivized | "yes" (p. 16 ✓) |
-| focus_topic | ["productivity"] (p. 31 ✓) |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study involved participants creating ads on a custom platform (Pairit), followed by evaluating their real-world performance on social media platform X." |
+| focus_topic | "productivity" (p. 4 ✓) |
+| focus_topic_secondary | [] (p. 4 ✓) |
+| focus_dimension | ["supply"] (p. 22 ✓) |
+| study_notes | "The field experiment runs ads on X to measure click-through rate, cost-per-click, view metrics, etc. The lab experiment measures work process, time, and ad quality among participants." |
 
 ### Task T1
 
@@ -967,8 +968,8 @@ Shows a screenshot of the survey UI with no numbers estimating an effect.
 | task_label | "visual_design" (p. 4 ✓) |
 | soc_major_group | "27" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 4 ✓) |
-| task_embodiment | "remote" (p. 14 ✓) |
-| task_notes | "Participants were randomly paired with either a human or an AI to design digital ads (text + visual content)." |
+| task_embodiment | "remote" (p. 4 ✓) |
+| task_notes | null |
 
 **Arm C**
 
@@ -978,18 +979,18 @@ Shows a screenshot of the survey UI with no numbers estimating an effect.
 | arm_label | "Human-Human" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 14 ✓) |
-| sample_population | "representative of the U.S. population, were recruited through Prolific" (p. 4 ✓) |
+| sample_population | "participants, representative of the U.S. population, were recruited through Prolific" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 4 ✓) |
-| sample_representativeness | "representative_sample" (p. 4 ✓) |
-| countries | ["USA"] (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["United States"] (p. 15 ✓) |
 | n_arm | 976 (p. 15 ✓) |
 | arm_description | "Participants collaborated with another human participant." (p. 14 ✓) |
 | arm_notes | null |
-| ai_model | null |
+| ai_model | null (p. 11 ✓) |
 | ai_role | "none" (p. 11 ✓) |
-| is_agentic | null |
-| ai_measure | null |
+| is_agentic | null (p. 11 ✓) |
+| ai_measure | null (p. 11 ✓) |
 
 **Arm T1**
 
@@ -999,22 +1000,22 @@ Shows a screenshot of the survey UI with no numbers estimating an effect.
 | arm_label | "Human-AI" |
 | is_baseline | false |
 | control_type | null (p. 14 ✓) |
-| sample_population | "representative of the U.S. population, were recruited through Prolific" (p. 4 ✓) |
+| sample_population | "participants, representative of the U.S. population, were recruited through Prolific" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 4 ✓) |
-| sample_representativeness | "representative_sample" (p. 4 ✓) |
-| countries | ["USA"] (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["United States"] (p. 15 ✓) |
 | n_arm | 1258 (p. 15 ✓) |
 | arm_description | "Participants collaborated with an AI agent with full context of the user interface." (p. 14 ✓) |
 | arm_notes | null |
-| ai_model | "OpenAI’s multimodal gpt-4o model (specifically gpt-4o-2024-08-06)" (p. 12 ✓) |
-| ai_role | "open_ended_assistance" (p. 12 ✓) |
+| ai_model | "gpt-4o-2024-08-06" (p. 12 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
 | is_agentic | true (p. 3 ✓) |
-| ai_measure | "experimental_access" (p. 14 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 125 result row(s) (55 reference-arm rows, 110 marked main). Quotes found: 237/237.
+1 task(s), 2 arm(s), 125 result row(s) (55 reference-arm rows, 110 marked main). Quotes found: 240/241.
 
 ### Result rows
 
@@ -1146,8 +1147,9 @@ Shows a screenshot of the survey UI with no numbers estimating an effect.
 | T1 | C |  | Click likelihood (AI rating) | Human Image Edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Click, row # Human Image Edits×(H-AI) |
 | T1 | T1 | C | Click likelihood (AI rating) | Human Image Edits |  | main | ✓ |  |  |  | 0.999* | 0.477 | * | Table H, col Click, row # Human Image Edits×(H-AI) |
 
-### Checks: 19 failing, 230 warnings
+### Checks: 20 failing, 230 warnings
 
+- **fail** `study.research_design` quote_not_found: quote not found in the PDF text (p. 3): "we conducted a large-scale randomized study of human-AI collaboration on advertising design and creation"
 - **fail** `tasks[0].results[100].effect:effect_value` number_not_in_quote: effect_value = 0.03 does not appear in its quote
 - **fail** `tasks[0].results[106].effect:effect_value` number_not_in_quote: effect_value = -0.019 does not appear in its quote
 - **fail** `tasks[0].results[118].effect:effect_value` number_not_in_quote: effect_value = -0.061 does not appear in its quote
@@ -1234,11 +1236,11 @@ Shows a screenshot of the survey UI with no numbers estimating an effect.
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 28 of 28
 - estimands: 43 in both runs, 12 only here, 0 only in r2
 - estimates: 42 stable, 8 with a differing field, 20 without a counterpart in r2, 2 extra in r2 (2 matched by their cell under another estimand)
-- design cells equal: study 13/13, tasks 4/4, arms 15/16
+- design cells equal: study 13/14, tasks 3/4, arms 14/16
+- design cells over 0 runs and the primary: 29 agree, 5 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].arms[1].ai_model`: the runs give 'OpenAI’s multimodal gpt-4o model (specifically gpt-4o-2024-08-06)' and 'gpt-4o'
 - `tasks[0].results[8]`: estimate E3_2: run r2 gives effect_value=0.432, se=0.052
 - `tasks[0].results[16]`: estimate E5_2: run r2 gives effect_value=0.027, se=0.044
 - `tasks[0].results[26]`: estimate E9_2: run r2 gives effect_value=0.012, se=0.037
@@ -1247,3 +1249,8 @@ Disagreements:
 - `tasks[0].results[64]`: estimate E26_2: run r2 gives effect_value=0.12, se=0.031
 - `tasks[0].results[67]`: estimate E27_2: run r2 gives role=main
 - `tasks[0].results[69]`: estimate E28_1: run r2 gives effect_value=0.04, se=0.027, role=robustness
+- `study.data_source`: ('experimental_data',) by 2 of 3 readings; also ('experimental_data', 'online_platform_data') (1)
+- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('substitute_complement',) (1)
+- `tasks[0].task_label`: 'other' by 2 of 3 readings; also visual_design (1)
+- `tasks[0].arms[0].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also representative_sample (1)
+- `tasks[0].arms[1].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also representative_sample (1)

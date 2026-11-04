@@ -1,0 +1,246 @@
+{
+ "prompt": "c2a07a9c54",
+ "model": "gemini-3.1-pro-preview",
+ "tasks": {
+  "T1": {
+   "runs": {
+    "r1": {
+     "task_label": "advising_recommending",
+     "task_label_also": [
+      "problem_solving_reasoning",
+      "writing"
+     ],
+     "confidence": 0.8,
+     "reason": "The task involves generating open-ended answers to patient questions regarding their disease, prognosis, and management based on medical images, which constitutes providing tailored clinical advice."
+    },
+    "r2": {
+     "task_label": "advising_recommending",
+     "task_label_also": [
+      "problem_solving_reasoning",
+      "classification_detection"
+     ],
+     "confidence": 0.8,
+     "reason": "The task involves answering patient questions about diseases, etiology, prognosis, and management based on individual fundus images, which aligns with providing tailored medical advice and clinical reasoning."
+    }
+   },
+   "adopted": "advising_recommending",
+   "settled_by": "two runs",
+   "confidence": 0.8,
+   "also": [
+    "classification_detection",
+    "problem_solving_reasoning",
+    "writing"
+   ],
+   "task_label_d": "advising_recommending"
+  },
+  "T2": {
+   "runs": {
+    "r1": {
+     "task_label": "classification_detection",
+     "task_label_also": [
+      "evaluation_selection"
+     ],
+     "confidence": 1.0,
+     "reason": "The core activity is detecting the presence of specific diseases from medical images, which aligns perfectly with classification and detection."
+    },
+    "r2": {
+     "task_label": "classification_detection",
+     "task_label_also": [
+      "problem_solving_reasoning"
+     ],
+     "confidence": 1,
+     "reason": "The task involves detecting and classifying retinal diseases from medical images, which is a classic classification/detection task."
+    }
+   },
+   "adopted": "classification_detection",
+   "settled_by": "two runs",
+   "confidence": 1.0,
+   "also": [
+    "evaluation_selection",
+    "problem_solving_reasoning"
+   ],
+   "task_label_d": "classification_detection"
+  },
+  "T3": {
+   "runs": {
+    "r1": {
+     "task_label": "classification_detection",
+     "task_label_also": [
+      "problem_solving_reasoning"
+     ],
+     "confidence": 0.9,
+     "reason": "Diagnosing rare eye diseases from medical images (CFPs) involves assigning a specific medical condition to a case, which aligns with classification and detection tasks."
+    },
+    "r2": {
+     "task_label": "classification_detection",
+     "task_label_also": [
+      "problem_solving_reasoning"
+     ],
+     "confidence": 0.8,
+     "reason": "The task involves diagnosing diseases from medical images and records, which is a form of medical image classification and diagnostic reasoning."
+    }
+   },
+   "adopted": "classification_detection",
+   "settled_by": "two runs",
+   "confidence": 0.85,
+   "also": [
+    "problem_solving_reasoning"
+   ],
+   "task_label_d": "problem_solving_reasoning"
+  },
+  "T4": {
+   "runs": {
+    "r1": {
+     "task_label": "writing",
+     "task_label_also": [
+      "problem_solving_reasoning",
+      "classification_detection"
+     ],
+     "confidence": 0.8,
+     "reason": "The participants were tasked with drafting clinical FFA reports, which involves producing new prose (writing) based on medical reasoning and visual interpretation of clinical images."
+    },
+    "r2": {
+     "task_label": "problem_solving_reasoning",
+     "task_label_also": [
+      "writing",
+      "classification_detection",
+      "advising_recommending"
+     ],
+     "confidence": 0.5,
+     "reason": "The core cognitive activity is interpreting clinical images to deduce medical findings, with the written report serving as the medium for these diagnostic judgments."
+    },
+    "r3": {
+     "task_label": "problem_solving_reasoning",
+     "task_label_also": [
+      "writing",
+      "classification_detection"
+     ],
+     "confidence": 0.8,
+     "reason": "The core task involves clinical reasoning to interpret medical images (FFA) and diagnose findings, with writing serving as the medium for the resulting report."
+    }
+   },
+   "adopted": "problem_solving_reasoning",
+   "settled_by": "third run",
+   "confidence": 0.7,
+   "also": [
+    "advising_recommending",
+    "classification_detection",
+    "problem_solving_reasoning",
+    "writing"
+   ],
+   "task_label_d": "writing"
+  },
+  "T5": {
+   "runs": {
+    "r1": {
+     "task_label": "classification_detection",
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "Identifying eye diseases from standard color fundus photography is a medical image classification and detection task."
+    },
+    "r2": {
+     "task_label": "classification_detection",
+     "task_label_also": [
+      "problem_solving_reasoning"
+     ],
+     "confidence": 1.0,
+     "reason": "The task involves detecting eye diseases from color fundus photographs, which is a classic classification/detection task in medical imaging."
+    }
+   },
+   "adopted": "classification_detection",
+   "settled_by": "two runs",
+   "confidence": 1.0,
+   "also": [
+    "problem_solving_reasoning"
+   ],
+   "task_label_d": "classification_detection"
+  },
+  "T6": {
+   "runs": {
+    "r1": {
+     "task_label": "classification_detection",
+     "task_label_also": [
+      "problem_solving_reasoning"
+     ],
+     "confidence": 1,
+     "reason": "The core activity is detecting eye diseases from color fundus photographs, which fits perfectly under classification and detection of abnormalities in medical imaging."
+    },
+    "r2": {
+     "task_label": "classification_detection",
+     "task_label_also": [
+      "problem_solving_reasoning"
+     ],
+     "confidence": 1,
+     "reason": "Identifying eye diseases from Color Fundus Photography (CFP) images involves classifying the images into predefined disease categories."
+    }
+   },
+   "adopted": "classification_detection",
+   "settled_by": "two runs",
+   "confidence": 1.0,
+   "also": [
+    "problem_solving_reasoning"
+   ],
+   "task_label_d": "classification_detection"
+  },
+  "T7": {
+   "runs": {
+    "r1": {
+     "task_label": "classification_detection",
+     "task_label_also": [
+      "problem_solving_reasoning",
+      "evaluation_selection"
+     ],
+     "confidence": 1,
+     "reason": "The core activity is detecting and identifying eye diseases from medical images, which is a classification and detection task."
+    },
+    "r2": {
+     "task_label": "classification_detection",
+     "task_label_also": [
+      "problem_solving_reasoning"
+     ],
+     "confidence": 1,
+     "reason": "The core activity is detecting eye diseases from CFP and OCT images, which involves classifying the medical images into disease categories."
+    }
+   },
+   "adopted": "classification_detection",
+   "settled_by": "two runs",
+   "confidence": 1.0,
+   "also": [
+    "evaluation_selection",
+    "problem_solving_reasoning"
+   ],
+   "task_label_d": "classification_detection"
+  },
+  "T8": {
+   "runs": {
+    "r1": {
+     "task_label": "advising_recommending",
+     "task_label_also": [
+      "classification_detection",
+      "writing"
+     ],
+     "confidence": 0.5,
+     "reason": "The task requires ophthalmologists to diagnose conditions from clinical images (classification_detection) and provide tailored patient management and referral suggestions (advising_recommending)."
+    },
+    "r2": {
+     "task_label": "advising_recommending",
+     "task_label_also": [
+      "classification_detection",
+      "problem_solving_reasoning"
+     ],
+     "confidence": 0.8,
+     "reason": "The task involves diagnosing patients from images (classification) and providing tailored management and referral suggestions (advising/recommending)."
+    }
+   },
+   "adopted": "advising_recommending",
+   "settled_by": "two runs",
+   "confidence": 0.65,
+   "also": [
+    "classification_detection",
+    "problem_solving_reasoning",
+    "writing"
+   ],
+   "task_label_d": "classification_detection"
+  }
+ }
+}

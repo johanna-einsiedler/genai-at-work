@@ -6,25 +6,25 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "6c52644521",
- "extracted_at": "2026-11-04 00:59",
+ "schema_hash": "b5d92dfcbc",
+ "extracted_at": "2026-11-04 05:36",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
  "n_results": 36,
- "quotes_total": 99,
+ "quotes_total": 100,
  "quotes_failed": 0,
  "issues_fail": 0,
- "issues_warn": 23,
+ "issues_warn": 20,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 13,
   "referenced": 4,
   "ratio": 0.3076923076923077
  },
  "usage": {
-  "input_tokens": 77500,
-  "output_tokens": 26632,
-  "thinking_tokens": 38082
+  "input_tokens": 77812,
+  "output_tokens": 26538,
+  "thinking_tokens": 40595
  },
  "record": {
   "study": {
@@ -56,10 +56,10 @@
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "assigned each to complete two occupation-specific, incentivized writing tasks",
+    "quote": "we recruited 453 experienced, college-educated professionals... and assigned each to complete two occupation-specific, incentivized writing tasks",
     "page": 1,
     "proposed": null,
-    "_check": "page"
+    "_check": "fragments"
    },
    "data_source": {
     "value": [
@@ -86,7 +86,7 @@
    "period_end_month": 2,
    "sample_size": {
     "value": 453,
-    "quote": "we recruited 453 experienced, college-educated professionals",
+    "quote": "we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
     "page": 1,
     "_check": "page"
    },
@@ -103,20 +103,26 @@
     "_check": "page"
    },
    "focus_topic": {
-    "value": [
-     "productivity",
-     "inequality"
-    ],
-    "quote": "How does access to generative AI systems affect workers’ productivity in existing tasks? ... Furthermore, inequalities between workers could either decrease if lower-ability workers are supported more by ChatGPT or increase if higher-ability workers have the skills necessary to take advantage of the new technology.",
+    "value": "productivity",
+    "quote": "RQ1: How does access to generative AI systems affect workers’ productivity in existing tasks?",
     "page": 1,
     "proposed": null,
-    "_check": "fragments"
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [
+     "inequality"
+    ],
+    "quote": "RQ2: Do these systems differentially affect low- and high-ability workers?",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "How does access to generative AI systems affect workers’ productivity in existing tasks?",
+    "quote": "RQ1: How does access to generative AI systems affect workers’ productivity in existing tasks?",
     "page": 1,
     "_check": "page"
    },
@@ -124,7 +130,19 @@
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "The research design, data source, sample size, and duration are explicitly detailed in the introductory and methods sections."
+     "notes": "The paper explicitly states the research design, timeline, and sample size."
+    }
+   },
+   "_runs": {
+    "found": 2,
+    "of": 3,
+    "alt": {
+     "experimental_design": [
+      [
+       "within_person",
+       1
+      ]
+     ]
     }
    }
   },
@@ -134,10 +152,11 @@
     "task_name": "Occupation-specific writing tasks",
     "task_label": {
      "value": "writing",
-     "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments",
+     "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails",
      "page": 1,
      "proposed": null,
-     "_check": "page"
+     "_check": "page",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "not_applicable",
@@ -147,9 +166,9 @@
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "Evaluators were asked to treat the output as if encountered in a work setting and were incentivized to grade outputs carefully on a scale of 1 to 7",
+     "quote": "Output quality was assessed by blinded experienced professionals working in the same occupations... graded outputs carefully on a scale of 1 to 7",
      "page": 1,
-     "_check": "page"
+     "_check": "table_cells"
     },
     "task_embodiment": {
      "value": "remote",
@@ -158,38 +177,38 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Participants were experienced, college-educated professionals. The tasks did not require context-specific knowledge or precise factual accuracy.",
-     "quote": "The tasks demanded clear, persuasive, relatively generic writing... They did not require context-specific knowledge or precise factual accuracy.",
-     "page": 4,
+     "value": "Participants needed to possess domain knowledge relevant to their specific professions, such as marketing, data analysis, or HR, to write contextually appropriate outputs.",
+     "quote": "experienced, college-educated professionals... designed to resemble real tasks performed in these occupations.",
+     "page": 1,
      "_check": "fragments"
     },
     "goal_path_specification": {
-     "value": "Participants were assigned to complete short, occupation-specific writing tasks graded on a scale of 1 to 7 by peer evaluators.",
-     "quote": "Evaluators were asked to treat the output as if encountered in a work setting and were incentivized to grade outputs carefully on a scale of 1 to 7",
-     "page": 1,
-     "_check": "page"
-    },
-    "interdependence": {
-     "value": "Each participant completed two separate, self-contained 20- to 30-min writing tasks.",
-     "quote": "assigned each to complete two occupation-specific, incentivized writing tasks",
-     "page": 1,
-     "_check": "page"
-    },
-    "resources_context": {
-     "value": "Tasks were self-contained and could be executed based on short descriptions without requiring extensive outside context.",
+     "value": "The tasks involved writing short documents like press releases or analysis plans based on self-contained prompts, providing a clear objective but leaving the exact writing approach open.",
      "quote": "The tasks could also be described through short, self-contained prompts, making use of ChatGPT easy",
      "page": 5,
      "_check": "page"
     },
-    "task_notes": "Since the sample draws from a variety of distinct professions and covers various types of writing deliverables for those professions, the occupation falls under 'not_applicable'.",
+    "interdependence": {
+     "value": "The tasks were short, independent writing assignments without complex, interdependent subcomponents where early errors would be hard to spot.",
+     "quote": "comprised 20- to 30-min assignments designed to resemble real tasks performed in these occupations.",
+     "page": 1,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "The tasks were self-contained and did not require external research, fact-checking, or specific contextual knowledge of a real firm.",
+     "quote": "They did not require context-specific knowledge or precise factual accuracy.",
+     "page": 4,
+     "_check": "page"
+    },
+    "task_notes": "Participants completed two writing tasks, one before and one after the treatment assignment.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task structure, objective, and domain are explicitly defined in the methodology."
+      "notes": "Task descriptions and characteristics are clearly described."
      },
      "complexity": {
       "level": "high",
-      "notes": "Complexity factors are self-evident given the clear description of open-ended deliverables for domain experts."
+      "notes": "The nature of the writing tasks and what was required is well-specified."
      }
     },
     "outcomes": [
@@ -351,7 +370,7 @@
       },
       "sample_population": {
        "value": "experienced, college-educated professionals",
-       "quote": "we recruited 453 experienced, college-educated professionals",
+       "quote": "we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
        "page": 1,
        "_check": "page"
       },
@@ -364,13 +383,13 @@
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "recruited 453 experienced, college-educated professionals",
+       "quote": "experienced, college-educated professionals... working in the same occupations",
        "page": 1,
-       "_check": "page"
+       "_check": "fragments"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "recruited 453 experienced, college-educated professionals on the survey platform Prolific",
+       "quote": "In a preregistered online experiment, we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
        "page": 1,
        "_check": "page"
       },
@@ -378,7 +397,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "recruited 453 experienced, college-educated professionals on the survey platform Prolific",
+       "quote": "survey platform Prolific",
        "page": 1,
        "_check": "page"
       },
@@ -427,13 +446,19 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The control group design and its metrics are explicitly listed."
+        "notes": "Control group characteristics are explicitly detailed."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
+       "of": 3,
        "alt": {
+        "control_type": [
+         [
+          "no_ai_concurrent",
+          1
+         ]
+        ],
         "sample_population_type": [
          [
           "crowdworkers_online_panel",
@@ -456,7 +481,7 @@
       },
       "sample_population": {
        "value": "experienced, college-educated professionals",
-       "quote": "we recruited 453 experienced, college-educated professionals",
+       "quote": "we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
        "page": 1,
        "_check": "page"
       },
@@ -469,13 +494,13 @@
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "recruited 453 experienced, college-educated professionals",
+       "quote": "experienced, college-educated professionals... working in the same occupations",
        "page": 1,
-       "_check": "page"
+       "_check": "fragments"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "recruited 453 experienced, college-educated professionals on the survey platform Prolific",
+       "quote": "In a preregistered online experiment, we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
        "page": 1,
        "_check": "page"
       },
@@ -483,7 +508,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "recruited 453 experienced, college-educated professionals on the survey platform Prolific",
+       "quote": "survey platform Prolific",
        "page": 1,
        "_check": "page"
       },
@@ -508,32 +533,32 @@
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "were told they were permitted to use it on the second task if they found it useful.",
+       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
        "page": 1,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "were told they were permitted to use it on the second task if they found it useful.",
-       "page": 1,
+       "quote": "Almost everyone submitted lightly edited or unedited ChatGPT output",
+       "page": 3,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
+       "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it",
        "page": 1,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The AI exposure assignment and its precise nature are clearly explained in the experimental design."
+        "notes": "Treatment arm details including AI model and usage are clearly described."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
+       "of": 3,
        "alt": {
         "sample_population_type": [
          [
@@ -3028,9 +3053,19 @@
      }
     ],
     "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    },
+    "task_label_d": "writing",
+    "task_label_runs": {
      "found": 2,
      "of": 2,
-     "alt": {}
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
     }
    }
   ],
@@ -3074,9 +3109,9 @@
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "assigned each to complete two occupation-specific, incentivized writing tasks",
+   "quote": "we recruited 453 experienced, college-educated professionals... and assigned each to complete two occupation-specific, incentivized writing tasks",
    "page": 1,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "study.data_source",
@@ -3098,7 +3133,7 @@
   },
   {
    "path": "study.sample_size",
-   "quote": "we recruited 453 experienced, college-educated professionals",
+   "quote": "we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
    "page": 1,
    "check": "page"
   },
@@ -3116,19 +3151,25 @@
   },
   {
    "path": "study.focus_topic",
-   "quote": "How does access to generative AI systems affect workers’ productivity in existing tasks? ... Furthermore, inequalities between workers could either decrease if lower-ability workers are supported more by ChatGPT or increase if higher-ability workers have the skills necessary to take advantage of the new technology.",
+   "quote": "RQ1: How does access to generative AI systems affect workers’ productivity in existing tasks?",
    "page": 1,
-   "check": "fragments"
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "RQ2: Do these systems differentially affect low- and high-ability workers?",
+   "page": 1,
+   "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "How does access to generative AI systems affect workers’ productivity in existing tasks?",
+   "quote": "RQ1: How does access to generative AI systems affect workers’ productivity in existing tasks?",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails, comprised 20- to 30-min assignments",
+   "quote": "The tasks, which included writing press releases, short reports, analysis plans, and delicate emails",
    "page": 1,
    "check": "page"
   },
@@ -3140,9 +3181,9 @@
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "Evaluators were asked to treat the output as if encountered in a work setting and were incentivized to grade outputs carefully on a scale of 1 to 7",
+   "quote": "Output quality was assessed by blinded experienced professionals working in the same occupations... graded outputs carefully on a scale of 1 to 7",
    "page": 1,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].task_embodiment",
@@ -3152,26 +3193,26 @@
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "The tasks demanded clear, persuasive, relatively generic writing... They did not require context-specific knowledge or precise factual accuracy.",
-   "page": 4,
+   "quote": "experienced, college-educated professionals... designed to resemble real tasks performed in these occupations.",
+   "page": 1,
    "check": "fragments"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "Evaluators were asked to treat the output as if encountered in a work setting and were incentivized to grade outputs carefully on a scale of 1 to 7",
-   "page": 1,
+   "quote": "The tasks could also be described through short, self-contained prompts, making use of ChatGPT easy",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "assigned each to complete two occupation-specific, incentivized writing tasks",
+   "quote": "comprised 20- to 30-min assignments designed to resemble real tasks performed in these occupations.",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "The tasks could also be described through short, self-contained prompts, making use of ChatGPT easy",
-   "page": 5,
+   "quote": "They did not require context-specific knowledge or precise factual accuracy.",
+   "page": 4,
    "check": "page"
   },
   {
@@ -3182,7 +3223,7 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "we recruited 453 experienced, college-educated professionals",
+   "quote": "we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
    "page": 1,
    "check": "page"
   },
@@ -3194,19 +3235,19 @@
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "recruited 453 experienced, college-educated professionals",
+   "quote": "experienced, college-educated professionals... working in the same occupations",
    "page": 1,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "recruited 453 experienced, college-educated professionals on the survey platform Prolific",
+   "quote": "In a preregistered online experiment, we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "recruited 453 experienced, college-educated professionals on the survey platform Prolific",
+   "quote": "survey platform Prolific",
    "page": 1,
    "check": "page"
   },
@@ -3258,7 +3299,7 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "we recruited 453 experienced, college-educated professionals",
+   "quote": "we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
    "page": 1,
    "check": "page"
   },
@@ -3270,19 +3311,19 @@
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "recruited 453 experienced, college-educated professionals",
+   "quote": "experienced, college-educated professionals... working in the same occupations",
    "page": 1,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "recruited 453 experienced, college-educated professionals on the survey platform Prolific",
+   "quote": "In a preregistered online experiment, we recruited 453 experienced, college-educated professionals on the survey platform Prolific",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "recruited 453 experienced, college-educated professionals on the survey platform Prolific",
+   "quote": "survey platform Prolific",
    "page": 1,
    "check": "page"
   },
@@ -3306,19 +3347,19 @@
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "were told they were permitted to use it on the second task if they found it useful.",
+   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "were told they were permitted to use it on the second task if they found it useful.",
-   "page": 1,
+   "quote": "Almost everyone submitted lightly edited or unedited ChatGPT output",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it on the second task if they found it useful.",
+   "quote": "The treatment group was instructed to register for ChatGPT between the first and second task, received guidance on using it, and were told they were permitted to use it",
    "page": 1,
    "check": "page"
   },
@@ -3716,24 +3757,6 @@
   },
   {
    "severity": "warn",
-   "path": "study.experimental_design",
-   "code": "runs_disagree",
-   "message": "the runs give 'across_person' and 'within_person'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[0].sample_population_type",
-   "code": "runs_disagree",
-   "message": "the runs give 'professionals_in_domain' and 'crowdworkers_online_panel'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[1].sample_population_type",
-   "code": "runs_disagree",
-   "message": "the runs give 'professionals_in_domain' and 'crowdworkers_online_panel'"
-  },
-  {
-   "severity": "warn",
    "path": "tasks[0].results[1]",
    "code": "not_in_all_runs",
    "message": "estimate est_time_task2_linear_convex_main has no counterpart in run r2"
@@ -3803,6 +3826,30 @@
    "path": "tasks[0].results[31]",
    "code": "not_in_all_runs",
    "message": "estimate est_usage_task2_main has no counterpart in run r2"
+  },
+  {
+   "severity": "info",
+   "path": "study.experimental_design",
+   "code": "runs_settled",
+   "message": "'across_person' by 2 of 3 readings; also within_person (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[0].control_type",
+   "code": "runs_settled",
+   "message": "'placebo_tool' by 2 of 3 readings; also no_ai_concurrent (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[0].sample_population_type",
+   "code": "runs_settled",
+   "message": "'professionals_in_domain' by 2 of 3 readings; also crowdworkers_online_panel (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].sample_population_type",
+   "code": "runs_settled",
+   "message": "'professionals_in_domain' by 2 of 3 readings; also crowdworkers_online_panel (1)"
   }
  ],
  "stability": {
@@ -3826,8 +3873,8 @@
   "share_unstable_estimates": 0.6666666666666666,
   "design_agreement": {
    "study": [
-    12,
-    13
+    13,
+    14
    ],
    "tasks": [
     4,
@@ -3837,6 +3884,14 @@
     14,
     16
    ]
+  },
+  "design_majority": {
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "agree": 30,
+   "settled": 4
   }
  }
 }

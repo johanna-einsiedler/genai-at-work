@@ -2,44 +2,44 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety.",
+   "quote": "effects on documentation time and physician psychometrics",
    "page": 2,
    "_check": "page"
   },
   "research_design": {
    "value": "field_rct",
-   "quote": "randomized clinical trials evalu ating its effectiveness and safety in real-world settings",
-   "page": 2,
+   "quote": "randomized controlled trial of LLM-powered ambient AI scribes",
+   "page": 8,
    "proposed": null,
-   "model_quote": "randomized clinical trial evaluating its effectiveness and safety in real-world settings",
-   "_check": "snapped"
+   "_check": "page"
   },
   "identification_strategy": {
    "value": "random_assignment",
-   "quote": "randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group",
+   "quote": "randomly assigned 1:1:1 to either of two intervention groups",
    "page": 2,
    "proposed": null,
    "_check": "page"
   },
   "experimental_design": {
    "value": "across_person",
-   "quote": "randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group",
+   "quote": "randomly assigned 1:1:1 to either of two intervention groups... or to a contemporaneous control group",
    "page": 2,
-   "_check": "page"
+   "_check": "fragments"
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1",
+   "quote": "physicians (N=238) were randomly assigned",
    "page": 2,
    "proposed": null,
    "_check": "page"
   },
   "data_source": {
    "value": [
-    "experimental_data"
+    "experimental_data",
+    "private_admin_data"
    ],
-   "quote": "This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics",
-   "page": 2,
+   "quote": "measured by an Epic Signal EHR utilization metric",
+   "page": 3,
    "proposed": null,
    "_check": "page"
   },
@@ -59,29 +59,36 @@
   "period_end_month": 1,
   "sample_size": {
    "value": 238,
-   "quote": "Enrolled physicians (N=238) were randomly assigned",
-   "page": 2,
+   "quote": "In total, 238 physicians representing 14 specialties were enrolled",
+   "page": 5,
    "_check": "page"
   },
   "preregistered": {
-   "value": "no",
-   "quote": "Institutional urgency to rapidly test the tools during a brief contractual trial period precluded the study’s timely preregistration.",
+   "value": "yes",
+   "quote": "registered on ClinicalTrials.gov ( NCT06792890 )",
    "page": 2,
    "_check": "page"
   },
   "incentivized": {
    "value": "not_stated",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups",
+   "quote": "physicians were recruited via department-wide emails",
    "page": 2,
    "_check": "page"
   },
   "focus_topic": {
-   "value": [
-    "productivity"
-   ],
+   "value": "productivity",
    "quote": "investigate their effects on documentation time and physician psychometrics",
    "page": 2,
    "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "other"
+   ],
+   "quote": "investigate their effects on documentation time and physician psychometrics",
+   "page": 2,
+   "proposed": "physician psychometrics and burnout",
    "_check": "page"
   },
   "focus_dimension": {
@@ -92,18 +99,18 @@
    "page": 2,
    "_check": "page"
   },
-  "study_notes": "The study was conducted at UCLA to evaluate two ambient AI scribes.",
+  "study_notes": null,
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "The study is a clearly described randomized clinical trial."
+    "notes": "Randomized clinical trial clearly stated."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Clinical documentation",
+   "task_name": "Routine clinical documentation",
    "task_label": {
     "value": "writing",
     "quote": "amount of time spent writing each note",
@@ -113,8 +120,8 @@
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "Enrolled physicians (N=238)",
-    "page": 2,
+    "quote": "physicians representing 14 specialties",
+    "page": 5,
     "_check": "page"
    },
    "task_structure": {
@@ -125,35 +132,35 @@
    },
    "task_embodiment": {
     "value": "co_present",
-    "quote": "routine clinical documentation in the electronic health record during patient visits",
-    "page": 1,
-    "_check": "not_found"
+    "quote": "at least one half-day of clinic per week",
+    "page": 3,
+    "_check": "page"
    },
    "knowledge_education": {
-    "value": "Physicians required extensive medical knowledge and training.",
-    "quote": "Enrolled physicians (N=238)",
-    "page": 2,
+    "value": "Medical degree and specialty training required.",
+    "quote": "physicians representing 14 specialties",
+    "page": 5,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "The goal was to produce accurate clinical notes based on patient visits.",
+    "value": "Documenting patient visits accurately in the EHR.",
     "quote": "amount of time spent writing each note",
     "page": 3,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Documentation is largely independent per patient visit.",
-    "quote": "routine clinical documentation in the electronic health record during patient visits",
-    "page": 1,
-    "_check": "not_found"
-   },
-   "resources_context": {
-    "value": "Access to the Epic electronic health record system.",
-    "quote": "integrated into the EHR, allowing AI scribe–produced text to populate Epic’s native notes",
+    "value": "Integrating clinical data into a cohesive medical note.",
+    "quote": "amount of time spent writing each note",
     "page": 3,
     "_check": "page"
    },
-   "task_notes": "Physicians conducted their usual clinical documentation during and after patient visits.",
+   "resources_context": {
+    "value": "EHR system and patient encounter.",
+    "quote": "integrated into the EHR, allowing AI scribe-produced text to populate Epic's native notes",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": null,
    "arms": [
     {
      "arm_id": "C",
@@ -166,45 +173,45 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "physicians",
-      "quote": "Enrolled physicians (N=238) were randomly assigned",
-      "page": 2,
+      "value": "physicians representing 14 specialties",
+      "quote": "physicians representing 14 specialties",
+      "page": 5,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "Enrolled physicians (N=238) were randomly assigned",
-      "page": 2,
+      "quote": "physicians representing 14 specialties",
+      "page": 5,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "Enrolled physicians (N=238) were randomly assigned",
-      "page": 2,
+      "quote": "physicians representing 14 specialties",
+      "page": 5,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Physicians were recruited via department-wide emails and nominations from department leaders.",
-      "page": 2,
+      "quote": "physicians representing 14 specialties",
+      "page": 5,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "United States"
+       "USA"
       ],
-      "quote": "burnout afflicts nearly half of physicians in the United States",
+      "quote": "University of California, Los Angeles",
       "page": 2,
       "_check": "page"
      },
      "n_arm": {
       "value": 80,
-      "quote": "contemporaneous control group (N=80)",
-      "page": 2
+      "quote": "Control (N=80)",
+      "page": 5
      },
      "arm_description": {
-      "value": "Control group",
+      "value": "contemporaneous control group",
       "quote": "contemporaneous control group",
       "page": 2
      },
@@ -237,13 +244,13 @@
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly defined control group."
+       "notes": "Clearly defined."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "DAX",
+     "arm_label": "Group A: DAX",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -252,52 +259,52 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "physicians",
-      "quote": "Enrolled physicians (N=238) were randomly assigned",
-      "page": 2,
+      "value": "physicians representing 14 specialties",
+      "quote": "physicians representing 14 specialties",
+      "page": 5,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "Enrolled physicians (N=238) were randomly assigned",
-      "page": 2,
+      "quote": "physicians representing 14 specialties",
+      "page": 5,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "Enrolled physicians (N=238) were randomly assigned",
-      "page": 2,
+      "quote": "physicians representing 14 specialties",
+      "page": 5,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Physicians were recruited via department-wide emails and nominations from department leaders.",
-      "page": 2,
+      "quote": "physicians representing 14 specialties",
+      "page": 5,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "United States"
+       "USA"
       ],
-      "quote": "burnout afflicts nearly half of physicians in the United States",
+      "quote": "University of California, Los Angeles",
       "page": 2,
       "_check": "page"
      },
      "n_arm": {
       "value": 79,
-      "quote": "provisioned with Microsoft DAX Copilot (N=79)",
-      "page": 2
+      "quote": "DAX (N=79)",
+      "page": 5
      },
      "arm_description": {
-      "value": "Provisioned with Microsoft DAX Copilot",
-      "quote": "provisioned with Microsoft DAX Copilot (N=79)",
+      "value": "provisioned with Microsoft DAX Copilot",
+      "quote": "provisioned with Microsoft DAX Copilot",
       "page": 2
      },
      "arm_notes": null,
      "ai_model": {
       "value": "Microsoft DAX Copilot version 2.0",
-      "quote": "Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used.",
+      "quote": "Microsoft DAX Copilot version 2.0",
       "page": 3,
       "_check": "page"
      },
@@ -323,13 +330,13 @@
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly defined intervention arm."
+       "notes": "Clearly defined."
       }
      }
     },
     {
      "arm_id": "T2",
-     "arm_label": "Nabla",
+     "arm_label": "Group B: Nabla",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -338,52 +345,52 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "physicians",
-      "quote": "Enrolled physicians (N=238) were randomly assigned",
-      "page": 2,
+      "value": "physicians representing 14 specialties",
+      "quote": "physicians representing 14 specialties",
+      "page": 5,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "Enrolled physicians (N=238) were randomly assigned",
-      "page": 2,
+      "quote": "physicians representing 14 specialties",
+      "page": 5,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "Enrolled physicians (N=238) were randomly assigned",
-      "page": 2,
+      "quote": "physicians representing 14 specialties",
+      "page": 5,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Physicians were recruited via department-wide emails and nominations from department leaders.",
-      "page": 2,
+      "quote": "physicians representing 14 specialties",
+      "page": 5,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "United States"
+       "USA"
       ],
-      "quote": "burnout afflicts nearly half of physicians in the United States",
+      "quote": "University of California, Los Angeles",
       "page": 2,
       "_check": "page"
      },
      "n_arm": {
       "value": 79,
-      "quote": "provisioned with Nabla (N=79)",
-      "page": 2
+      "quote": "Nabla (N=79)",
+      "page": 5
      },
      "arm_description": {
-      "value": "Provisioned with Nabla",
-      "quote": "provisioned with Nabla (N=79)",
+      "value": "provisioned with Nabla",
+      "quote": "provisioned with Nabla",
       "page": 2
      },
      "arm_notes": null,
      "ai_model": {
       "value": "Nabla version 1.5",
-      "quote": "Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used.",
+      "quote": "Nabla version 1.5",
       "page": 3,
       "_check": "page"
      },
@@ -409,7 +416,7 @@
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly defined intervention arm."
+       "notes": "Clearly defined."
       }
      }
     }
@@ -417,11 +424,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "The task is well described."
+     "notes": "Task is clearly described as clinical documentation."
     },
     "complexity": {
      "level": "high",
-     "notes": "Determined from the description of routine clinical documentation."
+     "notes": "Task complexity is standard for physicians."
     }
    }
   }

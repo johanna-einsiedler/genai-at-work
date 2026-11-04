@@ -1,6 +1,6 @@
 # Split extraction, a trial — An eyecare foundation model for clinical assistance: a randomized controlled trial (1e7f5b284602)
 
-Four passes run 2026-11-04 01:10 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 49,946 input and 35,490 output tokens, about $0.53. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:43 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 50,258 input and 37,392 output tokens, about $0.55. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -828,34 +828,35 @@ Numbers found on the page: 29/29.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 3 ✓) |
+| scale | "micro" (p. 2 ✓) |
 | research_design | "field_rct" (p. 3 ✓) |
 | identification_strategy | "random_assignment" (p. 13 ✓) |
-| experimental_design | "across_person" (p. 13 ✓) |
+| experimental_design | "across_person" (p. 2 ✓) |
 | unit_of_analysis | "individual" (p. 13 ✓) |
-| data_source | ["experimental_data"] (p. 3 ✓) |
+| data_source | ["experimental_data"] (p. 13 ✓) |
 | period_start_year | 2025 (p. 13 ✓) |
 | period_start_month | 1 |
 | period_end_year | 2025 (p. 13 ✓) |
 | period_end_month | 3 |
-| sample_size | 668 (p. 5 ✓) |
+| sample_size | 668 (p. 6 ✓) |
 | preregistered | "yes" (p. 11 ✓) |
 | incentivized | "not_stated" (p. 11 ✓) |
-| focus_topic | ["productivity"] (p. 3 ✓) |
+| focus_topic | "productivity" (p. 8 ✓) |
+| focus_topic_secondary | [] (p. 8 ✓) |
 | focus_dimension | ["supply"] (p. 8 ✓) |
-| study_notes | "The paper includes multiple phases of studies: retrospective validation (T1-T7), reader studies (T8-T11), a real-world prospective study (T12), and a double-masked RCT (T13). The study-level variables capture the design and scale of the main double-masked RCT (T13)." |
+| study_notes | "The paper reports multiple experiments, including retrospective evaluations, reader studies, a real-world observational study, and a double-masked RCT. The RCT is coded as the main study design here." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Retrospective single-modality disease detection" |
+| task_name | "single-modality disease detection" |
 | task_label | "classification_detection" (p. 3 ✓) |
-| soc_major_group | "29" (p. 1 ✗) |
-| task_structure | "closed" (p. 11 ✓) |
+| soc_major_group | "29" (p. 3 ✓) |
+| task_structure | "closed" (p. 3 ✓) |
 | task_embodiment | "remote" (p. 3 ✓) |
-| task_notes | "AI models benchmarking on retrospective datasets with no human participants taking the task." |
+| task_notes | "Retrospective validation evaluating model performance." |
 
 **Arm C**
 
@@ -866,14 +867,14 @@ Numbers found on the page: 29/29.
 | is_baseline | true |
 | control_type | "other_ai" (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 2 ✓) |
+| countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | null (p. 3 ✓) |
 | arm_description | "Existing foundation models" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "Existing foundation models" (p. 3 ✓) |
+| ai_model | "prior benchmarking models" (p. 3 ✓) |
 | ai_role | "ai_only" (p. 3 ✓) |
 | is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
@@ -887,10 +888,10 @@ Numbers found on the page: 29/29.
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 2 ✓) |
+| countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | null (p. 3 ✓) |
 | arm_description | "EyeFM model" (p. 3 ✓) |
 | arm_notes | null |
@@ -904,9 +905,9 @@ Numbers found on the page: 29/29.
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Retrospective lesion segmentation" |
+| task_name | "lesion segmentation" |
 | task_label | "classification_detection" (p. 3 ✓) |
-| soc_major_group | "29" (p. 1 ✗) |
+| soc_major_group | "29" (p. 3 ✓) |
 | task_structure | "closed" (p. 3 ✓) |
 | task_embodiment | "remote" (p. 3 ✓) |
 | task_notes | "Retrospective segmentation validation." |
@@ -920,7 +921,7 @@ Numbers found on the page: 29/29.
 | is_baseline | true |
 | control_type | "other_ai" (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
@@ -941,7 +942,7 @@ Numbers found on the page: 29/29.
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
@@ -958,12 +959,12 @@ Numbers found on the page: 29/29.
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "Retrospective cross-modality disease detection" |
+| task_name | "cross-modality disease detection" |
 | task_label | "classification_detection" (p. 3 ✓) |
 | soc_major_group | "29" (p. 3 ✓) |
 | task_structure | "closed" (p. 3 ✓) |
 | task_embodiment | "remote" (p. 3 ✓) |
-| task_notes | "Cross-modality test against baselines." |
+| task_notes | "Retrospective cross-modality." |
 
 **Arm T4**
 
@@ -974,7 +975,7 @@ Numbers found on the page: 29/29.
 | is_baseline | true |
 | control_type | "other_ai" (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
@@ -995,7 +996,7 @@ Numbers found on the page: 29/29.
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
@@ -1012,12 +1013,12 @@ Numbers found on the page: 29/29.
 | field | value |
 |---|---|
 | task_id | "T4" |
-| task_name | "Retrospective integrated-modality disease diagnosis" |
+| task_name | "integrated-modality disease diagnosis" |
 | task_label | "classification_detection" (p. 3 ✓) |
 | soc_major_group | "29" (p. 3 ✓) |
 | task_structure | "closed" (p. 3 ✓) |
 | task_embodiment | "remote" (p. 3 ✓) |
-| task_notes | "Testing integration against single-modality." |
+| task_notes | "Retrospective." |
 
 **Arm T6**
 
@@ -1028,14 +1029,14 @@ Numbers found on the page: 29/29.
 | is_baseline | true |
 | control_type | "other_ai" (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | null (p. 3 ✓) |
 | arm_description | "Single-modality AI input" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "Single-modality AI" (p. 3 ✓) |
+| ai_model | "single-modality input" (p. 3 ✓) |
 | ai_role | "ai_only" (p. 3 ✓) |
 | is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
@@ -1049,7 +1050,7 @@ Numbers found on the page: 29/29.
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
@@ -1066,12 +1067,12 @@ Numbers found on the page: 29/29.
 | field | value |
 |---|---|
 | task_id | "T5" |
-| task_name | "Retrospective image report generation" |
+| task_name | "image report generation" |
 | task_label | "writing" (p. 3 ✓) |
 | soc_major_group | "29" (p. 3 ✓) |
-| task_structure | "open_ended" (p. 11 ✓) |
-| task_embodiment | "remote" (p. 11 ✓) |
-| task_notes | "Evaluated against human written reports." |
+| task_structure | "open_ended" (p. 3 ✓) |
+| task_embodiment | "remote" (p. 3 ✓) |
+| task_notes | "Retrospective." |
 
 **Arm T8**
 
@@ -1082,7 +1083,7 @@ Numbers found on the page: 29/29.
 | is_baseline | true |
 | control_type | "other_ai" (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
@@ -1103,7 +1104,7 @@ Numbers found on the page: 29/29.
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
@@ -1120,12 +1121,12 @@ Numbers found on the page: 29/29.
 | field | value |
 |---|---|
 | task_id | "T6" |
-| task_name | "Retrospective vision question answering (VQA)" |
+| task_name | "vision question answering (VQA)" |
 | task_label | "problem_solving_reasoning" (p. 3 ✓) |
 | soc_major_group | "29" (p. 3 ✓) |
 | task_structure | "open_ended" (p. 3 ✓) |
 | task_embodiment | "remote" (p. 3 ✓) |
-| task_notes | "AI vs Human experts on VQA." |
+| task_notes | "Head to head against experts." |
 
 **Arm T10**
 
@@ -1135,11 +1136,11 @@ Numbers found on the page: 29/29.
 | arm_label | "Ophthalmologists" |
 | is_baseline | true |
 | control_type | "expert_benchmark" (p. 3 ✓) |
-| sample_population | "4 ophthalmologists" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["online, unspecified"] (p. 3 ✓) |
+| sample_population | "ophthalmologists" (p. 3 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 3 ✓) |
+| sample_expertise | "mixed" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["online, unspecified"] (p. 12 ✓) |
 | n_arm | null (p. 3 ✓) |
 | arm_description | "Unassisted experts" (p. 3 ✓) |
 | arm_notes | null |
@@ -1157,7 +1158,7 @@ Numbers found on the page: 29/29.
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
@@ -1174,12 +1175,12 @@ Numbers found on the page: 29/29.
 | field | value |
 |---|---|
 | task_id | "T7" |
-| task_name | "Retrospective rare disease diagnosis" |
+| task_name | "rare disease diagnosis" |
 | task_label | "classification_detection" (p. 3 ✓) |
 | soc_major_group | "29" (p. 3 ✓) |
 | task_structure | "closed" (p. 3 ✓) |
 | task_embodiment | "remote" (p. 3 ✓) |
-| task_notes | "Evaluating zero-shot capabilities." |
+| task_notes | null |
 
 **Arm T12**
 
@@ -1190,7 +1191,7 @@ Numbers found on the page: 29/29.
 | is_baseline | true |
 | control_type | "other_ai" (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
@@ -1211,7 +1212,7 @@ Numbers found on the page: 29/29.
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
 | sample_population | "Retrospective datasets" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 3 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 3 ✓) |
 | sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
@@ -1229,11 +1230,11 @@ Numbers found on the page: 29/29.
 |---|---|
 | task_id | "T8" |
 | task_name | "Multicountry reader study for single-modality disease detection" |
-| task_label | "classification_detection" (p. 11 ✓) |
-| soc_major_group | "29" (p. 11 ✓) |
-| task_structure | "closed" (p. 3 ✓) |
-| task_embodiment | "remote" (p. 11 ✓) |
-| task_notes | "Multicountry reader study with several AI variants and no-AI reference." |
+| task_label | "classification_detection" (p. 5 ✓) |
+| soc_major_group | "29" (p. 5 ✓) |
+| task_structure | "closed" (p. 5 ✓) |
+| task_embodiment | "remote" (p. 3 ✓) |
+| task_notes | null |
 
 **Arm T14**
 
@@ -1243,11 +1244,11 @@ Numbers found on the page: 29/29.
 | arm_label | "Ophthalmologists alone" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 3 ✓) |
-| sample_population | "32 ophthalmologists" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 11 ✓) |
+| sample_population | "ophthalmologists" (p. 3 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 3 ✓) |
+| sample_expertise | "mixed" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
 | n_arm | 32 (p. 12 ✓) |
 | arm_description | "Performing alone" (p. 3 ✓) |
 | arm_notes | null |
@@ -1264,15 +1265,15 @@ Numbers found on the page: 29/29.
 | arm_label | "EyeFM aided (original)" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "32 ophthalmologists" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 11 ✓) |
+| sample_population | "ophthalmologists" (p. 3 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 3 ✓) |
+| sample_expertise | "mixed" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
 | n_arm | 32 (p. 12 ✓) |
 | arm_description | "EyeFM copilot (original version)" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM" (p. 3 ✓) |
+| ai_model | "EyeFM original version" (p. 8 ✓) |
 | ai_role | "ai_advice" (p. 3 ✓) |
 | is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
@@ -1285,15 +1286,15 @@ Numbers found on the page: 29/29.
 | arm_label | "EyeFM aided (human-in-the-loop)" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "32 ophthalmologists" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 11 ✓) |
+| sample_population | "ophthalmologists" (p. 3 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 3 ✓) |
+| sample_expertise | "mixed" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
 | n_arm | 32 (p. 12 ✓) |
 | arm_description | "EyeFM copilot (human-in-the-loop version)" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM human-in-the-loop" (p. 3 ✓) |
+| ai_model | "human-in-the-loop version of EyeFM" (p. 3 ✓) |
 | ai_role | "ai_advice" (p. 3 ✓) |
 | is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
@@ -1307,14 +1308,14 @@ Numbers found on the page: 29/29.
 | is_baseline | true |
 | control_type | "ai_alone" (p. 8 ✓) |
 | sample_population | "Retrospective datasets" (p. 5 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 5 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 5 ✓) |
 | sample_expertise | "not_applicable" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | null (p. 8 ✓) |
 | arm_description | "EyeFM model output without human" (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM" (p. 5 ✓) |
+| ai_model | "EyeFM original model" (p. 5 ✓) |
 | ai_role | "ai_only" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
@@ -1328,7 +1329,7 @@ Numbers found on the page: 29/29.
 | is_baseline | false |
 | control_type | null (p. 8 ✓) |
 | sample_population | "Retrospective datasets" (p. 5 ✓) |
-| sample_population_type | "other" [proposed: datasets] (p. 5 ✓) |
+| sample_population_type | "other" [proposed: retrospective datasets] (p. 5 ✓) |
 | sample_expertise | "not_applicable" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
@@ -1348,9 +1349,9 @@ Numbers found on the page: 29/29.
 | task_name | "Multicountry reader study for cross-modality disease detection" |
 | task_label | "classification_detection" (p. 3 ✓) |
 | soc_major_group | "29" (p. 3 ✓) |
-| task_structure | "closed" (p. 5 ✓) |
-| task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Comparing reading CFP with AI to reading OCT alone." |
+| task_structure | "closed" (p. 3 ✓) |
+| task_embodiment | "remote" (p. 3 ✓) |
+| task_notes | "Cross-modality." |
 
 **Arm T19**
 
@@ -1360,11 +1361,11 @@ Numbers found on the page: 29/29.
 | arm_label | "Ophthalmologists reading CFP alone" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 3 ✓) |
-| sample_population | "32 ophthalmologists" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 11 ✓) |
+| sample_population | "ophthalmologists" (p. 3 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 3 ✓) |
+| sample_expertise | "mixed" (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
 | n_arm | 32 (p. 12 ✓) |
 | arm_description | "Reading CFP alone" (p. 3 ✓) |
 | arm_notes | null |
@@ -1381,18 +1382,18 @@ Numbers found on the page: 29/29.
 | arm_label | "EyeFM aided (reading CFP)" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "32 ophthalmologists" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 11 ✓) |
+| sample_population | "ophthalmologists" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_expertise | "mixed" (p. 5 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
 | n_arm | 32 (p. 12 ✓) |
 | arm_description | "Reading CFP with EyeFM copilot" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM" (p. 3 ✓) |
-| ai_role | "ai_advice" (p. 3 ✓) |
-| is_agentic | false (p. 3 ✓) |
-| ai_measure | "experimental_access" (p. 3 ✓) |
+| ai_model | "EyeFM" (p. 5 ✓) |
+| ai_role | "ai_advice" (p. 5 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 5 ✓) |
 
 **Arm T21**
 
@@ -1402,11 +1403,11 @@ Numbers found on the page: 29/29.
 | arm_label | "Ophthalmologists reading OCT alone" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "32 ophthalmologists" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 11 ✓) |
+| sample_population | "ophthalmologists" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_expertise | "mixed" (p. 5 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
 | n_arm | 32 (p. 12 ✓) |
 | arm_description | "Reading OCT alone" (p. 5 ✓) |
 | arm_notes | null |
@@ -1425,7 +1426,7 @@ Numbers found on the page: 29/29.
 | soc_major_group | "29" (p. 5 ✓) |
 | task_structure | "closed" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Rare disease test with AI copilot." |
+| task_notes | null |
 
 **Arm T22**
 
@@ -1435,11 +1436,11 @@ Numbers found on the page: 29/29.
 | arm_label | "Ophthalmologists without copilot" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "6 ophthalmologists" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["China"] (p. 11 ✓) |
+| sample_population | "ophthalmologists" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_expertise | "mixed" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["China"] (p. 12 ✓) |
 | n_arm | 6 (p. 12 ✓) |
 | arm_description | "Without copilot" (p. 5 ✓) |
 | arm_notes | null |
@@ -1456,11 +1457,11 @@ Numbers found on the page: 29/29.
 | arm_label | "Ophthalmologists with EyeFM copilot" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "6 ophthalmologists" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["China"] (p. 11 ✓) |
+| sample_population | "ophthalmologists" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_expertise | "mixed" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["China"] (p. 12 ✓) |
 | n_arm | 6 (p. 12 ✓) |
 | arm_description | "EyeFM copilot" (p. 5 ✓) |
 | arm_notes | null |
@@ -1479,7 +1480,7 @@ Numbers found on the page: 29/29.
 | soc_major_group | "29" (p. 5 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Evaluating AI assistance in report generation." |
+| task_notes | null |
 
 **Arm T24**
 
@@ -1489,11 +1490,11 @@ Numbers found on the page: 29/29.
 | arm_label | "Ophthalmologists alone" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "12 ophthalmologists" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["China"] (p. 11 ✓) |
+| sample_population | "ophthalmologists" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_expertise | "mixed" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["China"] (p. 12 ✓) |
 | n_arm | 12 (p. 12 ✓) |
 | arm_description | "Writing reports alone" (p. 5 ✓) |
 | arm_notes | null |
@@ -1510,16 +1511,16 @@ Numbers found on the page: 29/29.
 | arm_label | "Ophthalmologists with EyeFM copilot" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "12 ophthalmologists" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["China"] (p. 11 ✓) |
+| sample_population | "ophthalmologists" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_expertise | "mixed" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["China"] (p. 12 ✓) |
 | n_arm | 12 (p. 12 ✓) |
 | arm_description | "Writing reports with EyeFM copilot" (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "EyeFM" (p. 5 ✓) |
-| ai_role | "human_review" (p. 11 ✓) |
+| ai_role | "ai_advice" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
@@ -1529,11 +1530,11 @@ Numbers found on the page: 29/29.
 |---|---|
 | task_id | "T12" |
 | task_name | "Multicenter real-world study" |
-| task_label | "classification_detection" (p. 8 ✓) |
-| soc_major_group | "29" (p. 8 ✓) |
+| task_label | "classification_detection" (p. 5 ✓) |
+| soc_major_group | "29" (p. 5 ✓) |
 | task_structure | "closed" (p. 5 ✓) |
-| task_embodiment | "co_present" (p. 11 ✓) |
-| task_notes | "Prospective real-world study." |
+| task_embodiment | "co_present" (p. 12 ✓) |
+| task_notes | null |
 
 **Arm T26**
 
@@ -1543,18 +1544,18 @@ Numbers found on the page: 29/29.
 | arm_label | "Unassisted arm (Jan.)" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 5 ✓) |
-| sample_population | "4 junior eyecare providers" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "intermediate" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["China"] (p. 11 ✓) |
+| sample_population | "junior eyecare providers" (p. 12 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
+| sample_expertise | "intermediate" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["China"] (p. 12 ✓) |
 | n_arm | null (p. 5 ✓) |
 | arm_description | "Assessed by junior eyecare providers alone" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 5 ✓) |
-| ai_role | "none" (p. 5 ✓) |
-| is_agentic | null (p. 5 ✓) |
-| ai_measure | null (p. 5 ✓) |
+| ai_model | null (p. 12 ✓) |
+| ai_role | "none" (p. 12 ✓) |
+| is_agentic | null (p. 12 ✓) |
+| ai_measure | null (p. 12 ✓) |
 
 **Arm T27**
 
@@ -1564,18 +1565,18 @@ Numbers found on the page: 29/29.
 | arm_label | "EyeFM arm (Feb.)" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "4 junior eyecare providers" (p. 11 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "intermediate" (p. 11 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["China"] (p. 11 ✓) |
+| sample_population | "junior eyecare providers" (p. 12 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
+| sample_expertise | "intermediate" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["China"] (p. 12 ✓) |
 | n_arm | null (p. 5 ✓) |
 | arm_description | "Assessed by junior eyecare providers with EyeFM copilot" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM" (p. 5 ✓) |
-| ai_role | "ai_advice" (p. 5 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| ai_model | "EyeFM" (p. 12 ✓) |
+| ai_role | "ai_advice" (p. 12 ✓) |
+| is_agentic | false (p. 12 ✓) |
+| ai_measure | "experimental_access" (p. 12 ✓) |
 
 ### Task T13
 
@@ -1583,11 +1584,11 @@ Numbers found on the page: 29/29.
 |---|---|
 | task_id | "T13" |
 | task_name | "Double-masked RCT for disease screening" |
-| task_label | "classification_detection" (p. 2 ✓) |
-| soc_major_group | "29" (p. 2 ✓) |
-| task_structure | "closed" (p. 7 ✓) |
+| task_label | "classification_detection" (p. 13 ✓) |
+| soc_major_group | "29" (p. 13 ✓) |
+| task_structure | "closed" (p. 13 ✓) |
 | task_embodiment | "co_present" (p. 13 ✓) |
-| task_notes | "Main RCT for the study." |
+| task_notes | "Main RCT of the study." |
 
 **Arm T28**
 
@@ -1597,18 +1598,18 @@ Numbers found on the page: 29/29.
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "Participants in the RCT" (p. 5 ✓) |
-| sample_population_type | "recipients" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| sample_population | "Participants in the RCT" (p. 6 ✓) |
+| sample_population_type | "general_population" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["China"] (p. 13 ✓) |
 | n_arm | 334 (p. 2 ✓) |
 | arm_description | "Standard screening by ophthalmologists alone" (p. 2 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 7 ✓) |
-| ai_role | "none" (p. 7 ✓) |
-| is_agentic | null (p. 7 ✓) |
-| ai_measure | null (p. 7 ✓) |
+| ai_model | null (p. 13 ✓) |
+| ai_role | "none" (p. 13 ✓) |
+| is_agentic | null (p. 13 ✓) |
+| ai_measure | null (p. 13 ✓) |
 
 **Arm T29**
 
@@ -1618,22 +1619,22 @@ Numbers found on the page: 29/29.
 | arm_label | "Intervention group" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "Participants in the RCT" (p. 5 ✓) |
-| sample_population_type | "recipients" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| sample_population | "Participants in the RCT" (p. 2 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
+| sample_expertise | "novice" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
 | countries | ["China"] (p. 13 ✓) |
 | n_arm | 334 (p. 2 ✓) |
 | arm_description | "Screening with EyeFM copilot" (p. 2 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM" (p. 13 ✓) |
-| ai_role | "ai_advice" (p. 13 ✓) |
-| is_agentic | false (p. 13 ✓) |
-| ai_measure | "experimental_access" (p. 13 ✓) |
+| ai_model | "EyeFM" (p. 2 ✓) |
+| ai_role | "ai_advice" (p. 2 ✓) |
+| is_agentic | false (p. 2 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
 
 ## The assembled record and its checks
 
-13 task(s), 30 arm(s), 46 result row(s) (20 reference-arm rows, 40 marked main). Quotes found: 547/549.
+13 task(s), 30 arm(s), 46 result row(s) (20 reference-arm rows, 40 marked main). Quotes found: 550/550.
 
 ### Result rows
 
@@ -1686,10 +1687,8 @@ Numbers found on the page: 29/29.
 | T13 | T28 |  | Compliance with referral suggestion | full sample | 2-week follow-up | reference | ✓ | 173 | 20.2 |  |  |  |  | text |
 | T13 | T29 | T28 | Compliance with referral suggestion | full sample | 2-week follow-up | main | ✓ | 167 | 37.7 |  |  |  | <0.001 | text |
 
-### Checks: 6 failing, 22 warnings
+### Checks: 4 failing, 22 warnings
 
-- **fail** `tasks[0].soc_major_group` quote_not_found: quote not found in the PDF text (p. 1): "Validation of EyeFM on single-modality retrospective datasets for common retinal diseases."
-- **fail** `tasks[1].soc_major_group` quote_not_found: quote not found in the PDF text (p. 1): "Validation of EyeFM on lesion segmentation tasks on CFP and OCT."
 - **fail** `tasks[9].arms[0].n_arm` number_not_in_quote: n_arm = 6 does not appear in its quote
 - **fail** `tasks[9].arms[1].n_arm` number_not_in_quote: n_arm = 6 does not appear in its quote
 - **fail** `tasks[7].arms` several_baselines: more than one baseline arm
@@ -1700,19 +1699,19 @@ Numbers found on the page: 29/29.
 - **warn** `tasks[3].results[0].measure_kind` other_without_term: measure_kind is other without a proposed term
 - **warn** `tasks[3].results[1].measure_kind` other_without_term: measure_kind is other without a proposed term
 - **warn** `tasks[3].results[1].effect_type` other_without_term: effect_type is other without a proposed term
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T15 vs T17 on out_spec
 - **info** `estimands[T8]` grid_gap: task T8: no estimand for T15 vs T17 on out_time
 - **info** `estimands[T8]` grid_gap: task T8: no estimand for T15 vs T17 on out_sens
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T16 vs T14 on out_spec
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T15 vs T17 on out_spec
 - **info** `estimands[T8]` grid_gap: task T8: no estimand for T16 vs T14 on out_time
 - **info** `estimands[T8]` grid_gap: task T8: no estimand for T16 vs T14 on out_sens
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T16 vs T17 on out_spec
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T16 vs T14 on out_spec
 - **info** `estimands[T8]` grid_gap: task T8: no estimand for T16 vs T17 on out_time
 - **info** `estimands[T8]` grid_gap: task T8: no estimand for T16 vs T17 on out_sens
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T18 vs T14 on out_spec
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T16 vs T17 on out_spec
 - **info** `estimands[T8]` grid_gap: task T8: no estimand for T18 vs T14 on out_time
 - **info** `estimands[T8]` grid_gap: task T8: no estimand for T18 vs T14 on out_sens
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T18 vs T17 on out_spec
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T18 vs T14 on out_spec
 - **info** `estimands[T8]` grid_gap: task T8: no estimand for T18 vs T17 on out_time
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T18 vs T17 on out_spec
 - **info** `estimands[T9]` grid_gap: task T9: no estimand for T20 vs T19 on out_time
 - **info** `estimands[T9]` grid_gap: task T9: no estimand for T20 vs T21 on out_sens

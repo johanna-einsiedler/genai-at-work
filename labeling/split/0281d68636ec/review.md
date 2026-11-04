@@ -1,6 +1,6 @@
 # Split extraction, a trial — Bringing Everyone to the Table: An Experimental Study of LLM-Facilitated Group Decision Making (0281d68636ec)
 
-Four passes run 2026-11-04 00:49 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 141,922 input and 76,208 output tokens, about $1.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:22 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 142,234 input and 78,886 output tokens, about $1.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -419,22 +419,23 @@ Scatter plot showing the average polarity ratings for individual facts across th
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
+| scale | "micro" (p. 5 ✓) |
 | research_design | "online_rct" (p. 5 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "team" (p. 2 ✓) |
+| unit_of_analysis | "team" (p. 5 ✓) |
 | data_source | ["experimental_data"] (p. 5 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
 | sample_size | 1475 (p. 5 ✓) |
-| preregistered | "yes" (p. 2 ✓) |
+| preregistered | "yes" (p. 5 ✓) |
 | incentivized | "no" (p. 5 ✓) |
-| focus_topic | ["productivity"] (p. 2 ✓) |
+| focus_topic | "other" [proposed: decision making] (p. 2 ✓) |
+| focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The exact number of human subjects per arm was not stated plainly as a single count, but can be inferred from the number of groups (N=70 or 71) multiplied by group size (5 or 6)." |
+| study_notes | "The study runs an experiment on Prolific involving small groups deciding on a city based on asymmetric information." |
 
 ### Task T1
 
@@ -445,8 +446,8 @@ Scatter plot showing the average polarity ratings for individual facts across th
 | task_label | "evaluation_selection" (p. 6 ✓) |
 | soc_major_group | "not_applicable" (p. 6 ✓) |
 | task_structure | "closed" (p. 6 ✓) |
-| task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | null |
+| task_embodiment | "remote" (p. 7 ✓) |
+| task_notes | "Participants used a web chat interface. The LLM provided facilitation every 90 seconds or when mentioned." |
 
 **Arm C**
 
@@ -486,7 +487,7 @@ Scatter plot showing the average polarity ratings for individual facts across th
 | arm_description | "A one-time message shown at the beginning of deliberation." (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 5 ✓) |
+| ai_role | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -498,7 +499,7 @@ Scatter plot showing the average polarity ratings for individual facts across th
 | arm_label | "Human" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "sixth human participant was added to the group" (p. 5 ✓) |
+| sample_population | "groups of five decision makers" (p. 5 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
@@ -507,7 +508,7 @@ Scatter plot showing the average polarity ratings for individual facts across th
 | arm_description | "A sixth human participant was added to the group to act as a facilitator." (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 5 ✓) |
+| ai_role | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -528,13 +529,13 @@ Scatter plot showing the average polarity ratings for individual facts across th
 | arm_description | "An LLM (GPT-4o) acted as a facilitator." (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4o" (p. 5 ✓) |
-| ai_role | "other" [proposed: group_facilitator] (p. 5 ✓) |
-| is_agentic | false (p. 6 ✓) |
+| ai_role | "other" [proposed: facilitator] (p. 5 ✓) |
+| is_agentic | false (p. 25 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 4 arm(s), 25 result row(s) (11 reference-arm rows, 24 marked main). Quotes found: 97/97.
+1 task(s), 4 arm(s), 25 result row(s) (11 reference-arm rows, 24 marked main). Quotes found: 95/95.
 
 ### Result rows
 
@@ -578,55 +579,55 @@ Scatter plot showing the average polarity ratings for individual facts across th
 - **warn** `tasks[0].results[14].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[15].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[16].finding_type` other_without_term: finding_type is other without a proposed term
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O8
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O23
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O24
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O18
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O22
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O15
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O20
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O17
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O21
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O16
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O14
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O19
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O18
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O20
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O16
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O19
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O22
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O14
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O21
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O17
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O24
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O15
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O23
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O24
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O18
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O22
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O15
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O20
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O17
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O21
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O16
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O14
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O19
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O18
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O20
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O16
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O19
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O22
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O14
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O21
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O17
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O24
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O15
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O23
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O22
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O20
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O22
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O21
 
 ## Stability across runs (primary vs r2)
@@ -634,17 +635,11 @@ Scatter plot showing the average polarity ratings for individual facts across th
 - tasks: 1 of 1 aligned (1 in r2); arms 4 of 4; outcomes 23 of 24
 - estimands: 26 in both runs, 3 only here, 2 only in r2
 - estimates: 5 stable, 7 with a differing field, 2 without a counterpart in r2, 4 extra in r2
-- design cells equal: study 12/13, tasks 4/4, arms 26/32
+- design cells equal: study 13/14, tasks 3/4, arms 29/32
+- design cells over 0 runs and the primary: 42 agree, 8 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.focus_topic`: the runs give ('productivity',) and ('other',)
-- `tasks[0].arms[0].sample_expertise`: the runs give 'novice' and 'not_applicable'
-- `tasks[0].arms[1].control_type`: the runs give None and 'placebo_tool'
-- `tasks[0].arms[1].sample_expertise`: the runs give 'novice' and 'not_applicable'
-- `tasks[0].arms[2].control_type`: the runs give None and 'other'
-- `tasks[0].arms[2].sample_expertise`: the runs give 'novice' and 'not_applicable'
-- `tasks[0].arms[3].sample_expertise`: the runs give 'novice' and 'not_applicable'
 - `tasks[0].results[1]`: estimate E1_1: run r2 gives p_value=0.001
 - `tasks[0].results[8]`: estimate E5_1: run r2 gives p_value=0.001
 - `tasks[0].results[16]`: estimate E12_1: run r2 gives mean_ref=39.0, mean_treat=61.0
@@ -652,3 +647,11 @@ Disagreements:
 - `tasks[0].results[20]`: estimate E25_1: run r2 gives p_value=0.001
 - `tasks[0].results[22]`: estimate E26_1: run r2 gives p_value=0.001
 - `tasks[0].results[24]`: estimate E27_1: run r2 gives p_value=0.001
+- `study.focus_topic`: 'productivity' by 2 of 3 readings; also other (1)
+- `tasks[0].soc_major_group`: '11' by 2 of 3 readings; also not_applicable (1)
+- `tasks[0].arms[1].control_type`: None by 2 of 3 readings; also placebo_tool (1)
+- `tasks[0].arms[1].ai_role`: 'none' by 2 of 3 readings; also None (1)
+- `tasks[0].arms[2].control_type`: None by 2 of 3 readings; also other (1)
+- `tasks[0].arms[2].ai_role`: 'none' by 2 of 3 readings; also None (1)
+- `tasks[0].arms[3].ai_role`: 'other' by 2 of 3 readings; also open_ended_assistance (1)
+- `tasks[0].arms[3].is_agentic`: False by 2 of 3 readings; also True (1)

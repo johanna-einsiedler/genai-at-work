@@ -19,8 +19,8 @@
   "estimates_other_estimand": 0,
   "design_agreement": {
    "study": [
-    12,
-    13
+    13,
+    14
    ],
    "tasks": [
     4,
@@ -31,7 +31,11 @@
     16
    ]
   },
-  "share_unstable_estimates": 0.6666666666666666
+  "share_unstable_estimates": 0.6666666666666666,
+  "design_majority": {
+   "agree": 30,
+   "settled": 4
+  }
  },
  "alignment": {
   "tid_map": {
@@ -57,21 +61,21 @@
    "o_grade_slope": "o_usage_task"
   },
   "estimands": {
+   "e_jobsat_task1": "e_jobsat",
    "e_time_task1_linear_convex": "e_time",
-   "e_grade_content": "e_grade_content",
-   "e_grade_originality": "e_grade_original",
-   "e_usage_task2": "e_grade_slope",
-   "e_usage_2week": "e_usage_2w",
-   "e_usage_2month": "e_usage_2m",
    "e_grade_writing": "e_grade_writing",
    "e_worry_task2": "e_worried",
-   "e_correlation_task2": "e_time_slope",
+   "e_usage_task2": "e_grade_slope",
    "e_excitement_task2": "e_excited",
+   "e_selfefficacy_task1": "e_selfeff",
+   "e_correlation_task2": "e_time_slope",
    "e_grade_task2_fixed": "e_grade_fixed",
    "e_grade_task1_linear_convex": "e_grade",
-   "e_selfefficacy_task1": "e_selfeff",
-   "e_jobsat_task1": "e_jobsat",
-   "e_optimism_task2": "e_optimism"
+   "e_optimism_task2": "e_optimism",
+   "e_usage_2week": "e_usage_2w",
+   "e_usage_2month": "e_usage_2m",
+   "e_grade_content": "e_grade_content",
+   "e_grade_originality": "e_grade_original"
   },
   "estimands_only_primary": [
    "e_time_task2_linear_convex",
@@ -234,13 +238,15 @@
     "yes"
    ],
    "focus_topic": [
+    "productivity",
+    "productivity"
+   ],
+   "focus_topic_secondary": [
     [
-     "inequality",
-     "productivity"
+     "inequality"
     ],
     [
-     "inequality",
-     "productivity"
+     "inequality"
     ]
    ],
    "focus_dimension": [
@@ -275,8 +281,8 @@
   "arms": {
    "T1/C": {
     "control_type": [
-     "no_ai_concurrent",
-     "no_ai_concurrent"
+     "placebo_tool",
+     "placebo_tool"
     ],
     "sample_population_type": [
      "professionals_in_domain",
@@ -342,5 +348,13 @@
     ]
    }
   }
+ },
+ "runs": [
+  "r2",
+  "r3"
+ ],
+ "design_majority": {
+  "agree": 30,
+  "settled": 4
  }
 }

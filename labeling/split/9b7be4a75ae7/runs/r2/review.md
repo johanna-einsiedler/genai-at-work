@@ -1,6 +1,6 @@
 # Split extraction, a trial — How Large Language Models Can Affect Clinical Reasoning: A Randomized Clinical Trial (9b7be4a75ae7)
 
-Four passes run 2026-11-04 01:16 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 35,447 input and 9,511 output tokens, about $0.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:51 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 35,759 input and 11,413 output tokens, about $0.21. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -479,11 +479,11 @@ Cells found on the page: 36/36 (table_cells).
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 1 ✓) |
-| research_design | "lab_rct" (p. 4 ✓) |
+| scale | "micro" (p. 3 ✓) |
+| research_design | "lab_rct" (p. 6 ✓) |
 | identification_strategy | "random_assignment" (p. 6 ✓) |
 | experimental_design | "across_person" (p. 6 ✓) |
-| unit_of_analysis | "individual" (p. 6 ✓) |
+| unit_of_analysis | "individual" (p. 8 ✓) |
 | data_source | ["experimental_data"] (p. 3 ✓) |
 | period_start_year | 2024 (p. 4 ✓) |
 | period_start_month | 8 |
@@ -492,21 +492,22 @@ Cells found on the page: 36/36 (table_cells).
 | sample_size | 249 (p. 4 ✓) |
 | preregistered | "yes" (p. 4 ✓) |
 | incentivized | "no" (p. 4 ✓) |
-| focus_topic | ["productivity"] (p. 1 ✓) |
-| focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | "The study conducted three parallel identical RCTs in Indonesia, Kenya, and the Netherlands. Each is mapped as a separate task due to distinct samples." |
+| focus_topic | "productivity" (p. 1 ✓) |
+| focus_topic_secondary | [] |
+| focus_dimension | ["supply"] (p. 3 ✓) |
+| study_notes | "Multicountry lab experiment assessing diagnostic, investigative, and management reasoning." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Indonesia Clinical Patient Vignettes" |
-| task_label | "advising_recommending" (p. 6 ✓) |
-| soc_major_group | "29" (p. 9 ✓) |
+| task_name | "Clinical Patient Vignettes" |
+| task_label | "problem_solving_reasoning" (p. 5 ✗) |
+| soc_major_group | "29" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
-| task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "Clinical reasoning evaluated over 9 steps via Qualtrics survey, including diagnostic, investigative, and management steps." |
+| task_embodiment | "remote" (p. 4 ✓) |
+| task_notes | null |
 
 **Arm C**
 
@@ -517,8 +518,8 @@ Cells found on the page: 36/36 (table_cells).
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "physicians in Indonesia" (p. 9 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "expert" (p. 9 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Indonesia"] (p. 9 ✓) |
 | n_arm | 40 (p. 19 ✓) |
@@ -538,8 +539,8 @@ Cells found on the page: 36/36 (table_cells).
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
 | sample_population | "physicians in Indonesia" (p. 9 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "expert" (p. 9 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Indonesia"] (p. 9 ✓) |
 | n_arm | 41 (p. 19 ✓) |
@@ -555,12 +556,12 @@ Cells found on the page: 36/36 (table_cells).
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Kenya Clinical Patient Vignettes" |
-| task_label | "advising_recommending" (p. 6 ✓) |
-| soc_major_group | "29" (p. 9 ✓) |
+| task_name | "Clinical Patient Vignettes" |
+| task_label | "problem_solving_reasoning" (p. 5 ✗) |
+| soc_major_group | "29" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
-| task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "Clinical reasoning evaluated over 9 steps via Qualtrics survey, including diagnostic, investigative, and management steps." |
+| task_embodiment | "remote" (p. 4 ✓) |
+| task_notes | null |
 
 **Arm T2**
 
@@ -571,8 +572,8 @@ Cells found on the page: 36/36 (table_cells).
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "physicians in Kenya" (p. 9 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "expert" (p. 9 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Kenya"] (p. 9 ✓) |
 | n_arm | 30 (p. 19 ✓) |
@@ -592,8 +593,8 @@ Cells found on the page: 36/36 (table_cells).
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
 | sample_population | "physicians in Kenya" (p. 9 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "expert" (p. 9 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Kenya"] (p. 9 ✓) |
 | n_arm | 30 (p. 19 ✓) |
@@ -609,12 +610,12 @@ Cells found on the page: 36/36 (table_cells).
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "Netherlands Clinical Patient Vignettes" |
-| task_label | "advising_recommending" (p. 6 ✓) |
-| soc_major_group | "29" (p. 9 ✓) |
+| task_name | "Clinical Patient Vignettes" |
+| task_label | "problem_solving_reasoning" (p. 5 ✗) |
+| soc_major_group | "29" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
-| task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "Clinical reasoning evaluated over 9 steps via Qualtrics survey, including diagnostic, investigative, and management steps." |
+| task_embodiment | "remote" (p. 4 ✓) |
+| task_notes | null |
 
 **Arm T4**
 
@@ -625,8 +626,8 @@ Cells found on the page: 36/36 (table_cells).
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "physicians in the Netherlands" (p. 9 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "expert" (p. 9 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Netherlands"] (p. 9 ✓) |
 | n_arm | 58 (p. 19 ✓) |
@@ -646,8 +647,8 @@ Cells found on the page: 36/36 (table_cells).
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
 | sample_population | "physicians in the Netherlands" (p. 9 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "expert" (p. 9 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Netherlands"] (p. 9 ✓) |
 | n_arm | 50 (p. 19 ✓) |
@@ -660,7 +661,7 @@ Cells found on the page: 36/36 (table_cells).
 
 ## The assembled record and its checks
 
-3 task(s), 6 arm(s), 60 result row(s) (30 reference-arm rows, 60 marked main). Quotes found: 199/199.
+3 task(s), 6 arm(s), 60 result row(s) (30 reference-arm rows, 60 marked main). Quotes found: 196/199.
 
 ### Result rows
 
@@ -727,8 +728,11 @@ Cells found on the page: 36/36 (table_cells).
 | T3 | T4 |  | Less Obvious Answers | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Netherlands, col Intervention: Using LLM, row Less Obvious Answers |
 | T3 | T5 | T4 | Less Obvious Answers | Full sample |  | main | ✓ |  |  |  | 0.146 |  | <0.001 | Table 4, panel Netherlands, col Intervention: Using LLM, row Less Obvious Answers |
 
-### Checks: 18 failing, 30 warnings
+### Checks: 21 failing, 30 warnings
 
+- **fail** `tasks[0].task_label` quote_not_found: quote not found in the PDF text (p. 5): "evaluate the quality of clinical reasoning... giving a first differential diagnosis based on limited information; asking"
+- **fail** `tasks[1].task_label` quote_not_found: quote not found in the PDF text (p. 5): "evaluate the quality of clinical reasoning... giving a first differential diagnosis based on limited information; asking"
+- **fail** `tasks[2].task_label` quote_not_found: quote not found in the PDF text (p. 5): "evaluate the quality of clinical reasoning... giving a first differential diagnosis based on limited information; asking"
 - **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 40 does not appear in its quote
 - **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 41 does not appear in its quote
 - **fail** `tasks[1].arms[0].n_arm` number_not_in_quote: n_arm = 30 does not appear in its quote

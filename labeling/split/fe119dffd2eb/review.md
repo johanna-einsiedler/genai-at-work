@@ -1,6 +1,6 @@
 # Split extraction, a trial — Whose voice counts? The role of large language models in public commenting (fe119dffd2eb)
 
-Four passes run 2026-11-04 01:05 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 102,344 input and 66,196 output tokens, about $1.00. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:38 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 102,656 input and 64,704 output tokens, about $0.98. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -282,33 +282,34 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 | field | value |
 |---|---|
 | scale | "micro" (p. 2 ✓) |
-| research_design | "online_rct" (p. 2 ✓) |
+| research_design | "online_rct" (p. 4 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
 | unit_of_analysis | "individual" (p. 4 ✓) |
-| data_source | ["experimental_data"] (p. 4 ✓) |
+| data_source | ["experimental_data"] (p. 2 ✓) |
 | period_start_year | null (p. 2 ✓) |
 | period_start_month | null |
 | period_end_year | null (p. 2 ✓) |
 | period_end_month | null |
-| sample_size | 386 (p. 4 ✓) |
+| sample_size | 386 (p. 5 ✓) |
 | preregistered | "not_stated" (p. 2 ✓) |
-| incentivized | "not_stated" (p. 4 ✓) |
-| focus_topic | ["inequality"] (p. 2 ✓) |
+| incentivized | "not_stated" (p. 2 ✓) |
+| focus_topic | "inequality" (p. 2 ✓) |
+| focus_topic_secondary | [] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study included two parts, but the main sample performing the task was 386 participants recruited from Prolific. In Study 2, proxy policymakers (evaluators) graded the comments." |
+| study_notes | "The paper features a second study (Study 2) where independent evaluators graded the comments produced in Study 1. This falls under the measurement of outcomes for the main task rather than a separate task." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Reading policy and writing mock comment" |
+| task_name | "Read about a proposed environmental rule and write a mock comment" |
 | task_label | "writing" (p. 2 ✓) |
-| soc_major_group | "not_applicable" (p. 2 ✓) |
-| task_structure | "open_ended" (p. 6 ✓) |
+| soc_major_group | "not_applicable" (p. 5 ✓) |
+| task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | null |
+| task_notes | "The comments written by participants were later evaluated on their quality by human experts (Study 2) and by AI." |
 
 **Arm C**
 
@@ -318,7 +319,7 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "online participants from Prolific" (p. 4 ✓) |
+| sample_population | "participants recruited online, using Prolific" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
@@ -339,7 +340,7 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "online participants from Prolific" (p. 4 ✓) |
+| sample_population | "participants recruited online, using Prolific" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
@@ -354,7 +355,7 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 46 result row(s) (13 reference-arm rows, 26 marked main). Quotes found: 124/124.
+1 task(s), 2 arm(s), 46 result row(s) (13 reference-arm rows, 26 marked main). Quotes found: 125/125.
 
 ### Result rows
 
@@ -419,7 +420,7 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 8 of 8
 - estimands: 14 in both runs, 3 only here, 16 only in r2
 - estimates: 3 stable, 15 with a differing field, 15 without a counterpart in r2, 1 extra in r2 (3 matched by their cell under another estimand)
-- design cells equal: study 13/13, tasks 4/4, arms 16/16
+- design cells equal: study 14/14, tasks 4/4, arms 16/16
 
 Disagreements:
 

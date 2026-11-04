@@ -1,6 +1,6 @@
 # Split extraction, a trial — Optimizing Vocational English Writing Teaching with Computer-Assisted Feedback: A Big Data Platform Approach (b735897a5d58)
 
-Four passes run 2026-11-04 01:17 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 27,909 input and 10,548 output tokens, about $0.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:52 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 28,221 input and 8,360 output tokens, about $0.16. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -225,12 +225,12 @@ Displays the hierarchical dependence differences in adoption rates of various te
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 6 ✓) |
-| research_design | "field_rct" (p. 4 ✓) |
+| scale | "micro" (p. 4 ✓) |
+| research_design | "lab_rct" (p. 4 ✓) |
 | identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
 | unit_of_analysis | "individual" (p. 4 ✓) |
-| data_source | ["experimental_data", "job_postings"] (p. 4 ✗) |
+| data_source | ["experimental_data"] (p. 4 ✓) |
 | period_start_year | 2023 (p. 4 ✓) |
 | period_start_month | 9 |
 | period_end_year | 2024 (p. 4 ✓) |
@@ -238,21 +238,22 @@ Displays the hierarchical dependence differences in adoption rates of various te
 | sample_size | 244 (p. 4 ✓) |
 | preregistered | "not_stated" (p. 4 ✓) |
 | incentivized | "not_stated" (p. 4 ✓) |
-| focus_topic | ["productivity"] (p. 6 ✓) |
-| focus_dimension | ["supply"] (p. 6 ✓) |
-| study_notes | "The paper includes a 16-week field RCT on a university sample as its main study, alongside an automated benchmarking of a domain-tuned model against Grammarly without human subjects." |
+| focus_topic | "productivity" (p. 4 ✓) |
+| focus_topic_secondary | [] (p. 4 ✓) |
+| focus_dimension | ["supply"] (p. 4 ✓) |
+| study_notes | "Study with university students performing vocational English writing." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Vocational English writing" |
+| task_name | "Vocational English Writing RCT" |
 | task_label | "writing" (p. 4 ✓) |
-| soc_major_group | "13" (p. 4 ✓) |
+| soc_major_group | "not_applicable" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 4 ✓) |
-| task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | "Students wrote vocational English texts, receiving intelligent feedback via a dedicated platform." |
+| task_embodiment | "remote" (p. 4 ✗) |
+| task_notes | "Students in a Professional English Writing course." |
 
 **Arm C**
 
@@ -262,11 +263,11 @@ Displays the hierarchical dependence differences in adoption rates of various te
 | arm_label | "Control Group (Manual Correction)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "Third-year Business English majors" (p. 4 ✓) |
+| sample_population | "third-year Business English majors" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
 | sample_expertise | "intermediate" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["China"] (p. 4 ✓) |
+| countries | ["China"] (p. 1 ✓) |
 | n_arm | 118 (p. 4 ✓) |
 | arm_description | "Traditional manual correction mode without technical support" (p. 4 ✓) |
 | arm_notes | null |
@@ -283,15 +284,15 @@ Displays the hierarchical dependence differences in adoption rates of various te
 | arm_label | "Experimental Group (VocWriteBench)" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "Third-year Business English majors" (p. 4 ✓) |
+| sample_population | "third-year Business English majors" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
 | sample_expertise | "intermediate" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["China"] (p. 4 ✓) |
+| countries | ["China"] (p. 1 ✓) |
 | n_arm | 126 (p. 4 ✓) |
 | arm_description | "VocWriteBench platform providing intelligent feedback generation, learner digital portraits, and teaching strategy recommendations." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "VocWriteBench" (p. 4 ✓) |
+| ai_model | "VocWriteBench platform" (p. 4 ✓) |
 | ai_role | "ai_review" (p. 4 ✓) |
 | is_agentic | false (p. 4 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
@@ -304,11 +305,11 @@ Displays the hierarchical dependence differences in adoption rates of various te
 | arm_label | "Experimental Group (Pre-intervention)" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 4 ✓) |
-| sample_population | "Experimental group students" (p. 4 ✓) |
+| sample_population | "third-year Business English majors" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
 | sample_expertise | "intermediate" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["China"] (p. 4 ✓) |
+| countries | ["China"] (p. 1 ✓) |
 | n_arm | 126 (p. 4 ✓) |
 | arm_description | "Pre-intervention baseline for the experimental group before using the VocWriteBench platform." (p. 4 ✓) |
 | arm_notes | null |
@@ -323,11 +324,11 @@ Displays the hierarchical dependence differences in adoption rates of various te
 |---|---|
 | task_id | "T2" |
 | task_name | "ProWritingBERT Model Evaluation" |
-| task_label | "editing_feedback" (p. 1 ✗) |
-| soc_major_group | "not_applicable" (p. 5 ✓) |
+| task_label | "editing_feedback" (p. 5 ✗) |
+| soc_major_group | "not_applicable" (p. 5 ✗) |
 | task_structure | "closed" (p. 5 ✓) |
-| task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "This task is an offline evaluation of a machine learning model's F1 score, comparing it to Grammarly." |
+| task_embodiment | "remote" (p. 5 ✗) |
+| task_notes | "Model evaluation on a test set of errors." |
 
 **Arm T3**
 
@@ -337,14 +338,14 @@ Displays the hierarchical dependence differences in adoption rates of various te
 | arm_label | "Grammarly Baseline" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 5 ✓) |
-| sample_population | "Professional writing errors" (p. 5 ✓) |
-| sample_population_type | "other" [proposed: dataset of writing errors] (p. 5 ✓) |
+| sample_population | "test set of 2,000 professional writing errors" (p. 5 ✓) |
+| sample_population_type | "other" [proposed: test set] (p. 5 ✓) |
 | sample_expertise | "not_applicable" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | 2000 (p. 5 ✓) |
 | arm_description | "Grammarly error correction tool" (p. 5 ✓) |
-| arm_notes | "Algorithm benchmark, no human participants." |
+| arm_notes | null |
 | ai_model | "Grammarly" (p. 5 ✓) |
 | ai_role | "ai_only" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
@@ -358,14 +359,14 @@ Displays the hierarchical dependence differences in adoption rates of various te
 | arm_label | "ProWritingBERT Model" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "Professional writing errors" (p. 5 ✓) |
-| sample_population_type | "other" [proposed: dataset of writing errors] (p. 5 ✓) |
+| sample_population | "test set of 2,000 professional writing errors" (p. 5 ✓) |
+| sample_population_type | "other" [proposed: test set] (p. 5 ✓) |
 | sample_expertise | "not_applicable" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | 2000 (p. 5 ✓) |
 | arm_description | "Domain-tuned BERT model (ProWritingBERT) adapted using 1.2 million JD job descriptions." (p. 5 ✓) |
-| arm_notes | "Algorithm benchmark, no human participants." |
+| arm_notes | null |
 | ai_model | "ProWritingBERT" (p. 5 ✓) |
 | ai_role | "ai_only" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
@@ -373,7 +374,7 @@ Displays the hierarchical dependence differences in adoption rates of various te
 
 ## The assembled record and its checks
 
-2 task(s), 5 arm(s), 18 result row(s) (9 reference-arm rows, 18 marked main). Quotes found: 114/116.
+2 task(s), 5 arm(s), 18 result row(s) (9 reference-arm rows, 18 marked main). Quotes found: 113/117.
 
 ### Result rows
 
@@ -398,10 +399,12 @@ Displays the hierarchical dependence differences in adoption rates of various te
 | T2 | T3 |  | Error correction accuracy | Full sample |  | reference | ✓ |  | 0.812 |  |  |  |  | text |
 | T2 | T4 | T3 | Error correction accuracy | Full sample |  | main | ✓ |  | 0.926 |  |  |  | <0.001 | text |
 
-### Checks: 7 failing, 15 warnings
+### Checks: 9 failing, 15 warnings
 
-- **fail** `study.data_source` quote_not_found: quote not found in the PDF text (p. 4): "aggregating 1.2 million English job descriptions (JD) from LinkedIn (global career platform) and Zhaopin (domestic caree"
-- **fail** `tasks[1].task_label` quote_not_found: quote not found in the PDF text (p. 1): "Comparative experiments evaluating the error correction performance"
+- **fail** `tasks[0].task_embodiment` quote_not_found: quote not found in the PDF text (p. 4): "VocWriteBench platform providing intelligent feedback generation"
+- **fail** `tasks[1].task_label` quote_not_found: quote not found in the PDF text (p. 5): "evaluating the error correction performance"
+- **fail** `tasks[1].soc_major_group` quote_not_found: quote not found in the PDF text (p. 5): "evaluating the error correction performance of the domain-tuned ProWritingBERT model"
+- **fail** `tasks[1].task_embodiment` quote_not_found: quote not found in the PDF text (p. 5): "evaluating the error correction performance of the domain-tuned ProWritingBERT model"
 - **fail** `tasks[0].results[1].effect:effect_value` number_not_in_quote: effect_value = 1.23 does not appear in its quote
 - **fail** `tasks[0].results[3].effect:effect_value` number_not_in_quote: effect_value = 0.97 does not appear in its quote
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
@@ -415,10 +418,10 @@ Displays the hierarchical dependence differences in adoption rates of various te
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:p_value` number_on_page_not_in_quote: p_value = 0.003 is on the cited page but not in the quote
 - **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_self_efficacy
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_competency_errors
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_self_efficacy
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O_term_usage
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O_teacher_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O_overall_efficiency
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O_adoption
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O_overall_efficiency
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O_teacher_efficiency

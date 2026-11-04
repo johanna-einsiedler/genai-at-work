@@ -1,6 +1,6 @@
 # Split extraction, a trial — Voice AI in Firms: A Natural Field Experiment on Automated Job Interviews (c4c607a8514d)
 
-Four passes run 2026-11-04 01:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 330,057 input and 156,809 output tokens, about $2.54. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:36 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 330,369 input and 153,589 output tokens, about $2.50. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1365,22 +1365,23 @@ Notes: The figure displays the distribution of test score results of applicants,
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
-| research_design | "field_rct" (p. 2 ✓) |
-| identification_strategy | "random_assignment" (p. 2 ✓) |
-| experimental_design | "across_person" (p. 2 ✓) |
-| unit_of_analysis | "individual" (p. 13 ✓) |
-| data_source | ["experimental_data", "private_admin_data"] (p. 3 ✓) |
+| scale | "micro" (p. 4 ✓) |
+| research_design | "field_rct" (p. 4 ✓) |
+| identification_strategy | "random_assignment" (p. 12 ✓) |
+| experimental_design | "across_person" (p. 4 ✓) |
+| unit_of_analysis | "individual" (p. 27 ✓) |
+| data_source | ["experimental_data", "private_admin_data"] (p. 5 ✓) |
 | period_start_year | 2025 (p. 14 ✓) |
 | period_start_month | 3 |
 | period_end_year | 2025 (p. 14 ✓) |
 | period_end_month | 6 |
 | sample_size | 67056 (p. 14 ✓) |
 | preregistered | "yes" (p. 3 ✓) |
-| incentivized | "yes" (p. 9 ✓) |
-| focus_topic | ["substitute_complement", "productivity"] (p. 6 ✓) |
-| focus_dimension | ["supply", "demand"] (p. 6 ✓) |
-| study_notes | "A massive field RCT in which the firm's applicants are randomized into being interviewed by human recruiters, an AI voice agent, or having the choice." |
+| incentivized | "no" (p. 9 ✓) |
+| focus_topic | "productivity" (p. 12 ✓) |
+| focus_topic_secondary | ["substitute_complement"] (p. 6 ✓) |
+| focus_dimension | ["supply"] (p. 4 ✓) |
+| study_notes | null |
 
 ### Task T1
 
@@ -1388,11 +1389,11 @@ Notes: The figure displays the distribution of test score results of applicants,
 |---|---|
 | task_id | "T1" |
 | task_name | "Job application and hiring process" |
-| task_label | "other" [proposed: job interview] (p. 10 ✓) |
-| soc_major_group | "43" (p. 68 ✓) |
+| task_label | "evaluation_selection" (p. 10 ✓) |
+| soc_major_group | "not_applicable" (p. 10 ✓) |
 | task_structure | "open_ended" (p. 10 ✓) |
-| task_embodiment | "remote" (p. 13 ✓) |
-| task_notes | "The applicants are being interviewed for the job." |
+| task_embodiment | "remote" (p. 10 ✓) |
+| task_notes | "The interview is conducted either remotely or via a walk-in site but takes the form of a conversation." |
 
 **Arm C**
 
@@ -1402,9 +1403,9 @@ Notes: The figure displays the distribution of test score results of applicants,
 | arm_label | "Human Interviewer" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 13 ✓) |
-| sample_population | "applicants for entry-level customer service jobs" (p. 3 ✓) |
-| sample_population_type | "general_population" (p. 3 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
+| sample_population | "applicants" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 15 ✓) |
+| sample_expertise | "novice" (p. 15 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 14 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 13557 (p. 14 ✓) |
@@ -1423,18 +1424,18 @@ Notes: The figure displays the distribution of test score results of applicants,
 | arm_label | "AI Interviewer" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "applicants for entry-level customer service jobs" (p. 3 ✓) |
-| sample_population_type | "general_population" (p. 3 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
+| sample_population | "applicants" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 15 ✓) |
+| sample_expertise | "novice" (p. 15 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 14 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 40103 (p. 14 ✓) |
 | arm_description | "Interviewed by an AI voice agent" (p. 13 ✓) |
 | arm_notes | null |
 | ai_model | "AI voice agent" (p. 13 ✓) |
-| ai_role | "ai_only" (p. 4 ✓) |
-| is_agentic | true (p. 6 ✗) |
-| ai_measure | "experimental_access" (p. 13 ✓) |
+| ai_role | "ai_only" (p. 13 ✓) |
+| is_agentic | true (p. 13 ✓) |
+| ai_measure | "experimental_access" (p. 12 ✓) |
 
 **Arm T2**
 
@@ -1444,9 +1445,9 @@ Notes: The figure displays the distribution of test score results of applicants,
 | arm_label | "Choice of Human" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 37 ✓) |
-| sample_population | "applicants for entry-level customer service jobs" (p. 3 ✓) |
-| sample_population_type | "general_population" (p. 3 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
+| sample_population | "applicants in Choice condition" (p. 13 ✓) |
+| sample_population_type | "general_population" (p. 15 ✓) |
+| sample_expertise | "novice" (p. 15 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 14 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | null (p. 37 ✓) |
@@ -1465,17 +1466,17 @@ Notes: The figure displays the distribution of test score results of applicants,
 | arm_label | "Choice of AI" |
 | is_baseline | false |
 | control_type | null (p. 37 ✓) |
-| sample_population | "applicants for entry-level customer service jobs" (p. 3 ✓) |
-| sample_population_type | "general_population" (p. 3 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
+| sample_population | "applicants in Choice condition" (p. 13 ✓) |
+| sample_population_type | "general_population" (p. 15 ✓) |
+| sample_expertise | "novice" (p. 15 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 14 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | null (p. 37 ✓) |
 | arm_description | "Applicant chose the AI voice agent in the Choice condition" (p. 37 ✓) |
 | arm_notes | null |
 | ai_model | "AI voice agent" (p. 13 ✓) |
-| ai_role | "ai_only" (p. 4 ✓) |
-| is_agentic | true (p. 6 ✗) |
+| ai_role | "ai_only" (p. 13 ✓) |
+| is_agentic | true (p. 13 ✓) |
 | ai_measure | "experimental_access" (p. 13 ✓) |
 
 ### Task T2
@@ -1488,7 +1489,7 @@ Notes: The figure displays the distribution of test score results of applicants,
 | soc_major_group | "43" (p. 68 ✓) |
 | task_structure | "open_ended" (p. 68 ✓) |
 | task_embodiment | "remote" (p. 68 ✓) |
-| task_notes | "The hired applicants perform customer service; the AI treatment reflects whether they were screened by AI or not." |
+| task_notes | "Outcomes such as average handle time, quality assurance score, and customer satisfaction score are measured on the hired applicants." |
 
 **Arm C**
 
@@ -1498,18 +1499,18 @@ Notes: The figure displays the distribution of test score results of applicants,
 | arm_label | "Human Interviewer" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 13 ✓) |
-| sample_population | "hired applicants" (p. 18 ✓) |
-| sample_population_type | "general_population" (p. 18 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 18 ✓) |
+| sample_population | "hired applicants" (p. 19 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 19 ✓) |
+| sample_expertise | "novice" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 13557 (p. 14 ✓) |
 | arm_description | "Interviewed by a human recruiter" (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 13 ✓) |
-| ai_role | "none" (p. 13 ✓) |
-| is_agentic | null (p. 13 ✓) |
-| ai_measure | null (p. 13 ✓) |
+| ai_model | null (p. 19 ✓) |
+| ai_role | "none" (p. 19 ✓) |
+| is_agentic | null (p. 19 ✓) |
+| ai_measure | null (p. 19 ✓) |
 
 **Arm T1**
 
@@ -1519,18 +1520,18 @@ Notes: The figure displays the distribution of test score results of applicants,
 | arm_label | "AI Interviewer" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "hired applicants" (p. 18 ✓) |
-| sample_population_type | "general_population" (p. 18 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 18 ✓) |
+| sample_population | "hired applicants" (p. 19 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 19 ✓) |
+| sample_expertise | "novice" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 40103 (p. 14 ✓) |
 | arm_description | "Interviewed by an AI voice agent" (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | "AI voice agent" (p. 13 ✓) |
-| ai_role | "none" (p. 13 ✓) |
-| is_agentic | null (p. 13 ✓) |
-| ai_measure | "experimental_access" (p. 13 ✓) |
+| ai_model | "AI voice agent" (p. 19 ✓) |
+| ai_role | "other" [proposed: AI exposure in hiring phase] (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
+| ai_measure | "experimental_access" (p. 19 ✓) |
 
 ### Task T3
 
@@ -1540,9 +1541,9 @@ Notes: The figure displays the distribution of test score results of applicants,
 | task_name | "Evaluating applicant interviews" |
 | task_label | "evaluation_selection" (p. 3 ✓) |
 | soc_major_group | "13" (p. 3 ✓) |
-| task_structure | "open_ended" (p. 11 ✓) |
-| task_embodiment | "remote" (p. 11 ✓) |
-| task_notes | "Recruiters evaluating the interview outputs." |
+| task_structure | "open_ended" (p. 3 ✓) |
+| task_embodiment | "remote" (p. 3 ✓) |
+| task_notes | "The human recruiters evaluate both applicants they interviewed and applicants the AI interviewed." |
 
 **Arm C**
 
@@ -1581,9 +1582,9 @@ Notes: The figure displays the distribution of test score results of applicants,
 | n_arm | 40103 (p. 14 ✓) |
 | arm_description | "Interviewed by an AI voice agent" (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | "AI voice agent" (p. 13 ✓) |
+| ai_model | "AI voice agent" (p. 3 ✓) |
 | ai_role | "human_review" (p. 13 ✓) |
-| is_agentic | true (p. 6 ✗) |
+| is_agentic | true (p. 13 ✓) |
 | ai_measure | "experimental_access" (p. 13 ✓) |
 
 ### Task T4
@@ -1592,11 +1593,11 @@ Notes: The figure displays the distribution of test score results of applicants,
 |---|---|
 | task_id | "T4" |
 | task_name | "Completing applicant experience survey" |
-| task_label | "other" [proposed: survey completion] (p. 15 ✓) |
+| task_label | "other" [proposed: Completing a survey] (p. 15 ✓) |
 | soc_major_group | "not_applicable" (p. 15 ✓) |
 | task_structure | "open_ended" (p. 15 ✓) |
 | task_embodiment | "remote" (p. 15 ✓) |
-| task_notes | "Survey about the interview experience." |
+| task_notes | "Applicants filled out a survey evaluating their interview experience." |
 
 **Arm C**
 
@@ -1608,16 +1609,16 @@ Notes: The figure displays the distribution of test score results of applicants,
 | control_type | "no_ai_concurrent" (p. 13 ✓) |
 | sample_population | "survey respondents" (p. 15 ✓) |
 | sample_population_type | "general_population" (p. 15 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
+| sample_expertise | "novice" (p. 15 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 15 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 13557 (p. 14 ✓) |
 | arm_description | "Interviewed by a human recruiter" (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 2 ✗) |
-| ai_role | "none" (p. 2 ✗) |
-| is_agentic | null (p. 2 ✗) |
-| ai_measure | null (p. 2 ✗) |
+| ai_model | null (p. 35 ✓) |
+| ai_role | "none" (p. 35 ✓) |
+| is_agentic | null (p. 35 ✓) |
+| ai_measure | null (p. 35 ✓) |
 
 **Arm T1**
 
@@ -1629,16 +1630,16 @@ Notes: The figure displays the distribution of test score results of applicants,
 | control_type | null (p. 13 ✓) |
 | sample_population | "survey respondents" (p. 15 ✓) |
 | sample_population_type | "general_population" (p. 15 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
+| sample_expertise | "novice" (p. 15 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 15 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 40103 (p. 14 ✓) |
 | arm_description | "Interviewed by an AI voice agent" (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | "AI voice agent" (p. 2 ✗) |
-| ai_role | "none" (p. 2 ✗) |
-| is_agentic | null (p. 2 ✗) |
-| ai_measure | "experimental_access" (p. 2 ✗) |
+| ai_model | "AI voice agent" (p. 35 ✓) |
+| ai_role | "other" [proposed: AI exposure in hiring phase] (p. 35 ✓) |
+| is_agentic | false (p. 35 ✓) |
+| ai_measure | "experimental_access" (p. 35 ✓) |
 
 ### Task T5
 
@@ -1646,11 +1647,11 @@ Notes: The figure displays the distribution of test score results of applicants,
 |---|---|
 | task_id | "T5" |
 | task_name | "Completing standardized tests" |
-| task_label | "problem_solving_reasoning" (p. 11 ✓) |
-| soc_major_group | "not_applicable" (p. 11 ✓) |
+| task_label | "problem_solving_reasoning" (p. 13 ✓) |
+| soc_major_group | "not_applicable" (p. 13 ✓) |
 | task_structure | "closed" (p. 11 ✓) |
 | task_embodiment | "remote" (p. 11 ✓) |
-| task_notes | "Applicants take standardized tests after the interview." |
+| task_notes | "Test scores are used by recruiters as an independent signal." |
 
 **Arm C**
 
@@ -1660,10 +1661,10 @@ Notes: The figure displays the distribution of test score results of applicants,
 | arm_label | "Human Interviewer" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 13 ✓) |
-| sample_population | "applicants" (p. 11 ✓) |
-| sample_population_type | "general_population" (p. 11 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| sample_population | "applicants" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 15 ✓) |
+| sample_expertise | "novice" (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 13557 (p. 14 ✓) |
 | arm_description | "Interviewed by a human recruiter" (p. 13 ✓) |
@@ -1681,17 +1682,17 @@ Notes: The figure displays the distribution of test score results of applicants,
 | arm_label | "AI Interviewer" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "applicants" (p. 11 ✓) |
-| sample_population_type | "general_population" (p. 11 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| sample_population | "applicants" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 15 ✓) |
+| sample_expertise | "novice" (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 40103 (p. 14 ✓) |
 | arm_description | "Interviewed by an AI voice agent" (p. 13 ✓) |
 | arm_notes | null |
 | ai_model | "AI voice agent" (p. 13 ✓) |
-| ai_role | "none" (p. 13 ✓) |
-| is_agentic | null (p. 13 ✓) |
+| ai_role | "other" [proposed: AI exposure in hiring phase] (p. 13 ✓) |
+| is_agentic | false (p. 13 ✓) |
 | ai_measure | "experimental_access" (p. 13 ✓) |
 
 **Arm T2**
@@ -1702,10 +1703,10 @@ Notes: The figure displays the distribution of test score results of applicants,
 | arm_label | "Choice of Human" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 37 ✓) |
-| sample_population | "applicants in Choice condition" (p. 37 ✓) |
-| sample_population_type | "general_population" (p. 37 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 37 ✓) |
+| sample_population | "applicants in Choice condition" (p. 13 ✓) |
+| sample_population_type | "general_population" (p. 15 ✓) |
+| sample_expertise | "novice" (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | null (p. 37 ✓) |
 | arm_description | "Applicant chose the human interviewer in the Choice condition" (p. 37 ✓) |
@@ -1723,17 +1724,17 @@ Notes: The figure displays the distribution of test score results of applicants,
 | arm_label | "Choice of AI" |
 | is_baseline | false |
 | control_type | null (p. 37 ✓) |
-| sample_population | "applicants in Choice condition" (p. 37 ✓) |
-| sample_population_type | "general_population" (p. 37 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 37 ✓) |
+| sample_population | "applicants in Choice condition" (p. 13 ✓) |
+| sample_population_type | "general_population" (p. 15 ✓) |
+| sample_expertise | "novice" (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | null (p. 37 ✓) |
 | arm_description | "Applicant chose the AI voice agent in the Choice condition" (p. 37 ✓) |
 | arm_notes | null |
 | ai_model | "AI voice agent" (p. 37 ✓) |
-| ai_role | "none" (p. 37 ✓) |
-| is_agentic | null (p. 37 ✓) |
+| ai_role | "other" [proposed: AI exposure in hiring phase] (p. 37 ✓) |
+| is_agentic | false (p. 37 ✓) |
 | ai_measure | "experimental_access" (p. 37 ✓) |
 
 **Arm T4**
@@ -1745,21 +1746,21 @@ Notes: The figure displays the distribution of test score results of applicants,
 | is_baseline | true |
 | control_type | "other_ai" (p. 38 ✓) |
 | sample_population | "applicants" (p. 38 ✓) |
-| sample_population_type | "general_population" (p. 38 ✓) |
-| sample_expertise | "novice" (p. 68 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 38 ✓) |
+| sample_population_type | "general_population" (p. 15 ✓) |
+| sample_expertise | "novice" (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | null (p. 38 ✓) |
 | arm_description | "Assigned to the AI voice agent condition" (p. 38 ✓) |
 | arm_notes | null |
 | ai_model | "AI voice agent" (p. 38 ✓) |
-| ai_role | "none" (p. 38 ✓) |
-| is_agentic | null (p. 38 ✓) |
+| ai_role | "other" [proposed: AI exposure in hiring phase] (p. 38 ✓) |
+| is_agentic | false (p. 38 ✓) |
 | ai_measure | "experimental_access" (p. 38 ✓) |
 
 ## The assembled record and its checks
 
-5 task(s), 15 arm(s), 179 result row(s) (60 reference-arm rows, 120 marked main). Quotes found: 520/531.
+5 task(s), 15 arm(s), 179 result row(s) (60 reference-arm rows, 120 marked main). Quotes found: 532/532.
 
 ### Result rows
 
@@ -1945,19 +1946,8 @@ Notes: The figure displays the distribution of test score results of applicants,
 | T5 | T2 | C | Analytical test score | applicants assigned to or choosing human |  | main | ✓ |  |  |  | -0.091 | 0.713 |  | Table B.16, panel Panel B, col (4), row Has chosen human |
 | T5 | T2 | C | Analytical test score | applicants assigned to or choosing human |  | robustness |  |  |  |  | 0.598 | 0.683 |  | Table B.16, panel Panel B, col (3), row Has chosen human |
 
-### Checks: 31 failing, 359 warnings
+### Checks: 20 failing, 359 warnings
 
-- **fail** `tasks[0].arms[1].is_agentic` quote_not_found: quote not found in the PDF text (p. 6): "AI agents autonomously execute a multi-step task"
-- **fail** `tasks[0].arms[3].is_agentic` quote_not_found: quote not found in the PDF text (p. 6): "AI agents autonomously execute a multi-step task"
-- **fail** `tasks[2].arms[1].is_agentic` quote_not_found: quote not found in the PDF text (p. 6): "AI agents autonomously execute a multi-step task"
-- **fail** `tasks[3].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 2): "applicants respond to survey questions about their interview experience"
-- **fail** `tasks[3].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 2): "applicants respond to survey questions about their interview experience"
-- **fail** `tasks[3].arms[0].is_agentic` quote_not_found: quote not found in the PDF text (p. 2): "applicants respond to survey questions about their interview experience"
-- **fail** `tasks[3].arms[0].ai_measure` quote_not_found: quote not found in the PDF text (p. 2): "applicants respond to survey questions about their interview experience"
-- **fail** `tasks[3].arms[1].ai_model` quote_not_found: quote not found in the PDF text (p. 2): "applicants respond to survey questions about their interview experience"
-- **fail** `tasks[3].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 2): "applicants respond to survey questions about their interview experience"
-- **fail** `tasks[3].arms[1].is_agentic` quote_not_found: quote not found in the PDF text (p. 2): "applicants respond to survey questions about their interview experience"
-- **fail** `tasks[3].arms[1].ai_measure` quote_not_found: quote not found in the PDF text (p. 2): "applicants respond to survey questions about their interview experience"
 - **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 8.7 does not appear in its quote
 - **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 9.73 does not appear in its quote
 - **fail** `tasks[0].results[10].stats:mean` number_not_in_quote: mean = 4.98 does not appear in its quote
@@ -2045,41 +2035,47 @@ Notes: The figure displays the distribution of test score results of applicants,
 - tasks: 4 of 5 aligned (4 in r2); arms 5 of 5; outcomes 28 of 35
 - estimands: 14 in both runs, 48 only here, 55 only in r2
 - estimates: 26 stable, 8 with a differing field, 85 without a counterpart in r2, 6 extra in r2 (25 matched by their cell under another estimand)
-- design cells equal: study 10/13, tasks 14/16, arms 60/80
+- design cells equal: study 9/14, tasks 11/16, arms 67/80
+- design cells over 0 runs and the primary: 116 agree, 15 settled by a majority (uncertainty marker), 15 unsettled (for a coder)
 
 Disagreements:
 
-- `study.incentivized`: the runs give 'yes' and 'not_stated'
-- `study.focus_topic`: the runs give ('productivity', 'substitute_complement') and ('productivity',)
-- `study.focus_dimension`: the runs give ('demand', 'supply') and ('supply',)
-- `tasks[0].task_label`: the runs give 'other' and 'persuasion_negotiation'
-- `tasks[0].arms[0].sample_expertise`: the runs give 'novice' and 'intermediate'
-- `tasks[0].arms[1].sample_expertise`: the runs give 'novice' and 'intermediate'
-- `tasks[0].arms[1].ai_model`: the runs give 'AI voice agent' and None
-- `tasks[0].arms[1].ai_role`: the runs give 'ai_only' and 'other'
-- `tasks[0].arms[2].control_type`: the runs give 'no_ai_concurrent' and None
-- `tasks[0].arms[2].sample_expertise`: the runs give 'novice' and 'intermediate'
-- `tasks[0].arms[3].sample_expertise`: the runs give 'novice' and 'intermediate'
-- `tasks[0].arms[3].ai_model`: the runs give 'AI voice agent' and None
-- `tasks[0].arms[3].ai_role`: the runs give 'ai_only' and 'other'
 - `tasks[0].results[1]`: estimate est_offer_unc_text: run r2 gives n_obs=None
 - `tasks[0].results[2]`: estimate est_offer_unc_tab1: run r2 gives n_obs=52367, effect_value=0.0101, se=0.0026
 - `tasks[0].results[7]`: estimate est_start_unc_tab4: run r2 gives mean_ref=0.0571, n_obs=52367, effect_value=0.0102
 - `tasks[0].results[11]`: estimate est_ret1_unc_text: run r2 gives n_ref=675, n_treat=2363
 - `tasks[0].results[31]`: estimate est_start_cond_text: run r2 gives mean_ref=68.84, mean_treat=73.36
 - `tasks[0].results[36]`: estimate est_ret1_cond_text: run r2 gives mean_ref=60.6, mean_treat=64.32
-- `tasks[1].task_label`: the runs give 'customer_interaction' and 'persuasion_negotiation'
-- `tasks[1].arms[0].sample_expertise`: the runs give 'novice' and 'intermediate'
-- `tasks[1].arms[1].sample_expertise`: the runs give 'novice' and 'intermediate'
-- `tasks[1].arms[1].ai_model`: the runs give 'AI voice agent' and None
-- `tasks[1].arms[1].ai_role`: the runs give 'none' and 'other'
-- `tasks[1].arms[1].is_agentic`: the runs give None and True
-- `tasks[2].arms[1].ai_model`: the runs give 'AI voice agent' and None
 - `tasks[2].results[3]`: estimate est_sent_text: run r2 gives mean_ref=38, mean_treat=28
-- `tasks[3].arms[0].sample_expertise`: the runs give 'novice' and 'intermediate'
-- `tasks[3].arms[1].sample_expertise`: the runs give 'novice' and 'intermediate'
-- `tasks[3].arms[1].ai_model`: the runs give 'AI voice agent' and None
-- `tasks[3].arms[1].ai_role`: the runs give 'none' and 'other'
-- `tasks[3].arms[1].is_agentic`: the runs give None and True
 - `tasks[3].results[5]`: estimate est_surv_int_text: run r2 gives p_value=0.65
 - `tasks`: 5 tasks in the primary run, 4 in run r2
+- `study.data_source`: ('experimental_data', 'private_admin_data') by 2 of 3 readings; also ('experimental_data', 'firm_survey', 'private_admin_data', 'worker_household_survey') (1)
+- `study.incentivized`: 3 readings, no majority: no (1), yes (1), not_stated (1)
+- `study.focus_topic`: 'productivity' by 2 of 3 readings; also substitute_complement (1)
+- `study.focus_topic_secondary`: ('substitute_complement',) by 2 of 3 readings; also ('entry_level', 'productivity') (1)
+- `study.focus_dimension`: ('supply',) by 2 of 3 readings; also ('demand', 'supply') (1)
+- `tasks[0].task_label`: 'other' by 2 of 3 readings; also evaluation_selection (1)
+- `tasks[0].soc_major_group`: 'not_applicable' by 2 of 3 readings; also 43 (1)
+- `tasks[0].arms[2].control_type`: 'no_ai_concurrent' by 2 of 3 readings; also None (1)
+- `tasks[1].task_label`: 'customer_interaction' by 2 of 3 readings; also evaluation_selection (1)
+- `tasks[1].soc_major_group`: '43' by 2 of 3 readings; also 13 (1)
+- `tasks[1].arms[0].control_type`: 'no_ai_concurrent' by 2 of 3 readings; also no_ai_prior (1)
+- `tasks[1].arms[0].sample_expertise`: 'expert' by 2 of 3 readings; also novice (1)
+- `tasks[1].arms[1].sample_expertise`: 'expert' by 2 of 3 readings; also novice (1)
+- `tasks[1].arms[1].ai_role`: 3 readings, no majority: other (1), ai_only (1), none (1)
+- `tasks[1].arms[1].is_agentic`: 3 readings, no majority: False (1), True (1), None (1)
+- `tasks[1].arms[1].ai_measure`: 'experimental_access' by 2 of 3 readings; also None (1)
+- `tasks[3].task_structure`: 'closed' by 2 of 3 readings; also open_ended (1)
+- `tasks[3].arms[1].ai_role`: 3 readings, no majority: other (1), ai_only (1), none (1)
+- `tasks[3].arms[1].is_agentic`: 3 readings, no majority: False (1), True (1), None (1)
+- `tasks[3].arms[1].ai_measure`: 'experimental_access' by 2 of 3 readings; also None (1)
+- `tasks[4].arms[1].ai_role`: 2 readings, no majority: other (1), none (1)
+- `tasks[4].arms[1].is_agentic`: 2 readings, no majority: False (1), None (1)
+- `tasks[4].arms[1].ai_measure`: 2 readings, no majority: experimental_access (1), None (1)
+- `tasks[4].arms[3].ai_role`: 2 readings, no majority: other (1), none (1)
+- `tasks[4].arms[3].is_agentic`: 2 readings, no majority: False (1), None (1)
+- `tasks[4].arms[3].ai_measure`: 2 readings, no majority: experimental_access (1), None (1)
+- `tasks[4].arms[4].control_type`: 2 readings, no majority: no_ai_concurrent (1), other_ai (1)
+- `tasks[4].arms[4].ai_role`: 2 readings, no majority: other (1), none (1)
+- `tasks[4].arms[4].is_agentic`: 2 readings, no majority: False (1), None (1)
+- `tasks[4].arms[4].ai_measure`: 2 readings, no majority: experimental_access (1), None (1)

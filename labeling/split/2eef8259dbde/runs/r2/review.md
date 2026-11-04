@@ -1,6 +1,6 @@
 # Split extraction, a trial — Shifting Work Patterns with Generative AI (2eef8259dbde)
 
-Four passes run 2026-11-04 01:05 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 47,328 input and 6,209 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:41 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 47,640 input and 8,547 output tokens, about $0.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -913,17 +913,18 @@ A figure without printed numbers is listed with an empty numbers list.
 | identification_strategy | "random_assignment" (p. 1 ✓) |
 | experimental_design | "across_person" (p. 1 ✓) |
 | unit_of_analysis | "individual" (p. 1 ✓) |
-| data_source | ["experimental_data", "private_admin_data"] (p. 2 ✓) |
-| period_start_year | 2023 (p. 18 ✓) |
-| period_start_month | 5 |
+| data_source | ["experimental_data", "private_admin_data", "ai_usage_data"] (p. 2 ✓) |
+| period_start_year | 2023 (p. 1 ✓) |
+| period_start_month | 9 |
 | period_end_year | 2024 (p. 1 ✓) |
 | period_end_month | 10 |
 | sample_size | 7137 (p. 3 ✓) |
-| preregistered | "not_stated" (p. 1 ✓) |
-| incentivized | "not_stated" (p. 2 ✓) |
-| focus_topic | ["productivity"] (p. 2 ✓) |
+| preregistered | "not_stated" |
+| incentivized | "not_stated" |
+| focus_topic | "productivity" (p. 1 ✓) |
+| focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | "The study was conducted by Microsoft researchers testing a Microsoft product (Microsoft 365 Copilot) using Microsoft telemetry data." |
+| study_notes | "The study was conducted across multiple firms and utilized telemetry data from Microsoft 365 to measure behavior change among knowledge workers randomly assigned access to Copilot." |
 
 ### Task T1
 
@@ -931,11 +932,11 @@ A figure without printed numbers is listed with an empty numbers list.
 |---|---|
 | task_id | "T1" |
 | task_name | "Knowledge work using Microsoft 365" |
-| task_label | "other" [proposed: routine knowledge work] (p. 1 ✓) |
+| task_label | "other" [proposed: General knowledge work] (p. 1 ✓) |
 | soc_major_group | "not_applicable" (p. 1 ✓) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "Participants completed their regular daily work; this is a field experiment with no single specific researcher-designed task." |
+| task_notes | "Workers engaged in their normal daily work across Microsoft 365 applications." |
 
 **Arm C**
 
@@ -945,10 +946,10 @@ A figure without printed numbers is listed with an empty numbers list.
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 1 ✓) |
-| sample_population | "knowledge workers" (p. 4 ✓) |
+| sample_population | "workers" (p. 1 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["United States", "Europe"] (p. 18 ✓) |
 | n_arm | null (p. 1 ✓) |
 | arm_description | "working with current technologies without Copilot" (p. 1 ✓) |
@@ -966,10 +967,10 @@ A figure without printed numbers is listed with an empty numbers list.
 | arm_label | "Copilot" |
 | is_baseline | false |
 | control_type | null (p. 1 ✓) |
-| sample_population | "knowledge workers" (p. 4 ✓) |
+| sample_population | "workers" (p. 1 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["United States", "Europe"] (p. 18 ✓) |
 | n_arm | null (p. 1 ✓) |
 | arm_description | "access to Microsoft 365 Copilot" (p. 1 ✓) |
@@ -981,7 +982,7 @@ A figure without printed numbers is listed with an empty numbers list.
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 91 result row(s) (29 reference-arm rows, 36 marked main). Quotes found: 194/198.
+1 task(s), 2 arm(s), 91 result row(s) (29 reference-arm rows, 36 marked main). Quotes found: 192/196.
 
 ### Result rows
 

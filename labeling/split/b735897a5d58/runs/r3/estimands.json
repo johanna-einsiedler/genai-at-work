@@ -1,0 +1,302 @@
+{
+ "tasks": [
+  {
+   "quote": "A sample of 244 third-year Business English majors from a uni-versity was selected using the following criteria",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Vocational English writing course",
+   "description": "A 16-week randomized controlled trial comparing a big data-driven platform to traditional manual correction in a professional writing course.",
+   "sample": "244 third-year Business English majors",
+   "check": "page"
+  },
+  {
+   "quote": "Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score",
+   "page": 5,
+   "task_id": "T2",
+   "name": "Professional writing error correction benchmark",
+   "description": "Evaluating the domain-tuned BERT model on a test set of professional writing errors against Grammarly.",
+   "sample": "a test set of 2,000 professional writing errors",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "the control group adopted the traditional manual correction mode without technical support.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control Group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "traditional manual correction mode without technical support",
+   "sample": "third-year Business English majors",
+   "n": 118,
+   "n_quote": "Control Group (n =118; pre-test writing score: M =61.9±9.1; Self-Efficacy Scale score: M =3.1±0.5).",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The experimental group relied on the self-developed VocWriteBench platform, which integrated core modules such as learners’ digital portrait, intelligent feedback generation, and strategy recommen-dation algorithm",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Experimental Group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "VocWriteBench platform with intelligent feedback and strategy recommendation",
+   "sample": "third-year Business English majors",
+   "n": 126,
+   "n_quote": "Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6)",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6)",
+   "page": 4,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-intervention baseline",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Students' baseline state before the 16-week intervention",
+   "sample": "Experimental Group students before intervention",
+   "n": 126,
+   "n_quote": "Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6)",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly",
+   "page": 5,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Grammarly",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Grammarly's general error correction model",
+   "sample": "test set of professional writing errors",
+   "n": 2000,
+   "n_quote": "using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set",
+   "n_page": 5,
+   "model_quote": "demonstrated that our model achieved an F1 score of 0.926 in scenarios like profes-sional term correction and format compliance verification, significantly outperforming Grammarly’s 0.812",
+   "check": "snapped",
+   "n_check": "page"
+  },
+  {
+   "quote": "To address the characteristics of professional writing scenarios, we developed a domain-tuned BERT model (ProWritingBERT).",
+   "page": 5,
+   "arm_id": "T4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "ProWritingBERT",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "domain-tuned BERT model (ProWritingBERT)",
+   "sample": "test set of professional writing errors",
+   "n": 2000,
+   "n_quote": "using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The standardized scores for writing accuracy were cal-culated using a composite metric combining grammatical error density (errors per 100 words) and lexical misuse rate",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "Writing accuracy",
+   "unit": "composite score (0-100)",
+   "direction": "up",
+   "how_measured": "calculated using a composite metric combining grammatical error density and lexical misuse rate",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "The usage of professional terms was quantified using a “post-intervention vs. pre-intervention” ratio, based on the frequency of core terms",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Professional term usage",
+   "unit": "terms per text",
+   "direction": "up",
+   "how_measured": "based on the frequency of core terms extracted from the JD corpus",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "The teacher correction efficiency refers to the average time (min-utes per essay) required for teachers to complete individual writing task corrections",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Teacher correction efficiency",
+   "unit": "minutes per essay",
+   "direction": "down",
+   "how_measured": "average time required for teachers to complete individual writing task corrections",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value of the “process-capability dual-track optimization” model",
+   "page": 6,
+   "outcome_id": "O4",
+   "measure": "Self-efficacy",
+   "unit": "scale score",
+   "direction": "up",
+   "how_measured": "Self-Efficacy Scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
+   "page": 5,
+   "outcome_id": "O5",
+   "measure": "Strategy adoption rate",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "adoption behaviors in the experimental group compared to control",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "model_quote": "The A/B test based on the two-dimensional adaptation model (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
+   "check": "snapped"
+  },
+  {
+   "quote": "demonstrated that our model achieved an F1 score of 0.926 in scenarios like profes-sional term correction",
+   "page": 5,
+   "outcome_id": "O6",
+   "measure": "Model correction accuracy",
+   "unit": "F1 score",
+   "direction": "up",
+   "how_measured": "comparative experiments using a test set of 2,000 professional writing errors",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1), significantly outperforming the control group’s improvement of +12.5%",
+   "page": 4,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "post-test",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In the vocational English writing course, Experimental Group versus Control Group on Writing accuracy, for the full sample, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post-test M=12.1 terms per text), significantly surpassing the control group’s 0.7-fold increase",
+   "page": 4,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "post-test",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In the vocational English writing course, Experimental Group versus Control Group on Professional term usage, for the full sample, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving.",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In the vocational English writing course, Experimental Group versus Control Group on Teacher correction efficiency, for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value of the “process-capability dual-track optimization” model",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "post-test",
+   "contrast_type": "pre_vs_post",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In the vocational English writing course, Experimental Group versus Pre-intervention baseline on Self-efficacy, for the full sample, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [],
+   "statement": "In the vocational English writing course, Experimental Group versus Control Group on Strategy adoption rate, for the full sample.",
+   "model_quote": "The A/B test based on the two-dimensional adaptation model (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
+   "check": "snapped"
+  },
+  {
+   "quote": "demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "estimand_type": "not_applicable",
+   "exhibits": [],
+   "statement": "In the Professional writing error correction benchmark, ProWritingBERT versus Grammarly on Model correction accuracy, for the full sample.",
+   "model_quote": "demonstrated that our model achieved an F1 score of 0.926 in scenarios like profes-sional term correction and format compliance verification, significantly outperforming Grammarly’s 0.812",
+   "check": "snapped"
+  }
+ ]
+}

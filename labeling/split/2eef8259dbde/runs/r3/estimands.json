@@ -1,0 +1,1579 @@
+{
+ "tasks": [
+  {
+   "quote": "In this paper, we present field evidence on the adoption of generative AI tools and their effects on the way knowledge workers do their jobs.",
+   "page": 1,
+   "task_id": "T1",
+   "name": "Daily knowledge work",
+   "description": "Knowledge workers performing their regular daily tasks including email management, meetings, and document creation using Microsoft Office applications.",
+   "sample": "Workers at 66 large firms",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Treated workers received access to this new generative AI tool while controls continued working with their current technologies.",
+   "page": 1,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Continued working with their current technologies without access to Microsoft 365 Copilot.",
+   "sample": "Workers randomly assigned to the control group.",
+   "n": 3453,
+   "n_quote": "Number of workers | 3453 | 3684",
+   "n_page": 24,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Treated workers received access to this new generative AI tool while controls continued working with their current technologies.",
+   "page": 1,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment (Copilot)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to Microsoft 365 Copilot, an integrated generative AI tool.",
+   "sample": "Workers randomly assigned to receive Copilot licenses.",
+   "n": 3684,
+   "n_quote": "Number of workers | 3453 | 3684",
+   "n_page": 24,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The time spent aggregated across all Outlook sessions in a week, measured in hours.",
+   "page": 20,
+   "outcome_id": "o1",
+   "measure": "Outlook total session time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The number of Outlook sessions in a week.",
+   "page": 20,
+   "outcome_id": "o2",
+   "measure": "Outlook sessions",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The total time spent during an individual’s working day in non-Outlook blocks at least 30 minutes long, measured in hours.",
+   "page": 20,
+   "outcome_id": "o3",
+   "measure": "Email-free work time",
+   "unit": "hours",
+   "direction": "up",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The subset of Outlook session time that occurred outside the individual’s working day - measured in hours.",
+   "page": 20,
+   "outcome_id": "o4",
+   "measure": "Outlook out-of-hours session time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The number of distinct emails read within a week.",
+   "page": 21,
+   "outcome_id": "o5",
+   "measure": "Emails read",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The number of unique email threads/conversations among emails that are received that week and replied to within 7 days.",
+   "page": 20,
+   "outcome_id": "o6",
+   "measure": "Unique email threads replied to",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The average length of time it takes to reply to an email among emails received that week and replied to within 7 days, measured in hours.",
+   "page": 21,
+   "outcome_id": "o7",
+   "measure": "Time to reply from email delivery",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The time spent in scheduled Teams meetings (excluding spontaneous calls) in a week.",
+   "page": 21,
+   "outcome_id": "o8",
+   "measure": "Teams meeting time",
+   "unit": "hours",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The number of Teams meetings attended in a week.",
+   "page": 21,
+   "outcome_id": "o9",
+   "measure": "Total Teams meetings attended",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The share of scheduled Teams meetings joined either >= 5 minutes after the Teams meeting was started or left >= 5 minutes before the meeting was ended.",
+   "page": 21,
+   "outcome_id": "o10",
+   "measure": "Share of mtgs. attended early/late (%)",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The time spent in recurring meetings.",
+   "page": 21,
+   "outcome_id": "o11",
+   "measure": "Recurring Teams meeting time",
+   "unit": "hours",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The time spent in Word sessions, identified as blocks of actions with <15 minute gaps.",
+   "page": 22,
+   "outcome_id": "o12",
+   "measure": "Word total session time",
+   "unit": "hours",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The average time between the creation (first edit) and completion of a document, for documents completed that week and where the target worker is the primary editor.",
+   "page": 22,
+   "outcome_id": "o13",
+   "measure": "Avg. document time to complete",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "The same as “avg. document time to complete” but only for documents with multiple collaborators.",
+   "page": 22,
+   "outcome_id": "o14",
+   "measure": "Avg. collaborative document TTC",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "The same as the “avg. document time to complete” but only for documents with no collaborators (one editor).",
+   "page": 22,
+   "outcome_id": "o15",
+   "measure": "Avg. non-collaborative document TTC",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "check": "page"
+  },
+  {
+   "quote": "The number of documents completed in a week where the target worker is the primary editor.",
+   "page": 22,
+   "outcome_id": "o16",
+   "measure": "Completed documents",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The same as “completed documents” but only for documents with multiple collaborators.",
+   "page": 22,
+   "outcome_id": "o17",
+   "measure": "Completed collaborative documents",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The sum of Outlook, Teams, and Word out-of-hours session time, representing a maximum of the out-of-hours activity on these apps.",
+   "page": 22,
+   "outcome_id": "o18",
+   "measure": "Total out-of-hours session time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The total number of emails in the threads/conversations among emails that are received that week and replied to within 7 days.",
+   "page": 21,
+   "outcome_id": "o19",
+   "measure": "Total emails in email threads replied to",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The average time spent interacting with (reading) an email, measured in seconds.",
+   "page": 21,
+   "outcome_id": "o20",
+   "measure": "Average email read duration (s)",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The number of Teams meetings that were marked recurring attended in a week.",
+   "page": 21,
+   "outcome_id": "o21",
+   "measure": "Total recurring meetings",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Teams meetings of length less than 1 hour with over 8 people.",
+   "page": 21,
+   "outcome_id": "o22",
+   "measure": "Big, short meetings",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Teams meetings of length 1 hour or more with over 8 people.",
+   "page": 21,
+   "outcome_id": "o23",
+   "measure": "Big, long meetings",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Teams meetings of length less than 1 hour with 8 or fewer people.",
+   "page": 21,
+   "outcome_id": "o24",
+   "measure": "Small, short meetings",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Teams meetings of length 1 hour or more with 8 or fewer people.",
+   "page": 21,
+   "outcome_id": "o25",
+   "measure": "Small, long meetings",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The subset of Teams meeting time that occurred outside the individual’s working day",
+   "page": 21,
+   "outcome_id": "o26",
+   "measure": "Teams out-of-hours meeting time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "The subset of Word session time that occurred outside the individual’s working day",
+   "page": 22,
+   "outcome_id": "o27",
+   "measure": "Word out-of-hours session time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "measured via Microsoft 365 telemetry data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o1_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In t1, t versus c on o1, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o1_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o1, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o2_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o2, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o2_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o2, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o3_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o3, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o3_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o3, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o4_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o4, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o4_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o4, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o5_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o5, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o5_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o5, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o6_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o6, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o6_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o6, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o7_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o7",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o7, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o7_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o7",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o7, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o8_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o8",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In t1, t versus c on o8, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o8_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o8",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o8, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o9_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o9",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o9, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o9_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o9",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o9, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o10_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o10, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o10_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o10, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o11_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o11, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o11_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o11, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o12_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o12",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In t1, t versus c on o12, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o12_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o12",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o12, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o13_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o13",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o13, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o13_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o13",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o13, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o14_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o14",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o14, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o14_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o14",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o14, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o15_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o15",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o15, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o15_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o15",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o15, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o16_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o16, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o16_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o16, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o17_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o17",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o17, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o17_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o17",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o17, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o18_t2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o18",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o18, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.",
+   "page": 7,
+   "estimand_id": "e_o18_t2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o18",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In t1, t versus c on o18, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0",
+   "page": 14,
+   "estimand_id": "e_o1_t3_dir",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In t1, t versus c on o1, for Full sample, at Months 4-6",
+   "model_quote": "The third column of Table 3 shows the triply interacted effects of Z_i, Z_Close, and 1{tau_ft >= 0}.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0",
+   "page": 14,
+   "estimand_id": "e_o1_t3_team",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In t1, t versus c on o1, for Full sample, at Months 4-6",
+   "model_quote": "The third column of Table 3 shows the triply interacted effects of Z_i, Z_Close, and 1{tau_ft >= 0}.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0",
+   "page": 14,
+   "estimand_id": "e_o1_t3_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In t1, t versus c on o1, for Full sample, at Months 4-6",
+   "model_quote": "The third column of Table 3 shows the triply interacted effects of Z_i, Z_Close, and 1{tau_ft >= 0}.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0",
+   "page": 14,
+   "estimand_id": "e_o2_t3_dir",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In t1, t versus c on o2, for Full sample, at Months 4-6",
+   "model_quote": "The third column of Table 3 shows the triply interacted effects of Z_i, Z_Close, and 1{tau_ft >= 0}.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0",
+   "page": 14,
+   "estimand_id": "e_o2_t3_team",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In t1, t versus c on o2, for Full sample, at Months 4-6",
+   "model_quote": "The third column of Table 3 shows the triply interacted effects of Z_i, Z_Close, and 1{tau_ft >= 0}.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0",
+   "page": 14,
+   "estimand_id": "e_o2_t3_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In t1, t versus c on o2, for Full sample, at Months 4-6",
+   "model_quote": "The third column of Table 3 shows the triply interacted effects of Z_i, Z_Close, and 1{tau_ft >= 0}.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0",
+   "page": 14,
+   "estimand_id": "e_o3_t3_dir",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In t1, t versus c on o3, for Full sample, at Months 4-6",
+   "model_quote": "The third column of Table 3 shows the triply interacted effects of Z_i, Z_Close, and 1{tau_ft >= 0}.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0",
+   "page": 14,
+   "estimand_id": "e_o3_t3_team",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "other",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In t1, t versus c on o3, for Full sample, at Months 4-6",
+   "model_quote": "The third column of Table 3 shows the triply interacted effects of Z_i, Z_Close, and 1{tau_ft >= 0}.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0",
+   "page": 14,
+   "estimand_id": "e_o3_t3_int",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "interaction",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In t1, t versus c on o3, for Full sample, at Months 4-6",
+   "model_quote": "The third column of Table 3 shows the triply interacted effects of Z_i, Z_Close, and 1{tau_ft >= 0}.",
+   "check": "snapped"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o19_td2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o19",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o19, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o19_td2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o19",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o19, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o20_td2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o20",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o20, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o20_td2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o20",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o20, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o21_td2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o21",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o21, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o21_td2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o21",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o21, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o22_td2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o22",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o22, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o22_td2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o22",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o22, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o23_td2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o23",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o23, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o23_td2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o23",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o23, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o24_td2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o24",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o24, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o24_td2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o24",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o24, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o25_td2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o25",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o25, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o25_td2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o25",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o25, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o26_td2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o26",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o26, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o26_td2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o26",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o26, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o27_td2_ols",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o27",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o27, for Full sample, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
+   "page": 8,
+   "estimand_id": "e_o27_td2_iv",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o27",
+   "subgroup": "Full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In t1, t versus c on o27, for Full sample, at Months 4-6",
+   "check": "page"
+  }
+ ]
+}

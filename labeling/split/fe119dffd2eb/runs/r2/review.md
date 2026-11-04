@@ -1,6 +1,6 @@
 # Split extraction, a trial — Whose voice counts? The role of large language models in public commenting (fe119dffd2eb)
 
-Four passes run 2026-11-04 01:22 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 38,645 input and 5,907 output tokens, about $0.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:55 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 38,957 input and 6,148 output tokens, about $0.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -385,22 +385,23 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
-| research_design | "online_rct" (p. 4 ✓) |
+| scale | "micro" (p. 4 ✓) |
+| research_design | "online_rct" (p. 5 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
-| experimental_design | "across_person" (p. 4 ✓) |
+| experimental_design | "across_person" (p. 2 ✓) |
 | unit_of_analysis | "individual" (p. 4 ✓) |
-| data_source | ["experimental_data"] (p. 4 ✓) |
+| data_source | ["experimental_data"] (p. 2 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
 | sample_size | 386 (p. 4 ✓) |
 | preregistered | "not_stated" |
-| incentivized | "not_stated" (p. 4 ✓) |
-| focus_topic | ["inequality"] (p. 2 ✓) |
+| incentivized | "not_stated" |
+| focus_topic | "inequality" (p. 2 ✓) |
+| focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The paper does not explicitly state the date of the data collection." |
+| study_notes | "Study 1 is the main experimental task where participants drafted a public comment with or without ChatGPT. Study 2 involved external evaluators grading the comments generated in Study 1." |
 
 ### Task T1
 
@@ -409,10 +410,10 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 | task_id | "T1" |
 | task_name | "Mock public comment drafting" |
 | task_label | "writing" (p. 2 ✓) |
-| soc_major_group | "not_applicable" (p. 2 ✓) |
-| task_structure | "open_ended" (p. 6 ✓) |
+| soc_major_group | "not_applicable" (p. 5 ✓) |
+| task_structure | "open_ended" (p. 4 ✓) |
 | task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | "The comments written by the participants were subsequently evaluated by human judges and an LLM in a separate phase of the study." |
+| task_notes | "Participants read the executive summary of the 2019 Repeal of the Clean Power Plan and wrote comments." |
 
 **Arm C**
 
@@ -422,16 +423,16 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "participants recruited online, using Prolific" (p. 4 ✓) |
+| sample_population | "participants from a range of educational backgrounds" (p. 2 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
-| sample_expertise | "novice" (p. 2 ✓) |
+| sample_expertise | "novice" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 193 (p. 4 ✓) |
 | arm_description | "Read the policy and drafted a comment without the aid of LLMs." (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 4 ✓) |
+| ai_role | "none" (p. 2 ✓) |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -443,22 +444,22 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "participants recruited online, using Prolific" (p. 4 ✓) |
+| sample_population | "participants from a range of educational backgrounds" (p. 2 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
-| sample_expertise | "novice" (p. 2 ✓) |
+| sample_expertise | "novice" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 193 (p. 4 ✓) |
 | arm_description | "Instructed to use ChatGPT to summarize the document, ask follow-up questions, and help draft a comment." (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT 3.5" (p. 8 ✓) |
-| ai_role | "open_ended_assistance" (p. 4 ✗) |
+| ai_role | "open_ended_assistance" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 58 result row(s) (27 reference-arm rows, 51 marked main). Quotes found: 127/128.
+1 task(s), 2 arm(s), 58 result row(s) (27 reference-arm rows, 51 marked main). Quotes found: 125/127.
 
 ### Result rows
 
@@ -523,9 +524,10 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 | T1 | C |  | Overall comment quality (AI evaluation) | Interaction: Educational attainment |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Overall comment quality (AI evaluation) | Interaction: Educational attainment |  | main | ✓ |  |  |  | -0.304 |  | 0.018* | text |
 
-### Checks: 1 failing, 11 warnings
+### Checks: 2 failing, 11 warnings
 
-- **fail** `tasks[0].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 4): "instructed to use ChatGPT to support the reading and writing process"
+- **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 5): "drafting a comment in response... the EPA then proposed repealing that plan... Executive Summary was one page"
+- **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 5): "strong comments are “concise, logically sound, constructive... have an introduction... constructive argumentation... jus"
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 386 is on the cited page but not in the quote
 - **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 185 is on the cited page but not in the quote
 - **warn** `tasks[0].results[6].effect:n_obs` n_not_in_quote: n_obs = 386 is not in the quote (counts are often stated elsewhere)

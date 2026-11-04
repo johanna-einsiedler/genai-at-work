@@ -1,6 +1,6 @@
 # Split extraction, a trial — Experimental evidence on the productivity effects of generative artificial intelligence (7c28763e769d)
 
-Four passes run 2026-11-04 00:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 77,500 input and 64,714 output tokens, about $0.93. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:36 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 77,812 input and 67,133 output tokens, about $0.96. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -442,7 +442,8 @@ Numbers found on the page: 10/10.
 | sample_size | 453 (p. 1 ✓) |
 | preregistered | "yes" (p. 1 ✓) |
 | incentivized | "yes" (p. 1 ✓) |
-| focus_topic | ["productivity", "inequality"] (p. 1 ✓) |
+| focus_topic | "productivity" (p. 1 ✓) |
+| focus_topic_secondary | ["inequality"] (p. 1 ✓) |
 | focus_dimension | ["supply"] (p. 1 ✓) |
 | study_notes | null |
 
@@ -456,7 +457,7 @@ Numbers found on the page: 10/10.
 | soc_major_group | "not_applicable" (p. 1 ✓) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "Since the sample draws from a variety of distinct professions and covers various types of writing deliverables for those professions, the occupation falls under 'not_applicable'." |
+| task_notes | "Participants completed two writing tasks, one before and one after the treatment assignment." |
 
 **Arm C**
 
@@ -497,12 +498,12 @@ Numbers found on the page: 10/10.
 | arm_notes | null |
 | ai_model | "GPT-3.5" (p. 1 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
-| is_agentic | false (p. 1 ✓) |
+| is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 36 result row(s) (18 reference-arm rows, 36 marked main). Quotes found: 99/99.
+1 task(s), 2 arm(s), 36 result row(s) (18 reference-arm rows, 36 marked main). Quotes found: 100/100.
 
 ### Result rows
 
@@ -564,10 +565,12 @@ Numbers found on the page: 10/10.
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 13 of 13
 - estimands: 15 in both runs, 20 only here, 0 only in r2
 - estimates: 6 stable, 0 with a differing field, 12 without a counterpart in r2, 6 extra in r2
-- design cells equal: study 12/13, tasks 4/4, arms 14/16
+- design cells equal: study 13/14, tasks 4/4, arms 14/16
+- design cells over 0 runs and the primary: 30 agree, 4 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.experimental_design`: the runs give 'across_person' and 'within_person'
-- `tasks[0].arms[0].sample_population_type`: the runs give 'professionals_in_domain' and 'crowdworkers_online_panel'
-- `tasks[0].arms[1].sample_population_type`: the runs give 'professionals_in_domain' and 'crowdworkers_online_panel'
+- `study.experimental_design`: 'across_person' by 2 of 3 readings; also within_person (1)
+- `tasks[0].arms[0].control_type`: 'placebo_tool' by 2 of 3 readings; also no_ai_concurrent (1)
+- `tasks[0].arms[0].sample_population_type`: 'professionals_in_domain' by 2 of 3 readings; also crowdworkers_online_panel (1)
+- `tasks[0].arms[1].sample_population_type`: 'professionals_in_domain' by 2 of 3 readings; also crowdworkers_online_panel (1)

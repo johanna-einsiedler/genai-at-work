@@ -1,6 +1,6 @@
 # Split extraction, a trial — Bringing Everyone to the Table: An Experimental Study of LLM-Facilitated Group Decision Making (0281d68636ec)
 
-Four passes run 2026-11-04 01:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 47,621 input and 11,975 output tokens, about $0.24. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:39 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 47,933 input and 8,550 output tokens, about $0.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -409,7 +409,7 @@ Chart listing average polarity ratings obtained from the secondary survey for ev
 |---|---|
 | scale | "micro" (p. 2 ✓) |
 | research_design | "online_rct" (p. 5 ✓) |
-| identification_strategy | "random_assignment" (p. 5 ✓) |
+| identification_strategy | "random_assignment" (p. 2 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
 | unit_of_analysis | "team" (p. 5 ✓) |
 | data_source | ["experimental_data"] (p. 5 ✓) |
@@ -420,9 +420,10 @@ Chart listing average polarity ratings obtained from the secondary survey for ev
 | sample_size | 1475 (p. 5 ✓) |
 | preregistered | "yes" (p. 5 ✓) |
 | incentivized | "no" (p. 5 ✓) |
-| focus_topic | ["other"] [proposed: group decision making] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | null |
+| focus_topic | "productivity" (p. 2 ✓) |
+| focus_topic_secondary | [] (p. 2 ✓) |
+| focus_dimension | ["supply"] (p. 5 ✓) |
+| study_notes | "The study assigns groups of five decision makers to one of four conditions in a hidden profile task: None, Message, Human, or LLM facilitator." |
 
 ### Task T1
 
@@ -430,11 +431,11 @@ Chart listing average polarity ratings obtained from the secondary survey for ev
 |---|---|
 | task_id | "T1" |
 | task_name | "Hidden Profile Task" |
-| task_label | "evaluation_selection" (p. 6 ✗) |
-| soc_major_group | "not_applicable" (p. 6 ✗) |
+| task_label | "evaluation_selection" (p. 6 ✓) |
+| soc_major_group | "11" (p. 30 ✓) |
 | task_structure | "closed" (p. 6 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | null |
+| task_notes | "Hidden profile task where groups select a city to host a sporting event based on distributed facts." |
 
 **Arm C**
 
@@ -444,9 +445,9 @@ Chart listing average polarity ratings obtained from the secondary survey for ev
 | arm_label | "No facilitation" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "Groups of five decision makers" (p. 5 ✓) |
+| sample_population | "decision makers recruited from Prolific" (p. 5 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 6 ✗) |
+| sample_expertise | "novice" (p. 24 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["United States"] (p. 5 ✓) |
 | n_arm | 70 (p. 5 ✓) |
@@ -465,14 +466,14 @@ Chart listing average polarity ratings obtained from the secondary survey for ev
 | arm_label | "One-time message" |
 | is_baseline | true |
 | control_type | "placebo_tool" (p. 5 ✓) |
-| sample_population | "Groups of five decision makers" (p. 5 ✓) |
+| sample_population | "decision makers recruited from Prolific" (p. 5 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 6 ✗) |
+| sample_expertise | "novice" (p. 24 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["United States"] (p. 5 ✓) |
 | n_arm | 71 (p. 5 ✓) |
 | arm_description | "Groups were shown a one-time message encouraging information sharing at the beginning." (p. 5 ✓) |
-| arm_notes | null |
+| arm_notes | "One-time message at the beginning." |
 | ai_model | null (p. 5 ✓) |
 | ai_role | "none" (p. 5 ✓) |
 | is_agentic | null (p. 5 ✓) |
@@ -486,14 +487,14 @@ Chart listing average polarity ratings obtained from the secondary survey for ev
 | arm_label | "Human facilitation" |
 | is_baseline | true |
 | control_type | "placebo_tool" (p. 5 ✓) |
-| sample_population | "Groups of five decision makers and one human facilitator" (p. 5 ✓) |
+| sample_population | "decision makers recruited from Prolific" (p. 5 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 6 ✗) |
+| sample_expertise | "novice" (p. 24 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["United States"] (p. 5 ✓) |
 | n_arm | 70 (p. 5 ✓) |
 | arm_description | "A sixth human participant was added to the group to act as a neutral facilitator." (p. 5 ✓) |
-| arm_notes | null |
+| arm_notes | "Human facilitation" |
 | ai_model | null (p. 5 ✓) |
 | ai_role | "none" (p. 5 ✓) |
 | is_agentic | null (p. 5 ✓) |
@@ -507,22 +508,22 @@ Chart listing average polarity ratings obtained from the secondary survey for ev
 | arm_label | "LLM facilitation" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "Groups of five decision makers" (p. 5 ✓) |
+| sample_population | "decision makers recruited from Prolific" (p. 5 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 6 ✗) |
+| sample_expertise | "novice" (p. 24 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["United States"] (p. 5 ✓) |
 | n_arm | 70 (p. 5 ✓) |
 | arm_description | "An LLM (GPT-4o) acted as a facilitator." (p. 5 ✓) |
-| arm_notes | null |
+| arm_notes | "LLM facilitation" |
 | ai_model | "GPT-4o" (p. 5 ✓) |
-| ai_role | "other" [proposed: facilitator] (p. 5 ✓) |
-| is_agentic | false (p. 25 ✓) |
+| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 4 arm(s), 35 result row(s) (17 reference-arm rows, 34 marked main). Quotes found: 116/122.
+1 task(s), 4 arm(s), 35 result row(s) (17 reference-arm rows, 34 marked main). Quotes found: 123/123.
 
 ### Result rows
 
@@ -564,14 +565,8 @@ Chart listing average polarity ratings obtained from the secondary survey for ev
 | T1 | T2 |  | Messages sent by facilitator | full sample |  | reference | ✓ |  | 9.0 |  |  |  |  | text |
 | T1 | T3 | T2 | Messages sent by facilitator | full sample |  | main | ✓ |  | 7.0 |  |  |  | 0.007 | text |
 
-### Checks: 14 failing, 52 warnings
+### Checks: 8 failing, 52 warnings
 
-- **fail** `tasks[0].task_label` quote_not_found: quote not found in the PDF text (p. 6): "tasked with selecting one of three fictional cities to host an international sporting event"
-- **fail** `tasks[0].soc_major_group` quote_not_found: quote not found in the PDF text (p. 6): "tasked with selecting one of three fictional cities to host an international sporting event"
-- **fail** `tasks[0].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 6): "selecting one of three fictional cities to host an international sporting event"
-- **fail** `tasks[0].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 6): "selecting one of three fictional cities to host an international sporting event"
-- **fail** `tasks[0].arms[2].sample_expertise` quote_not_found: quote not found in the PDF text (p. 6): "selecting one of three fictional cities to host an international sporting event"
-- **fail** `tasks[0].arms[3].sample_expertise` quote_not_found: quote not found in the PDF text (p. 6): "selecting one of three fictional cities to host an international sporting event"
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **fail** `tasks[0].results[8].effect_type` not_in_options: 'other (omnibus F-test)' is not a category of effect_type
 - **fail** `tasks[0].results[16].effect_type` not_in_options: 'other (omnibus F-test)' is not a category of effect_type
@@ -584,51 +579,51 @@ Chart listing average polarity ratings obtained from the secondary survey for ev
 - **warn** `tasks[0].results[8].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[33].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[34].finding_type` other_without_term: finding_type is other without a proposed term
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on fac_distracting
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on fac_message_count
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on fac_distracting
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on fac_elicitation
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on fac_summarization
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on group_agency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on uwlm_decision
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on fac_distracting
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on tlx_performance
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on min_new_facts
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on fac_message_count
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on fact_density
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on optimal_decision
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on group_structure
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on uwlm_deviation
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on tlx_temporal
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on tlx_mental
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on group_contribution
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on max_new_facts
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on gini_coverage
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on full_participation
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on overall_messages
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on fact_density
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on uwlm_deviation
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on tlx_effort
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on optimal_decision
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on group_agency
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on tlx_physical
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on tlx_frustration
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on fac_message_count
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on max_new_facts
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on tlx_performance
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on uwlm_decision
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on gini_coverage
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on fac_distracting
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on group_structure
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on group_cohesion
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on group_productivity
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on group_contribution
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on overall_messages
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on min_new_facts
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on tlx_mental
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on fac_elicitation
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on fac_summarization
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on tlx_physical
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T1 on tlx_effort
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on group_agency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on uwlm_decision
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on tlx_performance
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on min_new_facts
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on fact_density
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on optimal_decision
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on group_structure
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on uwlm_deviation
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on tlx_temporal
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on tlx_mental
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on group_contribution
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on max_new_facts
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on gini_coverage
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on full_participation
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on overall_messages
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on fact_density
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on uwlm_deviation
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on tlx_effort
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on optimal_decision
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on group_agency
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on tlx_physical
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on tlx_frustration
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on max_new_facts
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on tlx_performance
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on uwlm_decision
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on gini_coverage
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on group_structure
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on group_cohesion
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on group_productivity
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on tlx_physical
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on tlx_effort
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on group_contribution
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on overall_messages
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on min_new_facts
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs T2 on tlx_mental

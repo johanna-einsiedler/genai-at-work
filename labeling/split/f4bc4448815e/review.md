@@ -1,6 +1,6 @@
 # Split extraction, a trial — Who performs better? Exploring the role of generative AI in creativity and brainstorming (f4bc4448815e)
 
-Four passes run 2026-11-04 01:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 105,226 input and 70,585 output tokens, about $1.06. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:37 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 105,538 input and 69,551 output tokens, about $1.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -283,22 +283,23 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
+| scale | "micro" (p. 2 ✓) |
 | research_design | "lab_rct" (p. 4 ✓) |
 | identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
 | unit_of_analysis | "individual" (p. 2 ✓) |
 | data_source | ["experimental_data"] (p. 4 ✓) |
-| period_start_year | null |
+| period_start_year | null (p. 5 ✓) |
 | period_start_month | null |
-| period_end_year | null |
+| period_end_year | null (p. 5 ✓) |
 | period_end_month | null |
 | sample_size | 212 (p. 4 ✓) |
 | preregistered | "yes" (p. 9 ✓) |
 | incentivized | "yes" (p. 4 ✓) |
-| focus_topic | ["productivity"] (p. 2 ✓) |
+| focus_topic | "other" [proposed: creativity] (p. 1 ✓) |
+| focus_topic_secondary | ["productivity"] (p. 1 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study is a 2x2 design varying AI assistance and anticipated teammate (Human vs. AI)." |
+| study_notes | "The study employs a 2x2 between-subjects design: ideation condition (independent vs. AI-assisted) crossed with anticipated teammate (human vs. AI)." |
 
 ### Task T1
 
@@ -307,10 +308,10 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 | task_id | "T1" |
 | task_name | "Idea generation for SOAR program" |
 | task_label | "ideation" (p. 4 ✓) |
-| soc_major_group | "not_applicable" (p. 5 ✓) |
-| task_structure | "open_ended" (p. 5 ✓) |
+| soc_major_group | "not_applicable" (p. 4 ✓) |
+| task_structure | "open_ended" (p. 6 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "The task included an anticipated teammate manipulation (human vs. AI) alongside the AI assistance manipulation. The arms combine the teammate dimension into the broader independent vs AI-assisted conditions." |
+| task_notes | "Participants engaged in a 10-minute brainstorming task to generate ideas for improving the university's orientation program." |
 
 **Arm C**
 
@@ -327,11 +328,11 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | null (p. 4 ✓) |
 | arm_description | "Participants brainstormed alone." (p. 4 ✓) |
-| arm_notes | "Pooled across anticipated teammate conditions (Human and AI)." |
-| ai_model | null |
+| arm_notes | "Total N across the two sub-conditions for the independent ideation arm is 106 (69 + 37)." |
+| ai_model | null (p. 4 ✓) |
 | ai_role | "none" (p. 4 ✓) |
-| is_agentic | null |
-| ai_measure | null |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
 
 **Arm T1**
 
@@ -348,7 +349,7 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | null (p. 4 ✓) |
 | arm_description | "Participants used Microsoft Co-pilot (Auto mode) as an assisting tool to ask questions and get suggestions for generating ideas." (p. 4 ✓) |
-| arm_notes | "Pooled across anticipated teammate conditions (Human and AI)." |
+| arm_notes | "Total N across the two sub-conditions for the AI-assisted ideation arm is 106 (68 + 38)." |
 | ai_model | "Microsoft Co-pilot (Auto mode)" (p. 4 ✓) |
 | ai_role | "open_ended_assistance" (p. 5 ✓) |
 | is_agentic | false (p. 3 ✓) |
@@ -356,7 +357,7 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 30 result row(s) (12 reference-arm rows, 18 marked main). Quotes found: 88/88.
+1 task(s), 2 arm(s), 30 result row(s) (12 reference-arm rows, 18 marked main). Quotes found: 94/94.
 
 ### Result rows
 
@@ -437,7 +438,8 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 6 of 6
 - estimands: 18 in both runs, 0 only here, 0 only in r2
 - estimates: 0 stable, 12 with a differing field, 6 without a counterpart in r2, 6 extra in r2
-- design cells equal: study 13/13, tasks 4/4, arms 16/16
+- design cells equal: study 12/14, tasks 4/4, arms 16/16
+- design cells over 0 runs and the primary: 32 agree, 2 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
@@ -453,3 +455,5 @@ Disagreements:
 - `tasks[0].results[23]`: estimate est_14_1: run r2 gives n_obs=None, effect_value=None
 - `tasks[0].results[25]`: estimate est_15_1: run r2 gives p_value=0.026, role=main
 - `tasks[0].results[28]`: estimate est_17_1: run r2 gives p_value=0.521, role=main
+- `study.focus_topic`: 'productivity' by 2 of 3 readings; also other (1)
+- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('productivity',) (1)

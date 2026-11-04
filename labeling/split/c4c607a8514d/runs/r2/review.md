@@ -1,6 +1,6 @@
 # Split extraction, a trial — Voice AI in Firms: A Natural Field Experiment on Automated Job Interviews (c4c607a8514d)
 
-Four passes run 2026-11-04 01:20 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 89,262 input and 21,209 output tokens, about $0.43. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:53 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 89,574 input and 20,871 output tokens, about $0.43. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1459,22 +1459,23 @@ Histograms showing distributions of language and analytical test scores.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 3 ✓) |
-| research_design | "field_rct" (p. 2 ✓) |
-| identification_strategy | "random_assignment" (p. 12 ✓) |
-| experimental_design | "across_person" (p. 12 ✓) |
-| unit_of_analysis | "individual" (p. 14 ✓) |
-| data_source | ["experimental_data", "private_admin_data"] (p. 5 ✓) |
+| scale | "micro" (p. 59 ✗) |
+| research_design | "field_rct" (p. 1 ✓) |
+| identification_strategy | "random_assignment" (p. 5 ✓) |
+| experimental_design | "across_person" (p. 5 ✓) |
+| unit_of_analysis | "individual" (p. 57 ✓) |
+| data_source | ["experimental_data", "private_admin_data", "worker_household_survey", "firm_survey"] (p. 5 ✓) |
 | period_start_year | 2025 (p. 14 ✓) |
 | period_start_month | 3 |
 | period_end_year | 2025 (p. 14 ✓) |
 | period_end_month | 6 |
 | sample_size | 67056 (p. 14 ✓) |
 | preregistered | "yes" (p. 3 ✓) |
-| incentivized | "not_stated" (p. 9 ✓) |
-| focus_topic | ["productivity"] (p. 4 ✓) |
-| focus_dimension | ["supply"] (p. 38 ✓) |
-| study_notes | "The study examines how automated AI voice agents interviewing job applicants impact the applicants' likelihood to be hired and retained, as well as the hiring outcomes evaluated by human recruiters." |
+| incentivized | "yes" (p. 11 ✓) |
+| focus_topic | "substitute_complement" (p. 8 ✓) |
+| focus_topic_secondary | ["productivity", "entry_level"] (p. 5 ✓) |
+| focus_dimension | ["demand", "supply"] (p. 4 ✓) |
+| study_notes | "A large natural field experiment randomizing whether job applicants are interviewed by human recruiters or an AI voice agent." |
 
 ### Task T1
 
@@ -1482,11 +1483,11 @@ Histograms showing distributions of language and analytical test scores.
 |---|---|
 | task_id | "T1" |
 | task_name | "Job application and employment outcomes" |
-| task_label | "persuasion_negotiation" (p. 10 ✗) |
-| soc_major_group | "43" (p. 9 ✓) |
-| task_structure | "open_ended" (p. 11 ✓) |
-| task_embodiment | "remote" (p. 10 ✓) |
-| task_notes | "Applicants aim to persuade recruiters to hire them based on verbal communication." |
+| task_label | "other" [proposed: Job interview] (p. 5 ✓) |
+| soc_major_group | "43" (p. 5 ✓) |
+| task_structure | "open_ended" (p. 10 ✓) |
+| task_embodiment | "remote" (p. 13 ✓) |
+| task_notes | "Applicants participating in a job interview evaluated by a human recruiter." |
 
 **Arm C**
 
@@ -1496,14 +1497,14 @@ Histograms showing distributions of language and analytical test scores.
 | arm_label | "Human Interviewer condition" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 13 ✓) |
-| sample_population | "applicants" (p. 16 ✓) |
-| sample_population_type | "general_population" (p. 16 ✓) |
-| sample_expertise | "intermediate" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
+| sample_population | "Job applicants" (p. 4 ✓) |
+| sample_population_type | "general_population" (p. 13 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 13557 (p. 14 ✓) |
 | arm_description | "Assigned to be interviewed by a human recruiter." (p. 13 ✓) |
-| arm_notes | null |
+| arm_notes | "The reference arm where a human conducts the interview." |
 | ai_model | null (p. 13 ✓) |
 | ai_role | "none" (p. 13 ✓) |
 | is_agentic | null (p. 13 ✓) |
@@ -1517,18 +1518,18 @@ Histograms showing distributions of language and analytical test scores.
 | arm_label | "AI Interviewer condition" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "applicants" (p. 14 ✓) |
-| sample_population_type | "general_population" (p. 14 ✓) |
-| sample_expertise | "intermediate" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| sample_population | "Job applicants" (p. 4 ✓) |
+| sample_population_type | "general_population" (p. 13 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 40103 (p. 14 ✓) |
 | arm_description | "Assigned to be interviewed by an AI voice agent." (p. 13 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 13 ✓) |
-| ai_role | "other" [proposed: ai_interviewer] (p. 13 ✓) |
-| is_agentic | true (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 12 ✓) |
+| arm_notes | "A reversed design where the AI conducts the interview with the applicant." |
+| ai_model | null (p. 9 ✓) |
+| ai_role | "ai_only" (p. 8 ✓) |
+| is_agentic | true (p. 8 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
 
 **Arm T2**
 
@@ -1538,18 +1539,18 @@ Histograms showing distributions of language and analytical test scores.
 | arm_label | "Choice of Interviewer condition" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "applicants" (p. 14 ✓) |
-| sample_population_type | "general_population" (p. 14 ✓) |
-| sample_expertise | "intermediate" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| sample_population | "Job applicants" (p. 4 ✓) |
+| sample_population_type | "general_population" (p. 13 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 13396 (p. 14 ✓) |
 | arm_description | "Assigned the choice to be interviewed by a human recruiter or an AI voice agent." (p. 13 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 13 ✓) |
-| ai_role | "other" [proposed: ai_interviewer] (p. 13 ✓) |
-| is_agentic | true (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 12 ✓) |
+| arm_notes | "Applicants randomly assigned to choose their interviewer mode." |
+| ai_model | null (p. 9 ✓) |
+| ai_role | "ai_only" (p. 13 ✓) |
+| is_agentic | true (p. 13 ✓) |
+| ai_measure | "experimental_access" (p. 7 ✓) |
 
 **Arm T3**
 
@@ -1559,18 +1560,18 @@ Histograms showing distributions of language and analytical test scores.
 | arm_label | "Chose AI Interviewer" |
 | is_baseline | false |
 | control_type | null (p. 36 ✓) |
-| sample_population | "applicants" (p. 36 ✗) |
-| sample_population_type | "general_population" (p. 36 ✗) |
-| sample_expertise | "intermediate" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 36 ✗) |
+| sample_population | "Applicants in the Choice condition" (p. 36 ✓) |
+| sample_population_type | "general_population" (p. 13 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 10255 (p. 36 ✓) |
 | arm_description | "Self-selected to be interviewed by the AI voice agent." (p. 36 ✓) |
-| arm_notes | "Sum of 2370 and 7885." |
-| ai_model | null (p. 36 ✗) |
-| ai_role | "other" [proposed: ai_interviewer] (p. 36 ✗) |
-| is_agentic | true (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 36 ✗) |
+| arm_notes | "Subset of the choice condition that opted for the AI interviewer." |
+| ai_model | null (p. 9 ✓) |
+| ai_role | "ai_only" (p. 36 ✓) |
+| is_agentic | true (p. 36 ✓) |
+| ai_measure | "experimental_access" (p. 36 ✓) |
 
 **Arm T4**
 
@@ -1580,14 +1581,14 @@ Histograms showing distributions of language and analytical test scores.
 | arm_label | "Chose Human Interviewer" |
 | is_baseline | false |
 | control_type | null (p. 37 ✓) |
-| sample_population | "applicants" (p. 37 ✓) |
-| sample_population_type | "general_population" (p. 37 ✓) |
-| sample_expertise | "intermediate" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 37 ✓) |
+| sample_population | "Applicants in the Choice condition" (p. 36 ✓) |
+| sample_population_type | "general_population" (p. 13 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | null (p. 37 ✓) |
 | arm_description | "Self-selected to be interviewed by a human recruiter." (p. 37 ✓) |
-| arm_notes | null |
+| arm_notes | "Subset of the choice condition that opted for the human interviewer." |
 | ai_model | null (p. 37 ✓) |
 | ai_role | "none" (p. 37 ✓) |
 | is_agentic | null (p. 37 ✓) |
@@ -1599,11 +1600,11 @@ Histograms showing distributions of language and analytical test scores.
 |---|---|
 | task_id | "T2" |
 | task_name | "Interview transcript analysis" |
-| task_label | "persuasion_negotiation" (p. 10 ✗) |
-| soc_major_group | "43" (p. 9 ✓) |
+| task_label | "evaluation_selection" (p. 4 ✗) |
+| soc_major_group | "13" (p. 23 ✓) |
 | task_structure | "open_ended" (p. 11 ✓) |
-| task_embodiment | "remote" (p. 10 ✓) |
-| task_notes | "Measures behaviors embedded in the job interview." |
+| task_embodiment | "remote" (p. 13 ✓) |
+| task_notes | "Focuses on the conversational dynamics and standardization of the interview itself." |
 
 **Arm C**
 
@@ -1613,10 +1614,10 @@ Histograms showing distributions of language and analytical test scores.
 | arm_label | "Human Interviewer condition" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 13 ✓) |
-| sample_population | "applicants" (p. 16 ✓) |
-| sample_population_type | "general_population" (p. 16 ✓) |
-| sample_expertise | "intermediate" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
+| sample_population | "Interview transcripts" (p. 21 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 23 ✓) |
+| sample_expertise | "expert" (p. 23 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 21 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 13557 (p. 14 ✓) |
 | arm_description | "Assigned to be interviewed by a human recruiter." (p. 13 ✓) |
@@ -1634,18 +1635,18 @@ Histograms showing distributions of language and analytical test scores.
 | arm_label | "AI Interviewer condition" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "applicants" (p. 14 ✓) |
-| sample_population_type | "general_population" (p. 14 ✓) |
-| sample_expertise | "intermediate" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| sample_population | "Interview transcripts" (p. 21 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 23 ✓) |
+| sample_expertise | "expert" (p. 23 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 21 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 40103 (p. 14 ✓) |
 | arm_description | "Assigned to be interviewed by an AI voice agent." (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 13 ✓) |
-| ai_role | "other" [proposed: ai_interviewer] (p. 13 ✓) |
-| is_agentic | true (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 12 ✓) |
+| ai_model | null (p. 9 ✓) |
+| ai_role | "ai_only" (p. 8 ✓) |
+| is_agentic | true (p. 8 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
 
 ### Task T3
 
@@ -1654,64 +1655,10 @@ Histograms showing distributions of language and analytical test scores.
 | task_id | "T3" |
 | task_name | "Recruiter evaluation of applicants" |
 | task_label | "evaluation_selection" (p. 11 ✓) |
-| soc_major_group | "13" (p. 1 ✗) |
+| soc_major_group | "13" (p. 3 ✓) |
 | task_structure | "open_ended" (p. 11 ✓) |
-| task_embodiment | "remote" (p. 13 ✓) |
-| task_notes | "Recruiters score and decide on employment." |
-
-**Arm C**
-
-| field | value |
-|---|---|
-| arm_id | "C" |
-| arm_label | "Human Interviewer condition" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 13 ✓) |
-| sample_population | "recruiters" (p. 15 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 15 ✓) |
-| sample_expertise | "expert" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["Philippines"] (p. 9 ✓) |
-| n_arm | 13557 (p. 14 ✓) |
-| arm_description | "Assigned to be interviewed by a human recruiter." (p. 13 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 3 ✓) |
-| ai_role | "none" (p. 3 ✓) |
-| is_agentic | null (p. 3 ✓) |
-| ai_measure | null (p. 3 ✓) |
-
-**Arm T1**
-
-| field | value |
-|---|---|
-| arm_id | "T1" |
-| arm_label | "AI Interviewer condition" |
-| is_baseline | false |
-| control_type | null (p. 13 ✓) |
-| sample_population | "recruiters" (p. 15 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 15 ✓) |
-| sample_expertise | "expert" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["Philippines"] (p. 9 ✓) |
-| n_arm | 40103 (p. 14 ✓) |
-| arm_description | "Assigned to be interviewed by an AI voice agent." (p. 13 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 3 ✓) |
-| ai_role | "human_review" (p. 3 ✓) |
-| is_agentic | true (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 3 ✓) |
-
-### Task T4
-
-| field | value |
-|---|---|
-| task_id | "T4" |
-| task_name | "Applicant interview experience survey" |
-| task_label | "other" [proposed: survey] (p. 15 ✓) |
-| soc_major_group | "not_applicable" (p. 15 ✓) |
-| task_structure | "open_ended" (p. 15 ✓) |
 | task_embodiment | "remote" (p. 15 ✓) |
-| task_notes | "Survey regarding interview experience." |
+| task_notes | "Evaluation of applicant data by human recruiters after the interview." |
 
 **Arm C**
 
@@ -1721,10 +1668,10 @@ Histograms showing distributions of language and analytical test scores.
 | arm_label | "Human Interviewer condition" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 13 ✓) |
-| sample_population | "applicants" (p. 16 ✓) |
-| sample_population_type | "general_population" (p. 16 ✓) |
-| sample_expertise | "intermediate" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
+| sample_population | "Human recruiters evaluating applicants" (p. 3 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 3 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 13557 (p. 14 ✓) |
 | arm_description | "Assigned to be interviewed by a human recruiter." (p. 13 ✓) |
@@ -1742,22 +1689,76 @@ Histograms showing distributions of language and analytical test scores.
 | arm_label | "AI Interviewer condition" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "applicants" (p. 14 ✓) |
-| sample_population_type | "general_population" (p. 14 ✓) |
-| sample_expertise | "intermediate" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| sample_population | "Human recruiters evaluating applicants" (p. 3 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 3 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["Philippines"] (p. 9 ✓) |
 | n_arm | 40103 (p. 14 ✓) |
 | arm_description | "Assigned to be interviewed by an AI voice agent." (p. 13 ✓) |
 | arm_notes | null |
+| ai_model | null (p. 9 ✓) |
+| ai_role | "human_review" (p. 13 ✓) |
+| is_agentic | true (p. 8 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
+
+### Task T4
+
+| field | value |
+|---|---|
+| task_id | "T4" |
+| task_name | "Applicant interview experience survey" |
+| task_label | "other" [proposed: Survey] (p. 4 ✗) |
+| soc_major_group | "not_applicable" (p. 15 ✓) |
+| task_structure | "closed" (p. 15 ✓) |
+| task_embodiment | "remote" (p. 15 ✓) |
+| task_notes | "Survey of applicant experiences." |
+
+**Arm C**
+
+| field | value |
+|---|---|
+| arm_id | "C" |
+| arm_label | "Human Interviewer condition" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 13 ✓) |
+| sample_population | "Surveyed applicants" (p. 15 ✓) |
+| sample_population_type | "general_population" (p. 13 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
+| countries | ["Philippines"] (p. 9 ✓) |
+| n_arm | 13557 (p. 14 ✓) |
+| arm_description | "Assigned to be interviewed by a human recruiter." (p. 13 ✓) |
+| arm_notes | null |
 | ai_model | null (p. 13 ✓) |
-| ai_role | "other" [proposed: ai_interviewer] (p. 13 ✓) |
-| is_agentic | true (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 12 ✓) |
+| ai_role | "none" (p. 13 ✓) |
+| is_agentic | null (p. 13 ✓) |
+| ai_measure | null (p. 13 ✓) |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "AI Interviewer condition" |
+| is_baseline | false |
+| control_type | null (p. 13 ✓) |
+| sample_population | "Surveyed applicants" (p. 15 ✓) |
+| sample_population_type | "general_population" (p. 13 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
+| countries | ["Philippines"] (p. 9 ✓) |
+| n_arm | 40103 (p. 14 ✓) |
+| arm_description | "Assigned to be interviewed by an AI voice agent." (p. 13 ✓) |
+| arm_notes | null |
+| ai_model | null (p. 9 ✓) |
+| ai_role | "ai_only" (p. 17 ✓) |
+| is_agentic | true (p. 8 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
 
 ## The assembled record and its checks
 
-4 task(s), 11 arm(s), 129 result row(s) (59 reference-arm rows, 127 marked main). Quotes found: 364/376.
+4 task(s), 11 arm(s), 129 result row(s) (59 reference-arm rows, 127 marked main). Quotes found: 369/377.
 
 ### Result rows
 
@@ -1893,17 +1894,13 @@ Histograms showing distributions of language and analytical test scores.
 | T4 | C |  | Positive sentiment in open-ended feedback | survey respondents |  | reference | ✓ |  | 52 |  |  |  |  | text |
 | T4 | T1 | C | Positive sentiment in open-ended feedback | survey respondents |  | main | ✓ |  | 71 |  |  |  | 0.005 | text |
 
-### Checks: 55 failing, 180 warnings
+### Checks: 50 failing, 180 warnings
 
-- **fail** `tasks[0].task_label` quote_not_found: quote not found in the PDF text (p. 10): "The interview starts with questions about the suitability of applicants for the position... recruiters provide additiona"
-- **fail** `tasks[0].arms[3].sample_population` quote_not_found: quote not found in the PDF text (p. 36): "applicants who chose the AI voice agent as the interviewer"
-- **fail** `tasks[0].arms[3].sample_population_type` quote_not_found: quote not found in the PDF text (p. 36): "applicants who chose the AI voice agent as the interviewer"
-- **fail** `tasks[0].arms[3].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 36): "applicants who chose the AI voice agent as the interviewer"
-- **fail** `tasks[0].arms[3].ai_model` quote_not_found: quote not found in the PDF text (p. 36): "applicants who chose the AI voice agent as the interviewer"
-- **fail** `tasks[0].arms[3].ai_role` quote_not_found: quote not found in the PDF text (p. 36): "applicants who chose the AI voice agent as the interviewer"
-- **fail** `tasks[0].arms[3].ai_measure` quote_not_found: quote not found in the PDF text (p. 36): "applicants who chose the AI voice agent as the interviewer"
-- **fail** `tasks[1].task_label` quote_not_found: quote not found in the PDF text (p. 10): "The interview starts with questions about the suitability of applicants for the position... recruiters provide additiona"
-- **fail** `tasks[2].soc_major_group` quote_not_found: quote not found in the PDF text (p. 1): "HR recruiters"
+- **fail** `study.scale` quote_not_found: quote not found in the PDF text (p. 59): "The primary level of empirical analysis is the individual applicant"
+- **fail** `tasks[1].task_label` quote_not_found: quote not found in the PDF text (p. 4): "Analyzing the transcripts of the job interviews to measure standardization"
+- **fail** `tasks[3].task_label` quote_not_found: quote not found in the PDF text (p. 4): "A survey administered to applicants to measure their satisfaction"
+- **fail** `tasks[3].knowledge_education` quote_not_found: quote not found in the PDF text (p. 4): "measure their satisfaction, perceived interview quality, and attitudes"
+- **fail** `tasks[3].resources_context` quote_not_found: quote not found in the PDF text (p. 4): "measure their satisfaction, perceived interview quality, and attitudes"
 - **fail** `tasks[3].results[0].stats` quote_not_found: quote not found in the PDF text (p. 36): "We find that the average rating for applicants in theAI Interviewer condition is 8.97 on a 1-10 scale, whereas it is 8.8"
 - **fail** `tasks[3].results[1].stats` quote_not_found: quote not found in the PDF text (p. 36): "We find that the average rating for applicants in theAI Interviewer condition is 8.97 on a 1-10 scale, whereas it is 8.8"
 - **fail** `tasks[3].results[1].effect` quote_not_found: quote not found in the PDF text (p. 36): "We find that the average rating for applicants in theAI Interviewer condition is 8.97 on a 1-10 scale, whereas it is 8.8"
@@ -1949,7 +1946,6 @@ Histograms showing distributions of language and analytical test scores.
 - **fail** `tasks[1].results[19].finding_type` not_in_options: 'behaviour' is not a category of finding_type
 - **fail** `tasks[2].results[22].finding_type` not_in_options: 'behaviour' is not a category of finding_type
 - **fail** `tasks[2].results[23].finding_type` not_in_options: 'behaviour' is not a category of finding_type
-- **fail** `tasks[0].arms[4].confidence.arm` low_confidence: Exact count not provided as a single figure.
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.0026 is on the cited page but not in the quote
 - **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote

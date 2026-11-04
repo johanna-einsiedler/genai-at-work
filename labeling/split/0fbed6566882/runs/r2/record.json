@@ -6,13 +6,13 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "6c52644521",
- "extracted_at": "2026-11-04 01:07",
+ "schema_hash": "b5d92dfcbc",
+ "extracted_at": "2026-11-04 05:40",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
  "n_results": 19,
- "quotes_total": 77,
+ "quotes_total": 78,
  "quotes_failed": 0,
  "issues_fail": 3,
  "issues_warn": 46,
@@ -22,15 +22,15 @@
   "ratio": 0.125
  },
  "usage": {
-  "input_tokens": 48617,
-  "output_tokens": 2997,
-  "thinking_tokens": 6154
+  "input_tokens": 48929,
+  "output_tokens": 3285,
+  "thinking_tokens": 5692
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "considering individual users as the unit of analysis",
+    "quote": "considering individual users as the unit of analysis and days as the time unit.",
     "page": 16,
     "_check": "page"
    },
@@ -43,20 +43,20 @@
    },
    "identification_strategy": {
     "value": "difference_in_differences",
-    "quote": "we employ a difference-in-differences (DID) estimation strategy",
+    "quote": "we employ a difference-in-differences (DID) estimation strategy, taking advantage of the launch of ChatGPT as a natural experiment.",
     "page": 16,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "within_person",
-    "quote": "accommodates the switching of treatment for individual users",
+    "quote": "our DID analysis is a special case that accommodates the switching of treatment for individual users, as outlined by Athey and Imbens (2022).",
     "page": 16,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "considering individual users as the unit of analysis",
+    "quote": "considering individual users as the unit of analysis and days as the time unit.",
     "page": 16,
     "proposed": null,
     "_check": "page"
@@ -65,21 +65,21 @@
     "value": [
      "online_platform_data"
     ],
-    "quote": "Our data were drawn directly from the Stack Overflow platform",
+    "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
     "page": 14,
     "proposed": null,
     "_check": "page"
    },
    "period_start_year": {
     "value": 2022,
-    "quote": "between September 1, 2022, and December 4, 2022",
+    "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
     "page": 14,
     "_check": "page"
    },
    "period_start_month": 9,
    "period_end_year": {
     "value": 2022,
-    "quote": "between September 1, 2022, and December 4, 2022",
+    "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
     "page": 14,
     "_check": "page"
    },
@@ -92,39 +92,43 @@
    },
    "preregistered": {
     "value": "not_stated",
-    "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers",
-    "page": 14,
+    "quote": "The practice of voluntary knowledge contribution is of key importance for both users and firms",
+    "page": 5,
     "_check": "page"
    },
    "incentivized": {
     "value": "no",
-    "quote": "Voluntary knowledge contribution on online platforms has become increasingly important",
-    "page": 1,
+    "quote": "The practice of voluntary knowledge contribution is of key importance for both users and firms",
+    "page": 5,
     "_check": "page"
    },
    "focus_topic": {
-    "value": [
-     "productivity"
-    ],
-    "quote": "increasing their answer quantity. Consequently, the use of generative AI may also boost the quantity of users' voluntary knowledge contributions",
-    "page": 3,
+    "value": "productivity",
+    "quote": "Research has shown that generative AI boosts productivity by increasing the frequency and quantity of responses to customer queries",
+    "page": 9,
     "proposed": null,
-    "model_quote": "increase their answer quantity. Consequently, the use of generative AI may also boost the quantity of users' voluntary knowledge contributions",
-    "_check": "snapped"
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "The practice of voluntary knowledge contribution is of key importance for both users and firms",
+    "page": 5,
+    "proposed": null,
+    "_check": "page"
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers",
+    "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers, answer length, and readability on Q&A platforms?",
     "page": 3,
     "_check": "page"
    },
-   "study_notes": "The study identifies ChatGPT usage by using an AI text classifier on the Stack Overflow platform during the 5 days between ChatGPT's launch and its ban on the platform.",
+   "study_notes": "The study employs a general panel treatment structure where treatment (use of ChatGPT) can switch on and off for the same individual across different days.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear descriptions of the methodology, timeline, and study design."
+     "notes": "Research design and identification strategy are clearly described as a DID with a staggered/switchable treatment on a natural experiment."
     }
    }
   },
@@ -134,63 +138,62 @@
     "task_name": "Voluntary knowledge contribution on Stack Overflow",
     "task_label": {
      "value": "programming",
-     "quote": "coding-related questions on platforms like Stack Overflow",
+     "quote": "this learning process is particularly critical for coding questions, as Stack Overflow users typically seek direct, efficient answers that solve specific programming issues.",
      "page": 10,
      "proposed": null,
      "_check": "page"
     },
     "soc_major_group": {
      "value": "15",
-     "quote": "coding-related questions on platforms like Stack Overflow",
-     "page": 10,
+     "quote": "Stack Overflow is a well-established Q&A platform for developers, launched in 2008.",
+     "page": 12,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "generate shorter and more digestible answers",
+     "quote": "users are often tasked with providing solutions that must be both technically accurate and easy to understand.",
      "page": 10,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "voluntary knowledge contribution on online platforms",
+     "quote": "Voluntary knowledge contribution on online platforms has become increasingly important for users",
      "page": 1,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Domain knowledge in software development to answer technical questions.",
-     "quote": "coding-related questions on platforms like Stack Overflow",
+     "value": "Domain specific programming and software development knowledge is required to provide correct answers on Stack Overflow.",
+     "quote": "this learning process is particularly critical for coding questions, as Stack Overflow users typically seek direct, efficient answers that solve specific programming issues.",
      "page": 10,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Users choose questions and formulate their own text/code responses.",
-     "quote": "users generated answers similar to those produced by a generative AI tool",
-     "page": 13,
-     "model_quote": "users who generate answers similar to those produced by generative AI tools",
-     "_check": "snapped"
-    },
-    "interdependence": {
-     "value": "Independent answers, but quality is voted on by the community over time.",
-     "quote": "which received upvotes from other users.",
-     "page": 15,
+     "value": "The path to the solution involves understanding a specific coding problem and formulating a correct code snippet or explanation.",
+     "quote": "users are often tasked with providing solutions that must be both technically accurate and easy to understand. Generative AI assists by generating clear, concise code snippets and explanations",
+     "page": 10,
      "_check": "page"
     },
-    "resources_context": {
-     "value": "The Stack Overflow platform interface and any external programming resources.",
-     "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers",
+    "interdependence": {
+     "value": "Answers are generated independently, but users receive feedback through upvotes from the community.",
+     "quote": "We also use answer scores, measured by the number of upvotes, which indicate the quality of answers evaluated by other users",
      "page": 14,
      "_check": "page"
     },
-    "task_notes": "Users provide answers to coding and technical questions posted by other users on Stack Overflow.",
+    "resources_context": {
+     "value": "Access to the Stack Overflow platform and the questions posted by other developers.",
+     "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
+     "page": 14,
+     "_check": "page"
+    },
+    "task_notes": "Users answering questions on Stack Overflow. Treated answers were identified using a GPT-2 Output Detector.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "The task is clearly defined as voluntary question-answering on Stack Overflow."
+      "notes": "The task revolves around generating answers for programming questions on Stack Overflow."
      },
      "complexity": {
-      "level": "high",
-      "notes": "Task structure parameters and nature of the work easily assessed."
+      "level": "medium",
+      "notes": "The exact details of every single question answered varies, but as they are coding questions, domain-specific programming knowledge is certainly required."
      }
     },
     "outcomes": [
@@ -241,7 +244,7 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "users who did not employ ChatGPT",
+       "value": "Registered users on the Stack Overflow platform.",
        "quote": "who did not employ ChatGPT served as control users",
        "page": 13,
        "model_quote": "users who did not employ ChatGPT served as control users.",
@@ -249,15 +252,15 @@
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "Stack Overflow is a well-established Q&A platform for developers",
+       "quote": "Stack Overflow is a well-established Q&A platform for developers, launched in 2008.",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
-       "page": 14,
+       "value": "expert",
+       "quote": "Stack Overflow is a well-established Q&A platform for developers, launched in 2008.",
+       "page": 12,
        "_check": "page"
       },
       "sample_representativeness": {
@@ -286,7 +289,7 @@
        "page": 12,
        "_check": "page"
       },
-      "arm_notes": "Number of users per arm is not explicitly stated since the data structure tracks observations and users dynamically.",
+      "arm_notes": "Control observations represent user-days where the user did not generate answers identified as ChatGPT-generated.",
       "ai_model": {
        "value": null,
        "quote": "who did not employ ChatGPT served as control users",
@@ -319,7 +322,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm appropriately defined based on no AI usage."
+        "notes": "Control arm clearly defined as users who did not use ChatGPT."
        }
       }
      },
@@ -335,22 +338,22 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "users who generated answers similar to those produced by ChatGPT",
-       "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+       "value": "Users on Stack Overflow who used generative AI tools.",
+       "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
        "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "Stack Overflow is a well-established Q&A platform for developers",
+       "quote": "Stack Overflow is a well-established Q&A platform for developers, launched in 2008.",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
-       "page": 14,
+       "value": "expert",
+       "quote": "Stack Overflow is a well-established Q&A platform for developers, launched in 2008.",
+       "page": 12,
        "_check": "page"
       },
       "sample_representativeness": {
@@ -379,37 +382,36 @@
        "page": 12,
        "_check": "page"
       },
-      "arm_notes": "Number of users per arm is not explicitly stated since the data structure tracks observations and users dynamically.",
+      "arm_notes": "Treatment observations are user-days where answers were identified as highly likely to be generated by ChatGPT using a GPT-2 Output Detector.",
       "ai_model": {
        "value": "ChatGPT",
-       "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+       "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+       "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
-       "page": 12,
+       "quote": "users who employ generative AI tools for answering questions can observe how these tools formulate responses",
+       "page": 9,
        "_check": "page"
       },
       "ai_measure": {
        "value": "observed_usage",
-       "quote": "identifying cases where users generated answers similar to those produced by a generative AI tool",
+       "quote": "we use the OpenAI GPT-2 Output Detector to identify answers from ChatGPT.",
        "page": 13,
-       "model_quote": "identify cases where users generated answers similar to those produced by a generative AI tool",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment effectively classified by generative AI detector tools."
+        "notes": "Treatment condition identified clearly through the AI text detector."
        }
       }
      }
@@ -1677,7 +1679,7 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "considering individual users as the unit of analysis",
+   "quote": "considering individual users as the unit of analysis and days as the time unit.",
    "page": 16,
    "check": "page"
   },
@@ -1689,37 +1691,37 @@
   },
   {
    "path": "study.identification_strategy",
-   "quote": "we employ a difference-in-differences (DID) estimation strategy",
+   "quote": "we employ a difference-in-differences (DID) estimation strategy, taking advantage of the launch of ChatGPT as a natural experiment.",
    "page": 16,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "accommodates the switching of treatment for individual users",
+   "quote": "our DID analysis is a special case that accommodates the switching of treatment for individual users, as outlined by Athey and Imbens (2022).",
    "page": 16,
    "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "considering individual users as the unit of analysis",
+   "quote": "considering individual users as the unit of analysis and days as the time unit.",
    "page": 16,
    "check": "page"
   },
   {
    "path": "study.data_source",
-   "quote": "Our data were drawn directly from the Stack Overflow platform",
+   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
    "page": 14,
    "check": "page"
   },
   {
    "path": "study.period_start_year",
-   "quote": "between September 1, 2022, and December 4, 2022",
+   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
    "page": 14,
    "check": "page"
   },
   {
    "path": "study.period_end_year",
-   "quote": "between September 1, 2022, and December 4, 2022",
+   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
    "page": 14,
    "check": "page"
   },
@@ -1731,75 +1733,79 @@
   },
   {
    "path": "study.preregistered",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers",
-   "page": 14,
+   "quote": "The practice of voluntary knowledge contribution is of key importance for both users and firms",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "Voluntary knowledge contribution on online platforms has become increasingly important",
-   "page": 1,
+   "quote": "The practice of voluntary knowledge contribution is of key importance for both users and firms",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "increasing their answer quantity. Consequently, the use of generative AI may also boost the quantity of users' voluntary knowledge contributions",
-   "page": 3,
-   "check": "snapped",
-   "model_quote": "increase their answer quantity. Consequently, the use of generative AI may also boost the quantity of users' voluntary knowledge contributions"
+   "quote": "Research has shown that generative AI boosts productivity by increasing the frequency and quantity of responses to customer queries",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "The practice of voluntary knowledge contribution is of key importance for both users and firms",
+   "page": 5,
+   "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers",
+   "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers, answer length, and readability on Q&A platforms?",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "coding-related questions on platforms like Stack Overflow",
+   "quote": "this learning process is particularly critical for coding questions, as Stack Overflow users typically seek direct, efficient answers that solve specific programming issues.",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "coding-related questions on platforms like Stack Overflow",
-   "page": 10,
+   "quote": "Stack Overflow is a well-established Q&A platform for developers, launched in 2008.",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "generate shorter and more digestible answers",
+   "quote": "users are often tasked with providing solutions that must be both technically accurate and easy to understand.",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "voluntary knowledge contribution on online platforms",
+   "quote": "Voluntary knowledge contribution on online platforms has become increasingly important for users",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "coding-related questions on platforms like Stack Overflow",
+   "quote": "this learning process is particularly critical for coding questions, as Stack Overflow users typically seek direct, efficient answers that solve specific programming issues.",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "users generated answers similar to those produced by a generative AI tool",
-   "page": 13,
-   "check": "snapped",
-   "model_quote": "users who generate answers similar to those produced by generative AI tools"
+   "quote": "users are often tasked with providing solutions that must be both technically accurate and easy to understand. Generative AI assists by generating clear, concise code snippets and explanations",
+   "page": 10,
+   "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "which received upvotes from other users.",
-   "page": 15,
+   "quote": "We also use answer scores, measured by the number of upvotes, which indicate the quality of answers evaluated by other users",
+   "page": 14,
    "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers",
+   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
    "page": 14,
    "check": "page"
   },
@@ -1818,14 +1824,14 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "Stack Overflow is a well-established Q&A platform for developers",
+   "quote": "Stack Overflow is a well-established Q&A platform for developers, launched in 2008.",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
-   "page": 14,
+   "quote": "Stack Overflow is a well-established Q&A platform for developers, launched in 2008.",
+   "page": 12,
    "check": "page"
   },
   {
@@ -1888,20 +1894,20 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+   "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "Stack Overflow is a well-established Q&A platform for developers",
+   "quote": "Stack Overflow is a well-established Q&A platform for developers, launched in 2008.",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
-   "page": 14,
+   "quote": "Stack Overflow is a well-established Q&A platform for developers, launched in 2008.",
+   "page": 12,
    "check": "page"
   },
   {
@@ -1930,28 +1936,27 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+   "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+   "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
-   "page": 12,
+   "quote": "users who employ generative AI tools for answering questions can observe how these tools formulate responses",
+   "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "identifying cases where users generated answers similar to those produced by a generative AI tool",
+   "quote": "we use the OpenAI GPT-2 Output Detector to identify answers from ChatGPT.",
    "page": 13,
-   "check": "snapped",
-   "model_quote": "identify cases where users generated answers similar to those produced by a generative AI tool"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[0].stats",

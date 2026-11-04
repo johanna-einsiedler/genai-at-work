@@ -1,6 +1,6 @@
 # Split extraction, a trial — No Great Equalizer: Experimental Evidence on Productivity Effects of Generative AI Use in the UK Labor Market (ee6810ace4d8)
 
-Four passes run 2026-11-04 01:05 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 255,873 input and 157,545 output tokens, about $2.40. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:41 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 256,185 input and 161,263 output tokens, about $2.45. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -2668,10 +2668,10 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 |---|---|
 | scale | "micro" (p. 3 ✓) |
 | research_design | "online_rct" (p. 9 ✓) |
-| identification_strategy | "random_assignment" (p. 9 ✓) |
+| identification_strategy | "random_assignment" |
 | experimental_design | "across_person" (p. 9 ✓) |
-| unit_of_analysis | "individual" (p. 10 ✓) |
-| data_source | ["experimental_data"] (p. 9 ✓) |
+| unit_of_analysis | "individual" (p. 3 ✓) |
+| data_source | ["experimental_data", "worker_household_survey"] (p. 9 ✓) |
 | period_start_year | 2023 (p. 9 ✓) |
 | period_start_month | 7 |
 | period_end_year | 2023 (p. 9 ✓) |
@@ -2679,8 +2679,9 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | sample_size | 1041 (p. 9 ✓) |
 | preregistered | "yes" (p. 9 ✓) |
 | incentivized | "yes" (p. 9 ✓) |
-| focus_topic | ["inequality", "productivity"] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 2 ✓) |
+| focus_topic | "productivity" (p. 3 ✓) |
+| focus_topic_secondary | ["inequality"] (p. 3 ✓) |
+| focus_dimension | ["supply"] (p. 3 ✓) |
 | study_notes | null |
 
 ### Task T1
@@ -2688,10 +2689,10 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Email task — Improve email addressing a hypothetical workplace dispute" |
-| task_label | "editing_feedback" (p. 10 ✓) |
-| soc_major_group | "not_applicable" (p. 10 ✓) |
-| task_structure | "open_ended" (p. 11 ✓) |
+| task_name | "Email task" |
+| task_label | "editing_feedback" (p. 11 ✓) |
+| soc_major_group | "not_applicable" (p. 11 ✓) |
+| task_structure | "open_ended" (p. 3 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
 | task_notes | null |
 
@@ -2703,11 +2704,11 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 10 ✓) |
-| sample_population | "working-age UK residents with a ChatGPT account" (p. 9 ✓) |
-| sample_population_type | "general_population" (p. 9 ✓) |
-| sample_expertise | "not_applicable" (p. 9 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 39 ✓) |
-| countries | ["United Kingdom"] (p. 2 ✓) |
+| sample_population | "respondents who had ChatGPT accounts" (p. 9 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
+| sample_expertise | "not_applicable" (p. 11 ✓) |
+| sample_representativeness | "representative_sample" (p. 9 ✓) |
+| countries | ["United Kingdom"] (p. 9 ✓) |
 | n_arm | 537 (p. 10 ✓) |
 | arm_description | "instructed to complete the survey without using ChatGPT" (p. 10 ✓) |
 | arm_notes | null |
@@ -2724,11 +2725,11 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 10 ✓) |
-| sample_population | "working-age UK residents with a ChatGPT account" (p. 9 ✓) |
-| sample_population_type | "general_population" (p. 9 ✓) |
-| sample_expertise | "not_applicable" (p. 9 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 39 ✓) |
-| countries | ["United Kingdom"] (p. 2 ✓) |
+| sample_population | "respondents who had ChatGPT accounts" (p. 9 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
+| sample_expertise | "not_applicable" (p. 11 ✓) |
+| sample_representativeness | "representative_sample" (p. 9 ✓) |
+| countries | ["United Kingdom"] (p. 9 ✓) |
 | n_arm | 504 (p. 10 ✓) |
 | arm_description | "encouraged to use ChatGPT" (p. 10 ✓) |
 | arm_notes | null |
@@ -2742,9 +2743,9 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Assessment task — Evaluate persuasiveness of two texts presenting opposing views" |
+| task_name | "Assessment task" |
 | task_label | "evaluation_selection" (p. 11 ✓) |
-| soc_major_group | "not_applicable" (p. 10 ✓) |
+| soc_major_group | "not_applicable" (p. 11 ✓) |
 | task_structure | "open_ended" (p. 11 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
 | task_notes | null |
@@ -2757,11 +2758,11 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 10 ✓) |
-| sample_population | "working-age UK residents with a ChatGPT account" (p. 9 ✓) |
-| sample_population_type | "general_population" (p. 9 ✓) |
-| sample_expertise | "not_applicable" (p. 9 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 39 ✓) |
-| countries | ["United Kingdom"] (p. 2 ✓) |
+| sample_population | "respondents who had ChatGPT accounts" (p. 9 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
+| sample_expertise | "not_applicable" (p. 11 ✓) |
+| sample_representativeness | "representative_sample" (p. 9 ✓) |
+| countries | ["United Kingdom"] (p. 9 ✓) |
 | n_arm | 537 (p. 10 ✓) |
 | arm_description | "instructed to complete the survey without using ChatGPT" (p. 10 ✓) |
 | arm_notes | null |
@@ -2778,11 +2779,11 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 10 ✓) |
-| sample_population | "working-age UK residents with a ChatGPT account" (p. 9 ✓) |
-| sample_population_type | "general_population" (p. 9 ✓) |
-| sample_expertise | "not_applicable" (p. 9 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 39 ✓) |
-| countries | ["United Kingdom"] (p. 2 ✓) |
+| sample_population | "respondents who had ChatGPT accounts" (p. 9 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
+| sample_expertise | "not_applicable" (p. 11 ✓) |
+| sample_representativeness | "representative_sample" (p. 9 ✓) |
+| countries | ["United Kingdom"] (p. 9 ✓) |
 | n_arm | 504 (p. 10 ✓) |
 | arm_description | "encouraged to use ChatGPT" (p. 10 ✓) |
 | arm_notes | null |
@@ -2796,10 +2797,10 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "Comprehension task — Answer questions about a complex text" |
-| task_label | "problem_solving_reasoning" (p. 10 ✓) |
-| soc_major_group | "not_applicable" (p. 10 ✓) |
-| task_structure | "open_ended" (p. 11 ✓) |
+| task_name | "Comprehension task" |
+| task_label | "problem_solving_reasoning" (p. 11 ✓) |
+| soc_major_group | "not_applicable" (p. 11 ✓) |
+| task_structure | "open_ended" (p. 3 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
 | task_notes | null |
 
@@ -2811,11 +2812,11 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 10 ✓) |
-| sample_population | "working-age UK residents with a ChatGPT account" (p. 9 ✓) |
-| sample_population_type | "general_population" (p. 9 ✓) |
-| sample_expertise | "not_applicable" (p. 9 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 39 ✓) |
-| countries | ["United Kingdom"] (p. 2 ✓) |
+| sample_population | "respondents who had ChatGPT accounts" (p. 9 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
+| sample_expertise | "not_applicable" (p. 11 ✓) |
+| sample_representativeness | "representative_sample" (p. 9 ✓) |
+| countries | ["United Kingdom"] (p. 9 ✓) |
 | n_arm | 537 (p. 10 ✓) |
 | arm_description | "instructed to complete the survey without using ChatGPT" (p. 10 ✓) |
 | arm_notes | null |
@@ -2832,11 +2833,11 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 10 ✓) |
-| sample_population | "working-age UK residents with a ChatGPT account" (p. 9 ✓) |
-| sample_population_type | "general_population" (p. 9 ✓) |
-| sample_expertise | "not_applicable" (p. 9 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 39 ✓) |
-| countries | ["United Kingdom"] (p. 2 ✓) |
+| sample_population | "respondents who had ChatGPT accounts" (p. 9 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
+| sample_expertise | "not_applicable" (p. 11 ✓) |
+| sample_representativeness | "representative_sample" (p. 9 ✓) |
+| countries | ["United Kingdom"] (p. 9 ✓) |
 | n_arm | 504 (p. 10 ✓) |
 | arm_description | "encouraged to use ChatGPT" (p. 10 ✓) |
 | arm_notes | null |
@@ -2847,7 +2848,7 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 
 ## The assembled record and its checks
 
-3 task(s), 6 arm(s), 270 result row(s) (135 reference-arm rows, 270 marked main). Quotes found: 512/514.
+3 task(s), 6 arm(s), 270 result row(s) (135 reference-arm rows, 270 marked main). Quotes found: 513/515.
 
 ### Result rows
 
@@ -3195,16 +3196,25 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 - tasks: 3 of 3 aligned (3 in r2); arms 2 of 2; outcomes 3 of 5
 - estimands: 102 in both runs, 84 only here, 0 only in r2
 - estimates: 36 stable, 3 with a differing field, 96 without a counterpart in r2, 27 extra in r2
-- design cells equal: study 13/13, tasks 12/12, arms 42/48
+- design cells equal: study 12/14, tasks 12/12, arms 36/48
+- design cells over 0 runs and the primary: 60 agree, 14 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].arms[0].sample_expertise`: the runs give 'not_applicable' and 'novice'
-- `tasks[0].arms[1].sample_expertise`: the runs give 'not_applicable' and 'novice'
 - `tasks[0].results[77]`: estimate E166_main: run r2 gives mean_ref=38.344, mean_treat=36.227, effect_value=None
-- `tasks[1].arms[0].sample_expertise`: the runs give 'not_applicable' and 'novice'
-- `tasks[1].arms[1].sample_expertise`: the runs give 'not_applicable' and 'novice'
 - `tasks[1].results[77]`: estimate E172_main: run r2 gives mean_ref=35.552, mean_treat=41.525, effect_value=None
-- `tasks[2].arms[0].sample_expertise`: the runs give 'not_applicable' and 'novice'
-- `tasks[2].arms[1].sample_expertise`: the runs give 'not_applicable' and 'novice'
 - `tasks[2].results[77]`: estimate E178_main: run r2 gives mean_ref=50.028, mean_treat=46.412, effect_value=None
+- `study.identification_strategy`: 'random_assignment' by 2 of 3 readings; also instrumental_variable (1)
+- `study.data_source`: ('experimental_data',) by 2 of 3 readings; also ('experimental_data', 'worker_household_survey') (1)
+- `tasks[0].arms[0].sample_expertise`: 'novice' by 2 of 3 readings; also not_applicable (1)
+- `tasks[0].arms[0].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also representative_sample (1)
+- `tasks[0].arms[1].sample_expertise`: 'novice' by 2 of 3 readings; also not_applicable (1)
+- `tasks[0].arms[1].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also representative_sample (1)
+- `tasks[1].arms[0].sample_expertise`: 'novice' by 2 of 3 readings; also not_applicable (1)
+- `tasks[1].arms[0].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also representative_sample (1)
+- `tasks[1].arms[1].sample_expertise`: 'novice' by 2 of 3 readings; also not_applicable (1)
+- `tasks[1].arms[1].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also representative_sample (1)
+- `tasks[2].arms[0].sample_expertise`: 'novice' by 2 of 3 readings; also not_applicable (1)
+- `tasks[2].arms[0].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also representative_sample (1)
+- `tasks[2].arms[1].sample_expertise`: 'novice' by 2 of 3 readings; also not_applicable (1)
+- `tasks[2].arms[1].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also representative_sample (1)

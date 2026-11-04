@@ -6,60 +6,62 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "6c52644521",
- "extracted_at": "2026-11-04 01:03",
+ "schema_hash": "b5d92dfcbc",
+ "extracted_at": "2026-11-04 05:36",
  "abstract_withheld": true,
  "n_tasks": 5,
  "n_arms": 15,
  "n_results": 179,
- "quotes_total": 531,
- "quotes_failed": 11,
- "issues_fail": 32,
- "issues_warn": 414,
+ "quotes_total": 532,
+ "quotes_failed": 0,
+ "issues_fail": 36,
+ "issues_warn": 389,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 50,
   "referenced": 21,
   "ratio": 0.42
  },
  "usage": {
-  "input_tokens": 330057,
-  "output_tokens": 106395,
-  "thinking_tokens": 50414
+  "input_tokens": 330369,
+  "output_tokens": 108210,
+  "thinking_tokens": 45379
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "We find that interviews conducted by an AI voice agent rather than by human recruiters lead to higher job offer rates, job starts, and worker retention",
-    "page": 2,
-    "_check": "elsewhere"
+    "quote": "Our setting is a high-volume hiring market in which applicants for customer service jobs are randomly assigned to have their job interview either with an AI voice agent or with a human recruiter.",
+    "page": 4,
+    "_check": "page"
    },
    "research_design": {
     "value": "field_rct",
     "quote": "This paper provides evidence from a large-scale natural field experiment in which AI voice agents automate job interviews at scale.",
-    "page": 2,
+    "page": 4,
     "proposed": null,
-    "_check": "elsewhere"
+    "_check": "page"
    },
    "identification_strategy": {
     "value": "random_assignment",
-    "quote": "Applicants who pass an initial screening are randomly assigned to be interviewed by a human recruiter",
-    "page": 2,
+    "quote": "Once an applicant qualifies for an interview, they are randomized into one of three experimental conditions: Human Interviewer, AI Interviewer, and Choice of Interviewer.",
+    "page": 12,
     "proposed": null,
     "_check": "elsewhere"
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "randomly assigned to have their job interview either with an AI voice agent or with a human recruiter",
-    "page": 2,
-    "_check": "elsewhere"
+    "quote": "jobs are randomly assigned to have their job interview either with an AI voice agent or with a human recruiter",
+    "page": 4,
+    "model_quote": "applicants are randomly assigned to have their job interview either with an AI voice agent or with a human recruiter.",
+    "_check": "snapped"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "Each applicant is assigned a unique recruiter.",
-    "page": 13,
+    "quote": "the unit of observation is an initial applicant",
+    "page": 27,
     "proposed": null,
-    "_check": "elsewhere"
+    "model_quote": "The unit of observation is an application.",
+    "_check": "snapped"
    },
    "data_source": {
     "value": [
@@ -67,9 +69,9 @@
      "private_admin_data"
     ],
     "quote": "We collected comprehensive data at the interview, applicant, and recruiter levels, including interview transcripts and linked applicant-worker data",
-    "page": 3,
+    "page": 5,
     "proposed": null,
-    "_check": "elsewhere"
+    "_check": "page"
    },
    "period_start_year": {
     "value": 2025,
@@ -87,46 +89,95 @@
    "period_end_month": 6,
    "sample_size": {
     "value": 67056,
-    "quote": "Of the 70,884 applications, 67,056 were found to be eligible and were therefore randomized",
+    "quote": "Of the 70,884 applications, 67,056 were found to be eligible and were therefore randomized to one of the three treatment conditions described above.",
     "page": 14,
     "_check": "elsewhere"
    },
    "preregistered": {
     "value": "yes",
-    "quote": "The study was approved by the University of Chicago IRB (#IRB24-1894; #IRB25-1002) and pre-registered on the AEA RCT Registry",
+    "quote": "The study was approved by the University of Chicago IRB (#IRB24-1894; #IRB25-1002) and pre-registered on the AEA RCT Registry (#15385).",
     "page": 3,
     "_check": "page"
    },
    "incentivized": {
-    "value": "yes",
-    "quote": "The jobs for which our firm recruits pay between Php 16,000 and Php 25,000 per month",
+    "value": "no",
+    "quote": "The jobs for which our firm recruits pay between Php 16,000 and Php 25,000 per month ( ≈ $280 to $435).",
     "page": 9,
     "_check": "elsewhere"
    },
    "focus_topic": {
+    "value": "productivity",
+    "quote": "The hiring firm’s main objective is to maximize the retention rate among applicants, as the client firms compensate them for hires who remain employed for at least one month.",
+    "page": 12,
+    "proposed": null,
+    "_check": "elsewhere"
+   },
+   "focus_topic_secondary": {
     "value": [
-     "substitute_complement",
-     "productivity"
+     "substitute_complement"
     ],
-    "quote": "We examine a setting in which an AI agent replaces humans in an expert task: conducting job interviews.",
+    "quote": "we examine a setting in which an AI agent replaces humans in an expert task: conducting job interviews.",
     "page": 6,
     "proposed": null,
     "_check": "elsewhere"
    },
    "focus_dimension": {
     "value": [
-     "supply",
-     "demand"
+     "supply"
     ],
-    "quote": "we provide causal evidence from a natural setting on the impact of automating a production stage using AI agents, both in terms of economic consequences and human behavioral responses.",
-    "page": 6,
-    "_check": "elsewhere"
+    "quote": "We find that interviews conducted by an AI voice agent rather than by human recruiters lead to higher job offer rates, job starts, and worker retention, with no decline in the productivity of hires.",
+    "page": 4,
+    "_check": "page"
    },
-   "study_notes": "A massive field RCT in which the firm's applicants are randomized into being interviewed by human recruiters, an AI voice agent, or having the choice.",
+   "study_notes": null,
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "The paper explicitly states the experimental design, sample size, and timeframe."
+     "notes": "Large-scale natural field experiment clearly described."
+    }
+   },
+   "_runs": {
+    "found": 1,
+    "of": 3,
+    "alt": {
+     "data_source": [
+      [
+       "('experimental_data', 'firm_survey', 'private_admin_data', 'worker_household_survey')",
+       1
+      ]
+     ],
+     "incentivized": [
+      [
+       "no",
+       1
+      ],
+      [
+       "yes",
+       1
+      ],
+      [
+       "not_stated",
+       1
+      ]
+     ],
+     "focus_topic": [
+      [
+       "substitute_complement",
+       1
+      ]
+     ],
+     "focus_topic_secondary": [
+      [
+       "('entry_level', 'productivity')",
+       1
+      ]
+     ],
+     "focus_dimension": [
+      [
+       "('demand', 'supply')",
+       1
+      ]
+     ]
     }
    }
   },
@@ -135,63 +186,65 @@
     "task_id": "T1",
     "task_name": "Job application and hiring process",
     "task_label": {
-     "value": "other",
-     "quote": "conduct the primary screening during the interview itself",
+     "value": "persuasion_negotiation",
+     "quote": "The firm’s approach is to conduct the primary screening during the interview itself.",
      "page": 10,
-     "proposed": "job interview",
-     "_check": "elsewhere"
+     "proposed": null,
+     "_check": "elsewhere",
+     "settled_by": "r2",
+     "source": "task card"
     },
     "soc_major_group": {
-     "value": "43",
-     "quote": "Customer Service Representatives and Technical Support Representatives are vital members",
-     "page": 68,
+     "value": "not_applicable",
+     "quote": "Applicants learn about job openings through job advertisements posted on various platforms",
+     "page": 10,
      "_check": "elsewhere"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "The firm's approach is to conduct the primary screening during the interview itself.",
+     "quote": "questions are a mix of verification and open-ended questions.",
      "page": 10,
      "_check": "elsewhere"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "in both modes, the external environment in which the interview takes place is the same across the Human and AI Interviewer conditions",
-     "page": 13,
+     "quote": "In the Walk-in mode, interviews take place in person, while in the Remote mode, the interview takes place remotely by telephone.",
+     "page": 10,
      "_check": "elsewhere"
     },
     "knowledge_education": {
-     "value": "Minimal Requirements: SHS Grad / HS Grad. Average communication skills",
-     "quote": "Minimal Requirements:\n• SHS Grad / HS Grad\n• Average communication skills",
-     "page": 68,
+     "value": "Basic language and communication skills.",
+     "quote": "Required skills include English fluency, communication skills, flexibility to work in changing shifts, strong analytical and logical thinking, and problem-solving skills.",
+     "page": 9,
      "_check": "elsewhere"
     },
     "goal_path_specification": {
-     "value": "Answer interview questions to get a job offer.",
-     "quote": "Interviews are designed to collect information about applicants’ skills, motivation, and fit",
-     "page": 2,
-     "_check": "elsewhere"
-    },
-    "interdependence": {
-     "value": "Sequential interview questions, adaptive follow-ups.",
-     "quote": "the ability to ask follow-up questions that clarify, probe, and expand on applicant responses",
-     "page": 3,
-     "_check": "elsewhere"
-    },
-    "resources_context": {
-     "value": "Own background and experience.",
-     "quote": "tailor their questions and follow-up questions to the applicant’s background",
+     "value": "Applicants must answer interview questions.",
+     "quote": "Recruiters then ask applicants about their career goals and motivations, before shifting to questions about previous work experience and their education level.",
      "page": 11,
      "_check": "elsewhere"
     },
-    "task_notes": "The applicants are being interviewed for the job.",
+    "interdependence": {
+     "value": "Live conversational interaction with an interviewer.",
+     "quote": "The purpose of AI voice agents is to communicate with humans through natural language conversations.",
+     "page": 7,
+     "_check": "elsewhere"
+    },
+    "resources_context": {
+     "value": "Applicants draw on their own background and experiences.",
+     "quote": "Recruiters are asked to tailor their questions and follow-up questions to the applicant’s background to assess aspects like gaps in employment",
+     "page": 11,
+     "_check": "elsewhere"
+    },
+    "task_notes": "The interview is conducted either remotely or via a walk-in site but takes the form of a conversation.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear description of the interview process."
+      "notes": "Task well described."
      },
      "complexity": {
       "level": "high",
-      "notes": "Task structure is well outlined."
+      "notes": "Requirements for the interview task are clear."
      }
     },
     "outcomes": [
@@ -418,27 +471,27 @@
        "_check": "elsewhere"
       },
       "sample_population": {
-       "value": "applicants for entry-level customer service jobs",
-       "quote": "applications for entry-level customer service jobs.",
-       "page": 3,
+       "value": "applicants",
+       "quote": "Our full sample consists of 70,884 applications that the firm received",
+       "page": 14,
        "_check": "elsewhere"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "applications for entry-level customer service jobs.",
-       "page": 3,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "proposed": null,
        "_check": "elsewhere"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "applications that the firm received",
+       "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
        "page": 14,
        "_check": "elsewhere"
       },
@@ -446,7 +499,7 @@
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -465,46 +518,39 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "applicants are interviewed by a human recruiter.",
+       "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
        "page": 13,
        "_check": "elsewhere"
       },
       "ai_role": {
        "value": "none",
-       "quote": "applicants are interviewed by a human recruiter.",
+       "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
        "page": 13,
        "proposed": null,
        "_check": "elsewhere"
       },
       "is_agentic": {
        "value": null,
-       "quote": "applicants are interviewed by a human recruiter.",
+       "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
        "page": 13,
        "_check": "elsewhere"
       },
       "ai_measure": {
        "value": null,
-       "quote": "applicants are interviewed by a human recruiter.",
+       "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
        "page": 13,
        "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly described control arm."
+        "notes": "Control arm clearly defined."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {
-        "sample_expertise": [
-         [
-          "intermediate",
-          1
-         ]
-        ]
-       }
+       "found": 3,
+       "of": 3,
+       "alt": {}
       }
      },
      {
@@ -519,27 +565,27 @@
        "_check": "elsewhere"
       },
       "sample_population": {
-       "value": "applicants for entry-level customer service jobs",
-       "quote": "applications for entry-level customer service jobs.",
-       "page": 3,
+       "value": "applicants",
+       "quote": "Our full sample consists of 70,884 applications that the firm received",
+       "page": 14,
        "_check": "elsewhere"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "applications for entry-level customer service jobs.",
-       "page": 3,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "proposed": null,
        "_check": "elsewhere"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "applications that the firm received",
+       "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
        "page": 14,
        "_check": "elsewhere"
       },
@@ -547,7 +593,7 @@
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -566,55 +612,42 @@
       "arm_notes": null,
       "ai_model": {
        "value": "AI voice agent",
-       "quote": "applicants are instead interviewed by an AI voice agent.",
+       "quote": "In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.",
        "page": 13,
        "_check": "elsewhere"
       },
       "ai_role": {
        "value": "ai_only",
-       "quote": "AI voice agents automate job interviews at scale",
-       "page": 4,
+       "quote": "The agent is prompted to follow the same structured interview guidelines that are given to the human interviewers. The AI voice agent conducts the interview",
+       "page": 13,
        "proposed": null,
-       "model_quote": "AI agents automate job interviews at scale",
-       "_check": "snapped"
+       "_check": "elsewhere"
       },
       "is_agentic": {
        "value": true,
-       "quote": "AI agents autonomously execute a multi-step task",
-       "page": 6,
-       "_check": "not_found"
+       "quote": "The AI voice agent conducts the interview in both interview modes",
+       "page": 13,
+       "_check": "elsewhere"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "applicants are instead interviewed by an AI voice agent.",
-       "page": 13,
+       "quote": "Once an applicant qualifies for an interview, they are randomized into one of three experimental conditions",
+       "page": 12,
        "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly described treatment arm."
+        "notes": "Treatment arm clearly defined."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
-        "sample_expertise": [
-         [
-          "intermediate",
-          1
-         ]
-        ],
         "ai_model": [
          [
-          null,
-          1
-         ]
-        ],
-        "ai_role": [
-         [
-          "other",
+          "None",
           1
          ]
         ]
@@ -633,27 +666,27 @@
        "_check": "elsewhere"
       },
       "sample_population": {
-       "value": "applicants for entry-level customer service jobs",
-       "quote": "applications for entry-level customer service jobs.",
-       "page": 3,
+       "value": "applicants in Choice condition",
+       "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
+       "page": 13,
        "_check": "elsewhere"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "applications for entry-level customer service jobs.",
-       "page": 3,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "proposed": null,
        "_check": "elsewhere"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "applications that the firm received",
+       "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
        "page": 14,
        "_check": "elsewhere"
       },
@@ -661,7 +694,7 @@
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -680,48 +713,42 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "applicants can choose whether a human or an AI voice agent will interview them.",
+       "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
        "page": 13,
        "_check": "elsewhere"
       },
       "ai_role": {
        "value": "none",
-       "quote": "applicants can choose whether a human or an AI voice agent will interview them.",
+       "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
        "page": 13,
        "proposed": null,
        "_check": "elsewhere"
       },
       "is_agentic": {
        "value": null,
-       "quote": "applicants can choose whether a human or an AI voice agent will interview them.",
+       "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
        "page": 13,
        "_check": "elsewhere"
       },
       "ai_measure": {
        "value": null,
-       "quote": "applicants can choose whether a human or an AI voice agent will interview them.",
+       "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
        "page": 13,
        "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
-        "level": "medium",
-        "notes": "Choice condition n is not aggregated for this subset explicitly as a single arm count."
+        "level": "high",
+        "notes": "Choice condition details extracted."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
+       "of": 3,
        "alt": {
         "control_type": [
          [
-          null,
-          1
-         ]
-        ],
-        "sample_expertise": [
-         [
-          "intermediate",
+          "None",
           1
          ]
         ]
@@ -740,27 +767,27 @@
        "_check": "elsewhere"
       },
       "sample_population": {
-       "value": "applicants for entry-level customer service jobs",
-       "quote": "applications for entry-level customer service jobs.",
-       "page": 3,
+       "value": "applicants in Choice condition",
+       "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
+       "page": 13,
        "_check": "elsewhere"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "applications for entry-level customer service jobs.",
-       "page": 3,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "proposed": null,
        "_check": "elsewhere"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "applications that the firm received",
+       "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
        "page": 14,
        "_check": "elsewhere"
       },
@@ -768,7 +795,7 @@
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -787,55 +814,42 @@
       "arm_notes": null,
       "ai_model": {
        "value": "AI voice agent",
-       "quote": "applicants can choose whether a human or an AI voice agent will interview them.",
+       "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
        "page": 13,
        "_check": "elsewhere"
       },
       "ai_role": {
        "value": "ai_only",
-       "quote": "AI voice agents automate job interviews at scale",
-       "page": 4,
+       "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
+       "page": 13,
        "proposed": null,
-       "model_quote": "AI agents automate job interviews at scale",
-       "_check": "snapped"
+       "_check": "elsewhere"
       },
       "is_agentic": {
        "value": true,
-       "quote": "AI agents autonomously execute a multi-step task",
-       "page": 6,
-       "_check": "not_found"
+       "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
+       "page": 13,
+       "_check": "elsewhere"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "applicants can choose whether a human or an AI voice agent will interview them.",
+       "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
        "page": 13,
        "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
-        "level": "medium",
-        "notes": "Choice condition."
+        "level": "high",
+        "notes": "Choice AI arm details extracted."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
-        "sample_expertise": [
-         [
-          "intermediate",
-          1
-         ]
-        ],
         "ai_model": [
          [
-          null,
-          1
-         ]
-        ],
-        "ai_role": [
-         [
-          "other",
+          "None",
           1
          ]
         ]
@@ -7746,15 +7760,31 @@
     ],
     "_runs": {
      "found": 2,
-     "of": 2,
+     "of": 3,
      "alt": {
       "task_label": [
        [
-        "persuasion_negotiation",
+        "evaluation_selection",
+        1
+       ]
+      ],
+      "soc_major_group": [
+       [
+        "43",
         1
        ]
       ]
      }
+    },
+    "task_label_d": "other",
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 0.55
     }
    },
    {
@@ -7762,20 +7792,21 @@
     "task_name": "Working as customer service representative",
     "task_label": {
      "value": "customer_interaction",
-     "quote": "Handling and carefully responding to all customer inquiries",
+     "quote": "Handling and carefully responding to all customer inquiries via inbound calls and email",
      "page": 68,
      "proposed": null,
-     "_check": "elsewhere"
+     "_check": "elsewhere",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "43",
-     "quote": "Customer Service Representative/ Technical Support Representative",
+     "quote": "Our Customer Service Representatives and Technical Support Representatives are vital members of our company.",
      "page": 68,
      "_check": "elsewhere"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "Handling and carefully responding to all customer inquiries",
+     "quote": "Handling and carefully responding to all customer inquiries via inbound calls and email",
      "page": 68,
      "_check": "elsewhere"
     },
@@ -7786,38 +7817,38 @@
      "_check": "elsewhere"
     },
     "knowledge_education": {
-     "value": "English fluency, communication skills",
-     "quote": "Required skills include English fluency, communication skills",
+     "value": "English fluency and communication skills.",
+     "quote": "Required skills include English fluency, communication skills, flexibility to work in changing shifts",
      "page": 9,
      "_check": "elsewhere"
     },
     "goal_path_specification": {
-     "value": "Handling and carefully responding to all customer inquiries",
-     "quote": "Handling and carefully responding to all customer inquiries",
+     "value": "Handling inquiries and resolving issues.",
+     "quote": "Handling and carefully responding to all customer inquiries via inbound calls and email",
      "page": 68,
      "_check": "elsewhere"
     },
     "interdependence": {
-     "value": "Handling tickets/calls one by one",
+     "value": "Independent handling of customer calls.",
      "quote": "Handling and carefully responding to all customer inquiries via inbound calls and email",
      "page": 68,
      "_check": "elsewhere"
     },
     "resources_context": {
-     "value": "Company systems, customer information",
+     "value": "Access to firm tools and systems for tracking inquiries.",
      "quote": "Working with confidential customer information in a secure manner",
      "page": 68,
      "_check": "elsewhere"
     },
-    "task_notes": "The hired applicants perform customer service; the AI treatment reflects whether they were screened by AI or not.",
+    "task_notes": "Outcomes such as average handle time, quality assurance score, and customer satisfaction score are measured on the hired applicants.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear task characteristics based on job descriptions."
+      "notes": "Customer service task clear."
      },
      "complexity": {
       "level": "high",
-      "notes": "Clear descriptions."
+      "notes": "Complexity follows job description."
      }
     },
     "outcomes": [
@@ -7876,38 +7907,40 @@
        "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
        "page": 13,
        "proposed": null,
-       "_check": "elsewhere"
+       "_check": "elsewhere",
+       "settled_by": "r2"
       },
       "sample_population": {
        "value": "hired applicants",
-       "quote": "employees who left their jobs, 58.25% of those hired from the Human Interviewer condition",
-       "page": 18,
+       "quote": "For a subset of employees, we also observe job performance.",
+       "page": 19,
        "_check": "elsewhere"
       },
       "sample_population_type": {
-       "value": "general_population",
-       "quote": "employees who left their jobs, 58.25% of those hired from the Human Interviewer condition",
-       "page": 18,
+       "value": "professionals_in_domain",
+       "quote": "For a subset of employees, we also observe job performance.",
+       "page": 19,
        "proposed": null,
        "_check": "elsewhere"
       },
       "sample_expertise": {
-       "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
-       "_check": "elsewhere"
+       "value": "expert",
+       "quote": "The jobs for which our firm recruits pay between Php 16,000 and Php 25,000 per month",
+       "page": 9,
+       "_check": "elsewhere",
+       "settled_by": "r2"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "employees who left their jobs, 58.25% of those hired from the Human Interviewer condition",
-       "page": 18,
+       "quote": "For a subset of employees, we also observe job performance.",
+       "page": 19,
        "_check": "elsewhere"
       },
       "countries": {
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -7926,42 +7959,52 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "applicants are interviewed by a human recruiter.",
-       "page": 13,
-       "_check": "elsewhere"
+       "quote": "the Human Interviewer condition",
+       "page": 19,
+       "model_quote": "workers hired in the Human Interviewer condition.",
+       "_check": "snapped"
       },
       "ai_role": {
        "value": "none",
-       "quote": "applicants are interviewed by a human recruiter.",
-       "page": 13,
+       "quote": "the Human Interviewer condition",
+       "page": 19,
        "proposed": null,
-       "_check": "elsewhere"
+       "model_quote": "workers hired in the Human Interviewer condition.",
+       "_check": "snapped"
       },
       "is_agentic": {
        "value": null,
-       "quote": "applicants are interviewed by a human recruiter.",
-       "page": 13,
-       "_check": "elsewhere"
+       "quote": "the Human Interviewer condition",
+       "page": 19,
+       "model_quote": "workers hired in the Human Interviewer condition.",
+       "_check": "snapped"
       },
       "ai_measure": {
        "value": null,
-       "quote": "applicants are interviewed by a human recruiter.",
-       "page": 13,
-       "_check": "elsewhere"
+       "quote": "the Human Interviewer condition",
+       "page": 19,
+       "model_quote": "workers hired in the Human Interviewer condition.",
+       "_check": "snapped"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Hired applicants working the job."
+        "notes": "Control workers properly identified."
        }
       },
       "_runs": {
        "found": 2,
-       "of": 2,
+       "of": 3,
        "alt": {
+        "control_type": [
+         [
+          "no_ai_prior",
+          1
+         ]
+        ],
         "sample_expertise": [
          [
-          "intermediate",
+          "novice",
           1
          ]
         ]
@@ -7981,34 +8024,35 @@
       },
       "sample_population": {
        "value": "hired applicants",
-       "quote": "employees who left their jobs, 58.25% of those hired from the Human Interviewer condition",
-       "page": 18,
+       "quote": "For a subset of employees, we also observe job performance.",
+       "page": 19,
        "_check": "elsewhere"
       },
       "sample_population_type": {
-       "value": "general_population",
-       "quote": "employees who left their jobs, 58.25% of those hired from the Human Interviewer condition",
-       "page": 18,
+       "value": "professionals_in_domain",
+       "quote": "For a subset of employees, we also observe job performance.",
+       "page": 19,
        "proposed": null,
        "_check": "elsewhere"
       },
       "sample_expertise": {
-       "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
-       "_check": "elsewhere"
+       "value": "expert",
+       "quote": "The jobs for which our firm recruits pay between Php 16,000 and Php 25,000 per month",
+       "page": 9,
+       "_check": "elsewhere",
+       "settled_by": "r2"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "employees who left their jobs, 58.25% of those hired from the Human Interviewer condition",
-       "page": 18,
+       "quote": "For a subset of employees, we also observe job performance.",
+       "page": 19,
        "_check": "elsewhere"
       },
       "countries": {
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -8026,49 +8070,50 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "AI voice agent",
-       "quote": "applicants are instead interviewed by an AI voice agent.",
-       "page": 13,
-       "_check": "elsewhere"
+       "value": null,
+       "quote": "workers hired in the AI Interviewer condition",
+       "page": 19,
+       "_check": "elsewhere",
+       "settled_by": "r2"
       },
       "ai_role": {
-       "value": "none",
-       "quote": "applicants are instead interviewed by an AI voice agent.",
-       "page": 13,
-       "proposed": null,
+       "value": "other",
+       "quote": "workers hired in the AI Interviewer condition",
+       "page": 19,
+       "proposed": "AI exposure in hiring phase",
        "_check": "elsewhere"
       },
       "is_agentic": {
-       "value": null,
-       "quote": "applicants are instead interviewed by an AI voice agent.",
-       "page": 13,
+       "value": false,
+       "quote": "workers hired in the AI Interviewer condition",
+       "page": 19,
        "_check": "elsewhere"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "applicants are instead interviewed by an AI voice agent.",
-       "page": 13,
+       "quote": "workers hired in the AI Interviewer condition",
+       "page": 19,
        "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
-        "level": "high",
-        "notes": "Hired applicants working the job, screened by AI."
+        "level": "medium",
+        "notes": "AI was used in recruitment, not for the job itself, but outcomes are measured on the job."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 1,
+       "of": 3,
        "alt": {
         "sample_expertise": [
          [
-          "intermediate",
+          "novice",
           1
          ]
         ],
         "ai_model": [
          [
-          null,
+          "None",
           1
          ]
         ],
@@ -8076,11 +8121,33 @@
          [
           "other",
           1
+         ],
+         [
+          "ai_only",
+          1
+         ],
+         [
+          "none",
+          1
          ]
         ],
         "is_agentic": [
          [
-          true,
+          "False",
+          1
+         ],
+         [
+          "True",
+          1
+         ],
+         [
+          "None",
+          1
+         ]
+        ],
+        "ai_measure": [
+         [
+          "None",
           1
          ]
         ]
@@ -8864,15 +8931,31 @@
     ],
     "_runs": {
      "found": 2,
-     "of": 2,
+     "of": 3,
      "alt": {
       "task_label": [
        [
-        "persuasion_negotiation",
+        "evaluation_selection",
+        1
+       ]
+      ],
+      "soc_major_group": [
+       [
+        "13",
         1
        ]
       ]
      }
+    },
+    "task_label_d": "customer_interaction",
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
     }
    },
    {
@@ -8880,64 +8963,63 @@
     "task_name": "Evaluating applicant interviews",
     "task_label": {
      "value": "evaluation_selection",
-     "quote": "recruiters evaluate the interviews and make hiring decisions",
+     "quote": "Recruiters evaluate both AI-led and human-led interviews.",
      "page": 3,
      "proposed": null,
-     "model_quote": "Recruiters evaluate candidate interviews, assign scores, and make hiring decisions.",
-     "_check": "snapped"
+     "_check": "elsewhere",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "13",
-     "quote": "recruiters evaluate the interviews and make hiring decisions",
+     "quote": "Recruiters evaluate both AI-led and human-led interviews.",
      "page": 3,
-     "model_quote": "Recruiters evaluate candidate interviews, assign scores, and make hiring decisions.",
-     "_check": "snapped"
+     "_check": "elsewhere"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "Recruiters make hiring decisions based on applicants’ interview and test performance.",
-     "page": 11,
+     "quote": "Recruiters evaluate both AI-led and human-led interviews. When human-led, they assess the interviews conducted by themselves.",
+     "page": 3,
      "_check": "elsewhere"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "review the (i) interview transcript, (ii) audio recording, and (iii) standardized test scores.",
-     "page": 11,
+     "quote": "Recruiters evaluate both AI-led and human-led interviews.",
+     "page": 3,
      "_check": "elsewhere"
     },
     "knowledge_education": {
-     "value": "Recruiter guidelines",
-     "quote": "review the (i) interview transcript, (ii) audio recording, and (iii) standardized test scores.",
+     "value": "Firm recruitment guidelines and criteria.",
+     "quote": "Recruiters rate interviews on a three-point scale and provide a short justification in an open-ended text format.",
      "page": 11,
      "_check": "elsewhere"
     },
     "goal_path_specification": {
-     "value": "Assess applicants based on transcripts and test scores",
-     "quote": "Recruiters make hiring decisions based on applicants’ interview and test performance.",
+     "value": "Review applicant materials to determine if they meet hiring standards.",
+     "quote": "Recruiters make hiring decisions based on applicants’ interview and test performance. To do so, they review the (i) interview transcript, (ii) audio recording, and (iii) standardized test scores.",
      "page": 11,
      "_check": "elsewhere"
     },
     "interdependence": {
-     "value": "Independent evaluation per applicant",
-     "quote": "review the (i) interview transcript, (ii) audio recording, and (iii) standardized test scores.",
+     "value": "Evaluating individual applicants.",
+     "quote": "Recruiters make hiring decisions based on applicants’ interview and test performance.",
      "page": 11,
      "_check": "elsewhere"
     },
     "resources_context": {
-     "value": "Transcripts, audio recordings, test scores",
-     "quote": "review the (i) interview transcript, (ii) audio recording, and (iii) standardized test scores.",
+     "value": "Audio recordings, transcripts, and test scores.",
+     "quote": "To do so, they review the (i) interview transcript, (ii) audio recording, and (iii) standardized test scores.",
      "page": 11,
      "_check": "elsewhere"
     },
-    "task_notes": "Recruiters evaluating the interview outputs.",
+    "task_notes": "The human recruiters evaluate both applicants they interviewed and applicants the AI interviewed.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear description of the evaluation task."
+      "notes": "Evaluation task is clear."
      },
      "complexity": {
       "level": "high",
-      "notes": "Clear descriptions."
+      "notes": "Complexity derived from text."
      }
     },
     "outcomes": [
@@ -9049,7 +9131,7 @@
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -9094,12 +9176,12 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Recruiters assessing human interviews."
+        "notes": "Recruiter arm evaluating human interviews."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {}
       }
      },
@@ -9143,7 +9225,7 @@
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -9162,42 +9244,42 @@
       "arm_notes": null,
       "ai_model": {
        "value": "AI voice agent",
-       "quote": "evaluate applicants who face the AI agent.",
-       "page": 13,
+       "quote": "Recruiters evaluate both AI-led and human-led interviews.",
+       "page": 3,
        "_check": "elsewhere"
       },
       "ai_role": {
        "value": "human_review",
-       "quote": "evaluate applicants who face the AI agent.",
+       "quote": "Regardless of whether the AI voice agent or a human recruiter conducted the interview, a human recruiter reviews the audio, transcript",
        "page": 13,
        "proposed": null,
        "_check": "elsewhere"
       },
       "is_agentic": {
        "value": true,
-       "quote": "AI agents autonomously execute a multi-step task",
-       "page": 6,
-       "_check": "not_found"
+       "quote": "When an AI voice agent conducts the interview, the same round-robin scheduling algorithm that assigns recruiters to applicants",
+       "page": 13,
+       "_check": "elsewhere"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "evaluate applicants who face the AI agent.",
+       "quote": "When an AI voice agent conducts the interview, the same round-robin scheduling algorithm that assigns recruiters to applicants",
        "page": 13,
        "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Recruiters assessing AI-led interviews."
+        "notes": "Recruiter arm evaluating AI interviews."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {
         "ai_model": [
          [
-          null,
+          "None",
           1
          ]
         ]
@@ -12105,9 +12187,19 @@
      }
     ],
     "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    },
+    "task_label_d": "evaluation_selection",
+    "task_label_runs": {
      "found": 2,
      "of": 2,
-     "alt": {}
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
     }
    },
    {
@@ -12115,32 +12207,34 @@
     "task_name": "Completing applicant experience survey",
     "task_label": {
      "value": "other",
-     "quote": "The survey contained five blocks of questions",
+     "quote": "To collect more detailed data on applicants’ beliefs and experiences, the firm invited applicants to participate in a customer experience survey.",
      "page": 15,
-     "proposed": "survey completion",
-     "_check": "elsewhere"
+     "proposed": "Completing a survey",
+     "_check": "elsewhere",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "The survey contained five blocks of questions",
+     "quote": "To collect more detailed data on applicants’ beliefs and experiences, the firm invited applicants to participate in a customer experience survey.",
      "page": 15,
      "_check": "elsewhere"
     },
     "task_structure": {
-     "value": "open_ended",
+     "value": "closed",
      "quote": "The survey contained five blocks of questions",
      "page": 15,
-     "_check": "elsewhere"
+     "_check": "elsewhere",
+     "settled_by": "r2"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "The survey contained five blocks of questions",
+     "quote": "Invitations were sent by email.",
      "page": 15,
      "_check": "elsewhere"
     },
     "knowledge_education": {
-     "value": "Personal experience",
-     "quote": "The survey contained five blocks of questions",
+     "value": "Personal experience from the interview.",
+     "quote": "To collect more detailed data on applicants’ beliefs and experiences, the firm invited applicants to participate in a customer experience survey.",
      "page": 15,
      "_check": "elsewhere"
     },
@@ -12151,26 +12245,26 @@
      "_check": "elsewhere"
     },
     "interdependence": {
-     "value": "Independent answers.",
+     "value": "Independent completion of the survey.",
      "quote": "The survey contained five blocks of questions",
      "page": 15,
      "_check": "elsewhere"
     },
     "resources_context": {
-     "value": "None.",
-     "quote": "The survey contained five blocks of questions",
+     "value": "None beyond the survey link.",
+     "quote": "Invitations were sent by email.",
      "page": 15,
      "_check": "elsewhere"
     },
-    "task_notes": "Survey about the interview experience.",
+    "task_notes": "Applicants filled out a survey evaluating their interview experience.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear descriptions."
+      "notes": "Survey task clear."
      },
      "complexity": {
       "level": "high",
-      "notes": "Clear descriptions."
+      "notes": "Basic survey completion."
      }
     },
     "outcomes": [
@@ -12239,15 +12333,15 @@
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "The survey was sent to 19,200 applicants, of whom 2,764 completed it.",
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
        "page": 15,
        "proposed": null,
        "_check": "elsewhere"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
@@ -12260,7 +12354,7 @@
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -12279,46 +12373,39 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "applicants respond to survey questions about their interview experience",
-       "page": 2,
-       "_check": "not_found"
+       "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+       "page": 35,
+       "_check": "elsewhere"
       },
       "ai_role": {
        "value": "none",
-       "quote": "applicants respond to survey questions about their interview experience",
-       "page": 2,
+       "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+       "page": 35,
        "proposed": null,
-       "_check": "not_found"
+       "_check": "elsewhere"
       },
       "is_agentic": {
        "value": null,
-       "quote": "applicants respond to survey questions about their interview experience",
-       "page": 2,
-       "_check": "not_found"
+       "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+       "page": 35,
+       "_check": "elsewhere"
       },
       "ai_measure": {
        "value": null,
-       "quote": "applicants respond to survey questions about their interview experience",
-       "page": 2,
-       "_check": "not_found"
+       "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+       "page": 35,
+       "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Survey condition for human interviewed."
+        "notes": "Arm extracted."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {
-        "sample_expertise": [
-         [
-          "intermediate",
-          1
-         ]
-        ]
-       }
+       "found": 3,
+       "of": 3,
+       "alt": {}
       }
      },
      {
@@ -12340,15 +12427,15 @@
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "The survey was sent to 19,200 applicants, of whom 2,764 completed it.",
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
        "page": 15,
        "proposed": null,
        "_check": "elsewhere"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
@@ -12361,7 +12448,7 @@
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -12379,49 +12466,44 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "AI voice agent",
-       "quote": "applicants respond to survey questions about their interview experience",
-       "page": 2,
-       "_check": "not_found"
+       "value": null,
+       "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+       "page": 35,
+       "_check": "elsewhere",
+       "settled_by": "r2"
       },
       "ai_role": {
-       "value": "none",
-       "quote": "applicants respond to survey questions about their interview experience",
-       "page": 2,
-       "proposed": null,
-       "_check": "not_found"
+       "value": "other",
+       "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+       "page": 35,
+       "proposed": "AI exposure in hiring phase",
+       "_check": "elsewhere"
       },
       "is_agentic": {
-       "value": null,
-       "quote": "applicants respond to survey questions about their interview experience",
-       "page": 2,
-       "_check": "not_found"
+       "value": false,
+       "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+       "page": 35,
+       "_check": "elsewhere"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "applicants respond to survey questions about their interview experience",
-       "page": 2,
-       "_check": "not_found"
+       "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+       "page": 35,
+       "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
-        "level": "high",
-        "notes": "Survey condition for AI interviewed."
+        "level": "medium",
+        "notes": "Treatment arm for survey."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 1,
+       "of": 3,
        "alt": {
-        "sample_expertise": [
-         [
-          "intermediate",
-          1
-         ]
-        ],
         "ai_model": [
          [
-          null,
+          "None",
           1
          ]
         ],
@@ -12429,11 +12511,33 @@
          [
           "other",
           1
+         ],
+         [
+          "ai_only",
+          1
+         ],
+         [
+          "none",
+          1
          ]
         ],
         "is_agentic": [
          [
-          true,
+          "False",
+          1
+         ],
+         [
+          "True",
+          1
+         ],
+         [
+          "None",
+          1
+         ]
+        ],
+        "ai_measure": [
+         [
+          "None",
           1
          ]
         ]
@@ -12998,8 +13102,25 @@
     ],
     "_runs": {
      "found": 2,
+     "of": 3,
+     "alt": {
+      "task_structure": [
+       [
+        "open_ended",
+        1
+       ]
+      ]
+     }
+    },
+    "task_label_d": "other",
+    "task_label_runs": {
+     "found": 2,
      "of": 2,
-     "alt": {}
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 0.8
     }
    },
    {
@@ -13007,62 +13128,65 @@
     "task_name": "Completing standardized tests",
     "task_label": {
      "value": "problem_solving_reasoning",
-     "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
-     "page": 11,
+     "quote": "Appendix Section C.5. Standardized language and analytical tests",
+     "page": 13,
      "proposed": null,
-     "_check": "elsewhere"
+     "model_quote": "Applicants complete standardized language and analytical tests.",
+     "_check": "snapped",
+     "source": "task card"
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
-     "page": 11,
-     "_check": "elsewhere"
+     "quote": "Appendix Section C.5. Standardized language and analytical tests",
+     "page": 13,
+     "model_quote": "Applicants complete standardized language and analytical tests.",
+     "_check": "snapped"
     },
     "task_structure": {
      "value": "closed",
-     "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
+     "quote": "The quantitative skill component consists of three individual parts: attention to detail, verbal reasoning, and numerical ability.",
      "page": 11,
      "_check": "elsewhere"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
+     "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component, each featuring adaptive questions.",
      "page": 11,
      "_check": "elsewhere"
     },
     "knowledge_education": {
-     "value": "Language and analytical skills.",
-     "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
+     "value": "Language and quantitative reasoning skills.",
+     "quote": "The language component assesses applicants’ writing and reading capabilities in English through classic language testing tasks.",
      "page": 11,
      "_check": "elsewhere"
     },
     "goal_path_specification": {
-     "value": "Complete standardized tests.",
-     "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
+     "value": "Answer test questions correctly.",
+     "quote": "Performance is aggregated across the three individual parts into a score from 0 to 100.",
      "page": 11,
      "_check": "elsewhere"
     },
     "interdependence": {
-     "value": "Independent test questions.",
-     "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
+     "value": "Independent standardized test.",
+     "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component, each featuring adaptive questions.",
      "page": 11,
      "_check": "elsewhere"
     },
     "resources_context": {
-     "value": "None.",
-     "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
+     "value": "No additional resources.",
+     "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component, each featuring adaptive questions.",
      "page": 11,
      "_check": "elsewhere"
     },
-    "task_notes": "Applicants take standardized tests after the interview.",
+    "task_notes": "Test scores are used by recruiters as an independent signal.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clear descriptions."
+      "notes": "Testing task is clear."
      },
      "complexity": {
       "level": "high",
-      "notes": "Clear descriptions."
+      "notes": "Closed problem solving test."
      }
     },
     "outcomes": [
@@ -13103,34 +13227,34 @@
       },
       "sample_population": {
        "value": "applicants",
-       "quote": "If an interview is successfully completed, applicants are invited to a standardized test.",
-       "page": 11,
+       "quote": "Our full sample consists of 70,884 applications that the firm received",
+       "page": 14,
        "_check": "elsewhere"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "If an interview is successfully completed, applicants are invited to a standardized test.",
-       "page": 11,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "proposed": null,
        "_check": "elsewhere"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "If an interview is successfully completed, applicants are invited to a standardized test.",
-       "page": 11,
+       "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
+       "page": 14,
        "_check": "elsewhere"
       },
       "countries": {
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -13149,38 +13273,38 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "applicants are interviewed by a human recruiter.",
+       "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
        "page": 13,
        "_check": "elsewhere"
       },
       "ai_role": {
        "value": "none",
-       "quote": "applicants are interviewed by a human recruiter.",
+       "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
        "page": 13,
        "proposed": null,
        "_check": "elsewhere"
       },
       "is_agentic": {
        "value": null,
-       "quote": "applicants are interviewed by a human recruiter.",
+       "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
        "page": 13,
        "_check": "elsewhere"
       },
       "ai_measure": {
        "value": null,
-       "quote": "applicants are interviewed by a human recruiter.",
+       "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
        "page": 13,
        "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Testing condition."
+        "notes": "Test arm for human interviewed extracted."
        }
       },
       "_runs": {
-       "found": 1,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {}
       }
      },
@@ -13197,34 +13321,34 @@
       },
       "sample_population": {
        "value": "applicants",
-       "quote": "If an interview is successfully completed, applicants are invited to a standardized test.",
-       "page": 11,
+       "quote": "Our full sample consists of 70,884 applications that the firm received",
+       "page": 14,
        "_check": "elsewhere"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "If an interview is successfully completed, applicants are invited to a standardized test.",
-       "page": 11,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "proposed": null,
        "_check": "elsewhere"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "If an interview is successfully completed, applicants are invited to a standardized test.",
-       "page": 11,
+       "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
+       "page": 14,
        "_check": "elsewhere"
       },
       "countries": {
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -13243,39 +13367,76 @@
       "arm_notes": null,
       "ai_model": {
        "value": "AI voice agent",
-       "quote": "applicants are instead interviewed by an AI voice agent.",
+       "quote": "In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.",
        "page": 13,
        "_check": "elsewhere"
       },
       "ai_role": {
-       "value": "none",
-       "quote": "applicants are instead interviewed by an AI voice agent.",
+       "value": "other",
+       "quote": "In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.",
        "page": 13,
-       "proposed": null,
+       "proposed": "AI exposure in hiring phase",
        "_check": "elsewhere"
       },
       "is_agentic": {
-       "value": null,
-       "quote": "applicants are instead interviewed by an AI voice agent.",
+       "value": false,
+       "quote": "In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.",
        "page": 13,
        "_check": "elsewhere"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "applicants are instead interviewed by an AI voice agent.",
+       "quote": "In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.",
        "page": 13,
        "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Testing condition."
+        "notes": "Test arm for AI interviewed extracted."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "ai_model": [
+         [
+          "None",
+          1
+         ]
+        ],
+        "ai_role": [
+         [
+          "other",
+          1
+         ],
+         [
+          "none",
+          1
+         ]
+        ],
+        "is_agentic": [
+         [
+          "False",
+          1
+         ],
+         [
+          "None",
+          1
+         ]
+        ],
+        "ai_measure": [
+         [
+          "experimental_access",
+          1
+         ],
+         [
+          "None",
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -13291,34 +13452,34 @@
       },
       "sample_population": {
        "value": "applicants in Choice condition",
-       "quote": "applicants who chose the human interviewer",
-       "page": 37,
-       "_check": "other_page"
+       "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
+       "page": 13,
+       "_check": "elsewhere"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "applicants who chose the human interviewer",
-       "page": 37,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "proposed": null,
-       "_check": "other_page"
+       "_check": "elsewhere"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "applicants who chose the human interviewer",
-       "page": 37,
-       "_check": "other_page"
+       "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
+       "page": 14,
+       "_check": "elsewhere"
       },
       "countries": {
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -13337,38 +13498,38 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "applicants who chose the human interviewer",
+       "quote": "Applicants who chose the human interviewer obtained higher test scores of 3.37 and 49.77",
        "page": 37,
-       "_check": "other_page"
+       "_check": "elsewhere"
       },
       "ai_role": {
        "value": "none",
-       "quote": "applicants who chose the human interviewer",
+       "quote": "Applicants who chose the human interviewer obtained higher test scores of 3.37 and 49.77",
        "page": 37,
        "proposed": null,
-       "_check": "other_page"
+       "_check": "elsewhere"
       },
       "is_agentic": {
        "value": null,
-       "quote": "applicants who chose the human interviewer",
+       "quote": "Applicants who chose the human interviewer obtained higher test scores of 3.37 and 49.77",
        "page": 37,
-       "_check": "other_page"
+       "_check": "elsewhere"
       },
       "ai_measure": {
        "value": null,
-       "quote": "applicants who chose the human interviewer",
+       "quote": "Applicants who chose the human interviewer obtained higher test scores of 3.37 and 49.77",
        "page": 37,
-       "_check": "other_page"
+       "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
-        "level": "medium",
-        "notes": "Choice sorting condition."
+        "level": "high",
+        "notes": "Test arm for Choice Human."
        }
       },
       "_runs": {
-       "found": 1,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {}
       }
      },
@@ -13385,34 +13546,34 @@
       },
       "sample_population": {
        "value": "applicants in Choice condition",
-       "quote": "applicants who selected the AI voice agent",
-       "page": 37,
+       "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
+       "page": 13,
        "_check": "elsewhere"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "applicants who selected the AI voice agent",
-       "page": 37,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "proposed": null,
        "_check": "elsewhere"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "applicants who selected the AI voice agent",
-       "page": 37,
+       "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
+       "page": 14,
        "_check": "elsewhere"
       },
       "countries": {
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -13431,39 +13592,76 @@
       "arm_notes": null,
       "ai_model": {
        "value": "AI voice agent",
-       "quote": "applicants who selected the AI voice agent",
+       "quote": "Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test",
        "page": 37,
        "_check": "elsewhere"
       },
       "ai_role": {
-       "value": "none",
-       "quote": "applicants who selected the AI voice agent",
+       "value": "other",
+       "quote": "Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test",
        "page": 37,
-       "proposed": null,
+       "proposed": "AI exposure in hiring phase",
        "_check": "elsewhere"
       },
       "is_agentic": {
-       "value": null,
-       "quote": "applicants who selected the AI voice agent",
+       "value": false,
+       "quote": "Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test",
        "page": 37,
        "_check": "elsewhere"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "applicants who selected the AI voice agent",
+       "quote": "Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test",
        "page": 37,
        "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
-        "level": "medium",
-        "notes": "Choice sorting condition."
+        "level": "high",
+        "notes": "Test arm for Choice AI."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "ai_model": [
+         [
+          "None",
+          1
+         ]
+        ],
+        "ai_role": [
+         [
+          "other",
+          1
+         ],
+         [
+          "none",
+          1
+         ]
+        ],
+        "is_agentic": [
+         [
+          "False",
+          1
+         ],
+         [
+          "None",
+          1
+         ]
+        ],
+        "ai_measure": [
+         [
+          "experimental_access",
+          1
+         ],
+         [
+          "None",
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -13479,34 +13677,34 @@
       },
       "sample_population": {
        "value": "applicants",
-       "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
+       "quote": "we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer",
        "page": 38,
        "_check": "elsewhere"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
-       "page": 38,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "proposed": null,
        "_check": "elsewhere"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-       "page": 68,
+       "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+       "page": 15,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
-       "page": 38,
+       "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
+       "page": 14,
        "_check": "elsewhere"
       },
       "countries": {
        "value": [
         "Philippines"
        ],
-       "quote": "Our setting is the Philippines",
+       "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
        "page": 9,
        "_check": "elsewhere"
       },
@@ -13525,39 +13723,86 @@
       "arm_notes": null,
       "ai_model": {
        "value": "AI voice agent",
-       "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
+       "quote": "we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer",
        "page": 38,
        "_check": "elsewhere"
       },
       "ai_role": {
-       "value": "none",
-       "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
+       "value": "other",
+       "quote": "we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer",
        "page": 38,
-       "proposed": null,
+       "proposed": "AI exposure in hiring phase",
        "_check": "elsewhere"
       },
       "is_agentic": {
-       "value": null,
-       "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
+       "value": false,
+       "quote": "we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer",
        "page": 38,
        "_check": "elsewhere"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
+       "quote": "we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer",
        "page": 38,
        "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
-        "level": "medium",
-        "notes": "Reference for sorting effects test."
+        "level": "high",
+        "notes": "Assigned AI is identical to arm_ai but serves as reference here."
        }
       },
       "_runs": {
        "found": 1,
-       "of": 2,
-       "alt": {}
+       "of": 3,
+       "alt": {
+        "control_type": [
+         [
+          "no_ai_concurrent",
+          1
+         ],
+         [
+          "other_ai",
+          1
+         ]
+        ],
+        "ai_model": [
+         [
+          "None",
+          1
+         ]
+        ],
+        "ai_role": [
+         [
+          "other",
+          1
+         ],
+         [
+          "none",
+          1
+         ]
+        ],
+        "is_agentic": [
+         [
+          "False",
+          1
+         ],
+         [
+          "None",
+          1
+         ]
+        ],
+        "ai_measure": [
+         [
+          "experimental_access",
+          1
+         ],
+         [
+          "None",
+          1
+         ]
+        ]
+       }
       }
      }
     ],
@@ -14974,9 +15219,19 @@
      }
     ],
     "_runs": {
-     "found": 1,
-     "of": 2,
+     "found": 3,
+     "of": 3,
      "alt": {}
+    },
+    "task_label_d": "problem_solving_reasoning",
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
     }
    }
   ],
@@ -14984,15 +15239,33 @@
    "found": 2,
    "of": 2,
    "alt": {
+    "data_source": [
+     [
+      [
+       "experimental_data",
+       "firm_survey",
+       "private_admin_data",
+       "worker_household_survey"
+      ],
+      1
+     ]
+    ],
     "incentivized": [
      [
-      "not_stated",
+      "yes",
       1
      ]
     ],
     "focus_topic": [
      [
+      "substitute_complement",
+      1
+     ]
+    ],
+    "focus_topic_secondary": [
+     [
       [
+       "entry_level",
        "productivity"
       ],
       1
@@ -15001,6 +15274,7 @@
     "focus_dimension": [
      [
       [
+       "demand",
        "supply"
       ],
       1
@@ -15012,39 +15286,41 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "We find that interviews conducted by an AI voice agent rather than by human recruiters lead to higher job offer rates, job starts, and worker retention",
-   "page": 2,
-   "check": "elsewhere"
+   "quote": "Our setting is a high-volume hiring market in which applicants for customer service jobs are randomly assigned to have their job interview either with an AI voice agent or with a human recruiter.",
+   "page": 4,
+   "check": "page"
   },
   {
    "path": "study.research_design",
    "quote": "This paper provides evidence from a large-scale natural field experiment in which AI voice agents automate job interviews at scale.",
-   "page": 2,
-   "check": "elsewhere"
+   "page": 4,
+   "check": "page"
   },
   {
    "path": "study.identification_strategy",
-   "quote": "Applicants who pass an initial screening are randomly assigned to be interviewed by a human recruiter",
-   "page": 2,
+   "quote": "Once an applicant qualifies for an interview, they are randomized into one of three experimental conditions: Human Interviewer, AI Interviewer, and Choice of Interviewer.",
+   "page": 12,
    "check": "elsewhere"
   },
   {
    "path": "study.experimental_design",
-   "quote": "randomly assigned to have their job interview either with an AI voice agent or with a human recruiter",
-   "page": 2,
-   "check": "elsewhere"
+   "quote": "jobs are randomly assigned to have their job interview either with an AI voice agent or with a human recruiter",
+   "page": 4,
+   "check": "snapped",
+   "model_quote": "applicants are randomly assigned to have their job interview either with an AI voice agent or with a human recruiter."
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "Each applicant is assigned a unique recruiter.",
-   "page": 13,
-   "check": "elsewhere"
+   "quote": "the unit of observation is an initial applicant",
+   "page": 27,
+   "check": "snapped",
+   "model_quote": "The unit of observation is an application."
   },
   {
    "path": "study.data_source",
    "quote": "We collected comprehensive data at the interview, applicant, and recruiter levels, including interview transcripts and linked applicant-worker data",
-   "page": 3,
-   "check": "elsewhere"
+   "page": 5,
+   "check": "page"
   },
   {
    "path": "study.period_start_year",
@@ -15060,79 +15336,85 @@
   },
   {
    "path": "study.sample_size",
-   "quote": "Of the 70,884 applications, 67,056 were found to be eligible and were therefore randomized",
+   "quote": "Of the 70,884 applications, 67,056 were found to be eligible and were therefore randomized to one of the three treatment conditions described above.",
    "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "study.preregistered",
-   "quote": "The study was approved by the University of Chicago IRB (#IRB24-1894; #IRB25-1002) and pre-registered on the AEA RCT Registry",
+   "quote": "The study was approved by the University of Chicago IRB (#IRB24-1894; #IRB25-1002) and pre-registered on the AEA RCT Registry (#15385).",
    "page": 3,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "The jobs for which our firm recruits pay between Php 16,000 and Php 25,000 per month",
+   "quote": "The jobs for which our firm recruits pay between Php 16,000 and Php 25,000 per month ( ≈ $280 to $435).",
    "page": 9,
    "check": "elsewhere"
   },
   {
    "path": "study.focus_topic",
-   "quote": "We examine a setting in which an AI agent replaces humans in an expert task: conducting job interviews.",
+   "quote": "The hiring firm’s main objective is to maximize the retention rate among applicants, as the client firms compensate them for hires who remain employed for at least one month.",
+   "page": 12,
+   "check": "elsewhere"
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "we examine a setting in which an AI agent replaces humans in an expert task: conducting job interviews.",
    "page": 6,
    "check": "elsewhere"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "we provide causal evidence from a natural setting on the impact of automating a production stage using AI agents, both in terms of economic consequences and human behavioral responses.",
-   "page": 6,
-   "check": "elsewhere"
+   "quote": "We find that interviews conducted by an AI voice agent rather than by human recruiters lead to higher job offer rates, job starts, and worker retention, with no decline in the productivity of hires.",
+   "page": 4,
+   "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "conduct the primary screening during the interview itself",
+   "quote": "The firm’s approach is to conduct the primary screening during the interview itself.",
    "page": 10,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "Customer Service Representatives and Technical Support Representatives are vital members",
-   "page": 68,
+   "quote": "Applicants learn about job openings through job advertisements posted on various platforms",
+   "page": 10,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "The firm's approach is to conduct the primary screening during the interview itself.",
+   "quote": "questions are a mix of verification and open-ended questions.",
    "page": 10,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "in both modes, the external environment in which the interview takes place is the same across the Human and AI Interviewer conditions",
-   "page": 13,
+   "quote": "In the Walk-in mode, interviews take place in person, while in the Remote mode, the interview takes place remotely by telephone.",
+   "page": 10,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad\n• Average communication skills",
-   "page": 68,
+   "quote": "Required skills include English fluency, communication skills, flexibility to work in changing shifts, strong analytical and logical thinking, and problem-solving skills.",
+   "page": 9,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "Interviews are designed to collect information about applicants’ skills, motivation, and fit",
-   "page": 2,
+   "quote": "Recruiters then ask applicants about their career goals and motivations, before shifting to questions about previous work experience and their education level.",
+   "page": 11,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "the ability to ask follow-up questions that clarify, probe, and expand on applicant responses",
-   "page": 3,
+   "quote": "The purpose of AI voice agents is to communicate with humans through natural language conversations.",
+   "page": 7,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "tailor their questions and follow-up questions to the applicant’s background",
+   "quote": "Recruiters are asked to tailor their questions and follow-up questions to the applicant’s background to assess aspects like gaps in employment",
    "page": 11,
    "check": "elsewhere"
   },
@@ -15144,31 +15426,31 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "applications for entry-level customer service jobs.",
-   "page": 3,
+   "quote": "Our full sample consists of 70,884 applications that the firm received",
+   "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "applications for entry-level customer service jobs.",
-   "page": 3,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "applications that the firm received",
+   "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
    "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -15186,25 +15468,25 @@
   },
   {
    "path": "tasks[0].arms[0].ai_model",
-   "quote": "applicants are interviewed by a human recruiter.",
+   "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "applicants are interviewed by a human recruiter.",
+   "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
-   "quote": "applicants are interviewed by a human recruiter.",
+   "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
-   "quote": "applicants are interviewed by a human recruiter.",
+   "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
    "page": 13,
    "check": "elsewhere"
   },
@@ -15216,31 +15498,31 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "applications for entry-level customer service jobs.",
-   "page": 3,
+   "quote": "Our full sample consists of 70,884 applications that the firm received",
+   "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "applications for entry-level customer service jobs.",
-   "page": 3,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "applications that the firm received",
+   "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
    "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -15258,27 +15540,26 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "applicants are instead interviewed by an AI voice agent.",
+   "quote": "In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "AI voice agents automate job interviews at scale",
-   "page": 4,
-   "check": "snapped",
-   "model_quote": "AI agents automate job interviews at scale"
+   "quote": "The agent is prompted to follow the same structured interview guidelines that are given to the human interviewers. The AI voice agent conducts the interview",
+   "page": 13,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "AI agents autonomously execute a multi-step task",
-   "page": 6,
-   "check": "not_found"
+   "quote": "The AI voice agent conducts the interview in both interview modes",
+   "page": 13,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "applicants are instead interviewed by an AI voice agent.",
-   "page": 13,
+   "quote": "Once an applicant qualifies for an interview, they are randomized into one of three experimental conditions",
+   "page": 12,
    "check": "elsewhere"
   },
   {
@@ -15289,31 +15570,31 @@
   },
   {
    "path": "tasks[0].arms[2].sample_population",
-   "quote": "applications for entry-level customer service jobs.",
-   "page": 3,
+   "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
+   "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "applications for entry-level customer service jobs.",
-   "page": 3,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[2].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[2].sample_representativeness",
-   "quote": "applications that the firm received",
+   "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
    "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[2].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -15331,25 +15612,25 @@
   },
   {
    "path": "tasks[0].arms[2].ai_model",
-   "quote": "applicants can choose whether a human or an AI voice agent will interview them.",
+   "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[2].ai_role",
-   "quote": "applicants can choose whether a human or an AI voice agent will interview them.",
+   "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[2].is_agentic",
-   "quote": "applicants can choose whether a human or an AI voice agent will interview them.",
+   "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[2].ai_measure",
-   "quote": "applicants can choose whether a human or an AI voice agent will interview them.",
+   "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
    "page": 13,
    "check": "elsewhere"
   },
@@ -15361,31 +15642,31 @@
   },
   {
    "path": "tasks[0].arms[3].sample_population",
-   "quote": "applications for entry-level customer service jobs.",
-   "page": 3,
+   "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
+   "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[3].sample_population_type",
-   "quote": "applications for entry-level customer service jobs.",
-   "page": 3,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[3].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[3].sample_representativeness",
-   "quote": "applications that the firm received",
+   "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
    "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[3].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -15403,44 +15684,43 @@
   },
   {
    "path": "tasks[0].arms[3].ai_model",
-   "quote": "applicants can choose whether a human or an AI voice agent will interview them.",
+   "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[3].ai_role",
-   "quote": "AI voice agents automate job interviews at scale",
-   "page": 4,
-   "check": "snapped",
-   "model_quote": "AI agents automate job interviews at scale"
+   "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
+   "page": 13,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[3].is_agentic",
-   "quote": "AI agents autonomously execute a multi-step task",
-   "page": 6,
-   "check": "not_found"
+   "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
+   "page": 13,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[3].ai_measure",
-   "quote": "applicants can choose whether a human or an AI voice agent will interview them.",
+   "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].task_label",
-   "quote": "Handling and carefully responding to all customer inquiries",
+   "quote": "Handling and carefully responding to all customer inquiries via inbound calls and email",
    "page": 68,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].soc_major_group",
-   "quote": "Customer Service Representative/ Technical Support Representative",
+   "quote": "Our Customer Service Representatives and Technical Support Representatives are vital members of our company.",
    "page": 68,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].task_structure",
-   "quote": "Handling and carefully responding to all customer inquiries",
+   "quote": "Handling and carefully responding to all customer inquiries via inbound calls and email",
    "page": 68,
    "check": "elsewhere"
   },
@@ -15452,13 +15732,13 @@
   },
   {
    "path": "tasks[1].knowledge_education",
-   "quote": "Required skills include English fluency, communication skills",
+   "quote": "Required skills include English fluency, communication skills, flexibility to work in changing shifts",
    "page": 9,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].goal_path_specification",
-   "quote": "Handling and carefully responding to all customer inquiries",
+   "quote": "Handling and carefully responding to all customer inquiries via inbound calls and email",
    "page": 68,
    "check": "elsewhere"
   },
@@ -15482,31 +15762,31 @@
   },
   {
    "path": "tasks[1].arms[0].sample_population",
-   "quote": "employees who left their jobs, 58.25% of those hired from the Human Interviewer condition",
-   "page": 18,
+   "quote": "For a subset of employees, we also observe job performance.",
+   "page": 19,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].arms[0].sample_population_type",
-   "quote": "employees who left their jobs, 58.25% of those hired from the Human Interviewer condition",
-   "page": 18,
+   "quote": "For a subset of employees, we also observe job performance.",
+   "page": 19,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].arms[0].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "The jobs for which our firm recruits pay between Php 16,000 and Php 25,000 per month",
+   "page": 9,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].arms[0].sample_representativeness",
-   "quote": "employees who left their jobs, 58.25% of those hired from the Human Interviewer condition",
-   "page": 18,
+   "quote": "For a subset of employees, we also observe job performance.",
+   "page": 19,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].arms[0].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -15524,27 +15804,31 @@
   },
   {
    "path": "tasks[1].arms[0].ai_model",
-   "quote": "applicants are interviewed by a human recruiter.",
-   "page": 13,
-   "check": "elsewhere"
+   "quote": "the Human Interviewer condition",
+   "page": 19,
+   "check": "snapped",
+   "model_quote": "workers hired in the Human Interviewer condition."
   },
   {
    "path": "tasks[1].arms[0].ai_role",
-   "quote": "applicants are interviewed by a human recruiter.",
-   "page": 13,
-   "check": "elsewhere"
+   "quote": "the Human Interviewer condition",
+   "page": 19,
+   "check": "snapped",
+   "model_quote": "workers hired in the Human Interviewer condition."
   },
   {
    "path": "tasks[1].arms[0].is_agentic",
-   "quote": "applicants are interviewed by a human recruiter.",
-   "page": 13,
-   "check": "elsewhere"
+   "quote": "the Human Interviewer condition",
+   "page": 19,
+   "check": "snapped",
+   "model_quote": "workers hired in the Human Interviewer condition."
   },
   {
    "path": "tasks[1].arms[0].ai_measure",
-   "quote": "applicants are interviewed by a human recruiter.",
-   "page": 13,
-   "check": "elsewhere"
+   "quote": "the Human Interviewer condition",
+   "page": 19,
+   "check": "snapped",
+   "model_quote": "workers hired in the Human Interviewer condition."
   },
   {
    "path": "tasks[1].arms[1].control_type",
@@ -15554,31 +15838,31 @@
   },
   {
    "path": "tasks[1].arms[1].sample_population",
-   "quote": "employees who left their jobs, 58.25% of those hired from the Human Interviewer condition",
-   "page": 18,
+   "quote": "For a subset of employees, we also observe job performance.",
+   "page": 19,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].arms[1].sample_population_type",
-   "quote": "employees who left their jobs, 58.25% of those hired from the Human Interviewer condition",
-   "page": 18,
+   "quote": "For a subset of employees, we also observe job performance.",
+   "page": 19,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].arms[1].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "The jobs for which our firm recruits pay between Php 16,000 and Php 25,000 per month",
+   "page": 9,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].arms[1].sample_representativeness",
-   "quote": "employees who left their jobs, 58.25% of those hired from the Human Interviewer condition",
-   "page": 18,
+   "quote": "For a subset of employees, we also observe job performance.",
+   "page": 19,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].arms[1].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -15596,75 +15880,73 @@
   },
   {
    "path": "tasks[1].arms[1].ai_model",
-   "quote": "applicants are instead interviewed by an AI voice agent.",
-   "page": 13,
+   "quote": "workers hired in the AI Interviewer condition",
+   "page": 19,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].arms[1].ai_role",
-   "quote": "applicants are instead interviewed by an AI voice agent.",
-   "page": 13,
+   "quote": "workers hired in the AI Interviewer condition",
+   "page": 19,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].arms[1].is_agentic",
-   "quote": "applicants are instead interviewed by an AI voice agent.",
-   "page": 13,
+   "quote": "workers hired in the AI Interviewer condition",
+   "page": 19,
    "check": "elsewhere"
   },
   {
    "path": "tasks[1].arms[1].ai_measure",
-   "quote": "applicants are instead interviewed by an AI voice agent.",
-   "page": 13,
+   "quote": "workers hired in the AI Interviewer condition",
+   "page": 19,
    "check": "elsewhere"
   },
   {
    "path": "tasks[2].task_label",
-   "quote": "recruiters evaluate the interviews and make hiring decisions",
+   "quote": "Recruiters evaluate both AI-led and human-led interviews.",
    "page": 3,
-   "check": "snapped",
-   "model_quote": "Recruiters evaluate candidate interviews, assign scores, and make hiring decisions."
+   "check": "elsewhere"
   },
   {
    "path": "tasks[2].soc_major_group",
-   "quote": "recruiters evaluate the interviews and make hiring decisions",
+   "quote": "Recruiters evaluate both AI-led and human-led interviews.",
    "page": 3,
-   "check": "snapped",
-   "model_quote": "Recruiters evaluate candidate interviews, assign scores, and make hiring decisions."
+   "check": "elsewhere"
   },
   {
    "path": "tasks[2].task_structure",
-   "quote": "Recruiters make hiring decisions based on applicants’ interview and test performance.",
-   "page": 11,
+   "quote": "Recruiters evaluate both AI-led and human-led interviews. When human-led, they assess the interviews conducted by themselves.",
+   "page": 3,
    "check": "elsewhere"
   },
   {
    "path": "tasks[2].task_embodiment",
-   "quote": "review the (i) interview transcript, (ii) audio recording, and (iii) standardized test scores.",
-   "page": 11,
+   "quote": "Recruiters evaluate both AI-led and human-led interviews.",
+   "page": 3,
    "check": "elsewhere"
   },
   {
    "path": "tasks[2].knowledge_education",
-   "quote": "review the (i) interview transcript, (ii) audio recording, and (iii) standardized test scores.",
+   "quote": "Recruiters rate interviews on a three-point scale and provide a short justification in an open-ended text format.",
    "page": 11,
    "check": "elsewhere"
   },
   {
    "path": "tasks[2].goal_path_specification",
-   "quote": "Recruiters make hiring decisions based on applicants’ interview and test performance.",
+   "quote": "Recruiters make hiring decisions based on applicants’ interview and test performance. To do so, they review the (i) interview transcript, (ii) audio recording, and (iii) standardized test scores.",
    "page": 11,
    "check": "elsewhere"
   },
   {
    "path": "tasks[2].interdependence",
-   "quote": "review the (i) interview transcript, (ii) audio recording, and (iii) standardized test scores.",
+   "quote": "Recruiters make hiring decisions based on applicants’ interview and test performance.",
    "page": 11,
    "check": "elsewhere"
   },
   {
    "path": "tasks[2].resources_context",
-   "quote": "review the (i) interview transcript, (ii) audio recording, and (iii) standardized test scores.",
+   "quote": "To do so, they review the (i) interview transcript, (ii) audio recording, and (iii) standardized test scores.",
    "page": 11,
    "check": "elsewhere"
   },
@@ -15700,7 +15982,7 @@
   },
   {
    "path": "tasks[2].arms[0].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -15772,7 +16054,7 @@
   },
   {
    "path": "tasks[2].arms[1].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -15790,37 +16072,37 @@
   },
   {
    "path": "tasks[2].arms[1].ai_model",
-   "quote": "evaluate applicants who face the AI agent.",
-   "page": 13,
+   "quote": "Recruiters evaluate both AI-led and human-led interviews.",
+   "page": 3,
    "check": "elsewhere"
   },
   {
    "path": "tasks[2].arms[1].ai_role",
-   "quote": "evaluate applicants who face the AI agent.",
+   "quote": "Regardless of whether the AI voice agent or a human recruiter conducted the interview, a human recruiter reviews the audio, transcript",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[2].arms[1].is_agentic",
-   "quote": "AI agents autonomously execute a multi-step task",
-   "page": 6,
-   "check": "not_found"
+   "quote": "When an AI voice agent conducts the interview, the same round-robin scheduling algorithm that assigns recruiters to applicants",
+   "page": 13,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[2].arms[1].ai_measure",
-   "quote": "evaluate applicants who face the AI agent.",
+   "quote": "When an AI voice agent conducts the interview, the same round-robin scheduling algorithm that assigns recruiters to applicants",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[3].task_label",
-   "quote": "The survey contained five blocks of questions",
+   "quote": "To collect more detailed data on applicants’ beliefs and experiences, the firm invited applicants to participate in a customer experience survey.",
    "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[3].soc_major_group",
-   "quote": "The survey contained five blocks of questions",
+   "quote": "To collect more detailed data on applicants’ beliefs and experiences, the firm invited applicants to participate in a customer experience survey.",
    "page": 15,
    "check": "elsewhere"
   },
@@ -15832,13 +16114,13 @@
   },
   {
    "path": "tasks[3].task_embodiment",
-   "quote": "The survey contained five blocks of questions",
+   "quote": "Invitations were sent by email.",
    "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[3].knowledge_education",
-   "quote": "The survey contained five blocks of questions",
+   "quote": "To collect more detailed data on applicants’ beliefs and experiences, the firm invited applicants to participate in a customer experience survey.",
    "page": 15,
    "check": "elsewhere"
   },
@@ -15856,7 +16138,7 @@
   },
   {
    "path": "tasks[3].resources_context",
-   "quote": "The survey contained five blocks of questions",
+   "quote": "Invitations were sent by email.",
    "page": 15,
    "check": "elsewhere"
   },
@@ -15874,14 +16156,14 @@
   },
   {
    "path": "tasks[3].arms[0].sample_population_type",
-   "quote": "The survey was sent to 19,200 applicants, of whom 2,764 completed it.",
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
    "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[3].arms[0].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
@@ -15892,7 +16174,7 @@
   },
   {
    "path": "tasks[3].arms[0].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -15910,27 +16192,27 @@
   },
   {
    "path": "tasks[3].arms[0].ai_model",
-   "quote": "applicants respond to survey questions about their interview experience",
-   "page": 2,
-   "check": "not_found"
+   "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+   "page": 35,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[3].arms[0].ai_role",
-   "quote": "applicants respond to survey questions about their interview experience",
-   "page": 2,
-   "check": "not_found"
+   "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+   "page": 35,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[3].arms[0].is_agentic",
-   "quote": "applicants respond to survey questions about their interview experience",
-   "page": 2,
-   "check": "not_found"
+   "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+   "page": 35,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[3].arms[0].ai_measure",
-   "quote": "applicants respond to survey questions about their interview experience",
-   "page": 2,
-   "check": "not_found"
+   "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+   "page": 35,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[3].arms[1].control_type",
@@ -15946,14 +16228,14 @@
   },
   {
    "path": "tasks[3].arms[1].sample_population_type",
-   "quote": "The survey was sent to 19,200 applicants, of whom 2,764 completed it.",
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
    "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[3].arms[1].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
@@ -15964,7 +16246,7 @@
   },
   {
    "path": "tasks[3].arms[1].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -15982,73 +16264,75 @@
   },
   {
    "path": "tasks[3].arms[1].ai_model",
-   "quote": "applicants respond to survey questions about their interview experience",
-   "page": 2,
-   "check": "not_found"
+   "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+   "page": 35,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[3].arms[1].ai_role",
-   "quote": "applicants respond to survey questions about their interview experience",
-   "page": 2,
-   "check": "not_found"
+   "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+   "page": 35,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[3].arms[1].is_agentic",
-   "quote": "applicants respond to survey questions about their interview experience",
-   "page": 2,
-   "check": "not_found"
+   "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+   "page": 35,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[3].arms[1].ai_measure",
-   "quote": "applicants respond to survey questions about their interview experience",
-   "page": 2,
-   "check": "not_found"
+   "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
+   "page": 35,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[4].task_label",
-   "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
-   "page": 11,
-   "check": "elsewhere"
+   "quote": "Appendix Section C.5. Standardized language and analytical tests",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "Applicants complete standardized language and analytical tests."
   },
   {
    "path": "tasks[4].soc_major_group",
-   "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
-   "page": 11,
-   "check": "elsewhere"
+   "quote": "Appendix Section C.5. Standardized language and analytical tests",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "Applicants complete standardized language and analytical tests."
   },
   {
    "path": "tasks[4].task_structure",
-   "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
+   "quote": "The quantitative skill component consists of three individual parts: attention to detail, verbal reasoning, and numerical ability.",
    "page": 11,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].task_embodiment",
-   "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
+   "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component, each featuring adaptive questions.",
    "page": 11,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].knowledge_education",
-   "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
+   "quote": "The language component assesses applicants’ writing and reading capabilities in English through classic language testing tasks.",
    "page": 11,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].goal_path_specification",
-   "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
+   "quote": "Performance is aggregated across the three individual parts into a score from 0 to 100.",
    "page": 11,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].interdependence",
-   "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
+   "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component, each featuring adaptive questions.",
    "page": 11,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].resources_context",
-   "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component",
+   "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component, each featuring adaptive questions.",
    "page": 11,
    "check": "elsewhere"
   },
@@ -16060,31 +16344,31 @@
   },
   {
    "path": "tasks[4].arms[0].sample_population",
-   "quote": "If an interview is successfully completed, applicants are invited to a standardized test.",
-   "page": 11,
+   "quote": "Our full sample consists of 70,884 applications that the firm received",
+   "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[0].sample_population_type",
-   "quote": "If an interview is successfully completed, applicants are invited to a standardized test.",
-   "page": 11,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[0].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[0].sample_representativeness",
-   "quote": "If an interview is successfully completed, applicants are invited to a standardized test.",
-   "page": 11,
+   "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
+   "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[0].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -16102,25 +16386,25 @@
   },
   {
    "path": "tasks[4].arms[0].ai_model",
-   "quote": "applicants are interviewed by a human recruiter.",
+   "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[0].ai_role",
-   "quote": "applicants are interviewed by a human recruiter.",
+   "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[0].is_agentic",
-   "quote": "applicants are interviewed by a human recruiter.",
+   "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[0].ai_measure",
-   "quote": "applicants are interviewed by a human recruiter.",
+   "quote": "In the Human Interviewer condition, applicants are interviewed by a human recruiter.",
    "page": 13,
    "check": "elsewhere"
   },
@@ -16132,31 +16416,31 @@
   },
   {
    "path": "tasks[4].arms[1].sample_population",
-   "quote": "If an interview is successfully completed, applicants are invited to a standardized test.",
-   "page": 11,
+   "quote": "Our full sample consists of 70,884 applications that the firm received",
+   "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[1].sample_population_type",
-   "quote": "If an interview is successfully completed, applicants are invited to a standardized test.",
-   "page": 11,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[1].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[1].sample_representativeness",
-   "quote": "If an interview is successfully completed, applicants are invited to a standardized test.",
-   "page": 11,
+   "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
+   "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[1].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -16174,25 +16458,25 @@
   },
   {
    "path": "tasks[4].arms[1].ai_model",
-   "quote": "applicants are instead interviewed by an AI voice agent.",
+   "quote": "In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[1].ai_role",
-   "quote": "applicants are instead interviewed by an AI voice agent.",
+   "quote": "In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[1].is_agentic",
-   "quote": "applicants are instead interviewed by an AI voice agent.",
+   "quote": "In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.",
    "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[1].ai_measure",
-   "quote": "applicants are instead interviewed by an AI voice agent.",
+   "quote": "In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.",
    "page": 13,
    "check": "elsewhere"
   },
@@ -16204,31 +16488,31 @@
   },
   {
    "path": "tasks[4].arms[2].sample_population",
-   "quote": "applicants who chose the human interviewer",
-   "page": 37,
-   "check": "other_page"
+   "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
+   "page": 13,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[2].sample_population_type",
-   "quote": "applicants who chose the human interviewer",
-   "page": 37,
-   "check": "other_page"
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[2].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[2].sample_representativeness",
-   "quote": "applicants who chose the human interviewer",
-   "page": 37,
-   "check": "other_page"
+   "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
+   "page": 14,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[2].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -16246,27 +16530,27 @@
   },
   {
    "path": "tasks[4].arms[2].ai_model",
-   "quote": "applicants who chose the human interviewer",
+   "quote": "Applicants who chose the human interviewer obtained higher test scores of 3.37 and 49.77",
    "page": 37,
-   "check": "other_page"
+   "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[2].ai_role",
-   "quote": "applicants who chose the human interviewer",
+   "quote": "Applicants who chose the human interviewer obtained higher test scores of 3.37 and 49.77",
    "page": 37,
-   "check": "other_page"
+   "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[2].is_agentic",
-   "quote": "applicants who chose the human interviewer",
+   "quote": "Applicants who chose the human interviewer obtained higher test scores of 3.37 and 49.77",
    "page": 37,
-   "check": "other_page"
+   "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[2].ai_measure",
-   "quote": "applicants who chose the human interviewer",
+   "quote": "Applicants who chose the human interviewer obtained higher test scores of 3.37 and 49.77",
    "page": 37,
-   "check": "other_page"
+   "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[3].control_type",
@@ -16276,31 +16560,31 @@
   },
   {
    "path": "tasks[4].arms[3].sample_population",
-   "quote": "applicants who selected the AI voice agent",
-   "page": 37,
+   "quote": "in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
+   "page": 13,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[3].sample_population_type",
-   "quote": "applicants who selected the AI voice agent",
-   "page": 37,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[3].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[3].sample_representativeness",
-   "quote": "applicants who selected the AI voice agent",
-   "page": 37,
+   "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
+   "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[3].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -16318,25 +16602,25 @@
   },
   {
    "path": "tasks[4].arms[3].ai_model",
-   "quote": "applicants who selected the AI voice agent",
+   "quote": "Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test",
    "page": 37,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[3].ai_role",
-   "quote": "applicants who selected the AI voice agent",
+   "quote": "Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test",
    "page": 37,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[3].is_agentic",
-   "quote": "applicants who selected the AI voice agent",
+   "quote": "Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test",
    "page": 37,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[3].ai_measure",
-   "quote": "applicants who selected the AI voice agent",
+   "quote": "Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test",
    "page": 37,
    "check": "elsewhere"
   },
@@ -16348,31 +16632,31 @@
   },
   {
    "path": "tasks[4].arms[4].sample_population",
-   "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
+   "quote": "we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer",
    "page": 38,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[4].sample_population_type",
-   "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
-   "page": 38,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[4].sample_expertise",
-   "quote": "Minimal Requirements:\n• SHS Grad / HS Grad",
-   "page": 68,
+   "quote": "Most applicants were between 20 and 30 years old and had some prior experience in customer service jobs.",
+   "page": 15,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[4].sample_representativeness",
-   "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
-   "page": 38,
+   "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
+   "page": 14,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[4].countries",
-   "quote": "Our setting is the Philippines",
+   "quote": "Our setting is the Philippines, where the firm recruits customer service representatives",
    "page": 9,
    "check": "elsewhere"
   },
@@ -16390,25 +16674,25 @@
   },
   {
    "path": "tasks[4].arms[4].ai_model",
-   "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
+   "quote": "we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer",
    "page": 38,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[4].ai_role",
-   "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
+   "quote": "we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer",
    "page": 38,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[4].is_agentic",
-   "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
+   "quote": "we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer",
    "page": 38,
    "check": "elsewhere"
   },
   {
    "path": "tasks[4].arms[4].ai_measure",
-   "quote": "applicants who got assigned the AI voice agent in AI Interviewer",
+   "quote": "we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer",
    "page": 38,
    "check": "elsewhere"
   },
@@ -18206,72 +18490,6 @@
   }
  ],
  "issues": [
-  {
-   "path": "tasks[0].arms[1].is_agentic",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 6): \"AI agents autonomously execute a multi-step task\""
-  },
-  {
-   "path": "tasks[0].arms[3].is_agentic",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 6): \"AI agents autonomously execute a multi-step task\""
-  },
-  {
-   "path": "tasks[2].arms[1].is_agentic",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 6): \"AI agents autonomously execute a multi-step task\""
-  },
-  {
-   "path": "tasks[3].arms[0].ai_model",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 2): \"applicants respond to survey questions about their interview experience\""
-  },
-  {
-   "path": "tasks[3].arms[0].ai_role",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 2): \"applicants respond to survey questions about their interview experience\""
-  },
-  {
-   "path": "tasks[3].arms[0].is_agentic",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 2): \"applicants respond to survey questions about their interview experience\""
-  },
-  {
-   "path": "tasks[3].arms[0].ai_measure",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 2): \"applicants respond to survey questions about their interview experience\""
-  },
-  {
-   "path": "tasks[3].arms[1].ai_model",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 2): \"applicants respond to survey questions about their interview experience\""
-  },
-  {
-   "path": "tasks[3].arms[1].ai_role",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 2): \"applicants respond to survey questions about their interview experience\""
-  },
-  {
-   "path": "tasks[3].arms[1].is_agentic",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 2): \"applicants respond to survey questions about their interview experience\""
-  },
-  {
-   "path": "tasks[3].arms[1].ai_measure",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 2): \"applicants respond to survey questions about their interview experience\""
-  },
   {
    "path": "tasks[0].results[0].stats:n",
    "code": "number_on_page_not_in_quote",
@@ -20154,25 +20372,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on out_q_sim"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on out_comp"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on out_topic_cov"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on out_follow_up"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on out_disc_mark"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs T2 on out_q_applicant"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_syntax"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_retention"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_topic_ord"
   },
   {
    "severity": "info",
@@ -20184,13 +20414,19 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_q_sim"
+   "message": "task T1: no estimand for T1 vs T2 on out_topic_ord"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_topic_cov"
+   "message": "task T1: no estimand for T1 vs T2 on out_q_dist"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on out_syntax"
   },
   {
    "severity": "info",
@@ -20208,19 +20444,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_comp"
+   "message": "task T1: no estimand for T1 vs T2 on out_retention"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_vocab"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_start"
+   "message": "task T1: no estimand for T1 vs T2 on out_style"
   },
   {
    "severity": "info",
@@ -20232,13 +20462,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_follow_up"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_style"
+   "message": "task T1: no estimand for T1 vs T2 on out_vocab"
   },
   {
    "severity": "info",
@@ -20256,43 +20480,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_disc_mark"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_q_dist"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_q_applicant"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_syntax"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_retention"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_topic_ord"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_exchanges"
+   "message": "task T1: no estimand for T1 vs T2 on out_start"
   },
   {
    "severity": "info",
@@ -20304,7 +20492,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on out_comp"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T3 vs C on out_topic_cov"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on out_follow_up"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on out_disc_mark"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on out_q_applicant"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on out_exchanges"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on out_topic_ord"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on out_q_dist"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on out_syntax"
   },
   {
    "severity": "info",
@@ -20322,19 +20558,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_comp"
+   "message": "task T1: no estimand for T3 vs C on out_retention"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_vocab"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_start"
+   "message": "task T1: no estimand for T3 vs C on out_style"
   },
   {
    "severity": "info",
@@ -20346,13 +20576,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_follow_up"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_style"
+   "message": "task T1: no estimand for T3 vs C on out_vocab"
   },
   {
    "severity": "info",
@@ -20370,43 +20594,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_disc_mark"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_q_dist"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_q_applicant"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_syntax"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_retention"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_topic_ord"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_exchanges"
+   "message": "task T1: no estimand for T3 vs C on out_start"
   },
   {
    "severity": "info",
@@ -20418,37 +20606,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_topic_cov"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_info"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T3 vs T2 on out_comp"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_vocab"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_start"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_filler"
+   "message": "task T1: no estimand for T3 vs T2 on out_topic_cov"
   },
   {
    "severity": "info",
@@ -20460,7 +20624,67 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T2 on out_disc_mark"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T2 on out_q_applicant"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T2 on out_exchanges"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T2 on out_topic_ord"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T2 on out_q_dist"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T2 on out_syntax"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T2 on out_info"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T2 on out_retention"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T3 vs T2 on out_style"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T2 on out_filler"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs T2 on out_vocab"
   },
   {
    "severity": "info",
@@ -20478,13 +20702,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_disc_mark"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_q_dist"
+   "message": "task T1: no estimand for T3 vs T2 on out_start"
   },
   {
    "severity": "info",
@@ -20545,84 +20763,6 @@
    "path": "estimates[est_exp_interaction_tab2]",
    "code": "effect_reported_mismatch",
    "message": "effect_value 7e-05 is not in effect_reported “0.00007**”"
-  },
-  {
-   "severity": "warn",
-   "path": "study.incentivized",
-   "code": "runs_disagree",
-   "message": "the runs give 'yes' and 'not_stated'"
-  },
-  {
-   "severity": "warn",
-   "path": "study.focus_topic",
-   "code": "runs_disagree",
-   "message": "the runs give ('productivity', 'substitute_complement') and ('productivity',)"
-  },
-  {
-   "severity": "warn",
-   "path": "study.focus_dimension",
-   "code": "runs_disagree",
-   "message": "the runs give ('demand', 'supply') and ('supply',)"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].task_label",
-   "code": "runs_disagree",
-   "message": "the runs give 'other' and 'persuasion_negotiation'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[0].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'novice' and 'intermediate'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[1].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'novice' and 'intermediate'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[1].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give 'AI voice agent' and None"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[1].ai_role",
-   "code": "runs_disagree",
-   "message": "the runs give 'ai_only' and 'other'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[2].control_type",
-   "code": "runs_disagree",
-   "message": "the runs give 'no_ai_concurrent' and None"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[2].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'novice' and 'intermediate'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[3].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'novice' and 'intermediate'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[3].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give 'AI voice agent' and None"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[3].ai_role",
-   "code": "runs_disagree",
-   "message": "the runs give 'ai_only' and 'other'"
   },
   {
    "severity": "warn",
@@ -21016,42 +21156,6 @@
   },
   {
    "severity": "warn",
-   "path": "tasks[1].task_label",
-   "code": "runs_disagree",
-   "message": "the runs give 'customer_interaction' and 'persuasion_negotiation'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[1].arms[0].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'novice' and 'intermediate'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[1].arms[1].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'novice' and 'intermediate'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[1].arms[1].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give 'AI voice agent' and None"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[1].arms[1].ai_role",
-   "code": "runs_disagree",
-   "message": "the runs give 'none' and 'other'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[1].arms[1].is_agentic",
-   "code": "runs_disagree",
-   "message": "the runs give None and True"
-  },
-  {
-   "severity": "warn",
    "path": "tasks[1].results[2]",
    "code": "not_in_all_runs",
    "message": "estimate est_perf_aht_tab1 has no counterpart in run r2"
@@ -21073,12 +21177,6 @@
    "path": "tasks[1].results[10]",
    "code": "not_in_all_runs",
    "message": "estimate est_sep_text has no counterpart in run r2"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[2].arms[1].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give 'AI voice agent' and None"
   },
   {
    "severity": "warn",
@@ -21172,36 +21270,6 @@
   },
   {
    "severity": "warn",
-   "path": "tasks[3].arms[0].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'novice' and 'intermediate'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[3].arms[1].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'novice' and 'intermediate'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[3].arms[1].ai_model",
-   "code": "runs_disagree",
-   "message": "the runs give 'AI voice agent' and None"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[3].arms[1].ai_role",
-   "code": "runs_disagree",
-   "message": "the runs give 'none' and 'other'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[3].arms[1].is_agentic",
-   "code": "runs_disagree",
-   "message": "the runs give None and True"
-  },
-  {
-   "severity": "warn",
    "path": "tasks[3].results[5]",
    "code": "runs_disagree",
    "message": "estimate est_surv_int_text: run r2 gives p_value=0.65"
@@ -21265,6 +21333,222 @@
    "path": "tasks",
    "code": "task_count_differs",
    "message": "5 tasks in the primary run, 4 in run r2"
+  },
+  {
+   "severity": "info",
+   "path": "study.data_source",
+   "code": "runs_settled",
+   "message": "('experimental_data', 'private_admin_data') by 2 of 3 readings; also ('experimental_data', 'firm_survey', 'private_admin_data', 'worker_household_survey') (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "study.incentivized",
+   "code": "runs_unsettled",
+   "message": "3 readings, no majority: no (1), yes (1), not_stated (1)"
+  },
+  {
+   "severity": "info",
+   "path": "study.focus_topic",
+   "code": "runs_settled",
+   "message": "'productivity' by 2 of 3 readings; also substitute_complement (1)"
+  },
+  {
+   "severity": "info",
+   "path": "study.focus_topic_secondary",
+   "code": "runs_settled",
+   "message": "('substitute_complement',) by 2 of 3 readings; also ('entry_level', 'productivity') (1)"
+  },
+  {
+   "severity": "info",
+   "path": "study.focus_dimension",
+   "code": "runs_settled",
+   "message": "('supply',) by 2 of 3 readings; also ('demand', 'supply') (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].soc_major_group",
+   "code": "runs_settled",
+   "message": "'not_applicable' by 2 of 3 readings; also 43 (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI voice agent | None"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[2].control_type",
+   "code": "runs_settled",
+   "message": "'no_ai_concurrent' by 2 of 3 readings; also None (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[3].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI voice agent | None"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].soc_major_group",
+   "code": "runs_settled",
+   "message": "'43' by 2 of 3 readings; also 13 (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[0].control_type",
+   "code": "runs_settled",
+   "message": "'no_ai_concurrent' by 2 of 3 readings; also no_ai_prior (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[0].sample_expertise",
+   "code": "runs_settled",
+   "message": "'expert' by 2 of 3 readings; also novice (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[1].sample_expertise",
+   "code": "runs_settled",
+   "message": "'expert' by 2 of 3 readings; also novice (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI voice agent | None"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[1].arms[1].ai_role",
+   "code": "runs_unsettled",
+   "message": "3 readings, no majority: other (1), ai_only (1), none (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[1].arms[1].is_agentic",
+   "code": "runs_unsettled",
+   "message": "3 readings, no majority: False (1), True (1), None (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[1].ai_measure",
+   "code": "runs_settled",
+   "message": "'experimental_access' by 2 of 3 readings; also None (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI voice agent | None"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].task_structure",
+   "code": "runs_settled",
+   "message": "'closed' by 2 of 3 readings; also open_ended (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI voice agent | None"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[3].arms[1].ai_role",
+   "code": "runs_unsettled",
+   "message": "3 readings, no majority: other (1), ai_only (1), none (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[3].arms[1].is_agentic",
+   "code": "runs_unsettled",
+   "message": "3 readings, no majority: False (1), True (1), None (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].arms[1].ai_measure",
+   "code": "runs_settled",
+   "message": "'experimental_access' by 2 of 3 readings; also None (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[4].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI voice agent | None"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[4].arms[1].ai_role",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: other (1), none (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[4].arms[1].is_agentic",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: False (1), None (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[4].arms[1].ai_measure",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: experimental_access (1), None (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[4].arms[3].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI voice agent | None"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[4].arms[3].ai_role",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: other (1), none (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[4].arms[3].is_agentic",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: False (1), None (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[4].arms[3].ai_measure",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: experimental_access (1), None (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[4].arms[4].control_type",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: no_ai_concurrent (1), other_ai (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[4].arms[4].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: AI voice agent | None"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[4].arms[4].ai_role",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: other (1), none (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[4].arms[4].is_agentic",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: False (1), None (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[4].arms[4].ai_measure",
+   "code": "runs_unsettled",
+   "message": "2 readings, no majority: experimental_access (1), None (1)"
   }
  ],
  "stability": {
@@ -21288,17 +21572,27 @@
   "share_unstable_estimates": 0.7815126050420168,
   "design_agreement": {
    "study": [
-    10,
-    13
+    9,
+    14
    ],
    "tasks": [
-    14,
+    11,
     16
    ],
    "arms": [
-    60,
+    67,
     80
    ]
+  },
+  "design_majority": {
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "agree": 116,
+   "settled": 15,
+   "unsettled": 15,
+   "wording": 8
   }
  }
 }

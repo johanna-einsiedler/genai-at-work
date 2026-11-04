@@ -1,6 +1,6 @@
 # Split extraction, a trial — Ambient AI Scribes in Clinical Practice: A Randomized Trial (9c6cbe69fcb0)
 
-Four passes run 2026-11-04 01:09 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 36,360 input and 6,268 output tokens, about $0.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:46 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 36,672 input and 5,780 output tokens, about $0.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -441,17 +441,18 @@ Numbers found on the page: 10/10.
 | identification_strategy | "random_assignment" (p. 2 ✓) |
 | experimental_design | "across_person" (p. 2 ✓) |
 | unit_of_analysis | "individual" (p. 2 ✓) |
-| data_source | ["experimental_data", "private_admin_data", "worker_household_survey"] (p. 3 ✓) |
+| data_source | ["experimental_data"] (p. 8 ✓) |
 | period_start_year | 2024 (p. 2 ✓) |
 | period_start_month | 11 |
 | period_end_year | 2025 (p. 2 ✓) |
 | period_end_month | 1 |
 | sample_size | 238 (p. 2 ✓) |
 | preregistered | "yes" (p. 2 ✓) |
-| incentivized | "not_stated" (p. 3 ✓) |
-| focus_topic | ["productivity", "other"] [proposed: burnout and well-being] (p. 2 ✓) |
+| incentivized | "not_stated" (p. 2 ✓) |
+| focus_topic | "productivity" (p. 2 ✓) |
+| focus_topic_secondary | [] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The trial collected data during November 2024 - January 2025 while baseline data was from the 6 months prior." |
+| study_notes | null |
 
 ### Task T1
 
@@ -461,9 +462,9 @@ Numbers found on the page: 10/10.
 | task_name | "Clinical documentation in EHR" |
 | task_label | "writing" (p. 3 ✓) |
 | soc_major_group | "29" (p. 2 ✓) |
-| task_structure | "open_ended" (p. 2 ✓) |
-| task_embodiment | "co_present" (p. 3 ✓) |
-| task_notes | "Writing clinical documentation during or after patient visits." |
+| task_structure | "open_ended" (p. 3 ✓) |
+| task_embodiment | "co_present" (p. 6 ✓) |
+| task_notes | null |
 
 **Arm C**
 
@@ -476,8 +477,8 @@ Numbers found on the page: 10/10.
 | sample_population | "Enrolled physicians" (p. 2 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 2 ✓) |
 | sample_expertise | "expert" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["USA"] (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["United States"] (p. 2 ✓) |
 | n_arm | 80 (p. 2 ✓) |
 | arm_description | "Contemporaneous control group" (p. 2 ✓) |
 | arm_notes | null |
@@ -497,8 +498,8 @@ Numbers found on the page: 10/10.
 | sample_population | "Enrolled physicians" (p. 2 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 2 ✓) |
 | sample_expertise | "expert" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["USA"] (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["United States"] (p. 2 ✓) |
 | n_arm | 79 (p. 2 ✓) |
 | arm_description | "Microsoft DAX Copilot version 2.0" (p. 2 ✓) |
 | arm_notes | null |
@@ -518,8 +519,8 @@ Numbers found on the page: 10/10.
 | sample_population | "Enrolled physicians" (p. 2 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 2 ✓) |
 | sample_expertise | "expert" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["USA"] (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["United States"] (p. 2 ✓) |
 | n_arm | 79 (p. 2 ✓) |
 | arm_description | "Nabla version 1.5" (p. 2 ✓) |
 | arm_notes | null |
@@ -530,7 +531,7 @@ Numbers found on the page: 10/10.
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 39 result row(s) (13 reference-arm rows, 39 marked main). Quotes found: 121/122.
+1 task(s), 3 arm(s), 39 result row(s) (13 reference-arm rows, 39 marked main). Quotes found: 123/123.
 
 ### Result rows
 
@@ -576,9 +577,8 @@ Numbers found on the page: 10/10.
 | T1 | T1 | C | Time in notes per note | full sample | first month | main | ✓ |  |  |  | −0.0% |  |  | text |
 | T1 | T2 | C | Time in notes per note | full sample | first month | main | ✓ |  |  |  | −5.0% |  |  | text |
 
-### Checks: 19 failing, 23 warnings
+### Checks: 18 failing, 23 warnings
 
-- **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 2): "Physicians were recruited via department-wide emails and nominations from department leaders. Physicians were required t"
 - **fail** `estimates[est_nabla_time_in_note_main]` source_cell_mismatch: effect -0.1 is not printed in the cited cell “−0.02” (Table 2, row “Time in notes per note†”, column “Difference”)
 - **fail** `estimates[est_nabla_time_unscheduled_main]` source_cell_mismatch: effect 0.06 is not printed in the cited cell “0.14” (Table 2, row “Time on unscheduled days”, column “Difference”)
 - **fail** `estimates[est_nabla_time_outside_main]` source_cell_mismatch: effect 0.08 is not printed in the cited cell “0.09” (Table 2, row “Time outside scheduled hours”, column “Difference”)

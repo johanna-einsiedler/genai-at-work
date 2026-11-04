@@ -115,7 +115,8 @@ def annotate(rid):
     tl = json.loads(f.read_text(encoding="utf-8"))["tasks"]
     rp = SPLIT / rid / "record.json"
     rec = json.loads(rp.read_text(encoding="utf-8"))
-    issues = [i for i in rec.get("issues", []) if i["code"] not in ("task_label_unsettled", "task_label_by_third_run")]
+    issues = [i for i in rec.get("issues", []) if i["code"] not in ("task_label_unsettled", "task_label_by_third_run")
+              and not (i["code"] in ("runs_settled", "runs_unsettled", "runs_disagree") and i["path"].endswith(".task_label"))]   # the card decides the label
     n = 0
     for ti, t in enumerate(rec["record"].get("tasks") or []):
         tid = val(t.get("task_id"))

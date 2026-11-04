@@ -1,6 +1,6 @@
 # Split extraction, a trial — Promotion or substitution? The effect of AI assistants on physician performance in online healthcare platforms (e256115cf988)
 
-Four passes run 2026-11-04 01:04 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 146,765 input and 79,298 output tokens, about $1.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:37 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 147,077 input and 77,748 output tokens, about $1.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -608,34 +608,35 @@ Event study graphs for subgroups based on disease risk.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 1 ✓) |
-| research_design | "natural_experiment" (p. 5 ✓) |
-| identification_strategy | "difference_in_differences" (p. 5 ✓) |
-| experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 3 ✓) |
+| scale | "micro" (p. 2 ✓) |
+| research_design | "natural_experiment" (p. 3 ✓) |
+| identification_strategy | "difference_in_differences" (p. 3 ✓) |
+| experimental_design | "within_person" (p. 9 ✓) |
+| unit_of_analysis | "individual" (p. 9 ✓) |
 | data_source | ["online_platform_data"] (p. 6 ✓) |
 | period_start_year | 2024 (p. 7 ✓) |
 | period_start_month | 8 |
 | period_end_year | 2025 (p. 7 ✓) |
 | period_end_month | 6 |
-| sample_size | 3668 (p. 8 ✓) |
-| preregistered | "not_stated" (p. 1 ✓) |
-| incentivized | "not_stated" (p. 1 ✓) |
-| focus_topic | ["productivity", "substitute_complement"] (p. 1 ✓) |
-| focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | "The study examines a staggered rollout of AI assistants on an online healthcare platform. The primary outcome is physician consultation volume." |
+| sample_size | 4810 (p. 11 ✓) |
+| preregistered | "not_stated" (p. 3 ✓) |
+| incentivized | "not_stated" (p. 3 ✓) |
+| focus_topic | "productivity" (p. 2 ✓) |
+| focus_topic_secondary | ["substitute_complement"] (p. 2 ✓) |
+| focus_dimension | ["supply"] (p. 2 ✓) |
+| study_notes | "The study includes two main analytical samples: the main sample of 3,668 high-risk disease physicians, and an expanded sample of 4,810 physicians covering both high-risk and low-risk diseases. The sample size reported corresponds to the expanded sample." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Providing online consultations" |
+| task_name | "Providing online consultations (main sample)" |
 | task_label | "advising_recommending" (p. 2 ✓) |
 | soc_major_group | "29" (p. 8 ✓) |
 | task_structure | "open_ended" (p. 2 ✓) |
-| task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "Physicians provide consultations, while the AI assistant handles preliminary patient inquiries based on the physician's historical data." |
+| task_embodiment | "remote" (p. 8 ✗) |
+| task_notes | "Consultation volume is used as the primary measure of physician performance, reflecting their ability to attract patients and deliver services." |
 
 **Arm C**
 
@@ -653,10 +654,10 @@ Event study graphs for subgroups based on disease risk.
 | n_arm | 2926 (p. 8 ✓) |
 | arm_description | "Providing online consultations without an AI assistant." (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 5 ✓) |
-| ai_role | "none" (p. 5 ✓) |
-| is_agentic | null (p. 5 ✓) |
-| ai_measure | null (p. 5 ✓) |
+| ai_model | null (p. 8 ✓) |
+| ai_role | "none" (p. 8 ✓) |
+| is_agentic | null (p. 8 ✓) |
+| ai_measure | null (p. 8 ✓) |
 
 **Arm T1**
 
@@ -673,11 +674,11 @@ Event study graphs for subgroups based on disease risk.
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | 742 (p. 8 ✓) |
 | arm_description | "Providing online consultations with a physician-specific AI assistant." (p. 8 ✓) |
-| arm_notes | null |
-| ai_model | "AI assistants, advanced conversational agents built on large language models (LLMs)" (p. 1 ✓) |
-| ai_role | "other" [proposed: autonomous_customer_service] (p. 7 ✗) |
+| arm_notes | "The AI is embedded in the physician's profile and interacts directly with prospective patients." |
+| ai_model | "physician-specific AI assistants" (p. 6 ✓) |
+| ai_role | "other" [proposed: Independent conversational agent for patients on behalf of the physician] (p. 7 ✗) |
 | is_agentic | true (p. 7 ✓) |
-| ai_measure | "adoption" (p. 5 ✓) |
+| ai_measure | "adoption" (p. 7 ✓) |
 
 ### Task T2
 
@@ -688,8 +689,8 @@ Event study graphs for subgroups based on disease risk.
 | task_label | "advising_recommending" (p. 2 ✓) |
 | soc_major_group | "29" (p. 11 ✓) |
 | task_structure | "open_ended" (p. 2 ✓) |
-| task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "Expanded sample to test robustness." |
+| task_embodiment | "remote" (p. 8 ✗) |
+| task_notes | "Replication of the primary analysis on an expanded sample of both high-risk and low-risk specialties to verify generalizability." |
 
 **Arm T2**
 
@@ -706,7 +707,7 @@ Event study graphs for subgroups based on disease risk.
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | 3034 (p. 11 ✓) |
 | arm_description | "Providing online consultations without an AI assistant in the expanded sample." (p. 11 ✓) |
-| arm_notes | null |
+| arm_notes | "Control arm size is 3034 (computed from 4810 total minus 1776 treated) but not explicitly printed." |
 | ai_model | null (p. 11 ✓) |
 | ai_role | "none" (p. 11 ✓) |
 | is_agentic | null (p. 11 ✓) |
@@ -727,15 +728,15 @@ Event study graphs for subgroups based on disease risk.
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | 1776 (p. 11 ✓) |
 | arm_description | "Providing online consultations with a physician-specific AI assistant in the expanded sample." (p. 11 ✓) |
-| arm_notes | null |
-| ai_model | "AI assistants, advanced conversational agents built on large language models (LLMs)" (p. 1 ✓) |
-| ai_role | "other" [proposed: autonomous_customer_service] (p. 7 ✗) |
+| arm_notes | "Treatment arm size is 1776 (computed from 685+1091) but not explicitly printed as a single sum." |
+| ai_model | "physician-specific AI assistants" (p. 6 ✓) |
+| ai_role | "other" [proposed: Independent conversational agent for patients on behalf of the physician] (p. 7 ✗) |
 | is_agentic | true (p. 7 ✓) |
-| ai_measure | "adoption" (p. 5 ✓) |
+| ai_measure | "adoption" (p. 11 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 4 arm(s), 32 result row(s) (10 reference-arm rows, 20 marked main). Quotes found: 129/131.
+2 task(s), 4 arm(s), 32 result row(s) (10 reference-arm rows, 20 marked main). Quotes found: 128/132.
 
 ### Result rows
 
@@ -774,13 +775,14 @@ Event study graphs for subgroups based on disease risk.
 | T2 | T3 | T2 | Monthly consultation volume | low-risk full sample | post-treatment | robustness |  |  |  |  | 0.061*** | 0.017 | *** | Table 3, col Model 5, row Treat 3 Post |
 | T2 | T3 | T2 | Monthly consultation volume | low-risk matched sample | post-treatment | robustness |  |  |  |  | 0.083* | 0.044 | * | Table 3, col Model 6, row Treat 3 Post |
 
-### Checks: 7 failing, 75 warnings
+### Checks: 8 failing, 75 warnings
 
-- **fail** `tasks[0].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 7): "AI assistants can automatically answer questions."
-- **fail** `tasks[1].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 7): "AI assistants can automatically answer questions."
+- **fail** `tasks[0].task_embodiment` quote_not_found: quote not found in the PDF text (p. 8): "Providing online consultations without an AI assistant."
+- **fail** `tasks[0].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 7): "The AI assistant first analyzes patient inquiries... searches the physician’s personal knowledge base... synthesize this"
+- **fail** `tasks[1].task_embodiment` quote_not_found: quote not found in the PDF text (p. 8): "Providing online consultations without an AI assistant in the expanded sample."
+- **fail** `tasks[1].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 7): "The AI assistant first analyzes patient inquiries... searches the physician’s personal knowledge base... synthesize this"
 - **fail** `tasks[1].arms[0].n_arm` number_not_in_quote: n_arm = 3034 does not appear in its quote
 - **fail** `tasks[1].arms[1].n_arm` number_not_in_quote: n_arm = 1776 does not appear in its quote
-- **fail** `tasks[1].arms` n_arm_exceeds_sample: sum of n_arm 4810 exceeds sample_size 3668
 - **fail** `estimates[est_E19_T6_M3]` source_cell_mismatch: effect 0.005 is not printed in the cited cell “” (Table 6, row “Treat 3 Post 3 Gender”, column “Model 3”)
 - **fail** `estimates[est_E22_T6_M6]` source_cell_mismatch: effect 0.076 is not printed in the cited cell “” (Table 6, row “Treat 3 Post 3 City”, column “Model 6”)
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
@@ -850,25 +852,23 @@ Event study graphs for subgroups based on disease risk.
 - tasks: 2 of 2 aligned (2 in r2); arms 4 of 4; outcomes 2 of 2
 - estimands: 22 in both runs, 0 only here, 7 only in r2
 - estimates: 11 stable, 11 with a differing field, 0 without a counterpart in r2, 1 extra in r2 (2 matched by their cell under another estimand)
-- design cells equal: study 10/13, tasks 8/8, arms 28/32
+- design cells equal: study 10/14, tasks 8/8, arms 30/32
+- design cells over 0 runs and the primary: 48 agree, 3 settled by a majority (uncertainty marker), 1 unsettled (for a coder)
 
 Disagreements:
 
-- `study.sample_size`: the runs give 3668 and 8478
-- `study.focus_topic`: the runs give ('productivity', 'substitute_complement') and ('productivity',)
-- `study.focus_dimension`: the runs give ('supply',) and ('demand', 'supply')
-- `tasks[0].arms[1].ai_model`: the runs give 'AI assistants, advanced conversational agents built on large language models (LLMs)' and 'physician-specific AI assistants built on an LLM-based architecture'
-- `tasks[0].arms[1].is_agentic`: the runs give True and False
 - `tasks[0].results[2]`: estimate est_E2_T2_M2: run r2 gives role=main
 - `tasks[0].results[3]`: estimate est_E9_T4_M1: run r2 gives role=main
 - `tasks[0].results[4]`: estimate est_E10_T4_M2: run r2 gives n_obs=14366, effect_value=0.054, se=0.029, role=main
 - `tasks[0].results[5]`: estimate est_E11_T4_M3: run r2 gives n_obs=40348, effect_value=0.183, se=0.015, role=main
 - `tasks[0].results[7]`: estimate est_E12_T4_M4: run r2 gives n_obs=8668, effect_value=0.121, se=0.062
-- `tasks[1].arms[1].ai_model`: the runs give 'AI assistants, advanced conversational agents built on large language models (LLMs)' and 'physician-specific AI assistants built on an LLM-based architecture'
-- `tasks[1].arms[1].is_agentic`: the runs give True and False
 - `tasks[1].results[0]`: estimate est_E3_T3_M1: run r2 gives role=main
 - `tasks[1].results[1]`: estimate est_E4_T3_M2: run r2 gives role=main
 - `tasks[1].results[2]`: estimate est_E5_T3_M3: run r2 gives role=main
 - `tasks[1].results[3]`: estimate est_E6_T3_M4: run r2 gives role=main
 - `tasks[1].results[4]`: estimate est_E7_T3_M5: run r2 gives role=main
 - `tasks[1].results[5]`: estimate est_E8_T3_M6: run r2 gives role=main
+- `study.experimental_design`: 'within_person' by 2 of 3 readings; also across_person (1)
+- `study.sample_size`: 3 readings, no majority: 4810 (1), 3668 (1), 8478 (1)
+- `study.focus_topic`: 'substitute_complement' by 2 of 3 readings; also productivity (1)
+- `study.focus_topic_secondary`: ('productivity',) by 2 of 3 readings; also ('substitute_complement',) (1)

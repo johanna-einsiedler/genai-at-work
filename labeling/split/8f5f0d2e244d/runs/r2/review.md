@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI in Performance Management: AI as a Tool for Instant Assessments and Feedback in the Flow of Employee Transactions (8f5f0d2e244d)
 
-Four passes run 2026-11-04 01:09 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 37,630 input and 7,149 output tokens, about $0.16. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:45 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 37,942 input and 4,909 output tokens, about $0.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -364,18 +364,19 @@ Operational diagram without effect sizes or descriptive numbers.
 | research_design | "field_rct" (p. 5 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 5 ✓) |
-| data_source | ["experimental_data", "private_admin_data"] (p. 4 ✓) |
+| unit_of_analysis | "individual" (p. 4 ✓) |
+| data_source | ["experimental_data"] (p. 7 ✓) |
 | period_start_year | null (p. 6 ✓) |
 | period_start_month | null |
 | period_end_year | null (p. 6 ✓) |
 | period_end_month | null |
 | sample_size | 247 (p. 5 ✓) |
-| preregistered | "not_stated" (p. 4 ✓) |
+| preregistered | "not_stated" (p. 5 ✓) |
 | incentivized | "no" (p. 10 ✓) |
-| focus_topic | ["productivity"] (p. 4 ✓) |
+| focus_topic | "productivity" (p. 4 ✓) |
+| focus_topic_secondary | [] (p. 4 ✓) |
 | focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "Field RCT among 247 insurance sales managers across three multinational companies testing the impact of an AI chatbot on their KPI performance." |
+| study_notes | "The study examines a field experiment integrating an AI chatbot in insurance sales managers' workflow across three multinational European firms." |
 
 ### Task T1
 
@@ -383,11 +384,11 @@ Operational diagram without effect sizes or descriptive numbers.
 |---|---|
 | task_id | "T1" |
 | task_name | "Insurance manager daily workflow" |
-| task_label | "customer_interaction" (p. 7 ✓) |
-| soc_major_group | "41" (p. 4 ✓) |
-| task_structure | "open_ended" (p. 4 ✓) |
-| task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | "Managers conduct daily sales, consultations, and document management tasks as part of their standard job role." |
+| task_label | "persuasion_negotiation" (p. 7 ✓) |
+| soc_major_group | "41" (p. 5 ✓) |
+| task_structure | "open_ended" (p. 7 ✓) |
+| task_embodiment | "co_present" (p. 7 ✓) |
+| task_notes | "The primary activity comprises both customer interaction and persuasion to conclude insurance contracts." |
 
 **Arm C**
 
@@ -397,14 +398,14 @@ Operational diagram without effect sizes or descriptive numbers.
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "insurance service managers" (p. 5 ✓) |
+| sample_population | "insurance service managers from three multinational networked insurance companies operating in Europe" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Europe"] (p. 5 ✓) |
+| countries | ["Europe, unspecified"] (p. 5 ✓) |
 | n_arm | 123 (p. 5 ✓) |
 | arm_description | "Continued their daily workflow as usual without access to the AI chatbot." (p. 5 ✓) |
-| arm_notes | "Standard working conditions without AI chatbot intervention." |
+| arm_notes | null |
 | ai_model | null (p. 5 ✓) |
 | ai_role | "none" (p. 5 ✓) |
 | is_agentic | null (p. 5 ✓) |
@@ -418,22 +419,22 @@ Operational diagram without effect sizes or descriptive numbers.
 | arm_label | "Experimental group" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "insurance service managers" (p. 5 ✓) |
+| sample_population | "insurance service managers from three multinational networked insurance companies operating in Europe" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Europe"] (p. 5 ✓) |
+| countries | ["Europe, unspecified"] (p. 5 ✓) |
 | n_arm | 124 (p. 5 ✓) |
 | arm_description | "Used the AI-powered chatbot program 'Insured Bot' integrated into their workflow for a three-month period." (p. 5 ✓) |
-| arm_notes | "Managers accessed a chatbot named Insured Bot, integrated with AI and internal company databases." |
+| arm_notes | null |
 | ai_model | "Insured Bot" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 45 result row(s) (21 reference-arm rows, 42 marked main). Quotes found: 114/114.
+1 task(s), 2 arm(s), 45 result row(s) (21 reference-arm rows, 42 marked main). Quotes found: 115/115.
 
 ### Result rows
 

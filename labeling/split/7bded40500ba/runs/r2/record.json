@@ -6,15 +6,15 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "6c52644521",
- "extracted_at": "2026-11-04 01:15",
+ "schema_hash": "b5d92dfcbc",
+ "extracted_at": "2026-11-04 05:48",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
  "n_results": 51,
- "quotes_total": 128,
- "quotes_failed": 1,
- "issues_fail": 1,
+ "quotes_total": 129,
+ "quotes_failed": 0,
+ "issues_fail": 0,
  "issues_warn": 64,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 12,
@@ -22,42 +22,42 @@
   "ratio": 0.5
  },
  "usage": {
-  "input_tokens": 30790,
-  "output_tokens": 3319,
-  "thinking_tokens": 2254
+  "input_tokens": 31102,
+  "output_tokens": 3041,
+  "thinking_tokens": 5207
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "The primary objective of this study is to conduct a longitudinal, quasi-experimental study using patient-encounter-level measures to ascertain the impact of an AI scribe on outcomes related to documentation time (note writing time, time outside of scheduled hours, pajama time), note writing patterns (note length, note closure) and physician financial productivity (wRVUs)",
+    "quote": "The primary objective of this study is to conduct a longitudinal, quasi-experimental study using patient-encounter-level measures to ascertain the impact of an AI scribe on outcomes related to documentation time",
     "page": 3,
     "_check": "page"
    },
    "research_design": {
     "value": "natural_experiment",
-    "quote": "A longitudinal quasi-experimental study was carried out across outpatient clinics at a large midwestern healthcare system. Primary care clinicians (attending physicians and/or advanced practice providers (APPs)) were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR (Verona, WI) at different time points",
+    "quote": "A longitudinal quasi-experimental study was carried out across outpatient clinics at a large midwestern healthcare system.",
     "page": 4,
-    "proposed": null,
+    "proposed": "quasi-experimental",
     "_check": "page"
    },
    "identification_strategy": {
     "value": "interrupted_time_series",
-    "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period",
+    "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes",
     "page": 4,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "within_person",
-    "quote": "In this design all clinicians were considered treated as of the day they were first provisioned access (“day zero”), under an intent-to-treat (ITT) framework",
+    "quote": "centered on first date of a clinician’s AI scribe access.",
     "page": 4,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "other",
-    "quote": "patient-encounter-level measures to ascertain the impact of an AI scribe on outcomes",
-    "page": 3,
+    "quote": "investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes",
+    "page": 4,
     "proposed": "encounter",
     "_check": "page"
    },
@@ -65,21 +65,21 @@
     "value": [
      "private_admin_data"
     ],
-    "quote": "Data were retrieved from Epic EHR’s User Action Log Lite tables in the Clarity database. These tables record pre-specified clinician activities (e.g., note writing, review, orders), time spent on these activities, and along with the associated patient encounters details.",
+    "quote": "Data were retrieved from Epic EHR’s User Action Log Lite tables in the Clarity database.",
     "page": 4,
     "proposed": null,
     "_check": "page"
    },
    "period_start_year": {
     "value": 2024,
-    "quote": "January 5, 2024",
+    "quote": "occurring between January 5, 2024, and October 31, 2025, were included.",
     "page": 4,
     "_check": "page"
    },
    "period_start_month": 1,
    "period_end_year": {
     "value": 2025,
-    "quote": "October 31, 2025",
+    "quote": "occurring between January 5, 2024, and October 31, 2025, were included.",
     "page": 4,
     "_check": "page"
    },
@@ -92,7 +92,7 @@
    },
    "preregistered": {
     "value": "not_stated",
-    "quote": "The study protocol was approved by the Institutional Review Board of the Washington University School of Medicine (IRB#202511025).",
+    "quote": "The study protocol was approved by the Institutional Review Board",
     "page": 4,
     "_check": "page"
    },
@@ -103,9 +103,14 @@
     "_check": "page"
    },
    "focus_topic": {
-    "value": [
-     "productivity"
-    ],
+    "value": "productivity",
+    "quote": "ascertain the impact of an AI scribe on outcomes related to documentation time (note writing time, time outside of scheduled hours, pajama time), note writing patterns (note length, note closure) and physician financial productivity (wRVUs)",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
     "quote": "ascertain the impact of an AI scribe on outcomes related to documentation time (note writing time, time outside of scheduled hours, pajama time), note writing patterns (note length, note closure) and physician financial productivity (wRVUs)",
     "page": 3,
     "proposed": null,
@@ -119,11 +124,11 @@
     "page": 3,
     "_check": "page"
    },
-   "study_notes": "The estimates are reported at the patient-encounter level using an interrupted time series design across 220 clinicians. The total number of patient encounters analyzed was 314,845.",
+   "study_notes": "Quasi-experimental study using interrupted time series on the introduction of an AI scribe.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "The study clearly outlines its use of an interrupted time series design on encounter-level EHR log data over a specific period."
+     "notes": "Study design and dates are clearly stated."
     }
    }
   },
@@ -132,7 +137,7 @@
     "task_id": "T1",
     "task_name": "Primary care encounters",
     "task_label": {
-     "value": "summarizing_synthesis",
+     "value": "writing",
      "quote": "generating the draft of a clinical note from the patient-clinician conversation.",
      "page": 3,
      "proposed": null,
@@ -146,49 +151,49 @@
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "generating the draft of a clinical note from the patient-clinician conversation.7 These tools have transformed clinical note generation and organization into a language-optimized, model-driven report, with the clinician playing the role of an editor.",
+     "quote": "transformed clinical note generation and organization into a language-optimized, model-driven report, with the clinician playing the role of an editor.",
      "page": 3,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "co_present",
-     "quote": "Patient encounters were excluded if they contained indicators for non-primary care clinicians, non-PCP encounters, telemedicine encounters",
+     "quote": "patient encounters were excluded if they contained indicators for non-primary care clinicians, non-PCP encounters, telemedicine encounters, and weekend encounters",
      "page": 4,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Extensive medical knowledge is required to conduct a primary care patient encounter and accurately document the relevant clinical information, diagnoses, and treatment plans.",
-     "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))",
+     "value": "Medical knowledge required to conduct primary care encounters and write clinical documentation.",
+     "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs)) were provisioned access to an ambient AI scribe",
      "page": 4,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "The clinician must accurately capture the nuances of the patient conversation into a properly formatted and billed clinical note in the EHR.",
-     "quote": "Patient encounters conducted by primary care clinicians, including clinical documentation, note closure, and billing activities.",
-     "page": 4,
-     "_check": "not_found"
-    },
-    "interdependence": {
-     "value": "The documentation process is highly interdependent with the real-time conversation and physical examination occurring during the encounter.",
+     "value": "Documenting the clinical encounter according to medical standards and billing requirements.",
      "quote": "generating the draft of a clinical note from the patient-clinician conversation.",
      "page": 3,
      "_check": "page"
     },
+    "interdependence": {
+     "value": "Clinical notes depend on the content of the patient encounter and medical decision making.",
+     "quote": "a clinician does not require mnemonics or personal notes to recall the details when completing the note.",
+     "page": 7,
+     "_check": "page"
+    },
     "resources_context": {
-     "value": "The task is performed within the Epic Electronic Health Record (EHR) system, drawing upon patient medical history, billing codes, and clinical guidelines.",
-     "quote": "integrated within the Epic EHR",
+     "value": "Electronic health record system (Epic EHR) and patient information.",
+     "quote": "integrated within the Epic EHR (Verona, WI)",
      "page": 4,
      "_check": "page"
     },
-    "task_notes": "The task consists of the patient encounter and subsequent documentation and billing, with the AI tool specifically aiding in the drafting of the clinical note.",
+    "task_notes": "Patient encounters in primary care, focusing on note writing and closure.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "The primary task of conducting the clinical encounter and documenting it is well described."
+      "notes": "The primary clinical documentation task is clearly described."
      },
      "complexity": {
       "level": "high",
-      "notes": "Healthcare documentation demands are clear and explicitly stated."
+      "notes": "Clear descriptions available for all task complexity components."
      }
     },
     "outcomes": [
@@ -272,7 +277,7 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))",
+       "value": "Primary care clinicians",
        "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))",
        "page": 4,
        "_check": "page"
@@ -292,7 +297,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "outpatient clinics at a large midwestern healthcare system.",
+       "quote": "across outpatient clinics at a large midwestern healthcare system.",
        "page": 4,
        "_check": "page"
       },
@@ -300,7 +305,7 @@
        "value": [
         "United States"
        ],
-       "quote": "large midwestern healthcare system",
+       "quote": "midwestern healthcare system.",
        "page": 4,
        "_check": "page"
       },
@@ -316,7 +321,7 @@
        "page": 4,
        "_check": "page"
       },
-      "arm_notes": "Although the dataset contains 138,252 pre-period encounters, the number of individual clinicians in the study is 220.",
+      "arm_notes": null,
       "ai_model": {
        "value": null,
        "quote": "24 weeks pre-implementation",
@@ -345,7 +350,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The pre-period acts as the baseline with the same clinicians."
+        "notes": "Clearly described as a pre-intervention period."
        }
       }
      },
@@ -361,7 +366,7 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))",
+       "value": "Primary care clinicians",
        "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))",
        "page": 4,
        "_check": "page"
@@ -381,7 +386,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "outpatient clinics at a large midwestern healthcare system.",
+       "quote": "across outpatient clinics at a large midwestern healthcare system.",
        "page": 4,
        "_check": "page"
       },
@@ -389,7 +394,7 @@
        "value": [
         "United States"
        ],
-       "quote": "large midwestern healthcare system",
+       "quote": "midwestern healthcare system.",
        "page": 4,
        "_check": "page"
       },
@@ -405,19 +410,19 @@
        "page": 4,
        "_check": "page"
       },
-      "arm_notes": "Analyzed under an intent-to-treat framework based on the date they were provisioned access.",
+      "arm_notes": null,
       "ai_model": {
        "value": "Abridge",
-       "quote": "ambient AI scribe (Abridge Inc, New York)",
+       "quote": "ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR",
        "page": 4,
        "_check": "page"
       },
       "ai_role": {
        "value": "human_review",
-       "quote": "generating the draft of a clinical note from the patient-clinician conversation.7 These tools have transformed clinical note generation and organization into a language-optimized, model-driven report, with the clinician playing the role of an editor.",
+       "quote": "generating the draft of a clinical note from the patient-clinician conversation... with the clinician playing the role of an editor.",
        "page": 3,
        "proposed": null,
-       "_check": "page"
+       "_check": "fragments"
       },
       "is_agentic": {
        "value": false,
@@ -427,14 +432,14 @@
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR (Verona, WI) at different time points",
+       "quote": "provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR",
        "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment arm details are clearly reported."
+        "notes": "Treatment features and tool names are explicit."
        }
       }
      }
@@ -3919,49 +3924,49 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "The primary objective of this study is to conduct a longitudinal, quasi-experimental study using patient-encounter-level measures to ascertain the impact of an AI scribe on outcomes related to documentation time (note writing time, time outside of scheduled hours, pajama time), note writing patterns (note length, note closure) and physician financial productivity (wRVUs)",
+   "quote": "The primary objective of this study is to conduct a longitudinal, quasi-experimental study using patient-encounter-level measures to ascertain the impact of an AI scribe on outcomes related to documentation time",
    "page": 3,
    "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "A longitudinal quasi-experimental study was carried out across outpatient clinics at a large midwestern healthcare system. Primary care clinicians (attending physicians and/or advanced practice providers (APPs)) were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR (Verona, WI) at different time points",
+   "quote": "A longitudinal quasi-experimental study was carried out across outpatient clinics at a large midwestern healthcare system.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "study.identification_strategy",
-   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period",
+   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes",
    "page": 4,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "In this design all clinicians were considered treated as of the day they were first provisioned access (“day zero”), under an intent-to-treat (ITT) framework",
+   "quote": "centered on first date of a clinician’s AI scribe access.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "patient-encounter-level measures to ascertain the impact of an AI scribe on outcomes",
-   "page": 3,
+   "quote": "investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "study.data_source",
-   "quote": "Data were retrieved from Epic EHR’s User Action Log Lite tables in the Clarity database. These tables record pre-specified clinician activities (e.g., note writing, review, orders), time spent on these activities, and along with the associated patient encounters details.",
+   "quote": "Data were retrieved from Epic EHR’s User Action Log Lite tables in the Clarity database.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "study.period_start_year",
-   "quote": "January 5, 2024",
+   "quote": "occurring between January 5, 2024, and October 31, 2025, were included.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "study.period_end_year",
-   "quote": "October 31, 2025",
+   "quote": "occurring between January 5, 2024, and October 31, 2025, were included.",
    "page": 4,
    "check": "page"
   },
@@ -3973,7 +3978,7 @@
   },
   {
    "path": "study.preregistered",
-   "quote": "The study protocol was approved by the Institutional Review Board of the Washington University School of Medicine (IRB#202511025).",
+   "quote": "The study protocol was approved by the Institutional Review Board",
    "page": 4,
    "check": "page"
   },
@@ -3985,6 +3990,12 @@
   },
   {
    "path": "study.focus_topic",
+   "quote": "ascertain the impact of an AI scribe on outcomes related to documentation time (note writing time, time outside of scheduled hours, pajama time), note writing patterns (note length, note closure) and physician financial productivity (wRVUs)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic_secondary",
    "quote": "ascertain the impact of an AI scribe on outcomes related to documentation time (note writing time, time outside of scheduled hours, pajama time), note writing patterns (note length, note closure) and physician financial productivity (wRVUs)",
    "page": 3,
    "check": "page"
@@ -4009,37 +4020,37 @@
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "generating the draft of a clinical note from the patient-clinician conversation.7 These tools have transformed clinical note generation and organization into a language-optimized, model-driven report, with the clinician playing the role of an editor.",
+   "quote": "transformed clinical note generation and organization into a language-optimized, model-driven report, with the clinician playing the role of an editor.",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "Patient encounters were excluded if they contained indicators for non-primary care clinicians, non-PCP encounters, telemedicine encounters",
+   "quote": "patient encounters were excluded if they contained indicators for non-primary care clinicians, non-PCP encounters, telemedicine encounters, and weekend encounters",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs))",
+   "quote": "Primary care clinicians (attending physicians and/or advanced practice providers (APPs)) were provisioned access to an ambient AI scribe",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "Patient encounters conducted by primary care clinicians, including clinical documentation, note closure, and billing activities.",
-   "page": 4,
-   "check": "not_found"
-  },
-  {
-   "path": "tasks[0].interdependence",
    "quote": "generating the draft of a clinical note from the patient-clinician conversation.",
    "page": 3,
    "check": "page"
   },
   {
+   "path": "tasks[0].interdependence",
+   "quote": "a clinician does not require mnemonics or personal notes to recall the details when completing the note.",
+   "page": 7,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].resources_context",
-   "quote": "integrated within the Epic EHR",
+   "quote": "integrated within the Epic EHR (Verona, WI)",
    "page": 4,
    "check": "page"
   },
@@ -4069,13 +4080,13 @@
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "outpatient clinics at a large midwestern healthcare system.",
+   "quote": "across outpatient clinics at a large midwestern healthcare system.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "large midwestern healthcare system",
+   "quote": "midwestern healthcare system.",
    "page": 4,
    "check": "page"
   },
@@ -4141,13 +4152,13 @@
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "outpatient clinics at a large midwestern healthcare system.",
+   "quote": "across outpatient clinics at a large midwestern healthcare system.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "large midwestern healthcare system",
+   "quote": "midwestern healthcare system.",
    "page": 4,
    "check": "page"
   },
@@ -4165,15 +4176,15 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "ambient AI scribe (Abridge Inc, New York)",
+   "quote": "ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "generating the draft of a clinical note from the patient-clinician conversation.7 These tools have transformed clinical note generation and organization into a language-optimized, model-driven report, with the clinician playing the role of an editor.",
+   "quote": "generating the draft of a clinical note from the patient-clinician conversation... with the clinician playing the role of an editor.",
    "page": 3,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
@@ -4183,7 +4194,7 @@
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR (Verona, WI) at different time points",
+   "quote": "provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR",
    "page": 4,
    "check": "page"
   },
@@ -4689,12 +4700,6 @@
   }
  ],
  "issues": [
-  {
-   "path": "tasks[0].goal_path_specification",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 4): \"Patient encounters conducted by primary care clinicians, including clinical documentation, note closure, and billing act\""
-  },
   {
    "path": "tasks[0].results[0].stats:n",
    "code": "number_on_page_not_in_quote",

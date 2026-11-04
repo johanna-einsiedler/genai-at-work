@@ -1,0 +1,418 @@
+{
+ "tasks": [
+  {
+   "quote": "The experiment at Microsoft started in the first week of September 2022, involving a sample size of 1,749 developers, of which 50.3% were randomly selected to be given access to Github Copilot.",
+   "page": 6,
+   "task_id": "T1",
+   "name": "Microsoft experiment",
+   "description": "Software development tasks performed by developers at Microsoft, tracked via GitHub.",
+   "sample": "Software developers at Microsoft",
+   "check": "page"
+  },
+  {
+   "quote": "The Accenture experiment started in July 2022 and included 311 developers.",
+   "page": 3,
+   "task_id": "T2",
+   "name": "Accenture experiment",
+   "description": "Software development tasks performed by developers at Accenture, tracked via GitHub.",
+   "sample": "Software developers at Accenture",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Control group participants did not receive any communication as part of the study.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group (Microsoft)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to GitHub Copilot (initially)",
+   "sample": "Software developers at Microsoft",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants in the treated group were informed via email about the opportunity to sign up for GitHub Copilot.",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treated group (Microsoft)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Opportunity to sign up for GitHub Copilot",
+   "sample": "Software developers at Microsoft",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Moreover, in this experiment, there was perfect compliance for the control group, i.e., no developers in the control group were granted access to GitHub Copilot.",
+   "page": 8,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control group (Accenture)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to GitHub Copilot",
+   "sample": "Software developers at Accenture",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "not_found"
+  },
+  {
+   "quote": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session",
+   "page": 8,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Treated group (Accenture)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Eligible to sign up for GitHub Copilot and attended a training session",
+   "sample": "Software developers at Accenture",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We gathered data on several output performance metrics, including the total number of pull requests, the number of successful builds, and the number of lines of code changed",
+   "page": 6,
+   "outcome_id": "out_pr",
+   "measure": "Total number of pull requests",
+   "unit": "pull requests",
+   "direction": "up",
+   "how_measured": "tracked through version control software",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "We gathered data on several output performance metrics, including the total number of pull requests, the number of successful builds, and the number of lines of code changed",
+   "page": 6,
+   "outcome_id": "out_builds",
+   "measure": "Number of successful builds",
+   "unit": "builds",
+   "direction": "up",
+   "how_measured": "tracked through version control software",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "We gathered data on several output performance metrics, including the total number of pull requests, the number of successful builds, and the number of lines of code changed",
+   "page": 6,
+   "outcome_id": "out_loc",
+   "measure": "Number of lines of code changed",
+   "unit": "lines of code",
+   "direction": "up",
+   "how_measured": "tracked through version control software",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "Through the developers’ GitHub activity, we can observe all the variables that are part of this workflow, i.e., the number of tracked code changes of individual developers (commits)",
+   "page": 10,
+   "outcome_id": "out_commits",
+   "measure": "Number of tracked code changes (commits)",
+   "unit": "commits",
+   "direction": "neutral",
+   "how_measured": "tracked through version control software",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Figure 1, during the first two weeks of the experiment, only 8.6% of the treated group signed up for GitHub Copilot.",
+   "page": 6,
+   "outcome_id": "out_adoption",
+   "measure": "Cumulative adoption of Copilot",
+   "unit": "share of developers",
+   "direction": "up",
+   "how_measured": "observed via telemetry",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "In Table 3, we show results from three different specifications that each aim to analyze the impact of Copilot access on Microsoft developers.",
+   "page": 11,
+   "estimand_id": "est_ms_pr",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Total number of pull requests, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "In Table 3, we show results from three different specifications that each aim to analyze the impact of Copilot access on Microsoft developers.",
+   "page": 11,
+   "estimand_id": "est_ms_builds",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_builds",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Number of successful builds, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "In Table 3, we show results from three different specifications that each aim to analyze the impact of Copilot access on Microsoft developers.",
+   "page": 11,
+   "estimand_id": "est_ms_loc",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_loc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Number of lines of code changed, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents a balance table for the three outcome variables we analyze in the study for the pretreatment period.",
+   "page": 7,
+   "estimand_id": "est_ms_pr_pre",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_pr",
+   "subgroup": "full sample",
+   "horizon": "pre-experiment phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Total number of pull requests, for full sample, at pre-experiment phase",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents a balance table for the three outcome variables we analyze in the study for the pretreatment period.",
+   "page": 7,
+   "estimand_id": "est_ms_builds_pre",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_builds",
+   "subgroup": "full sample",
+   "horizon": "pre-experiment phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Number of successful builds, for full sample, at pre-experiment phase",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents a balance table for the three outcome variables we analyze in the study for the pretreatment period.",
+   "page": 7,
+   "estimand_id": "est_ms_loc_pre",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_loc",
+   "subgroup": "full sample",
+   "horizon": "pre-experiment phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Number of lines of code changed, for full sample, at pre-experiment phase",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Figure 1, during the first two weeks of the experiment, only 8.6% of the treated group signed up for GitHub Copilot. [...] The initial compliance in the control group was not perfect, with 1.2% of individuals in the control group adopting Copilot.",
+   "page": 6,
+   "estimand_id": "est_ms_adoption",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_adoption",
+   "subgroup": "full sample",
+   "horizon": "over the course of the experiment",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Cumulative adoption of Copilot, for full sample, at over the course of the experiment",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 4 summarizes our estimates of the effect of GitHub Copilot on the productivity of software developers at Accenture.",
+   "page": 12,
+   "estimand_id": "est_acc_pr",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Total number of pull requests, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 summarizes our estimates of the effect of GitHub Copilot on the productivity of software developers at Accenture.",
+   "page": 12,
+   "estimand_id": "est_acc_builds",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_builds",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of successful builds, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 summarizes our estimates of the effect of GitHub Copilot on the productivity of software developers at Accenture.",
+   "page": 12,
+   "estimand_id": "est_acc_commits",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_commits",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "tot",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of tracked code changes (commits), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "As for the Microsoft experiment, Table 2 presents a balance table for pretreatment outcomes for the three variables we analyze in the Accenture experiment.",
+   "page": 9,
+   "estimand_id": "est_acc_pr_pre",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_pr",
+   "subgroup": "full sample",
+   "horizon": "pre-experiment phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Total number of pull requests, for full sample, at pre-experiment phase",
+   "check": "page"
+  },
+  {
+   "quote": "As for the Microsoft experiment, Table 2 presents a balance table for pretreatment outcomes for the three variables we analyze in the Accenture experiment.",
+   "page": 9,
+   "estimand_id": "est_acc_builds_pre",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_builds",
+   "subgroup": "full sample",
+   "horizon": "pre-experiment phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of successful builds, for full sample, at pre-experiment phase",
+   "check": "page"
+  },
+  {
+   "quote": "By contrast to the Microsoft experiment, we reject the null of no pretreatment difference in the number of commits",
+   "page": 9,
+   "estimand_id": "est_acc_commits_pre",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_commits",
+   "subgroup": "full sample",
+   "horizon": "pre-experiment phase",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of tracked code changes (commits), for full sample, at pre-experiment phase",
+   "check": "page"
+  },
+  {
+   "quote": "As reported in Figure 2, treated developers adopted Copilot rapidly, with an adoption rate of 57% two months after the experiment. Moreover, in this experiment, there was perfect compliance for the control group",
+   "page": 8,
+   "estimand_id": "est_acc_adoption",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_adoption",
+   "subgroup": "full sample",
+   "horizon": "over the course of the experiment",
+   "contrast_type": "ai_vs_no_ai",
+   "estimand_type": "itt",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Cumulative adoption of Copilot, for full sample, at over the course of the experiment",
+   "check": "page"
+  }
+ ]
+}

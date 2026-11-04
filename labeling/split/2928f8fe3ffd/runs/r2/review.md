@@ -1,6 +1,6 @@
 # Split extraction, a trial — Better Technology, Worse Motivation: Generative Artificial Intelligence’s Mediocrity Trap (2928f8fe3ffd)
 
-Four passes run 2026-11-04 01:10 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 34,913 input and 8,027 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:45 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 35,225 input and 5,995 output tokens, about $0.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -222,11 +222,11 @@ This figure plots the change in time spent (x-axis, minutes) and the change in f
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 7 ✓) |
+| scale | "micro" (p. 5 ✓) |
 | research_design | "online_rct" (p. 7 ✓) |
 | identification_strategy | "random_assignment" (p. 7 ✓) |
 | experimental_design | "within_person" (p. 7 ✓) |
-| unit_of_analysis | "individual" (p. 7 ✓) |
+| unit_of_analysis | "individual" (p. 8 ✓) |
 | data_source | ["experimental_data"] (p. 7 ✓) |
 | period_start_year | 2024 (p. 7 ✓) |
 | period_start_month | 8 |
@@ -235,21 +235,22 @@ This figure plots the change in time spent (x-axis, minutes) and the change in f
 | sample_size | 219 (p. 7 ✓) |
 | preregistered | "not_stated" (p. 7 ✓) |
 | incentivized | "yes" (p. 9 ✓) |
-| focus_topic | ["productivity", "inequality"] (p. 5 ✓) |
-| focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "The study uses video recordings to trace the quality curve over time and analyzes how AI changes the marginal returns to effort, which affects motivation and time spent." |
+| focus_topic | "productivity" (p. 5 ✓) |
+| focus_topic_secondary | [] (p. 5 ✓) |
+| focus_dimension | ["supply"] (p. 5 ✓) |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Illustration task" |
+| task_name | "Creating illustrations based on textual excerpts from novels." |
 | task_label | "visual_design" (p. 8 ✓) |
-| soc_major_group | "27" (p. 8 ✓) |
+| soc_major_group | "27" (p. 7 ✓) |
 | task_structure | "open_ended" (p. 9 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | "Participants completed two illustration tasks sequentially, capped at 2.5 hours each." |
+| task_notes | null |
 
 **Arm C**
 
@@ -289,13 +290,13 @@ This figure plots the change in time spent (x-axis, minutes) and the change in f
 | arm_description | "Completed the first illustration task without AI and the second task with free access to an AI tool" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "Tiamat" (p. 9 ✓) |
-| ai_role | "open_ended_assistance" (p. 9 ✓) |
+| ai_role | "open_ended_assistance" (p. 7 ✓) |
 | is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" (p. 8 ✓) |
+| ai_measure | "experimental_access" (p. 7 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 5 result row(s) (2 reference-arm rows, 4 marked main). Quotes found: 53/53.
+1 task(s), 2 arm(s), 5 result row(s) (2 reference-arm rows, 4 marked main). Quotes found: 54/54.
 
 ### Result rows
 

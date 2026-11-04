@@ -6,15 +6,15 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "6c52644521",
- "extracted_at": "2026-11-04 01:22",
+ "schema_hash": "b5d92dfcbc",
+ "extracted_at": "2026-11-04 05:55",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
  "n_results": 58,
- "quotes_total": 128,
- "quotes_failed": 1,
- "issues_fail": 1,
+ "quotes_total": 127,
+ "quotes_failed": 2,
+ "issues_fail": 2,
  "issues_warn": 11,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 11,
@@ -22,41 +22,41 @@
   "ratio": 1.0
  },
  "usage": {
-  "input_tokens": 38645,
-  "output_tokens": 2840,
-  "thinking_tokens": 3067
+  "input_tokens": 38957,
+  "output_tokens": 2895,
+  "thinking_tokens": 3253
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "We developed a survey experiment that tasked participants from a range of educational backgrounds to read about a proposed environmental rule and write a mock comment in response.",
-    "page": 2,
+    "quote": "In the first part of the study, 386 participants engaged with a real policy submitted for public comment in 2019",
+    "page": 4,
     "_check": "page"
    },
    "research_design": {
     "value": "online_rct",
-    "quote": "We recruited our participants online, using Prolific.",
-    "page": 4,
+    "quote": "We randomly assigned half of the participants to the treatment group, provided access to ChatGPT",
+    "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "identification_strategy": {
     "value": "random_assignment",
-    "quote": "We randomly assigned half of the participants to the treatment group",
+    "quote": "We randomly assigned half of the participants to the treatment group, provided access to ChatGPT",
     "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "with half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
-    "page": 4,
+    "quote": "half of our sample used an LLM to understand the policy and write a comment in response, while the other half completed the same task without the aid of LLMs.",
+    "page": 2,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
+    "quote": "asked individuals to read and comment on a federal policy",
     "page": 4,
     "proposed": null,
     "_check": "page"
@@ -65,8 +65,8 @@
     "value": [
      "experimental_data"
     ],
-    "quote": "The first phase consisted of a survey experiment that asked individuals to read and comment on a federal policy.",
-    "page": 4,
+    "quote": "We developed a survey experiment that tasked participants from a range of educational backgrounds to read about a proposed environmental rule and write a mock comment in response.",
+    "page": 2,
     "proposed": null,
     "_check": "page"
    },
@@ -84,7 +84,7 @@
    "period_end_month": null,
    "sample_size": {
     "value": 386,
-    "quote": "In the first part of the study, 386 participants engaged with a real policy",
+    "quote": "In the first part of the study, 386 participants engaged",
     "page": 4,
     "_check": "page"
    },
@@ -95,18 +95,21 @@
    },
    "incentivized": {
     "value": "not_stated",
-    "quote": "We recruited our participants online, using Prolific.",
-    "page": 4,
-    "_check": "page"
+    "quote": "",
+    "page": 0
    },
    "focus_topic": {
-    "value": [
-     "inequality"
-    ],
+    "value": "inequality",
     "quote": "How might LLMs close the representation gap between groups that have typically been well-represented in the public comment process and those who are typically on the sidelines?",
     "page": 2,
     "proposed": null,
     "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "",
+    "page": 0,
+    "proposed": null
    },
    "focus_dimension": {
     "value": [
@@ -116,11 +119,11 @@
     "page": 2,
     "_check": "page"
    },
-   "study_notes": "The paper does not explicitly state the date of the data collection.",
+   "study_notes": "Study 1 is the main experimental task where participants drafted a public comment with or without ChatGPT. Study 2 involved external evaluators grading the comments generated in Study 1.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "The research design and identification strategy are clearly described as a randomized online experiment."
+     "notes": "The research design and study parameters are clearly detailed in the text."
     }
    }
   },
@@ -137,14 +140,14 @@
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "participants from a range of educational backgrounds",
-     "page": 2,
+     "quote": "Imagine you were writing to a federal agency about this proposed regulation.",
+     "page": 5,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "rate the overall quality of the comments on a 1–4 scale.",
-     "page": 6,
+     "quote": "asked to evaluate the comments, allowing us to explore how access to LLMs influenced the quality of comments",
+     "page": 4,
      "_check": "page"
     },
     "task_embodiment": {
@@ -154,38 +157,38 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Participants were required to read a complex policy document (Executive Summary of the Repeal of the Clean Power Plan) and draft a mock comment without needing formal policy training, although policy literacy was helpful.",
-     "quote": "tasked participants from a range of educational backgrounds to read about a proposed environmental rule and write a mock comment in response.",
+     "value": "Participants had to read a policy proposal and draft a meaningful comment, involving understanding regulatory text and administrative writing.",
+     "quote": "drafting a comment in response... the EPA then proposed repealing that plan... Executive Summary was one page",
+     "page": 5,
+     "_check": "not_found"
+    },
+    "goal_path_specification": {
+     "value": "Participants were given a prompt to write a mock public comment on an environmental policy proposal based on provided guidelines.",
+     "quote": "strong comments are “concise, logically sound, constructive... have an introduction... constructive argumentation... justification... consideration of potential trade-offs... conclusion”",
+     "page": 5,
+     "_check": "not_found"
+    },
+    "interdependence": {
+     "value": "Single, independent task of reading a policy summary and writing a comment.",
+     "quote": "read about a proposed environmental rule and write a mock comment in response",
      "page": 2,
      "_check": "page"
     },
-    "goal_path_specification": {
-     "value": "The participants were provided with a rubric outlining what constitutes a strong comment, including introduction, argumentation, justification, trade-offs, and conclusion.",
-     "quote": "we suggested to respondents that strong comments are “concise, logically sound, constructive, have no maximum or minimum length,” and typically feature the following:",
-     "page": 5,
-     "_check": "page"
-    },
-    "interdependence": {
-     "value": "The task involved writing a single public comment in response to a prompt without ongoing or intermediate feedback.",
-     "quote": "Imagine you were writing to a federal agency about this proposed regulation.",
-     "page": 5,
-     "_check": "page"
-    },
     "resources_context": {
-     "value": "Participants were provided with the one-page Executive Summary of the 2019 Repeal of the Clean Power Plan to read.",
-     "quote": "We used the latter and advised individuals that the Executive Summary could be found on page 2 of the document.",
+     "value": "Executive summary of the 2019 Repeal of the Clean Power Plan.",
+     "quote": "we used the 2019 Repeal of the Clean Power Plan... advised individuals that the Executive Summary could be found on page 2",
      "page": 5,
-     "_check": "page"
+     "_check": "fragments"
     },
-    "task_notes": "The comments written by the participants were subsequently evaluated by human judges and an LLM in a separate phase of the study.",
+    "task_notes": "Participants read the executive summary of the 2019 Repeal of the Clean Power Plan and wrote comments.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "The task is clearly defined as reading a policy excerpt and writing a mock comment."
+      "notes": "Task and sample are directly described."
      },
      "complexity": {
       "level": "high",
-      "notes": "The task properties are unambiguously stated."
+      "notes": "The specific documents and writing instructions are explicitly detailed."
      }
     },
     "outcomes": [
@@ -434,9 +437,9 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "participants recruited online, using Prolific",
-       "quote": "We recruited our participants online, using Prolific.",
-       "page": 4,
+       "value": "participants from a range of educational backgrounds",
+       "quote": "participants from a range of educational backgrounds",
+       "page": 2,
        "_check": "page"
       },
       "sample_population_type": {
@@ -448,8 +451,8 @@
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "participants from a range of educational backgrounds",
-       "page": 2,
+       "quote": "We recruited our participants online, using Prolific.",
+       "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
@@ -486,8 +489,8 @@
       },
       "ai_role": {
        "value": "none",
-       "quote": "completing the same task without access to AI tools.",
-       "page": 4,
+       "quote": "without the aid of LLMs",
+       "page": 2,
        "proposed": null,
        "_check": "page"
       },
@@ -504,7 +507,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The control group characteristics are well-described in the text."
+        "notes": "Clearly described as a control group participating without LLMs."
        }
       }
      },
@@ -520,9 +523,9 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "participants recruited online, using Prolific",
-       "quote": "We recruited our participants online, using Prolific.",
-       "page": 4,
+       "value": "participants from a range of educational backgrounds",
+       "quote": "participants from a range of educational backgrounds",
+       "page": 2,
        "_check": "page"
       },
       "sample_population_type": {
@@ -534,8 +537,8 @@
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "participants from a range of educational backgrounds",
-       "page": 2,
+       "quote": "We recruited our participants online, using Prolific.",
+       "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
@@ -573,14 +576,14 @@
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "instructed to use ChatGPT to support the reading and writing process",
-       "page": 4,
+       "quote": "you may also use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment.",
+       "page": 5,
        "proposed": null,
-       "_check": "not_found"
+       "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment.",
+       "quote": "you may also use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment.",
        "page": 5,
        "_check": "page"
       },
@@ -593,7 +596,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The treatment condition is explicitly defined with details on model and instructions."
+        "notes": "Treatment parameters are clearly documented."
        }
       }
      }
@@ -4457,49 +4460,43 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "We developed a survey experiment that tasked participants from a range of educational backgrounds to read about a proposed environmental rule and write a mock comment in response.",
-   "page": 2,
-   "check": "page"
-  },
-  {
-   "path": "study.research_design",
-   "quote": "We recruited our participants online, using Prolific.",
+   "quote": "In the first part of the study, 386 participants engaged with a real policy submitted for public comment in 2019",
    "page": 4,
    "check": "page"
   },
   {
+   "path": "study.research_design",
+   "quote": "We randomly assigned half of the participants to the treatment group, provided access to ChatGPT",
+   "page": 5,
+   "check": "page"
+  },
+  {
    "path": "study.identification_strategy",
-   "quote": "We randomly assigned half of the participants to the treatment group",
+   "quote": "We randomly assigned half of the participants to the treatment group, provided access to ChatGPT",
    "page": 5,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "with half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
-   "page": 4,
+   "quote": "half of our sample used an LLM to understand the policy and write a comment in response, while the other half completed the same task without the aid of LLMs.",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
+   "quote": "asked individuals to read and comment on a federal policy",
    "page": 4,
    "check": "page"
   },
   {
    "path": "study.data_source",
-   "quote": "The first phase consisted of a survey experiment that asked individuals to read and comment on a federal policy.",
-   "page": 4,
+   "quote": "We developed a survey experiment that tasked participants from a range of educational backgrounds to read about a proposed environmental rule and write a mock comment in response.",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "study.sample_size",
-   "quote": "In the first part of the study, 386 participants engaged with a real policy",
-   "page": 4,
-   "check": "page"
-  },
-  {
-   "path": "study.incentivized",
-   "quote": "We recruited our participants online, using Prolific.",
+   "quote": "In the first part of the study, 386 participants engaged",
    "page": 4,
    "check": "page"
   },
@@ -4523,14 +4520,14 @@
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "participants from a range of educational backgrounds",
-   "page": 2,
+   "quote": "Imagine you were writing to a federal agency about this proposed regulation.",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "rate the overall quality of the comments on a 1–4 scale.",
-   "page": 6,
+   "quote": "asked to evaluate the comments, allowing us to explore how access to LLMs influenced the quality of comments",
+   "page": 4,
    "check": "page"
   },
   {
@@ -4541,27 +4538,27 @@
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "tasked participants from a range of educational backgrounds to read about a proposed environmental rule and write a mock comment in response.",
+   "quote": "drafting a comment in response... the EPA then proposed repealing that plan... Executive Summary was one page",
+   "page": 5,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "strong comments are “concise, logically sound, constructive... have an introduction... constructive argumentation... justification... consideration of potential trade-offs... conclusion”",
+   "page": 5,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "read about a proposed environmental rule and write a mock comment in response",
    "page": 2,
    "check": "page"
   },
   {
-   "path": "tasks[0].goal_path_specification",
-   "quote": "we suggested to respondents that strong comments are “concise, logically sound, constructive, have no maximum or minimum length,” and typically feature the following:",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].interdependence",
-   "quote": "Imagine you were writing to a federal agency about this proposed regulation.",
-   "page": 5,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].resources_context",
-   "quote": "We used the latter and advised individuals that the Executive Summary could be found on page 2 of the document.",
+   "quote": "we used the 2019 Repeal of the Clean Power Plan... advised individuals that the Executive Summary could be found on page 2",
    "page": 5,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[0].control_type",
@@ -4571,8 +4568,8 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "We recruited our participants online, using Prolific.",
-   "page": 4,
+   "quote": "participants from a range of educational backgrounds",
+   "page": 2,
    "check": "page"
   },
   {
@@ -4583,8 +4580,8 @@
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "participants from a range of educational backgrounds",
-   "page": 2,
+   "quote": "We recruited our participants online, using Prolific.",
+   "page": 4,
    "check": "page"
   },
   {
@@ -4613,8 +4610,8 @@
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "completing the same task without access to AI tools.",
-   "page": 4,
+   "quote": "without the aid of LLMs",
+   "page": 2,
    "check": "page"
   },
   {
@@ -4625,8 +4622,8 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "We recruited our participants online, using Prolific.",
-   "page": 4,
+   "quote": "participants from a range of educational backgrounds",
+   "page": 2,
    "check": "page"
   },
   {
@@ -4637,8 +4634,8 @@
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "participants from a range of educational backgrounds",
-   "page": 2,
+   "quote": "We recruited our participants online, using Prolific.",
+   "page": 4,
    "check": "page"
   },
   {
@@ -4673,13 +4670,13 @@
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "instructed to use ChatGPT to support the reading and writing process",
-   "page": 4,
-   "check": "not_found"
+   "quote": "you may also use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment.",
+   "page": 5,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment.",
+   "quote": "you may also use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment.",
    "page": 5,
    "check": "page"
   },
@@ -5226,10 +5223,16 @@
  ],
  "issues": [
   {
-   "path": "tasks[0].arms[1].ai_role",
+   "path": "tasks[0].knowledge_education",
    "code": "quote_not_found",
    "severity": "fail",
-   "message": "quote not found in the PDF text (p. 4): \"instructed to use ChatGPT to support the reading and writing process\""
+   "message": "quote not found in the PDF text (p. 5): \"drafting a comment in response... the EPA then proposed repealing that plan... Executive Summary was one page\""
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 5): \"strong comments are “concise, logically sound, constructive... have an introduction... constructive argumentation... jus\""
   },
   {
    "path": "tasks[0].results[1].effect:n_obs",

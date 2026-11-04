@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI at Work (0c76071b5bb3)
 
-Four passes run 2026-11-04 01:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 51,916 input and 10,777 output tokens, about $0.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:42 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 52,228 input and 10,254 output tokens, about $0.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -641,7 +641,7 @@ Panels A and B show the effects of AI on customer requests for manager assistanc
 | identification_strategy | "difference_in_differences" (p. 13 ✓) |
 | experimental_design | "within_person" (p. 14 ✓) |
 | unit_of_analysis | "individual" (p. 12 ✓) |
-| data_source | ["private_admin_data"] (p. 35 ✓) |
+| data_source | ["private_admin_data"] (p. 4 ✓) |
 | period_start_year | 2020 (p. 11 ✓) |
 | period_start_month | null |
 | period_end_year | 2021 (p. 11 ✓) |
@@ -649,9 +649,10 @@ Panels A and B show the effects of AI on customer requests for manager assistanc
 | sample_size | 5179 (p. 11 ✓) |
 | preregistered | "not_stated" (p. 11 ✓) |
 | incentivized | "yes" (p. 10 ✓) |
-| focus_topic | ["productivity", "inequality"] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "The study examines a staggered rollout of a generative AI chat assistant to customer support agents. The paper uses a difference-in-differences approach." |
+| focus_topic | "productivity" (p. 3 ✓) |
+| focus_topic_secondary | ["inequality", "entry_level"] (p. 3 ✓) |
+| focus_dimension | ["supply"] (p. 3 ✓) |
+| study_notes | "The study examines a staggered rollout of an AI chat assistant among customer support agents at a Fortune 500 firm." |
 
 ### Task T1
 
@@ -660,10 +661,10 @@ Panels A and B show the effects of AI on customer requests for manager assistanc
 | task_id | "T1" |
 | task_name | "Technical support chats" |
 | task_label | "customer_interaction" (p. 9 ✓) |
-| soc_major_group | "43" (p. 9 ✓) |
-| task_structure | "open_ended" (p. 14 ✓) |
+| soc_major_group | "43" (p. 4 ✓) |
+| task_structure | "open_ended" (p. 10 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Agents provide customer support via chat interfaces for a business process software firm." |
+| task_notes | "Agents chat with customers to resolve software issues." |
 
 **Arm C**
 
@@ -673,14 +674,14 @@ Panels A and B show the effects of AI on customer requests for manager assistanc
 | arm_label | "Without AI assistance" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 37 ✓) |
-| sample_population | "agents working for a Fortune 500 software firm" (p. 4 ✓) |
+| sample_population | "customer support agents" (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 4 ✓) |
-| sample_expertise | "mixed" (p. 16 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Philippines", "United States"] (p. 9 ✓) |
 | n_arm | null (p. 37 ✓) |
 | arm_description | "Working without the generative AI assistant" (p. 37 ✓) |
-| arm_notes | null |
+| arm_notes | "Includes both never-treated agents and pre-treatment periods for ever-treated agents." |
 | ai_model | null (p. 11 ✓) |
 | ai_role | "none" (p. 11 ✓) |
 | is_agentic | null (p. 11 ✓) |
@@ -694,22 +695,22 @@ Panels A and B show the effects of AI on customer requests for manager assistanc
 | arm_label | "With AI assistance" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "agents working for a Fortune 500 software firm" (p. 4 ✓) |
+| sample_population | "customer support agents" (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 4 ✓) |
-| sample_expertise | "mixed" (p. 16 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Philippines", "United States"] (p. 9 ✓) |
 | n_arm | 1636 (p. 13 ✓) |
 | arm_description | "Access to the generative AI assistant" (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI" (p. 4 ✓) |
-| ai_role | "other" [proposed: real_time_suggestions] (p. 10 ✓) |
+| ai_model | "Generative Pre-trained Transformer (GPT)" (p. 4 ✓) |
+| ai_role | "other" [proposed: real_time_suggestions] (p. 4 ✓) |
 | is_agentic | false (p. 11 ✓) |
-| ai_measure | "adoption" (p. 11 ✓) |
+| ai_measure | "adoption" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 50 result row(s) (16 reference-arm rows, 28 marked main). Quotes found: 129/129.
+1 task(s), 2 arm(s), 50 result row(s) (16 reference-arm rows, 28 marked main). Quotes found: 130/130.
 
 ### Result rows
 

@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI as a cognitive collaborator: Assimilation and accommodation in human–machine teaming for innovation (2302b8237300)
 
-Four passes run 2026-11-04 00:51 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 100,504 input and 65,083 output tokens, about $0.98. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 05:28 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 100,816 input and 68,013 output tokens, about $1.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -378,21 +378,22 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
+| scale | "micro" (p. 5 ✓) |
 | research_design | "field_rct" (p. 2 ✓) |
-| identification_strategy | "random_assignment" (p. 5 ✓) |
-| experimental_design | "across_person" (p. 2 ✓) |
+| identification_strategy | "random_assignment" (p. 2 ✓) |
+| experimental_design | "across_person" (p. 5 ✓) |
 | unit_of_analysis | "individual" (p. 5 ✓) |
-| data_source | ["experimental_data"] (p. 5 ✓) |
+| data_source | ["experimental_data"] (p. 2 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
-| sample_size | 371 (p. 5 ✓) |
+| sample_size | 371 (p. 2 ✓) |
 | preregistered | "not_stated" |
 | incentivized | "not_stated" |
-| focus_topic | ["productivity"] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 1 ✓) |
+| focus_topic | "other" [proposed: innovation] (p. 2 ✓) |
+| focus_topic_secondary | [] |
+| focus_dimension | ["supply"] (p. 2 ✓) |
 | study_notes | null |
 
 ### Task T1
@@ -402,7 +403,7 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 | task_id | "T1" |
 | task_name | "Open-ended innovation challenge" |
 | task_label | "ideation" (p. 5 ✓) |
-| soc_major_group | "13" (p. 5 ✓) |
+| soc_major_group | "not_applicable" (p. 5 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
 | task_notes | null |
@@ -415,8 +416,8 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 | arm_label | "Individual No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "mid-career professionals from various industries" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_population | "mid-career professionals" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Korea"] (p. 2 ✓) |
@@ -424,7 +425,7 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 | arm_description | "Working individually without GenAI support." (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 2 ✓) |
+| ai_role | "none" (p. 6 ✓) |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -436,8 +437,8 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 | arm_label | "Team No AI" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "mid-career professionals from various industries" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_population | "mid-career professionals" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Korea"] (p. 2 ✓) |
@@ -445,7 +446,7 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 | arm_description | "Working in dyads without GenAI support." (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 2 ✓) |
+| ai_role | "none" (p. 6 ✓) |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -457,8 +458,8 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 | arm_label | "Individual AI" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "mid-career professionals from various industries" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_population | "mid-career professionals" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Korea"] (p. 2 ✓) |
@@ -466,7 +467,7 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 | arm_description | "Working individually with a 45-minute training module on prompt engineering and access to GPT-4." (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4" (p. 5 ✓) |
-| ai_role | "open_ended_assistance" (p. 2 ✓) |
+| ai_role | "open_ended_assistance" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
@@ -478,8 +479,8 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 | arm_label | "Team AI" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "mid-career professionals from various industries" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_population | "mid-career professionals" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Korea"] (p. 2 ✓) |
@@ -487,7 +488,7 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 | arm_description | "Working in dyads with a 45-minute training module on prompt engineering and access to GPT-4." (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4" (p. 5 ✓) |
-| ai_role | "open_ended_assistance" (p. 2 ✓) |
+| ai_role | "open_ended_assistance" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
@@ -595,8 +596,8 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 - **warn** `estimates[est_E15_main]` number_not_in_source_row: mean_ref = 0.2 is not in the cited row “Individual AI” nor its SE row
 - **warn** `estimates[est_E16_main]` number_not_in_source_row: mean_ref = 0.3 is not in the cited row “Team AI” nor its SE row
 - **warn** `exhibits[Table 2].panels[0].rows[0]` exhibit_row_unreferenced: row “Individual No AI” of Table 2 carries coefficients but no estimate cites it
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O1
 - …
 
@@ -605,17 +606,19 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 - tasks: 1 of 1 aligned (1 in r2); arms 4 of 4; outcomes 6 of 6
 - estimands: 4 in both runs, 16 only here, 10 only in r2
 - estimates: 4 stable, 4 with a differing field, 16 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/13, tasks 3/4, arms 28/32
+- design cells equal: study 13/14, tasks 3/4, arms 28/32
+- design cells over 0 runs and the primary: 42 agree, 7 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.focus_topic`: the runs give ('productivity',) and ('productivity', 'substitute_complement')
-- `tasks[0].soc_major_group`: the runs give '13' and 'not_applicable'
-- `tasks[0].arms[1].ai_model`: the runs give None and 'GPT-4'
-- `tasks[0].arms[1].ai_role`: the runs give 'none' and 'open_ended_assistance'
-- `tasks[0].arms[1].is_agentic`: the runs give None and False
-- `tasks[0].arms[1].ai_measure`: the runs give None and 'experimental_access'
 - `tasks[0].results[2]`: estimate est_E1_means: run r2 gives n_obs=None, role=supporting
 - `tasks[0].results[9]`: estimate est_E4_means: run r2 gives n_obs=None, role=supporting
 - `tasks[0].results[16]`: estimate est_E7_means: run r2 gives n_obs=None, role=supporting
 - `tasks[0].results[23]`: estimate est_E10_means: run r2 gives n_obs=None, role=supporting
+- `study.research_design`: 'field_rct' by 2 of 3 readings; also online_rct (1)
+- `study.focus_topic`: 'productivity' by 2 of 3 readings; also other (1)
+- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('substitute_complement',) (1)
+- `tasks[0].soc_major_group`: '13' by 2 of 3 readings; also not_applicable (1)
+- `tasks[0].arms[1].ai_role`: 'none' by 2 of 3 readings; also open_ended_assistance (1)
+- `tasks[0].arms[1].is_agentic`: None by 2 of 3 readings; also False (1)
+- `tasks[0].arms[1].ai_measure`: None by 2 of 3 readings; also experimental_access (1)
