@@ -340,8 +340,10 @@ VARIABLES = [
       "the title page and the funding note by the coder, which the model does not see", options=YES_NO_NS, ev="none",
       filled="human"),
     # ---- study: stage b, concepts
-    V("focus_topic", "study", "multi", "Focus topic", "what the findings speak to; the quote is where the paper "
-      "states its question or reads its findings in these terms", sheet="focus topic", open_=True),
+    V("focus_topic", "study", "enum", "Focus topic", "the one topic the paper's stated research question speaks to "
+      "first; the quote is where the paper states its question", sheet="focus topic", open_=True),
+    V("focus_topic_secondary", "study", "multi", "Focus topic (secondary)", "other topics the findings also speak to, each "
+      "with its own quote; empty when there is none; never other beside a category that fits", sheet="focus topic", open_=True),
     V("focus_dimension", "study", "multi", "Focus dimension", "whose perspective the findings take: workers' supply "
       "of labour or firms' demand for it; quoted as focus_topic", sheet="focus dimension"),
     # ---- study: stage g, summary and check
@@ -647,7 +649,7 @@ STAGES = [
     {"id": "design", "label": "Study design", "level": "study",
      "fields": ["scale", "research_design", "identification_strategy", "experimental_design", "unit_of_analysis", "data_source",
                 "period_start_year", "period_start_month", "period_end_year", "period_end_month", "sample_size",
-                "preregistered", "incentivized", "vendor_affiliated", "focus_topic", "focus_dimension"],
+                "preregistered", "incentivized", "vendor_affiliated", "focus_topic", "focus_topic_secondary", "focus_dimension"],
      "inline": [["period_start_year", "period_start_month"], ["period_end_year", "period_end_month"]],   # one line each
      "help": "Code the paper as a whole from the items on how the study was set up: its scale; the research design, "
              "how AI exposure is assigned in the main with-versus-without-AI comparison, and the identification strategy, the "
@@ -877,10 +879,8 @@ def effective(base=None, amendments=None):
 # 3 Nov 2026: the authors' definitions document after the two-run comparison (labeling/split/design_disagreements.html);
 # help texts and category definitions that replace the sheet's, categories added, applied in effective()
 REDEFINED = {
-    "focus_topic": {"help": "what the findings speak to; the quote is where the paper states its question or reads its findings in "
-                            "these terms. There can be more than one: get all quotes and give every topic at least one (the same quote "
-                            "can speak to two topics); never add other beside a category that fits",
-                    "defs": {"other": "none of the categories fits: give the paper's own term in `proposed`; never beside a category that fits"}},
+    "focus_topic": {"defs": {"other": "none of the categories fits: give the paper's own term in `proposed`; never beside a category that fits"}},
+    "focus_topic_secondary": {"defs": {"other": "none of the categories fits: give the paper's own term in `proposed`; never beside a category that fits"}},
     "focus_dimension": {"help": "whether the study focuses on workers (supply) or on employers' demand for labour (demand); both only when "
                                 "both are explicitly studied. Default to supply for worker-focused studies, including most AI productivity and "
                                 "collaboration experiments; never infer demand from productivity gains, economic outcomes or possible employment "
@@ -914,18 +914,24 @@ REDEFINED = {
                              "online_platform_data": "observed activity or records from digital platforms, e.g. GitHub",
                              "online_freelancing_data": "online freelance labour markets: freelancers, contracts, earnings or platform activity, e.g. Upwork, Fiverr",
                              "other": "none of the categories fits: the paper's own term in `proposed`"}},
-    "sample_expertise": {"help": "the arm's training and experience in the domain of the task",
-                         "defs": {"expert": "trained and experienced professionals: anyone employed in the occupation the task belongs to, whatever "
-                                            "their seniority, unless the paper itself calls them junior",
-                                  "intermediate": "some training: students in the field, trainees, and staff the paper itself calls junior (junior "
-                                                  "staff from a different occupational background than the task are novice)",
-                                  "novice": "no training or experience in the task domain: the general public, crowdworkers, students outside the "
-                                            "field; a sample described as needing no specific industry or contextual knowledge is novice",
-                                  "mixed": "different levels mixed together, only when the paper itself reports different expertise levels within "
-                                           "the arm",
+    "sample_expertise": {"help": "the arm's training and experience in the domain of the task, decided in this order: (1) people employed "
+                                 "in the occupation the task belongs to are expert, whatever their seniority and whatever spread of skill or "
+                                 "experience the paper reports among them, unless the paper itself calls them junior, then intermediate; "
+                                 "(2) students in the field and trainees are intermediate; (3) people with no training in the domain (the "
+                                 "general public, crowdworkers, job applicants, students outside the field) are novice; (4) mixed only when "
+                                 "the arm deliberately combines people from different levels in this sense (students with professionals, "
+                                 "laypeople with experts), never for a reported skill spread within one occupational sample; (5) "
+                                 "not_applicable only for a task with no domain anyone could be trained in (a hidden-profile game, a generic "
+                                 "survey); (6) not_stated when the paper says nothing about who the people are",
+                         "defs": {"expert": "employed in the occupation the task belongs to, whatever the seniority or the spread of skill the "
+                                            "paper reports, unless the paper itself calls them junior",
+                                  "intermediate": "students in the field, trainees, and staff the paper itself calls junior",
+                                  "novice": "no training in the task domain: the general public, crowdworkers, job applicants, students outside "
+                                            "the field; a sample described as needing no specific industry or contextual knowledge",
+                                  "mixed": "the arm deliberately combines people from different levels (students with professionals, laypeople "
+                                           "with experts); a reported spread of skill or experience within one occupational sample is not mixed",
                                   "not_applicable": "the task has no domain anyone could be trained in"},
-                         "add": [("not_stated", "not stated", "the paper gives no information on the experience level: it speaks of "
-                                                              "'participants' and no more")]},
+                         "add": [("not_stated", "not stated", "the paper gives no information on who the people are")]},
     "sample_population_type": {"help": "the kind of people the outcomes are measured on: the actual population whose outcomes are measured, not "
                                        "everyone the study mentions. The specific category wins over the generic one; recruitment through an "
                                        "online platform or panel takes precedence over general_population whatever the age, nationality or "

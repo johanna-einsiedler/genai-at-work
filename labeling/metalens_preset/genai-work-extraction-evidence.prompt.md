@@ -1,6 +1,6 @@
 <!-- the extraction runs outside Metalens (scripts/extraction/extract.py); this is its prompt, for reading -->
 
-<!-- extraction prompt; hash 92024e76fb; taxonomy schema 6c52644521; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 6b8e900218; taxonomy schema b5d92dfcbc; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -30,7 +30,7 @@ The record is built in six stages, in the order a paper is read. Each stage name
 
 Code the paper as a whole from the items on how the study was set up: its scale; the research design, how AI exposure is assigned in the main with-versus-without-AI comparison, and the identification strategy, the method that estimates its effect; whether the same people worked with and without the AI or different people did; the unit the estimates are computed on; the data sources; when the data begin and end, as precisely as stated; the number of human subjects in the analytic sample; whether the study was preregistered and whether pay or grades depended on performance; and, from the title page, whether an author is affiliated with, or the study funded by, the provider of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the others noted in task_notes. Then code what the findings speak to: the focus topics and the perspective they take (demand, supply).
 
-Fields: `scale`, `research_design`, `identification_strategy`, `experimental_design`, `unit_of_analysis`, `data_source`, `period_start_year`, `period_start_month`, `period_end_year`, `period_end_month`, `sample_size`, `preregistered`, `incentivized`, `vendor_affiliated`, `focus_topic`, `focus_dimension`
+Fields: `scale`, `research_design`, `identification_strategy`, `experimental_design`, `unit_of_analysis`, `data_source`, `period_start_year`, `period_start_month`, `period_end_year`, `period_end_month`, `sample_size`, `preregistered`, `incentivized`, `vendor_affiliated`, `focus_topic`, `focus_topic_secondary`, `focus_dimension`
 
 ### b. Define the units (task, then arms and outcomes under each)
 
@@ -151,8 +151,15 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `yes`
     - `no`
     - `not_stated`: the paper does not say
-- **`focus_topic`** — Focus topic (several categories; with its own quote; open: `other` + the paper's term allowed)  
-  what the findings speak to; the quote is where the paper states its question or reads its findings in these terms. There can be more than one: get all quotes and give every topic at least one (the same quote can speak to two topics); never add other beside a category that fits.
+- **`focus_topic`** — Focus topic (one category; with its own quote; open: `other` + the paper's term allowed)  
+  the one topic the paper's stated research question speaks to first; the quote is where the paper states its question.
+    - `inequality`: Findings are about inequality effects of AI.
+    - `productivity`: Findings are about productivity effects of AI.
+    - `substitute_complement`: Findings relate to the substitutions of humans by AI and/or to AI and humans complementing each other.
+    - `entry_level`: Findings speak to the debate on AI affecting entry-level jobs.
+    - `other`: none of the categories fits: give the paper's own term in `proposed`; never beside a category that fits
+- **`focus_topic_secondary`** — Focus topic (secondary) (several categories; with its own quote; open: `other` + the paper's term allowed)  
+  other topics the findings also speak to, each with its own quote; empty when there is none; never other beside a category that fits.
     - `inequality`: Findings are about inequality effects of AI.
     - `productivity`: Findings are about productivity effects of AI.
     - `substitute_complement`: Findings relate to the substitutions of humans by AI and/or to AI and humans complementing each other.
@@ -308,13 +315,13 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `recipients` (recipients of the work): the people the work is for, when the outcomes are measured on them: patients counselled, customers served, students taught (a reversed design, see the rules)
     - `other`: only when none of the categories fits: the paper's own term in `proposed`
 - **`sample_expertise`** — Expertise (one category; with its own quote; confidence group `arm`)  
-  the arm's training and experience in the domain of the task.
-    - `novice`: no training or experience in the task domain: the general public, crowdworkers, students outside the field; a sample described as needing no specific industry or contextual knowledge is novice
-    - `intermediate`: some training: students in the field, trainees, and staff the paper itself calls junior (junior staff from a different occupational background than the task are novice)
-    - `expert`: trained and experienced professionals: anyone employed in the occupation the task belongs to, whatever their seniority, unless the paper itself calls them junior
-    - `mixed`: different levels mixed together, only when the paper itself reports different expertise levels within the arm
+  the arm's training and experience in the domain of the task, decided in this order: (1) people employed in the occupation the task belongs to are expert, whatever their seniority and whatever spread of skill or experience the paper reports among them, unless the paper itself calls them junior, then intermediate; (2) students in the field and trainees are intermediate; (3) people with no training in the domain (the general public, crowdworkers, job applicants, students outside the field) are novice; (4) mixed only when the arm deliberately combines people from different levels in this sense (students with professionals, laypeople with experts), never for a reported skill spread within one occupational sample; (5) not_applicable only for a task with no domain anyone could be trained in (a hidden-profile game, a generic survey); (6) not_stated when the paper says nothing about who the people are.
+    - `novice`: no training in the task domain: the general public, crowdworkers, job applicants, students outside the field; a sample described as needing no specific industry or contextual knowledge
+    - `intermediate`: students in the field, trainees, and staff the paper itself calls junior
+    - `expert`: employed in the occupation the task belongs to, whatever the seniority or the spread of skill the paper reports, unless the paper itself calls them junior
+    - `mixed`: the arm deliberately combines people from different levels (students with professionals, laypeople with experts); a reported spread of skill or experience within one occupational sample is not mixed
     - `not_applicable`: the task has no domain anyone could be trained in
-    - `not_stated`: the paper gives no information on the experience level: it speaks of 'participants' and no more [added in batch 2026-11-03]
+    - `not_stated`: the paper gives no information on who the people are [added in batch 2026-11-03]
 - **`sample_representativeness`** — Representativeness (one category; with its own quote; confidence group `arm`)  
   how the arm's sample relates to a population.
     - `population_wide` (Population-wide): e.g. register data in Denmark

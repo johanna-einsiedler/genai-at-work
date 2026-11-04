@@ -5,7 +5,7 @@
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema 6c52644521; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema b5d92dfcbc; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -365,9 +365,39 @@
       },
       {
         "name": "focus_topic",
-        "type": "multi",
+        "type": "enum",
         "label": "Focus topic",
-        "help": "what the findings speak to; the quote is where the paper states its question or reads its findings in these terms. There can be more than one: get all quotes and give every topic at least one (the same quote can speak to two topics); never add other beside a category that fits",
+        "help": "the one topic the paper's stated research question speaks to first; the quote is where the paper states its question",
+        "options": [
+          {
+            "value": "inequality",
+            "label": "Inequality",
+            "help": "Findings are about inequality effects of AI."
+          },
+          {
+            "value": "productivity",
+            "label": "Productivity",
+            "help": "Findings are about productivity effects of AI."
+          },
+          {
+            "value": "substitute_complement",
+            "label": "Substitute complement",
+            "help": "Findings relate to the substitutions of humans by AI and/or to AI and humans complementing each other."
+          },
+          {
+            "value": "entry_level",
+            "label": "Entry level",
+            "help": "Findings speak to the debate on AI affecting entry-level jobs."
+          }
+        ],
+        "allow_other": true,
+        "evidence": "value"
+      },
+      {
+        "name": "focus_topic_secondary",
+        "type": "multi",
+        "label": "Focus topic (secondary)",
+        "help": "other topics the findings also speak to, each with its own quote; empty when there is none; never other beside a category that fits",
         "options": [
           {
             "value": "inequality",
@@ -1322,27 +1352,27 @@
             "name": "sample_expertise",
             "type": "enum",
             "label": "Expertise",
-            "help": "the arm's training and experience in the domain of the task",
+            "help": "the arm's training and experience in the domain of the task, decided in this order: (1) people employed in the occupation the task belongs to are expert, whatever their seniority and whatever spread of skill or experience the paper reports among them, unless the paper itself calls them junior, then intermediate; (2) students in the field and trainees are intermediate; (3) people with no training in the domain (the general public, crowdworkers, job applicants, students outside the field) are novice; (4) mixed only when the arm deliberately combines people from different levels in this sense (students with professionals, laypeople with experts), never for a reported skill spread within one occupational sample; (5) not_applicable only for a task with no domain anyone could be trained in (a hidden-profile game, a generic survey); (6) not_stated when the paper says nothing about who the people are",
             "options": [
               {
                 "value": "novice",
                 "label": "Novice",
-                "help": "no training or experience in the task domain: the general public, crowdworkers, students outside the field; a sample described as needing no specific industry or contextual knowledge is novice"
+                "help": "no training in the task domain: the general public, crowdworkers, job applicants, students outside the field; a sample described as needing no specific industry or contextual knowledge"
               },
               {
                 "value": "intermediate",
                 "label": "Intermediate",
-                "help": "some training: students in the field, trainees, and staff the paper itself calls junior (junior staff from a different occupational background than the task are novice)"
+                "help": "students in the field, trainees, and staff the paper itself calls junior"
               },
               {
                 "value": "expert",
                 "label": "Expert",
-                "help": "trained and experienced professionals: anyone employed in the occupation the task belongs to, whatever their seniority, unless the paper itself calls them junior"
+                "help": "employed in the occupation the task belongs to, whatever the seniority or the spread of skill the paper reports, unless the paper itself calls them junior"
               },
               {
                 "value": "mixed",
                 "label": "Mixed",
-                "help": "different levels mixed together, only when the paper itself reports different expertise levels within the arm"
+                "help": "the arm deliberately combines people from different levels (students with professionals, laypeople with experts); a reported spread of skill or experience within one occupational sample is not mixed"
               },
               {
                 "value": "not_applicable",
@@ -1352,7 +1382,7 @@
               {
                 "value": "not_stated",
                 "label": "not stated",
-                "help": "the paper gives no information on the experience level: it speaks of 'participants' and no more"
+                "help": "the paper gives no information on who the people are"
               }
             ],
             "evidence": "value",
