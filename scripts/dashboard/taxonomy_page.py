@@ -161,7 +161,7 @@ def main() -> int:
 <body class="tax">
 <header class="hero small">
   <div class="wrap">
-    <div class="eyebrow">A living review · work experiments</div>
+    <div class="eyebrow">A living review · experiments on AI and work</div>
     <h1>Taxonomies.</h1>
     <p class="lede">How the terms the extraction took from the papers map to the categories the figures use: outcomes, tasks and subgroups. From release {E(cfg['release'])}.</p>
   </div>
