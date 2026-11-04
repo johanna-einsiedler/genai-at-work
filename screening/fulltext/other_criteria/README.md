@@ -11,3 +11,17 @@ calibration set drawn from the gate's survivors and labelled by two coders, and 
 
 Until the redo, the judge's current scores and the first calibration live in `../T1/` (fulltext_scores.csv, the
 calibration files, the llm stores) and the abstract-stage results in `screening/abstract/T1/`.
+
+## Done
+
+- **t1v3** (5 Nov 2026): `screening/criteria.md` criteria 1 and 2 reworded (AI in use while the measured work is
+  produced, against the same work without it; the output of a work task or its emulation), prompt
+  `screening/abstract/prompts/t1v3.md`. The full-text judge still reads t1v2 as its scores were made.
+
+## Gold v2 (`gold_v2/`, `scripts/screening/gold_v2.py`)
+
+t1v3 only narrows criteria 1 and 2, so a gold cell can change only where criterion 1 is true today (123 of the 150).
+A fact pass lists each candidate's arms and outcomes (no verdicts); three rules flag the cells at stake (F1 no
+AI-versus-no-AI comparison, F2 no outcome with the AI in use, F3 no work output with the AI in use, the last only
+where criterion 2 is true today). The authors decide the flagged papers and a seeded audit of 15 unflagged includes,
+mixed in unmarked, on `gold_v2/review.html`; `--build` writes `gold_v2/calibration_gold_v2.csv`.
