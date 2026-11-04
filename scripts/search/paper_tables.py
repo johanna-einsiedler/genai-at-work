@@ -527,6 +527,85 @@ def keep_captions(before, after):
     return after
 
 
+GATE = ROOT / "screening" / "fulltext" / "sample_size"
+
+
+def gate_table(label="tab:t1_gate"):
+    """The sample-size gate on the papers read in full: the two runs' answers, the routing and its reasons,
+    the automatic decisions (from n_first_routing.csv)."""
+    import csv
+    rt = list(csv.DictReader((GATE / "n_first_routing.csv").open()))
+    yes, no = ("true", "true_firms"), ("false",)
+    both = lambda s: sum(1 for r in rt if r["over_r1"] in s and r["over_r2"] in s)
+    differ = sum(1 for r in rt if r["over_r1"] != r["over_r2"] and not (r["over_r1"] in yes and r["over_r2"] in yes))
+    routed = [r for r in rt if r["route"] == "1"]
+    auto = [r for r in rt if r["route"] == "0"]
+    rows = [("Papers read in full", len(rt)), ("\\emph{The two runs}", None),
+            ("\\quad both: a study of more than 200 people", both(yes)), ("\\quad both: no study of more than 200", both(no)),
+            ("\\quad both: no count established", both(("unknown",))), ("\\quad differ on the gate", differ),
+            ("\\emph{Routed to a coder}", len(routed)),
+            ("\\quad runs differ on the gate or by more than 5\\% on $n$", sum(r["disagree"] == "1" for r in routed)),
+            ("\\quad a run less than certain", sum(r["uncertain"] == "1" for r in routed)),
+            ("\\quad a unit other than individuals", sum(r["not_individual"] == "1" for r in routed)),
+            ("\\quad no count established, or no answer", sum(r["unknown"] == "1" for r in routed)),
+            ("\\emph{Decided by the two runs}", len(auto)),
+            ("\\quad excluded", sum(r["verdict"] in no for r in auto)), ("\\quad passed", sum(r["verdict"] in yes for r in auto))]
+    body = "\n".join(f"{a} & {'' if b is None else f'{b:,}'} \\\\" for a, b in rows)
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{9cm}r@{}}\n"
+            "\\caption{The sample-size gate on the Work experiments papers read in full. Two runs of the same prompt per paper; "
+            "a paper is routed to a coder for any of the four reasons, which overlap.}\\label{" + label + "}\\\\\n"
+            "\\toprule\n & papers \\\\\n\\midrule\n\\endfirsthead\n\\toprule\n & papers \\\\\n\\midrule\n\\endhead\n"
+            + body + "\n\\bottomrule\n\\end{longtable}")
+
+
+def gate_check_table(label="tab:t1_gate_check"):
+    """The blind checks of the gate: the pilot (labels_pilot.json against n_sample_key.csv) and the second set,
+    automatic exclusions with automatic passes mixed in (labels_set2.json, once filed, against n_sample_excluded_key.csv)."""
+    import csv
+    sys.path.insert(0, str(ROOT))
+    from scripts.screening.n_first import upper95
+    rt = {r["record_id"]: r for r in csv.DictReader((GATE / "n_first_routing.csv").open())}
+    sets = [("pilot", GATE / "n_sample_key.csv", GATE / "n_sample" / "labels_pilot.json"),
+            ("second set", GATE / "n_sample_excluded_key.csv", GATE / "n_sample" / "labels_set2.json")]
+    cols = []
+    for _, key, lab in sets:
+        drawn = sum(1 for _ in csv.DictReader(key.open())) if key.exists() else 0
+        if not lab.exists():
+            cols.append({"drawn": drawn}); continue
+        L = json.load(lab.open()).get("labels", {})
+        c = {"drawn": drawn, "labelled": len(L)}
+        ans = {rid: s["over_200"].strip().lower().startswith("yes") for rid, s in L.items()
+               if (s.get("over_200") or "").strip() and not s["over_200"].lower().startswith("cannot") and rid in rt}
+        verdict = lambda rid: {"true": True, "true_firms": True, "false": False}.get(rt[rid]["verdict"])
+        c["na"] = sum(1 for s in L.values() if s.get("unit") == "not_applicable")
+        c["na_pass"] = sum(1 for rid, s in L.items() if s.get("unit") == "not_applicable" and rid in rt and verdict(rid) is True)
+        c["answered"] = len(ans); c["agree"] = sum(verdict(r) == h for r, h in ans.items())
+        rr = [r for r in ans if rt[r]["route"] == "1"]; au = [r for r in ans if rt[r]["route"] == "0"]
+        c["routed"] = len(rr); c["routed_wrong"] = sum(verdict(r) != ans[r] for r in rr)
+        ex = [r for r in au if verdict(r) is False]; ps = [r for r in au if verdict(r) is True]
+        c["ex"] = len(ex); c["ex_wrong"] = sum(ans[r] for r in ex); c["ps"] = len(ps); c["ps_wrong"] = sum(not ans[r] for r in ps)
+        c["bound"] = f"{upper95(c['ex_wrong'], len(ex)):.2f}" if ex else ""
+        c["snips"] = sum(1 for r in ans if (L[r].get("from_snippets") or "").startswith("yes"))
+        cols.append(c)
+    rows = [("Papers drawn", "drawn"), ("Papers labelled", "labelled"), ("\\quad gate answered by the reader", "answered"),
+            ("\\qquad settled from the listed sentences alone", "snips"), ("\\qquad gate agrees with the reader", "agree"),
+            ("\\emph{Routed by the gate}", "routed"), ("\\quad gate differs from the reader", "routed_wrong"),
+            ("\\emph{Excluded by the two runs}", "ex"), ("\\quad more than 200 people by the reader", "ex_wrong"),
+            ("\\quad one-sided 95\\% upper bound on the error rate", "bound"),
+            ("\\emph{Passed by the two runs}", "ps"), ("\\quad 200 people or fewer by the reader", "ps_wrong"),
+            ("\\emph{Unit not applicable by the reader}", "na"), ("\\quad passed by the two runs", "na_pass")]
+    body = "\n".join(f"{a} & " + " & ".join(str(c.get(k, "")) for c in cols) + " \\\\" for a, k in rows)
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{8cm}rr@{}}\n"
+            "\\caption{Blind checks of the sample-size gate. The reader sees every sentence of the paper that carries an integer "
+            "and nothing of the model's reading. Pilot: a stratified draw of 30 papers; second set: 60 papers the gate "
+            "excludes on its own and, mixed in unmarked, 15 it passes on its own. The routed, excluded and passed rows count "
+            "the papers for which the reader answered the gate; a paper whose outcome is not measured per person, team or "
+            "firm (unit not applicable) fails the per-unit criterion whatever its size. The bound is Clopper--Pearson; an "
+            "empty column is not yet labelled.}\\label{" + label + "}\\\\\n"
+            "\\toprule\n & pilot & second set \\\\\n\\midrule\n\\endfirsthead\n\\toprule\n & pilot & second set \\\\\n\\midrule\n\\endhead\n"
+            + body + "\n\\bottomrule\n\\end{longtable}")
+
+
 def _swap(t, label, make):
     """The longtable that carries \\label{label} replaced by make(); t unchanged when absent."""
     tag = f"\\label{{{label}}}"
@@ -571,6 +650,10 @@ def main() -> int:
         t = _swap(t, "tab:taxonomy", taxonomy_table)
     if (ABSTRACT / "labels_long.csv").exists():
         t = _swap(t, L("tab:agreement"), lambda: agreement_table(tiers, L("tab:agreement")))
+
+    if "T1" in tiers and (GATE / "n_first_routing.csv").exists():
+        t = _swap(t, "tab:t1_gate", gate_table)
+        t = _swap(t, "tab:t1_gate_check", gate_check_table)
 
     tag = f"\\label{{{L('app:strings')}}}"
     if tag in t:                             # the appendix: from the strings section to the end
