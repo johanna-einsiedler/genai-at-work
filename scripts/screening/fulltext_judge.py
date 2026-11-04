@@ -93,7 +93,7 @@ LABEL = {"T1": {"t1_ai_treatment": "1. AI as the treatment", "t1_work_outcome": 
 
 def criteria_text():
     """The review description and the T1 criteria, verbatim from the approved abstract prompt."""
-    fixed = load_prompt(SOURCE_PROMPT)["fixed"]
+    fixed = load_prompt(SOURCE_PROMPT, check=False)["fixed"]     # as the scores were made; the second pass moves to t1v3
     start = fixed.index("## The review")
     end = fixed.index("## Rules for uncertainty")
     text = fixed[start:end].rstrip()

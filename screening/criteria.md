@@ -33,39 +33,39 @@ support agents resolve per hour is T1.
 
 ## Criteria (judge each separately)
 
-1. **AI as the treatment.** People use, receive or work alongside a generative AI tool
-   (LLM, chatbot, coding assistant, AI agent, image generator, AI scribe, machine
-   translation), and the study estimates the effect of that. **Not** met when AI is only
-   the researchers' method (screening studies, annotating data, simulating participants,
-   extracting information), or when AI is evaluated on its own with no humans using it —
-   benchmarks, "LLM vs physicians" accuracy comparisons, model-performance papers.
+1. **AI as the treatment.** A generative AI tool (LLM, chatbot, coding assistant, AI agent,
+   image generator, AI scribe, machine translation) is used while the measured work is
+   produced, compared with the same work done without it. **Not** met when the AI is used
+   only before the measurement, as a tutor, feedback tool or practice aid whose effect is
+   measured afterwards on unaided performance, whoever the participants are and whatever the
+   task (a lesson plan written without ChatGPT at the posttest, a teacher's next classroom
+   session, a coder's later problems). **Not** met either when both arms use AI (two tools or
+   models, the same tool with and without a feature, different roles of the AI, the same AI
+   with and without training in its use), or when AI is only the researchers' method
+   (screening studies, annotating data, simulating participants, extracting information) or
+   is evaluated on its own with no humans using it — benchmarks, "LLM vs physicians"
+   accuracy comparisons, model-performance papers. At least one outcome measured with the AI
+   in use is enough: it is met when the activity done with the AI is itself the work task and
+   that activity's output or time is measured (a doctor researching a disease with the AI,
+   students writing a business email with ChatGPT, a coder solving the problem with the AI's
+   hints), whatever the paper calls the setting.
    A multimodal LLM or chatbot (a vision-language copilot, for instance) counts; image-analysis
    or diagnostic prediction software on its own does not, nor do recommender, scoring or
    feedback algorithms, computer-vision assessment and other non-generative tools, whatever
-   the paper calls them. The study must contrast forms of AI use: using the AI against not
-   using it, or one form of AI against another (two tools or models, the same tool with and
-   without a feature, different roles of the AI). **Not** met when the only difference
-   between the arms is training in the use of the same AI (AI alone versus the same AI plus
-   training).
-2. **A work outcome.** The outcome is performance on a work task: productivity, time,
-   throughput, output quality, accuracy, creativity or novelty of the work produced,
-   errors. What matters is the task, not who performs it: students or online
-   participants doing a task that stands in for professional work (law students
-   drafting a legal memo, for instance) meet this. **Not** met when the outcome is
-   learning, grades or course performance; a patient's health or a consumer's
-   experience; or well-being, attitudes, trust, adoption intentions or perceptions
-   alone.
+   the paper calls them.
+2. **A work outcome.** The output of a work task, or of a task built to emulate one, judged
+   on time, quantity, quality or accuracy (productivity, throughput, errors, creativity or
+   novelty of the work produced). Students or online participants meet this when the task
+   emulates job output, such as law students drafting a legal memo: what matters is the task,
+   not who performs it. **Not** met: grades, exam or knowledge-test scores; puzzles and
+   reasoning items that stand for no job, such as cognitive reflection items, anagrams or
+   trivia; how people worked rather than what they produced, such as reliance, discourse or
+   metacognition. Nor is it met by a patient's health or a consumer's experience, or by
+   well-being, attitudes, trust, adoption intentions or perceptions alone.
    Writing and translation count as work tasks; foreign-language learning (EFL, ESL or L2
-   writing, grammar, speaking, reading) does not. The AI must be used while the measured
-   output is produced: an AI tutor, feedback tool or training whose effect is measured
-   afterwards, on unaided performance, gives a learning outcome and does **not** meet this,
-   whoever the participants are and whatever the task (a lesson plan written without ChatGPT
-   at the posttest, a teacher's next classroom session, a coder's later problems). It is met
-   when the activity done with the AI is itself the work task and that activity's output or
-   time is what is measured (a doctor researching a disease with the AI, students writing a
-   business email with ChatGPT, a coder solving the problem with the AI's hints), whatever
-   the paper calls the setting. A test scored as the outcome counts when it measures the
-   quality of the work done with the AI, not when it tests what participants know or learned.
+   writing, grammar, speaking, reading) does not. A test scored as the outcome counts when it
+   measures the quality of the work done with the AI, not when it tests what participants
+   know or learned.
    A worker's output measured only per recipient (sales per customer, consultation time per
    patient) is a work outcome; the per-recipient reporting fails criterion 3, not this one.
    Workload and strain (daily screen time, fatigue or stress scales, cognitive load) are not
@@ -89,10 +89,10 @@ support agents resolve per hour is T1.
    A protocol or pre-registration with no results yet does not meet this. A paper with
    several studies meets it when at least one study does.
 5. **Sample size.** Report the analytic sample of human participants if the abstract
-   states it (−1 if not stated). The ≥100 rule is applied afterwards, not by you. The number
-   is always people, never teams, firms, repositories or observations: for a team or firm
-   unit, the people those units contain (the lower bound the text supports); for a paper
-   with several studies, the people in the smallest study that meets criteria 1–4; −1 when
+   states it (−1 if not stated). The sample-size rule (more than 200 people) is applied
+   separately, not by you. The number is always people, never teams, firms, repositories or
+   observations: for a team or firm unit, the people those units contain (the lower bound
+   the text supports); for a paper with several studies, the people in the largest study that meets criteria 1–4; −1 when
    the people behind the units cannot be counted (repositories, publications).
 
 A paper is a T1 candidate when criteria 1–4 are met or unclear. A paper that fails T1
