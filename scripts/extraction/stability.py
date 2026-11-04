@@ -24,6 +24,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.extraction"
 
 from .pass_checks import NUMS, norm  # noqa: E402
+from .records import runs_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SPLIT = ROOT / "labeling" / "split"
@@ -237,23 +238,25 @@ def compare_estimates(P, R, al):
 
 def compare_design(P, R, al):
     pd, rd = P["design"], R["design"]
-    out = {"study": {}, "tasks": {}, "arms": {}}
+    out = {"study": {}, "tasks": {}, "arms": {}, "raw": {"study": {}, "tasks": {}, "arms": {}}}
     ps, rs = pd.get("study") or {}, rd.get("study") or {}
     for f in STUDY_FIELDS:
         if f in ps or f in rs:
-            out["study"][f] = (value_of(ps.get(f)), value_of(rs.get(f)))
+            out["study"][f] = (value_of(ps.get(f)), value_of(rs.get(f))); out["raw"]["study"][f] = rs.get(f)
     ptasks = {t.get("task_id"): t for t in pd.get("tasks") or []}; rtasks = {t.get("task_id"): t for t in rd.get("tasks") or []}
     rinv_t = {v: k for k, v in al["tid_map"].items()}
     for tid, t in ptasks.items():
         rt = rtasks.get(rinv_t.get(tid))
         if rt:
             out["tasks"][tid] = {f: (value_of(t.get(f)), value_of(rt.get(f))) for f in TASK_FIELDS if f in t or f in rt}
+            out["raw"]["tasks"][tid] = {f: rt.get(f) for f in TASK_FIELDS if f in t or f in rt}
             parms = {a.get("arm_id"): a for a in t.get("arms") or []}; rarms = {a.get("arm_id"): a for a in rt.get("arms") or []}
             rinv_a = {v: k for k, v in al["aid_map"].items()}
             for aid, a in parms.items():
                 ra = rarms.get(rinv_a.get(aid))
                 if ra:
                     out["arms"][f"{tid}/{aid}"] = {f: (value_of(a.get(f)), value_of(ra.get(f))) for f in ARM_FIELDS if f in a or f in ra}
+                    out["raw"]["arms"][f"{tid}/{aid}"] = {f: ra.get(f) for f in ARM_FIELDS if f in a or f in ra}
     return out
 
 
@@ -340,7 +343,10 @@ def review_section(rid, m, run, rec):
              f"- estimates: {m['estimates_stable']} stable, {m['estimates_differ']} with a differing field, {m['estimates_missing']} without a counterpart in {run}, {m['estimates_extra_in_run']} extra in {run}"
              + (f" ({m['estimates_other_estimand']} matched by their cell under another estimand)" if m.get("estimates_other_estimand") else ""),
              f"- design cells equal: study {d['study'][0]}/{d['study'][1]}, tasks {d['tasks'][0]}/{d['tasks'][1]}, arms {d['arms'][0]}/{d['arms'][1]}", ""]
-    dis = [i for i in rec.get("issues", []) if i["code"] in ("runs_disagree", "task_count_differs")]
+    dm = m.get("design_majority")
+    if dm:
+        lines.insert(-1, f"- design cells over {len(dm.get('runs', []))} runs and the primary: {dm.get('agree', 0)} agree, {dm.get('settled', 0)} settled by a majority (uncertainty marker), {dm.get('unsettled', 0)} unsettled (for a coder)")
+    dis = [i for i in rec.get("issues", []) if i["code"] in ("runs_disagree", "task_count_differs", "runs_settled", "runs_unsettled")]
     if dis:
         lines.append("Disagreements:"); lines.append("")
         lines += [f"- `{i['path']}`: {i['message']}" for i in dis[:80]]
@@ -365,18 +371,116 @@ def write_review_section(rid, m, run, rec):
     f.write_text(text, encoding="utf-8")
 
 
-def one(rid, run, write=True):
+def majority(P, per_run):
+    """Design cells over the primary and every run (3 or more readings): per cell the votes, the adopted value and
+    whether the runs agree, settled (a majority with a dissent) or are unsettled (no majority)."""
+    out = {"study": {}, "tasks": {}, "arms": {}}
+    def decide(prim_raw, votes_raw):
+        vals = [(value_of(prim_raw), prim_raw, "primary")] + [(value_of(r), r, name) for name, r in votes_raw]
+        c = Counter(v for v, _, _ in vals)
+        top, n = c.most_common(1)[0]
+        if len(c) == 1:
+            return {"status": "agree", "adopted": prim_raw, "from": "primary", "votes": {str(k): v for k, v in c.items()}, "of": len(vals)}
+        if n >= 2:
+            src = next((raw, name) for v, raw, name in vals if v == top)
+            return {"status": "settled", "adopted": src[0], "from": src[1], "votes": {str(k): v for k, v in c.items()}, "of": len(vals)}
+        return {"status": "unsettled", "adopted": None, "from": None, "votes": {str(k): v for k, v in c.items()}, "of": len(vals)}
+    ps = P["design"].get("study") or {}
+    for f in STUDY_FIELDS:
+        votes = [(name, d["raw"]["study"][f]) for name, d in per_run if f in d["raw"]["study"]]
+        if f in ps or votes:
+            out["study"][f] = decide(ps.get(f), votes)
+    for t in P["design"].get("tasks") or []:
+        tid = t.get("task_id")
+        for f in TASK_FIELDS:
+            votes = [(name, d["raw"]["tasks"][tid][f]) for name, d in per_run if tid in d["raw"]["tasks"] and f in d["raw"]["tasks"][tid]]
+            if votes:
+                out["tasks"].setdefault(tid, {})[f] = decide(t.get(f), votes)
+        for a in t.get("arms") or []:
+            key = f"{tid}/{a.get('arm_id')}"
+            for f in ARM_FIELDS:
+                votes = [(name, d["raw"]["arms"][key][f]) for name, d in per_run if key in d["raw"]["arms"] and f in d["raw"]["arms"][key]]
+                if votes:
+                    out["arms"].setdefault(key, {})[f] = decide(a.get(f), votes)
+    return out
+
+
+def set_cell(container, f, raw, source):
+    """A design cell of the record takes the adopted value (the primary's quote stays); raw is the run's cell."""
+    v = raw.get("value") if isinstance(raw, dict) else raw
+    cur = container.get(f)
+    if isinstance(cur, dict):
+        cur["value"] = v; cur["settled_by"] = source
+    else:
+        container[f] = {"value": v, "settled_by": source}
+
+
+def annotate_majority(rec_file, maj, n_runs, runs):
+    """After the two-run annotation: the design cells follow the majority; `_runs` and the issues say how each cell
+    was settled (runs_settled: a majority with a dissent, an uncertainty marker; runs_unsettled: no majority, for a
+    coder). The two-run design warnings are replaced."""
+    rec = rec_file["record"]
+    issues = [i for i in rec_file.get("issues", []) if not (i["code"] in ("runs_disagree", "runs_settled", "runs_unsettled") and ".results[" not in i["path"])]
+    summary = Counter()
+    def apply(container, cells, path):
+        alt = {}; found_min = n_runs + 1
+        for f, d in cells.items():
+            summary[d["status"]] += 1
+            if d["status"] == "agree":
+                continue
+            others = {k: v for k, v in d["votes"].items() if k != str(value_of(d["adopted"]))} if d["adopted"] is not None else d["votes"]
+            alt[f] = [[k, v] for k, v in others.items()]
+            if d["status"] == "settled":
+                if d["from"] != "primary":
+                    set_cell(container, f, d["adopted"], d["from"])
+                found_min = min(found_min, d["votes"][str(value_of(d["adopted"]))])
+                issues.append({"severity": "info", "path": f"{path}.{f}", "code": "runs_settled", "message": f"{value_of(d['adopted'])!r} by {d['votes'][str(value_of(d['adopted']))]} of {d['of']} readings; also " + ", ".join(f"{k} ({v})" for k, v in others.items())})
+            else:
+                found_min = 1
+                issues.append({"severity": "fail", "path": f"{path}.{f}", "code": "runs_unsettled", "message": f"{d['of']} readings, no majority: " + ", ".join(f"{k} ({v})" for k, v in d["votes"].items())})
+        container["_runs"] = {"found": (n_runs + 1 if found_min == n_runs + 2 else found_min), "of": n_runs + 1, "alt": alt}
+    apply(rec.setdefault("study", {}), maj["study"], "study")
+    for ti, t in enumerate(rec.get("tasks") or []):
+        tid = t.get("task_id") if not isinstance(t.get("task_id"), dict) else t["task_id"].get("value")
+        if tid in maj["tasks"]:
+            apply(t, maj["tasks"][tid], f"tasks[{ti}]")
+        for ai, a in enumerate(t.get("arms") or []):
+            aid = a.get("arm_id") if not isinstance(a.get("arm_id"), dict) else a["arm_id"].get("value")
+            if f"{tid}/{aid}" in maj["arms"]:
+                apply(a, maj["arms"][f"{tid}/{aid}"], f"tasks[{ti}].arms[{ai}]")
+    rec_file["issues"] = issues
+    rec_file["issues_fail"] = sum(i["severity"] == "fail" for i in issues); rec_file["issues_warn"] = sum(i["severity"] == "warn" for i in issues)
+    rec_file.setdefault("stability", {})["design_majority"] = {"runs": runs, **dict(summary)}
+    return dict(summary)
+
+
+def one(rid, runs, write=True):
+    """The primary against its runs: the first run carries the estimate comparison and the two-run annotation; with two
+    or more runs the design cells follow the majority."""
+    if isinstance(runs, str):
+        runs = [runs]
+    run = runs[0]
     P, R = load(rid, run)
     al = align(P, R)
     est, extras = compare_estimates(P, R, al)
     des = compare_design(P, R, al)
     m = metrics(P, R, al, est, extras, des)
+    per_run = [(run, des)]
+    for extra in runs[1:]:
+        _, R2 = load(rid, extra)
+        al2 = align(P, R2)
+        per_run.append((extra, compare_design(P, R2, al2)))
+    maj_summary = None
     if write:
         rec = annotate(P, al, est, des, m, run)
+        if len(per_run) >= 2:
+            maj_summary = annotate_majority(rec, majority(P, per_run), len(per_run), runs)
+            m["design_majority"] = maj_summary
         (SPLIT / rid / "record.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
         write_review_section(rid, m, run, rec)
         (SPLIT / rid / "stability.json").write_text(json.dumps({"run": run, "metrics": m, "alignment": {k: v for k, v in al.items() if k in ("tid_map", "aid_map", "oid_map", "estimands", "estimands_only_primary", "estimands_only_run")},
-                                                                   "estimates": est, "design": {k: {kk: [list(x) if isinstance(x, tuple) else x for x in vv] for kk, vv in v.items()} if k == "study" else {kk: {f: [list(x) if isinstance(x, tuple) else x for x in pair] for f, pair in vv.items()} for kk, vv in v.items()} for k, v in des.items()}},
+                                                                   "estimates": est, "design": {k: {kk: [list(x) if isinstance(x, tuple) else x for x in vv] for kk, vv in v.items()} if k == "study" else {kk: {f: [list(x) if isinstance(x, tuple) else x for x in pair] for f, pair in vv.items()} for kk, vv in v.items()} for k, v in des.items() if k != "raw"},
+                                                                   "runs": runs, "design_majority": maj_summary},
                                                                   indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     return m
 
@@ -400,6 +504,7 @@ def selftest():
     R["estimates"]["estimates"][0].update(estimand_id="E5", estimate_id="E5_main", se=0.11)         # one shifted number
     R["estimates"]["estimates"][1].update(estimand_id="E6", estimate_id="E6_main")
     R["design"]["study"]["scale"] = {"value": "field"}
+    R["design"]["tasks"][0]["task_id"] = "T9"; R["design"]["tasks"][0]["arms"][1]["arm_id"] = "T7"                   # the design file numbers as its own run does
     al = align(P, R); est, extras = compare_estimates(P, R, al); des = compare_design(P, R, al); m = metrics(P, R, al, est, extras, des)
     assert m["tasks_matched"] == 1 and m["arms_matched"] == 2 and m["outcomes_matched"] == 2 and m["estimands_both"] == 2, m
     assert est["E1_main"]["status"] == "numbers_differ" and est["E1_main"]["diff"] == {"se": 0.11} and est["E2_main"]["status"] == "stable", est
@@ -408,20 +513,34 @@ def selftest():
     codes = Counter(i["code"] for i in rec["issues"])
     assert codes == {"runs_disagree": 2}, codes
     assert rec["record"]["tasks"][0]["results"][0]["_runs"]["alt"] == {"se": [[0.11, 1]]}
+    # a third run: scale agrees with r2 (the primary is overruled), preregistered differs everywhere (unsettled), task_label agrees
+    R3 = copy.deepcopy(R); R3["design"]["study"]["preregistered"] = {"value": "not_stated"}; R["design"]["study"]["preregistered"] = {"value": False}
+    des2 = compare_design(P, R, al); al3 = align(P, R3); des3 = compare_design(P, R3, al3)
+    maj = majority(P, [("r2", des2), ("r3", des3)])
+    assert maj["study"]["scale"]["status"] == "settled" and value_of(maj["study"]["scale"]["adopted"]) == "field" and maj["study"]["scale"]["from"] == "r2", maj["study"]["scale"]
+    assert maj["study"]["preregistered"]["status"] == "unsettled", maj["study"]["preregistered"]
+    assert maj["tasks"]["T1"]["task_label"]["status"] == "agree"
+    summ = annotate_majority(rec, maj, 2, ["r2", "r3"])
+    assert rec["record"]["study"]["scale"]["value"] == "field" and rec["record"]["study"]["_runs"]["found"] == 1, rec["record"]["study"]
+    codes = Counter(i["code"] for i in rec["issues"])
+    assert codes["runs_settled"] == 1 and codes["runs_unsettled"] == 1 and codes["runs_disagree"] == 1, codes   # the estimate's warning stays
+    assert summ == {"agree": 3, "settled": 1, "unsettled": 1}, summ   # scale settled, preregistered unsettled, task_label, control_type, ai_role agree
     print("selftest ok:", {k: v for k, v in m.items() if k.startswith(("tasks", "estimates"))})
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--rid", action="append"); ap.add_argument("--all", action="store_true"); ap.add_argument("--run", default="r2"); ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--rid", action="append"); ap.add_argument("--all", action="store_true"); ap.add_argument("--run", default="r2", help="the first run (carries the estimate comparison)")
+    ap.add_argument("--runs", help="comma list of runs (default: every run the paper has, r2 first)"); ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         selftest(); return 0
     rids = a.rid or ([d.name for d in sorted(SPLIT.iterdir()) if (d / "runs" / a.run / "record.json").exists()] if a.all else [])
     rows = []
     for rid in rids:
-        m = one(rid, a.run)
-        rows.append({"record_id": rid, **{k: (v if not isinstance(v, dict) else json.dumps(v)) for k, v in m.items()}})
+        runs = [x.strip() for x in a.runs.split(",") if x.strip()] if a.runs else ([a.run] + [r for r in runs_of(rid) if r != a.run])
+        m = one(rid, runs)
+        rows.append({"record_id": rid, "runs": "|".join(runs), **{k: (v if not isinstance(v, dict) else json.dumps(v)) for k, v in m.items()}})
         print(f"{rid}: tasks {m['tasks_primary']}/{m['tasks_run']} ({m['tasks_matched']} matched), estimands both {m['estimands_both']} (+{m['estimands_only_primary']}/+{m['estimands_only_run']} one side), "
               f"estimates stable {m['estimates_stable']}, differ {m['estimates_differ']}, missing {m['estimates_missing']}, extra {m['estimates_extra_in_run']}; design agreement {m['design_agreement']}")
     if a.all and rows:
