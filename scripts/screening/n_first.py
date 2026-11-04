@@ -141,6 +141,16 @@ def routing(rows):
     return out
 
 
+def upper95(k, n):
+    """One-sided 95% Clopper-Pearson upper bound for k errors in n."""
+    if k >= n:
+        return 1.0
+    if k == 0:
+        return 1 - 0.05 ** (1 / n)
+    from scipy.stats import beta
+    return float(beta.ppf(0.95, k + 1, n - k))
+
+
 def score(a):
     lab = json.load(open(a.score)).get("labels", {})
     rt = {r["record_id"]: r for r in csv.DictReader((SS / "n_first_routing.csv").open())}
@@ -164,6 +174,13 @@ def score(a):
     print(f"{n} papers with a human gate label: model agrees on {agree}; routed {routed} (of them wrong {routed_wrong}); not routed and wrong: {kept_wrong}")
     for r in rows:
         print("  ", r)
+    xk = SS / "n_sample_excluded_key.csv"                            # the second set: automatic exclusions with passes mixed in
+    gate = {r["record_id"]: r["gate"] for r in csv.DictReader(xk.open())} if xk.exists() else {}
+    for g in ("excluded", "passed"):
+        sub = [r for r in rows if gate.get(r[0]) == g]
+        if sub:
+            k = sum(r[-1] == "WRONG" for r in sub)
+            print(f"the gate's automatic {g}: {len(sub)} labelled, {k} wrong; one-sided 95% upper bound on the error rate {upper95(k, len(sub)):.3f}")
 
 
 def main():

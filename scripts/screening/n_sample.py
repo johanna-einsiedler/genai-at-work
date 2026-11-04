@@ -220,6 +220,55 @@ def draw(a):
     print("snippets per paper (cue / other): median", sorted(k['n_snippets_cue'] for k in keyrows)[len(keyrows) // 2], "/", sorted(k['n_snippets_other'] for k in keyrows)[len(keyrows) // 2])
 
 
+def draw_excluded(a):
+    """The validation draw: papers the gate pass excludes on its own (both runs false and certain, an individual unit,
+    not routed), stratified toward the band under the cutoff where a misread flips the gate; the pilot's papers left
+    out. Mixed in unmarked, --decoys papers the gate passes on its own (two thirds in 201-499, a third at 500 or more),
+    so that the reader is not primed toward exclusion; the 60 exclusions are the same draw with or without them.
+    Writes n_sample/excluded.html (a neutral heading) and n_sample_excluded_key.csv (column gate: excluded / passed)."""
+    pool = {}
+    for l in (ROOT / "data" / "abstracts" / "pool.jsonl").open():
+        d = json.loads(l); pool[d["record_id"]] = d
+    rt = {r["record_id"]: r for r in csv.DictReader((SS / "n_first_routing.csv").open())}
+    runs = {}
+    for r in csv.DictReader((SS / "n_first.csv").open()):
+        runs.setdefault(r["record_id"], {})[r["run"]] = r
+    pilot = {r["record_id"] for r in csv.DictReader(KEY.open())} if KEY.exists() else set()
+    auto_ex = [rid for rid, r in rt.items() if r["route"] == "0" and r["verdict"] == "false" and rid not in pilot and (TXT_DIR / f"{rid}.txt").exists()]
+    nmax = lambda rid: max((num(runs[rid][k]["n_max"]) or -1) for k in runs.get(rid, {}))
+    bands = {"100-200": [x for x in auto_ex if 100 <= nmax(x) <= 200], "50-99": [x for x in auto_ex if 50 <= nmax(x) < 100], "<50": [x for x in auto_ex if 0 <= nmax(x) < 50]}
+    want = {"100-200": a.n // 2, "50-99": a.n // 4, "<50": a.n - a.n // 2 - a.n // 4}
+    rng = random.Random(a.seed + 1)
+    picked = []
+    for b, k in want.items():
+        picked += [(rid, b) for rid in rng.sample(bands[b], min(k, len(bands[b])))]
+    rng.shuffle(picked)
+    auto_in = [rid for rid, r in rt.items() if r["route"] == "0" and r["verdict"] == "true" and rid not in pilot and (TXT_DIR / f"{rid}.txt").exists()]
+    dbands = {"201-499": [x for x in auto_in if 200 < nmax(x) < 500], "500+": [x for x in auto_in if nmax(x) >= 500]}
+    dwant = {"201-499": a.decoys - a.decoys // 3, "500+": a.decoys // 3}
+    rng2 = random.Random(a.seed + 2)
+    decoys = []
+    for b, k in dwant.items():
+        decoys += [(rid, b) for rid in rng2.sample(dbands[b], min(k, len(dbands[b])))]
+    picked = [(rid, b, "excluded") for rid, b in picked] + [(rid, b, "passed") for rid, b in decoys]
+    rng2.shuffle(picked)
+    items, keyrows = [], []
+    for rid, b, gate in picked:
+        p = pool.get(rid, {}); sn = snippets(rid); r1 = runs[rid].get("r1", {}); r2 = runs[rid].get("r2", {})
+        items.append({"rid": rid, "title": p.get("title") or rid, "n_pages": len(pages_of(rid)), "snips": sn})
+        keyrows.append({"record_id": rid, "gate": gate, "band": b, "title": (p.get("title") or "")[:140], "gate_n_max_r1": r1.get("n_max"), "gate_n_max_r2": r2.get("n_max"), "gate_units": r1.get("units"), "gate_quote": (r1.get("quote") or "")[:300], "gate_page": r1.get("page"),
+                        "n_snippets_cue": sum(1 for x in sn if x["score"] > 0), "n_snippets_other": sum(1 for x in sn if x["score"] == 0)})
+    OUT.mkdir(parents=True, exist_ok=True)
+    html_ = page(items).replace("Sample size: the analysed number of people, from the text's own numbers", "Sample size: the analysed number of people, second set")
+    html_ = html_.replace("n_sample:", "n_sample_excluded:").replace("'n_sample_'+", "'n_sample_set2_'+")     # the storage key kept, so labels already typed survive
+    (OUT / "excluded.html").write_text(html_, encoding="utf-8")
+    with (SS / "n_sample_excluded_key.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(keyrows[0].keys())); w.writeheader(); w.writerows(keyrows)
+    print(f"{len(items)} papers -> {OUT / 'excluded.html'}; key -> {SS / 'n_sample_excluded_key.csv'}")
+    print("auto-excluded pool:", len(auto_ex), "| bands available:", {b: len(v) for b, v in bands.items()}, "| auto-passed pool:", len(auto_in), {b: len(v) for b, v in dbands.items()},
+          "| drawn:", Counter((g, b) for _, b, g in picked))
+
+
 def score(a):
     key = {r["record_id"]: r for r in csv.DictReader(KEY.open())}
     lab = json.load(open(a.score)).get("labels", {})
@@ -245,10 +294,13 @@ def score(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--draw", action="store_true"); ap.add_argument("--seed", type=int, default=20261103); ap.add_argument("--score", metavar="LABELS_JSON"); ap.add_argument("--cutoff", type=int, default=200)
+    ap.add_argument("--draw", action="store_true"); ap.add_argument("--draw-excluded", action="store_true"); ap.add_argument("--n", type=int, default=60); ap.add_argument("--decoys", type=int, default=15)
+    ap.add_argument("--seed", type=int, default=20261103); ap.add_argument("--score", metavar="LABELS_JSON"); ap.add_argument("--cutoff", type=int, default=200)
     a = ap.parse_args()
     if a.draw:
         draw(a)
+    elif a.draw_excluded:
+        draw_excluded(a)
     elif a.score:
         score(a)
     else:
