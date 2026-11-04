@@ -1,6 +1,6 @@
 # Split extraction, a trial — An eyecare foundation model for clinical assistance: a randomized controlled trial (1e7f5b284602)
 
-Four passes run 2026-11-02 06:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 153,037 input and 127,723 output tokens, about $1.84. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:52 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 154,107 input and 132,136 output tokens, about $1.89. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -777,33 +777,34 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 13 ✓) |
-| research_design | "field_rct" (p. 3 ✓) |
+| scale | "micro" (p. 8 ✓) |
+| research_design | "field_rct" (p. 5 ✓) |
+| identification_strategy | "random_assignment" (p. 13 ✓) |
 | experimental_design | "across_person" (p. 13 ✓) |
 | unit_of_analysis | "individual" (p. 13 ✓) |
-| data_source | ["experimental_data"] (p. 13 ✓) |
+| data_source | ["experimental_data"] (p. 5 ✓) |
 | period_start_year | 2025 (p. 13 ✓) |
 | period_start_month | 1 |
 | period_end_year | 2025 (p. 13 ✓) |
 | period_end_month | 3 |
-| sample_size | 668 (p. 13 ✓) |
+| sample_size | 668 (p. 5 ✓) |
 | preregistered | "yes" (p. 11 ✓) |
-| incentivized | "not_stated" (p. 13 ✓) |
-| focus_topic | ["productivity"] (p. 8 ✓) |
+| incentivized | "not_stated" (p. 1 ✗) |
+| focus_topic | ["substitute_complement", "productivity"] (p. 1 ✓) |
 | focus_dimension | ["supply"] (p. 8 ✓) |
-| study_notes | "The paper conducts reader studies, a real-world prospective study, and an RCT; the main design coded is the RCT." |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Visual question answering" |
-| task_label | "other" [proposed: visual question answering] (p. 12 ✓) |
-| soc_major_group | "29" (p. 12 ✓) |
-| task_structure | "open_ended" (p. 12 ✓) |
-| task_embodiment | "remote" (p. 12 ✓) |
-| task_notes | "Answers evaluated on a Likert scale." |
+| task_name | "head-to-head comparison for 300 pairs of VQA with ophthalmologists" |
+| task_label | "problem_solving_reasoning" (p. 5 ✓) |
+| soc_major_group | "29" (p. 11 ✓) |
+| task_structure | "open_ended" (p. 11 ✓) |
+| task_embodiment | "remote" (p. 5 ✓) |
+| task_notes | null |
 
 **Arm C**
 
@@ -813,18 +814,18 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | arm_label | "Ophthalmologists" |
 | is_baseline | true |
 | control_type | "expert_benchmark" (p. 3 ✓) |
-| sample_population | "Two junior ophthalmologists and two senior ophthalmologists" (p. 12 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
-| sample_expertise | "mixed" (p. 12 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
-| countries | ["China"] (p. 12 ✓) |
+| sample_population | "Two junior ophthalmologists and two senior ophthalmologists" (p. 11 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
+| sample_expertise | "mixed" (p. 11 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| countries | ["online, unspecified"] (p. 11 ✓) |
 | n_arm | 1200 (p. 3 ✓) |
 | arm_description | "Ophthalmologists answering visually based questions without AI assistance" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 12 ✓) |
-| ai_role | "none" (p. 12 ✓) |
-| is_agentic | null (p. 12 ✓) |
-| ai_measure | null (p. 12 ✓) |
+| ai_model | null (p. 11 ✓) |
+| ai_role | "none" (p. 11 ✓) |
+| is_agentic | null (p. 11 ✓) |
+| ai_measure | null (p. 11 ✓) |
 
 **Arm T1**
 
@@ -834,29 +835,29 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | arm_label | "EyeFM" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "EyeFM" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: AI system] (p. 3 ✓) |
-| sample_expertise | "not_applicable" (p. 3 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["China"] (p. 12 ✓) |
+| sample_population | "AI model" (p. 11 ✓) |
+| sample_population_type | "other" [proposed: AI model] (p. 11 ✓) |
+| sample_expertise | "not_applicable" (p. 11 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| countries | ["online, unspecified"] (p. 11 ✓) |
 | n_arm | 300 (p. 3 ✓) |
 | arm_description | "EyeFM generating answers alone" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM" (p. 3 ✓) |
-| ai_role | "ai_only" (p. 3 ✓) |
-| is_agentic | false (p. 3 ✓) |
-| ai_measure | "experimental_access" (p. 3 ✓) |
+| ai_model | "EyeFM" (p. 11 ✓) |
+| ai_role | "ai_only" (p. 11 ✓) |
+| is_agentic | false (p. 11 ✓) |
+| ai_measure | "experimental_access" (p. 11 ✓) |
 
 ### Task T2
 
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Multicountry reader study for common diseases" |
-| task_label | "classification_detection" (p. 12 ✓) |
-| soc_major_group | "29" (p. 12 ✓) |
-| task_structure | "closed" (p. 12 ✓) |
-| task_embodiment | "remote" (p. 12 ✓) |
+| task_name | "multicountry reader study for common diseases" |
+| task_label | "classification_detection" (p. 11 ✓) |
+| soc_major_group | "29" (p. 11 ✓) |
+| task_structure | "closed" (p. 11 ✓) |
+| task_embodiment | "remote" (p. 11 ✓) |
 | task_notes | null |
 
 **Arm T2**
@@ -875,10 +876,10 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | n_arm | null (p. 3 ✓) |
 | arm_description | "Ophthalmologists reading CFPs without AI assistance" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 12 ✓) |
-| ai_role | "none" (p. 12 ✓) |
-| is_agentic | null (p. 12 ✓) |
-| ai_measure | null (p. 12 ✓) |
+| ai_model | null (p. 3 ✓) |
+| ai_role | "none" (p. 3 ✓) |
+| is_agentic | null (p. 3 ✓) |
+| ai_measure | null (p. 3 ✓) |
 
 **Arm T3**
 
@@ -917,10 +918,10 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | n_arm | null (p. 8 ✓) |
 | arm_description | "Ophthalmologists reading CFPs with original EyeFM copilot" (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM original model" (p. 12 ✓) |
-| ai_role | "ai_advice" (p. 12 ✓) |
-| is_agentic | false (p. 12 ✓) |
-| ai_measure | "experimental_access" (p. 12 ✓) |
+| ai_model | "EyeFM original version" (p. 8 ✓) |
+| ai_role | "ai_advice" (p. 8 ✓) |
+| is_agentic | false (p. 8 ✓) |
+| ai_measure | "experimental_access" (p. 8 ✓) |
 
 **Arm T5**
 
@@ -938,10 +939,10 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | n_arm | null (p. 3 ✓) |
 | arm_description | "Ophthalmologists reading CFPs with human-in-the-loop EyeFM copilot" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM’s human-in-the-loop version" (p. 12 ✓) |
-| ai_role | "ai_advice" (p. 12 ✓) |
-| is_agentic | false (p. 12 ✓) |
-| ai_measure | "experimental_access" (p. 12 ✓) |
+| ai_model | "EyeFM human-in-the-loop version" (p. 8 ✓) |
+| ai_role | "ai_advice" (p. 8 ✓) |
+| is_agentic | false (p. 8 ✓) |
+| ai_measure | "experimental_access" (p. 8 ✓) |
 
 **Arm T6**
 
@@ -951,18 +952,18 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | arm_label | "EyeFM model (original)" |
 | is_baseline | true |
 | control_type | "ai_alone" (p. 8 ✓) |
-| sample_population | "EyeFM original model" (p. 12 ✓) |
-| sample_population_type | "other" [proposed: AI system] (p. 12 ✓) |
-| sample_expertise | "not_applicable" (p. 12 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
+| sample_population | "AI model" (p. 5 ✓) |
+| sample_population_type | "other" [proposed: AI model] (p. 5 ✓) |
+| sample_expertise | "not_applicable" (p. 5 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | null (p. 8 ✓) |
 | arm_description | "Original EyeFM model predicting alone" (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM original model" (p. 12 ✓) |
-| ai_role | "ai_only" (p. 12 ✓) |
-| is_agentic | false (p. 12 ✓) |
-| ai_measure | "experimental_access" (p. 12 ✓) |
+| ai_model | "EyeFM original model" (p. 5 ✓) |
+| ai_role | "ai_only" (p. 5 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 5 ✓) |
 
 **Arm T7**
 
@@ -972,18 +973,18 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | arm_label | "EyeFM model (human-in-the-loop)" |
 | is_baseline | false |
 | control_type | null (p. 8 ✓) |
-| sample_population | "EyeFM’s human-in-the-loop version" (p. 12 ✓) |
-| sample_population_type | "other" [proposed: AI system] (p. 12 ✓) |
-| sample_expertise | "not_applicable" (p. 12 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
+| sample_population | "AI model" (p. 5 ✓) |
+| sample_population_type | "other" [proposed: AI model] (p. 5 ✓) |
+| sample_expertise | "not_applicable" (p. 5 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | null (p. 8 ✓) |
 | arm_description | "Human-in-the-loop EyeFM model predicting alone" (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM’s human-in-the-loop version" (p. 12 ✓) |
-| ai_role | "ai_only" (p. 12 ✓) |
-| is_agentic | false (p. 12 ✓) |
-| ai_measure | "experimental_access" (p. 12 ✓) |
+| ai_model | "EyeFM human-in-the-loop" (p. 5 ✓) |
+| ai_role | "ai_only" (p. 5 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 5 ✓) |
 
 ### Task T3
 
@@ -991,10 +992,10 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 |---|---|
 | task_id | "T3" |
 | task_name | "Reader study for rare disease" |
-| task_label | "classification_detection" (p. 12 ✓) |
-| soc_major_group | "29" (p. 12 ✓) |
-| task_structure | "closed" (p. 12 ✓) |
-| task_embodiment | "remote" (p. 12 ✓) |
+| task_label | "classification_detection" (p. 11 ✓) |
+| soc_major_group | "29" (p. 11 ✓) |
+| task_structure | "closed" (p. 11 ✓) |
+| task_embodiment | "remote" (p. 11 ✓) |
 | task_notes | null |
 
 **Arm T8**
@@ -1009,7 +1010,7 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "mixed" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
-| countries | ["China"] (p. 12 ✓) |
+| countries | ["China"] (p. 11 ✓) |
 | n_arm | null (p. 5 ✓) |
 | arm_description | "Ophthalmologists diagnosing rare diseases without copilot" (p. 5 ✓) |
 | arm_notes | null |
@@ -1030,11 +1031,11 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "mixed" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
-| countries | ["China"] (p. 12 ✓) |
+| countries | ["China"] (p. 11 ✓) |
 | n_arm | null (p. 5 ✓) |
 | arm_description | "Ophthalmologists diagnosing rare diseases with EyeFM copilot" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM" (p. 12 ✓) |
+| ai_model | "EyeFM copilot" (p. 12 ✓) |
 | ai_role | "ai_advice" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
@@ -1044,11 +1045,11 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | field | value |
 |---|---|
 | task_id | "T4" |
-| task_name | "Reader study for image report writing" |
-| task_label | "writing" (p. 12 ✓) |
+| task_name | "reader study for image report" |
+| task_label | "writing" (p. 11 ✓) |
 | soc_major_group | "29" (p. 12 ✓) |
-| task_structure | "open_ended" (p. 12 ✓) |
-| task_embodiment | "remote" (p. 12 ✓) |
+| task_structure | "open_ended" (p. 11 ✓) |
+| task_embodiment | "remote" (p. 11 ✓) |
 | task_notes | null |
 
 **Arm T10**
@@ -1059,7 +1060,7 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | arm_label | "No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "12 ophthalmologists (six junior and six senior)" (p. 12 ✓) |
+| sample_population | "12 ophthalmologists (six junior and six senior) from seven Chinese centers" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "mixed" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
@@ -1080,7 +1081,7 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | arm_label | "EyeFM aided" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "12 ophthalmologists (six junior and six senior)" (p. 12 ✓) |
+| sample_population | "12 ophthalmologists (six junior and six senior) from seven Chinese centers" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "mixed" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
@@ -1089,7 +1090,7 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | arm_description | "Ophthalmologists drafting reports with EyeFM copilot" (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "EyeFM" (p. 12 ✓) |
-| ai_role | "open_ended_assistance" (p. 12 ✓) |
+| ai_role | "ai_advice" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
 
@@ -1099,10 +1100,10 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 |---|---|
 | task_id | "T5" |
 | task_name | "Real-world study in primary care center" |
-| task_label | "classification_detection" (p. 6 ✓) |
+| task_label | "classification_detection" (p. 5 ✗) |
 | soc_major_group | "29" (p. 12 ✓) |
-| task_structure | "closed" (p. 13 ✓) |
-| task_embodiment | "co_present" (p. 12 ✓) |
+| task_structure | "closed" (p. 5 ✗) |
+| task_embodiment | "co_present" (p. 5 ✗) |
 | task_notes | null |
 
 **Arm T12**
@@ -1115,7 +1116,7 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | control_type | "no_ai_prior" (p. 12 ✓) |
 | sample_population | "One junior primary care provider" (p. 12 ✓) |
 | sample_population_type | "professionals_out_of_domain" (p. 12 ✓) |
-| sample_expertise | "intermediate" (p. 12 ✓) |
+| sample_expertise | "novice" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["China"] (p. 12 ✓) |
 | n_arm | null (p. 12 ✓) |
@@ -1136,13 +1137,13 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | control_type | null (p. 12 ✓) |
 | sample_population | "One junior primary care provider" (p. 12 ✓) |
 | sample_population_type | "professionals_out_of_domain" (p. 12 ✓) |
-| sample_expertise | "intermediate" (p. 12 ✓) |
+| sample_expertise | "novice" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["China"] (p. 12 ✓) |
 | n_arm | null (p. 12 ✓) |
 | arm_description | "Diagnosis by junior primary care provider with EyeFM" (p. 12 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM" (p. 12 ✓) |
+| ai_model | "EyeFM copilot" (p. 12 ✓) |
 | ai_role | "ai_advice" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
@@ -1152,11 +1153,11 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | field | value |
 |---|---|
 | task_id | "T6" |
-| task_name | "Real-world study in tertiary care center (CFP)" |
-| task_label | "classification_detection" (p. 13 ✓) |
+| task_name | "participants at tertiary care center receiving CFP examination" |
+| task_label | "classification_detection" (p. 6 ✓) |
 | soc_major_group | "29" (p. 12 ✓) |
-| task_structure | "closed" (p. 12 ✓) |
-| task_embodiment | "co_present" (p. 12 ✓) |
+| task_structure | "closed" (p. 6 ✓) |
+| task_embodiment | "co_present" (p. 6 ✓) |
 | task_notes | null |
 
 **Arm T14**
@@ -1196,7 +1197,7 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | n_arm | 196 (p. 6 ✓) |
 | arm_description | "Diagnosis by junior ophthalmologists using CFP with EyeFM" (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM" (p. 12 ✓) |
+| ai_model | "EyeFM copilot" (p. 12 ✓) |
 | ai_role | "ai_advice" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
@@ -1206,11 +1207,11 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | field | value |
 |---|---|
 | task_id | "T7" |
-| task_name | "Real-world study in tertiary care center (CFP + OCT)" |
-| task_label | "classification_detection" (p. 13 ✓) |
+| task_name | "participants at tertiary care center undergoing both CFP and OCT examination" |
+| task_label | "classification_detection" (p. 6 ✓) |
 | soc_major_group | "29" (p. 12 ✓) |
-| task_structure | "closed" (p. 12 ✓) |
-| task_embodiment | "co_present" (p. 12 ✓) |
+| task_structure | "closed" (p. 6 ✓) |
+| task_embodiment | "co_present" (p. 6 ✓) |
 | task_notes | null |
 
 **Arm T16**
@@ -1250,7 +1251,7 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | n_arm | 133 (p. 5 ✓) |
 | arm_description | "Diagnosis by junior ophthalmologists using CFP and OCT with EyeFM" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM" (p. 12 ✓) |
+| ai_model | "EyeFM copilot" (p. 12 ✓) |
 | ai_role | "ai_advice" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
@@ -1260,12 +1261,12 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | field | value |
 |---|---|
 | task_id | "T8" |
-| task_name | "Double-masked RCT for clinical evidence of EyeFM copilot" |
-| task_label | "classification_detection" (p. 8 ✓) |
+| task_name | "Double-masked RCT in the scenario of fundus disease screening" |
+| task_label | "classification_detection" (p. 5 ✓) |
 | soc_major_group | "29" (p. 13 ✓) |
-| task_structure | "closed" (p. 13 ✓) |
-| task_embodiment | "co_present" (p. 13 ✓) |
-| task_notes | "Outcomes include standardisation score of reports, which involves open-ended writing as well." |
+| task_structure | "closed" (p. 5 ✓) |
+| task_embodiment | "co_present" (p. 5 ✓) |
+| task_notes | null |
 
 **Arm T18**
 
@@ -1275,14 +1276,14 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "16 ophthalmologists" (p. 13 ✓) |
+| sample_population | "Sixteen ophthalmologists" (p. 13 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 13 ✓) |
 | sample_expertise | "mixed" (p. 13 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 13 ✓) |
 | countries | ["China"] (p. 13 ✓) |
 | n_arm | 334 (p. 2 ✓) |
 | arm_description | "Standard screening by ophthalmologists alone" (p. 2 ✓) |
-| arm_notes | "16 ophthalmologists randomized 1:1, so 8 per arm, assessing 334 participants." |
+| arm_notes | null |
 | ai_model | null (p. 13 ✓) |
 | ai_role | "none" (p. 13 ✓) |
 | is_agentic | null (p. 13 ✓) |
@@ -1296,22 +1297,22 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | arm_label | "Intervention group" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "16 ophthalmologists" (p. 13 ✓) |
+| sample_population | "Sixteen ophthalmologists" (p. 13 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 13 ✓) |
 | sample_expertise | "mixed" (p. 13 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 13 ✓) |
 | countries | ["China"] (p. 13 ✓) |
 | n_arm | 334 (p. 2 ✓) |
 | arm_description | "Screening by ophthalmologists with EyeFM copilot" (p. 2 ✓) |
-| arm_notes | "8 ophthalmologists in this arm assessed 334 participants." |
-| ai_model | "EyeFM" (p. 13 ✓) |
+| arm_notes | null |
+| ai_model | "EyeFM copilot" (p. 13 ✓) |
 | ai_role | "ai_advice" (p. 13 ✓) |
 | is_agentic | false (p. 13 ✓) |
 | ai_measure | "experimental_access" (p. 13 ✓) |
 
 ## The assembled record and its checks
 
-8 task(s), 20 arm(s), 30 result row(s) (15 reference-arm rows, 30 marked main). Quotes found: 361/361.
+8 task(s), 20 arm(s), 30 result row(s) (15 reference-arm rows, 30 marked main). Quotes found: 352/362.
 
 ### Result rows
 
@@ -1348,8 +1349,18 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | T8 | T18 |  | Patient compliance with referral suggestion | participants with retinal abnormalities | 2-week follow-up | reference | ✓ | 173 | 20.2 |  |  |  |  | text |
 | T8 | T19 | T18 | Patient compliance with referral suggestion | participants with retinal abnormalities | 2-week follow-up | main | ✓ | 167 | 37.7 |  |  |  | <0.01 | text |
 
-### Checks: 2 failing, 82 warnings
+### Checks: 12 failing, 82 warnings
 
+- **fail** `study.incentivized` quote_not_found: quote not found in the PDF text (p. 1): "not stated"
+- **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 11): "medical knowledge in ophthalmology"
+- **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 11): "answer questions based on images"
+- **fail** `tasks[0].interdependence` quote_not_found: quote not found in the PDF text (p. 11): "independent questions"
+- **fail** `tasks[0].resources_context` quote_not_found: quote not found in the PDF text (p. 11): "FFA image"
+- **fail** `tasks[1].interdependence` quote_not_found: quote not found in the PDF text (p. 11): "independent cases"
+- **fail** `tasks[1].resources_context` quote_not_found: quote not found in the PDF text (p. 11): "CFPs"
+- **fail** `tasks[4].task_label` quote_not_found: quote not found in the PDF text (p. 5): "Real-world study in primary care center"
+- **fail** `tasks[4].task_structure` quote_not_found: quote not found in the PDF text (p. 5): "Real-world study in primary care center"
+- **fail** `tasks[4].task_embodiment` quote_not_found: quote not found in the PDF text (p. 5): "Real-world study in primary care center"
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 1500 exceeds sample_size 668
 - **fail** `tasks[1].arms` several_baselines: more than one baseline arm
 - **warn** `tasks[6].results[0].stats:n` number_on_page_not_in_quote: n = 205 is on the cited page but not in the quote
@@ -1365,53 +1376,53 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 - **warn** `tasks[7].results[11].finding_type` other_without_term: finding_type is other without a proposed term
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T2 on o_2a_spec_dme
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T2 on o_2a_time
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_spec_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_sens_dme
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_sens_amd
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_sens_gla
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_spec_dr
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_sens_dr
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_spec_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_sens_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_sens_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T3 on o_2a_spec_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_sens_dme
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_spec_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_spec_gla
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_time
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_sens_amd
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_sens_gla
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_spec_dr
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_sens_dr
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_spec_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_sens_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_sens_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs T6 on o_2a_spec_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_sens_dme
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_spec_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_spec_gla
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_time
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_sens_amd
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_sens_gla
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_spec_dr
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_sens_dr
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_spec_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_sens_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_sens_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T2 on o_2a_spec_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_sens_dme
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_spec_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_spec_gla
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_time
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_sens_amd
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_sens_gla
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_spec_dr
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_sens_dr
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_spec_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_sens_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_sens_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T3 on o_2a_spec_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_sens_dme
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_spec_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_spec_gla
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_time
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_sens_amd
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_sens_gla
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_spec_dr
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_sens_dr
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_spec_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_sens_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_sens_amd
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs T6 on o_2a_spec_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T7 vs T2 on o_2a_sens_dme
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T7 vs T2 on o_2a_spec_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T7 vs T2 on o_2a_spec_gla
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T7 vs T2 on o_2a_time
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T7 vs T2 on o_2a_sens_gla
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T7 vs T2 on o_2a_sens_amd
 - …
 
 ## Stability across runs (primary vs r2)
@@ -1419,21 +1430,21 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 - tasks: 7 of 8 aligned (13 in r2); arms 20 of 20; outcomes 21 of 44
 - estimands: 9 in both runs, 26 only here, 33 only in r2
 - estimates: 5 stable, 2 with a differing field, 8 without a counterpart in r2, 1 extra in r2 (1 matched by their cell under another estimand)
-- design cells equal: study 11/12, tasks 26/28, arms 48/56
+- design cells equal: study 12/13, tasks 27/28, arms 47/56
 
 Disagreements:
 
-- `study.period_start_year`: the runs give 2025 and 2024
-- `tasks[0].task_label`: the runs give 'other' and 'problem_solving_reasoning'
-- `tasks[0].arms[0].control_type`: the runs give 'expert_benchmark' and 'no_ai_concurrent'
+- `study.focus_topic`: the runs give ('productivity', 'substitute_complement') and ('productivity',)
 - `tasks[0].results[1]`: estimate est_1_vqa_rating: run r2 gives mean_ref=13.0, mean_treat=15.0
 - `tasks[4].arms[0].sample_population_type`: the runs give 'professionals_out_of_domain' and 'professionals_in_domain'
+- `tasks[4].arms[0].sample_expertise`: the runs give 'novice' and 'intermediate'
 - `tasks[5].task_embodiment`: the runs give 'co_present' and 'remote'
 - `tasks[5].arms[0].control_type`: the runs give 'no_ai_prior' and 'no_ai_concurrent'
 - `tasks[5].arms[0].sample_expertise`: the runs give 'intermediate' and 'mixed'
 - `tasks[7].arms[0].sample_population_type`: the runs give 'professionals_in_domain' and 'recipients'
-- `tasks[7].arms[0].sample_expertise`: the runs give 'mixed' and 'not_applicable'
+- `tasks[7].arms[0].sample_expertise`: the runs give 'mixed' and 'novice'
 - `tasks[7].arms[1].sample_population_type`: the runs give 'professionals_in_domain' and 'recipients'
-- `tasks[7].arms[1].sample_expertise`: the runs give 'mixed' and 'not_applicable'
+- `tasks[7].arms[1].sample_expertise`: the runs give 'mixed' and 'novice'
+- `tasks[7].arms[1].ai_model`: the runs give 'EyeFM copilot' and 'EyeFM'
 - `tasks[7].results[7]`: estimate est_3_score_overall: run r2 gives mean_ref=33.0, mean_treat=37.0
 - `tasks`: 8 tasks in the primary run, 13 in run r2

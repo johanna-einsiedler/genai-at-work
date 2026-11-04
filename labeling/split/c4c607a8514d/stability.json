@@ -20,14 +20,14 @@
   "design_agreement": {
    "study": [
     10,
-    12
+    13
    ],
    "tasks": [
-    15,
+    14,
     16
    ],
    "arms": [
-    57,
+    60,
     80
    ]
   },
@@ -78,20 +78,20 @@
    "out_average_offer_rate": "out_exp"
   },
   "estimands": {
-   "est_nps": "est_nps",
-   "est_exp_interaction": "est_average_offer_rate",
-   "est_sent": "est_negative_sentiment",
-   "est_ret2_cond": "est_retention_60d_all",
-   "est_ret3_cond": "est_retention_60d_cond",
-   "est_surv_rec": "est_recruiter_quality_index",
-   "est_surv_pos": "est_survey_positive_sentiment",
-   "est_start_cond": "est_job_started_cond",
-   "est_start_unc": "est_job_started_all",
+   "est_surv_int": "est_stressful",
+   "est_offer_unc": "est_job_offer_all",
    "est_score_walkin": "est_interview_score_walkin",
    "est_score_full": "est_interview_score_full",
+   "est_exp_interaction": "est_average_offer_rate",
+   "est_sent": "est_negative_sentiment",
+   "est_nps": "est_nps",
+   "est_surv_rec": "est_recruiter_quality_index",
+   "est_surv_pos": "est_survey_positive_sentiment",
+   "est_ret2_cond": "est_retention_60d_all",
+   "est_ret3_cond": "est_retention_60d_cond",
    "est_accept": "est_retention_120d_cond",
-   "est_surv_int": "est_stressful",
-   "est_offer_unc": "est_job_offer_all"
+   "est_start_cond": "est_job_started_cond",
+   "est_start_unc": "est_job_started_all"
   },
   "estimands_only_primary": [
    "est_ret1_unc",
@@ -774,12 +774,16 @@
  "design": {
   "study": {
    "scale": [
-    "meso",
-    "meso"
+    "micro",
+    "micro"
    ],
    "research_design": [
     "field_rct",
     "field_rct"
+   ],
+   "identification_strategy": [
+    "random_assignment",
+    "random_assignment"
    ],
    "experimental_design": [
     "across_person",
@@ -792,9 +796,7 @@
    "data_source": [
     [
      "experimental_data",
-     "firm_survey",
-     "private_admin_data",
-     "worker_household_survey"
+     "private_admin_data"
     ],
     [
      "experimental_data",
@@ -810,7 +812,7 @@
     2025
    ],
    "sample_size": [
-    64556,
+    67056,
     67056
    ],
    "preregistered": [
@@ -819,7 +821,7 @@
    ],
    "incentivized": [
     "yes",
-    "yes"
+    "not_stated"
    ],
    "focus_topic": [
     [
@@ -827,8 +829,7 @@
      "substitute_complement"
     ],
     [
-     "productivity",
-     "substitute_complement"
+     "productivity"
     ]
    ],
    "focus_dimension": [
@@ -837,7 +838,6 @@
      "supply"
     ],
     [
-     "demand",
      "supply"
     ]
    ]
@@ -846,7 +846,7 @@
    "T1": {
     "task_label": [
      "other",
-     "other"
+     "persuasion_negotiation"
     ],
     "soc_major_group": [
      "43",
@@ -864,7 +864,7 @@
    "T2": {
     "task_label": [
      "customer_interaction",
-     "other"
+     "persuasion_negotiation"
     ],
     "soc_major_group": [
      "43",
@@ -907,8 +907,8 @@
      "not_applicable"
     ],
     "task_structure": [
-     "closed",
-     "closed"
+     "open_ended",
+     "open_ended"
     ],
     "task_embodiment": [
      "remote",
@@ -923,11 +923,11 @@
      "no_ai_concurrent"
     ],
     "sample_population_type": [
-     "other",
+     "general_population",
      "general_population"
     ],
     "sample_expertise": [
-     "mixed",
+     "novice",
      "intermediate"
     ],
     "sample_representativeness": [
@@ -957,11 +957,11 @@
      null
     ],
     "sample_population_type": [
-     "other",
+     "general_population",
      "general_population"
     ],
     "sample_expertise": [
-     "mixed",
+     "novice",
      "intermediate"
     ],
     "sample_representativeness": [
@@ -970,11 +970,11 @@
     ],
     "ai_model": [
      "AI voice agent",
-     "AI voice agent"
+     null
     ],
     "ai_role": [
      "ai_only",
-     "ai_only"
+     "other"
     ],
     "is_agentic": [
      true,
@@ -991,11 +991,11 @@
      null
     ],
     "sample_population_type": [
-     "other",
+     "general_population",
      "general_population"
     ],
     "sample_expertise": [
-     "mixed",
+     "novice",
      "intermediate"
     ],
     "sample_representativeness": [
@@ -1025,11 +1025,11 @@
      null
     ],
     "sample_population_type": [
-     "other",
+     "general_population",
      "general_population"
     ],
     "sample_expertise": [
-     "mixed",
+     "novice",
      "intermediate"
     ],
     "sample_representativeness": [
@@ -1038,11 +1038,11 @@
     ],
     "ai_model": [
      "AI voice agent",
-     "AI voice agent"
+     null
     ],
     "ai_role": [
      "ai_only",
-     "ai_only"
+     "other"
     ],
     "is_agentic": [
      true,
@@ -1059,7 +1059,7 @@
      "no_ai_concurrent"
     ],
     "sample_population_type": [
-     "professionals_in_domain",
+     "general_population",
      "general_population"
     ],
     "sample_expertise": [
@@ -1093,7 +1093,7 @@
      null
     ],
     "sample_population_type": [
-     "professionals_in_domain",
+     "general_population",
      "general_population"
     ],
     "sample_expertise": [
@@ -1106,11 +1106,11 @@
     ],
     "ai_model": [
      "AI voice agent",
-     "AI voice agent"
+     null
     ],
     "ai_role": [
-     "other",
-     "ai_only"
+     "none",
+     "other"
     ],
     "is_agentic": [
      null,
@@ -1174,14 +1174,14 @@
     ],
     "ai_model": [
      "AI voice agent",
-     "AI voice agent"
+     null
     ],
     "ai_role": [
-     "other",
+     "human_review",
      "human_review"
     ],
     "is_agentic": [
-     null,
+     true,
      true
     ],
     "ai_measure": [
@@ -1195,7 +1195,7 @@
      "no_ai_concurrent"
     ],
     "sample_population_type": [
-     "other",
+     "general_population",
      "general_population"
     ],
     "sample_expertise": [
@@ -1229,7 +1229,7 @@
      null
     ],
     "sample_population_type": [
-     "other",
+     "general_population",
      "general_population"
     ],
     "sample_expertise": [
@@ -1242,11 +1242,11 @@
     ],
     "ai_model": [
      "AI voice agent",
-     "AI voice agent"
+     null
     ],
     "ai_role": [
-     "other",
-     "ai_only"
+     "none",
+     "other"
     ],
     "is_agentic": [
      null,

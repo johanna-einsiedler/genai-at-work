@@ -1,6 +1,6 @@
 # Split extraction, a trial — Lawyering in the Age of Artificial Intelligence (95494097f36a)
 
-Four passes run 2026-11-02 06:18 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 230,221 input and 73,178 output tokens, about $1.34. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:17 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 70,811 input and 17,869 output tokens, about $0.36. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -381,11 +381,12 @@ Distribution of difference in time taken
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 167 ✓) |
+| scale | "micro" (p. 152 ✓) |
 | research_design | "online_rct" (p. 167 ✓) |
+| identification_strategy | "random_assignment" (p. 152 ✓) |
 | experimental_design | "across_person" (p. 169 ✓) |
 | unit_of_analysis | "individual" (p. 152 ✓) |
-| data_source | ["experimental_data"] (p. 152 ✓) |
+| data_source | ["experimental_data"] (p. 167 ✓) |
 | period_start_year | 2023 (p. 167 ✓) |
 | period_start_month | 6 |
 | period_end_year | 2023 (p. 167 ✓) |
@@ -395,7 +396,7 @@ Distribution of difference in time taken
 | incentivized | "no" (p. 169 ✓) |
 | focus_topic | ["productivity", "inequality"] (p. 148 ✓) |
 | focus_dimension | ["supply"] (p. 148 ✓) |
-| study_notes | null |
+| study_notes | "The overall experiment had a within-person structure (participants completed two tasks with AI and two without), but for any individual task, the design is a concurrent comparison across two separate groups of participants (Group A vs. Group B). Hence, the design is coded as across_person." |
 
 ### Task T1
 
@@ -403,8 +404,8 @@ Distribution of difference in time taken
 |---|---|
 | task_id | "T1" |
 | task_name | "Complaint Drafting" |
-| task_label | "writing" (p. 213 ✓) |
-| soc_major_group | "23" (p. 213 ✓) |
+| task_label | "writing" (p. 168 ✓) |
+| soc_major_group | "23" (p. 168 ✓) |
 | task_structure | "open_ended" (p. 169 ✓) |
 | task_embodiment | "remote" (p. 167 ✓) |
 | task_notes | null |
@@ -417,7 +418,7 @@ Distribution of difference in time taken
 | arm_label | "No GPT-4" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 169 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 166 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 166 ✓) |
 | sample_population_type | "students" (p. 166 ✓) |
 | sample_expertise | "intermediate" (p. 166 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 166 ✓) |
@@ -438,7 +439,7 @@ Distribution of difference in time taken
 | arm_label | "With GPT-4" |
 | is_baseline | false |
 | control_type | null (p. 169 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 166 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 166 ✓) |
 | sample_population_type | "students" (p. 166 ✓) |
 | sample_expertise | "intermediate" (p. 166 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 166 ✓) |
@@ -446,9 +447,9 @@ Distribution of difference in time taken
 | n_arm | null (p. 169 ✓) |
 | arm_description | "Participants completed the assigned legal drafting tasks with access to GPT-4 via a specialized clone interface, after completing training on its effective use." (p. 169 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4 API" (p. 169 ✓) |
+| ai_model | "GPT-4" (p. 169 ✓) |
 | ai_role | "open_ended_assistance" (p. 169 ✓) |
-| is_agentic | false (p. 24 ✓) |
+| is_agentic | false (p. 169 ✓) |
 | ai_measure | "experimental_access" (p. 169 ✓) |
 
 ### Task T2
@@ -471,7 +472,7 @@ Distribution of difference in time taken
 | arm_label | "No GPT-4" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 169 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 166 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 166 ✓) |
 | sample_population_type | "students" (p. 166 ✓) |
 | sample_expertise | "intermediate" (p. 166 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 166 ✓) |
@@ -492,7 +493,7 @@ Distribution of difference in time taken
 | arm_label | "With GPT-4" |
 | is_baseline | false |
 | control_type | null (p. 169 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 166 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 166 ✓) |
 | sample_population_type | "students" (p. 166 ✓) |
 | sample_expertise | "intermediate" (p. 166 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 166 ✓) |
@@ -500,9 +501,9 @@ Distribution of difference in time taken
 | n_arm | null (p. 169 ✓) |
 | arm_description | "Participants completed the assigned legal drafting tasks with access to GPT-4 via a specialized clone interface, after completing training on its effective use." (p. 169 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4 API" (p. 169 ✓) |
+| ai_model | "GPT-4" (p. 169 ✓) |
 | ai_role | "open_ended_assistance" (p. 169 ✓) |
-| is_agentic | false (p. 24 ✓) |
+| is_agentic | false (p. 169 ✓) |
 | ai_measure | "experimental_access" (p. 169 ✓) |
 
 ### Task T3
@@ -511,7 +512,61 @@ Distribution of difference in time taken
 |---|---|
 | task_id | "T3" |
 | task_name | "Employee Handbook" |
-| task_label | "writing" (p. 23 ✓) |
+| task_label | "writing" (p. 168 ✓) |
+| soc_major_group | "23" (p. 168 ✓) |
+| task_structure | "open_ended" (p. 169 ✓) |
+| task_embodiment | "remote" (p. 167 ✓) |
+| task_notes | null |
+
+**Arm C**
+
+| field | value |
+|---|---|
+| arm_id | "C" |
+| arm_label | "No GPT-4" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 169 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 166 ✓) |
+| sample_population_type | "students" (p. 166 ✓) |
+| sample_expertise | "intermediate" (p. 166 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 166 ✓) |
+| countries | ["United States"] (p. 166 ✓) |
+| n_arm | null (p. 169 ✓) |
+| arm_description | "Participants completed the assigned legal drafting tasks without the assistance of GPT-4 or any other artificial intelligence tool." (p. 169 ✓) |
+| arm_notes | null |
+| ai_model | null (p. 169 ✓) |
+| ai_role | "none" (p. 169 ✓) |
+| is_agentic | null (p. 169 ✓) |
+| ai_measure | null (p. 169 ✓) |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "With GPT-4" |
+| is_baseline | false |
+| control_type | null (p. 169 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 166 ✓) |
+| sample_population_type | "students" (p. 166 ✓) |
+| sample_expertise | "intermediate" (p. 166 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 166 ✓) |
+| countries | ["United States"] (p. 166 ✓) |
+| n_arm | null (p. 169 ✓) |
+| arm_description | "Participants completed the assigned legal drafting tasks with access to GPT-4 via a specialized clone interface, after completing training on its effective use." (p. 169 ✓) |
+| arm_notes | null |
+| ai_model | "GPT-4" (p. 169 ✓) |
+| ai_role | "open_ended_assistance" (p. 169 ✓) |
+| is_agentic | false (p. 169 ✓) |
+| ai_measure | "experimental_access" (p. 169 ✓) |
+
+### Task T4
+
+| field | value |
+|---|---|
+| task_id | "T4" |
+| task_name | "Client Memo" |
+| task_label | "advising_recommending" (p. 23 ✓) |
 | soc_major_group | "23" (p. 23 ✓) |
 | task_structure | "open_ended" (p. 169 ✓) |
 | task_embodiment | "remote" (p. 167 ✓) |
@@ -525,7 +580,7 @@ Distribution of difference in time taken
 | arm_label | "No GPT-4" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 169 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 166 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 166 ✓) |
 | sample_population_type | "students" (p. 166 ✓) |
 | sample_expertise | "intermediate" (p. 166 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 166 ✓) |
@@ -546,7 +601,7 @@ Distribution of difference in time taken
 | arm_label | "With GPT-4" |
 | is_baseline | false |
 | control_type | null (p. 169 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 166 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 166 ✓) |
 | sample_population_type | "students" (p. 166 ✓) |
 | sample_expertise | "intermediate" (p. 166 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 166 ✓) |
@@ -554,68 +609,14 @@ Distribution of difference in time taken
 | n_arm | null (p. 169 ✓) |
 | arm_description | "Participants completed the assigned legal drafting tasks with access to GPT-4 via a specialized clone interface, after completing training on its effective use." (p. 169 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4 API" (p. 169 ✓) |
+| ai_model | "GPT-4" (p. 169 ✓) |
 | ai_role | "open_ended_assistance" (p. 169 ✓) |
-| is_agentic | false (p. 24 ✓) |
-| ai_measure | "experimental_access" (p. 169 ✓) |
-
-### Task T4
-
-| field | value |
-|---|---|
-| task_id | "T4" |
-| task_name | "Client Memo" |
-| task_label | "writing" (p. 168 ✗) |
-| soc_major_group | "23" (p. 168 ✗) |
-| task_structure | "open_ended" (p. 169 ✓) |
-| task_embodiment | "remote" (p. 167 ✓) |
-| task_notes | null |
-
-**Arm C**
-
-| field | value |
-|---|---|
-| arm_id | "C" |
-| arm_label | "No GPT-4" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 169 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 166 ✓) |
-| sample_population_type | "students" (p. 166 ✓) |
-| sample_expertise | "intermediate" (p. 166 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 166 ✓) |
-| countries | ["United States"] (p. 166 ✓) |
-| n_arm | null (p. 169 ✓) |
-| arm_description | "Participants completed the assigned legal drafting tasks without the assistance of GPT-4 or any other artificial intelligence tool." (p. 169 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 169 ✓) |
-| ai_role | "none" (p. 169 ✓) |
-| is_agentic | null (p. 169 ✓) |
-| ai_measure | null (p. 169 ✓) |
-
-**Arm T1**
-
-| field | value |
-|---|---|
-| arm_id | "T1" |
-| arm_label | "With GPT-4" |
-| is_baseline | false |
-| control_type | null (p. 169 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 166 ✓) |
-| sample_population_type | "students" (p. 166 ✓) |
-| sample_expertise | "intermediate" (p. 166 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 166 ✓) |
-| countries | ["United States"] (p. 166 ✓) |
-| n_arm | null (p. 169 ✓) |
-| arm_description | "Participants completed the assigned legal drafting tasks with access to GPT-4 via a specialized clone interface, after completing training on its effective use." (p. 169 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4 API" (p. 169 ✓) |
-| ai_role | "open_ended_assistance" (p. 169 ✓) |
-| is_agentic | false (p. 24 ✓) |
+| is_agentic | false (p. 169 ✓) |
 | ai_measure | "experimental_access" (p. 169 ✓) |
 
 ## The assembled record and its checks
 
-4 task(s), 8 arm(s), 36 result row(s) (16 reference-arm rows, 32 marked main). Quotes found: 192/196.
+4 task(s), 8 arm(s), 36 result row(s) (16 reference-arm rows, 32 marked main). Quotes found: 197/197.
 
 ### Result rows
 
@@ -658,14 +659,18 @@ Distribution of difference in time taken
 | T4 | C |  | Slope of time taken | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Difference (95% CI), row Client Memo |
 | T4 | T1 | C | Slope of time taken | full sample |  | main | ✓ |  |  |  | 0.03 |  |  | Table 4, col Difference (95% CI), row Client Memo |
 
-### Checks: 9 failing, 0 warnings
+### Checks: 5 failing, 8 warnings
 
-- **fail** `tasks[3].task_label` quote_not_found: quote not found in the PDF text (p. 168): "drafting a legal memorandum advising a client on a product liability issue."
-- **fail** `tasks[3].soc_major_group` quote_not_found: quote not found in the PDF text (p. 168): "drafting a legal memorandum advising a client on a product liability issue."
-- **fail** `tasks[3].knowledge_education` quote_not_found: quote not found in the PDF text (p. 168): "drafting a legal memorandum advising a client on a product liability issue. The task required participants to read four "
-- **fail** `tasks[3].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 211): "write an objective, predictive memo for ABC on the specific topic of whether ABC needs to put a warning on the barbeque "
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 59 does not appear in its quote
 - **fail** `tasks[0].results[4].stats:sd` number_not_in_quote: sd = 66.8 does not appear in its quote
 - **fail** `tasks[1].results[4].stats:sd` number_not_in_quote: sd = 31.09 does not appear in its quote
 - **fail** `tasks[2].results[4].stats:sd` number_not_in_quote: sd = 13.42 does not appear in its quote
 - **fail** `tasks[3].results[4].stats:sd` number_not_in_quote: sd = 72.96 does not appear in its quote
+- **warn** `exhibits[Table 1].panels[0].header[1]` exhibit_column_unreferenced: column “No GPT-4 (Std. Dev.)” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[2]` exhibit_column_unreferenced: column “With GPT-4 (Std. Dev.)” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[0].header[1]` exhibit_column_unreferenced: column “No GPT-4 (Std. Dev.)” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “With GPT-4 (Std. Dev.)” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[1]` exhibit_column_unreferenced: column “No GPT (95% CI)” of Table 3 is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[2]` exhibit_column_unreferenced: column “With GPT (95% CI)” of Table 3 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[1]` exhibit_column_unreferenced: column “No GPT (95% CI)” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[2]` exhibit_column_unreferenced: column “With GPT (95% CI)” of Table 4 is never cited although the panel is in use

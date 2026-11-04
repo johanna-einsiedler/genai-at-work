@@ -1,6 +1,6 @@
 # Split extraction, a trial — Examining the Impact of Generative AI on Users’ Voluntary Knowledge Contribution: Evidence from a Natural Experiment on Stack Overflow (0fbed6566882)
 
-Four passes run 2026-11-02 06:58 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 146,145 input and 69,838 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:49 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 147,215 input and 69,362 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -487,8 +487,9 @@ The figure displays the parallel trend plots for the outcomes. No numerical data
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 14 ✓) |
+| scale | "micro" (p. 16 ✓) |
 | research_design | "natural_experiment" (p. 12 ✓) |
+| identification_strategy | "difference_in_differences" (p. 16 ✓) |
 | experimental_design | "within_person" (p. 16 ✓) |
 | unit_of_analysis | "individual" (p. 16 ✓) |
 | data_source | ["online_platform_data"] (p. 14 ✓) |
@@ -497,23 +498,23 @@ The figure displays the parallel trend plots for the outcomes. No numerical data
 | period_end_year | 2022 (p. 14 ✓) |
 | period_end_month | 12 |
 | sample_size | 223696 (p. 14 ✓) |
-| preregistered | "not_stated" (p. 14 ✓) |
-| incentivized | "no" (p. 5 ✓) |
-| focus_topic | ["productivity"] (p. 3 ✓) |
+| preregistered | "not_stated" (p. 1 ✓) |
+| incentivized | "not_stated" (p. 1 ✓) |
+| focus_topic | ["productivity"] (p. 18 ✓) |
 | focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The paper uses observational platform data from Stack Overflow, employing a difference-in-differences estimator to evaluate the impact of ChatGPT usage on answer provision." |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Knowledge contribution on Stack Overflow" |
+| task_name | "Generating answers to questions posted on the Stack Overflow platform" |
 | task_label | "programming" (p. 10 ✓) |
 | soc_major_group | "15" (p. 12 ✓) |
-| task_structure | "open_ended" (p. 10 ✓) |
+| task_structure | "open_ended" (p. 14 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "Participants answered coding and software development questions on the Stack Overflow platform." |
+| task_notes | null |
 
 **Arm C**
 
@@ -525,12 +526,12 @@ The figure displays the parallel trend plots for the outcomes. No numerical data
 | control_type | "no_ai_concurrent" (p. 13 ✓) |
 | sample_population | "users who did not employ ChatGPT" (p. 13 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
-| sample_expertise | "mixed" (p. 12 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| sample_expertise | "expert" (p. 12 ✓) |
+| sample_representativeness | "population_wide" (p. 14 ✓) |
 | countries | ["online, unspecified"] (p. 12 ✓) |
 | n_arm | null (p. 13 ✓) |
 | arm_description | "Users who did not employ ChatGPT to generate answers." (p. 13 ✓) |
-| arm_notes | "Sample sizes for the specific control and treated arms are not distinctly broken down for users in the text." |
+| arm_notes | null |
 | ai_model | null (p. 13 ✓) |
 | ai_role | "none" (p. 13 ✓) |
 | is_agentic | null (p. 13 ✓) |
@@ -546,8 +547,8 @@ The figure displays the parallel trend plots for the outcomes. No numerical data
 | control_type | "no_ai_prior" (p. 30 ✓) |
 | sample_population | "users before the launch of ChatGPT" (p. 14 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
-| sample_expertise | "mixed" (p. 12 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| sample_expertise | "expert" (p. 12 ✓) |
+| sample_representativeness | "population_wide" (p. 14 ✓) |
 | countries | ["online, unspecified"] (p. 12 ✓) |
 | n_arm | null (p. 30 ✓) |
 | arm_description | "Users' writing before utilizing ChatGPT." (p. 30 ✓) |
@@ -567,20 +568,20 @@ The figure displays the parallel trend plots for the outcomes. No numerical data
 | control_type | null (p. 12 ✓) |
 | sample_population | "users who generated answers similar to those produced by ChatGPT" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
-| sample_expertise | "mixed" (p. 12 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| sample_expertise | "expert" (p. 12 ✓) |
+| sample_representativeness | "population_wide" (p. 14 ✓) |
 | countries | ["online, unspecified"] (p. 12 ✓) |
 | n_arm | 29478 (p. 15 ✓) |
 | arm_description | "Users who utilized ChatGPT to provide answers." (p. 12 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT" (p. 12 ✓) |
-| ai_role | "open_ended_assistance" (p. 9 ✓) |
-| is_agentic | false (p. 9 ✓) |
+| ai_role | "open_ended_assistance" (p. 13 ✓) |
+| is_agentic | false (p. 12 ✓) |
 | ai_measure | "observed_usage" (p. 12 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 29 result row(s) (13 reference-arm rows, 26 marked main). Quotes found: 101/101.
+1 task(s), 3 arm(s), 29 result row(s) (13 reference-arm rows, 26 marked main). Quotes found: 101/102.
 
 ### Result rows
 
@@ -616,8 +617,9 @@ The figure displays the parallel trend plots for the outcomes. No numerical data
 | T1 | T1 |  | Difference in readability from ChatGPT style | Full sample | Post-ban | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T2 | T1 | Difference in readability from ChatGPT style | Full sample | Post-ban | main | ✓ |  |  |  | 1.868 |  |  | text |
 
-### Checks: 1 failing, 76 warnings
+### Checks: 2 failing, 76 warnings
 
+- **fail** `tasks[0].interdependence` quote_not_found: quote not found in the PDF text (p. 1): "generating answers to questions posted on the Stack Overflow platform"
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 578480 is on the cited page but not in the quote
 - **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 578480 is on the cited page but not in the quote
@@ -686,10 +688,12 @@ The figure displays the parallel trend plots for the outcomes. No numerical data
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 3; outcomes 3 of 13
 - estimands: 9 in both runs, 18 only here, 0 only in r2
 - estimates: 6 stable, 0 with a differing field, 10 without a counterpart in r2, 7 extra in r2
-- design cells equal: study 11/12, tasks 4/4, arms 14/16
+- design cells equal: study 12/13, tasks 4/4, arms 12/16
 
 Disagreements:
 
-- `study.scale`: the runs give 'micro' and 'meso'
-- `tasks[0].arms[0].sample_representativeness`: the runs give 'non_representative_sample' and 'population_wide'
-- `tasks[0].arms[2].sample_representativeness`: the runs give 'non_representative_sample' and 'population_wide'
+- `study.incentivized`: the runs give 'not_stated' and 'no'
+- `tasks[0].arms[0].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[0].arms[0].sample_representativeness`: the runs give 'population_wide' and 'non_representative_sample'
+- `tasks[0].arms[2].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[0].arms[2].sample_representativeness`: the runs give 'population_wide' and 'non_representative_sample'

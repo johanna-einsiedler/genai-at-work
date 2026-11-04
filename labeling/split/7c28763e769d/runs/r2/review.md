@@ -1,6 +1,6 @@
 # Split extraction, a trial — Experimental evidence on the productivity effects of generative artificial intelligence (7c28763e769d)
 
-Four passes run 2026-11-02 06:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 76,009 input and 64,447 output tokens, about $0.93. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:15 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 31,900 input and 7,121 output tokens, about $0.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -289,6 +289,7 @@ Numbers found on the page: 10/10.
 |---|---|
 | scale | "micro" (p. 1 ✓) |
 | research_design | "online_rct" (p. 1 ✓) |
+| identification_strategy | "random_assignment" (p. 1 ✓) |
 | experimental_design | "within_person" (p. 2 ✓) |
 | unit_of_analysis | "individual" (p. 1 ✓) |
 | data_source | ["experimental_data"] (p. 1 ✓) |
@@ -323,8 +324,8 @@ Numbers found on the page: 10/10.
 | arm_label | "Control group (Overleaf)" |
 | is_baseline | true |
 | control_type | "placebo_tool" (p. 1 ✓) |
-| sample_population | "experienced, college-educated professionals" (p. 1 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
+| sample_population | "experienced, college-educated professionals on the survey platform Prolific" (p. 1 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
@@ -344,8 +345,8 @@ Numbers found on the page: 10/10.
 | arm_label | "Treatment group (ChatGPT)" |
 | is_baseline | false |
 | control_type | null (p. 1 ✓) |
-| sample_population | "experienced, college-educated professionals" (p. 1 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
+| sample_population | "experienced, college-educated professionals on the survey platform Prolific" (p. 1 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
@@ -359,7 +360,7 @@ Numbers found on the page: 10/10.
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 23 result row(s) (11 reference-arm rows, 22 marked main). Quotes found: 79/79.
+1 task(s), 2 arm(s), 23 result row(s) (11 reference-arm rows, 22 marked main). Quotes found: 80/80.
 
 ### Result rows
 

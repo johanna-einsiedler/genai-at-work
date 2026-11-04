@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI at Work (0c76071b5bb3)
 
-Four passes run 2026-11-02 05:21 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 165,466 input and 93,487 output tokens, about $1.45. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 51,916 input and 10,777 output tokens, about $0.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -636,21 +636,22 @@ Panels A and B show the effects of AI on customer requests for manager assistanc
 
 | field | value |
 |---|---|
-| scale | "meso" (p. 4 ✓) |
-| research_design | "staggered_rollout_did" (p. 4 ✓) |
+| scale | "micro" (p. 3 ✓) |
+| research_design | "natural_experiment" (p. 11 ✓) |
+| identification_strategy | "difference_in_differences" (p. 13 ✓) |
 | experimental_design | "within_person" (p. 14 ✓) |
 | unit_of_analysis | "individual" (p. 12 ✓) |
-| data_source | ["private_admin_data"] (p. 9 ✓) |
-| period_start_year | 2020 (p. 57 ✓) |
-| period_start_month | 8 |
+| data_source | ["private_admin_data"] (p. 35 ✓) |
+| period_start_year | 2020 (p. 11 ✓) |
+| period_start_month | null |
 | period_end_year | 2021 (p. 11 ✓) |
-| period_end_month | 5 |
+| period_end_month | null |
 | sample_size | 5179 (p. 11 ✓) |
 | preregistered | "not_stated" (p. 11 ✓) |
 | incentivized | "yes" (p. 10 ✓) |
-| focus_topic | ["productivity", "inequality", "substitute_complement"] (p. 3 ✓) |
+| focus_topic | ["productivity", "inequality"] (p. 3 ✓) |
 | focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "Staggered rollout difference-in-differences design at a Fortune 500 software firm. The primary unit of analysis is the agent-month." |
+| study_notes | "The study examines a staggered rollout of a generative AI chat assistant to customer support agents. The paper uses a difference-in-differences approach." |
 
 ### Task T1
 
@@ -659,10 +660,10 @@ Panels A and B show the effects of AI on customer requests for manager assistanc
 | task_id | "T1" |
 | task_name | "Technical support chats" |
 | task_label | "customer_interaction" (p. 9 ✓) |
-| soc_major_group | "43" (p. 4 ✓) |
-| task_structure | "open_ended" (p. 10 ✓) |
+| soc_major_group | "43" (p. 9 ✓) |
+| task_structure | "open_ended" (p. 14 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Agents answer technical support chats. Productivity is measured by resolutions per hour, handle time, and customer satisfaction." |
+| task_notes | "Agents provide customer support via chat interfaces for a business process software firm." |
 
 **Arm C**
 
@@ -672,18 +673,18 @@ Panels A and B show the effects of AI on customer requests for manager assistanc
 | arm_label | "Without AI assistance" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 37 ✓) |
-| sample_population | "Customer service agents working for a Fortune 500 enterprise software company" (p. 4 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
+| sample_population | "agents working for a Fortune 500 software firm" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
 | sample_expertise | "mixed" (p. 16 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Philippines", "United States"] (p. 9 ✓) |
 | n_arm | null (p. 37 ✓) |
 | arm_description | "Working without the generative AI assistant" (p. 37 ✓) |
 | arm_notes | null |
-| ai_model | null |
+| ai_model | null (p. 11 ✓) |
 | ai_role | "none" (p. 11 ✓) |
-| is_agentic | null |
-| ai_measure | null |
+| is_agentic | null (p. 11 ✓) |
+| ai_measure | null (p. 11 ✓) |
 
 **Arm T1**
 
@@ -693,22 +694,22 @@ Panels A and B show the effects of AI on customer requests for manager assistanc
 | arm_label | "With AI assistance" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "Customer service agents working for a Fortune 500 enterprise software company" (p. 4 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
+| sample_population | "agents working for a Fortune 500 software firm" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
 | sample_expertise | "mixed" (p. 16 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Philippines", "United States"] (p. 9 ✓) |
 | n_arm | 1636 (p. 13 ✓) |
 | arm_description | "Access to the generative AI assistant" (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | "GPT family of large language models developed by OpenAI" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| ai_model | "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI" (p. 4 ✓) |
+| ai_role | "other" [proposed: real_time_suggestions] (p. 10 ✓) |
 | is_agentic | false (p. 11 ✓) |
-| ai_measure | "experimental_access" (p. 11 ✓) |
+| ai_measure | "adoption" (p. 11 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 50 result row(s) (16 reference-arm rows, 28 marked main). Quotes found: 125/125.
+1 task(s), 2 arm(s), 50 result row(s) (16 reference-arm rows, 28 marked main). Quotes found: 129/129.
 
 ### Result rows
 
@@ -765,7 +766,7 @@ Panels A and B show the effects of AI on customer requests for manager assistanc
 | T1 | C |  | Worker attrition | 0 Mos. agent tenure |  | reference | ✓ |  | 25 |  |  |  |  | text |
 | T1 | T1 | C | Worker attrition | 0 Mos. agent tenure |  | main | ✓ |  |  |  | 10 |  |  | text |
 
-### Checks: 14 failing, 30 warnings
+### Checks: 14 failing, 51 warnings
 
 - **fail** `tasks[0].results[4].effect:se` number_not_in_quote: se = 0.0498 does not appear in its quote
 - **fail** `tasks[0].results[5].effect:effect_value` number_not_in_quote: effect_value = 0.221 does not appear in its quote
@@ -811,3 +812,24 @@ Panels A and B show the effects of AI on customer requests for manager assistanc
 - **warn** `tasks[0].results[37]` contrast_mismatch: contrast_type 'dose' against a reference arm of type 'no_ai_prior'
 - **warn** `tasks[0].results[39]` contrast_mismatch: contrast_type 'dose' against a reference arm of type 'no_ai_prior'
 - **warn** `tasks[0].results[45].effect_type` other_without_term: effect_type is other without a proposed term
+- **warn** `estimates[E1_1]` number_not_in_source_row: mean_ref = 2.121 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E1_2]` number_not_in_source_row: mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E1_3]` number_not_in_source_row: mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E2_1]` number_not_in_source_row: mean_ref = 40.65 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E3_1]` number_not_in_source_row: mean_ref = 2.557 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E4_1]` number_not_in_source_row: mean_ref = 0.821 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E5_1]` number_not_in_source_row: mean_ref = 79.58 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E6_1]` number_not_in_source_row: mean_ref = 0.141 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[E7_1]` number_not_in_source_row: mean_ref = 0.896 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `exhibits[Table 1].panels[0].rows[0]` exhibit_row_unreferenced: row “Chats” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[1]` exhibit_row_unreferenced: row “Agents” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[3]` exhibit_row_unreferenced: row “Share US Agents” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[4]` exhibit_row_unreferenced: row “Distinct Locations” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[5]` exhibit_row_unreferenced: row “Average Chats per Month” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[7]` exhibit_row_unreferenced: row “St. Average Handle Time (Min)” of Table 1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].header[1]` exhibit_column_unreferenced: column “All” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[3]` exhibit_column_unreferenced: column “Treated, Pre” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[4]` exhibit_column_unreferenced: column “Treated, Post” of Table 1 is never cited although the panel is in use
+- **info** `exhibits[Table 2].panels[0].rows[2]` exhibit_row_unreferenced: row “Ever Treated” of Table 2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table A.1].panels[0].header[3]` exhibit_column_unreferenced: column “Lower Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use
+- **warn** `exhibits[Table A.1].panels[0].header[4]` exhibit_column_unreferenced: column “Upper Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use

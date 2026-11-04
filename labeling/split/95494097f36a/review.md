@@ -1,6 +1,6 @@
 # Split extraction, a trial — Lawyering in the Age of Artificial Intelligence (95494097f36a)
 
-Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 225,358 input and 51,644 output tokens, about $1.07. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 226,428 input and 56,650 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -197,18 +197,19 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 22 ✓) |
-| research_design | "online_rct" (p. 22 ✓) |
-| experimental_design | "across_person" (p. 24 ✓) |
-| unit_of_analysis | "individual" (p. 23 ✓) |
-| data_source | ["experimental_data"] (p. 7 ✓) |
-| period_start_year | 2023 (p. 22 ✓) |
+| scale | "micro" (p. 7 ✓) |
+| research_design | "online_rct" (p. 16 ✓) |
+| identification_strategy | "random_assignment" (p. 7 ✓) |
+| experimental_design | "across_person" (p. 19 ✓) |
+| unit_of_analysis | "individual" (p. 7 ✓) |
+| data_source | ["experimental_data"] (p. 16 ✓) |
+| period_start_year | 2023 (p. 16 ✓) |
 | period_start_month | 6 |
-| period_end_year | 2023 (p. 22 ✓) |
+| period_end_year | 2023 (p. 16 ✓) |
 | period_end_month | 8 |
-| sample_size | 59 (p. 22 ✓) |
-| preregistered | "yes" (p. 25 ✓) |
-| incentivized | "no" (p. 24 ✓) |
+| sample_size | 59 (p. 17 ✓) |
+| preregistered | "yes" (p. 20 ✓) |
+| incentivized | "no" (p. 19 ✓) |
 | focus_topic | ["productivity", "inequality"] (p. 3 ✓) |
 | focus_dimension | ["supply"] (p. 3 ✓) |
 | study_notes | null |
@@ -219,10 +220,10 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|
 | task_id | "T1" |
 | task_name | "Complaint Drafting" |
-| task_label | "writing" (p. 23 ✓) |
-| soc_major_group | "23" (p. 23 ✓) |
-| task_structure | "open_ended" (p. 23 ✓) |
-| task_embodiment | "remote" (p. 22 ✓) |
+| task_label | "writing" (p. 18 ✓) |
+| soc_major_group | "23" (p. 18 ✓) |
+| task_structure | "open_ended" (p. 25 ✓) |
+| task_embodiment | "remote" (p. 16 ✓) |
 | task_notes | null |
 
 **Arm C**
@@ -233,18 +234,18 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 | arm_label | "No GPT-4" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 24 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 21 ✓) |
-| sample_population_type | "students" (p. 21 ✓) |
-| sample_expertise | "intermediate" (p. 21 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 21 ✓) |
-| countries | ["United States"] (p. 21 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 16 ✓) |
+| sample_population_type | "students" (p. 16 ✓) |
+| sample_expertise | "intermediate" (p. 16 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
+| countries | ["United States"] (p. 16 ✓) |
 | n_arm | 59 (p. 22 ✓) |
 | arm_description | "Completed tasks without access to GPT-4 or any other AI." (p. 24 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 24 ✓) |
-| ai_role | "none" (p. 24 ✓) |
-| is_agentic | null (p. 24 ✓) |
-| ai_measure | null (p. 24 ✓) |
+| ai_model | null (p. 19 ✓) |
+| ai_role | "none" (p. 19 ✓) |
+| is_agentic | null (p. 19 ✓) |
+| ai_measure | null (p. 19 ✓) |
 
 **Arm T1**
 
@@ -254,18 +255,18 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 | arm_label | "With GPT-4" |
 | is_baseline | false |
 | control_type | null (p. 24 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 21 ✓) |
-| sample_population_type | "students" (p. 21 ✓) |
-| sample_expertise | "intermediate" (p. 21 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 21 ✓) |
-| countries | ["United States"] (p. 21 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 16 ✓) |
+| sample_population_type | "students" (p. 16 ✓) |
+| sample_expertise | "intermediate" (p. 16 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
+| countries | ["United States"] (p. 16 ✓) |
 | n_arm | 59 (p. 22 ✓) |
 | arm_description | "Completed tasks with access to GPT-4." (p. 24 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4" (p. 24 ✓) |
-| ai_role | "open_ended_assistance" (p. 24 ✓) |
-| is_agentic | false (p. 24 ✓) |
-| ai_measure | "experimental_access" (p. 24 ✓) |
+| ai_model | "GPT-4" (p. 19 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
+| ai_measure | "experimental_access" (p. 19 ✓) |
 
 ### Task T2
 
@@ -273,10 +274,10 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|
 | task_id | "T2" |
 | task_name | "Contract Drafting" |
-| task_label | "writing" (p. 23 ✓) |
-| soc_major_group | "23" (p. 23 ✓) |
-| task_structure | "open_ended" (p. 23 ✓) |
-| task_embodiment | "remote" (p. 22 ✓) |
+| task_label | "writing" (p. 18 ✓) |
+| soc_major_group | "23" (p. 18 ✓) |
+| task_structure | "open_ended" (p. 25 ✓) |
+| task_embodiment | "remote" (p. 16 ✓) |
 | task_notes | null |
 
 **Arm C**
@@ -287,18 +288,18 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 | arm_label | "No GPT-4" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 24 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 21 ✓) |
-| sample_population_type | "students" (p. 21 ✓) |
-| sample_expertise | "intermediate" (p. 21 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 21 ✓) |
-| countries | ["United States"] (p. 21 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 16 ✓) |
+| sample_population_type | "students" (p. 16 ✓) |
+| sample_expertise | "intermediate" (p. 16 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
+| countries | ["United States"] (p. 16 ✓) |
 | n_arm | 59 (p. 22 ✓) |
 | arm_description | "Completed tasks without access to GPT-4 or any other AI." (p. 24 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 24 ✓) |
-| ai_role | "none" (p. 24 ✓) |
-| is_agentic | null (p. 24 ✓) |
-| ai_measure | null (p. 24 ✓) |
+| ai_model | null (p. 19 ✓) |
+| ai_role | "none" (p. 19 ✓) |
+| is_agentic | null (p. 19 ✓) |
+| ai_measure | null (p. 19 ✓) |
 
 **Arm T1**
 
@@ -308,18 +309,18 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 | arm_label | "With GPT-4" |
 | is_baseline | false |
 | control_type | null (p. 24 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 21 ✓) |
-| sample_population_type | "students" (p. 21 ✓) |
-| sample_expertise | "intermediate" (p. 21 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 21 ✓) |
-| countries | ["United States"] (p. 21 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 16 ✓) |
+| sample_population_type | "students" (p. 16 ✓) |
+| sample_expertise | "intermediate" (p. 16 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
+| countries | ["United States"] (p. 16 ✓) |
 | n_arm | 59 (p. 22 ✓) |
 | arm_description | "Completed tasks with access to GPT-4." (p. 24 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4" (p. 24 ✓) |
-| ai_role | "open_ended_assistance" (p. 24 ✓) |
-| is_agentic | false (p. 24 ✓) |
-| ai_measure | "experimental_access" (p. 24 ✓) |
+| ai_model | "GPT-4" (p. 19 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
+| ai_measure | "experimental_access" (p. 19 ✓) |
 
 ### Task T3
 
@@ -327,10 +328,10 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|
 | task_id | "T3" |
 | task_name | "Employee Handbook Drafting" |
-| task_label | "writing" (p. 23 ✓) |
-| soc_major_group | "23" (p. 23 ✓) |
-| task_structure | "open_ended" (p. 23 ✓) |
-| task_embodiment | "remote" (p. 22 ✓) |
+| task_label | "writing" (p. 18 ✓) |
+| soc_major_group | "23" (p. 18 ✓) |
+| task_structure | "open_ended" (p. 25 ✓) |
+| task_embodiment | "remote" (p. 16 ✓) |
 | task_notes | null |
 
 **Arm C**
@@ -341,18 +342,18 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 | arm_label | "No GPT-4" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 24 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 21 ✓) |
-| sample_population_type | "students" (p. 21 ✓) |
-| sample_expertise | "intermediate" (p. 21 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 21 ✓) |
-| countries | ["United States"] (p. 21 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 16 ✓) |
+| sample_population_type | "students" (p. 16 ✓) |
+| sample_expertise | "intermediate" (p. 16 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
+| countries | ["United States"] (p. 16 ✓) |
 | n_arm | 59 (p. 22 ✓) |
 | arm_description | "Completed tasks without access to GPT-4 or any other AI." (p. 24 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 24 ✓) |
-| ai_role | "none" (p. 24 ✓) |
-| is_agentic | null (p. 24 ✓) |
-| ai_measure | null (p. 24 ✓) |
+| ai_model | null (p. 19 ✓) |
+| ai_role | "none" (p. 19 ✓) |
+| is_agentic | null (p. 19 ✓) |
+| ai_measure | null (p. 19 ✓) |
 
 **Arm T1**
 
@@ -362,18 +363,18 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 | arm_label | "With GPT-4" |
 | is_baseline | false |
 | control_type | null (p. 24 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 21 ✓) |
-| sample_population_type | "students" (p. 21 ✓) |
-| sample_expertise | "intermediate" (p. 21 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 21 ✓) |
-| countries | ["United States"] (p. 21 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 16 ✓) |
+| sample_population_type | "students" (p. 16 ✓) |
+| sample_expertise | "intermediate" (p. 16 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
+| countries | ["United States"] (p. 16 ✓) |
 | n_arm | 59 (p. 22 ✓) |
 | arm_description | "Completed tasks with access to GPT-4." (p. 24 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4" (p. 24 ✓) |
-| ai_role | "open_ended_assistance" (p. 24 ✓) |
-| is_agentic | false (p. 24 ✓) |
-| ai_measure | "experimental_access" (p. 24 ✓) |
+| ai_model | "GPT-4" (p. 19 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
+| ai_measure | "experimental_access" (p. 19 ✓) |
 
 ### Task T4
 
@@ -381,10 +382,10 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|
 | task_id | "T4" |
 | task_name | "Client Memo Drafting" |
-| task_label | "advising_recommending" (p. 23 ✓) |
-| soc_major_group | "23" (p. 23 ✓) |
-| task_structure | "open_ended" (p. 23 ✓) |
-| task_embodiment | "remote" (p. 22 ✓) |
+| task_label | "writing" (p. 27 ✓) |
+| soc_major_group | "23" (p. 27 ✓) |
+| task_structure | "open_ended" (p. 25 ✓) |
+| task_embodiment | "remote" (p. 16 ✓) |
 | task_notes | null |
 
 **Arm C**
@@ -395,18 +396,18 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 | arm_label | "No GPT-4" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 24 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 21 ✓) |
-| sample_population_type | "students" (p. 21 ✓) |
-| sample_expertise | "intermediate" (p. 21 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 21 ✓) |
-| countries | ["United States"] (p. 21 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 16 ✓) |
+| sample_population_type | "students" (p. 16 ✓) |
+| sample_expertise | "intermediate" (p. 16 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
+| countries | ["United States"] (p. 16 ✓) |
 | n_arm | 59 (p. 22 ✓) |
 | arm_description | "Completed tasks without access to GPT-4 or any other AI." (p. 24 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 24 ✓) |
-| ai_role | "none" (p. 24 ✓) |
-| is_agentic | null (p. 24 ✓) |
-| ai_measure | null (p. 24 ✓) |
+| ai_model | null (p. 19 ✓) |
+| ai_role | "none" (p. 19 ✓) |
+| is_agentic | null (p. 19 ✓) |
+| ai_measure | null (p. 19 ✓) |
 
 **Arm T1**
 
@@ -416,22 +417,22 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 | arm_label | "With GPT-4" |
 | is_baseline | false |
 | control_type | null (p. 24 ✓) |
-| sample_population | "students from the University of Minnesota Law School" (p. 21 ✓) |
-| sample_population_type | "students" (p. 21 ✓) |
-| sample_expertise | "intermediate" (p. 21 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 21 ✓) |
-| countries | ["United States"] (p. 21 ✓) |
+| sample_population | "students at the University of Minnesota Law School" (p. 16 ✓) |
+| sample_population_type | "students" (p. 16 ✓) |
+| sample_expertise | "intermediate" (p. 16 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
+| countries | ["United States"] (p. 16 ✓) |
 | n_arm | 59 (p. 22 ✓) |
 | arm_description | "Completed tasks with access to GPT-4." (p. 24 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4" (p. 24 ✓) |
-| ai_role | "open_ended_assistance" (p. 24 ✓) |
-| is_agentic | false (p. 24 ✓) |
-| ai_measure | "experimental_access" (p. 24 ✓) |
+| ai_model | "GPT-4" (p. 19 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
+| ai_measure | "experimental_access" (p. 19 ✓) |
 
 ## The assembled record and its checks
 
-4 task(s), 8 arm(s), 36 result row(s) (16 reference-arm rows, 32 marked main). Quotes found: 196/196.
+4 task(s), 8 arm(s), 36 result row(s) (16 reference-arm rows, 32 marked main). Quotes found: 197/197.
 
 ### Result rows
 
@@ -515,16 +516,12 @@ Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c2
 - tasks: 4 of 4 aligned (4 in r2); arms 2 of 2; outcomes 4 of 4
 - estimands: 16 in both runs, 0 only here, 0 only in r2
 - estimates: 16 stable, 4 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/12, tasks 15/16, arms 60/64
+- design cells equal: study 13/13, tasks 15/16, arms 64/64
 
 Disagreements:
 
-- `tasks[0].arms[1].ai_model`: the runs give 'GPT-4' and 'GPT-4 API'
 - `tasks[0].results[4]`: estimate complaint_time_supp: run r2 gives mean_ref=160.69, sd_ref=72.38, mean_treat=122.0, sd_treat=66.8, p_value=0.0018
-- `tasks[1].arms[1].ai_model`: the runs give 'GPT-4' and 'GPT-4 API'
 - `tasks[1].results[4]`: estimate contract_time_supp: run r2 gives mean_ref=69.72, sd_ref=32.0, mean_treat=47.59, sd_treat=31.09, p_value=0.0
-- `tasks[2].arms[1].ai_model`: the runs give 'GPT-4' and 'GPT-4 API'
 - `tasks[2].results[4]`: estimate handbook_time_supp: run r2 gives mean_ref=37.24, sd_ref=9.55, mean_treat=29.41, sd_treat=13.42, p_value=0.0
-- `tasks[3].task_label`: the runs give 'advising_recommending' and 'writing'
-- `tasks[3].arms[1].ai_model`: the runs give 'GPT-4' and 'GPT-4 API'
+- `tasks[3].task_label`: the runs give 'writing' and 'advising_recommending'
 - `tasks[3].results[4]`: estimate memo_time_supp: run r2 gives mean_ref=244.41, sd_ref=58.03, mean_treat=215.69, sd_treat=72.96, p_value=0.0152

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Examining the Impact of Generative AI on Users’ Voluntary Knowledge Contribution: Evidence from a Natural Experiment on Stack Overflow (0fbed6566882)
 
-Four passes run 2026-11-02 05:33 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 144,451 input and 53,563 output tokens, about $0.93. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:07 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 48,617 input and 9,151 output tokens, about $0.21. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -355,9 +355,10 @@ Shows parallel trend assumption checks for Log(NumAnswer), Length, and Readabili
 
 | field | value |
 |---|---|
-| scale | "meso" (p. 14 ✓) |
+| scale | "micro" (p. 16 ✓) |
 | research_design | "natural_experiment" (p. 12 ✓) |
-| experimental_design | "within_person" (p. 16 ✗) |
+| identification_strategy | "difference_in_differences" (p. 16 ✓) |
+| experimental_design | "within_person" (p. 16 ✓) |
 | unit_of_analysis | "individual" (p. 16 ✓) |
 | data_source | ["online_platform_data"] (p. 14 ✓) |
 | period_start_year | 2022 (p. 14 ✓) |
@@ -369,7 +370,7 @@ Shows parallel trend assumption checks for Log(NumAnswer), Length, and Readabili
 | incentivized | "no" (p. 1 ✓) |
 | focus_topic | ["productivity"] (p. 3 ✓) |
 | focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The paper uses the launch and subsequent ban of ChatGPT on Stack Overflow as a natural experiment to study its effect on the quantity and quality of answers provided by users." |
+| study_notes | "The study identifies ChatGPT usage by using an AI text classifier on the Stack Overflow platform during the 5 days between ChatGPT's launch and its ban on the platform." |
 
 ### Task T1
 
@@ -378,10 +379,10 @@ Shows parallel trend assumption checks for Log(NumAnswer), Length, and Readabili
 | task_id | "T1" |
 | task_name | "Voluntary knowledge contribution on Stack Overflow" |
 | task_label | "programming" (p. 10 ✓) |
-| soc_major_group | "15" (p. 12 ✓) |
-| task_structure | "open_ended" (p. 1 ✗) |
+| soc_major_group | "15" (p. 10 ✓) |
+| task_structure | "open_ended" (p. 10 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "The task consists of users voluntarily answering software development questions on the Stack Overflow platform." |
+| task_notes | "Users provide answers to coding and technical questions posted by other users on Stack Overflow." |
 
 **Arm C**
 
@@ -393,12 +394,12 @@ Shows parallel trend assumption checks for Log(NumAnswer), Length, and Readabili
 | control_type | "no_ai_concurrent" (p. 12 ✓) |
 | sample_population | "users who did not employ ChatGPT" (p. 13 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
-| sample_expertise | "mixed" (p. 12 ✓) |
-| sample_representativeness | "population_wide" (p. 14 ✓) |
-| countries | ["online, unspecified"] (p. 12 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
 | n_arm | null (p. 12 ✓) |
 | arm_description | "Users who did not employ generative AI to generate answers." (p. 12 ✓) |
-| arm_notes | "Users who did not generate answers similar to those of generative AI tools on a given day." |
+| arm_notes | "Number of users per arm is not explicitly stated since the data structure tracks observations and users dynamically." |
 | ai_model | null (p. 13 ✓) |
 | ai_role | "none" (p. 13 ✓) |
 | is_agentic | null (p. 13 ✓) |
@@ -414,20 +415,20 @@ Shows parallel trend assumption checks for Log(NumAnswer), Length, and Readabili
 | control_type | null (p. 12 ✓) |
 | sample_population | "users who generated answers similar to those produced by ChatGPT" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
-| sample_expertise | "mixed" (p. 12 ✓) |
-| sample_representativeness | "population_wide" (p. 14 ✓) |
-| countries | ["online, unspecified"] (p. 12 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
 | n_arm | 29478 (p. 15 ✓) |
 | arm_description | "Users who employed generative AI tools (ChatGPT) to generate answers." (p. 12 ✓) |
-| arm_notes | "Identified through a text classifier (OpenAI GPT-2 Output Detector) and similarity scores via ChatGPT API." |
+| arm_notes | "Number of users per arm is not explicitly stated since the data structure tracks observations and users dynamically." |
 | ai_model | "ChatGPT" (p. 12 ✓) |
-| ai_role | "open_ended_assistance" (p. 9 ✓) |
-| is_agentic | false (p. 2 ✓) |
-| ai_measure | "observed_usage" (p. 12 ✓) |
+| ai_role | "open_ended_assistance" (p. 12 ✓) |
+| is_agentic | false (p. 12 ✓) |
+| ai_measure | "observed_usage" (p. 13 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 19 result row(s) (6 reference-arm rows, 15 marked main). Quotes found: 73/76.
+1 task(s), 2 arm(s), 19 result row(s) (6 reference-arm rows, 15 marked main). Quotes found: 77/77.
 
 ### Result rows
 
@@ -453,11 +454,8 @@ Shows parallel trend assumption checks for Log(NumAnswer), Length, and Readabili
 | T1 | T1 | C | Answer length | Matched sample |  | main | ✓ |  |  |  | -43.50** | 13.86 | ** | Table 8, col (2) Length, row Treatment |
 | T1 | T1 | C | Readability | Matched sample |  | main | ✓ |  |  |  | -21.59*** | 5.349 | *** | Table 8, col (3) Readability, row Treatment |
 
-### Checks: 6 failing, 21 warnings
+### Checks: 3 failing, 49 warnings
 
-- **fail** `study.experimental_design` quote_not_found: quote not found in the PDF text (p. 16): "To structure the data, we use a panel format, considering individual users as the unit of analysis and days as the time "
-- **fail** `tasks[0].task_structure` quote_not_found: quote not found in the PDF text (p. 1): "Users voluntarily generating and posting answers to questions on the Stack Overflow platform."
-- **fail** `tasks[0].interdependence` quote_not_found: quote not found in the PDF text (p. 1): "Users voluntarily generating and posting answers to questions on the Stack Overflow platform."
 - **fail** `tasks[0].results[16]` duplicate_main: a second main row for the same estimand
 - **fail** `tasks[0].results[17]` duplicate_main: a second main row for the same estimand
 - **fail** `tasks[0].results[18]` duplicate_main: a second main row for the same estimand
@@ -482,3 +480,31 @@ Shows parallel trend assumption checks for Log(NumAnswer), Length, and Readabili
 - **warn** `tasks[0].results[15].measure_kind` other_without_term: measure_kind is other without a proposed term
 - **warn** `tasks[0].results[17].measure_kind` other_without_term: measure_kind is other without a proposed term
 - **warn** `tasks[0].results[18].measure_kind` other_without_term: measure_kind is other without a proposed term
+- **warn** `exhibits[Table 5].panels[0].rows[2]` exhibit_row_unreferenced: row “Tenure” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[4]` exhibit_row_unreferenced: row “Upvote” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[6]` exhibit_row_unreferenced: row “Question” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[8]` exhibit_row_unreferenced: row “Badge” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[10]` exhibit_row_unreferenced: row “Bounty” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[12]` exhibit_row_unreferenced: row “Constant” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[2]` exhibit_row_unreferenced: row “Tenure” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[4]` exhibit_row_unreferenced: row “Upvote” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[6]` exhibit_row_unreferenced: row “Question” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[8]` exhibit_row_unreferenced: row “Badge” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[10]` exhibit_row_unreferenced: row “Bounty” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[12]` exhibit_row_unreferenced: row “Constant” of Table 6 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 7].panels[0].rows[0]` exhibit_row_unreferenced: row “Treatment * Cumu_usage” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[4]` exhibit_row_unreferenced: row “Tenure” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[6]` exhibit_row_unreferenced: row “Upvote” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[8]` exhibit_row_unreferenced: row “Question” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[10]` exhibit_row_unreferenced: row “Badge” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[12]` exhibit_row_unreferenced: row “Bounty” of Table 7 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 7].panels[0].rows[14]` exhibit_row_unreferenced: row “Cumu_usage” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[16]` exhibit_row_unreferenced: row “Constant” of Table 7 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 8].panels[0].rows[0]` exhibit_row_unreferenced: row “Treatment * Intensity” of Table 8 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 8].panels[0].rows[4]` exhibit_row_unreferenced: row “Tenure” of Table 8 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 8].panels[0].rows[6]` exhibit_row_unreferenced: row “Upvote” of Table 8 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 8].panels[0].rows[8]` exhibit_row_unreferenced: row “Question” of Table 8 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 8].panels[0].rows[10]` exhibit_row_unreferenced: row “Badge” of Table 8 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 8].panels[0].rows[12]` exhibit_row_unreferenced: row “Bounty” of Table 8 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 8].panels[0].rows[14]` exhibit_row_unreferenced: row “Repetitive_usage” of Table 8 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 8].panels[0].rows[16]` exhibit_row_unreferenced: row “Constant” of Table 8 carries coefficients but no estimate cites it

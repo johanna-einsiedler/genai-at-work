@@ -6,15 +6,15 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-02 07:01",
+ "schema_hash": "6c52644521",
+ "extracted_at": "2026-11-04 00:58",
  "abstract_withheld": false,
  "n_tasks": 1,
  "n_arms": 3,
  "n_results": 16,
- "quotes_total": 80,
- "quotes_failed": 0,
- "issues_fail": 3,
+ "quotes_total": 81,
+ "quotes_failed": 2,
+ "issues_fail": 5,
  "issues_warn": 22,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
@@ -22,34 +22,41 @@
   "ratio": null
  },
  "usage": {
-  "input_tokens": 106213,
-  "output_tokens": 23649,
-  "thinking_tokens": 42665
+  "input_tokens": 107283,
+  "output_tokens": 23971,
+  "thinking_tokens": 43820
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "We test our predictions in a randomized field experiment at a technology services firm in Central Europe. We study 316 employees",
+    "quote": "We test our predictions in a randomized field experiment at a technology services firm in Central Europe. We study 316 employees across 42 teams",
     "page": 3,
     "_check": "page"
    },
    "research_design": {
     "value": "field_rct",
-    "quote": "We test our predictions in a randomized field experiment at a technology services firm in Central Europe.",
-    "page": 3,
+    "quote": "We test these ideas in a randomized field experiment with 316 employees at a European technology services firm",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "randomly assigning members of 42 teams to either use a GenAI assistant customized with organization-specific knowledge (treatment) or work as usual without it",
+    "page": 1,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "randomly assigning teams to receive access to a “grounded” GenAI tool tailored to the firm’s knowledge base (treatment) or to work as usual without access to such a tool (control).",
-    "page": 3,
+    "quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.",
+    "page": 10,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data",
+    "quote": "Analyses were conducted at the individual level (N = 316)",
     "page": 14,
     "proposed": null,
     "_check": "page"
@@ -72,7 +79,7 @@
    "period_start_month": 9,
    "period_end_year": {
     "value": 2024,
-    "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+    "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later",
     "page": 11,
     "_check": "page"
    },
@@ -85,104 +92,105 @@
    },
    "preregistered": {
     "value": "not_stated",
-    "quote": "Therefore, the final sample size was 316",
-    "page": 12,
+    "quote": "The design of the field experiment was reviewed and approved by the company’s compliance officer.",
+    "page": 14,
     "_check": "page"
    },
    "incentivized": {
     "value": "not_stated",
-    "quote": "Therefore, the final sample size was 316",
+    "quote": "Participation in the surveys was voluntary and confidential",
     "page": 12,
     "_check": "page"
    },
    "focus_topic": {
     "value": [
-     "productivity"
+     "productivity",
+     "other"
     ],
-    "quote": "Typical findings indicate sizeable but heterogeneous gains in individual productivity",
-    "page": 2,
-    "proposed": null,
+    "quote": "Our baseline prediction is that GenAI adoption reshapes both collaboration and knowledge-sharing networks within organizations by increasing their density.",
+    "page": 3,
+    "proposed": "organizational_networks",
     "_check": "page"
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "whether AI tools improve an individual’s output",
-    "page": 2,
+    "quote": "We theorize that adopting GenAI reshapes employees’ interaction patterns",
+    "page": 1,
     "_check": "page"
    },
-   "study_notes": "The study conducts a randomized field experiment over three months comparing a GenAI treatment group to a control group, and evaluates effects on both networking (collaboration/knowledge sharing) and output (number of projects). Pre- and post-treatment surveys were taken.",
+   "study_notes": "The paper estimates treatment effects by taking outcome differences (post minus pre) and comparing the treatment group to the control group using OLS.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Experimental design, sample sizes, and dates are clearly stated."
+     "notes": "The paper clearly describes a field RCT with a pre/post survey design."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Daily work tasks",
+    "task_name": "Daily work routines",
     "task_label": {
      "value": "other",
-     "quote": "ensure they knew how to use the tool’s features in their daily work processes.",
-     "page": 11,
-     "proposed": "general knowledge work",
-     "_check": "page"
+     "quote": "Daily work routines over three months, involving customer-facing sales, technical product and service support, and management.",
+     "page": 1,
+     "proposed": "general_knowledge_work",
+     "_check": "not_found"
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts who supported the generalists; and managers",
+     "quote": "The participants in the field experiment consisted of employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts who supported the generalists; and managers",
      "page": 10,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "resolve simpler requests independently and to reallocate time toward coordinating more complex projects with colleagues",
-     "page": 19,
+     "quote": "The organizational context involved knowledge-intensive work and team collaboration",
+     "page": 9,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "live customer engagements in online meetings or calls",
+     "quote": "The system also assisted during live customer engagements in online meetings or calls by providing",
      "page": 9,
-     "_check": "page"
+     "model_quote": "The system also assisted during live customer engagements in online meetings or calls by providing answers or resources in real time.",
+     "_check": "snapped"
     },
     "knowledge_education": {
-     "value": "specialists develop expertise through years of study and practice in a narrow domain",
-     "quote": "specialists develop expertise through years of study and practice in a narrow domain",
-     "page": 8,
+     "value": "Participants needed professional knowledge of the company's technical products, services, and sales processes, equivalent to industry experts.",
+     "quote": "generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
+     "page": 10,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "resolve simpler requests independently and to reallocate time toward coordinating more complex projects",
-     "quote": "resolve simpler requests independently and to reallocate time toward coordinating more complex projects",
-     "page": 19,
-     "_check": "page"
+     "value": "Goals include providing technical support or managing client relationships, where the path to completion varies per case with multiple approaches possible.",
+     "quote": "customer-facing sales, technical product and service support, and management",
+     "page": 10,
+     "_check": "not_found"
     },
     "interdependence": {
-     "value": "integrating diverse inputs and coordinating across boundaries",
-     "quote": "integrating diverse inputs and coordinating across boundaries",
-     "page": 17,
+     "value": "Tasks involve collaboration and knowledge-sharing with team members, indicating high interdependence and continuous feedback during work.",
+     "quote": "organizations accomplish most of what they do through patterned collaboration rather than atomistic effort",
+     "page": 2,
      "_check": "page"
     },
     "resources_context": {
-     "value": "internal documents, customer history from the customer relationship management (CRM) system, and prior communications (e.g., emails and meeting recordings)",
-     "quote": "internal documents, customer history from the customer relationship management (CRM) system, and prior communications (e.g., emails and meeting recordings",
+     "value": "Employees needed access to company databases, CRM, and historical communications to resolve customer inquiries.",
+     "quote": "capable of quickly searching and summarizing large volumes of internal documents, customer history from the customer relationship management (CRM) system, and prior communications",
      "page": 9,
-     "model_quote": "internal documents, customer history from the customer relationship management (CRM) system, and prior communications (e.g., emails and meeting recordings)",
-     "_check": "snapped"
+     "_check": "page"
     },
-    "task_notes": "Work tasks performed over a three-month period by a mixed sample of sales personnel, technical support, and managers.",
+    "task_notes": "The task encompasses the natural day-to-day operations of employees at a technology services firm over a three-month period.",
     "confidence": {
      "task": {
-      "level": "medium",
-      "notes": "Task type covers a wide range of daily professional knowledge activities."
+      "level": "high",
+      "notes": "The task reflects the standard, open-ended daily work routines of the employees."
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Descriptions are derived from generalist and specialist role accounts."
+      "level": "high",
+      "notes": "General daily operational tasks spanning sales and technical support, involving internal coordination and database lookups."
      }
     },
     "outcomes": [
@@ -288,27 +296,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "teams in the control group",
-       "quote": "17 teams (121 employees) for the control group.",
-       "page": 10,
+       "value": "Employees in generalist (sales), specialist (technical support), and manager roles",
+       "quote": "in the control group, there were 80 generalists, 29 specialists and 12 managers.",
+       "page": 11,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
+       "quote": "generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
        "page": 10,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "in the control group, there were 80 generalists, 29 specialists and 12 managers.",
-       "page": 11,
+       "value": "expert",
+       "quote": "specialists - technical product and service experts who supported the generalists",
+       "page": 10,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "technology service provider company in Central Europe.",
+       "quote": "conducted a randomized controlled trial with pre- and post-intervention assessments at a technology service provider company",
        "page": 9,
        "_check": "page"
       },
@@ -332,49 +340,42 @@
        "page": 11,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "Control group operating concurrently with the treatment group without any access to the newly introduced GenAI tool.",
       "ai_model": {
        "value": null,
-       "quote": "continued with business as usual, meaning they did not have access to the AI tool",
+       "quote": "The teams in the control group continued with business as usual, meaning they did not have access to the AI tool",
        "page": 11,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "did not have access to the AI tool",
+       "quote": "The teams in the control group continued with business as usual, meaning they did not have access to the AI tool",
        "page": 11,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "did not have access to the AI tool",
+       "quote": "The teams in the control group continued with business as usual, meaning they did not have access to the AI tool",
        "page": 11,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "did not have access to the AI tool",
+       "quote": "The teams in the control group continued with business as usual, meaning they did not have access to the AI tool",
        "page": 11,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Information about the control arm is explicit."
+        "notes": "Clearly described concurrent control arm with no AI access."
        }
       },
       "_runs": {
        "found": 2,
        "of": 2,
-       "alt": {
-        "sample_expertise": [
-         [
-          "expert",
-          1
-         ]
-        ]
-       }
+       "alt": {}
       }
      },
      {
@@ -389,27 +390,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "teams in the treatment group",
-       "quote": "25 teams (197 employees) were randomly selected for the treatment group",
-       "page": 10,
+       "value": "Employees in generalist (sales), specialist (technical support), and manager roles",
+       "quote": "experimental group, there were 137 generalists, 38 specialists and 22 managers",
+       "page": 11,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
+       "quote": "generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
        "page": 10,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "Within the experimental group, there were 137 generalists, 38 specialists and 22 managers",
-       "page": 11,
+       "value": "expert",
+       "quote": "specialists - technical product and service experts who supported the generalists",
+       "page": 10,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "technology service provider company in Central Europe.",
+       "quote": "conducted a randomized controlled trial with pre- and post-intervention assessments at a technology service provider company",
        "page": 9,
        "_check": "page"
       },
@@ -435,8 +436,8 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "grounded models building on GPT-4 and eventually GPT-4o as the foundational model",
-       "quote": "grounded models building on GPT-4 and eventually GPT-4o as the foundational model",
+       "value": "GPT-4 and eventually GPT-4o",
+       "quote": "The GenAI tool was customized using RAG to generate grounded models building on GPT-4 and eventually GPT-4o as the foundational model.",
        "page": 9,
        "_check": "page"
       },
@@ -455,29 +456,23 @@
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "introduced to the experimental teams in September 2024.",
+       "quote": "The intervention, in the form of a grounded GenAI assistant, was introduced to the experimental teams in September 2024.",
        "page": 11,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment arm descriptors, scale, and tool used are well specified."
+        "notes": "Treatment arm description and AI model details are clearly specified."
        }
       },
       "_runs": {
        "found": 2,
        "of": 2,
        "alt": {
-        "sample_expertise": [
-         [
-          "expert",
-          1
-         ]
-        ],
         "ai_model": [
          [
-          "GPT-4 and eventually GPT-4o",
+          "GPT-4 and GPT-4o",
           1
          ]
         ]
@@ -496,27 +491,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "treatment group employees before intervention",
-       "quote": "Participants completed a baseline survey prior to the intervention",
-       "page": 11,
+       "value": "Employees in the treatment group prior to the intervention.",
+       "quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group",
+       "page": 10,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
+       "quote": "generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
        "page": 10,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "Within the experimental group, there were 137 generalists, 38 specialists and 22 managers",
-       "page": 11,
+       "value": "expert",
+       "quote": "specialists - technical product and service experts who supported the generalists",
+       "page": 10,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "technology service provider company in Central Europe.",
+       "quote": "conducted a randomized controlled trial with pre- and post-intervention assessments at a technology service provider company",
        "page": 9,
        "_check": "page"
       },
@@ -540,36 +535,36 @@
        "page": 11,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "Pre-treatment values for the AI group.",
       "ai_model": {
        "value": null,
-       "quote": "baseline survey prior to the intervention",
+       "quote": "Participants completed a baseline survey prior to the intervention",
        "page": 11,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "baseline survey prior to the intervention",
+       "quote": "Participants completed a baseline survey prior to the intervention",
        "page": 11,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "baseline survey prior to the intervention",
+       "quote": "Participants completed a baseline survey prior to the intervention",
        "page": 11,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "baseline survey prior to the intervention",
+       "quote": "Participants completed a baseline survey prior to the intervention",
        "page": 11,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Pre-treatment characteristics are clear."
+        "notes": "Pre-treatment baseline condition clearly indicated in the longitudinal survey design."
        }
       },
       "_runs": {
@@ -1708,7 +1703,14 @@
     "_runs": {
      "found": 2,
      "of": 2,
-     "alt": {}
+     "alt": {
+      "soc_major_group": [
+       [
+        "41",
+        1
+       ]
+      ]
+     }
     }
    }
   ],
@@ -1716,11 +1718,19 @@
    "found": 2,
    "of": 2,
    "alt": {
+    "data_source": [
+     [
+      [
+       "experimental_data",
+       "worker_household_survey"
+      ],
+      1
+     ]
+    ],
     "focus_topic": [
      [
       [
-       "productivity",
-       "substitute_complement"
+       "productivity"
       ],
       1
      ]
@@ -1731,25 +1741,31 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "We test our predictions in a randomized field experiment at a technology services firm in Central Europe. We study 316 employees",
+   "quote": "We test our predictions in a randomized field experiment at a technology services firm in Central Europe. We study 316 employees across 42 teams",
    "page": 3,
    "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "We test our predictions in a randomized field experiment at a technology services firm in Central Europe.",
-   "page": 3,
+   "quote": "We test these ideas in a randomized field experiment with 316 employees at a European technology services firm",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "randomly assigning members of 42 teams to either use a GenAI assistant customized with organization-specific knowledge (treatment) or work as usual without it",
+   "page": 1,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "randomly assigning teams to receive access to a “grounded” GenAI tool tailored to the firm’s knowledge base (treatment) or to work as usual without access to such a tool (control).",
-   "page": 3,
+   "quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data",
+   "quote": "Analyses were conducted at the individual level (N = 316)",
    "page": 14,
    "check": "page"
   },
@@ -1767,7 +1783,7 @@
   },
   {
    "path": "study.period_end_year",
-   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later",
    "page": 11,
    "check": "page"
   },
@@ -1779,76 +1795,76 @@
   },
   {
    "path": "study.preregistered",
-   "quote": "Therefore, the final sample size was 316",
-   "page": 12,
+   "quote": "The design of the field experiment was reviewed and approved by the company’s compliance officer.",
+   "page": 14,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "Therefore, the final sample size was 316",
+   "quote": "Participation in the surveys was voluntary and confidential",
    "page": 12,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "Typical findings indicate sizeable but heterogeneous gains in individual productivity",
-   "page": 2,
+   "quote": "Our baseline prediction is that GenAI adoption reshapes both collaboration and knowledge-sharing networks within organizations by increasing their density.",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "whether AI tools improve an individual’s output",
-   "page": 2,
+   "quote": "We theorize that adopting GenAI reshapes employees’ interaction patterns",
+   "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "ensure they knew how to use the tool’s features in their daily work processes.",
-   "page": 11,
-   "check": "page"
+   "quote": "Daily work routines over three months, involving customer-facing sales, technical product and service support, and management.",
+   "page": 1,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts who supported the generalists; and managers",
+   "quote": "The participants in the field experiment consisted of employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts who supported the generalists; and managers",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "resolve simpler requests independently and to reallocate time toward coordinating more complex projects with colleagues",
-   "page": 19,
+   "quote": "The organizational context involved knowledge-intensive work and team collaboration",
+   "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "live customer engagements in online meetings or calls",
+   "quote": "The system also assisted during live customer engagements in online meetings or calls by providing",
    "page": 9,
-   "check": "page"
+   "check": "snapped",
+   "model_quote": "The system also assisted during live customer engagements in online meetings or calls by providing answers or resources in real time."
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "specialists develop expertise through years of study and practice in a narrow domain",
-   "page": 8,
+   "quote": "generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "resolve simpler requests independently and to reallocate time toward coordinating more complex projects",
-   "page": 19,
-   "check": "page"
+   "quote": "customer-facing sales, technical product and service support, and management",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "integrating diverse inputs and coordinating across boundaries",
-   "page": 17,
+   "quote": "organizations accomplish most of what they do through patterned collaboration rather than atomistic effort",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "internal documents, customer history from the customer relationship management (CRM) system, and prior communications (e.g., emails and meeting recordings",
+   "quote": "capable of quickly searching and summarizing large volumes of internal documents, customer history from the customer relationship management (CRM) system, and prior communications",
    "page": 9,
-   "check": "snapped",
-   "model_quote": "internal documents, customer history from the customer relationship management (CRM) system, and prior communications (e.g., emails and meeting recordings)"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].control_type",
@@ -1858,25 +1874,25 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "17 teams (121 employees) for the control group.",
-   "page": 10,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
-   "page": 10,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[0].sample_expertise",
    "quote": "in the control group, there were 80 generalists, 29 specialists and 12 managers.",
    "page": 11,
    "check": "page"
   },
   {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "specialists - technical product and service experts who supported the generalists",
+   "page": 10,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "technology service provider company in Central Europe.",
+   "quote": "conducted a randomized controlled trial with pre- and post-intervention assessments at a technology service provider company",
    "page": 9,
    "check": "page"
   },
@@ -1900,25 +1916,25 @@
   },
   {
    "path": "tasks[0].arms[0].ai_model",
-   "quote": "continued with business as usual, meaning they did not have access to the AI tool",
+   "quote": "The teams in the control group continued with business as usual, meaning they did not have access to the AI tool",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "did not have access to the AI tool",
+   "quote": "The teams in the control group continued with business as usual, meaning they did not have access to the AI tool",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
-   "quote": "did not have access to the AI tool",
+   "quote": "The teams in the control group continued with business as usual, meaning they did not have access to the AI tool",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
-   "quote": "did not have access to the AI tool",
+   "quote": "The teams in the control group continued with business as usual, meaning they did not have access to the AI tool",
    "page": 11,
    "check": "page"
   },
@@ -1930,25 +1946,25 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "25 teams (197 employees) were randomly selected for the treatment group",
-   "page": 10,
+   "quote": "experimental group, there were 137 generalists, 38 specialists and 22 managers",
+   "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
+   "quote": "generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "Within the experimental group, there were 137 generalists, 38 specialists and 22 managers",
-   "page": 11,
+   "quote": "specialists - technical product and service experts who supported the generalists",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "technology service provider company in Central Europe.",
+   "quote": "conducted a randomized controlled trial with pre- and post-intervention assessments at a technology service provider company",
    "page": 9,
    "check": "page"
   },
@@ -1972,7 +1988,7 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "grounded models building on GPT-4 and eventually GPT-4o as the foundational model",
+   "quote": "The GenAI tool was customized using RAG to generate grounded models building on GPT-4 and eventually GPT-4o as the foundational model.",
    "page": 9,
    "check": "page"
   },
@@ -1990,7 +2006,7 @@
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "introduced to the experimental teams in September 2024.",
+   "quote": "The intervention, in the form of a grounded GenAI assistant, was introduced to the experimental teams in September 2024.",
    "page": 11,
    "check": "page"
   },
@@ -2002,25 +2018,25 @@
   },
   {
    "path": "tasks[0].arms[2].sample_population",
-   "quote": "Participants completed a baseline survey prior to the intervention",
-   "page": 11,
+   "quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
+   "quote": "generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_expertise",
-   "quote": "Within the experimental group, there were 137 generalists, 38 specialists and 22 managers",
-   "page": 11,
+   "quote": "specialists - technical product and service experts who supported the generalists",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_representativeness",
-   "quote": "technology service provider company in Central Europe.",
+   "quote": "conducted a randomized controlled trial with pre- and post-intervention assessments at a technology service provider company",
    "page": 9,
    "check": "page"
   },
@@ -2044,25 +2060,25 @@
   },
   {
    "path": "tasks[0].arms[2].ai_model",
-   "quote": "baseline survey prior to the intervention",
+   "quote": "Participants completed a baseline survey prior to the intervention",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].ai_role",
-   "quote": "baseline survey prior to the intervention",
+   "quote": "Participants completed a baseline survey prior to the intervention",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].is_agentic",
-   "quote": "baseline survey prior to the intervention",
+   "quote": "Participants completed a baseline survey prior to the intervention",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].ai_measure",
-   "quote": "baseline survey prior to the intervention",
+   "quote": "Participants completed a baseline survey prior to the intervention",
    "page": 11,
    "check": "page"
   },
@@ -2213,6 +2229,18 @@
  ],
  "issues": [
   {
+   "path": "tasks[0].task_label",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"Daily work routines over three months, involving customer-facing sales, technical product and service support, and manag\""
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"customer-facing sales, technical product and service support, and management\""
+  },
+  {
    "path": "study.period_end_year",
    "code": "number_not_in_quote",
    "severity": "fail",
@@ -2294,24 +2322,6 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O7"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs T2 on O1"
   },
   {
@@ -2324,7 +2334,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O4"
+   "message": "task T1: no estimand for T1 vs T2 on O7"
   },
   {
    "severity": "info",
@@ -2333,28 +2343,46 @@
    "message": "task T1: no estimand for T1 vs T2 on O5"
   },
   {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs T2 on O3"
+  },
+  {
+   "severity": "warn",
+   "path": "study.data_source",
+   "code": "runs_disagree",
+   "message": "the runs give ('experimental_data',) and ('experimental_data', 'worker_household_survey')"
+  },
+  {
    "severity": "warn",
    "path": "study.focus_topic",
    "code": "runs_disagree",
-   "message": "the runs give ('productivity',) and ('productivity', 'substitute_complement')"
+   "message": "the runs give ('other', 'productivity') and ('productivity',)"
   },
   {
    "severity": "warn",
-   "path": "tasks[0].arms[0].sample_expertise",
+   "path": "tasks[0].soc_major_group",
    "code": "runs_disagree",
-   "message": "the runs give 'mixed' and 'expert'"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].arms[1].sample_expertise",
-   "code": "runs_disagree",
-   "message": "the runs give 'mixed' and 'expert'"
+   "message": "the runs give 'not_applicable' and '41'"
   },
   {
    "severity": "warn",
    "path": "tasks[0].arms[1].ai_model",
    "code": "runs_disagree",
-   "message": "the runs give 'grounded models building on GPT-4 and eventually GPT-4o as the foundational model' and 'GPT-4 and eventually GPT-4o'"
+   "message": "the runs give 'GPT-4 and eventually GPT-4o' and 'GPT-4 and GPT-4o'"
   },
   {
    "severity": "warn",
@@ -2427,14 +2455,14 @@
   "design_agreement": {
    "study": [
     11,
-    12
+    13
    ],
    "tasks": [
-    4,
+    3,
     4
    ],
    "arms": [
-    13,
+    15,
     16
    ]
   }

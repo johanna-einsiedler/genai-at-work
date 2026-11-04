@@ -27,7 +27,7 @@ from .pass_checks import NUMS, norm  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SPLIT = ROOT / "labeling" / "split"
-STUDY_FIELDS = ("scale", "research_design", "experimental_design", "unit_of_analysis", "data_source", "period_start_year", "period_end_year", "sample_size", "preregistered", "incentivized", "focus_topic", "focus_dimension")
+STUDY_FIELDS = ("scale", "research_design", "identification_strategy", "experimental_design", "unit_of_analysis", "data_source", "period_start_year", "period_end_year", "sample_size", "preregistered", "incentivized", "focus_topic", "focus_dimension")
 TASK_FIELDS = ("task_label", "soc_major_group", "task_structure", "task_embodiment")
 ARM_FIELDS = ("control_type", "sample_population_type", "sample_expertise", "sample_representativeness", "ai_model", "ai_role", "is_agentic", "ai_measure")
 

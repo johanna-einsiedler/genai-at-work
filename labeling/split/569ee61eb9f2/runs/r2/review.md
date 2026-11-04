@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers (569ee61eb9f2)
 
-Four passes run 2026-11-02 06:31 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 140,219 input and 124,140 output tokens, about $1.77. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:07 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 45,722 input and 15,981 output tokens, about $0.28. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -966,33 +966,34 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 
 | field | value |
 |---|---|
-| scale | "meso" (p. 2 ✓) |
+| scale | "micro" (p. 1 ✓) |
 | research_design | "field_rct" (p. 2 ✓) |
+| identification_strategy | "instrumental_variable" (p. 2 ✓) |
 | experimental_design | "across_person" (p. 2 ✓) |
 | unit_of_analysis | "individual" (p. 10 ✓) |
-| data_source | ["experimental_data", "private_admin_data"] (p. 6 ✓) |
+| data_source | ["private_admin_data", "experimental_data"] (p. 2 ✓) |
 | period_start_year | 2022 (p. 5 ✓) |
 | period_start_month | 1 |
 | period_end_year | 2024 (p. 5 ✓) |
 | period_end_month | 4 |
 | sample_size | 5120 (p. 5 ✓) |
-| preregistered | "no" (p. 1 ✓) |
-| incentivized | "not_stated" (p. 2 ✓) |
-| focus_topic | ["productivity"] (p. 2 ✓) |
+| preregistered | "yes" (p. 1 ✓) |
+| incentivized | "not_stated" (p. 5 ✓) |
+| focus_topic | ["productivity", "inequality"] (p. 3 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The paper combines three field RCTs into one overall analysis using a weighted IV design to account for staggered uptake by the control group." |
+| study_notes | "Three field experiments at Microsoft, Accenture, and an anonymous company using assignment as an IV to estimate LATE. Evaluates effects on pull requests, commits, and builds." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "engineering, designing, and testing software products and services" |
+| task_name | "Microsoft" |
 | task_label | "programming" (p. 5 ✓) |
-| soc_major_group | "15" (p. 1 ✓) |
-| task_structure | "open_ended" (p. 29 ✓) |
+| soc_major_group | "15" (p. 5 ✓) |
+| task_structure | "open_ended" (p. 6 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Software development tasks at Microsoft." |
+| task_notes | "Microsoft experiment" |
 
 **Arm C**
 
@@ -1002,14 +1003,14 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 | arm_label | "MS Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "developers primarily located in the United States" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "mixed" (p. 5 ✓) |
+| sample_population | "1,746 developers primarily located in the United States." (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["United States"] (p. 5 ✓) |
 | n_arm | null (p. 5 ✓) |
 | arm_description | "No access initially." (p. 5 ✓) |
-| arm_notes | "The control group was later given access due to early experiment termination." |
+| arm_notes | "Control arm for Microsoft" |
 | ai_model | null (p. 5 ✓) |
 | ai_role | "none" (p. 5 ✓) |
 | is_agentic | null (p. 5 ✓) |
@@ -1023,30 +1024,30 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 | arm_label | "MS Treatment" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "developers primarily located in the United States" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "mixed" (p. 5 ✓) |
+| sample_population | "1,746 developers primarily located in the United States." (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["United States"] (p. 5 ✓) |
 | n_arm | null (p. 5 ✓) |
 | arm_description | "Copilot access." (p. 5 ✓) |
-| arm_notes | null |
-| ai_model | "GitHub Copilot" (p. 2 ✓) |
-| ai_role | "open_ended_assistance" (p. 5 ✓) |
+| arm_notes | "Treatment arm for Microsoft" |
+| ai_model | "GitHub Copilot" (p. 5 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
 
 ### Task T2
 
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "software development work focuses on client projects across various industries" |
+| task_name | "Accenture" |
 | task_label | "programming" (p. 29 ✓) |
-| soc_major_group | "15" (p. 2 ✓) |
+| soc_major_group | "15" (p. 29 ✓) |
 | task_structure | "open_ended" (p. 29 ✓) |
 | task_embodiment | "remote" (p. 29 ✓) |
-| task_notes | "Accenture software developers working on client code bases." |
+| task_notes | "Accenture experiment" |
 
 **Arm T2**
 
@@ -1056,18 +1057,18 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 | arm_label | "Acc Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "Accenture offices located in Southeast Asia" (p. 6 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "mixed" (p. 29 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["Southeast Asia"] (p. 6 ✓) |
+| sample_population | "320 developers... Accenture offices located in Southeast Asia." (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 29 ✓) |
+| sample_expertise | "expert" (p. 29 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["Southeast Asia"] (p. 5 ✓) |
 | n_arm | null (p. 5 ✓) |
 | arm_description | "No access initially." (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 6 ✓) |
-| ai_role | "none" (p. 6 ✓) |
-| is_agentic | null (p. 6 ✓) |
-| ai_measure | null (p. 6 ✓) |
+| ai_model | null (p. 5 ✓) |
+| ai_role | "none" (p. 5 ✓) |
+| is_agentic | null (p. 5 ✓) |
+| ai_measure | null (p. 5 ✓) |
 
 **Arm T3**
 
@@ -1077,30 +1078,30 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 | arm_label | "Acc Treatment" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
-| sample_population | "Accenture offices located in Southeast Asia" (p. 6 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "mixed" (p. 29 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["Southeast Asia"] (p. 6 ✓) |
+| sample_population | "320 developers... Accenture offices located in Southeast Asia." (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 29 ✓) |
+| sample_expertise | "expert" (p. 29 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["Southeast Asia"] (p. 5 ✓) |
 | n_arm | null (p. 6 ✓) |
 | arm_description | "Copilot access." (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | "GitHub Copilot" (p. 2 ✓) |
-| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_model | "GitHub Copilot" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
 
 ### Task T3
 
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "firmware developers ... factory-automation engineers ... integration engineers" |
+| task_name | "Anonymous Co" |
 | task_label | "programming" (p. 29 ✓) |
-| soc_major_group | "15" (p. 2 ✓) |
+| soc_major_group | "15" (p. 29 ✓) |
 | task_structure | "open_ended" (p. 29 ✓) |
 | task_embodiment | "remote" (p. 29 ✓) |
-| task_notes | "Anonymous hardware manufacturer firmware developers." |
+| task_notes | "Anonymous Company experiment" |
 
 **Arm T4**
 
@@ -1110,11 +1111,11 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 | arm_label | "Ano Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
-| sample_population | "developers ... at an anonymous Fortune 100 electronics manufacturing company" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "mixed" (p. 29 ✓) |
+| sample_population | "3,054 developers who were all eventually invited to use Copilot." (p. 6 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 29 ✓) |
+| sample_expertise | "expert" (p. 29 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["unspecified"] (p. 2 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | null (p. 6 ✓) |
 | arm_description | "Later access." (p. 6 ✓) |
 | arm_notes | null |
@@ -1131,16 +1132,16 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 | arm_label | "Ano Treatment" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
-| sample_population | "developers ... at an anonymous Fortune 100 electronics manufacturing company" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "mixed" (p. 29 ✓) |
+| sample_population | "3,054 developers who were all eventually invited to use Copilot." (p. 6 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 29 ✓) |
+| sample_expertise | "expert" (p. 29 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["unspecified"] (p. 2 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | null (p. 6 ✓) |
 | arm_description | "Early access." (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | "GitHub Copilot" (p. 2 ✓) |
-| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_model | "GitHub Copilot" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 4 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
@@ -1149,12 +1150,12 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 | field | value |
 |---|---|
 | task_id | "T4" |
-| task_name | "another experiment conducted by Accenture in April 2023" |
+| task_name | "Accenture First" |
 | task_label | "programming" (p. 32 ✓) |
 | soc_major_group | "15" (p. 32 ✓) |
 | task_structure | "open_ended" (p. 32 ✓) |
 | task_embodiment | "remote" (p. 32 ✓) |
-| task_notes | "Abandoned experiment at Accenture." |
+| task_notes | "Abandoned experiment due to layoffs." |
 
 **Arm T6**
 
@@ -1164,18 +1165,18 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 | arm_label | "Acc1 Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 32 ✓) |
-| sample_population | "Accenture offices located in Southeast Asia" (p. 32 ✓) |
+| sample_population | "204 developers who were not let go for our analysis" (p. 32 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 32 ✓) |
-| sample_expertise | "mixed" (p. 32 ✓) |
+| sample_expertise | "expert" (p. 32 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 32 ✓) |
 | countries | ["Southeast Asia"] (p. 32 ✓) |
 | n_arm | null (p. 32 ✓) |
 | arm_description | "No access." (p. 32 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 32 ✓) |
-| ai_role | "none" (p. 32 ✓) |
-| is_agentic | null (p. 32 ✓) |
-| ai_measure | null (p. 32 ✓) |
+| ai_model | null (p. 33 ✓) |
+| ai_role | "none" (p. 33 ✓) |
+| is_agentic | null (p. 33 ✓) |
+| ai_measure | null (p. 33 ✓) |
 
 **Arm T7**
 
@@ -1185,30 +1186,30 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 | arm_label | "Acc1 Treatment" |
 | is_baseline | false |
 | control_type | null (p. 32 ✓) |
-| sample_population | "Accenture offices located in Southeast Asia" (p. 32 ✓) |
+| sample_population | "204 developers who were not let go for our analysis" (p. 32 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 32 ✓) |
-| sample_expertise | "mixed" (p. 32 ✓) |
+| sample_expertise | "expert" (p. 32 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 32 ✓) |
 | countries | ["Southeast Asia"] (p. 32 ✓) |
 | n_arm | null (p. 32 ✓) |
 | arm_description | "Access." (p. 32 ✓) |
 | arm_notes | null |
-| ai_model | "GitHub Copilot" (p. 2 ✓) |
+| ai_model | "GitHub Copilot" (p. 32 ✓) |
 | ai_role | "open_ended_assistance" (p. 32 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 32 ✓) |
+| ai_measure | "experimental_access" (p. 32 ✓) |
 
 ### Task T5
 
 | field | value |
 |---|---|
 | task_id | "T5" |
-| task_name | "combine estimates across experiments" |
-| task_label | "programming" (p. 12 ✓) |
-| soc_major_group | "15" (p. 12 ✓) |
-| task_structure | "open_ended" (p. 12 ✓) |
-| task_embodiment | "remote" (p. 12 ✓) |
-| task_notes | "Pooled estimates." |
+| task_name | "Pooled" |
+| task_label | "programming" (p. 1 ✗) |
+| soc_major_group | "15" (p. 1 ✗) |
+| task_structure | "open_ended" (p. 1 ✗) |
+| task_embodiment | "remote" (p. 1 ✗) |
+| task_notes | "Precision-weighted average of the three experiments." |
 
 **Arm T8**
 
@@ -1218,10 +1219,10 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 | arm_label | "Pooled Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 12 ✓) |
-| sample_population | "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "mixed" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| sample_population | "combine estimates across experiments" (p. 12 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
+| sample_expertise | "expert" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["United States", "Southeast Asia"] (p. 12 ✓) |
 | n_arm | null (p. 12 ✓) |
 | arm_description | "Control access." (p. 12 ✓) |
@@ -1239,22 +1240,22 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 | arm_label | "Pooled Treatment" |
 | is_baseline | false |
 | control_type | null (p. 12 ✓) |
-| sample_population | "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "mixed" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| sample_population | "combine estimates across experiments" (p. 12 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
+| sample_expertise | "expert" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["United States", "Southeast Asia"] (p. 12 ✓) |
 | n_arm | null (p. 12 ✓) |
 | arm_description | "Treatment access." (p. 12 ✓) |
 | arm_notes | null |
-| ai_model | "GitHub Copilot" (p. 2 ✓) |
+| ai_model | "GitHub Copilot" (p. 12 ✓) |
 | ai_role | "open_ended_assistance" (p. 12 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| is_agentic | false (p. 12 ✓) |
+| ai_measure | "experimental_access" (p. 12 ✓) |
 
 ## The assembled record and its checks
 
-5 task(s), 10 arm(s), 124 result row(s) (31 reference-arm rows, 79 marked main). Quotes found: 389/389.
+5 task(s), 10 arm(s), 124 result row(s) (31 reference-arm rows, 79 marked main). Quotes found: 382/390.
 
 ### Result rows
 
@@ -1385,8 +1386,16 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 | T5 | T9 | T8 | Pull Requests | Full sample | Initial Phase | main | ✓ |  |  |  | 4.66 | 3.56 |  | Table 5, col Pooled ITT, row Pull Requests |
 | T5 | T9 | T8 | Pull Requests | Full sample | Initial Phase | main | ✓ |  |  |  | 20.16 | 14.37 |  | Table 5, col Pooled IV, row Pull Requests |
 
-### Checks: 29 failing, 106 warnings
+### Checks: 37 failing, 106 warnings
 
+- **fail** `tasks[4].task_label` quote_not_found: quote not found in the PDF text (p. 1): "combined estimates across companies"
+- **fail** `tasks[4].soc_major_group` quote_not_found: quote not found in the PDF text (p. 1): "combined estimates across companies"
+- **fail** `tasks[4].task_structure` quote_not_found: quote not found in the PDF text (p. 1): "combined estimates across companies"
+- **fail** `tasks[4].task_embodiment` quote_not_found: quote not found in the PDF text (p. 1): "combined estimates across companies"
+- **fail** `tasks[4].knowledge_education` quote_not_found: quote not found in the PDF text (p. 1): "combined estimates across companies"
+- **fail** `tasks[4].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 1): "combined estimates across companies"
+- **fail** `tasks[4].interdependence` quote_not_found: quote not found in the PDF text (p. 1): "combined estimates across companies"
+- **fail** `tasks[4].resources_context` quote_not_found: quote not found in the PDF text (p. 1): "combined estimates across companies"
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 5120 does not appear in its quote
 - **fail** `tasks[0].results[20].stats:mean` number_not_in_quote: mean = 0.6 does not appear in its quote
 - **fail** `tasks[0].results[20].stats:sd` number_not_in_quote: sd = 0.17 does not appear in its quote

@@ -1,6 +1,6 @@
 # Split extraction, a trial — GenAI Adoption Increases the Density of Knowledge and Collaboration Networks: Evidence from a Field Experiment (7045909b98fa)
 
-Four passes run 2026-11-02 06:40 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 105,761 input and 58,970 output tokens, about $0.92. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:14 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 38,978 input and 8,132 output tokens, about $0.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -403,21 +403,22 @@ Numbers found on the page: 20/20.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 1 ✓) |
-| research_design | "field_rct" (p. 1 ✓) |
+| scale | "micro" (p. 2 ✓) |
+| research_design | "field_rct" (p. 3 ✓) |
+| identification_strategy | "random_assignment" (p. 10 ✓) |
 | experimental_design | "across_person" (p. 10 ✓) |
 | unit_of_analysis | "individual" (p. 14 ✓) |
-| data_source | ["experimental_data"] (p. 11 ✓) |
+| data_source | ["experimental_data", "worker_household_survey"] (p. 11 ✓) |
 | period_start_year | 2024 (p. 11 ✓) |
 | period_start_month | 9 |
 | period_end_year | 2024 (p. 11 ✓) |
 | period_end_month | 12 |
-| sample_size | 316 (p. 12 ✓) |
-| preregistered | "not_stated" (p. 1 ✓) |
-| incentivized | "not_stated" (p. 7 ✓) |
-| focus_topic | ["productivity", "substitute_complement"] (p. 2 ✓) |
+| sample_size | 316 (p. 14 ✓) |
+| preregistered | "not_stated" (p. 1 ✗) |
+| incentivized | "not_stated" (p. 1 ✗) |
+| focus_topic | ["productivity"] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study is a field experiment at a technology services firm investigating the impact of a grounded GenAI tool on network connectivity (knowledge and collaboration networks) and individual productivity (projects handled)." |
+| study_notes | null |
 
 ### Task T1
 
@@ -425,11 +426,11 @@ Numbers found on the page: 20/20.
 |---|---|
 | task_id | "T1" |
 | task_name | "Daily knowledge-intensive and collaborative work" |
-| task_label | "other" [proposed: collaborative knowledge work] (p. 1 ✗) |
-| soc_major_group | "not_applicable" (p. 10 ✓) |
-| task_structure | "open_ended" (p. 19 ✓) |
-| task_embodiment | "remote" (p. 9 ✗) |
-| task_notes | "Employees performed their regular daily tasks over a three-month period." |
+| task_label | "other" [proposed: general knowledge work] (p. 9 ✓) |
+| soc_major_group | "41" (p. 10 ✓) |
+| task_structure | "open_ended" (p. 17 ✓) |
+| task_embodiment | "remote" (p. 9 ✓) |
+| task_notes | null |
 
 **Arm C**
 
@@ -439,14 +440,14 @@ Numbers found on the page: 20/20.
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "employees in three key roles: generalists... specialists... and managers" (p. 10 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
+| sample_population | "Control teams" (p. 11 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 10 ✓) |
 | sample_expertise | "expert" (p. 10 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["Central Europe"] (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 9 ✓) |
+| countries | ["Central Europe"] (p. 9 ✓) |
 | n_arm | 121 (p. 10 ✓) |
 | arm_description | "Business as usual without access to the GenAI tool, relying on traditional methods." (p. 11 ✓) |
-| arm_notes | "17 teams" |
+| arm_notes | null |
 | ai_model | null (p. 11 ✓) |
 | ai_role | "none" (p. 11 ✓) |
 | is_agentic | null (p. 11 ✓) |
@@ -460,22 +461,22 @@ Numbers found on the page: 20/20.
 | arm_label | "Grounded GenAI" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
-| sample_population | "employees in three key roles: generalists... specialists... and managers" (p. 10 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
+| sample_population | "Treatment teams" (p. 11 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 10 ✓) |
 | sample_expertise | "expert" (p. 10 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["Central Europe"] (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 9 ✓) |
+| countries | ["Central Europe"] (p. 9 ✓) |
 | n_arm | 197 (p. 10 ✓) |
 | arm_description | "Access to a grounded GenAI assistant customized with organization-specific knowledge and connected to CRM and communication data." (p. 11 ✓) |
-| arm_notes | "25 teams" |
-| ai_model | "GPT-4 and eventually GPT-4o" (p. 9 ✓) |
+| arm_notes | null |
+| ai_model | "GPT-4 and GPT-4o" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" (p. 3 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 12 result row(s) (6 reference-arm rows, 12 marked main). Quotes found: 60/62.
+1 task(s), 2 arm(s), 12 result row(s) (6 reference-arm rows, 12 marked main). Quotes found: 61/63.
 
 ### Result rows
 
@@ -496,8 +497,8 @@ Numbers found on the page: 20/20.
 
 ### Checks: 3 failing, 16 warnings
 
-- **fail** `tasks[0].task_label` quote_not_found: quote not found in the PDF text (p. 1): "managing customer projects, providing technical support, and collaborating with colleagues"
-- **fail** `tasks[0].task_embodiment` quote_not_found: quote not found in the PDF text (p. 9): "online meetings or calls by providing answers or resources in real time"
+- **fail** `study.preregistered` quote_not_found: quote not found in the PDF text (p. 1): "not_stated"
+- **fail** `study.incentivized` quote_not_found: quote not found in the PDF text (p. 1): "not_stated"
 - **fail** `study.period_end_year` number_not_in_quote: period_end_year = 2024 does not appear in its quote
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 316 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` n_not_in_quote: n_obs = 282 is not in the quote (counts are often stated elsewhere)

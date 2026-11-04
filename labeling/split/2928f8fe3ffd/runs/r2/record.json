@@ -6,20 +6,25 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-02 06:13",
+ "schema_hash": "6c52644521",
+ "extracted_at": "2026-11-04 01:10",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
  "n_results": 5,
- "quotes_total": 52,
+ "quotes_total": 53,
  "quotes_failed": 0,
  "issues_fail": 0,
  "issues_warn": 0,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 0,
+  "referenced": 0,
+  "ratio": null
+ },
  "usage": {
-  "input_tokens": 87242,
-  "output_tokens": 13346,
-  "thinking_tokens": 44343
+  "input_tokens": 34913,
+  "output_tokens": 3194,
+  "thinking_tokens": 4833
  },
  "record": {
   "study": {
@@ -36,6 +41,13 @@
     "proposed": null,
     "_check": "page"
    },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "Participants were then randomly assigned to either a control group (N=51) or a treatment group (N=168).",
+    "page": 7,
+    "proposed": null,
+    "_check": "page"
+   },
    "experimental_design": {
     "value": "within_person",
     "quote": "We employed a within-subject design where the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.",
@@ -44,7 +56,7 @@
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "Randomization was conducted at the individual level using a preprogrammed algorithm.",
+    "quote": "We conducted an experiment involving 219 professional and student artists.",
     "page": 7,
     "proposed": null,
     "_check": "page"
@@ -86,33 +98,33 @@
    },
    "incentivized": {
     "value": "yes",
-    "quote": "To motivate high-quality work, we implemented a tournament-style incentive scheme. Each participant received a base payment of CNY100, and performance bonuses",
+    "quote": "Each participant received a base payment of CNY100, and performance bonuses were awarded for the best submissions",
     "page": 9,
     "_check": "page"
    },
    "focus_topic": {
     "value": [
      "productivity",
-     "other"
+     "inequality"
     ],
-    "quote": "Many recent studies consistently highlight substantial productivity gains attributable to the adoption of generative AI tools. [...] Technology also impacts human attitudes and motivation, factors crucial in determining the quality of work.",
+    "quote": "Empirically, we find that generative AI has a positive direct productivity effect by lifting the entire quality curve upward",
     "page": 5,
-    "proposed": "motivation",
-    "_check": "fragments"
+    "proposed": null,
+    "_check": "page"
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "This influence on motivation can be especially important in fields such as knowledge and artistic creation, where professionals enjoy significant autonomy over their work.",
-    "page": 5,
+    "quote": "Our finding highlights a critical challenge for generative AI, which can weaken the motivation required for creative excellence and innovation.",
+    "page": 4,
     "_check": "page"
    },
-   "study_notes": "The paper uses an experimental design with an online participant pool of artists to test how generative AI impacts both productivity (quality given time) and motivation (effort exerted over time) on a creative task.",
+   "study_notes": "The study uses video recordings to trace the quality curve over time and analyzes how AI changes the marginal returns to effort, which affects motivation and time spent.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear descriptions of the online RCT and within-person experimental design."
+     "notes": "Clear descriptions of RCT, remote implementation, within-subject components, and incentive structures."
     }
    }
   },
@@ -146,38 +158,38 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Participants needed domain-specific artistic skills, such as familiarity with composition, digital tools, or physical media to create an illustration.",
-     "quote": "participants were required to have a college degree in art-related fields or to have full-time professional experience in the visual art or design industries.",
+     "value": "Participants required a college degree in art-related fields or full-time professional experience in the visual art or design industries.",
+     "quote": "To be included, participants were required to have a college degree in art-related fields or to have full-time professional experience in the visual art or design industries.",
      "page": 7,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "The end-goal was a high-quality illustration based on a text prompt. The path was entirely open, depending heavily on creative decisions and interpretations by the artist.",
-     "quote": "The main task was to create illustrations based on textual excerpts from novels. Participants were familiar with the illustration tasks",
+     "value": "Participants had to create illustrations from text prompts. It is an open-ended process with many possible valid approaches and iterations.",
+     "quote": "The main task was to create illustrations based on textual excerpts from novels. Participants were familiar with the illustration tasks from their academic or professional backgrounds.",
      "page": 8,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Creating an illustration requires drafting a concept and executing technical details interactively. Early errors in concept or structure often require substantial rework.",
-     "quote": "tasks that do not necessarily improve quality. In contrast, without AI, quality improvements arise primarily from manual implementation of details",
+     "value": "Creators work independently. Revisions can occur continually, but final quality is evaluated holistically.",
+     "quote": "creators reach a quality plateau sooner, as subsequent improvements require the fine-tuning of details and exploration of ideas, tasks that do not necessarily improve quality.",
      "page": 10,
      "_check": "elsewhere"
     },
     "resources_context": {
-     "value": "Participants worked in their own setups and were provided with text excerpts, bringing their own tools and creative software.",
-     "quote": "participants using their own environments (e.g., art studios or classrooms) and equipment.",
-     "page": 7,
+     "value": "Participants used their own digital illustration software (Photoshop, Procreate) or physical media along with the provided textual excerpts.",
+     "quote": "Most participants used screen recording software for digital tools (e.g., Photoshop, Procreate), while those working with physical media recorded with a camera.",
+     "page": 9,
      "_check": "page"
     },
-    "task_notes": "Participants completed two illustration tasks based on novel excerpts. The first was done without AI across the board; the second task introduced AI access for the treatment arm.",
+    "task_notes": "Participants completed two illustration tasks sequentially, capped at 2.5 hours each.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task structure and nature clearly defined as an illustration based on excerpts."
+      "notes": "Task structure and process clearly detailed."
      },
      "complexity": {
       "level": "high",
-      "notes": "Evidence accurately extracted from descriptions of instructions, inputs, and constraints."
+      "notes": "Extensive details on procedures, domain knowledge required, and how the task was conducted remotely."
      }
     },
     "outcomes": [
@@ -279,20 +291,20 @@
       },
       "sample_population_type": {
        "value": "other",
-       "quote": "Approximately 74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.",
+       "quote": "74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.",
        "page": 8,
-       "proposed": "students_and_professionals",
+       "proposed": "art students and professionals",
        "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "participants were required to have a college degree in art-related fields or to have full-time professional experience in the visual art or design industries.",
-       "page": 7,
+       "quote": "74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.",
+       "page": 8,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "Participants were recruited from several sources, including advertisements on major Chinese social media platforms, posts on freelancer platforms",
+       "quote": "Participants were recruited from several sources, including advertisements on major Chinese social media platforms, posts on freelancer platforms, and targeted outreach",
        "page": 7,
        "_check": "page"
       },
@@ -300,7 +312,7 @@
        "value": [
         "China"
        ],
-       "quote": "Participants were recruited from several sources, including advertisements on major Chinese social media platforms, posts on freelancer platforms",
+       "quote": "advertisements on major Chinese social media platforms",
        "page": 7,
        "_check": "page"
       },
@@ -345,7 +357,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Sample composition clearly defined, and treatment and control groups explicitly outlined."
+        "notes": "Clearly defined control group condition."
        }
       }
      },
@@ -368,20 +380,20 @@
       },
       "sample_population_type": {
        "value": "other",
-       "quote": "Approximately 74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.",
+       "quote": "74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.",
        "page": 8,
-       "proposed": "students_and_professionals",
+       "proposed": "art students and professionals",
        "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "participants were required to have a college degree in art-related fields or to have full-time professional experience in the visual art or design industries.",
-       "page": 7,
+       "quote": "74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.",
+       "page": 8,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "Participants were recruited from several sources, including advertisements on major Chinese social media platforms, posts on freelancer platforms",
+       "quote": "Participants were recruited from several sources, including advertisements on major Chinese social media platforms, posts on freelancer platforms, and targeted outreach",
        "page": 7,
        "_check": "page"
       },
@@ -389,7 +401,7 @@
        "value": [
         "China"
        ],
-       "quote": "Participants were recruited from several sources, including advertisements on major Chinese social media platforms, posts on freelancer platforms",
+       "quote": "advertisements on major Chinese social media platforms",
        "page": 7,
        "_check": "page"
       },
@@ -414,27 +426,27 @@
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "For the second task, the treatment group received free access to an AI tool, while the control group continued without it.",
-       "page": 8,
+       "quote": "The system takes a short text prompt and produces multiple candidate images. Users can select one image or refine the output through additional prompts or manual edits.",
+       "page": 9,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "The system takes a short text prompt and produces multiple candidate images. Users can select one image or refine the output through additional prompts or manual edits.",
+       "quote": "The system takes a short text prompt and produces multiple candidate images.",
        "page": 9,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "the treatment group received free access to an AI tool",
+       "quote": "For the second task, the treatment group received free access to an AI tool, while the control group continued without it.",
        "page": 8,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment group access details are unambiguous."
+        "notes": "Detailed treatment description including tool specification."
        }
       }
      }
@@ -783,6 +795,12 @@
    "check": "page"
   },
   {
+   "path": "study.identification_strategy",
+   "quote": "Participants were then randomly assigned to either a control group (N=51) or a treatment group (N=168).",
+   "page": 7,
+   "check": "page"
+  },
+  {
    "path": "study.experimental_design",
    "quote": "We employed a within-subject design where the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.",
    "page": 7,
@@ -790,7 +808,7 @@
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "Randomization was conducted at the individual level using a preprogrammed algorithm.",
+   "quote": "We conducted an experiment involving 219 professional and student artists.",
    "page": 7,
    "check": "page"
   },
@@ -826,20 +844,20 @@
   },
   {
    "path": "study.incentivized",
-   "quote": "To motivate high-quality work, we implemented a tournament-style incentive scheme. Each participant received a base payment of CNY100, and performance bonuses",
+   "quote": "Each participant received a base payment of CNY100, and performance bonuses were awarded for the best submissions",
    "page": 9,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "Many recent studies consistently highlight substantial productivity gains attributable to the adoption of generative AI tools. [...] Technology also impacts human attitudes and motivation, factors crucial in determining the quality of work.",
+   "quote": "Empirically, we find that generative AI has a positive direct productivity effect by lifting the entire quality curve upward",
    "page": 5,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "This influence on motivation can be especially important in fields such as knowledge and artistic creation, where professionals enjoy significant autonomy over their work.",
-   "page": 5,
+   "quote": "Our finding highlights a critical challenge for generative AI, which can weaken the motivation required for creative excellence and innovation.",
+   "page": 4,
    "check": "page"
   },
   {
@@ -868,26 +886,26 @@
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "participants were required to have a college degree in art-related fields or to have full-time professional experience in the visual art or design industries.",
+   "quote": "To be included, participants were required to have a college degree in art-related fields or to have full-time professional experience in the visual art or design industries.",
    "page": 7,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "The main task was to create illustrations based on textual excerpts from novels. Participants were familiar with the illustration tasks",
+   "quote": "The main task was to create illustrations based on textual excerpts from novels. Participants were familiar with the illustration tasks from their academic or professional backgrounds.",
    "page": 8,
    "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "tasks that do not necessarily improve quality. In contrast, without AI, quality improvements arise primarily from manual implementation of details",
+   "quote": "creators reach a quality plateau sooner, as subsequent improvements require the fine-tuning of details and exploration of ideas, tasks that do not necessarily improve quality.",
    "page": 10,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "participants using their own environments (e.g., art studios or classrooms) and equipment.",
-   "page": 7,
+   "quote": "Most participants used screen recording software for digital tools (e.g., Photoshop, Procreate), while those working with physical media recorded with a camera.",
+   "page": 9,
    "check": "page"
   },
   {
@@ -904,25 +922,25 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "Approximately 74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.",
+   "quote": "74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.",
    "page": 8,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "participants were required to have a college degree in art-related fields or to have full-time professional experience in the visual art or design industries.",
-   "page": 7,
+   "quote": "74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.",
+   "page": 8,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "Participants were recruited from several sources, including advertisements on major Chinese social media platforms, posts on freelancer platforms",
+   "quote": "Participants were recruited from several sources, including advertisements on major Chinese social media platforms, posts on freelancer platforms, and targeted outreach",
    "page": 7,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "Participants were recruited from several sources, including advertisements on major Chinese social media platforms, posts on freelancer platforms",
+   "quote": "advertisements on major Chinese social media platforms",
    "page": 7,
    "check": "page"
   },
@@ -976,25 +994,25 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "Approximately 74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.",
+   "quote": "74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.",
    "page": 8,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "participants were required to have a college degree in art-related fields or to have full-time professional experience in the visual art or design industries.",
-   "page": 7,
+   "quote": "74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.",
+   "page": 8,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "Participants were recruited from several sources, including advertisements on major Chinese social media platforms, posts on freelancer platforms",
+   "quote": "Participants were recruited from several sources, including advertisements on major Chinese social media platforms, posts on freelancer platforms, and targeted outreach",
    "page": 7,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "Participants were recruited from several sources, including advertisements on major Chinese social media platforms, posts on freelancer platforms",
+   "quote": "advertisements on major Chinese social media platforms",
    "page": 7,
    "check": "page"
   },
@@ -1018,19 +1036,19 @@
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "For the second task, the treatment group received free access to an AI tool, while the control group continued without it.",
-   "page": 8,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].is_agentic",
    "quote": "The system takes a short text prompt and produces multiple candidate images. Users can select one image or refine the output through additional prompts or manual edits.",
    "page": 9,
    "check": "page"
   },
   {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "The system takes a short text prompt and produces multiple candidate images.",
+   "page": 9,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "the treatment group received free access to an AI tool",
+   "quote": "For the second task, the treatment group received free access to an AI tool, while the control group continued without it.",
    "page": 8,
    "check": "page"
   },
@@ -1083,5 +1101,24 @@
    "check": "page"
   }
  ],
- "issues": []
+ "issues": [
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on out_3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on out_7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on out_6"
+  }
+ ]
 }

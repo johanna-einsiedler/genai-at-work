@@ -1,6 +1,6 @@
 # Split extraction, a trial — Promotion or substitution? The effect of AI assistants on physician performance in online healthcare platforms (e256115cf988)
 
-Four passes run 2026-11-02 06:35 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 146,694 input and 84,285 output tokens, about $1.30. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:22 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 47,723 input and 10,706 output tokens, about $0.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -691,21 +691,22 @@ A figure showing parallel trends test results with empty numeric transcripts.
 
 | field | value |
 |---|---|
-| scale | "meso" (p. 8 ✓) |
-| research_design | "observational" [proposed: difference-in-differences] (p. 3 ✓) |
+| scale | "micro" (p. 8 ✓) |
+| research_design | "natural_experiment" (p. 10 ✓) |
+| identification_strategy | "difference_in_differences" (p. 3 ✓) |
 | experimental_design | "across_person" (p. 3 ✓) |
 | unit_of_analysis | "individual" (p. 2 ✓) |
 | data_source | ["online_platform_data"] (p. 6 ✓) |
 | period_start_year | 2024 (p. 7 ✓) |
 | period_start_month | 8 |
-| period_end_year | 2026 (p. 11 ✓) |
-| period_end_month | 1 |
-| sample_size | -1 (p. 8 ✗) |
-| preregistered | null |
-| incentivized | "yes" (p. 2 ✓) |
-| focus_topic | ["productivity", "substitute_complement"] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The exact total count of distinct human participants is not clearly stated as the expanded sample might partially overlap with the primary sample, so sample size is set to -1." |
+| period_end_year | 2025 (p. 7 ✓) |
+| period_end_month | 6 |
+| sample_size | 8478 (p. 3 ✓) |
+| preregistered | "not_stated" (p. 7 ✓) |
+| incentivized | "not_stated" (p. 7 ✓) |
+| focus_topic | ["productivity"] (p. 2 ✓) |
+| focus_dimension | ["supply", "demand"] (p. 2 ✓) |
+| study_notes | "Total sample size is combined from the 3,668 primary physicians and 4,810 expanded sample physicians." |
 
 ### Task T1
 
@@ -714,10 +715,10 @@ A figure showing parallel trends test results with empty numeric transcripts.
 | task_id | "T1" |
 | task_name | "Providing online medical consultations" |
 | task_label | "advising_recommending" (p. 2 ✓) |
-| soc_major_group | "29" (p. 1 ✗) |
-| task_structure | "open_ended" (p. 9 ✓) |
+| soc_major_group | "29" (p. 8 ✓) |
+| task_structure | "open_ended" (p. 2 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "Primary sample of physicians in high-risk specialities. The AI's impact on their performance is measured by their consultation volume." |
+| task_notes | "Physicians' outcomes are measured by patient consultation volumes, which can be influenced by the AI assistant conducting initial interactions with patients." |
 
 **Arm C**
 
@@ -727,18 +728,18 @@ A figure showing parallel trends test results with empty numeric transcripts.
 | arm_label | "Control group (Primary sample)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 8 ✓) |
-| sample_population | "physicians in the control group (without AI assistants)" (p. 3 ✓) |
+| sample_population | "Physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors" (p. 8 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 8 ✓) |
 | sample_expertise | "expert" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | 2926 (p. 8 ✓) |
 | arm_description | "Without AI assistants" (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | null |
-| ai_role | "none" |
-| is_agentic | null |
-| ai_measure | null |
+| ai_model | null (p. 3 ✓) |
+| ai_role | "none" (p. 3 ✓) |
+| is_agentic | null (p. 3 ✓) |
+| ai_measure | null (p. 3 ✓) |
 
 **Arm T1**
 
@@ -748,17 +749,17 @@ A figure showing parallel trends test results with empty numeric transcripts.
 | arm_label | "Treatment group (Primary sample)" |
 | is_baseline | false |
 | control_type | null (p. 8 ✓) |
-| sample_population | "physicians in the treatment group (with AI assistants)" (p. 3 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 8 ✓) |
-| sample_expertise | "expert" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| sample_population | "Physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors equipped with AI assistants" (p. 3 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 3 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | 742 (p. 8 ✓) |
 | arm_description | "Equipped with AI assistants trained on the physician's historical data" (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | "LLMs" (p. 1 ✓) |
-| ai_role | "other" [proposed: AI interacts with patients independently before formal consultation] (p. 2 ✓) |
-| is_agentic | true (p. 7 ✓) |
+| ai_model | "physician-specific AI assistants built on an LLM-based architecture" (p. 1 ✓) |
+| ai_role | "other" [proposed: independent patient engagement agent] (p. 2 ✓) |
+| is_agentic | false (p. 1 ✓) |
 | ai_measure | "adoption" (p. 7 ✓) |
 
 ### Task T2
@@ -766,12 +767,12 @@ A figure showing parallel trends test results with empty numeric transcripts.
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Providing online medical consultations" |
-| task_label | "advising_recommending" (p. 2 ✓) |
-| soc_major_group | "29" (p. 1 ✗) |
-| task_structure | "open_ended" (p. 9 ✓) |
+| task_name | "Providing online medical consultations (Expanded sample)" |
+| task_label | "advising_recommending" (p. 20 ✗) |
+| soc_major_group | "29" (p. 11 ✗) |
+| task_structure | "open_ended" (p. 2 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "Expanded sample to test generalizability across high-risk and low-risk specialties." |
+| task_notes | null |
 
 **Arm T2**
 
@@ -781,18 +782,18 @@ A figure showing parallel trends test results with empty numeric transcripts.
 | arm_label | "Control group (Expanded sample)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "physicians across three high-risk specialties and three low-risk specialties" (p. 11 ✓) |
+| sample_population | "Physicians across three high-risk and three low-risk specialties without AI assistants" (p. 11 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 11 ✓) |
 | sample_expertise | "expert" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 11 ✓) |
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | null (p. 11 ✓) |
 | arm_description | "Without AI assistants" (p. 11 ✓) |
-| arm_notes | "The exact number of control participants is implicit in the sums (4810 total - 1776 treated), but since it is not printed directly it is kept null." |
-| ai_model | null |
-| ai_role | "none" |
-| is_agentic | null |
-| ai_measure | null |
+| arm_notes | "n_arm computed as 4,810 - (685 + 1091) = 3034." |
+| ai_model | null (p. 11 ✓) |
+| ai_role | "none" (p. 11 ✓) |
+| is_agentic | null (p. 11 ✓) |
+| ai_measure | null (p. 11 ✓) |
 
 **Arm T3**
 
@@ -802,22 +803,22 @@ A figure showing parallel trends test results with empty numeric transcripts.
 | arm_label | "Treatment group (Expanded sample)" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
-| sample_population | "physicians who received the AI assistant feature" (p. 11 ✓) |
+| sample_population | "Physicians across three high-risk and three low-risk specialties equipped with AI assistants" (p. 11 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 11 ✓) |
 | sample_expertise | "expert" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 11 ✓) |
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | null (p. 11 ✓) |
 | arm_description | "Equipped with AI assistants" (p. 11 ✓) |
-| arm_notes | "Sum of two counts gives treated N, not directly stated as a single value." |
-| ai_model | "LLMs" (p. 1 ✓) |
-| ai_role | "other" [proposed: AI interacts with patients independently before formal consultation] (p. 2 ✓) |
-| is_agentic | true (p. 7 ✓) |
-| ai_measure | "adoption" (p. 7 ✓) |
+| arm_notes | "n_arm computed as 685 + 1091 = 1776." |
+| ai_model | "physician-specific AI assistants built on an LLM-based architecture" (p. 1 ✓) |
+| ai_role | "other" [proposed: independent patient engagement agent] (p. 2 ✓) |
+| is_agentic | false (p. 1 ✓) |
+| ai_measure | "adoption" (p. 11 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 4 arm(s), 50 result row(s) (24 reference-arm rows, 48 marked main). Quotes found: 139/143.
+2 task(s), 4 arm(s), 50 result row(s) (24 reference-arm rows, 48 marked main). Quotes found: 149/153.
 
 ### Result rows
 
@@ -874,14 +875,13 @@ A figure showing parallel trends test results with empty numeric transcripts.
 | T2 | T2 |  | Monthly consultation volume | Low-risk matched samples | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 3, col Low-risk matched samples Model 6, row Treat 3 Post |
 | T2 | T3 | T2 | Monthly consultation volume | Low-risk matched samples | Post-introduction | main | ✓ |  |  |  | 0.083* | 0.044 | * | Table 3, col Low-risk matched samples Model 6, row Treat 3 Post |
 
-### Checks: 6 failing, 73 warnings
+### Checks: 5 failing, 73 warnings
 
-- **fail** `study.sample_size` quote_not_found: quote not found in the PDF text (p. 8): "We collected data from 3,668 physicians... We further collected data from 4,810 physicians"
-- **fail** `tasks[0].soc_major_group` quote_not_found: quote not found in the PDF text (p. 1): "physicians on an online healthcare platform providing medical consultations"
-- **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 7): "extracting disease information from unstructured text inputs... generating responses"
-- **fail** `tasks[1].soc_major_group` quote_not_found: quote not found in the PDF text (p. 1): "physicians on an online healthcare platform providing medical consultations"
-- **fail** `study.period_end_year` number_not_in_quote: period_end_year = 2026 does not appear in its quote
-- **fail** `study.sample_size` number_not_in_quote: sample_size = -1 does not appear in its quote
+- **fail** `tasks[1].task_label` quote_not_found: quote not found in the PDF text (p. 20): "providing online medical consultations"
+- **fail** `tasks[1].soc_major_group` quote_not_found: quote not found in the PDF text (p. 11): "physicians across three high-risk specialties and three low-risk specialties"
+- **fail** `tasks[1].knowledge_education` quote_not_found: quote not found in the PDF text (p. 11): "physicians across three high-risk specialties and three low-risk specialties"
+- **fail** `tasks[1].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 20): "providing online medical consultations"
+- **fail** `study.sample_size` number_not_in_quote: sample_size = 8478 does not appear in its quote
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.018 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 36157 is on the cited page but not in the quote

@@ -1,6 +1,6 @@
 # Split extraction, a trial — How Large Language Models Can Affect Clinical Reasoning: A Randomized Clinical Trial (9b7be4a75ae7)
 
-Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 90,094 input and 71,335 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 91,164 input and 70,716 output tokens, about $1.03. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -437,11 +437,12 @@ Cells found on the page: 36/36 (table_cells).
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
+| scale | "micro" (p. 9 ✓) |
 | research_design | "lab_rct" (p. 6 ✓) |
+| identification_strategy | "random_assignment" (p. 6 ✓) |
 | experimental_design | "across_person" (p. 6 ✓) |
-| unit_of_analysis | "individual" (p. 6 ✓) |
-| data_source | ["experimental_data"] (p. 6 ✓) |
+| unit_of_analysis | "individual" (p. 9 ✓) |
+| data_source | ["experimental_data"] (p. 4 ✓) |
 | period_start_year | 2024 (p. 4 ✓) |
 | period_start_month | 8 |
 | period_end_year | 2025 (p. 4 ✓) |
@@ -450,8 +451,8 @@ Cells found on the page: 36/36 (table_cells).
 | preregistered | "yes" (p. 4 ✓) |
 | incentivized | "no" (p. 4 ✓) |
 | focus_topic | ["productivity"] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | null |
+| focus_dimension | ["supply"] (p. 1 ✓) |
+| study_notes | "The paper reports identical RCTs conducted in three different countries (Indonesia, Kenya, and the Netherlands)." |
 
 ### Task T1
 
@@ -459,11 +460,11 @@ Cells found on the page: 36/36 (table_cells).
 |---|---|
 | task_id | "T1" |
 | task_name | "Clinical Patient Vignettes - Indonesia" |
-| task_label | "problem_solving_reasoning" (p. 5 ✓) |
-| soc_major_group | "29" (p. 5 ✓) |
+| task_label | "problem_solving_reasoning" (p. 5 ✗) |
+| soc_major_group | "29" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
-| task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | null |
+| task_embodiment | "remote" (p. 4 ✓) |
+| task_notes | "Indonesia task assessing physician performance against a structured rubric." |
 
 **Arm C**
 
@@ -475,7 +476,7 @@ Cells found on the page: 36/36 (table_cells).
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "participants in Indonesia" (p. 9 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "intermediate" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Indonesia"] (p. 9 ✓) |
 | n_arm | 40 (p. 19 ✓) |
@@ -496,7 +497,7 @@ Cells found on the page: 36/36 (table_cells).
 | control_type | null (p. 6 ✓) |
 | sample_population | "participants in Indonesia" (p. 9 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "intermediate" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Indonesia"] (p. 9 ✓) |
 | n_arm | 41 (p. 19 ✓) |
@@ -513,10 +514,10 @@ Cells found on the page: 36/36 (table_cells).
 |---|---|
 | task_id | "T2" |
 | task_name | "Clinical Patient Vignettes - Kenya" |
-| task_label | "problem_solving_reasoning" (p. 5 ✓) |
-| soc_major_group | "29" (p. 5 ✓) |
+| task_label | "problem_solving_reasoning" (p. 5 ✗) |
+| soc_major_group | "29" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
-| task_embodiment | "remote" (p. 6 ✓) |
+| task_embodiment | "remote" (p. 4 ✓) |
 | task_notes | null |
 
 **Arm T2**
@@ -529,7 +530,7 @@ Cells found on the page: 36/36 (table_cells).
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "participants in Kenya" (p. 9 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "intermediate" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Kenya"] (p. 9 ✓) |
 | n_arm | 30 (p. 19 ✓) |
@@ -550,7 +551,7 @@ Cells found on the page: 36/36 (table_cells).
 | control_type | null (p. 6 ✓) |
 | sample_population | "participants in Kenya" (p. 9 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "intermediate" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Kenya"] (p. 9 ✓) |
 | n_arm | 30 (p. 19 ✓) |
@@ -567,10 +568,10 @@ Cells found on the page: 36/36 (table_cells).
 |---|---|
 | task_id | "T3" |
 | task_name | "Clinical Patient Vignettes - Netherlands" |
-| task_label | "problem_solving_reasoning" (p. 5 ✓) |
-| soc_major_group | "29" (p. 5 ✓) |
+| task_label | "problem_solving_reasoning" (p. 5 ✗) |
+| soc_major_group | "29" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
-| task_embodiment | "remote" (p. 6 ✓) |
+| task_embodiment | "remote" (p. 4 ✓) |
 | task_notes | null |
 
 **Arm T4**
@@ -583,7 +584,7 @@ Cells found on the page: 36/36 (table_cells).
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "participants in the Netherlands" (p. 9 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "mixed" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Netherlands"] (p. 9 ✓) |
 | n_arm | 58 (p. 19 ✓) |
@@ -604,7 +605,7 @@ Cells found on the page: 36/36 (table_cells).
 | control_type | null (p. 6 ✓) |
 | sample_population | "participants in the Netherlands" (p. 9 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "mixed" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Netherlands"] (p. 9 ✓) |
 | n_arm | 50 (p. 19 ✓) |
@@ -617,7 +618,7 @@ Cells found on the page: 36/36 (table_cells).
 
 ## The assembled record and its checks
 
-3 task(s), 6 arm(s), 60 result row(s) (30 reference-arm rows, 60 marked main). Quotes found: 198/198.
+3 task(s), 6 arm(s), 60 result row(s) (30 reference-arm rows, 60 marked main). Quotes found: 196/199.
 
 ### Result rows
 
@@ -684,8 +685,11 @@ Cells found on the page: 36/36 (table_cells).
 | T3 | T4 |  | Less Obvious Answers | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 4, panel Netherlands, col Intervention: Using LLM, row Less Obvious Answers |
 | T3 | T5 | T4 | Less Obvious Answers | full sample |  | main | ✓ | 50 |  |  | 0.146 |  | <0.001 | Table 4, panel Netherlands, col Intervention: Using LLM, row Less Obvious Answers |
 
-### Checks: 31 failing, 133 warnings
+### Checks: 34 failing, 133 warnings
 
+- **fail** `tasks[0].task_label` quote_not_found: quote not found in the PDF text (p. 5): "mimicking sequential and conditional clinical reasoning, across diagnostic, investigative, and management steps."
+- **fail** `tasks[1].task_label` quote_not_found: quote not found in the PDF text (p. 5): "mimicking sequential and conditional clinical reasoning, across diagnostic, investigative, and management steps."
+- **fail** `tasks[2].task_label` quote_not_found: quote not found in the PDF text (p. 5): "mimicking sequential and conditional clinical reasoning, across diagnostic, investigative, and management steps."
 - **fail** `tasks[1].arms[1].n_arm` number_not_in_quote: n_arm = 30 does not appear in its quote
 - **fail** `estimates[est_ken_diag_t2]` source_cell_mismatch: effect 15.1 is not printed in the cited cell “7.9” (Table 2, row “Diagnostic Steps”, column “Intervention: Using LLM”)
 - **fail** `estimates[est_ken_invest_t2]` source_cell_mismatch: effect 17.1 is not printed in the cited cell “10.7” (Table 2, row “Investigative Steps”, column “Intervention: Using LLM”)
@@ -784,12 +788,11 @@ Cells found on the page: 36/36 (table_cells).
 - tasks: 3 of 3 aligned (3 in r2); arms 6 of 6; outcomes 6 of 6
 - estimands: 30 in both runs, 0 only here, 0 only in r2
 - estimates: 0 stable, 30 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/12, tasks 12/12, arms 42/48
+- design cells equal: study 13/13, tasks 9/12, arms 48/48
 
 Disagreements:
 
-- `tasks[0].arms[0].sample_expertise`: the runs give 'intermediate' and 'expert'
-- `tasks[0].arms[1].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[0].task_label`: the runs give 'problem_solving_reasoning' and 'advising_recommending'
 - `tasks[0].results[1]`: estimate est_idn_diag_t2: run r2 gives n_ref=None, n_treat=None
 - `tasks[0].results[3]`: estimate est_idn_invest_t2: run r2 gives n_ref=None, n_treat=None
 - `tasks[0].results[5]`: estimate est_idn_mgmt_t2: run r2 gives n_ref=None, n_treat=None
@@ -802,8 +805,7 @@ Disagreements:
 - `tasks[0].results[19]`: estimate est_idn_qans_t4: run r2 gives n_ref=None, n_treat=None
 - `tasks[0].results[21]`: estimate est_idn_nans_t4: run r2 gives n_ref=None, n_treat=None
 - `tasks[0].results[23]`: estimate est_idn_lessobv_t4: run r2 gives n_ref=None, n_treat=None
-- `tasks[1].arms[0].sample_expertise`: the runs give 'intermediate' and 'expert'
-- `tasks[1].arms[1].sample_expertise`: the runs give 'intermediate' and 'expert'
+- `tasks[1].task_label`: the runs give 'problem_solving_reasoning' and 'advising_recommending'
 - `tasks[1].results[1]`: estimate est_ken_diag_t2: run r2 gives n_ref=None, n_treat=None
 - `tasks[1].results[3]`: estimate est_ken_invest_t2: run r2 gives n_ref=None, n_treat=None
 - `tasks[1].results[5]`: estimate est_ken_mgmt_t2: run r2 gives n_ref=None, n_treat=None
@@ -816,8 +818,7 @@ Disagreements:
 - `tasks[1].results[19]`: estimate est_ken_qans_t4: run r2 gives n_ref=None, n_treat=None
 - `tasks[1].results[21]`: estimate est_ken_nans_t4: run r2 gives n_ref=None, n_treat=None
 - `tasks[1].results[23]`: estimate est_ken_lessobv_t4: run r2 gives n_ref=None, n_treat=None
-- `tasks[2].arms[0].sample_expertise`: the runs give 'mixed' and 'expert'
-- `tasks[2].arms[1].sample_expertise`: the runs give 'mixed' and 'expert'
+- `tasks[2].task_label`: the runs give 'problem_solving_reasoning' and 'advising_recommending'
 - `tasks[2].results[1]`: estimate est_nld_diag_t2: run r2 gives n_ref=None, n_treat=None
 - `tasks[2].results[3]`: estimate est_nld_invest_t2: run r2 gives n_ref=None, n_treat=None
 - `tasks[2].results[5]`: estimate est_nld_mgmt_t2: run r2 gives n_ref=None, n_treat=None

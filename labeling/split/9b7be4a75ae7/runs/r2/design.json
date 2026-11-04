@@ -2,12 +2,20 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "249 physicians (60 in Kenya, 81 in Indonesia and 108 in the Netherlands) completed the study. Sessions were organised in controlled environments: computer labs in Indonesia and the Netherlands, and medical training rooms",
-   "page": 4,
-   "_check": "page"
+   "quote": "enhanced clinical reasoning performance in information gathering and management reasoning",
+   "page": 1,
+   "model_quote": "enhance clinical reasoning performance in information gathering and management reasoning",
+   "_check": "snapped"
   },
   "research_design": {
    "value": "lab_rct",
+   "quote": "Sessions were organised in controlled environments: computer labs in Indonesia and the Netherlands, and medical training rooms resembling consultation offices in Kenya.",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "random_assignment",
    "quote": "In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).",
    "page": 6,
    "proposed": null,
@@ -15,14 +23,14 @@
   },
   "experimental_design": {
    "value": "across_person",
-   "quote": "In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).",
+   "quote": "physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).",
    "page": 6,
    "_check": "page"
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "The power analysis was clustered at the participant level",
-   "page": 8,
+   "quote": "physicians were fully randomized",
+   "page": 6,
    "proposed": null,
    "_check": "page"
   },
@@ -30,21 +38,21 @@
    "value": [
     "experimental_data"
    ],
-   "quote": "We conducted three identical parallel group randomized controlled trails in a superiority framework.",
-   "page": 6,
+   "quote": "We performed identical prospective randomized controlled trials",
+   "page": 3,
    "proposed": null,
    "_check": "page"
   },
   "period_start_year": {
    "value": 2024,
-   "quote": "Data were collected in August-September 2024 in the Netherlands; November 2024 in Indonesia; and January 2025 in Kenya.",
+   "quote": "Data were collected in August-September 2024 in the Netherlands",
    "page": 4,
    "_check": "page"
   },
   "period_start_month": 8,
   "period_end_year": {
    "value": 2025,
-   "quote": "Data were collected in August-September 2024 in the Netherlands; November 2024 in Indonesia; and January 2025 in Kenya.",
+   "quote": "January 2025 in Kenya",
    "page": 4,
    "_check": "page"
   },
@@ -57,7 +65,7 @@
   },
   "preregistered": {
    "value": "yes",
-   "quote": "The study design was preregistered April 17, 2024 at AEA RCT Registry (RCT ID: AEARCTR-0013399).",
+   "quote": "The study design was preregistered April 17, 2024 at AEA RCT Registry",
    "page": 4,
    "_check": "page"
   },
@@ -84,35 +92,35 @@
    "page": 1,
    "_check": "page"
   },
-  "study_notes": null,
+  "study_notes": "The study conducted three parallel identical RCTs in Indonesia, Kenya, and the Netherlands. Each is mapped as a separate task due to distinct samples.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Study scale, design, dates, and population size are clearly documented."
+    "notes": "All variables explicitly stated in the text."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "clinical reasoning on patient vignettes",
+   "task_name": "Indonesia Clinical Patient Vignettes",
    "task_label": {
-    "value": "problem_solving_reasoning",
-    "quote": "evaluate quality of clinical reasoning at a granular level",
-    "page": 5,
+    "value": "advising_recommending",
+    "quote": "instructed to conduct anamnesis, draw differential diagnoses, collect additional information, and decide on . CC-BY-NC-ND 4.0 International",
+    "page": 6,
     "proposed": null,
-    "model_quote": "evaluating quality of clinical reasoning at a granular level",
+    "model_quote": "instructed to conduct anamnesis, draw differential diagnoses, collect additional information, and decide on appropriate treatments.",
     "_check": "snapped"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "We primarily recruited resident physicians in internal or family medicine.",
-    "page": 4,
+    "quote": "practicing physicians specialising in internal medicine and family medicine",
+    "page": 9,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "We asked physicians to provide open-ended responses on the following topics",
+    "quote": "We asked physicians to provide open-ended responses",
     "page": 5,
     "_check": "page"
    },
@@ -123,34 +131,34 @@
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Requires advanced medical knowledge to diagnose patients, interpret test results, and prescribe appropriate treatments.",
-    "quote": "We primarily recruited resident physicians in internal or family medicine.",
-    "page": 4,
+    "value": "Medical education, specialized clinical knowledge, and familiarity with national guidelines and best practices to provide correct diagnoses and management plans for five disease groups.",
+    "quote": "based on national guidelines, evidence-based best practice, and common teaching practices",
+    "page": 6,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Participants must perform complex clinical reasoning through differential diagnosis, physical exam choices, and medication prescriptions.",
-    "quote": "The vignettes were designed to evaluate quality of clinical reasoning at a granular level and to mimic the sequential and conditional nature of clinical reasoning.",
+    "value": "Respond to open-ended questions over 9 sequential steps spanning differential diagnosis, asking about history, physical exams, and prescribing treatment.",
+    "quote": "asked physicians to provide open-ended responses on the following topics: 1) giving a first differential diagnosis... 9) further advice.",
     "page": 5,
-    "_check": "page"
+    "_check": "fragments"
    },
    "interdependence": {
-    "value": "The task was structured in nine steps where intermediate findings from the patient's tests and exams were conditionally presented as they moved forward.",
-    "quote": "In between steps participants progressively received additional information about patients’ history and symptoms (after step 2), the outcomes of physical examinations (after step 4) and additional investigations (after step 6).",
+    "value": "Sequential steps where additional information is provided between steps. Errors early on can be adjusted as progressive information on patient history, symptoms, and outcomes of exams is revealed.",
+    "quote": "In between steps participants progressively received additional information about patients’ history and symptoms (after step 2), the outcomes of physical examinations (after step 4)",
     "page": 5,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Participants solved the vignettes via a computer survey without extensive external materials.",
-    "quote": "The study was conducted using a survey tool (Qualtrics) in which we programmed the stages of the vignette evaluations.",
-    "page": 6,
+    "value": "Fictional patient vignettes were presented via a survey tool; treated participants had access to ChatGPT-4o.",
+    "quote": "Participants were presented with four to five fictional patient vignettes",
+    "page": 4,
     "_check": "page"
    },
-   "task_notes": "Physicians in Indonesia diagnosing fictional patient vignettes.",
+   "task_notes": "Clinical reasoning evaluated over 9 steps via Qualtrics survey, including diagnostic, investigative, and management steps.",
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Control",
+     "arm_label": "Indonesia Control",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
@@ -166,20 +174,20 @@
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "physicians specialising in internal medicine and family medicine",
+      "quote": "practicing physicians specialising in internal medicine and family medicine",
       "page": 9,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "practicing physicians specialising in internal medicine and family medicine, and physicians with training in internal and family medicine",
+      "quote": "practicing physicians specialising in internal medicine and family medicine",
       "page": 9,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Participants were recruited via university networks of the medical teaching faculties of the participating universities.",
+      "quote": "recruited via university networks of the medical teaching faculties",
       "page": 4,
       "_check": "page"
      },
@@ -193,50 +201,50 @@
      },
      "n_arm": {
       "value": 40,
-      "quote": "81  40  41",
+      "quote": "40",
       "page": 19
      },
      "arm_description": {
-      "value": "conduct the clinical reasoning process without support (control group).",
+      "value": "Conducted the clinical reasoning process without support.",
       "quote": "conduct the clinical reasoning process without support (control group).",
       "page": 6
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "conduct the clinical reasoning process without support (control group).",
+      "quote": "conduct the clinical reasoning process without support",
       "page": 6,
       "_check": "page"
      },
      "ai_role": {
       "value": "none",
-      "quote": "conduct the clinical reasoning process without support (control group).",
+      "quote": "conduct the clinical reasoning process without support",
       "page": 6,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": null,
-      "quote": "conduct the clinical reasoning process without support (control group).",
+      "quote": "conduct the clinical reasoning process without support",
       "page": 6,
       "_check": "page"
      },
      "ai_measure": {
       "value": null,
-      "quote": "conduct the clinical reasoning process without support (control group).",
+      "quote": "conduct the clinical reasoning process without support",
       "page": 6,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear descriptions for the control arm in Indonesia."
+       "notes": "Clearly described in methods and Table 1."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "Intervention",
+     "arm_label": "Indonesia Intervention",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -252,20 +260,20 @@
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "physicians specialising in internal medicine and family medicine",
+      "quote": "practicing physicians specialising in internal medicine and family medicine",
       "page": 9,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "practicing physicians specialising in internal medicine and family medicine, and physicians with training in internal and family medicine",
+      "quote": "practicing physicians specialising in internal medicine and family medicine",
       "page": 9,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Participants were recruited via university networks of the medical teaching faculties of the participating universities.",
+      "quote": "recruited via university networks of the medical teaching faculties",
       "page": 4,
       "_check": "page"
      },
@@ -279,44 +287,44 @@
      },
      "n_arm": {
       "value": 41,
-      "quote": "81  40  41",
+      "quote": "41",
       "page": 19
      },
      "arm_description": {
-      "value": "For the intervention group, the survey provided integrated access to ChatGPT-4o, with the LLM hard-coded to ensure the same model was used throughout the study.",
-      "quote": "For the intervention group, the survey provided integrated access to ChatGPT-4o, with the LLM hard-coded to ensure the same model was used throughout the study.",
+      "value": "Provided integrated access to ChatGPT-4o to assist their clinical reasoning.",
+      "quote": "use ChatGPT-4o to assist their clinical reasoning",
       "page": 6
      },
      "arm_notes": null,
      "ai_model": {
       "value": "ChatGPT-4o",
-      "quote": "provided integrated access to ChatGPT-4o",
+      "quote": "use ChatGPT-4o to assist their clinical reasoning",
       "page": 6,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "provided integrated access to ChatGPT-4o",
+      "quote": "the survey provided integrated access to ChatGPT-4o",
       "page": 6,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "provided integrated access to ChatGPT-4o",
+      "quote": "the survey provided integrated access to ChatGPT-4o",
       "page": 6,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "provided integrated access to ChatGPT-4o",
+      "quote": "randomized to either use ChatGPT-4o to assist their clinical reasoning",
       "page": 6,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear descriptions for the intervention arm in Indonesia."
+       "notes": "Clearly described in methods and Table 1."
       }
      }
     }
@@ -324,34 +332,34 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task and sample are thoroughly described."
+     "notes": "The task instructions and platform are clearly stated."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clinical reasoning tasks clearly map to the complexity frameworks."
+     "notes": "The multi-step, open-ended clinical reasoning process is explicitly detailed."
     }
    }
   },
   {
    "task_id": "T2",
-   "task_name": "clinical reasoning on patient vignettes",
+   "task_name": "Kenya Clinical Patient Vignettes",
    "task_label": {
-    "value": "problem_solving_reasoning",
-    "quote": "evaluate quality of clinical reasoning at a granular level",
-    "page": 5,
+    "value": "advising_recommending",
+    "quote": "instructed to conduct anamnesis, draw differential diagnoses, collect additional information, and decide on . CC-BY-NC-ND 4.0 International",
+    "page": 6,
     "proposed": null,
-    "model_quote": "evaluating quality of clinical reasoning at a granular level",
+    "model_quote": "instructed to conduct anamnesis, draw differential diagnoses, collect additional information, and decide on appropriate treatments.",
     "_check": "snapped"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "We primarily recruited resident physicians in internal or family medicine.",
-    "page": 4,
+    "quote": "practicing physicians specialising in internal medicine and family medicine",
+    "page": 9,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "We asked physicians to provide open-ended responses on the following topics",
+    "quote": "We asked physicians to provide open-ended responses",
     "page": 5,
     "_check": "page"
    },
@@ -362,34 +370,34 @@
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Requires advanced medical knowledge to diagnose patients, interpret test results, and prescribe appropriate treatments.",
-    "quote": "We primarily recruited resident physicians in internal or family medicine.",
-    "page": 4,
+    "value": "Medical education, specialized clinical knowledge, and familiarity with national guidelines and best practices to provide correct diagnoses and management plans for five disease groups.",
+    "quote": "based on national guidelines, evidence-based best practice, and common teaching practices",
+    "page": 6,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Participants must perform complex clinical reasoning through differential diagnosis, physical exam choices, and medication prescriptions.",
-    "quote": "The vignettes were designed to evaluate quality of clinical reasoning at a granular level and to mimic the sequential and conditional nature of clinical reasoning.",
+    "value": "Respond to open-ended questions over 9 sequential steps spanning differential diagnosis, asking about history, physical exams, and prescribing treatment.",
+    "quote": "asked physicians to provide open-ended responses on the following topics: 1) giving a first differential diagnosis... 9) further advice.",
     "page": 5,
-    "_check": "page"
+    "_check": "fragments"
    },
    "interdependence": {
-    "value": "The task was structured in nine steps where intermediate findings from the patient's tests and exams were conditionally presented as they moved forward.",
-    "quote": "In between steps participants progressively received additional information about patients’ history and symptoms (after step 2), the outcomes of physical examinations (after step 4) and additional investigations (after step 6).",
+    "value": "Sequential steps where additional information is provided between steps. Errors early on can be adjusted as progressive information on patient history, symptoms, and outcomes of exams is revealed.",
+    "quote": "In between steps participants progressively received additional information about patients’ history and symptoms (after step 2), the outcomes of physical examinations (after step 4)",
     "page": 5,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Participants solved the vignettes via a computer survey without extensive external materials.",
-    "quote": "The study was conducted using a survey tool (Qualtrics) in which we programmed the stages of the vignette evaluations.",
-    "page": 6,
+    "value": "Fictional patient vignettes were presented via a survey tool; treated participants had access to ChatGPT-4o.",
+    "quote": "Participants were presented with four to five fictional patient vignettes",
+    "page": 4,
     "_check": "page"
    },
-   "task_notes": "Physicians in Kenya diagnosing fictional patient vignettes.",
+   "task_notes": "Clinical reasoning evaluated over 9 steps via Qualtrics survey, including diagnostic, investigative, and management steps.",
    "arms": [
     {
      "arm_id": "T2",
-     "arm_label": "Control",
+     "arm_label": "Kenya Control",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
@@ -405,7 +413,7 @@
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "physicians specialising in internal medicine and family medicine",
+      "quote": "practicing physicians specialising in internal medicine and family medicine, and physicians with training in internal and family medicine, but pre-residency and specialising in other fields",
       "page": 9,
       "proposed": null,
       "_check": "page"
@@ -418,7 +426,7 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Participants were recruited via university networks of the medical teaching faculties of the participating universities.",
+      "quote": "recruited via university networks of the medical teaching faculties",
       "page": 4,
       "_check": "page"
      },
@@ -432,50 +440,50 @@
      },
      "n_arm": {
       "value": 30,
-      "quote": "60  30  30",
+      "quote": "30",
       "page": 19
      },
      "arm_description": {
-      "value": "conduct the clinical reasoning process without support (control group).",
+      "value": "Conducted the clinical reasoning process without support.",
       "quote": "conduct the clinical reasoning process without support (control group).",
       "page": 6
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "conduct the clinical reasoning process without support (control group).",
+      "quote": "conduct the clinical reasoning process without support",
       "page": 6,
       "_check": "page"
      },
      "ai_role": {
       "value": "none",
-      "quote": "conduct the clinical reasoning process without support (control group).",
+      "quote": "conduct the clinical reasoning process without support",
       "page": 6,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": null,
-      "quote": "conduct the clinical reasoning process without support (control group).",
+      "quote": "conduct the clinical reasoning process without support",
       "page": 6,
       "_check": "page"
      },
      "ai_measure": {
       "value": null,
-      "quote": "conduct the clinical reasoning process without support (control group).",
+      "quote": "conduct the clinical reasoning process without support",
       "page": 6,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear descriptions for the control arm in Kenya."
+       "notes": "Clearly described."
       }
      }
     },
     {
      "arm_id": "T3",
-     "arm_label": "Intervention",
+     "arm_label": "Kenya Intervention",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -491,20 +499,20 @@
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "physicians specialising in internal medicine and family medicine",
+      "quote": "practicing physicians specialising in internal medicine and family medicine, and physicians with training in internal and family medicine, but pre-residency and specialising in other fields",
       "page": 9,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "practicing physicians specialising in internal medicine and family medicine, and physicians with training in internal and family medicine",
+      "quote": "practicing physicians specialising in internal medicine and family medicine",
       "page": 9,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Participants were recruited via university networks of the medical teaching faculties of the participating universities.",
+      "quote": "recruited via university networks of the medical teaching faculties",
       "page": 4,
       "_check": "page"
      },
@@ -518,44 +526,44 @@
      },
      "n_arm": {
       "value": 30,
-      "quote": "60  30  30",
+      "quote": "30",
       "page": 19
      },
      "arm_description": {
-      "value": "For the intervention group, the survey provided integrated access to ChatGPT-4o, with the LLM hard-coded to ensure the same model was used throughout the study.",
-      "quote": "For the intervention group, the survey provided integrated access to ChatGPT-4o, with the LLM hard-coded to ensure the same model was used throughout the study.",
+      "value": "Provided integrated access to ChatGPT-4o to assist their clinical reasoning.",
+      "quote": "use ChatGPT-4o to assist their clinical reasoning",
       "page": 6
      },
      "arm_notes": null,
      "ai_model": {
       "value": "ChatGPT-4o",
-      "quote": "provided integrated access to ChatGPT-4o",
+      "quote": "use ChatGPT-4o to assist their clinical reasoning",
       "page": 6,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "provided integrated access to ChatGPT-4o",
+      "quote": "the survey provided integrated access to ChatGPT-4o",
       "page": 6,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "provided integrated access to ChatGPT-4o",
+      "quote": "the survey provided integrated access to ChatGPT-4o",
       "page": 6,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "provided integrated access to ChatGPT-4o",
+      "quote": "randomized to either use ChatGPT-4o to assist their clinical reasoning",
       "page": 6,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear descriptions for the intervention arm in Kenya."
+       "notes": "Clearly described."
       }
      }
     }
@@ -563,34 +571,34 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task and sample are thoroughly described."
+     "notes": "Task same as T1 but mapped to Kenya sample."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clinical reasoning tasks clearly map to the complexity frameworks."
+     "notes": "Task structure is equivalent across countries."
     }
    }
   },
   {
    "task_id": "T3",
-   "task_name": "clinical reasoning on patient vignettes",
+   "task_name": "Netherlands Clinical Patient Vignettes",
    "task_label": {
-    "value": "problem_solving_reasoning",
-    "quote": "evaluate quality of clinical reasoning at a granular level",
-    "page": 5,
+    "value": "advising_recommending",
+    "quote": "instructed to conduct anamnesis, draw differential diagnoses, collect additional information, and decide on . CC-BY-NC-ND 4.0 International",
+    "page": 6,
     "proposed": null,
-    "model_quote": "evaluating quality of clinical reasoning at a granular level",
+    "model_quote": "instructed to conduct anamnesis, draw differential diagnoses, collect additional information, and decide on appropriate treatments.",
     "_check": "snapped"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "We primarily recruited resident physicians in internal or family medicine.",
-    "page": 4,
+    "quote": "practicing physicians specialising in internal medicine and family medicine",
+    "page": 9,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "We asked physicians to provide open-ended responses on the following topics",
+    "quote": "We asked physicians to provide open-ended responses",
     "page": 5,
     "_check": "page"
    },
@@ -601,34 +609,34 @@
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Requires advanced medical knowledge to diagnose patients, interpret test results, and prescribe appropriate treatments.",
-    "quote": "We primarily recruited resident physicians in internal or family medicine.",
-    "page": 4,
+    "value": "Medical education, specialized clinical knowledge, and familiarity with national guidelines and best practices to provide correct diagnoses and management plans for five disease groups.",
+    "quote": "based on national guidelines, evidence-based best practice, and common teaching practices",
+    "page": 6,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Participants must perform complex clinical reasoning through differential diagnosis, physical exam choices, and medication prescriptions.",
-    "quote": "The vignettes were designed to evaluate quality of clinical reasoning at a granular level and to mimic the sequential and conditional nature of clinical reasoning.",
+    "value": "Respond to open-ended questions over 9 sequential steps spanning differential diagnosis, asking about history, physical exams, and prescribing treatment.",
+    "quote": "asked physicians to provide open-ended responses on the following topics: 1) giving a first differential diagnosis... 9) further advice.",
     "page": 5,
-    "_check": "page"
+    "_check": "fragments"
    },
    "interdependence": {
-    "value": "The task was structured in nine steps where intermediate findings from the patient's tests and exams were conditionally presented as they moved forward.",
-    "quote": "In between steps participants progressively received additional information about patients’ history and symptoms (after step 2), the outcomes of physical examinations (after step 4) and additional investigations (after step 6).",
+    "value": "Sequential steps where additional information is provided between steps. Errors early on can be adjusted as progressive information on patient history, symptoms, and outcomes of exams is revealed.",
+    "quote": "In between steps participants progressively received additional information about patients’ history and symptoms (after step 2), the outcomes of physical examinations (after step 4)",
     "page": 5,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Participants solved the vignettes via a computer survey without extensive external materials.",
-    "quote": "The study was conducted using a survey tool (Qualtrics) in which we programmed the stages of the vignette evaluations.",
-    "page": 6,
+    "value": "Fictional patient vignettes were presented via a survey tool; treated participants had access to ChatGPT-4o.",
+    "quote": "Participants were presented with four to five fictional patient vignettes",
+    "page": 4,
     "_check": "page"
    },
-   "task_notes": "Physicians in the Netherlands diagnosing fictional patient vignettes.",
+   "task_notes": "Clinical reasoning evaluated over 9 steps via Qualtrics survey, including diagnostic, investigative, and management steps.",
    "arms": [
     {
      "arm_id": "T4",
-     "arm_label": "Control",
+     "arm_label": "Netherlands Control",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
@@ -644,20 +652,20 @@
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "physicians specialising in internal medicine and family medicine",
+      "quote": "practicing physicians specialising in internal medicine and family medicine",
       "page": 9,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "practicing physicians specialising in internal medicine and family medicine, and physicians with training in internal and family medicine",
+      "quote": "practicing physicians specialising in internal medicine and family medicine",
       "page": 9,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Participants were recruited via university networks of the medical teaching faculties of the participating universities.",
+      "quote": "recruited via university networks of the medical teaching faculties",
       "page": 4,
       "_check": "page"
      },
@@ -671,50 +679,50 @@
      },
      "n_arm": {
       "value": 58,
-      "quote": "108  58  50",
+      "quote": "58",
       "page": 19
      },
      "arm_description": {
-      "value": "conduct the clinical reasoning process without support (control group).",
+      "value": "Conducted the clinical reasoning process without support.",
       "quote": "conduct the clinical reasoning process without support (control group).",
       "page": 6
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "conduct the clinical reasoning process without support (control group).",
+      "quote": "conduct the clinical reasoning process without support",
       "page": 6,
       "_check": "page"
      },
      "ai_role": {
       "value": "none",
-      "quote": "conduct the clinical reasoning process without support (control group).",
+      "quote": "conduct the clinical reasoning process without support",
       "page": 6,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": null,
-      "quote": "conduct the clinical reasoning process without support (control group).",
+      "quote": "conduct the clinical reasoning process without support",
       "page": 6,
       "_check": "page"
      },
      "ai_measure": {
       "value": null,
-      "quote": "conduct the clinical reasoning process without support (control group).",
+      "quote": "conduct the clinical reasoning process without support",
       "page": 6,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear descriptions for the control arm in the Netherlands."
+       "notes": "Clearly described."
       }
      }
     },
     {
      "arm_id": "T5",
-     "arm_label": "Intervention",
+     "arm_label": "Netherlands Intervention",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -730,20 +738,20 @@
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "physicians specialising in internal medicine and family medicine",
+      "quote": "practicing physicians specialising in internal medicine and family medicine",
       "page": 9,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "practicing physicians specialising in internal medicine and family medicine, and physicians with training in internal and family medicine",
+      "quote": "practicing physicians specialising in internal medicine and family medicine",
       "page": 9,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Participants were recruited via university networks of the medical teaching faculties of the participating universities.",
+      "quote": "recruited via university networks of the medical teaching faculties",
       "page": 4,
       "_check": "page"
      },
@@ -757,44 +765,44 @@
      },
      "n_arm": {
       "value": 50,
-      "quote": "108  58  50",
+      "quote": "50",
       "page": 19
      },
      "arm_description": {
-      "value": "For the intervention group, the survey provided integrated access to ChatGPT-4o, with the LLM hard-coded to ensure the same model was used throughout the study.",
-      "quote": "For the intervention group, the survey provided integrated access to ChatGPT-4o, with the LLM hard-coded to ensure the same model was used throughout the study.",
+      "value": "Provided integrated access to ChatGPT-4o to assist their clinical reasoning.",
+      "quote": "use ChatGPT-4o to assist their clinical reasoning",
       "page": 6
      },
      "arm_notes": null,
      "ai_model": {
       "value": "ChatGPT-4o",
-      "quote": "provided integrated access to ChatGPT-4o",
+      "quote": "use ChatGPT-4o to assist their clinical reasoning",
       "page": 6,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "provided integrated access to ChatGPT-4o",
+      "quote": "the survey provided integrated access to ChatGPT-4o",
       "page": 6,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "provided integrated access to ChatGPT-4o",
+      "quote": "the survey provided integrated access to ChatGPT-4o",
       "page": 6,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "provided integrated access to ChatGPT-4o",
+      "quote": "randomized to either use ChatGPT-4o to assist their clinical reasoning",
       "page": 6,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear descriptions for the intervention arm in the Netherlands."
+       "notes": "Clearly described."
       }
      }
     }
@@ -802,11 +810,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task and sample are thoroughly described."
+     "notes": "Task same as T1 but mapped to Netherlands sample."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clinical reasoning tasks clearly map to the complexity frameworks."
+     "notes": "Task structure is equivalent across countries."
     }
    }
   }

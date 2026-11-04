@@ -1,6 +1,6 @@
 # Split extraction, a trial — Partnering with Generative AI: Experimental Evaluation of Model-Led and Human-Led Interaction in Human-AI Co-Creation (21a66e7a8bf8)
 
-Four passes run 2026-11-02 06:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 203,413 input and 137,342 output tokens, about $2.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:53 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 204,483 input and 139,541 output tokens, about $2.08. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -942,11 +942,12 @@ Numbers found on the page: 13/13.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 3 ✓) |
+| scale | "micro" (p. 2 ✓) |
 | research_design | "online_rct" (p. 5 ✓) |
+| identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 3 ✓) |
-| data_source | ["experimental_data"] (p. 3 ✓) |
+| unit_of_analysis | "individual" (p. 2 ✓) |
+| data_source | ["experimental_data"] (p. 5 ✓) |
 | period_start_year | null (p. 5 ✓) |
 | period_start_month | null |
 | period_end_year | null (p. 5 ✓) |
@@ -954,21 +955,21 @@ Numbers found on the page: 13/13.
 | sample_size | 1126 (p. 3 ✓) |
 | preregistered | "yes" (p. 5 ✓) |
 | incentivized | "not_stated" (p. 5 ✓) |
-| focus_topic | ["other"] [proposed: creativity] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 13 ✓) |
-| study_notes | "The paper includes two experiments: Study 1 focuses on the Alternative Uses Test and Study 2 focuses on product ideation." |
+| focus_topic | ["productivity"] (p. 3 ✓) |
+| focus_dimension | ["supply"] (p. 3 ✓) |
+| study_notes | "The paper features two distinct tasks: one for generating alternative uses for existing car features (Study 1) and a validation task for product ideation (Study 2)." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Alternative Uses Test (AUT) — Generate a creative way to repurpose existing features of cars for entirely new uses" |
-| task_label | "ideation" (p. 3 ✓) |
-| soc_major_group | "not_applicable" (p. 3 ✓) |
-| task_structure | "open_ended" (p. 3 ✓) |
+| task_name | "Alternative Uses Test (AUT)" |
+| task_label | "ideation" (p. 5 ✓) |
+| soc_major_group | "not_applicable" (p. 5 ✓) |
+| task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Participants completed the Alternative Uses Test, generating new ideas for car sensors." |
+| task_notes | "Participants generated an initial idea, interacted with their assigned condition, and then refined it." |
 
 **Arm C**
 
@@ -978,11 +979,11 @@ Numbers found on the page: 13/13.
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 7 ✓) |
-| sample_population | "participants from the U.K. were recruited via the platform Prolific" (p. 5 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["United Kingdom"] (p. 5 ✓) |
+| sample_population | "participants from the U.K." (p. 7 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
+| sample_expertise | "novice" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["United Kingdom"] (p. 7 ✓) |
 | n_arm | 99 (p. 12 ✓) |
 | arm_description | "Participants generated and refined their idea without any LLM support" (p. 7 ✓) |
 | arm_notes | null |
@@ -999,11 +1000,11 @@ Numbers found on the page: 13/13.
 | arm_label | "Initial Ideas (Pre-LLM)" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 6 ✓) |
-| sample_population | "participants from the U.K. were recruited via the platform Prolific" (p. 5 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["United Kingdom"] (p. 5 ✓) |
+| sample_population | "participants from the U.K." (p. 7 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
+| sample_expertise | "novice" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["United Kingdom"] (p. 7 ✓) |
 | n_arm | null (p. 6 ✓) |
 | arm_description | "Initial idea generated without any LLM assistance before engaging with the assigned condition" (p. 6 ✓) |
 | arm_notes | null |
@@ -1020,16 +1021,16 @@ Numbers found on the page: 13/13.
 | arm_label | "Question-Mode" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "participants from the U.K. were recruited via the platform Prolific" (p. 5 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["United Kingdom"] (p. 5 ✓) |
+| sample_population | "participants from the U.K." (p. 7 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
+| sample_expertise | "novice" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["United Kingdom"] (p. 7 ✓) |
 | n_arm | 96 (p. 12 ✓) |
 | arm_description | "Human-led question-mode LLM asking targeted, thought-provoking questions and providing analogies/knowledge to stimulate idea generation" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "ai_review" (p. 1 ✓) |
+| ai_role | "open_ended_assistance" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
@@ -1041,17 +1042,17 @@ Numbers found on the page: 13/13.
 | arm_label | "Suggestion-Mode" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
-| sample_population | "participants from the U.K. were recruited via the platform Prolific" (p. 5 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["United Kingdom"] (p. 5 ✓) |
+| sample_population | "participants from the U.K." (p. 7 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
+| sample_expertise | "novice" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["United Kingdom"] (p. 7 ✓) |
 | n_arm | 95 (p. 12 ✓) |
 | arm_description | "Human-led suggestion-mode LLM generating alternative ideas and specific suggestions for refinement" (p. 6 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "ai_review" (p. 3 ✓) |
-| is_agentic | false (p. 7 ✓) |
+| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 **Arm T4**
@@ -1062,17 +1063,17 @@ Numbers found on the page: 13/13.
 | arm_label | "Model-Led" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
-| sample_population | "participants from the U.K. were recruited via the platform Prolific" (p. 5 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["United Kingdom"] (p. 5 ✓) |
+| sample_population | "participants from the U.K." (p. 7 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
+| sample_expertise | "novice" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["United Kingdom"] (p. 7 ✓) |
 | n_arm | 101 (p. 12 ✓) |
 | arm_description | "Model-led LLM that proactively refined participants' ideas via a one-shot prompt" (p. 6 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "human_review" (p. 3 ✓) |
-| is_agentic | false (p. 7 ✓) |
+| ai_role | "human_review" (p. 6 ✓) |
+| is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 **Arm T5**
@@ -1083,11 +1084,11 @@ Numbers found on the page: 13/13.
 | arm_label | "Vanilla" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "participants from the U.K. were recruited via the platform Prolific" (p. 5 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["United Kingdom"] (p. 5 ✓) |
+| sample_population | "participants from the U.K." (p. 7 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
+| sample_expertise | "novice" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["United Kingdom"] (p. 7 ✓) |
 | n_arm | 95 (p. 12 ✓) |
 | arm_description | "Vanilla LLM with default behavior and no specific system prompts" (p. 7 ✓) |
 | arm_notes | null |
@@ -1101,12 +1102,12 @@ Numbers found on the page: 13/13.
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Product Ideation — Generate a product idea for a physical good targeted for university students in the United Kingdom" |
+| task_name | "Product Ideation" |
 | task_label | "ideation" (p. 10 ✓) |
 | soc_major_group | "not_applicable" (p. 10 ✓) |
 | task_structure | "open_ended" (p. 10 ✓) |
-| task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Participants completed a product ideation task for a student good." |
+| task_embodiment | "remote" (p. 11 ✓) |
+| task_notes | "Validation study mirroring the setup of the primary experiment." |
 
 **Arm T6**
 
@@ -1116,11 +1117,11 @@ Numbers found on the page: 13/13.
 | arm_label | "Control (Study 2)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "final sample in the validation study consisted of 𝑁 = 640 participants" (p. 11 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 11 ✓) |
-| sample_expertise | "novice" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["United Kingdom"] (p. 5 ✓) |
+| sample_population | "participants via Prolific" (p. 11 ✗) |
+| sample_population_type | "crowdworkers_online_panel" (p. 11 ✗) |
+| sample_expertise | "novice" (p. 11 ✗) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✗) |
+| countries | ["online, unspecified"] (p. 11 ✗) |
 | n_arm | null (p. 11 ✓) |
 | arm_description | "Control group without LLM support in product ideation task" (p. 11 ✓) |
 | arm_notes | null |
@@ -1137,17 +1138,17 @@ Numbers found on the page: 13/13.
 | arm_label | "Question-Mode (Study 2)" |
 | is_baseline | false |
 | control_type | null (p. 20 ✓) |
-| sample_population | "final sample in the validation study consisted of 𝑁 = 640 participants" (p. 11 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 11 ✓) |
-| sample_expertise | "novice" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["United Kingdom"] (p. 5 ✓) |
+| sample_population | "participants via Prolific" (p. 11 ✗) |
+| sample_population_type | "crowdworkers_online_panel" (p. 11 ✗) |
+| sample_expertise | "novice" (p. 11 ✗) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✗) |
+| countries | ["online, unspecified"] (p. 11 ✗) |
 | n_arm | null (p. 20 ✓) |
 | arm_description | "Human-led question-mode LLM asking reflective questions for product ideation" (p. 20 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "ai_review" (p. 1 ✓) |
-| is_agentic | false (p. 7 ✓) |
+| ai_model | "GPT-4.1" (p. 19 ✓) |
+| ai_role | "open_ended_assistance" (p. 13 ✓) |
+| is_agentic | false (p. 13 ✓) |
 | ai_measure | "experimental_access" (p. 11 ✓) |
 
 **Arm T8**
@@ -1158,17 +1159,17 @@ Numbers found on the page: 13/13.
 | arm_label | "Suggestion-Mode (Study 2)" |
 | is_baseline | false |
 | control_type | null (p. 20 ✓) |
-| sample_population | "final sample in the validation study consisted of 𝑁 = 640 participants" (p. 11 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 11 ✓) |
-| sample_expertise | "novice" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["United Kingdom"] (p. 5 ✓) |
+| sample_population | "participants via Prolific" (p. 11 ✗) |
+| sample_population_type | "crowdworkers_online_panel" (p. 11 ✗) |
+| sample_expertise | "novice" (p. 11 ✗) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✗) |
+| countries | ["online, unspecified"] (p. 11 ✗) |
 | n_arm | null (p. 20 ✓) |
 | arm_description | "Human-led suggestion-mode LLM providing tips to refine product ideas" (p. 20 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "ai_review" (p. 13 ✗) |
-| is_agentic | false (p. 7 ✓) |
+| ai_model | "GPT-4.1" (p. 19 ✓) |
+| ai_role | "open_ended_assistance" (p. 13 ✓) |
+| is_agentic | false (p. 13 ✓) |
 | ai_measure | "experimental_access" (p. 11 ✓) |
 
 **Arm T9**
@@ -1179,17 +1180,17 @@ Numbers found on the page: 13/13.
 | arm_label | "Model-Led One-Shot (Study 2)" |
 | is_baseline | false |
 | control_type | null (p. 20 ✓) |
-| sample_population | "final sample in the validation study consisted of 𝑁 = 640 participants" (p. 11 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 11 ✓) |
-| sample_expertise | "novice" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["United Kingdom"] (p. 5 ✓) |
+| sample_population | "participants via Prolific" (p. 11 ✗) |
+| sample_population_type | "crowdworkers_online_panel" (p. 11 ✗) |
+| sample_expertise | "novice" (p. 11 ✗) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✗) |
+| countries | ["online, unspecified"] (p. 11 ✗) |
 | n_arm | null (p. 20 ✓) |
 | arm_description | "Model-led LLM refining product ideas via a one-shot prompt" (p. 20 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
-| ai_role | "human_review" (p. 13 ✗) |
-| is_agentic | false (p. 7 ✓) |
+| ai_model | "GPT-4.1" (p. 19 ✓) |
+| ai_role | "human_review" (p. 13 ✓) |
+| is_agentic | false (p. 13 ✓) |
 | ai_measure | "experimental_access" (p. 11 ✓) |
 
 **Arm T10**
@@ -1200,17 +1201,17 @@ Numbers found on the page: 13/13.
 | arm_label | "Model-Led Iterative (Study 2)" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
-| sample_population | "final sample in the validation study consisted of 𝑁 = 640 participants" (p. 11 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 11 ✓) |
-| sample_expertise | "novice" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["United Kingdom"] (p. 5 ✓) |
+| sample_population | "participants via Prolific" (p. 11 ✗) |
+| sample_population_type | "crowdworkers_online_panel" (p. 11 ✗) |
+| sample_expertise | "novice" (p. 11 ✗) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✗) |
+| countries | ["online, unspecified"] (p. 11 ✗) |
 | n_arm | null (p. 11 ✓) |
 | arm_description | "Model-led iterative LLM using a multi-step structure to provide suggestions for exploration and elaboration" (p. 11 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
+| ai_model | "GPT-4.1" (p. 19 ✓) |
 | ai_role | "human_review" (p. 11 ✓) |
-| is_agentic | false (p. 7 ✓) |
+| is_agentic | false (p. 11 ✓) |
 | ai_measure | "experimental_access" (p. 11 ✓) |
 
 **Arm T11**
@@ -1221,22 +1222,22 @@ Numbers found on the page: 13/13.
 | arm_label | "Vanilla (Study 2)" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "final sample in the validation study consisted of 𝑁 = 640 participants" (p. 11 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 11 ✓) |
-| sample_expertise | "novice" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["United Kingdom"] (p. 5 ✓) |
+| sample_population | "participants via Prolific" (p. 11 ✗) |
+| sample_population_type | "crowdworkers_online_panel" (p. 11 ✗) |
+| sample_expertise | "novice" (p. 11 ✗) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✗) |
+| countries | ["online, unspecified"] (p. 11 ✗) |
 | n_arm | null (p. 13 ✓) |
 | arm_description | "Vanilla LLM with default behavior for product ideation" (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4.1 via the OpenAI API" (p. 6 ✓) |
+| ai_model | "GPT-4.1" (p. 19 ✓) |
 | ai_role | "open_ended_assistance" (p. 13 ✗) |
-| is_agentic | false (p. 7 ✓) |
+| is_agentic | false (p. 13 ✗) |
 | ai_measure | "experimental_access" (p. 11 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 12 arm(s), 96 result row(s) (16 reference-arm rows, 57 marked main). Quotes found: 345/348.
+2 task(s), 12 arm(s), 96 result row(s) (16 reference-arm rows, 57 marked main). Quotes found: 317/349.
 
 ### Result rows
 
@@ -1339,11 +1340,40 @@ Numbers found on the page: 13/13.
 | T2 | T10 | T6 | Purchase intent | full sample |  | main | ✓ |  | 2.5 | 0.56 |  |  |  | text |
 | T2 | T11 | T6 | Purchase intent | full sample |  | main | ✓ |  | 2.3 | 0.55 |  |  |  | text |
 
-### Checks: 5 failing, 136 warnings
+### Checks: 34 failing, 136 warnings
 
-- **fail** `tasks[1].arms[2].ai_role` quote_not_found: quote not found in the PDF text (p. 13): "providing tips to refine product ideas"
-- **fail** `tasks[1].arms[3].ai_role` quote_not_found: quote not found in the PDF text (p. 13): "refining product ideas via a one-shot prompt"
-- **fail** `tasks[1].arms[5].ai_role` quote_not_found: quote not found in the PDF text (p. 13): "default behavior for product ideation"
+- **fail** `tasks[1].arms[0].sample_population` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[0].sample_population_type` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[0].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[0].countries` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[1].sample_population` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[1].sample_population_type` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[1].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[1].countries` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[2].sample_population` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[2].sample_population_type` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[2].sample_expertise` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[2].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[2].countries` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[3].sample_population` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[3].sample_population_type` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[3].sample_expertise` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[3].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[3].countries` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[4].sample_population` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[4].sample_population_type` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[4].sample_expertise` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[4].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[4].countries` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[5].sample_population` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[5].sample_population_type` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[5].sample_expertise` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[5].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[5].countries` quote_not_found: quote not found in the PDF text (p. 11): "participants via Prolific"
+- **fail** `tasks[1].arms[5].ai_role` quote_not_found: quote not found in the PDF text (p. 13): "vanilla"
+- **fail** `tasks[1].arms[5].is_agentic` quote_not_found: quote not found in the PDF text (p. 13): "vanilla"
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 1126 does not appear in its quote
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 99 is on the cited page but not in the quote
@@ -1413,11 +1443,13 @@ Numbers found on the page: 13/13.
 - tasks: 2 of 2 aligned (2 in r2); arms 11 of 12; outcomes 5 of 5
 - estimands: 38 in both runs, 3 only here, 11 only in r2
 - estimates: 3 stable, 31 with a differing field, 46 without a counterpart in r2, 2 extra in r2 (3 matched by their cell under another estimand)
-- design cells equal: study 11/12, tasks 8/8, arms 83/88
+- design cells equal: study 12/13, tasks 8/8, arms 79/88
 
 Disagreements:
 
-- `study.incentivized`: the runs give 'not_stated' and 'no'
+- `study.focus_topic`: the runs give ('productivity',) and ('productivity', 'substitute_complement')
+- `tasks[0].arms[2].ai_role`: the runs give 'open_ended_assistance' and 'ai_advice'
+- `tasks[0].arms[3].ai_role`: the runs give 'open_ended_assistance' and 'ai_advice'
 - `tasks[0].results[1]`: estimate est_s1_h1a_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
 - `tasks[0].results[3]`: estimate est_s1_h1b_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
 - `tasks[0].results[5]`: estimate est_s1_h1c_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
@@ -1432,11 +1464,13 @@ Disagreements:
 - `tasks[0].results[31]`: estimate est_s1_h5b_main: run r2 gives n_ref=None, n_treat=None, n_obs=486
 - `tasks[0].results[34]`: estimate est_s1_cw_q_vs_m_main: run r2 gives n_ref=None, n_treat=None, n_obs=486, se=3.16
 - `tasks[0].results[38]`: estimate est_s1_cw_s_vs_v_main: run r2 gives n_ref=None, n_treat=None, n_obs=486, se=3.21
-- `tasks[1].arms[1].ai_model`: the runs give 'GPT-4.1 via the OpenAI API' and 'GPT-4.1'
-- `tasks[1].arms[2].ai_model`: the runs give 'GPT-4.1 via the OpenAI API' and 'GPT-4.1'
-- `tasks[1].arms[3].ai_model`: the runs give 'GPT-4.1 via the OpenAI API' and 'GPT-4.1'
-- `tasks[1].arms[4].ai_model`: the runs give 'GPT-4.1 via the OpenAI API' and 'GPT-4.1'
-- `tasks[1].arms[5].ai_model`: the runs give 'GPT-4.1 via the OpenAI API' and 'GPT-4.1'
+- `tasks[1].arms[1].ai_model`: the runs give 'GPT-4.1' and 'GPT-4.1 via the OpenAI API'
+- `tasks[1].arms[1].ai_role`: the runs give 'open_ended_assistance' and 'ai_advice'
+- `tasks[1].arms[2].ai_model`: the runs give 'GPT-4.1' and 'GPT-4.1 via the OpenAI API'
+- `tasks[1].arms[2].ai_role`: the runs give 'open_ended_assistance' and 'ai_advice'
+- `tasks[1].arms[3].ai_model`: the runs give 'GPT-4.1' and 'GPT-4.1 via the OpenAI API'
+- `tasks[1].arms[4].ai_model`: the runs give 'GPT-4.1' and 'GPT-4.1 via the OpenAI API'
+- `tasks[1].arms[5].ai_model`: the runs give 'GPT-4.1' and 'GPT-4.1 via the OpenAI API'
 - `tasks[1].results[1]`: estimate est_s2_h1a_main: run r2 gives n_obs=640
 - `tasks[1].results[3]`: estimate est_s2_h1b_main: run r2 gives n_obs=640
 - `tasks[1].results[5]`: estimate est_s2_h1c_main: run r2 gives n_obs=640

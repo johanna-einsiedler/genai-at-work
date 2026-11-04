@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI at Work (0c76071b5bb3)
 
-Four passes run 2026-11-02 06:58 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 169,764 input and 83,516 output tokens, about $1.34. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:49 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 170,834 input and 81,343 output tokens, about $1.32. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1138,33 +1138,34 @@ Numbers found on the page: 17/17.
 
 | field | value |
 |---|---|
-| scale | "meso" (p. 4 ✓) |
-| research_design | "staggered_rollout_did" (p. 4 ✓) |
+| scale | "micro" (p. 1 ✓) |
+| research_design | "natural_experiment" (p. 2 ✓) |
+| identification_strategy | "difference_in_differences" (p. 13 ✓) |
 | experimental_design | "within_person" (p. 13 ✓) |
 | unit_of_analysis | "individual" (p. 12 ✓) |
-| data_source | ["private_admin_data"] (p. 35 ✓) |
+| data_source | ["private_admin_data"] (p. 2 ✓) |
 | period_start_year | 2020 (p. 11 ✓) |
-| period_start_month | null |
+| period_start_month | 8 |
 | period_end_year | 2021 (p. 11 ✓) |
-| period_end_month | null |
+| period_end_month | 5 |
 | sample_size | 5179 (p. 11 ✓) |
-| preregistered | "not_stated" (p. 13 ✓) |
+| preregistered | "not_stated" (p. 1 ✓) |
 | incentivized | "yes" (p. 10 ✓) |
-| focus_topic | ["productivity", "inequality"] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 5 ✓) |
-| study_notes | "The study exploits the staggered rollout of a generative AI assistant to customer support agents." |
+| focus_topic | ["productivity", "inequality", "entry_level"] (p. 1 ✓) |
+| focus_dimension | ["supply"] (p. 2 ✓) |
+| study_notes | "The study analyzes a staggered deployment of a generative AI assistant across customer service agents." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Customer support chats" |
+| task_name | "Customer support chats — Answering technical support questions from US-based small business owners via online chat." |
 | task_label | "customer_interaction" (p. 9 ✓) |
 | soc_major_group | "43" (p. 9 ✓) |
-| task_structure | "open_ended" (p. 14 ✓) |
+| task_structure | "open_ended" (p. 9 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Agents answer technical support chats; they handle multiple conversations at once." |
+| task_notes | null |
 
 **Arm C**
 
@@ -1174,11 +1175,11 @@ Numbers found on the page: 17/17.
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 37 ✓) |
-| sample_population | "agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”)" (p. 11 ✓) |
+| sample_population | "chat-based technical support agents" (p. 9 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "mixed" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["Philippines", "United States", "other countries"] (p. 9 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["Philippines", "United States"] (p. 9 ✓) |
 | n_arm | 3523 (p. 53 ✓) |
 | arm_description | "No access to the AI conversational assistant." (p. 37 ✓) |
 | arm_notes | null |
@@ -1195,22 +1196,22 @@ Numbers found on the page: 17/17.
 | arm_label | "AI-assisted" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "post-AI observations" (p. 11 ✓) |
+| sample_population | "chat-based technical support agents" (p. 9 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 9 ✓) |
-| sample_expertise | "mixed" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["Philippines", "United States", "other countries"] (p. 9 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["Philippines", "United States"] (p. 9 ✓) |
 | n_arm | 1636 (p. 53 ✓) |
 | arm_description | "Access to real-time AI suggestions for customer responses and technical documentation links." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI" (p. 4 ✓) |
-| ai_role | "other" [proposed: Real-time AI suggestions during the interaction] (p. 10 ✓) |
-| is_agentic | false (p. 11 ✓) |
-| ai_measure | "adoption" (p. 11 ✓) |
+| ai_model | "a recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI" (p. 2 ✓) |
+| ai_role | "other" [proposed: real-time text suggestions] (p. 2 ✓) |
+| is_agentic | false (p. 2 ✓) |
+| ai_measure | "adoption" (p. 2 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 38 result row(s) (12 reference-arm rows, 23 marked main). Quotes found: 108/108.
+1 task(s), 2 arm(s), 38 result row(s) (12 reference-arm rows, 23 marked main). Quotes found: 109/109.
 
 ### Result rows
 
@@ -1328,14 +1329,14 @@ Numbers found on the page: 17/17.
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 9 of 9
 - estimands: 25 in both runs, 4 only here, 20 only in r2
 - estimates: 21 stable, 5 with a differing field, 0 without a counterpart in r2, 5 extra in r2
-- design cells equal: study 11/12, tasks 4/4, arms 13/16
+- design cells equal: study 12/13, tasks 4/4, arms 13/16
 
 Disagreements:
 
-- `study.focus_topic`: the runs give ('inequality', 'productivity') and ('inequality', 'productivity', 'substitute_complement')
-- `tasks[0].arms[1].ai_model`: the runs give 'Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI' and 'GPT family of large language models developed by OpenAI'
-- `tasks[0].arms[1].ai_role`: the runs give 'other' and 'open_ended_assistance'
-- `tasks[0].arms[1].ai_measure`: the runs give 'adoption' and 'experimental_access'
+- `study.focus_topic`: the runs give ('entry_level', 'inequality', 'productivity') and ('inequality', 'productivity')
+- `tasks[0].arms[0].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[0].arms[1].ai_model`: the runs give 'a recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI' and 'Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI'
 - `tasks[0].results[1]`: estimate est_rph_t2_c1: run r2 gives role=supporting
 - `tasks[0].results[2]`: estimate est_rph_t2_c2: run r2 gives role=supporting
 - `tasks[0].results[4]`: estimate est_rph_t2_c4: run r2 gives role=supporting

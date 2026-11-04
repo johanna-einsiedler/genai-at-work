@@ -1,6 +1,6 @@
 # Split extraction, a trial — AIDev: Studying AI Coding Agents on GitHub (0e925a5517f8)
 
-Four passes run 2026-11-02 05:28 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 69,319 input and 77,868 output tokens, about $1.07. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 30,273 input and 5,984 output tokens, about $0.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -401,8 +401,9 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
-| research_design | "observational" [proposed: Difference-in-Differences] (p. 3 ✓) |
+| scale | "micro" (p. 3 ✓) |
+| research_design | "observational" (p. 11 ✓) |
+| identification_strategy | "difference_in_differences" (p. 2 ✓) |
 | experimental_design | "within_person" (p. 3 ✓) |
 | unit_of_analysis | "individual" (p. 3 ✓) |
 | data_source | ["online_platform_data"] (p. 3 ✓) |
@@ -411,11 +412,11 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 | period_end_year | null (p. 4 ✓) |
 | period_end_month | null |
 | sample_size | 897 (p. 4 ✓) |
-| preregistered | "not_stated" (p. 3 ✓) |
-| incentivized | "not_stated" (p. 3 ✓) |
-| focus_topic | ["productivity", "other"] [proposed: developer behavior] (p. 2 ✓) |
+| preregistered | "not_stated" (p. 4 ✓) |
+| incentivized | "not_stated" (p. 4 ✓) |
+| focus_topic | ["other"] [proposed: developer behavior] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The paper leverages naturally occurring repository data (AIDev dataset) on GitHub to compare developer behavior (coding, testing, reviewing) before and after the introduction of autonomous AI coding agents, using a DiD design with a concurrent control group of developers in non-adopting repositories." |
+| study_notes | "The study uses the AIDev dataset to examine developers' coding, testing, and code review behavior before and after the introduction of AI agents to GitHub repositories, comparing them with developers in control repositories." |
 
 ### Task T1
 
@@ -423,11 +424,11 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 |---|---|
 | task_id | "T1" |
 | task_name | "Software Development (Coding, Testing, Reviewing)" |
-| task_label | "programming" (p. 1 ✓) |
-| soc_major_group | "15" (p. 1 ✓) |
-| task_structure | "open_ended" (p. 1 ✓) |
+| task_label | "programming" (p. 2 ✓) |
+| soc_major_group | "15" (p. 2 ✓) |
+| task_structure | "open_ended" (p. 3 ✓) |
 | task_embodiment | "remote" (p. 3 ✓) |
-| task_notes | "Developers contributing to and reviewing pull requests in GitHub repositories. The study analyzes organic, observational data from real repositories." |
+| task_notes | null |
 
 **Arm C**
 
@@ -437,14 +438,14 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 | arm_label | "Pre-adoption (Treatment Developers)" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 3 ✓) |
-| sample_population | "developers who contributed at least five merged PRs in both periods within the same repository" (p. 3 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
-| sample_expertise | "mixed" (p. 3 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| sample_population | "treatment repositories" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | 669 (p. 4 ✓) |
 | arm_description | "Development before AI agent adoption" (p. 3 ✓) |
-| arm_notes | "Serves as the within-subject baseline for the treatment developers." |
+| arm_notes | null |
 | ai_model | null (p. 3 ✓) |
 | ai_role | "none" (p. 3 ✓) |
 | is_agentic | null (p. 3 ✓) |
@@ -458,17 +459,17 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 | arm_label | "Post-adoption (Treatment Developers)" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "developers who contributed at least five merged PRs in both periods within the same repository" (p. 3 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
-| sample_expertise | "mixed" (p. 3 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| sample_population | "treatment repositories" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | 669 (p. 4 ✓) |
 | arm_description | "Sustained collaboration with AI coding agents" (p. 3 ✓) |
-| arm_notes | "This arm captures the same treatment developers from A1, observed after the adoption of the AI agent." |
-| ai_model | "AI coding agents such as GitHub Copilot, Cursor, and Claude Code" (p. 1 ✓) |
+| arm_notes | null |
+| ai_model | "AI coding agents" (p. 2 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
-| is_agentic | true (p. 1 ✓) |
+| is_agentic | true (p. 3 ✓) |
 | ai_measure | "adoption" (p. 2 ✓) |
 
 **Arm T2**
@@ -479,22 +480,22 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 | arm_label | "Control Group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 3 ✓) |
-| sample_population | "developers in control repositories" (p. 3 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
-| sample_expertise | "mixed" (p. 3 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| sample_population | "control repositories" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | 228 (p. 4 ✓) |
 | arm_description | "Development in repositories without AI agents" (p. 3 ✓) |
-| arm_notes | "Serves as the concurrent control in the DiD design to adjust for broader ecosystem trends over time." |
-| ai_model | null (p. 3 ✓) |
-| ai_role | "none" (p. 3 ✓) |
-| is_agentic | null (p. 3 ✓) |
-| ai_measure | null (p. 3 ✓) |
+| arm_notes | null |
+| ai_model | null (p. 2 ✓) |
+| ai_role | "none" (p. 2 ✓) |
+| is_agentic | null (p. 2 ✓) |
+| ai_measure | null (p. 2 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 59 result row(s) (25 reference-arm rows, 50 marked main). Quotes found: 149/149.
+1 task(s), 3 arm(s), 59 result row(s) (25 reference-arm rows, 50 marked main). Quotes found: 150/150.
 
 ### Result rows
 
@@ -560,7 +561,7 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 | T1 | T2 |  | Approval Rate | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, row Approval Rate |
 | T1 | T1 | T2 | Approval Rate | Full sample |  | main | ✓ |  |  |  |  |  | 0.877 | Table 4, row Approval Rate |
 
-### Checks: 15 failing, 22 warnings
+### Checks: 15 failing, 64 warnings
 
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 897 does not appear in its quote
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
@@ -599,3 +600,42 @@ Figure shows distribution of review metrics, no raw numbers provided in text.
 - **warn** `tasks[0].results[51]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'no_ai_concurrent'
 - **warn** `tasks[0].results[55]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'no_ai_concurrent'
 - **warn** `tasks[0].results[56]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'no_ai_concurrent'
+- **warn** `estimates[est_E3]` number_not_in_source_row: p_value = 0.004 is not in the cited row “RQ1” nor its SE row
+- **warn** `estimates[est_E5]` number_not_in_source_row: p_value = 0.022 is not in the cited row “RQ1” nor its SE row
+- **warn** `estimates[est_E7_main]` number_not_in_source_row: mean_ref = 304.0 is not in the cited row “RQ1” nor its SE row
+- **warn** `estimates[est_E7_main]` number_not_in_source_row: mean_treat = 537.5 is not in the cited row “RQ1” nor its SE row
+- **warn** `estimates[est_E14]` number_not_in_source_row: p_value = 0.008 is not in the cited row “RQ2” nor its SE row
+- **warn** `estimates[est_E14]` number_not_in_source_row: mean_ref = 0.15 is not in the cited row “RQ2” nor its SE row
+- **warn** `estimates[est_E14]` number_not_in_source_row: mean_treat = 0.2 is not in the cited row “RQ2” nor its SE row
+- **warn** `estimates[est_E16]` number_not_in_source_row: p_value = 0.01 is not in the cited row “RQ2” nor its SE row
+- **warn** `estimates[est_E16]` number_not_in_source_row: mean_ref = 0.211 is not in the cited row “RQ2” nor its SE row
+- **warn** `estimates[est_E16]` number_not_in_source_row: mean_treat = 0.231 is not in the cited row “RQ2” nor its SE row
+- **warn** `estimates[est_E18]` number_not_in_source_row: mean_ref = 5.0 is not in the cited row “RQ3” nor its SE row
+- **warn** `estimates[est_E20]` number_not_in_source_row: mean_ref = 20.43 is not in the cited row “RQ3” nor its SE row
+- **warn** `estimates[est_E20]` number_not_in_source_row: mean_treat = 16.75 is not in the cited row “RQ3” nor its SE row
+- **warn** `estimates[est_E22]` number_not_in_source_row: mean_ref = 3.5 is not in the cited row “RQ3” nor its SE row
+- **warn** `estimates[est_E22]` number_not_in_source_row: mean_treat = 2.6 is not in the cited row “RQ3” nor its SE row
+- **warn** `estimates[est_E24]` number_not_in_source_row: mean_ref = 0.333 is not in the cited row “RQ3” nor its SE row
+- **warn** `estimates[est_E24]` number_not_in_source_row: mean_treat = 0.441 is not in the cited row “RQ3” nor its SE row
+- **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “Ctrl. ∆” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[0].header[3]` exhibit_column_unreferenced: column “DiD pad j” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[0].header[4]` exhibit_column_unreferenced: column “r” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[0].header[5]` exhibit_column_unreferenced: column “Agent-Sp.” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[2]` exhibit_column_unreferenced: column “Ctrl. ∆” of Table 3 is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[3]` exhibit_column_unreferenced: column “DiD pad j” of Table 3 is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[4]` exhibit_column_unreferenced: column “r” of Table 3 is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[5]` exhibit_column_unreferenced: column “Agent-Sp.” of Table 3 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[2]` exhibit_column_unreferenced: column “Ctrl. ∆” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[3]` exhibit_column_unreferenced: column “DiD pad j” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[4]` exhibit_column_unreferenced: column “r” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[5]` exhibit_column_unreferenced: column “Agent-Sp.” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 5].panels[0].rows[1]` exhibit_row_unreferenced: row “RQ1” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[2]` exhibit_row_unreferenced: row “RQ1” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[3]` exhibit_row_unreferenced: row “RQ1” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[5]` exhibit_row_unreferenced: row “RQ2” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[6]` exhibit_row_unreferenced: row “RQ2” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[8]` exhibit_row_unreferenced: row “RQ3” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[9]` exhibit_row_unreferenced: row “RQ3” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[10]` exhibit_row_unreferenced: row “RQ3” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].header[1]` exhibit_column_unreferenced: column “Metric” of Table 5 is never cited although the panel is in use
+- …

@@ -6,28 +6,33 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-02 05:44",
+ "schema_hash": "6c52644521",
+ "extracted_at": "2026-11-04 01:07",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 6,
  "n_results": 58,
- "quotes_total": 187,
+ "quotes_total": 189,
  "quotes_failed": 0,
  "issues_fail": 25,
- "issues_warn": 158,
+ "issues_warn": 179,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 24,
+  "referenced": 3,
+  "ratio": 0.125
+ },
  "usage": {
-  "input_tokens": 396639,
-  "output_tokens": 94586,
-  "thinking_tokens": 44910
+  "input_tokens": 105052,
+  "output_tokens": 5850,
+  "thinking_tokens": 3137
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "The resulting analysis sample therefore contains respondents who completed the writing task and submitted the survey (N = 1,718).",
-    "page": 26,
-    "_check": "page"
+    "quote": "Our findings show that offering AI assistance changes both the content respondents submit and the process through which they produce it.",
+    "page": 3,
+    "_check": "other_page"
    },
    "research_design": {
     "value": "online_rct",
@@ -36,17 +41,23 @@
     "proposed": null,
     "_check": "other_page"
    },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "We randomly varied whether respondents were given access to AI while completing the task.",
+    "page": 10,
+    "proposed": null,
+    "_check": "other_page"
+   },
    "experimental_design": {
     "value": "across_person",
-    "quote": "randomly assigned to experimental conditions",
-    "page": 26,
-    "model_quote": "randomly assigned respondents to experimental conditions.",
-    "_check": "snapped"
+    "quote": "respondents completed the same open-ended task either under an AI-blocked condition or with access to a dedicated AI tool",
+    "page": 2,
+    "_check": "other_page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "participants recruited through CloudResearch Connect",
-    "page": 9,
+    "quote": "respondents completed the same open-ended task",
+    "page": 2,
     "proposed": null,
     "_check": "other_page"
    },
@@ -84,7 +95,7 @@
     "_check": "other_page"
    },
    "incentivized": {
-    "value": "no",
+    "value": "not_stated",
     "quote": "The study was framed as a paid writing task to minimize demand effects.",
     "page": 26,
     "_check": "page"
@@ -93,21 +104,24 @@
     "value": [
      "other"
     ],
-    "quote": "We therefore treat response authorship as an ongoing measurement problem: it can no longer be assumed in advance but must be established empirically as part of the design and fielding of online surveys.",
-    "page": 3,
-    "proposed": "survey data quality",
-    "_check": "page"
+    "quote": "These developments make response authorship a feature of survey data that researchers must establish rather than assume.",
+    "page": 17,
+    "proposed": "survey methodology",
+    "_check": "other_page"
    },
    "focus_dimension": {
-    "value": [],
-    "quote": "",
-    "page": 1
+    "value": [
+     "supply"
+    ],
+    "quote": "Our findings show that offering AI assistance changes both the content respondents submit and the process through which they produce it.",
+    "page": 3,
+    "_check": "other_page"
    },
-   "study_notes": "The paper investigates how to detect AI-generated responses in online surveys by embedding an AI tool within the survey to trace usage and comparing it against unaided human responses and fully automated AI agents.",
+   "study_notes": "The paper embeds validation tasks into the survey to observe actual LLM usage compared to control blocks.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "The study design is clearly stated as a randomized survey experiment on an online platform."
+     "notes": "Experimental setup is well detailed."
     }
    }
   },
@@ -117,62 +131,62 @@
     "task_name": "Article summary and comprehension",
     "task_label": {
      "value": "summarizing_synthesis",
-     "quote": "Your task is to write a clear and concise summary of approximately 150 words.",
-     "page": 29,
+     "quote": "they read a brief article and then wrote a short summary in their own words.",
+     "page": 10,
      "proposed": null,
-     "_check": "page"
+     "_check": "other_page"
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "read a brief article and then wrote a short summary in their own words.",
-     "page": 10,
-     "_check": "other_page"
+     "quote": "They read one of seven short articles, each assigned at random, and then wrote a brief summary of the article and a short headline.",
+     "page": 29,
+     "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "read a brief article and then wrote a short summary in their own words.",
+     "quote": "respondents completed a short survey that included an open-ended task: they read a brief article and then wrote a short summary in their own words.",
      "page": 10,
      "_check": "other_page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "recruited through CloudResearch Connect, an online platform",
-     "page": 9,
+     "quote": "online surveys have become central to empirical research in the social sciences.",
+     "page": 1,
      "_check": "other_page"
     },
     "knowledge_education": {
-     "value": "Participants read short articles on general interest topics (e.g., scent marketing, earworms) and summarized them, requiring basic reading comprehension and writing skills typical of high school or early college, with no specialized domain knowledge.",
-     "quote": "They read one of seven short articles, each assigned at random, and then wrote a brief summary of the article",
+     "value": "Participants were required to read a short article and write a summary in their own words, which requires basic reading and writing skills typical of a general population or high-school education.",
+     "quote": "They read one of seven short articles, each assigned at random, and then wrote a brief summary of the article and a short headline.",
      "page": 29,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "The instructions explicitly asked for a summary of about 150 words, including the main idea and key information. The goal is clearly defined and the path to achieving it is straightforward summarization.",
-     "quote": "Your task is to write a clear and concise summary of approximately 150 words. Your summary should include: (1) Main Idea",
+     "value": "The objective was clearly stated: to write a clear and concise summary of approximately 150 words including the main idea and key information.",
+     "quote": "Your task is to write a clear and concise summary of approximately 150 words. Your summary should include: (1) Main Idea: What is the central topic or purpose of the article?; (2) Key Information: What are the most important points or findings?",
      "page": 29,
      "_check": "page"
     },
     "interdependence": {
-     "value": "The task is a single independent summary. There are no subtasks that depend on each other, and no mid-task feedback is provided.",
-     "quote": "Your task is to write a clear and concise summary of approximately 150 words.",
+     "value": "The task involves reading a short text and typing a summary, which is a single self-contained unit of work without complex dependencies or delayed feedback.",
+     "quote": "After completing the writing task, participants answered a comprehension question about the article.",
      "page": 29,
      "_check": "page"
     },
     "resources_context": {
-     "value": "The article text is provided directly on the screen. No external search or additional resources are needed.",
-     "quote": "Please read the article provided on the next screen.",
+     "value": "Participants were provided with the short article directly on the screen and did not need to search for additional materials or rely on external context.",
+     "quote": "Please read the article provided on the next screen. Your task is to write a clear and concise summary of approximately 150 words.",
      "page": 29,
      "_check": "page"
     },
-    "task_notes": "Participants read a short article, wrote a summary in their own words, and answered a comprehension question.",
+    "task_notes": "Participants read short articles and typed a summary into a custom survey textbox where all keystrokes and copy-paste events were recorded.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "The summary task is thoroughly explained with prompts and context."
+      "notes": "Task correctly defined."
      },
      "complexity": {
       "level": "high",
-      "notes": "The structure and expectations for the summary task provide all information needed to assess complexity."
+      "notes": "Standard survey reading/writing task."
      }
     },
     "outcomes": [
@@ -377,21 +391,21 @@
        "_check": "other_page"
       },
       "sample_population": {
-       "value": "participants recruited through CloudResearch Connect",
+       "value": "CloudResearch Connect",
        "quote": "participants recruited through CloudResearch Connect",
        "page": 9,
        "_check": "other_page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "participants recruited through CloudResearch Connect, an online platform commonly used for survey experiments",
+       "quote": "participants recruited through CloudResearch Connect",
        "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "sample_expertise": {
-       "value": "not_applicable",
-       "quote": "participants recruited through CloudResearch Connect",
+       "value": "novice",
+       "quote": "participants recruited through CloudResearch Connect, an online platform commonly used for survey experiments",
        "page": 9,
        "_check": "other_page"
       },
@@ -405,7 +419,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "online platform commonly used for survey experiments",
+       "quote": "participants recruited through CloudResearch Connect",
        "page": 9,
        "_check": "other_page"
       },
@@ -425,29 +439,29 @@
       "ai_model": {
        "value": null,
        "quote": "",
-       "page": 1
+       "page": 10
       },
       "ai_role": {
        "value": "none",
-       "quote": "In the control condition, participants were explicitly instructed not to use external AI tools",
-       "page": 29,
+       "quote": "In the control condition, respondents were instructed not to use external AI tools.",
+       "page": 10,
        "proposed": null,
-       "_check": "page"
+       "_check": "other_page"
       },
       "is_agentic": {
        "value": null,
        "quote": "",
-       "page": 1
+       "page": 10
       },
       "ai_measure": {
        "value": null,
        "quote": "",
-       "page": 1
+       "page": 10
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The control arm is well described as a standard no-AI concurrent group."
+        "notes": "Clearly documented control group."
        }
       }
      },
@@ -463,21 +477,21 @@
        "_check": "other_page"
       },
       "sample_population": {
-       "value": "participants recruited through CloudResearch Connect",
+       "value": "CloudResearch Connect",
        "quote": "participants recruited through CloudResearch Connect",
        "page": 9,
        "_check": "other_page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "participants recruited through CloudResearch Connect, an online platform",
+       "quote": "participants recruited through CloudResearch Connect",
        "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "sample_expertise": {
-       "value": "not_applicable",
-       "quote": "participants recruited through CloudResearch Connect",
+       "value": "novice",
+       "quote": "participants recruited through CloudResearch Connect, an online platform commonly used for survey experiments",
        "page": 9,
        "_check": "other_page"
       },
@@ -491,7 +505,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "online platform commonly used for survey experiments",
+       "quote": "participants recruited through CloudResearch Connect",
        "page": 9,
        "_check": "other_page"
       },
@@ -509,34 +523,34 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "LLM-based app via OpenAI API",
-       "quote": "embedded it directly in the survey using Streamlit and the OpenAI API.",
+       "value": "gpt-4o-mini",
+       "quote": "we developed our own LLM-based app and embedded it directly in the survey using Streamlit and the OpenAI API.",
        "page": 10,
        "_check": "other_page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "participants in the AI conditions could paste the article into the application and receive an initial summary.",
-       "page": 29,
+       "quote": "In the treatment condition, respondents were informed that an AI writing assistant was available and that its use was entirely optional.",
+       "page": 10,
        "proposed": null,
-       "_check": "page"
+       "_check": "other_page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "participants in the AI conditions could paste the article into the application and receive an initial summary.",
-       "page": 29,
-       "_check": "page"
+       "quote": "respondents were informed that an AI writing assistant was available and that its use was entirely optional.",
+       "page": 10,
+       "_check": "other_page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "In the AI-access condition, participants were informed that an experimental AI writing assistant developed for the task was available within the survey",
-       "page": 29,
-       "_check": "page"
+       "quote": "We randomly varied whether respondents were given access to AI while completing the task.",
+       "page": 10,
+       "_check": "other_page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The AI assistance arm is explicitly described with details on the embedded app."
+        "notes": "Treatment group properties well specified."
        }
       }
      },
@@ -552,21 +566,21 @@
        "_check": "other_page"
       },
       "sample_population": {
-       "value": "participants recruited through CloudResearch Connect",
+       "value": "CloudResearch Connect",
        "quote": "participants recruited through CloudResearch Connect",
        "page": 9,
        "_check": "other_page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "participants recruited through CloudResearch Connect, an online platform",
+       "quote": "participants recruited through CloudResearch Connect",
        "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "sample_expertise": {
-       "value": "not_applicable",
-       "quote": "participants recruited through CloudResearch Connect",
+       "value": "novice",
+       "quote": "participants recruited through CloudResearch Connect, an online platform commonly used for survey experiments",
        "page": 9,
        "_check": "other_page"
       },
@@ -580,7 +594,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "online platform commonly used for survey experiments",
+       "quote": "participants recruited through CloudResearch Connect",
        "page": 9,
        "_check": "other_page"
       },
@@ -598,34 +612,34 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "LLM-based app via OpenAI API",
-       "quote": "embedded it directly in the survey using Streamlit and the OpenAI API.",
+       "value": "gpt-4o-mini",
+       "quote": "we developed our own LLM-based app and embedded it directly in the survey using Streamlit and the OpenAI API.",
        "page": 10,
        "_check": "other_page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "participants in the AI conditions could paste the article into the application and receive an initial summary.",
-       "page": 29,
+       "quote": "the broader experiment also included two additional treatment arms that varied the framing and perceived quality of the AI tool.",
+       "page": 11,
        "proposed": null,
-       "_check": "page"
+       "_check": "other_page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "participants in the AI conditions could paste the article into the application and receive an initial summary.",
-       "page": 29,
-       "_check": "page"
+       "quote": "two additional treatment arms that varied the framing and perceived quality of the AI tool.",
+       "page": 11,
+       "_check": "other_page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "In the AI-access condition, participants were informed that an experimental AI writing assistant developed for the task was available within the survey",
-       "page": 29,
-       "_check": "page"
+       "quote": "We randomly varied whether respondents were given access to AI while completing the task.",
+       "page": 10,
+       "_check": "other_page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The automation framing condition is clearly defined."
+        "notes": "Secondary human AI arm correctly coded."
        }
       }
      },
@@ -641,21 +655,21 @@
        "_check": "other_page"
       },
       "sample_population": {
-       "value": "participants recruited through CloudResearch Connect",
+       "value": "CloudResearch Connect",
        "quote": "participants recruited through CloudResearch Connect",
        "page": 9,
        "_check": "other_page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "participants recruited through CloudResearch Connect, an online platform",
+       "quote": "participants recruited through CloudResearch Connect",
        "page": 9,
        "proposed": null,
        "_check": "other_page"
       },
       "sample_expertise": {
-       "value": "not_applicable",
-       "quote": "participants recruited through CloudResearch Connect",
+       "value": "novice",
+       "quote": "participants recruited through CloudResearch Connect, an online platform commonly used for survey experiments",
        "page": 9,
        "_check": "other_page"
       },
@@ -669,7 +683,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "online platform commonly used for survey experiments",
+       "quote": "participants recruited through CloudResearch Connect",
        "page": 9,
        "_check": "other_page"
       },
@@ -687,34 +701,34 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "LLM-based app via OpenAI API",
-       "quote": "embedded it directly in the survey using Streamlit and the OpenAI API.",
+       "value": "gpt-4o-mini",
+       "quote": "we developed our own LLM-based app and embedded it directly in the survey using Streamlit and the OpenAI API.",
        "page": 10,
        "_check": "other_page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "participants in the AI conditions could paste the article into the application and receive an initial summary.",
-       "page": 29,
+       "quote": "the broader experiment also included two additional treatment arms that varied the framing and perceived quality of the AI tool.",
+       "page": 11,
        "proposed": null,
-       "_check": "page"
+       "_check": "other_page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "participants in the AI conditions could paste the article into the application and receive an initial summary.",
-       "page": 29,
-       "_check": "page"
+       "quote": "two additional treatment arms that varied the framing and perceived quality of the AI tool.",
+       "page": 11,
+       "_check": "other_page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "In the AI-access condition, participants were informed that an experimental AI writing assistant developed for the task was available within the survey",
-       "page": 29,
-       "_check": "page"
+       "quote": "We randomly varied whether respondents were given access to AI while completing the task.",
+       "page": 10,
+       "_check": "other_page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The low quality AI condition is clearly defined."
+        "notes": "Tertiary human AI arm correctly coded."
        }
       }
      },
@@ -731,26 +745,26 @@
       },
       "sample_population": {
        "value": "scripted browser-based agent",
-       "quote": "administered the same instrument to a scripted browser-based agent",
+       "quote": "we administered the same instrument to a scripted browser-based agent",
        "page": 13,
        "_check": "other_page"
       },
       "sample_population_type": {
        "value": "other",
-       "quote": "administered the same instrument to a scripted browser-based agent",
+       "quote": "we administered the same instrument to a scripted browser-based agent",
        "page": 13,
-       "proposed": "AI agent",
+       "proposed": "synthetic survey agent",
        "_check": "other_page"
       },
       "sample_expertise": {
        "value": "not_applicable",
-       "quote": "administered the same instrument to a scripted browser-based agent",
+       "quote": "scripted browser-based agent",
        "page": 13,
        "_check": "other_page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "administered the same instrument to a scripted browser-based agent",
+       "quote": "scripted browser-based agent",
        "page": 13,
        "_check": "other_page"
       },
@@ -758,7 +772,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "administered the same instrument to a scripted browser-based agent",
+       "quote": "scripted browser-based agent",
        "page": 13,
        "_check": "other_page"
       },
@@ -777,33 +791,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": "gpt-4o-mini",
-       "quote": "using gpt-4o-mini",
+       "quote": "we administered the same instrument to a scripted browser-based agent using gpt-4o-mini",
        "page": 13,
        "_check": "other_page"
       },
       "ai_role": {
        "value": "ai_only",
-       "quote": "administered the same instrument to a scripted browser-based agent using gpt-4o-mini",
+       "quote": "we administered the same instrument to a scripted browser-based agent using gpt-4o-mini",
        "page": 13,
        "proposed": null,
        "_check": "other_page"
       },
       "is_agentic": {
        "value": true,
-       "quote": "administered the same instrument to a scripted browser-based agent",
+       "quote": "scripted browser-based agent using gpt-4o-mini",
        "page": 13,
        "_check": "other_page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "administered the same instrument to a scripted browser-based agent",
+       "quote": "we administered the same instrument to a scripted browser-based agent",
        "page": 13,
        "_check": "other_page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The GPT AI agent condition is clearly outlined."
+        "notes": "Agent simulation appropriately logged."
        }
       }
      },
@@ -820,36 +834,36 @@
       },
       "sample_population": {
        "value": "scripted browser-based agent",
-       "quote": "administered the same instrument to a scripted browser-based agent",
-       "page": 13,
-       "_check": "other_page"
+       "quote": "repeated the data collection using the open-weight Qwen3-4B-Instruct-2507-4bit model, run locally",
+       "page": 45,
+       "_check": "elsewhere"
       },
       "sample_population_type": {
        "value": "other",
-       "quote": "administered the same instrument to a scripted browser-based agent",
-       "page": 13,
-       "proposed": "AI agent",
-       "_check": "other_page"
+       "quote": "using the open-weight Qwen3-4B-Instruct-2507-4bit model",
+       "page": 45,
+       "proposed": "synthetic survey agent",
+       "_check": "elsewhere"
       },
       "sample_expertise": {
        "value": "not_applicable",
-       "quote": "administered the same instrument to a scripted browser-based agent",
-       "page": 13,
-       "_check": "other_page"
+       "quote": "using the open-weight Qwen3-4B-Instruct-2507-4bit model",
+       "page": 45,
+       "_check": "elsewhere"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "administered the same instrument to a scripted browser-based agent",
-       "page": 13,
-       "_check": "other_page"
+       "quote": "using the open-weight Qwen3-4B-Instruct-2507-4bit model",
+       "page": 45,
+       "_check": "elsewhere"
       },
       "countries": {
        "value": [
         "online, unspecified"
        ],
-       "quote": "administered the same instrument to a scripted browser-based agent",
-       "page": 13,
-       "_check": "other_page"
+       "quote": "using the open-weight Qwen3-4B-Instruct-2507-4bit model",
+       "page": 45,
+       "_check": "elsewhere"
       },
       "n_arm": {
        "value": 553,
@@ -865,34 +879,34 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "Qwen3-4B-Instruct-2507-4bit",
+       "value": "Qwen3 4B",
        "quote": "open-weight Qwen3-4B-Instruct-2507-4bit model",
        "page": 45,
        "_check": "elsewhere"
       },
       "ai_role": {
        "value": "ai_only",
-       "quote": "administered the same instrument to a scripted browser-based agent",
-       "page": 13,
+       "quote": "repeated the data collection using the open-weight Qwen3-4B-Instruct-2507-4bit model, run locally",
+       "page": 45,
        "proposed": null,
-       "_check": "other_page"
+       "_check": "elsewhere"
       },
       "is_agentic": {
        "value": true,
-       "quote": "administered the same instrument to a scripted browser-based agent",
-       "page": 13,
-       "_check": "other_page"
+       "quote": "Qwen received the same articles, treatment-specific instructions, and survey workflow as the GPT agent.",
+       "page": 45,
+       "_check": "elsewhere"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "administered the same instrument to a scripted browser-based agent",
-       "page": 13,
-       "_check": "other_page"
+       "quote": "repeated the data collection using the open-weight Qwen3-4B-Instruct-2507-4bit model, run locally",
+       "page": 45,
+       "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The Qwen agent setup is well detailed."
+        "notes": "Second agent simulation correctly captured."
        }
       }
      }
@@ -4789,9 +4803,9 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "The resulting analysis sample therefore contains respondents who completed the writing task and submitted the survey (N = 1,718).",
-   "page": 26,
-   "check": "page"
+   "quote": "Our findings show that offering AI assistance changes both the content respondents submit and the process through which they produce it.",
+   "page": 3,
+   "check": "other_page"
   },
   {
    "path": "study.research_design",
@@ -4800,16 +4814,21 @@
    "check": "other_page"
   },
   {
+   "path": "study.identification_strategy",
+   "quote": "We randomly varied whether respondents were given access to AI while completing the task.",
+   "page": 10,
+   "check": "other_page"
+  },
+  {
    "path": "study.experimental_design",
-   "quote": "randomly assigned to experimental conditions",
-   "page": 26,
-   "check": "snapped",
-   "model_quote": "randomly assigned respondents to experimental conditions."
+   "quote": "respondents completed the same open-ended task either under an AI-blocked condition or with access to a dedicated AI tool",
+   "page": 2,
+   "check": "other_page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "participants recruited through CloudResearch Connect",
-   "page": 9,
+   "quote": "respondents completed the same open-ended task",
+   "page": 2,
    "check": "other_page"
   },
   {
@@ -4838,55 +4857,61 @@
   },
   {
    "path": "study.focus_topic",
-   "quote": "We therefore treat response authorship as an ongoing measurement problem: it can no longer be assumed in advance but must be established empirically as part of the design and fielding of online surveys.",
+   "quote": "These developments make response authorship a feature of survey data that researchers must establish rather than assume.",
+   "page": 17,
+   "check": "other_page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "Our findings show that offering AI assistance changes both the content respondents submit and the process through which they produce it.",
    "page": 3,
-   "check": "page"
+   "check": "other_page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "Your task is to write a clear and concise summary of approximately 150 words.",
-   "page": 29,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].soc_major_group",
-   "quote": "read a brief article and then wrote a short summary in their own words.",
+   "quote": "they read a brief article and then wrote a short summary in their own words.",
    "page": 10,
    "check": "other_page"
   },
   {
+   "path": "tasks[0].soc_major_group",
+   "quote": "They read one of seven short articles, each assigned at random, and then wrote a brief summary of the article and a short headline.",
+   "page": 29,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].task_structure",
-   "quote": "read a brief article and then wrote a short summary in their own words.",
+   "quote": "respondents completed a short survey that included an open-ended task: they read a brief article and then wrote a short summary in their own words.",
    "page": 10,
    "check": "other_page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "recruited through CloudResearch Connect, an online platform",
-   "page": 9,
+   "quote": "online surveys have become central to empirical research in the social sciences.",
+   "page": 1,
    "check": "other_page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "They read one of seven short articles, each assigned at random, and then wrote a brief summary of the article",
+   "quote": "They read one of seven short articles, each assigned at random, and then wrote a brief summary of the article and a short headline.",
    "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "Your task is to write a clear and concise summary of approximately 150 words. Your summary should include: (1) Main Idea",
+   "quote": "Your task is to write a clear and concise summary of approximately 150 words. Your summary should include: (1) Main Idea: What is the central topic or purpose of the article?; (2) Key Information: What are the most important points or findings?",
    "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "Your task is to write a clear and concise summary of approximately 150 words.",
+   "quote": "After completing the writing task, participants answered a comprehension question about the article.",
    "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "Please read the article provided on the next screen.",
+   "quote": "Please read the article provided on the next screen. Your task is to write a clear and concise summary of approximately 150 words.",
    "page": 29,
    "check": "page"
   },
@@ -4904,13 +4929,13 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "participants recruited through CloudResearch Connect, an online platform commonly used for survey experiments",
+   "quote": "participants recruited through CloudResearch Connect",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "participants recruited through CloudResearch Connect",
+   "quote": "participants recruited through CloudResearch Connect, an online platform commonly used for survey experiments",
    "page": 9,
    "check": "other_page"
   },
@@ -4922,7 +4947,7 @@
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "online platform commonly used for survey experiments",
+   "quote": "participants recruited through CloudResearch Connect",
    "page": 9,
    "check": "other_page"
   },
@@ -4940,9 +4965,9 @@
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "In the control condition, participants were explicitly instructed not to use external AI tools",
-   "page": 29,
-   "check": "page"
+   "quote": "In the control condition, respondents were instructed not to use external AI tools.",
+   "page": 10,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].control_type",
@@ -4958,13 +4983,13 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "participants recruited through CloudResearch Connect, an online platform",
+   "quote": "participants recruited through CloudResearch Connect",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "participants recruited through CloudResearch Connect",
+   "quote": "participants recruited through CloudResearch Connect, an online platform commonly used for survey experiments",
    "page": 9,
    "check": "other_page"
   },
@@ -4976,7 +5001,7 @@
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "online platform commonly used for survey experiments",
+   "quote": "participants recruited through CloudResearch Connect",
    "page": 9,
    "check": "other_page"
   },
@@ -4994,27 +5019,27 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "embedded it directly in the survey using Streamlit and the OpenAI API.",
+   "quote": "we developed our own LLM-based app and embedded it directly in the survey using Streamlit and the OpenAI API.",
    "page": 10,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "participants in the AI conditions could paste the article into the application and receive an initial summary.",
-   "page": 29,
-   "check": "page"
+   "quote": "In the treatment condition, respondents were informed that an AI writing assistant was available and that its use was entirely optional.",
+   "page": 10,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "participants in the AI conditions could paste the article into the application and receive an initial summary.",
-   "page": 29,
-   "check": "page"
+   "quote": "respondents were informed that an AI writing assistant was available and that its use was entirely optional.",
+   "page": 10,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "In the AI-access condition, participants were informed that an experimental AI writing assistant developed for the task was available within the survey",
-   "page": 29,
-   "check": "page"
+   "quote": "We randomly varied whether respondents were given access to AI while completing the task.",
+   "page": 10,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].arms[2].control_type",
@@ -5030,13 +5055,13 @@
   },
   {
    "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "participants recruited through CloudResearch Connect, an online platform",
+   "quote": "participants recruited through CloudResearch Connect",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[2].sample_expertise",
-   "quote": "participants recruited through CloudResearch Connect",
+   "quote": "participants recruited through CloudResearch Connect, an online platform commonly used for survey experiments",
    "page": 9,
    "check": "other_page"
   },
@@ -5048,7 +5073,7 @@
   },
   {
    "path": "tasks[0].arms[2].countries",
-   "quote": "online platform commonly used for survey experiments",
+   "quote": "participants recruited through CloudResearch Connect",
    "page": 9,
    "check": "other_page"
   },
@@ -5066,27 +5091,27 @@
   },
   {
    "path": "tasks[0].arms[2].ai_model",
-   "quote": "embedded it directly in the survey using Streamlit and the OpenAI API.",
+   "quote": "we developed our own LLM-based app and embedded it directly in the survey using Streamlit and the OpenAI API.",
    "page": 10,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[2].ai_role",
-   "quote": "participants in the AI conditions could paste the article into the application and receive an initial summary.",
-   "page": 29,
-   "check": "page"
+   "quote": "the broader experiment also included two additional treatment arms that varied the framing and perceived quality of the AI tool.",
+   "page": 11,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].arms[2].is_agentic",
-   "quote": "participants in the AI conditions could paste the article into the application and receive an initial summary.",
-   "page": 29,
-   "check": "page"
+   "quote": "two additional treatment arms that varied the framing and perceived quality of the AI tool.",
+   "page": 11,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].arms[2].ai_measure",
-   "quote": "In the AI-access condition, participants were informed that an experimental AI writing assistant developed for the task was available within the survey",
-   "page": 29,
-   "check": "page"
+   "quote": "We randomly varied whether respondents were given access to AI while completing the task.",
+   "page": 10,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].arms[3].control_type",
@@ -5102,13 +5127,13 @@
   },
   {
    "path": "tasks[0].arms[3].sample_population_type",
-   "quote": "participants recruited through CloudResearch Connect, an online platform",
+   "quote": "participants recruited through CloudResearch Connect",
    "page": 9,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[3].sample_expertise",
-   "quote": "participants recruited through CloudResearch Connect",
+   "quote": "participants recruited through CloudResearch Connect, an online platform commonly used for survey experiments",
    "page": 9,
    "check": "other_page"
   },
@@ -5120,7 +5145,7 @@
   },
   {
    "path": "tasks[0].arms[3].countries",
-   "quote": "online platform commonly used for survey experiments",
+   "quote": "participants recruited through CloudResearch Connect",
    "page": 9,
    "check": "other_page"
   },
@@ -5138,27 +5163,27 @@
   },
   {
    "path": "tasks[0].arms[3].ai_model",
-   "quote": "embedded it directly in the survey using Streamlit and the OpenAI API.",
+   "quote": "we developed our own LLM-based app and embedded it directly in the survey using Streamlit and the OpenAI API.",
    "page": 10,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[3].ai_role",
-   "quote": "participants in the AI conditions could paste the article into the application and receive an initial summary.",
-   "page": 29,
-   "check": "page"
+   "quote": "the broader experiment also included two additional treatment arms that varied the framing and perceived quality of the AI tool.",
+   "page": 11,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].arms[3].is_agentic",
-   "quote": "participants in the AI conditions could paste the article into the application and receive an initial summary.",
-   "page": 29,
-   "check": "page"
+   "quote": "two additional treatment arms that varied the framing and perceived quality of the AI tool.",
+   "page": 11,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].arms[3].ai_measure",
-   "quote": "In the AI-access condition, participants were informed that an experimental AI writing assistant developed for the task was available within the survey",
-   "page": 29,
-   "check": "page"
+   "quote": "We randomly varied whether respondents were given access to AI while completing the task.",
+   "page": 10,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].arms[4].control_type",
@@ -5168,31 +5193,31 @@
   },
   {
    "path": "tasks[0].arms[4].sample_population",
-   "quote": "administered the same instrument to a scripted browser-based agent",
+   "quote": "we administered the same instrument to a scripted browser-based agent",
    "page": 13,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[4].sample_population_type",
-   "quote": "administered the same instrument to a scripted browser-based agent",
+   "quote": "we administered the same instrument to a scripted browser-based agent",
    "page": 13,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[4].sample_expertise",
-   "quote": "administered the same instrument to a scripted browser-based agent",
+   "quote": "scripted browser-based agent",
    "page": 13,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[4].sample_representativeness",
-   "quote": "administered the same instrument to a scripted browser-based agent",
+   "quote": "scripted browser-based agent",
    "page": 13,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[4].countries",
-   "quote": "administered the same instrument to a scripted browser-based agent",
+   "quote": "scripted browser-based agent",
    "page": 13,
    "check": "other_page"
   },
@@ -5210,25 +5235,25 @@
   },
   {
    "path": "tasks[0].arms[4].ai_model",
-   "quote": "using gpt-4o-mini",
+   "quote": "we administered the same instrument to a scripted browser-based agent using gpt-4o-mini",
    "page": 13,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[4].ai_role",
-   "quote": "administered the same instrument to a scripted browser-based agent using gpt-4o-mini",
+   "quote": "we administered the same instrument to a scripted browser-based agent using gpt-4o-mini",
    "page": 13,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[4].is_agentic",
-   "quote": "administered the same instrument to a scripted browser-based agent",
+   "quote": "scripted browser-based agent using gpt-4o-mini",
    "page": 13,
    "check": "other_page"
   },
   {
    "path": "tasks[0].arms[4].ai_measure",
-   "quote": "administered the same instrument to a scripted browser-based agent",
+   "quote": "we administered the same instrument to a scripted browser-based agent",
    "page": 13,
    "check": "other_page"
   },
@@ -5240,33 +5265,33 @@
   },
   {
    "path": "tasks[0].arms[5].sample_population",
-   "quote": "administered the same instrument to a scripted browser-based agent",
-   "page": 13,
-   "check": "other_page"
+   "quote": "repeated the data collection using the open-weight Qwen3-4B-Instruct-2507-4bit model, run locally",
+   "page": 45,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[5].sample_population_type",
-   "quote": "administered the same instrument to a scripted browser-based agent",
-   "page": 13,
-   "check": "other_page"
+   "quote": "using the open-weight Qwen3-4B-Instruct-2507-4bit model",
+   "page": 45,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[5].sample_expertise",
-   "quote": "administered the same instrument to a scripted browser-based agent",
-   "page": 13,
-   "check": "other_page"
+   "quote": "using the open-weight Qwen3-4B-Instruct-2507-4bit model",
+   "page": 45,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[5].sample_representativeness",
-   "quote": "administered the same instrument to a scripted browser-based agent",
-   "page": 13,
-   "check": "other_page"
+   "quote": "using the open-weight Qwen3-4B-Instruct-2507-4bit model",
+   "page": 45,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[5].countries",
-   "quote": "administered the same instrument to a scripted browser-based agent",
-   "page": 13,
-   "check": "other_page"
+   "quote": "using the open-weight Qwen3-4B-Instruct-2507-4bit model",
+   "page": 45,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[5].n_arm",
@@ -5288,21 +5313,21 @@
   },
   {
    "path": "tasks[0].arms[5].ai_role",
-   "quote": "administered the same instrument to a scripted browser-based agent",
-   "page": 13,
-   "check": "other_page"
+   "quote": "repeated the data collection using the open-weight Qwen3-4B-Instruct-2507-4bit model, run locally",
+   "page": 45,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[5].is_agentic",
-   "quote": "administered the same instrument to a scripted browser-based agent",
-   "page": 13,
-   "check": "other_page"
+   "quote": "Qwen received the same articles, treatment-specific instructions, and survey workflow as the GPT agent.",
+   "page": 45,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[5].ai_measure",
-   "quote": "administered the same instrument to a scripted browser-based agent",
-   "page": 13,
-   "check": "other_page"
+   "quote": "repeated the data collection using the open-weight Qwen3-4B-Instruct-2507-4bit model, run locally",
+   "page": 45,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].results[0].stats",
@@ -7009,6 +7034,162 @@
    "code": "other_without_term",
    "severity": "warn",
    "message": "measure_kind is other without a proposed term"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.7].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Dreams” of Table A.7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.7].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Kindness” of Table A.7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.7].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Music” of Table A.7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.7].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Sleep” of Table A.7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.7].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Smelling” of Table A.7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.7].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Sugar” of Table A.7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.7].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table A.7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.8].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Dreams” of Table A.8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.8].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Kindness” of Table A.8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.8].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Music” of Table A.8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.8].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Sleep” of Table A.8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.8].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Smelling” of Table A.8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.8].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Sugar” of Table A.8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.8].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table A.8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.9].panels[1].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Dreams” of Table A.9 Panel B. AI agent vs Baseline Control carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.9].panels[1].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Kindness” of Table A.9 Panel B. AI agent vs Baseline Control carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.9].panels[1].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Music” of Table A.9 Panel B. AI agent vs Baseline Control carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.9].panels[1].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Sleep” of Table A.9 Panel B. AI agent vs Baseline Control carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.9].panels[1].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Smelling” of Table A.9 Panel B. AI agent vs Baseline Control carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.9].panels[1].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Topic: Sugar” of Table A.9 Panel B. AI agent vs Baseline Control carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.9].panels[1].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table A.9 Panel B. AI agent vs Baseline Control carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C on out_sim_article"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on out_accuracy"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on out_clarity"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on out_sim_article"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on out_comp"
   }
  ]
 }

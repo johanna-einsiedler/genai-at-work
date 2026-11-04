@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative artificial intelligence produces differential academic outcomes across socioeconomic, linguistic, and disability contexts (c3dd2c565d1b)
 
-Four passes run 2026-11-02 05:41 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 112,107 input and 79,254 output tokens, about $1.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:10 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 40,530 input and 7,157 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -471,19 +471,20 @@ A chart visualizing compounded effects across multiple equity-relevant dimension
 |---|---|
 | scale | "micro" (p. 1 ✓) |
 | research_design | "online_rct" (p. 8 ✓) |
-| experimental_design | "within_person" (p. 7 ✗) |
-| unit_of_analysis | "individual" (p. 10 ✓) |
-| data_source | ["experimental_data"] (p. 7 ✓) |
+| identification_strategy | "random_assignment" (p. 7 ✓) |
+| experimental_design | "within_person" (p. 5 ✓) |
+| unit_of_analysis | "individual" (p. 5 ✓) |
+| data_source | ["experimental_data"] (p. 5 ✓) |
 | period_start_year | 2024 (p. 7 ✓) |
 | period_start_month | 9 |
 | period_end_year | 2025 (p. 7 ✓) |
 | period_end_month | 2 |
 | sample_size | 240 (p. 5 ✓) |
 | preregistered | "yes" (p. 5 ✓) |
-| incentivized | "no" (p. 7 ✓) |
+| incentivized | "not_stated" (p. 7 ✓) |
 | focus_topic | ["inequality"] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "A well-executed multigroup experiment involving 240 students across 8 countries examining the impacts of ChatGPT on writing outcomes stratified by SES, language, and disability." |
+| focus_dimension | ["supply"] (p. 5 ✓) |
+| study_notes | "The study features a within-subject design investigating the differential outcomes of ChatGPT access across diverse equity dimensions." |
 
 ### Task T1
 
@@ -491,11 +492,11 @@ A chart visualizing compounded effects across multiple equity-relevant dimension
 |---|---|
 | task_id | "T1" |
 | task_name | "Academic writing tasks" |
-| task_label | "writing" (p. 8 ✓) |
+| task_label | "writing" (p. 7 ✓) |
 | soc_major_group | "not_applicable" (p. 7 ✓) |
 | task_structure | "open_ended" (p. 8 ✓) |
 | task_embodiment | "remote" (p. 8 ✓) |
-| task_notes | null |
+| task_notes | "Counterbalanced within-subjects design task for comparing performance with and without generative AI assistance." |
 
 **Arm C**
 
@@ -505,9 +506,9 @@ A chart visualizing compounded effects across multiple equity-relevant dimension
 | arm_label | "Without AI" |
 | is_baseline | true |
 | control_type | "placebo_tool" (p. 7 ✓) |
-| sample_population | "university students" (p. 5 ✓) |
+| sample_population | "university students from eight countries" (p. 5 ✓) |
 | sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "intermediate" (p. 7 ✓) |
+| sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Africa", "Mexico", "Norway", "India", "Qatar", "United States", "United Kingdom", "Australia"] (p. 5 ✓) |
 | n_arm | 240 (p. 5 ✓) |
@@ -526,22 +527,22 @@ A chart visualizing compounded effects across multiple equity-relevant dimension
 | arm_label | "With ChatGPT access" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "university students" (p. 5 ✓) |
+| sample_population | "university students from eight countries" (p. 5 ✓) |
 | sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "intermediate" (p. 7 ✓) |
+| sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Africa", "Mexico", "Norway", "India", "Qatar", "United States", "United Kingdom", "Australia"] (p. 5 ✓) |
 | n_arm | 240 (p. 5 ✓) |
 | arm_description | "Unrestricted access to ChatGPT-4 (GPT-4 model) through a custom interface that logged all prompts and responses." (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT-4 (GPT-4 model, version as of October 2024)" (p. 7 ✓) |
+| ai_model | "ChatGPT-4" (p. 7 ✓) |
 | ai_role | "open_ended_assistance" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 7 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 55 result row(s) (27 reference-arm rows, 55 marked main). Quotes found: 126/127.
+1 task(s), 2 arm(s), 55 result row(s) (27 reference-arm rows, 55 marked main). Quotes found: 128/128.
 
 ### Result rows
 
@@ -603,9 +604,8 @@ A chart visualizing compounded effects across multiple equity-relevant dimension
 | T1 | C |  | Writing quality | full sample | delayed post-test | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Writing quality | full sample | delayed post-test | main | ✓ |  |  |  |  |  | 0.003 | text |
 
-### Checks: 4 failing, 10 warnings
+### Checks: 3 failing, 10 warnings
 
-- **fail** `study.experimental_design` quote_not_found: quote not found in the PDF text (p. 7): "The order of these conditions was counterbalanced so that half of the participants completed the AI-assisted session fir"
 - **fail** `tasks[0].results[26]` duplicate_main: a second main row for the same estimand
 - **fail** `tasks[0].results[50].effect_type` not_in_options: 'other (retention rate)' is not a category of effect_type
 - **fail** `tasks[0].results[52].effect_type` not_in_options: 'other (retention rate)' is not a category of effect_type

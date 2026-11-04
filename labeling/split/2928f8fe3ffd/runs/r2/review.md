@@ -1,6 +1,6 @@
 # Split extraction, a trial — Better Technology, Worse Motivation: Generative Artificial Intelligence’s Mediocrity Trap (2928f8fe3ffd)
 
-Four passes run 2026-11-02 06:13 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 87,242 input and 57,689 output tokens, about $0.87. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:10 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 34,913 input and 8,027 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -224,6 +224,7 @@ This figure plots the change in time spent (x-axis, minutes) and the change in f
 |---|---|
 | scale | "micro" (p. 7 ✓) |
 | research_design | "online_rct" (p. 7 ✓) |
+| identification_strategy | "random_assignment" (p. 7 ✓) |
 | experimental_design | "within_person" (p. 7 ✓) |
 | unit_of_analysis | "individual" (p. 7 ✓) |
 | data_source | ["experimental_data"] (p. 7 ✓) |
@@ -234,9 +235,9 @@ This figure plots the change in time spent (x-axis, minutes) and the change in f
 | sample_size | 219 (p. 7 ✓) |
 | preregistered | "not_stated" (p. 7 ✓) |
 | incentivized | "yes" (p. 9 ✓) |
-| focus_topic | ["productivity", "other"] [proposed: motivation] (p. 5 ✓) |
-| focus_dimension | ["supply"] (p. 5 ✓) |
-| study_notes | "The paper uses an experimental design with an online participant pool of artists to test how generative AI impacts both productivity (quality given time) and motivation (effort exerted over time) on a creative task." |
+| focus_topic | ["productivity", "inequality"] (p. 5 ✓) |
+| focus_dimension | ["supply"] (p. 4 ✓) |
+| study_notes | "The study uses video recordings to trace the quality curve over time and analyzes how AI changes the marginal returns to effort, which affects motivation and time spent." |
 
 ### Task T1
 
@@ -248,7 +249,7 @@ This figure plots the change in time spent (x-axis, minutes) and the change in f
 | soc_major_group | "27" (p. 8 ✓) |
 | task_structure | "open_ended" (p. 9 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | "Participants completed two illustration tasks based on novel excerpts. The first was done without AI across the board; the second task introduced AI access for the treatment arm." |
+| task_notes | "Participants completed two illustration tasks sequentially, capped at 2.5 hours each." |
 
 **Arm C**
 
@@ -259,8 +260,8 @@ This figure plots the change in time spent (x-axis, minutes) and the change in f
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 7 ✓) |
 | sample_population | "professional and student artists" (p. 7 ✓) |
-| sample_population_type | "other" [proposed: students_and_professionals] (p. 8 ✓) |
-| sample_expertise | "mixed" (p. 7 ✓) |
+| sample_population_type | "other" [proposed: art students and professionals] (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["China"] (p. 7 ✓) |
 | n_arm | 51 (p. 7 ✓) |
@@ -280,21 +281,21 @@ This figure plots the change in time spent (x-axis, minutes) and the change in f
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
 | sample_population | "professional and student artists" (p. 7 ✓) |
-| sample_population_type | "other" [proposed: students_and_professionals] (p. 8 ✓) |
-| sample_expertise | "mixed" (p. 7 ✓) |
+| sample_population_type | "other" [proposed: art students and professionals] (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["China"] (p. 7 ✓) |
 | n_arm | 168 (p. 7 ✓) |
 | arm_description | "Completed the first illustration task without AI and the second task with free access to an AI tool" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "Tiamat" (p. 9 ✓) |
-| ai_role | "open_ended_assistance" (p. 8 ✓) |
+| ai_role | "open_ended_assistance" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
 | ai_measure | "experimental_access" (p. 8 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 5 result row(s) (2 reference-arm rows, 4 marked main). Quotes found: 52/52.
+1 task(s), 2 arm(s), 5 result row(s) (2 reference-arm rows, 4 marked main). Quotes found: 53/53.
 
 ### Result rows
 
@@ -306,6 +307,8 @@ This figure plots the change in time spent (x-axis, minutes) and the change in f
 | T1 | C |  | Final output quality | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Final output quality | full sample |  | main | ✓ |  |  |  | 0.11 |  | 0.363 | text |
 
-### Checks: 0 failing, 0 warnings
+### Checks: 0 failing, 3 warnings
 
-
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on out_3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on out_7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on out_6

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Shifting Work Patterns with Generative AI (2eef8259dbde)
 
-Four passes run 2026-11-02 06:23 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 156,495 input and 119,260 output tokens, about $1.74. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:05 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 47,328 input and 6,209 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -908,33 +908,34 @@ A figure without printed numbers is listed with an empty numbers list.
 
 | field | value |
 |---|---|
-| scale | "meso" (p. 1 ✓) |
+| scale | "micro" (p. 1 ✓) |
 | research_design | "field_rct" (p. 1 ✓) |
+| identification_strategy | "random_assignment" (p. 1 ✓) |
 | experimental_design | "across_person" (p. 1 ✓) |
-| unit_of_analysis | "individual" (p. 7 ✓) |
+| unit_of_analysis | "individual" (p. 1 ✓) |
 | data_source | ["experimental_data", "private_admin_data"] (p. 2 ✓) |
-| period_start_year | 2023 (p. 1 ✓) |
-| period_start_month | 9 |
+| period_start_year | 2023 (p. 18 ✓) |
+| period_start_month | 5 |
 | period_end_year | 2024 (p. 1 ✓) |
 | period_end_month | 10 |
 | sample_size | 7137 (p. 3 ✓) |
 | preregistered | "not_stated" (p. 1 ✓) |
 | incentivized | "not_stated" (p. 2 ✓) |
-| focus_topic | ["productivity"] (p. 1 ✓) |
+| focus_topic | ["productivity"] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | "The experiment was rolled out in a staggered manner across 66 firms, tracking telemetry data on usage of Microsoft M365 apps." |
+| study_notes | "The study was conducted by Microsoft researchers testing a Microsoft product (Microsoft 365 Copilot) using Microsoft telemetry data." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Daily knowledge work using Microsoft Office applications" |
-| task_label | "other" [proposed: general_knowledge_work] (p. 1 ✓) |
+| task_name | "Knowledge work using Microsoft 365" |
+| task_label | "other" [proposed: routine knowledge work] (p. 1 ✓) |
 | soc_major_group | "not_applicable" (p. 1 ✓) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "Observes regular work patterns using M365." |
+| task_notes | "Participants completed their regular daily work; this is a field experiment with no single specific researcher-designed task." |
 
 **Arm C**
 
@@ -944,7 +945,7 @@ A figure without printed numbers is listed with an empty numbers list.
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 1 ✓) |
-| sample_population | "controls" (p. 1 ✓) |
+| sample_population | "knowledge workers" (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
@@ -965,7 +966,7 @@ A figure without printed numbers is listed with an empty numbers list.
 | arm_label | "Copilot" |
 | is_baseline | false |
 | control_type | null (p. 1 ✓) |
-| sample_population | "Treated workers" (p. 1 ✓) |
+| sample_population | "knowledge workers" (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
@@ -980,7 +981,7 @@ A figure without printed numbers is listed with an empty numbers list.
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 91 result row(s) (29 reference-arm rows, 36 marked main). Quotes found: 193/197.
+1 task(s), 2 arm(s), 91 result row(s) (29 reference-arm rows, 36 marked main). Quotes found: 194/198.
 
 ### Result rows
 
@@ -1078,7 +1079,7 @@ A figure without printed numbers is listed with an empty numbers list.
 | T1 | T1 | C | Word out-of-hours session time | full sample | months 4-6 | robustness |  |  |  |  | 0.037 | 0.025 |  | Table D.2, col OLS (SE), row Word out-of-hours session time |
 | T1 | T1 | C | Word out-of-hours session time | full sample | months 4-6 | robustness |  |  |  |  | 0.051 | 0.034 |  | Table D.2, col IV (SE), row Word out-of-hours session time |
 
-### Checks: 33 failing, 62 warnings
+### Checks: 33 failing, 150 warnings
 
 - **fail** `tasks[0].results[62].stats` quote_not_found: quote not found in the PDF text (p. 31): "Outlook total session time -1.649 (-3.090, -0.251) [0.021] -1.177 (-2.24, -0.139) [0.027] 0.532 (-1.187, 2.255) [0.551] "
 - **fail** `tasks[0].results[62].effect` quote_not_found: quote not found in the PDF text (p. 31): "Outlook total session time -1.649 (-3.090, -0.251) [0.021] -1.177 (-2.24, -0.139) [0.027] 0.532 (-1.187, 2.255) [0.551] "

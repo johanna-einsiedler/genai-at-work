@@ -1,6 +1,6 @@
 # Split extraction, a trial — How Large Language Models Can Affect Clinical Reasoning: A Randomized Clinical Trial (9b7be4a75ae7)
 
-Four passes run 2026-11-02 05:12 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 90,798 input and 73,135 output tokens, about $1.06. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:16 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 35,447 input and 9,511 output tokens, about $0.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -479,11 +479,12 @@ Cells found on the page: 36/36 (table_cells).
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
-| research_design | "lab_rct" (p. 6 ✓) |
+| scale | "micro" (p. 1 ✓) |
+| research_design | "lab_rct" (p. 4 ✓) |
+| identification_strategy | "random_assignment" (p. 6 ✓) |
 | experimental_design | "across_person" (p. 6 ✓) |
-| unit_of_analysis | "individual" (p. 8 ✓) |
-| data_source | ["experimental_data"] (p. 6 ✓) |
+| unit_of_analysis | "individual" (p. 6 ✓) |
+| data_source | ["experimental_data"] (p. 3 ✓) |
 | period_start_year | 2024 (p. 4 ✓) |
 | period_start_month | 8 |
 | period_end_year | 2025 (p. 4 ✓) |
@@ -493,19 +494,19 @@ Cells found on the page: 36/36 (table_cells).
 | incentivized | "no" (p. 4 ✓) |
 | focus_topic | ["productivity"] (p. 1 ✓) |
 | focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | null |
+| study_notes | "The study conducted three parallel identical RCTs in Indonesia, Kenya, and the Netherlands. Each is mapped as a separate task due to distinct samples." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "clinical reasoning on patient vignettes" |
-| task_label | "problem_solving_reasoning" (p. 5 ✓) |
-| soc_major_group | "29" (p. 4 ✓) |
+| task_name | "Indonesia Clinical Patient Vignettes" |
+| task_label | "advising_recommending" (p. 6 ✓) |
+| soc_major_group | "29" (p. 9 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "Physicians in Indonesia diagnosing fictional patient vignettes." |
+| task_notes | "Clinical reasoning evaluated over 9 steps via Qualtrics survey, including diagnostic, investigative, and management steps." |
 
 **Arm C**
 
@@ -554,12 +555,12 @@ Cells found on the page: 36/36 (table_cells).
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "clinical reasoning on patient vignettes" |
-| task_label | "problem_solving_reasoning" (p. 5 ✓) |
-| soc_major_group | "29" (p. 4 ✓) |
+| task_name | "Kenya Clinical Patient Vignettes" |
+| task_label | "advising_recommending" (p. 6 ✓) |
+| soc_major_group | "29" (p. 9 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "Physicians in Kenya diagnosing fictional patient vignettes." |
+| task_notes | "Clinical reasoning evaluated over 9 steps via Qualtrics survey, including diagnostic, investigative, and management steps." |
 
 **Arm T2**
 
@@ -608,12 +609,12 @@ Cells found on the page: 36/36 (table_cells).
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "clinical reasoning on patient vignettes" |
-| task_label | "problem_solving_reasoning" (p. 5 ✓) |
-| soc_major_group | "29" (p. 4 ✓) |
+| task_name | "Netherlands Clinical Patient Vignettes" |
+| task_label | "advising_recommending" (p. 6 ✓) |
+| soc_major_group | "29" (p. 9 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "Physicians in the Netherlands diagnosing fictional patient vignettes." |
+| task_notes | "Clinical reasoning evaluated over 9 steps via Qualtrics survey, including diagnostic, investigative, and management steps." |
 
 **Arm T4**
 
@@ -659,7 +660,7 @@ Cells found on the page: 36/36 (table_cells).
 
 ## The assembled record and its checks
 
-3 task(s), 6 arm(s), 60 result row(s) (30 reference-arm rows, 60 marked main). Quotes found: 198/198.
+3 task(s), 6 arm(s), 60 result row(s) (30 reference-arm rows, 60 marked main). Quotes found: 199/199.
 
 ### Result rows
 
@@ -726,7 +727,7 @@ Cells found on the page: 36/36 (table_cells).
 | T3 | T4 |  | Less Obvious Answers | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Netherlands, col Intervention: Using LLM, row Less Obvious Answers |
 | T3 | T5 | T4 | Less Obvious Answers | Full sample |  | main | ✓ |  |  |  | 0.146 |  | <0.001 | Table 4, panel Netherlands, col Intervention: Using LLM, row Less Obvious Answers |
 
-### Checks: 6 failing, 0 warnings
+### Checks: 18 failing, 30 warnings
 
 - **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 40 does not appear in its quote
 - **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 41 does not appear in its quote
@@ -734,3 +735,45 @@ Cells found on the page: 36/36 (table_cells).
 - **fail** `tasks[1].arms[1].n_arm` number_not_in_quote: n_arm = 30 does not appear in its quote
 - **fail** `tasks[2].arms[0].n_arm` number_not_in_quote: n_arm = 58 does not appear in its quote
 - **fail** `tasks[2].arms[1].n_arm` number_not_in_quote: n_arm = 50 does not appear in its quote
+- **fail** `estimates[est_ind_inv_std_main]` source_cell_mismatch: effect 10.7 is not printed in the cited cell “7.7” (Table 3, row “Intervention: Using LLM”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ind_inv_int_main]` source_cell_mismatch: effect -1.4 is not printed in the cited cell “5.8” (Table 3, row “Intervention*Cognitively Demanding Case”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ind_man_std_main]` source_cell_mismatch: effect 15.8 is not printed in the cited cell “7.7” (Table 3, row “Intervention: Using LLM”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ind_man_int_main]` source_cell_mismatch: effect -14.1 is not printed in the cited cell “5.8” (Table 3, row “Intervention*Cognitively Demanding Case”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_inv_std_main]` source_cell_mismatch: effect 16.8 is not printed in the cited cell “14.8” (Table 3, row “Intervention: Using LLM”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_inv_int_main]` source_cell_mismatch: effect 0.5 is not printed in the cited cell “13.2” (Table 3, row “Intervention*Cognitively Demanding Case”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_man_std_main]` source_cell_mismatch: effect 27.1 is not printed in the cited cell “14.8” (Table 3, row “Intervention: Using LLM”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ken_man_int_main]` source_cell_mismatch: effect -12.1 is not printed in the cited cell “13.2” (Table 3, row “Intervention*Cognitively Demanding Case”, column “Intervention: Using LLM”)
+- **fail** `estimates[est_ind_diag_std_main]` duplicate_source_cell: 3 estimates cite the same cell (Table 3, row 1, column 1): est_ind_diag_std_main, est_ind_inv_std_main, est_ind_man_std_main
+- **fail** `estimates[est_ind_diag_int_main]` duplicate_source_cell: 3 estimates cite the same cell (Table 3, row 3, column 1): est_ind_diag_int_main, est_ind_inv_int_main, est_ind_man_int_main
+- **fail** `estimates[est_ken_diag_std_main]` duplicate_source_cell: 3 estimates cite the same cell (Table 3, row 1, column 1): est_ken_diag_std_main, est_ken_inv_std_main, est_ken_man_std_main
+- **fail** `estimates[est_ken_diag_int_main]` duplicate_source_cell: 3 estimates cite the same cell (Table 3, row 3, column 1): est_ken_diag_int_main, est_ken_inv_int_main, est_ken_man_int_main
+- **warn** `estimates[est_ind_inv_std_main]` number_not_in_source_row: ci_low = 4.2 is not in the cited row “Intervention: Using LLM” nor its SE row
+- **warn** `estimates[est_ind_inv_std_main]` number_not_in_source_row: ci_high = 17.1 is not in the cited row “Intervention: Using LLM” nor its SE row
+- **warn** `estimates[est_ind_inv_std_main]` number_not_in_source_row: p_value = 0.005 is not in the cited row “Intervention: Using LLM” nor its SE row
+- **warn** `estimates[est_ind_inv_int_main]` number_not_in_source_row: ci_low = -7.1 is not in the cited row “Intervention*Cognitively Demanding Case” nor its SE row
+- **warn** `estimates[est_ind_inv_int_main]` number_not_in_source_row: ci_high = 4.3 is not in the cited row “Intervention*Cognitively Demanding Case” nor its SE row
+- **warn** `estimates[est_ind_inv_int_main]` number_not_in_source_row: p_value = 1.0 is not in the cited row “Intervention*Cognitively Demanding Case” nor its SE row
+- **warn** `estimates[est_ind_man_std_main]` number_not_in_source_row: ci_low = 8.6 is not in the cited row “Intervention: Using LLM” nor its SE row
+- **warn** `estimates[est_ind_man_std_main]` number_not_in_source_row: ci_high = 22.9 is not in the cited row “Intervention: Using LLM” nor its SE row
+- **warn** `estimates[est_ind_man_int_main]` number_not_in_source_row: ci_low = -21.4 is not in the cited row “Intervention*Cognitively Demanding Case” nor its SE row
+- **warn** `estimates[est_ind_man_int_main]` number_not_in_source_row: ci_high = -6.8 is not in the cited row “Intervention*Cognitively Demanding Case” nor its SE row
+- **warn** `estimates[est_ken_inv_std_main]` number_not_in_source_row: ci_low = 10.1 is not in the cited row “Intervention: Using LLM” nor its SE row
+- **warn** `estimates[est_ken_inv_std_main]` number_not_in_source_row: ci_high = 23.6 is not in the cited row “Intervention: Using LLM” nor its SE row
+- **warn** `estimates[est_ken_inv_int_main]` number_not_in_source_row: ci_low = -5.4 is not in the cited row “Intervention*Cognitively Demanding Case” nor its SE row
+- **warn** `estimates[est_ken_inv_int_main]` number_not_in_source_row: ci_high = 6.3 is not in the cited row “Intervention*Cognitively Demanding Case” nor its SE row
+- **warn** `estimates[est_ken_inv_int_main]` number_not_in_source_row: p_value = 1.0 is not in the cited row “Intervention*Cognitively Demanding Case” nor its SE row
+- **warn** `estimates[est_ken_man_std_main]` number_not_in_source_row: ci_low = 19.8 is not in the cited row “Intervention: Using LLM” nor its SE row
+- **warn** `estimates[est_ken_man_std_main]` number_not_in_source_row: ci_high = 34.4 is not in the cited row “Intervention: Using LLM” nor its SE row
+- **warn** `estimates[est_ken_man_int_main]` number_not_in_source_row: ci_low = -19.6 is not in the cited row “Intervention*Cognitively Demanding Case” nor its SE row
+- **warn** `estimates[est_ken_man_int_main]` number_not_in_source_row: ci_high = -4.6 is not in the cited row “Intervention*Cognitively Demanding Case” nor its SE row
+- **warn** `estimates[est_ken_man_int_main]` number_not_in_source_row: p_value = 0.006 is not in the cited row “Intervention*Cognitively Demanding Case” nor its SE row
+- **warn** `exhibits[Table 2].panels[0].header[3]` exhibit_column_unreferenced: column “PBonferroni” of Table 2 Indonesia is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[1].header[3]` exhibit_column_unreferenced: column “PBonferroni” of Table 2 Kenya is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[2].header[3]` exhibit_column_unreferenced: column “PBonferroni” of Table 2 Netherlands is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].rows[7]` exhibit_row_unreferenced: row “Intervention*Cognitively Demanding Case” of Table 3 Indonesia carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 3].panels[0].header[3]` exhibit_column_unreferenced: column “PBonferroni” of Table 3 Indonesia is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[1].rows[7]` exhibit_row_unreferenced: row “Intervention*Cognitively Demanding Case” of Table 3 Kenya carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 3].panels[1].header[3]` exhibit_column_unreferenced: column “PBonferroni” of Table 3 Kenya is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[3]` exhibit_column_unreferenced: column “PBonferroni” of Table 4 Indonesia is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[1].header[3]` exhibit_column_unreferenced: column “PBonferroni” of Table 4 Kenya is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[2].header[3]` exhibit_column_unreferenced: column “PBonferroni” of Table 4 Netherlands is never cited although the panel is in use

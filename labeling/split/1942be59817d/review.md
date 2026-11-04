@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI Enhances Team Performance and Reduces Need for Traditional Teams (1942be59817d)
 
-Four passes run 2026-11-02 06:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 193,747 input and 138,897 output tokens, about $2.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:50 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 194,817 input and 136,248 output tokens, about $2.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1243,32 +1243,33 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 | field | value |
 |---|---|
 | scale | "micro" (p. 2 ✓) |
-| research_design | "lab_rct" (p. 8 ✓) |
+| research_design | "lab_rct" (p. 8 ✗) |
+| identification_strategy | "random_assignment" (p. 9 ✓) |
 | experimental_design | "across_person" (p. 9 ✓) |
 | unit_of_analysis | "team" (p. 10 ✗) |
 | data_source | ["experimental_data"] (p. 8 ✓) |
-| period_start_year | null |
+| period_start_year | null (p. 8 ✓) |
 | period_start_month | null |
-| period_end_year | null |
+| period_end_year | null (p. 8 ✓) |
 | period_end_month | null |
 | sample_size | 574 (p. 11 ✓) |
 | preregistered | "yes" (p. 4 ✓) |
 | incentivized | "yes" (p. 9 ✓) |
-| focus_topic | ["productivity", "substitute_complement"] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "The study consists of two experiments: one assessing AI in teams (435 participants in 122 teams) and one assessing individuals with AI (139 participants). Total sample size is 574." |
+| focus_topic | ["productivity"] (p. 6 ✓) |
+| focus_dimension | ["supply"] (p. 2 ✓) |
+| study_notes | "The paper reports two experiments. Exp 1 compares human-only, single-AI, and multiple-AI teams. Exp 2 compares these teams with individual-AI pairs." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "content generating tasks and a strategy development task" |
-| task_label | "other" [proposed: content generation and strategy development] (p. 9 ✓) |
-| soc_major_group | "13" (p. 8 ✗) |
+| task_name | "content generating task and strategy development task" |
+| task_label | "writing" (p. 9 ✓) |
+| soc_major_group | "13" (p. 9 ✓) |
 | task_structure | "open_ended" (p. 10 ✓) |
 | task_embodiment | "remote" (p. 8 ✓) |
-| task_notes | "Participants completed two distinct professional tasks (content generation and strategy development) that were evaluated by judges." |
+| task_notes | "Two tasks were pooled in the analysis: an article content generation task and a strategy development task." |
 
 **Arm C**
 
@@ -1278,11 +1279,11 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 | arm_label | "Human-Only Team" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 9 ✓) |
-| sample_population | "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students" (p. 8 ✗) |
-| sample_population_type | "other" [proposed: mixed professionals and students] (p. 8 ✗) |
-| sample_expertise | "mixed" (p. 8 ✗) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["unspecified"] (p. 8 ✓) |
+| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✗) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "novice" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
 | n_arm | 142 (p. 26 ✓) |
 | arm_description | "Operated without AI assistance to collaboratively complete the tasks." (p. 9 ✓) |
 | arm_notes | null |
@@ -1299,15 +1300,15 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 | arm_label | "Single-AI Team" |
 | is_baseline | false |
 | control_type | null (p. 9 ✓) |
-| sample_population | "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students" (p. 8 ✗) |
-| sample_population_type | "other" [proposed: mixed professionals and students] (p. 8 ✗) |
-| sample_expertise | "mixed" (p. 8 ✗) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["unspecified"] (p. 8 ✓) |
+| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✗) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "novice" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
 | n_arm | 150 (p. 26 ✓) |
 | arm_description | "Provided with only a single ChatGPT 4.0 touchpoint for the entire team." (p. 9 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT 4.0" (p. 9 ✓) |
+| ai_model | "ChatGPT4.0" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
 | ai_measure | "experimental_access" (p. 9 ✓) |
@@ -1320,15 +1321,15 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 | arm_label | "Multiple-AI Team" |
 | is_baseline | false |
 | control_type | null (p. 9 ✓) |
-| sample_population | "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students" (p. 8 ✗) |
-| sample_population_type | "other" [proposed: mixed professionals and students] (p. 8 ✗) |
-| sample_expertise | "mixed" (p. 8 ✗) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["unspecified"] (p. 8 ✓) |
+| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✗) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "novice" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
 | n_arm | 143 (p. 26 ✓) |
 | arm_description | "Provided with as many ChatGPT 4.0 touchpoints as there were team members." (p. 9 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT 4.0" (p. 9 ✓) |
+| ai_model | "ChatGPT4.0" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
 | ai_measure | "experimental_access" (p. 9 ✓) |
@@ -1341,17 +1342,17 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 | arm_label | "AI Team (Single & Multiple)" |
 | is_baseline | false |
 | control_type | null (p. 12 ✓) |
-| sample_population | "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students" (p. 8 ✗) |
-| sample_population_type | "other" [proposed: mixed professionals and students] (p. 8 ✗) |
-| sample_expertise | "mixed" (p. 8 ✗) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["unspecified"] (p. 8 ✓) |
+| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✗) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "novice" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
 | n_arm | 293 (p. 11 ✓) |
 | arm_description | "Provided with at least one ChatGPT 4.0 touchpoint (pooled condition)." (p. 12 ✓) |
-| arm_notes | null |
-| ai_model | "ChatGPT 4.0" (p. 9 ✓) |
-| ai_role | "open_ended_assistance" (p. 9 ✓) |
-| is_agentic | false (p. 9 ✓) |
+| arm_notes | "Pooled condition comprising the single-AI and multiple-AI team conditions." |
+| ai_model | "ChatGPT4.0" (p. 9 ✓) |
+| ai_role | "open_ended_assistance" (p. 12 ✓) |
+| is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
 
 **Arm T4**
@@ -1362,22 +1363,22 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 | arm_label | "Individual-AI Pair" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
-| sample_population | "cohort of 139 participants" (p. 11 ✓) |
-| sample_population_type | "other" [proposed: mixed professionals and students] (p. 11 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
+| sample_population | "diverse cohort of 139 participants" (p. 11 ✓) |
+| sample_population_type | "general_population" (p. 11 ✓) |
+| sample_expertise | "novice" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 11 ✓) |
-| countries | ["unspecified"] (p. 11 ✓) |
+| countries | ["online, unspecified"] (p. 11 ✓) |
 | n_arm | 139 (p. 11 ✓) |
 | arm_description | "Individual participants working with a single ChatGPT 4.0 touchpoint." (p. 11 ✓) |
-| arm_notes | null |
-| ai_model | "ChatGPT 4.0" (p. 11 ✓) |
+| arm_notes | "From Experiment 2." |
+| ai_model | "ChatGPT4.0" (p. 11 ✓) |
 | ai_role | "open_ended_assistance" (p. 11 ✓) |
 | is_agentic | false (p. 11 ✓) |
 | ai_measure | "experimental_access" (p. 11 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 5 arm(s), 98 result row(s) (31 reference-arm rows, 75 marked main). Quotes found: 227/243.
+1 task(s), 5 arm(s), 98 result row(s) (31 reference-arm rows, 75 marked main). Quotes found: 239/246.
 
 ### Result rows
 
@@ -1482,24 +1483,15 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 | T1 | T1 |  | Team Satisfaction | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 17, col (8) Team Satisfaction, row Multiple-AI team |
 | T1 | T2 | T1 | Team Satisfaction | full sample |  | main | ✓ |  |  |  | 0.031 | 0.141 |  | Table 17, col (8) Team Satisfaction, row Multiple-AI team |
 
-### Checks: 25 failing, 329 warnings
+### Checks: 16 failing, 329 warnings
 
-- **fail** `study.unit_of_analysis` quote_not_found: quote not found in the PDF text (p. 10): "dataset comprised 244 observational samples from 122 teams"
-- **fail** `tasks[0].soc_major_group` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
-- **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
-- **fail** `tasks[0].resources_context` quote_not_found: quote not found in the PDF text (p. 26): "teams operated without AI assistance to collaboratively complete the tasks"
+- **fail** `study.research_design` quote_not_found: quote not found in the PDF text (p. 8): "randomized controlled experiment within a controlled behavioral laboratory setting"
+- **fail** `study.unit_of_analysis` quote_not_found: quote not found in the PDF text (p. 10): "The dataset comprised 244 observational samples from 122 teams"
+- **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 9): "The tasks were designed to entail content creation and innovation as well as strategic thinking. Each task output was ev"
 - **fail** `tasks[0].arms[0].sample_population` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
-- **fail** `tasks[0].arms[0].sample_population_type` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
-- **fail** `tasks[0].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
 - **fail** `tasks[0].arms[1].sample_population` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
-- **fail** `tasks[0].arms[1].sample_population_type` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
-- **fail** `tasks[0].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
 - **fail** `tasks[0].arms[2].sample_population` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
-- **fail** `tasks[0].arms[2].sample_population_type` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
-- **fail** `tasks[0].arms[2].sample_expertise` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
 - **fail** `tasks[0].arms[3].sample_population` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
-- **fail** `tasks[0].arms[3].sample_population_type` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
-- **fail** `tasks[0].arms[3].sample_expertise` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 574 does not appear in its quote
 - **fail** `tasks[0].arms[3].n_arm` number_not_in_quote: n_arm = 293 does not appear in its quote
 - **fail** `tasks[0].results[8].effect:effect_value` number_not_in_quote: effect_value = 0.295 does not appear in its quote
@@ -1576,18 +1568,12 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 - tasks: 1 of 1 aligned (2 in r2); arms 5 of 5; outcomes 8 of 11
 - estimands: 34 in both runs, 19 only here, 16 only in r2
 - estimates: 51 stable, 9 with a differing field, 7 without a counterpart in r2, 0 extra in r2 (19 matched by their cell under another estimand)
-- design cells equal: study 12/12, tasks 3/4, arms 25/32
+- design cells equal: study 12/13, tasks 3/4, arms 32/32
 
 Disagreements:
 
-- `tasks[0].task_label`: the runs give 'other' and 'writing'
-- `tasks[0].arms[0].sample_population_type`: the runs give 'other' and 'general_population'
-- `tasks[0].arms[1].sample_population_type`: the runs give 'other' and 'general_population'
-- `tasks[0].arms[1].ai_model`: the runs give 'ChatGPT 4.0' and 'ChatGPT4.0'
-- `tasks[0].arms[2].sample_population_type`: the runs give 'other' and 'general_population'
-- `tasks[0].arms[2].ai_model`: the runs give 'ChatGPT 4.0' and 'ChatGPT4.0'
-- `tasks[0].arms[3].sample_population_type`: the runs give 'other' and 'general_population'
-- `tasks[0].arms[3].ai_model`: the runs give 'ChatGPT 4.0' and 'ChatGPT4.0'
+- `study.focus_topic`: the runs give ('productivity',) and ('productivity', 'substitute_complement')
+- `tasks[0].task_label`: the runs give 'writing' and 'other'
 - `tasks[0].results[2]`: estimate est_e1_2: run r2 gives role=main
 - `tasks[0].results[5]`: estimate est_e2_2: run r2 gives role=main
 - `tasks[0].results[8]`: estimate est_e3_2: run r2 gives role=main

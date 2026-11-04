@@ -6,32 +6,44 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-02 06:09",
+ "schema_hash": "6c52644521",
+ "extracted_at": "2026-11-04 01:11",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
  "n_results": 95,
- "quotes_total": 191,
- "quotes_failed": 1,
- "issues_fail": 1,
- "issues_warn": 139,
+ "quotes_total": 192,
+ "quotes_failed": 4,
+ "issues_fail": 8,
+ "issues_warn": 176,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 49,
+  "referenced": 13,
+  "ratio": 0.2653061224489796
+ },
  "usage": {
-  "input_tokens": 158308,
-  "output_tokens": 51488,
-  "thinking_tokens": 51006
+  "input_tokens": 49988,
+  "output_tokens": 3320,
+  "thinking_tokens": 2873
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific",
-    "page": 4,
+    "quote": "The field experiment revealed higher text quality (produced by human-AI teams) improved click-through rates and view-through duration, while higher image quality (produced by human-human teams) improved cost-per-click rates.",
+    "page": 1,
     "_check": "page"
    },
    "research_design": {
     "value": "online_rct",
-    "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific and randomly assigned to human-human or human-AI teams",
+    "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific and randomly assigned to human-human or human-AI teams using the Pairit platform.",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "randomly assigned to human-human or human-AI teams using the Pairit platform.",
     "page": 4,
     "proposed": null,
     "_check": "page"
@@ -51,11 +63,10 @@
    },
    "data_source": {
     "value": [
-     "experimental_data",
-     "online_freelancing_data"
+     "experimental_data"
     ],
-    "quote": "recruited through Prolific and randomly assigned to human-human or human-AI teams using the Pairit platform.",
-    "page": 4,
+    "quote": "we developed Pairit, a novel experimentation platform designed to study human-AI collaboration in real-world, extensible tasks.",
+    "page": 3,
     "proposed": null,
     "_check": "page"
    },
@@ -87,7 +98,7 @@
    },
    "incentivized": {
     "value": "yes",
-    "quote": "To incentivize participants to create high-quality ads, we informed them that they were eligible for additional $100 prizes based on the quantity and quality of the ads they submitted",
+    "quote": "we informed them that they were eligible for additional $100 prizes based on the quantity and quality of the ads they submitted",
     "page": 16,
     "_check": "page"
    },
@@ -95,8 +106,8 @@
     "value": [
      "productivity"
     ],
-    "quote": "The core contribution is the empirical analysis of how human-AI collaboration reshapes task-orientation, delegation, communication, and recognition, as well as output quality, performance, and productivity.",
-    "page": 6,
+    "quote": "Artificial intelligence (AI) tools have garnered attention for their potential to improve productivity and performance",
+    "page": 2,
     "proposed": null,
     "_check": "page"
    },
@@ -104,15 +115,15 @@
     "value": [
      "supply"
     ],
-    "quote": "AI collaboration thus supports individual productivity by enabling participants to generate more output per worker compared to those in human-human teams.",
-    "page": 22,
+    "quote": "focuses on the productivity effects of GPT chatbots on individual workers",
+    "page": 2,
     "_check": "page"
    },
-   "study_notes": "The study consists of an online RCT on Prolific where humans are paired with either humans or AI, and a subsequent field experiment on the social media platform X to evaluate the generated ads.",
+   "study_notes": "The study evaluates an online lab experiment (N=2234) on Prolific where participants generated ads in Human-Human and Human-AI pairs. It also contains an evaluation of ad quality by other Prolific workers (N=1195) and a field experiment running the ads on X.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "The paper clearly reports the recruitment, random assignment, sample size, period, and incentives."
+     "notes": "Clear description of an online RCT via Prolific and Pairit platform."
     }
    }
   },
@@ -121,63 +132,63 @@
     "task_id": "T1",
     "task_name": "Ad creation task",
     "task_label": {
-     "value": "other",
+     "value": "visual_design",
      "quote": "Teams worked collaboratively to create marketing campaigns for a think tank’s year-end annual report, including generating and selecting ad images and writing ad copy and calls to action.",
      "page": 4,
-     "proposed": "ad creation",
+     "proposed": null,
      "_check": "page"
     },
     "soc_major_group": {
      "value": "27",
-     "quote": "Teams worked collaboratively to create marketing campaigns for a think tank’s year-end annual report",
+     "quote": "Teams worked collaboratively to create marketing campaigns for a think tank’s year-end annual report, including generating and selecting ad images and writing ad copy and calls to action.",
      "page": 4,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "a task requiring creativity, iteration, and precision",
+     "quote": "advertising design and creation, a task requiring creativity, iteration, and precision.",
      "page": 4,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "The edits were synchronized and messages were transmitted between the participants in real-time using websockets",
-     "page": 14,
+     "quote": "Pairit introduces several key innovations. It enables real-time collaboration between humans and AI agents",
+     "page": 3,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Participants needed basic digital literacy to navigate the chat and ad editing interface, but no formal training in marketing or design was strictly required, though they were evaluated on the quality of their campaigns.",
+     "value": "The task is to create marketing campaigns including ad copy and images for a think tank's year-end annual report. Participants were representative of the U.S. population with no specialized training.",
      "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific",
      "page": 4,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Participants were tasked with creating as many high-quality ads as possible within 40 minutes, including images, ad copy, and calls to action, to maximize clicks.",
+     "value": "The objective is to produce as many high-quality ads as possible within 40 minutes. The route involves writing text, selecting/generating an image, and submitting, but exact steps are unconstrained.",
      "quote": "The participants had 40 minutes to submit as many ads as they could produce.",
      "page": 14,
      "_check": "table_cells"
     },
     "interdependence": {
-     "value": "The task required coordination between the ad copy text and the image selection/generation, but each ad submission reset the canvas for the next.",
-     "quote": "When participants submit an ad, the canvas clears and resets for the next submission.",
-     "page": 12,
-     "_check": "page"
+     "value": "The task involves distinct subtasks such as writing copy and selecting images. Feedback comes from the partner (human or AI) during chat and drafting on the shared canvas.",
+     "quote": "The ad copy creation and editing panel includes a headline, primary text, and a description. All edits, including image selection, image generation, and ad copy changes, are synchronized in real-time",
+     "page": 11,
+     "_check": "not_found"
     },
     "resources_context": {
-     "value": "Participants used the Pairit platform with a chat panel and an ad editing workspace, which included a carousel of seven pre-selected stock images and the Dall-E 3 API for generating new ones.",
+     "value": "Participants use the Pairit platform which includes pre-selected stock images and access to Dall-E 3, plus a collaborative chat and editing workspace.",
      "quote": "The platform includes a carousel of seven pre-selected stock images provided by the think tank that the participants and the AI agent can choose from, and the participants (as well as the AI) can also access the Dall-E 3 application programming interface (API) to generate new images.",
      "page": 11,
      "_check": "page"
     },
-    "task_notes": "Ad creation task conducted in a custom collaborative platform (Pairit).",
+    "task_notes": "The ads produced in this task are subsequently evaluated by human raters and in a field experiment on X.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "The ad creation task is well detailed in terms of outputs, constraints, and instructions."
+      "notes": "Task correctly classified as ad creation via Pairit."
      },
      "complexity": {
       "level": "high",
-      "notes": "The paper explicitly describes the UI context, needed inputs, and open-ended goals."
+      "notes": "Clear descriptions derived from task descriptions in the paper."
      }
     },
     "outcomes": [
@@ -503,38 +514,37 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "participants, representative of the U.S. population",
-       "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific",
+       "value": "participants, representative of the U.S. population, were recruited through Prolific",
+       "quote": "participants, representative of the U.S. population, were recruited through Prolific",
        "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific",
+       "quote": "participants, representative of the U.S. population, were recruited through Prolific",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "representative of the U.S. population",
+       "quote": "participants, representative of the U.S. population, were recruited through Prolific",
        "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "representative_sample",
-       "quote": "representative of the U.S. population",
+       "quote": "participants, representative of the U.S. population, were recruited through Prolific",
        "page": 4,
        "_check": "page"
       },
       "countries": {
        "value": [
-        "US"
+        "United States"
        ],
-       "quote": "from Prolific (www.prolific.com) based in the US",
+       "quote": "recruited through Prolific based in the US",
        "page": 15,
-       "model_quote": "recruited through Prolific (www.prolific.com) based in the US",
-       "_check": "snapped"
+       "_check": "not_found"
       },
       "n_arm": {
        "value": 976,
@@ -577,7 +587,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly described as a concurrent control arm composed of humans collaborating without AI."
+        "notes": "Control arm explicitly defined as human-human teams."
        }
       }
      },
@@ -593,38 +603,37 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "participants, representative of the U.S. population",
-       "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific",
+       "value": "participants, representative of the U.S. population, were recruited through Prolific",
+       "quote": "participants, representative of the U.S. population, were recruited through Prolific",
        "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific",
+       "quote": "participants, representative of the U.S. population, were recruited through Prolific",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "representative of the U.S. population",
+       "quote": "participants, representative of the U.S. population, were recruited through Prolific",
        "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "representative_sample",
-       "quote": "representative of the U.S. population",
+       "quote": "participants, representative of the U.S. population, were recruited through Prolific",
        "page": 4,
        "_check": "page"
       },
       "countries": {
        "value": [
-        "US"
+        "United States"
        ],
-       "quote": "from Prolific (www.prolific.com) based in the US",
+       "quote": "recruited through Prolific based in the US",
        "page": 15,
-       "model_quote": "recruited through Prolific (www.prolific.com) based in the US",
-       "_check": "snapped"
+       "_check": "not_found"
       },
       "n_arm": {
        "value": 1258,
@@ -640,34 +649,34 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "gpt-4o-2024-08-06",
+       "value": "gpt-4o",
        "quote": "The platform uses OpenAI’s multimodal gpt-4o model (specifically gpt-4o-2024-08-06)",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
-       "value": "other",
-       "quote": "agents in our setting have full observability of the shared workspace and can read, write, and edit artifacts just as a human teammate would",
-       "page": 7,
-       "proposed": "teammate",
+       "value": "open_ended_assistance",
+       "quote": "In the human-AI condition, the participant chats with an AI agent with full context of the user interface",
+       "page": 13,
+       "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": true,
-       "quote": "agents in our setting have full observability of the shared workspace and can read, write, and edit artifacts just as a human teammate would",
-       "page": 7,
+       "quote": "the AI agent can take the same actions a human participant except for submitting ads.",
+       "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "As soon as a participant was redirected to our platform from Prolific, they were randomized into either the human-human or the human-AI condition",
+       "quote": "randomized into either the human-human or the human-AI condition",
        "page": 14,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment arm is well specified regarding AI capabilities, model, and experimental randomization."
+        "notes": "AI agent features and task setup are explicitly stated."
        }
       }
      }
@@ -6902,13 +6911,19 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific",
-   "page": 4,
+   "quote": "The field experiment revealed higher text quality (produced by human-AI teams) improved click-through rates and view-through duration, while higher image quality (produced by human-human teams) improved cost-per-click rates.",
+   "page": 1,
    "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific and randomly assigned to human-human or human-AI teams",
+   "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific and randomly assigned to human-human or human-AI teams using the Pairit platform.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "randomly assigned to human-human or human-AI teams using the Pairit platform.",
    "page": 4,
    "check": "page"
   },
@@ -6926,8 +6941,8 @@
   },
   {
    "path": "study.data_source",
-   "quote": "recruited through Prolific and randomly assigned to human-human or human-AI teams using the Pairit platform.",
-   "page": 4,
+   "quote": "we developed Pairit, a novel experimentation platform designed to study human-AI collaboration in real-world, extensible tasks.",
+   "page": 3,
    "check": "page"
   },
   {
@@ -6956,20 +6971,20 @@
   },
   {
    "path": "study.incentivized",
-   "quote": "To incentivize participants to create high-quality ads, we informed them that they were eligible for additional $100 prizes based on the quantity and quality of the ads they submitted",
+   "quote": "we informed them that they were eligible for additional $100 prizes based on the quantity and quality of the ads they submitted",
    "page": 16,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "The core contribution is the empirical analysis of how human-AI collaboration reshapes task-orientation, delegation, communication, and recognition, as well as output quality, performance, and productivity.",
-   "page": 6,
+   "quote": "Artificial intelligence (AI) tools have garnered attention for their potential to improve productivity and performance",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "AI collaboration thus supports individual productivity by enabling participants to generate more output per worker compared to those in human-human teams.",
-   "page": 22,
+   "quote": "focuses on the productivity effects of GPT chatbots on individual workers",
+   "page": 2,
    "check": "page"
   },
   {
@@ -6980,20 +6995,20 @@
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "Teams worked collaboratively to create marketing campaigns for a think tank’s year-end annual report",
+   "quote": "Teams worked collaboratively to create marketing campaigns for a think tank’s year-end annual report, including generating and selecting ad images and writing ad copy and calls to action.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "a task requiring creativity, iteration, and precision",
+   "quote": "advertising design and creation, a task requiring creativity, iteration, and precision.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "The edits were synchronized and messages were transmitted between the participants in real-time using websockets",
-   "page": 14,
+   "quote": "Pairit introduces several key innovations. It enables real-time collaboration between humans and AI agents",
+   "page": 3,
    "check": "page"
   },
   {
@@ -7010,9 +7025,9 @@
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "When participants submit an ad, the canvas clears and resets for the next submission.",
-   "page": 12,
-   "check": "page"
+   "quote": "The ad copy creation and editing panel includes a headline, primary text, and a description. All edits, including image selection, image generation, and ad copy changes, are synchronized in real-time",
+   "page": 11,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].resources_context",
@@ -7028,34 +7043,33 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific",
+   "quote": "participants, representative of the U.S. population, were recruited through Prolific",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific",
+   "quote": "participants, representative of the U.S. population, were recruited through Prolific",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "representative of the U.S. population",
+   "quote": "participants, representative of the U.S. population, were recruited through Prolific",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "representative of the U.S. population",
+   "quote": "participants, representative of the U.S. population, were recruited through Prolific",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "from Prolific (www.prolific.com) based in the US",
+   "quote": "recruited through Prolific based in the US",
    "page": 15,
-   "check": "snapped",
-   "model_quote": "recruited through Prolific (www.prolific.com) based in the US"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[0].n_arm",
@@ -7101,34 +7115,33 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific",
+   "quote": "participants, representative of the U.S. population, were recruited through Prolific",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific",
+   "quote": "participants, representative of the U.S. population, were recruited through Prolific",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "representative of the U.S. population",
+   "quote": "participants, representative of the U.S. population, were recruited through Prolific",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "representative of the U.S. population",
+   "quote": "participants, representative of the U.S. population, were recruited through Prolific",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "from Prolific (www.prolific.com) based in the US",
+   "quote": "recruited through Prolific based in the US",
    "page": 15,
-   "check": "snapped",
-   "model_quote": "recruited through Prolific (www.prolific.com) based in the US"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[1].n_arm",
@@ -7150,19 +7163,19 @@
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "agents in our setting have full observability of the shared workspace and can read, write, and edit artifacts just as a human teammate would",
-   "page": 7,
+   "quote": "In the human-AI condition, the participant chats with an AI agent with full context of the user interface",
+   "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "agents in our setting have full observability of the shared workspace and can read, write, and edit artifacts just as a human teammate would",
-   "page": 7,
+   "quote": "the AI agent can take the same actions a human participant except for submitting ads.",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "As soon as a participant was redirected to our platform from Prolific, they were randomized into either the human-human or the human-AI condition",
+   "quote": "randomized into either the human-human or the human-AI condition",
    "page": 14,
    "check": "page"
   },
@@ -8081,6 +8094,24 @@
  ],
  "issues": [
   {
+   "path": "tasks[0].interdependence",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 11): \"The ad copy creation and editing panel includes a headline, primary text, and a description. All edits, including image \""
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 15): \"recruited through Prolific based in the US\""
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 15): \"recruited through Prolific based in the US\""
+  },
+  {
    "path": "tasks[0].results[32].effect",
    "code": "quote_not_found",
    "severity": "fail",
@@ -8919,6 +8950,336 @@
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E26_1]",
+   "code": "source_cell_mismatch",
+   "message": "effect -0.011 is not printed in the cited cell “0.120∗∗∗” (Table H, row “Human-AI”, column “Image”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E27_1]",
+   "code": "source_cell_mismatch",
+   "message": "effect 0.071 is not printed in the cited cell “-0.011” (Table H, row “Human-AI”, column “Click”)"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table 2 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 3].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Image” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 3].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Text” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 3].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Click” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Human-AI” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Recognition” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Task-Oriented” of Table 6 Panel A: Communication carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Interpersonal” of Table 6 Panel A: Communication carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table B].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table B carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table B].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Individual” of Table B is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table C].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table C carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table C].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Copy Edits” of Table C is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table D carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table E].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table E carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table G].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table G carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table G].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# Submissions” of Table G carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table G].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# AI Images Generated” of Table G carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table G].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# Human Messages” of Table G carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table G].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# Human Copy Edits” of Table G carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table G].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# Human Copy Edits×(H-AI)” of Table G carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table G].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# Human Image Edits” of Table G carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table G].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# Human Image Edits×(H-AI)” of Table G carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table G].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Text” of Table G is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table G].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Image” of Table G is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table G].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Click” of Table G is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table G].panels[0].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “” of Table G is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table G].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “” of Table G is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table G].panels[0].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “” of Table G is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table H].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table H carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table H].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# Submissions” of Table H carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table H].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# AI Images Generated” of Table H carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table H].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# Human Messages” of Table H carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table H].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# Human Copy Edits” of Table H carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table H].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# Human Copy Edits×(H-AI)” of Table H carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table H].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# Human Image Edits” of Table H carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table H].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “# Human Image Edits×(H-AI)” of Table H carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table H].panels[0].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “” of Table H is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table H].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “” of Table H is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table H].panels[0].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “” of Table H is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table I].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table I carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table I].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Click” of Table I carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table I].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Image” of Table I carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table I].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Text” of Table I carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table I].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Spend” of Table I carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table I].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “VTR” of Table I is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table I].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “VTR” of Table I is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table I].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “VTD (log-sec)” of Table I is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table I].panels[0].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “VTD (log-sec)” of Table I is never cited although the panel is in use"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E26_1]",
+   "code": "se_differs_from_table",
+   "message": "se 0.015 but the table prints “(0.031)”"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E27_1]",
+   "code": "se_differs_from_table",
+   "message": "se 0.013 but the table prints “(0.015)”"
   }
  ]
 }

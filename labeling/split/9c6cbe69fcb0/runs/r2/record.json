@@ -6,55 +6,68 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-02 05:18",
+ "schema_hash": "6c52644521",
+ "extracted_at": "2026-11-04 01:09",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 3,
  "n_results": 39,
- "quotes_total": 121,
- "quotes_failed": 3,
- "issues_fail": 3,
- "issues_warn": 0,
+ "quotes_total": 122,
+ "quotes_failed": 1,
+ "issues_fail": 19,
+ "issues_warn": 23,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 5,
+  "referenced": 5,
+  "ratio": 1.0
+ },
  "usage": {
-  "input_tokens": 95352,
-  "output_tokens": 30659,
-  "thinking_tokens": 40590
+  "input_tokens": 36360,
+  "output_tokens": 3466,
+  "thinking_tokens": 2802
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+    "quote": "aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety.",
     "page": 2,
     "_check": "page"
    },
    "research_design": {
     "value": "field_rct",
-    "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+    "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups... or to a contemporaneous control group",
+    "page": 2,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group",
     "page": 2,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+    "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups... or to a contemporaneous control group",
     "page": 2,
-    "_check": "page"
+    "_check": "fragments"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "On a provider level, this metric represents the total number of minutes a physician spends writing notes in a week, divided by the total number of notes.",
-    "page": 3,
+    "quote": "Enrolled physicians (N=238) were randomly assigned",
+    "page": 2,
     "proposed": null,
     "_check": "page"
    },
    "data_source": {
     "value": [
+     "experimental_data",
      "private_admin_data",
-     "experimental_data"
+     "worker_household_survey"
     ],
-    "quote": "The prespecified primary outcome was documentation time, specifically the amount of time spent writing each note, routinely measured by an Epic Signal EHR utilization metric (time-in-note).",
+    "quote": "routinely measured by an Epic Signal EHR utilization metric (time-in-note).",
     "page": 3,
     "proposed": null,
     "_check": "page"
@@ -75,20 +88,20 @@
    "period_end_month": 1,
    "sample_size": {
     "value": 238,
-    "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+    "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1",
     "page": 2,
     "_check": "page"
    },
    "preregistered": {
     "value": "yes",
-    "quote": "The study protocol was developed in accordance with Standard Protocol Items: Recommendations for Interventional Trials–Artificial Intelligence (SPIRIT-AI) and registered on ClinicalTrials.gov ( NCT06792890 ).",
+    "quote": "registered on ClinicalTrials.gov (NCT06792890).",
     "page": 2,
     "_check": "page"
    },
    "incentivized": {
     "value": "not_stated",
-    "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
-    "page": 2,
+    "quote": "Participants received 1 hour of virtual training from physician informaticists and vendor representatives",
+    "page": 3,
     "_check": "page"
    },
    "focus_topic": {
@@ -96,7 +109,7 @@
      "productivity",
      "other"
     ],
-    "quote": "This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety.",
+    "quote": "investigate their effects on documentation time and physician psychometrics",
     "page": 2,
     "proposed": "burnout and well-being",
     "_check": "page"
@@ -105,81 +118,80 @@
     "value": [
      "supply"
     ],
-    "quote": "This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety.",
+    "quote": "investigate their effects on documentation time and physician psychometrics",
     "page": 2,
     "_check": "page"
    },
-   "study_notes": null,
+   "study_notes": "The trial collected data during November 2024 - January 2025 while baseline data was from the 6 months prior.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "The study design is clearly stated as a randomized trial involving 238 physicians assigned to DAX, Nabla, or a control group."
+     "notes": "Clear description of randomized trial of AI tools."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "writing each note",
+    "task_name": "Clinical documentation in EHR",
     "task_label": {
-     "value": "summarizing_synthesis",
-     "quote": "Digital scribes, which incorporate artificial intelligence (AI) to generate drafts that still require human editing, have shown variable impact, with little to no efficiency gain or burnout improvement",
-     "page": 2,
+     "value": "writing",
+     "quote": "amount of time spent writing each note",
+     "page": 3,
      "proposed": null,
      "_check": "page"
     },
     "soc_major_group": {
      "value": "29",
-     "quote": "In total, 238 physicians representing 14 specialties were enrolled ( Table 1 ). Females were overrepresented (60.5%), and nearly half of the providers (46.6%) reported being 35–44 years old.",
-     "page": 5,
+     "quote": "Physicians were recruited via department-wide emails",
+     "page": 2,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "The prespecified primary outcome was documentation time, specifically the amount of time spent writing each note, routinely measured by an Epic Signal EHR utilization metric (time-in-note).",
-     "page": 3,
+     "quote": "generate drafts that still require human editing",
+     "page": 2,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "co_present",
-     "quote": "3 required to hold at least one half-day of clinic per week, and those in intervention groups who used human scribes were obligated to forego this assistance during the study",
+     "quote": "all physicians were instructed to obtain verbal consent from all relevant parties",
      "page": 3,
-     "model_quote": "Physicians were required to hold at least one half-day of clinic per week, and those in intervention groups who used human scribes were obligated to forego this assistance during the study.",
-     "_check": "snapped"
-    },
-    "knowledge_education": {
-     "value": "The task required enrolled physicians representing 14 specialties to complete clinical documentation for patient encounters, demanding advanced medical knowledge and training.",
-     "quote": "In total, 238 physicians representing 14 specialties were enrolled ( Table 1 ). Females were overrepresented (60.5%), and nearly half of the providers (46.6%) reported being 35–44 years old.",
-     "page": 5,
      "_check": "page"
     },
+    "knowledge_education": {
+     "value": "Requires formal medical school and residency training, plus specialty knowledge to appropriately document clinical encounters.",
+     "quote": "Physicians were recruited via department-wide emails and nominations from department leaders. Physicians were required to hold at least one half-day of clinic per week",
+     "page": 2,
+     "_check": "not_found"
+    },
     "goal_path_specification": {
-     "value": "The objective was to write clinical notes summarizing patient visits; the path involves synthesizing clinical interactions into standard medical documentation formats, which is a routine but nuanced process.",
-     "quote": "The prespecified primary outcome was documentation time, specifically the amount of time spent writing each note, routinely measured by an Epic Signal EHR utilization metric (time-in-note).",
+     "value": "The goal is clear, creating a clinical note summarizing the patient encounter, but the exact format and path depend on individual workflow.",
+     "quote": "amount of time spent writing each note",
      "page": 3,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Notes are written independently per encounter; the metric assessed is the average time spent across these discrete tasks.",
-     "quote": "Per intention-to-treat, time-in-note for each provider reflects the average of all notes written per month, regardless of scribe use.",
-     "page": 6,
-     "_check": "page"
-    },
-    "resources_context": {
-     "value": "Physicians used an electronic health record (Epic) and integrated tools to populate and edit their clinical notes based on patient visits.",
-     "quote": "Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used. Both products were integrated into the EHR, allowing AI scribe–produced text to populate Epic’s native notes.",
+     "value": "Individual patient notes are written largely independently of one another.",
+     "quote": "total number of minutes a physician spends writing notes in a week, divided by the total number of notes.",
      "page": 3,
      "_check": "page"
     },
-    "task_notes": null,
+    "resources_context": {
+     "value": "Requires EHR access, Epic systems, and context of the patient visit.",
+     "quote": "integrated into the EHR, allowing AI scribe–produced text to populate Epic’s native notes.",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_notes": "Writing clinical documentation during or after patient visits.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "The primary clinical documentation task is clearly described."
+      "notes": "Task accurately identified as writing notes."
      },
      "complexity": {
       "level": "high",
-      "notes": "Physicians producing clinical notes presents unambiguous task requirements and workflows."
+      "notes": "Complexity stems from specific domain knowledge (physician)."
      }
     },
     "outcomes": [
@@ -330,34 +342,34 @@
       },
       "sample_population": {
        "value": "Enrolled physicians",
-       "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+       "quote": "Enrolled physicians (N=238) were randomly assigned",
        "page": 2,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+       "quote": "Enrolled physicians",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "In total, 238 physicians representing 14 specialties were enrolled ( Table 1 ). Females were overrepresented (60.5%), and nearly half of the providers (46.6%) reported being 35–44 years old.",
-       "page": 5,
+       "quote": "Enrolled physicians (N=238) were randomly assigned",
+       "page": 2,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "Physicians were recruited via department-wide emails and nominations from department leaders. Physicians were required to hold at least one half-day of clinic per week",
+       "quote": "Enrolled physicians (N=238) were randomly assigned",
        "page": 2,
-       "_check": "not_found"
+       "_check": "page"
       },
       "countries": {
        "value": [
-        "United States"
+        "USA"
        ],
-       "quote": "The University of California, Los Angeles (UCLA) Institutional Review Board (IRB-24-5425) determined that the study did not constitute human subjects research.",
+       "quote": "University of California, Los Angeles (UCLA)",
        "page": 2,
        "_check": "page"
       },
@@ -376,33 +388,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+       "quote": "contemporaneous control group",
        "page": 2,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+       "quote": "contemporaneous control group",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+       "quote": "contemporaneous control group",
        "page": 2,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+       "quote": "contemporaneous control group",
        "page": 2,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly described as a concurrent control group of physicians without AI access."
+        "notes": "Control arm explicitly defined in RCT."
        }
       }
      },
@@ -419,34 +431,34 @@
       },
       "sample_population": {
        "value": "Enrolled physicians",
-       "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+       "quote": "Enrolled physicians (N=238) were randomly assigned",
        "page": 2,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+       "quote": "Enrolled physicians",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "In total, 238 physicians representing 14 specialties were enrolled ( Table 1 ). Females were overrepresented (60.5%), and nearly half of the providers (46.6%) reported being 35–44 years old.",
-       "page": 5,
+       "quote": "Enrolled physicians (N=238) were randomly assigned",
+       "page": 2,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "Physicians were recruited via department-wide emails and nominations from department leaders. Physicians were required to hold at least one half-day of clinic per week",
+       "quote": "Enrolled physicians (N=238) were randomly assigned",
        "page": 2,
-       "_check": "not_found"
+       "_check": "page"
       },
       "countries": {
        "value": [
-        "United States"
+        "USA"
        ],
-       "quote": "The University of California, Los Angeles (UCLA) Institutional Review Board (IRB-24-5425) determined that the study did not constitute human subjects research.",
+       "quote": "University of California, Los Angeles (UCLA)",
        "page": 2,
        "_check": "page"
       },
@@ -465,33 +477,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": "Microsoft DAX Copilot version 2.0",
-       "quote": "Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used. Both products were integrated into the EHR, allowing AI scribe–produced text to populate Epic’s native notes.",
+       "quote": "Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used.",
        "page": 3,
        "_check": "page"
       },
       "ai_role": {
        "value": "human_review",
-       "quote": "Digital scribes, which incorporate artificial intelligence (AI) to generate drafts that still require human editing, have shown variable impact, with little to no efficiency gain or burnout improvement",
+       "quote": "generate drafts that still require human editing",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "Digital scribes, which incorporate artificial intelligence (AI) to generate drafts that still require human editing, have shown variable impact, with little to no efficiency gain or burnout improvement",
+       "quote": "generate drafts that still require human editing",
        "page": 2,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+       "quote": "provisioned with Microsoft DAX Copilot",
        "page": 2,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Intervention details for the DAX group are clearly stated."
+        "notes": "Well-described intervention arm."
        }
       }
      },
@@ -508,34 +520,34 @@
       },
       "sample_population": {
        "value": "Enrolled physicians",
-       "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+       "quote": "Enrolled physicians (N=238) were randomly assigned",
        "page": 2,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+       "quote": "Enrolled physicians",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "In total, 238 physicians representing 14 specialties were enrolled ( Table 1 ). Females were overrepresented (60.5%), and nearly half of the providers (46.6%) reported being 35–44 years old.",
-       "page": 5,
+       "quote": "Enrolled physicians (N=238) were randomly assigned",
+       "page": 2,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "Physicians were recruited via department-wide emails and nominations from department leaders. Physicians were required to hold at least one half-day of clinic per week",
+       "quote": "Enrolled physicians (N=238) were randomly assigned",
        "page": 2,
-       "_check": "not_found"
+       "_check": "page"
       },
       "countries": {
        "value": [
-        "United States"
+        "USA"
        ],
-       "quote": "The University of California, Los Angeles (UCLA) Institutional Review Board (IRB-24-5425) determined that the study did not constitute human subjects research.",
+       "quote": "University of California, Los Angeles (UCLA)",
        "page": 2,
        "_check": "page"
       },
@@ -554,33 +566,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": "Nabla version 1.5",
-       "quote": "Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used. Both products were integrated into the EHR, allowing AI scribe–produced text to populate Epic’s native notes.",
+       "quote": "Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used.",
        "page": 3,
        "_check": "page"
       },
       "ai_role": {
        "value": "human_review",
-       "quote": "Digital scribes, which incorporate artificial intelligence (AI) to generate drafts that still require human editing, have shown variable impact, with little to no efficiency gain or burnout improvement",
+       "quote": "generate drafts that still require human editing",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "Digital scribes, which incorporate artificial intelligence (AI) to generate drafts that still require human editing, have shown variable impact, with little to no efficiency gain or burnout improvement",
+       "quote": "generate drafts that still require human editing",
        "page": 2,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+       "quote": "provisioned with Nabla",
        "page": 2,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Intervention details for the Nabla group are clearly stated."
+        "notes": "Well-described intervention arm."
        }
       }
      }
@@ -3149,31 +3161,37 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups... or to a contemporaneous control group",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group",
    "page": 2,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups... or to a contemporaneous control group",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "Enrolled physicians (N=238) were randomly assigned",
    "page": 2,
    "check": "page"
   },
   {
-   "path": "study.unit_of_analysis",
-   "quote": "On a provider level, this metric represents the total number of minutes a physician spends writing notes in a week, divided by the total number of notes.",
-   "page": 3,
-   "check": "page"
-  },
-  {
    "path": "study.data_source",
-   "quote": "The prespecified primary outcome was documentation time, specifically the amount of time spent writing each note, routinely measured by an Epic Signal EHR utilization metric (time-in-note).",
+   "quote": "routinely measured by an Epic Signal EHR utilization metric (time-in-note).",
    "page": 3,
    "check": "page"
   },
@@ -3191,80 +3209,79 @@
   },
   {
    "path": "study.sample_size",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1",
    "page": 2,
    "check": "page"
   },
   {
    "path": "study.preregistered",
-   "quote": "The study protocol was developed in accordance with Standard Protocol Items: Recommendations for Interventional Trials–Artificial Intelligence (SPIRIT-AI) and registered on ClinicalTrials.gov ( NCT06792890 ).",
+   "quote": "registered on ClinicalTrials.gov (NCT06792890).",
    "page": 2,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
-   "page": 2,
+   "quote": "Participants received 1 hour of virtual training from physician informaticists and vendor representatives",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety.",
+   "quote": "investigate their effects on documentation time and physician psychometrics",
    "page": 2,
    "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety.",
+   "quote": "investigate their effects on documentation time and physician psychometrics",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "Digital scribes, which incorporate artificial intelligence (AI) to generate drafts that still require human editing, have shown variable impact, with little to no efficiency gain or burnout improvement",
-   "page": 2,
+   "quote": "amount of time spent writing each note",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "In total, 238 physicians representing 14 specialties were enrolled ( Table 1 ). Females were overrepresented (60.5%), and nearly half of the providers (46.6%) reported being 35–44 years old.",
-   "page": 5,
+   "quote": "Physicians were recruited via department-wide emails",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "The prespecified primary outcome was documentation time, specifically the amount of time spent writing each note, routinely measured by an Epic Signal EHR utilization metric (time-in-note).",
-   "page": 3,
+   "quote": "generate drafts that still require human editing",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "3 required to hold at least one half-day of clinic per week, and those in intervention groups who used human scribes were obligated to forego this assistance during the study",
+   "quote": "all physicians were instructed to obtain verbal consent from all relevant parties",
    "page": 3,
-   "check": "snapped",
-   "model_quote": "Physicians were required to hold at least one half-day of clinic per week, and those in intervention groups who used human scribes were obligated to forego this assistance during the study."
-  },
-  {
-   "path": "tasks[0].knowledge_education",
-   "quote": "In total, 238 physicians representing 14 specialties were enrolled ( Table 1 ). Females were overrepresented (60.5%), and nearly half of the providers (46.6%) reported being 35–44 years old.",
-   "page": 5,
    "check": "page"
   },
   {
+   "path": "tasks[0].knowledge_education",
+   "quote": "Physicians were recruited via department-wide emails and nominations from department leaders. Physicians were required to hold at least one half-day of clinic per week",
+   "page": 2,
+   "check": "not_found"
+  },
+  {
    "path": "tasks[0].goal_path_specification",
-   "quote": "The prespecified primary outcome was documentation time, specifically the amount of time spent writing each note, routinely measured by an Epic Signal EHR utilization metric (time-in-note).",
+   "quote": "amount of time spent writing each note",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "Per intention-to-treat, time-in-note for each provider reflects the average of all notes written per month, regardless of scribe use.",
-   "page": 6,
+   "quote": "total number of minutes a physician spends writing notes in a week, divided by the total number of notes.",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used. Both products were integrated into the EHR, allowing AI scribe–produced text to populate Epic’s native notes.",
+   "quote": "integrated into the EHR, allowing AI scribe–produced text to populate Epic’s native notes.",
    "page": 3,
    "check": "page"
   },
@@ -3276,31 +3293,31 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "Enrolled physicians (N=238) were randomly assigned",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "Enrolled physicians",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "In total, 238 physicians representing 14 specialties were enrolled ( Table 1 ). Females were overrepresented (60.5%), and nearly half of the providers (46.6%) reported being 35–44 years old.",
-   "page": 5,
+   "quote": "Enrolled physicians (N=238) were randomly assigned",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "Physicians were recruited via department-wide emails and nominations from department leaders. Physicians were required to hold at least one half-day of clinic per week",
+   "quote": "Enrolled physicians (N=238) were randomly assigned",
    "page": 2,
-   "check": "not_found"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "The University of California, Los Angeles (UCLA) Institutional Review Board (IRB-24-5425) determined that the study did not constitute human subjects research.",
+   "quote": "University of California, Los Angeles (UCLA)",
    "page": 2,
    "check": "page"
   },
@@ -3318,25 +3335,25 @@
   },
   {
    "path": "tasks[0].arms[0].ai_model",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "contemporaneous control group",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "contemporaneous control group",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "contemporaneous control group",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "contemporaneous control group",
    "page": 2,
    "check": "page"
   },
@@ -3348,31 +3365,31 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "Enrolled physicians (N=238) were randomly assigned",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "Enrolled physicians",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "In total, 238 physicians representing 14 specialties were enrolled ( Table 1 ). Females were overrepresented (60.5%), and nearly half of the providers (46.6%) reported being 35–44 years old.",
-   "page": 5,
+   "quote": "Enrolled physicians (N=238) were randomly assigned",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "Physicians were recruited via department-wide emails and nominations from department leaders. Physicians were required to hold at least one half-day of clinic per week",
+   "quote": "Enrolled physicians (N=238) were randomly assigned",
    "page": 2,
-   "check": "not_found"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "The University of California, Los Angeles (UCLA) Institutional Review Board (IRB-24-5425) determined that the study did not constitute human subjects research.",
+   "quote": "University of California, Los Angeles (UCLA)",
    "page": 2,
    "check": "page"
   },
@@ -3390,25 +3407,25 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used. Both products were integrated into the EHR, allowing AI scribe–produced text to populate Epic’s native notes.",
+   "quote": "Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used.",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "Digital scribes, which incorporate artificial intelligence (AI) to generate drafts that still require human editing, have shown variable impact, with little to no efficiency gain or burnout improvement",
+   "quote": "generate drafts that still require human editing",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "Digital scribes, which incorporate artificial intelligence (AI) to generate drafts that still require human editing, have shown variable impact, with little to no efficiency gain or burnout improvement",
+   "quote": "generate drafts that still require human editing",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "provisioned with Microsoft DAX Copilot",
    "page": 2,
    "check": "page"
   },
@@ -3420,31 +3437,31 @@
   },
   {
    "path": "tasks[0].arms[2].sample_population",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "Enrolled physicians (N=238) were randomly assigned",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "Enrolled physicians",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_expertise",
-   "quote": "In total, 238 physicians representing 14 specialties were enrolled ( Table 1 ). Females were overrepresented (60.5%), and nearly half of the providers (46.6%) reported being 35–44 years old.",
-   "page": 5,
+   "quote": "Enrolled physicians (N=238) were randomly assigned",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_representativeness",
-   "quote": "Physicians were recruited via department-wide emails and nominations from department leaders. Physicians were required to hold at least one half-day of clinic per week",
+   "quote": "Enrolled physicians (N=238) were randomly assigned",
    "page": 2,
-   "check": "not_found"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[2].countries",
-   "quote": "The University of California, Los Angeles (UCLA) Institutional Review Board (IRB-24-5425) determined that the study did not constitute human subjects research.",
+   "quote": "University of California, Los Angeles (UCLA)",
    "page": 2,
    "check": "page"
   },
@@ -3462,25 +3479,25 @@
   },
   {
    "path": "tasks[0].arms[2].ai_model",
-   "quote": "Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used. Both products were integrated into the EHR, allowing AI scribe–produced text to populate Epic’s native notes.",
+   "quote": "Microsoft DAX Copilot version 2.0 and Nabla version 1.5 were used.",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].ai_role",
-   "quote": "Digital scribes, which incorporate artificial intelligence (AI) to generate drafts that still require human editing, have shown variable impact, with little to no efficiency gain or burnout improvement",
+   "quote": "generate drafts that still require human editing",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].is_agentic",
-   "quote": "Digital scribes, which incorporate artificial intelligence (AI) to generate drafts that still require human editing, have shown variable impact, with little to no efficiency gain or burnout improvement",
+   "quote": "generate drafts that still require human editing",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].ai_measure",
-   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups, one provisioned with Microsoft DAX Copilot (N=79) and one provisioned with Nabla (N=79), or to a contemporaneous control group (N=80).",
+   "quote": "provisioned with Nabla",
    "page": 2,
    "check": "page"
   },
@@ -3877,22 +3894,256 @@
  ],
  "issues": [
   {
-   "path": "tasks[0].arms[0].sample_representativeness",
+   "path": "tasks[0].knowledge_education",
    "code": "quote_not_found",
    "severity": "fail",
    "message": "quote not found in the PDF text (p. 2): \"Physicians were recruited via department-wide emails and nominations from department leaders. Physicians were required t\""
   },
   {
-   "path": "tasks[0].arms[1].sample_representativeness",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 2): \"Physicians were recruited via department-wide emails and nominations from department leaders. Physicians were required t\""
+   "severity": "warn",
+   "path": "estimates[est_dax_time_in_note_main]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.66 is not in the cited row “Time in notes per note†” nor its SE row"
   },
   {
-   "path": "tasks[0].arms[2].sample_representativeness",
-   "code": "quote_not_found",
    "severity": "fail",
-   "message": "quote not found in the PDF text (p. 2): \"Physicians were recruited via department-wide emails and nominations from department leaders. Physicians were required t\""
+   "path": "estimates[est_nabla_time_in_note_main]",
+   "code": "source_cell_mismatch",
+   "message": "effect -0.1 is not printed in the cited cell “−0.02” (Table 2, row “Time in notes per note†”, column “Difference”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_nabla_time_unscheduled_main]",
+   "code": "source_cell_mismatch",
+   "message": "effect 0.06 is not printed in the cited cell “0.14” (Table 2, row “Time on unscheduled days”, column “Difference”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_nabla_time_outside_main]",
+   "code": "source_cell_mismatch",
+   "message": "effect 0.08 is not printed in the cited cell “0.09” (Table 2, row “Time outside scheduled hours”, column “Difference”)"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_dax_miniz_supportive_main]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': 'Mini-Z 2.0', 'column': 'Difference', 'row': 'Supportive work environment', 'page': 6}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_dax_miniz_supportive_main]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = 0.55 is not in the cited row “Supportive work environment” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_dax_miniz_supportive_main]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = 2.47 is not in the cited row “Supportive work environment” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_nabla_miniz_supportive_main]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': 'Mini-Z 2.0', 'column': 'Difference', 'row': 'Supportive work environment', 'page': 6}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_nabla_miniz_supportive_main]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = 0.59 is not in the cited row “Supportive work environment” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_nabla_miniz_supportive_main]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = 2.51 is not in the cited row “Supportive work environment” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_dax_miniz_work_pace_main]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': 'Mini-Z 2.0', 'column': 'Difference', 'row': 'Work pace and EMR stress', 'page': 6}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_dax_miniz_work_pace_main]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = 0.38 is not in the cited row “Work pace and EMR stress” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_dax_miniz_work_pace_main]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = 2.43 is not in the cited row “Work pace and EMR stress” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_nabla_miniz_work_pace_main]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': 'Mini-Z 2.0', 'column': 'Difference', 'row': 'Work pace and EMR stress', 'page': 6}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_nabla_miniz_work_pace_main]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = 0.18 is not in the cited row “Work pace and EMR stress” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_nabla_miniz_work_pace_main]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = 2.23 is not in the cited row “Work pace and EMR stress” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_dax_miniz_composite_main]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': 'Mini-Z 2.0', 'column': 'Difference', 'row': 'Composite', 'page': 6}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_dax_miniz_composite_main]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = 1.28 is not in the cited row “Composite — joyful Workplace” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_dax_miniz_composite_main]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = 4.37 is not in the cited row “Composite — joyful Workplace” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_nabla_miniz_composite_main]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': 'Mini-Z 2.0', 'column': 'Difference', 'row': 'Composite', 'page': 6}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_nabla_miniz_composite_main]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = 1.14 is not in the cited row “Composite — joyful Workplace” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_nabla_miniz_composite_main]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = 4.23 is not in the cited row “Composite — joyful Workplace” nor its SE row"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_nabla_pfi_we_main]",
+   "code": "source_cell_mismatch",
+   "message": "effect -0.23 is not printed in the cited cell “−0.32” (Table 2, row “PFI-WE”, column “Difference”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_nabla_ptl_main]",
+   "code": "source_cell_mismatch",
+   "message": "effect -31.69 is not printed in the cited cell “−39.89” (Table 2, row “PTL”, column “Difference”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_nabla_miniz_burnout_bin_main]",
+   "code": "source_cell_mismatch",
+   "message": "effect 0.67 is not printed in the cited cell “0.78” (Table 2, row “Single-item burnout”, column “Odds Ratio”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_nabla_miniz_supportive_bin_main]",
+   "code": "source_cell_mismatch",
+   "message": "effect 1.84 is not printed in the cited cell “1.87” (Table 2, row “Supportive work environment”, column “Odds Ratio”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_nabla_miniz_work_pace_bin_main]",
+   "code": "source_cell_mismatch",
+   "message": "effect 1.87 is not printed in the cited cell “1.90” (Table 2, row “Work pace and EMR stress”, column “Odds Ratio”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_nabla_miniz_composite_bin_main]",
+   "code": "source_cell_mismatch",
+   "message": "effect 1.5 is not printed in the cited cell “1.64” (Table 2, row “Composite — joyful Workplace”, column “Odds Ratio”)"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Difference” of Table 2 Efficiency Metrics (%) is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[1].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “” of Table 2 Binary Mini-Z 2.0 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[1].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Odds Ratio” of Table 2 Binary Mini-Z 2.0 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[1].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “” of Table 2 Binary Mini-Z 2.0 is never cited although the panel is in use"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_dax_time_in_note_main]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 0, column 1): est_dax_time_in_note_main, est_nabla_time_in_note_main"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_dax_time_unscheduled_main]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 1, column 1): est_dax_time_unscheduled_main, est_nabla_time_unscheduled_main"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_dax_time_outside_main]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 2, column 1): est_dax_time_outside_main, est_nabla_time_outside_main"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_dax_pfi_we_main]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 7, column 1): est_dax_pfi_we_main, est_nabla_pfi_we_main"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_dax_ptl_main]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 8, column 1): est_dax_ptl_main, est_nabla_ptl_main"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_dax_miniz_burnout_bin_main]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 0, column 1): est_dax_miniz_burnout_bin_main, est_nabla_miniz_burnout_bin_main"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_dax_miniz_supportive_bin_main]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 1, column 1): est_dax_miniz_supportive_bin_main, est_nabla_miniz_supportive_bin_main"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_dax_miniz_work_pace_bin_main]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 2, column 1): est_dax_miniz_work_pace_bin_main, est_nabla_miniz_work_pace_bin_main"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_dax_miniz_composite_bin_main]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 3, column 1): est_dax_miniz_composite_bin_main, est_nabla_miniz_composite_bin_main"
   }
  ]
 }

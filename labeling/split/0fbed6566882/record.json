@@ -6,32 +6,32 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-02 06:58",
+ "schema_hash": "6c52644521",
+ "extracted_at": "2026-11-04 00:49",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 3,
  "n_results": 29,
- "quotes_total": 101,
- "quotes_failed": 0,
- "issues_fail": 1,
- "issues_warn": 74,
+ "quotes_total": 102,
+ "quotes_failed": 1,
+ "issues_fail": 2,
+ "issues_warn": 76,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 32,
   "referenced": 4,
   "ratio": 0.125
  },
  "usage": {
-  "input_tokens": 146145,
-  "output_tokens": 28312,
-  "thinking_tokens": 41526
+  "input_tokens": 147215,
+  "output_tokens": 28037,
+  "thinking_tokens": 41325
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
-    "page": 14,
+    "quote": "considering individual users as the unit of analysis and days as the time unit.",
+    "page": 16,
     "_check": "page"
    },
    "research_design": {
@@ -41,9 +41,16 @@
     "proposed": null,
     "_check": "page"
    },
+   "identification_strategy": {
+    "value": "difference_in_differences",
+    "quote": "To achieve this, we employ a difference-in-differences (DID) estimation strategy",
+    "page": 16,
+    "proposed": null,
+    "_check": "page"
+   },
    "experimental_design": {
     "value": "within_person",
-    "quote": "Given that the usage of generative AI can occur at various times, our DID analysis is a special case that accommodates the switching of treatment for individual users",
+    "quote": "our DID analysis is a special case that accommodates the switching of treatment for individual users",
     "page": 16,
     "_check": "page"
    },
@@ -79,28 +86,28 @@
    "period_end_month": 12,
    "sample_size": {
     "value": 223696,
-    "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+    "quote": "contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
     "page": 14,
     "_check": "page"
    },
    "preregistered": {
     "value": "not_stated",
-    "quote": "To investigate our research questions, we collected data from Stack Overflow",
-    "page": 14,
+    "quote": "Examining the Impact of Generative AI on Users' Voluntary Knowledge Contribution",
+    "page": 1,
     "_check": "page"
    },
    "incentivized": {
-    "value": "no",
-    "quote": "The practice of voluntary knowledge contribution is of key importance for both users and firms",
-    "page": 5,
+    "value": "not_stated",
+    "quote": "Examining the Impact of Generative AI on Users' Voluntary Knowledge Contribution",
+    "page": 1,
     "_check": "page"
    },
    "focus_topic": {
     "value": [
      "productivity"
     ],
-    "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers, answer length, and readability on Q&A platforms?",
-    "page": 3,
+    "quote": "using generative AI tools correlates with users' generation of 16.77% (=exp(0.155)-1) more answers every day",
+    "page": 18,
     "proposed": null,
     "_check": "page"
    },
@@ -108,25 +115,25 @@
     "value": [
      "supply"
     ],
-    "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers, answer length, and readability on Q&A platforms?",
+    "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers",
     "page": 3,
     "_check": "page"
    },
-   "study_notes": "The paper uses observational platform data from Stack Overflow, employing a difference-in-differences estimator to evaluate the impact of ChatGPT usage on answer provision.",
+   "study_notes": null,
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear descriptions of data source, setting, and modeling."
+     "notes": "Clear descriptions of data source, DID modeling, and natural experiment setting."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Knowledge contribution on Stack Overflow",
+    "task_name": "Generating answers to questions posted on the Stack Overflow platform",
     "task_label": {
      "value": "programming",
-     "quote": "coding-related questions on platforms like Stack Overflow, where precision, clarity, and conciseness are paramount.",
+     "quote": "context of coding-related questions on platforms like Stack Overflow",
      "page": 10,
      "proposed": null,
      "_check": "page"
@@ -139,8 +146,8 @@
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "users are often tasked with providing solutions that must be both technically accurate and easy to understand.",
-     "page": 10,
+     "quote": "measure the quality of contribution, we use answer length and readability",
+     "page": 14,
      "_check": "page"
     },
     "task_embodiment": {
@@ -150,39 +157,38 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Users had to understand coding and technical concepts to provide direct, efficient answers to specific programming issues.",
-     "quote": "users are often tasked with providing solutions that must be both technically accurate and easy to understand.",
-     "page": 10,
+     "value": "Programming and software development knowledge required to answer developer questions on Stack Overflow.",
+     "quote": "Stack Overflow is a well-established Q&A platform for developers",
+     "page": 12,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "The objective is to answer questions on the platform accurately and concisely.",
-     "quote": "providing solutions that must be both technically accurate and easy to understand.",
+     "value": "Users read a question posted on the platform and decide on the best way to write code snippets and explanations to solve the issue.",
+     "quote": "coding-related questions on platforms like Stack Overflow, where precision, clarity, and conciseness are paramount.",
      "page": 10,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Each answer is an independent contribution, though users may learn over time.",
-     "quote": "users generate more answers on a Q&A knowledge platform after using generative AI.",
-     "page": 9,
-     "_check": "page"
+     "value": "Users answer distinct questions independently without direct interdependence on a single task.",
+     "quote": "generating answers to questions posted on the Stack Overflow platform",
+     "page": 1,
+     "_check": "not_found"
     },
     "resources_context": {
-     "value": "Users need domain knowledge and context from the specific questions asked on the platform.",
-     "quote": "learn how to struct ure their responses and expand their domain knowledge",
-     "page": 9,
-     "model_quote": "users learn how to structure their responses and expand their domain knowledge",
-     "_check": "snapped"
+     "value": "Access to the Stack Overflow platform, programming documentation, and optionally ChatGPT.",
+     "quote": "users' answering behavior on Q&A platforms",
+     "page": 3,
+     "_check": "page"
     },
-    "task_notes": "Participants answered coding and software development questions on the Stack Overflow platform.",
+    "task_notes": null,
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task accurately identified as writing and solving programming queries."
+      "notes": "Clear Q&A platform context"
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Complexity mapped appropriately to the open-ended coding nature of the queries."
+      "level": "high",
+      "notes": "Task dimensions are standard for programming answers."
      }
     },
     "outcomes": [
@@ -351,20 +357,20 @@
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "The developer community, including individuals like Andrew Shearer, has shared their experiences utilizing ChatGPT",
+       "quote": "Stack Overflow is a well-established Q&A platform for developers",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
+       "value": "expert",
        "quote": "Stack Overflow is a well-established Q&A platform for developers",
        "page": 12,
        "_check": "page"
       },
       "sample_representativeness": {
-       "value": "non_representative_sample",
-       "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+       "value": "population_wide",
+       "quote": "Our data were drawn directly from the Stack Overflow platform",
        "page": 14,
        "_check": "page"
       },
@@ -372,7 +378,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "Stack Overflow is a well-established Q&A platform for developers",
+       "quote": "Stack Overflow is a well-established Q&A platform",
        "page": 12,
        "_check": "page"
       },
@@ -388,7 +394,7 @@
        "page": 13,
        "_check": "page"
       },
-      "arm_notes": "Sample sizes for the specific control and treated arms are not distinctly broken down for users in the text.",
+      "arm_notes": null,
       "ai_model": {
        "value": null,
        "quote": "who did not employ ChatGPT served as control users",
@@ -421,16 +427,22 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm fully described based on non-adoption."
+        "notes": "Clear descriptions for the concurrent control arm."
        }
       },
       "_runs": {
        "found": 2,
        "of": 2,
        "alt": {
+        "sample_expertise": [
+         [
+          "mixed",
+          1
+         ]
+        ],
         "sample_representativeness": [
          [
-          "population_wide",
+          "non_representative_sample",
           1
          ]
         ]
@@ -450,26 +462,26 @@
       },
       "sample_population": {
        "value": "users before the launch of ChatGPT",
-       "quote": "three months prior to the launch of ChatGPT on November 30, 2022",
+       "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
        "page": 14,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "The developer community, including individuals like Andrew Shearer, has shared their experiences utilizing ChatGPT",
+       "quote": "Stack Overflow is a well-established Q&A platform for developers",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
+       "value": "expert",
        "quote": "Stack Overflow is a well-established Q&A platform for developers",
        "page": 12,
        "_check": "page"
       },
       "sample_representativeness": {
-       "value": "non_representative_sample",
-       "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+       "value": "population_wide",
+       "quote": "Our data were drawn directly from the Stack Overflow platform",
        "page": 14,
        "_check": "page"
       },
@@ -477,7 +489,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "Stack Overflow is a well-established Q&A platform for developers",
+       "quote": "Stack Overflow is a well-established Q&A platform",
        "page": 12,
        "_check": "page"
       },
@@ -496,33 +508,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "three months prior to the launch of ChatGPT on November 30, 2022",
+       "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
        "page": 14,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "three months prior to the launch of ChatGPT on November 30, 2022",
+       "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
        "page": 14,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "three months prior to the launch of ChatGPT on November 30, 2022",
+       "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
        "page": 14,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "three months prior to the launch of ChatGPT on November 30, 2022",
+       "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
        "page": 14,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm fully described as a pre-period."
+        "notes": "Clear descriptions for the pre-ChatGPT prior control group."
        }
       },
       "_runs": {
@@ -550,20 +562,20 @@
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "The developer community, including individuals like Andrew Shearer, has shared their experiences utilizing ChatGPT",
+       "quote": "Stack Overflow is a well-established Q&A platform for developers",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
+       "value": "expert",
        "quote": "Stack Overflow is a well-established Q&A platform for developers",
        "page": 12,
        "_check": "page"
       },
       "sample_representativeness": {
-       "value": "non_representative_sample",
-       "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+       "value": "population_wide",
+       "quote": "Our data were drawn directly from the Stack Overflow platform",
        "page": 14,
        "_check": "page"
       },
@@ -571,7 +583,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "Stack Overflow is a well-established Q&A platform for developers",
+       "quote": "Stack Overflow is a well-established Q&A platform",
        "page": 12,
        "_check": "page"
       },
@@ -590,21 +602,21 @@
       "arm_notes": null,
       "ai_model": {
        "value": "ChatGPT",
-       "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
+       "quote": "OpenAI's ChatGPT",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "employ generative AI tools to respond to questions on voluntary knowledge platforms",
-       "page": 9,
+       "quote": "allowing users to modify answers from GPT.",
+       "page": 13,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "employ generative AI tools to respond to questions on voluntary knowledge platforms",
-       "page": 9,
+       "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
+       "page": 12,
        "_check": "page"
       },
       "ai_measure": {
@@ -616,16 +628,22 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment effectively classified."
+        "notes": "Clear description of the treated arm."
        }
       },
       "_runs": {
        "found": 2,
        "of": 2,
        "alt": {
+        "sample_expertise": [
+         [
+          "mixed",
+          1
+         ]
+        ],
         "sample_representativeness": [
          [
-          "population_wide",
+          "non_representative_sample",
           1
          ]
         ]
@@ -2632,9 +2650,9 @@
    "found": 2,
    "of": 2,
    "alt": {
-    "scale": [
+    "incentivized": [
      [
-      "meso",
+      "no",
       1
      ]
     ]
@@ -2644,8 +2662,8 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
-   "page": 14,
+   "quote": "considering individual users as the unit of analysis and days as the time unit.",
+   "page": 16,
    "check": "page"
   },
   {
@@ -2655,8 +2673,14 @@
    "check": "page"
   },
   {
+   "path": "study.identification_strategy",
+   "quote": "To achieve this, we employ a difference-in-differences (DID) estimation strategy",
+   "page": 16,
+   "check": "page"
+  },
+  {
    "path": "study.experimental_design",
-   "quote": "Given that the usage of generative AI can occur at various times, our DID analysis is a special case that accommodates the switching of treatment for individual users",
+   "quote": "our DID analysis is a special case that accommodates the switching of treatment for individual users",
    "page": 16,
    "check": "page"
   },
@@ -2686,37 +2710,37 @@
   },
   {
    "path": "study.sample_size",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+   "quote": "contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
    "page": 14,
    "check": "page"
   },
   {
    "path": "study.preregistered",
-   "quote": "To investigate our research questions, we collected data from Stack Overflow",
-   "page": 14,
+   "quote": "Examining the Impact of Generative AI on Users' Voluntary Knowledge Contribution",
+   "page": 1,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "The practice of voluntary knowledge contribution is of key importance for both users and firms",
-   "page": 5,
+   "quote": "Examining the Impact of Generative AI on Users' Voluntary Knowledge Contribution",
+   "page": 1,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers, answer length, and readability on Q&A platforms?",
-   "page": 3,
+   "quote": "using generative AI tools correlates with users' generation of 16.77% (=exp(0.155)-1) more answers every day",
+   "page": 18,
    "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers, answer length, and readability on Q&A platforms?",
+   "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers",
    "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "coding-related questions on platforms like Stack Overflow, where precision, clarity, and conciseness are paramount.",
+   "quote": "context of coding-related questions on platforms like Stack Overflow",
    "page": 10,
    "check": "page"
   },
@@ -2728,8 +2752,8 @@
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "users are often tasked with providing solutions that must be both technically accurate and easy to understand.",
-   "page": 10,
+   "quote": "measure the quality of contribution, we use answer length and readability",
+   "page": 14,
    "check": "page"
   },
   {
@@ -2740,28 +2764,27 @@
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "users are often tasked with providing solutions that must be both technically accurate and easy to understand.",
-   "page": 10,
+   "quote": "Stack Overflow is a well-established Q&A platform for developers",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "providing solutions that must be both technically accurate and easy to understand.",
+   "quote": "coding-related questions on platforms like Stack Overflow, where precision, clarity, and conciseness are paramount.",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "users generate more answers on a Q&A knowledge platform after using generative AI.",
-   "page": 9,
-   "check": "page"
+   "quote": "generating answers to questions posted on the Stack Overflow platform",
+   "page": 1,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "learn how to struct ure their responses and expand their domain knowledge",
-   "page": 9,
-   "check": "snapped",
-   "model_quote": "users learn how to structure their responses and expand their domain knowledge"
+   "quote": "users' answering behavior on Q&A platforms",
+   "page": 3,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].control_type",
@@ -2778,7 +2801,7 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "The developer community, including individuals like Andrew Shearer, has shared their experiences utilizing ChatGPT",
+   "quote": "Stack Overflow is a well-established Q&A platform for developers",
    "page": 12,
    "check": "page"
   },
@@ -2790,13 +2813,13 @@
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+   "quote": "Our data were drawn directly from the Stack Overflow platform",
    "page": 14,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "Stack Overflow is a well-established Q&A platform for developers",
+   "quote": "Stack Overflow is a well-established Q&A platform",
    "page": 12,
    "check": "page"
   },
@@ -2848,13 +2871,13 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "three months prior to the launch of ChatGPT on November 30, 2022",
+   "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
    "page": 14,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "The developer community, including individuals like Andrew Shearer, has shared their experiences utilizing ChatGPT",
+   "quote": "Stack Overflow is a well-established Q&A platform for developers",
    "page": 12,
    "check": "page"
   },
@@ -2866,13 +2889,13 @@
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+   "quote": "Our data were drawn directly from the Stack Overflow platform",
    "page": 14,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "Stack Overflow is a well-established Q&A platform for developers",
+   "quote": "Stack Overflow is a well-established Q&A platform",
    "page": 12,
    "check": "page"
   },
@@ -2890,25 +2913,25 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "three months prior to the launch of ChatGPT on November 30, 2022",
+   "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
    "page": 14,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "three months prior to the launch of ChatGPT on November 30, 2022",
+   "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
    "page": 14,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "three months prior to the launch of ChatGPT on November 30, 2022",
+   "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
    "page": 14,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "three months prior to the launch of ChatGPT on November 30, 2022",
+   "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
    "page": 14,
    "check": "page"
   },
@@ -2926,7 +2949,7 @@
   },
   {
    "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "The developer community, including individuals like Andrew Shearer, has shared their experiences utilizing ChatGPT",
+   "quote": "Stack Overflow is a well-established Q&A platform for developers",
    "page": 12,
    "check": "page"
   },
@@ -2938,13 +2961,13 @@
   },
   {
    "path": "tasks[0].arms[2].sample_representativeness",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+   "quote": "Our data were drawn directly from the Stack Overflow platform",
    "page": 14,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].countries",
-   "quote": "Stack Overflow is a well-established Q&A platform for developers",
+   "quote": "Stack Overflow is a well-established Q&A platform",
    "page": 12,
    "check": "page"
   },
@@ -2962,20 +2985,20 @@
   },
   {
    "path": "tasks[0].arms[2].ai_model",
-   "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
+   "quote": "OpenAI's ChatGPT",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].ai_role",
-   "quote": "employ generative AI tools to respond to questions on voluntary knowledge platforms",
-   "page": 9,
+   "quote": "allowing users to modify answers from GPT.",
+   "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].is_agentic",
-   "quote": "employ generative AI tools to respond to questions on voluntary knowledge platforms",
-   "page": 9,
+   "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
+   "page": 12,
    "check": "page"
   },
   {
@@ -3256,6 +3279,12 @@
   }
  ],
  "issues": [
+  {
+   "path": "tasks[0].interdependence",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"generating answers to questions posted on the Stack Overflow platform\""
+  },
   {
    "path": "tasks[0].results[1].effect:n_obs",
    "code": "number_on_page_not_in_quote",
@@ -3644,19 +3673,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O12"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T2 vs C on O9"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O10"
   },
   {
    "severity": "info",
@@ -3668,31 +3685,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O8"
+   "message": "task T1: no estimand for T2 vs C on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O7"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O1"
+   "message": "task T1: no estimand for T2 vs C on O12"
   },
   {
    "severity": "info",
@@ -3704,7 +3703,19 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T1 on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T2 vs T1 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T1 on O1"
   },
   {
    "severity": "info",
@@ -3716,25 +3727,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O13"
+   "message": "task T1: no estimand for T2 vs T1 on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T1 on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T1 on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs T1 on O7"
   },
   {
    "severity": "warn",
-   "path": "study.scale",
+   "path": "study.incentivized",
    "code": "runs_disagree",
-   "message": "the runs give 'micro' and 'meso'"
+   "message": "the runs give 'not_stated' and 'no'"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].arms[0].sample_expertise",
+   "code": "runs_disagree",
+   "message": "the runs give 'expert' and 'mixed'"
   },
   {
    "severity": "warn",
    "path": "tasks[0].arms[0].sample_representativeness",
    "code": "runs_disagree",
-   "message": "the runs give 'non_representative_sample' and 'population_wide'"
+   "message": "the runs give 'population_wide' and 'non_representative_sample'"
+  },
+  {
+   "severity": "warn",
+   "path": "tasks[0].arms[2].sample_expertise",
+   "code": "runs_disagree",
+   "message": "the runs give 'expert' and 'mixed'"
   },
   {
    "severity": "warn",
    "path": "tasks[0].arms[2].sample_representativeness",
    "code": "runs_disagree",
-   "message": "the runs give 'non_representative_sample' and 'population_wide'"
+   "message": "the runs give 'population_wide' and 'non_representative_sample'"
   },
   {
    "severity": "warn",
@@ -3818,15 +3859,15 @@
   "share_unstable_estimates": 0.625,
   "design_agreement": {
    "study": [
-    11,
-    12
+    12,
+    13
    ],
    "tasks": [
     4,
     4
    ],
    "arms": [
-    14,
+    12,
     16
    ]
   }

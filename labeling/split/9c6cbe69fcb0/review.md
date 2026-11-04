@@ -1,6 +1,6 @@
 # Split extraction, a trial — Ambient AI Scribes in Clinical Practice: A Randomized Trial (9c6cbe69fcb0)
 
-Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 94,522 input and 53,217 output tokens, about $0.83. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:58 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 95,592 input and 53,729 output tokens, about $0.84. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -416,31 +416,32 @@ Numbers found on the page: 12/12.
 |---|---|
 | scale | "micro" (p. 2 ✓) |
 | research_design | "field_rct" (p. 2 ✓) |
+| identification_strategy | "random_assignment" (p. 2 ✓) |
 | experimental_design | "across_person" (p. 2 ✓) |
-| unit_of_analysis | "individual" (p. 3 ✓) |
-| data_source | ["experimental_data", "private_admin_data"] (p. 3 ✓) |
+| unit_of_analysis | "individual" (p. 2 ✓) |
+| data_source | ["experimental_data"] (p. 2 ✓) |
 | period_start_year | 2024 (p. 2 ✓) |
 | period_start_month | 11 |
 | period_end_year | 2025 (p. 2 ✓) |
 | period_end_month | 1 |
-| sample_size | 238 (p. 5 ✓) |
-| preregistered | "yes" (p. 2 ✓) |
+| sample_size | 238 (p. 2 ✓) |
+| preregistered | "no" (p. 2 ✓) |
 | incentivized | "not_stated" (p. 2 ✓) |
-| focus_topic | ["productivity", "other"] [proposed: burnout and well-being] (p. 2 ✓) |
+| focus_topic | ["productivity"] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The primary outcome time-in-note did not include time spent editing drafts within the vendor platform itself." |
+| study_notes | "The study was conducted at UCLA to evaluate two ambient AI scribes." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Routine clinical documentation in the electronic health record during patient visits." |
+| task_name | "Clinical documentation" |
 | task_label | "writing" (p. 3 ✓) |
 | soc_major_group | "29" (p. 2 ✓) |
 | task_structure | "open_ended" (p. 3 ✓) |
 | task_embodiment | "co_present" (p. 1 ✗) |
-| task_notes | null |
+| task_notes | "Physicians conducted their usual clinical documentation during and after patient visits." |
 
 **Arm C**
 
@@ -451,10 +452,10 @@ Numbers found on the page: 12/12.
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
 | sample_population | "physicians" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["United States"] (p. 10 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["United States"] (p. 2 ✓) |
 | n_arm | 80 (p. 2 ✓) |
 | arm_description | "Routine documentation without the use of an ambient AI scribe" (p. 2 ✓) |
 | arm_notes | null |
@@ -472,16 +473,16 @@ Numbers found on the page: 12/12.
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
 | sample_population | "physicians" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["United States"] (p. 10 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["United States"] (p. 2 ✓) |
 | n_arm | 79 (p. 2 ✓) |
 | arm_description | "Microsoft DAX Copilot version 2.0" (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | "Microsoft DAX Copilot version 2.0" (p. 3 ✓) |
 | ai_role | "human_review" (p. 2 ✓) |
-| is_agentic | false (p. 3 ✓) |
+| is_agentic | false (p. 2 ✓) |
 | ai_measure | "experimental_access" (p. 2 ✓) |
 
 **Arm T2**
@@ -493,21 +494,21 @@ Numbers found on the page: 12/12.
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
 | sample_population | "physicians" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["United States"] (p. 10 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["United States"] (p. 2 ✓) |
 | n_arm | 79 (p. 2 ✓) |
 | arm_description | "Nabla version 1.5" (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | "Nabla version 1.5" (p. 3 ✓) |
 | ai_role | "human_review" (p. 2 ✓) |
-| is_agentic | false (p. 3 ✓) |
+| is_agentic | false (p. 2 ✓) |
 | ai_measure | "experimental_access" (p. 2 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 36 result row(s) (12 reference-arm rows, 36 marked main). Quotes found: 112/116.
+1 task(s), 3 arm(s), 36 result row(s) (12 reference-arm rows, 36 marked main). Quotes found: 115/117.
 
 ### Result rows
 
@@ -550,12 +551,10 @@ Numbers found on the page: 12/12.
 | T1 | T1 | C | Binary Mini-Z 2.0: Composite — joyful Workplace | full sample | postintervention | main | ✓ |  |  |  | 1.64 |  |  | Table 2, panel Binary Mini-Z 2.0, col DAX vs. Control Difference, row Composite — joyful Workplace |
 | T1 | T2 | C | Binary Mini-Z 2.0: Composite — joyful Workplace | full sample | postintervention | main | ✓ |  |  |  | 1.50 |  |  | Table 2, panel Binary Mini-Z 2.0, col Nabla vs. Control Difference, row Composite — joyful Workplace |
 
-### Checks: 12 failing, 11 warnings
+### Checks: 10 failing, 11 warnings
 
-- **fail** `tasks[0].task_embodiment` quote_not_found: quote not found in the PDF text (p. 1): "Routine clinical documentation in the electronic health record during patient visits."
-- **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 1): "Routine clinical documentation in the electronic health record during patient visits."
-- **fail** `tasks[0].interdependence` quote_not_found: quote not found in the PDF text (p. 1): "Routine clinical documentation in the electronic health record during patient visits."
-- **fail** `tasks[0].resources_context` quote_not_found: quote not found in the PDF text (p. 1): "Routine clinical documentation in the electronic health record during patient visits."
+- **fail** `tasks[0].task_embodiment` quote_not_found: quote not found in the PDF text (p. 1): "routine clinical documentation in the electronic health record during patient visits"
+- **fail** `tasks[0].interdependence` quote_not_found: quote not found in the PDF text (p. 1): "routine clinical documentation in the electronic health record during patient visits"
 - **fail** `estimates[est_E19]` source_cell_mismatch: effect 1.87 is not printed in the cited cell “1.51” (Table 2, row “Supportive work environment”, column “DAX vs. Control Difference”)
 - **fail** `estimates[est_E20]` source_cell_mismatch: effect 1.84 is not printed in the cited cell “1.55” (Table 2, row “Supportive work environment”, column “Nabla vs. Control Difference”)
 - **fail** `estimates[est_E21]` source_cell_mismatch: effect 1.9 is not printed in the cited cell “1.41” (Table 2, row “Work pace and EMR stress”, column “DAX vs. Control Difference”)
@@ -581,8 +580,10 @@ Numbers found on the page: 12/12.
 - tasks: 1 of 1 aligned (1 in r2); arms 3 of 3; outcomes 12 of 12
 - estimands: 24 in both runs, 0 only here, 2 only in r2
 - estimates: 24 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/12, tasks 3/4, arms 24/24
+- design cells equal: study 10/13, tasks 4/4, arms 24/24
 
 Disagreements:
 
-- `tasks[0].task_label`: the runs give 'writing' and 'summarizing_synthesis'
+- `study.data_source`: the runs give ('experimental_data',) and ('experimental_data', 'private_admin_data', 'worker_household_survey')
+- `study.preregistered`: the runs give 'no' and 'yes'
+- `study.focus_topic`: the runs give ('productivity',) and ('other', 'productivity')

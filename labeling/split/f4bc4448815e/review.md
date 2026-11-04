@@ -1,6 +1,6 @@
 # Split extraction, a trial — Who performs better? Exploring the role of generative AI in creativity and brainstorming (f4bc4448815e)
 
-Four passes run 2026-11-02 07:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 104,156 input and 69,755 output tokens, about $1.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 105,226 input and 70,585 output tokens, about $1.06. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -285,19 +285,20 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 |---|---|
 | scale | "micro" (p. 4 ✓) |
 | research_design | "lab_rct" (p. 4 ✓) |
+| identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
-| unit_of_analysis | "individual" (p. 5 ✓) |
+| unit_of_analysis | "individual" (p. 2 ✓) |
 | data_source | ["experimental_data"] (p. 4 ✓) |
-| period_start_year | null (p. 5 ✓) |
+| period_start_year | null |
 | period_start_month | null |
-| period_end_year | null (p. 5 ✓) |
+| period_end_year | null |
 | period_end_month | null |
 | sample_size | 212 (p. 4 ✓) |
 | preregistered | "yes" (p. 9 ✓) |
 | incentivized | "yes" (p. 4 ✓) |
-| focus_topic | ["productivity", "other"] [proposed: creativity] (p. 6 ✓) |
-| focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | "The study investigates individual brainstorming performance with and without AI, using a 2x2 design crossing AI assistance with the anticipated teammate type." |
+| focus_topic | ["productivity"] (p. 2 ✓) |
+| focus_dimension | ["supply"] (p. 2 ✓) |
+| study_notes | "The study is a 2x2 design varying AI assistance and anticipated teammate (Human vs. AI)." |
 
 ### Task T1
 
@@ -309,7 +310,7 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 | soc_major_group | "not_applicable" (p. 5 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "The task involved generating ideas to improve the university's orientation program. Participants did this individually before any group collaboration." |
+| task_notes | "The task included an anticipated teammate manipulation (human vs. AI) alongside the AI assistance manipulation. The arms combine the teammate dimension into the broader independent vs AI-assisted conditions." |
 
 **Arm C**
 
@@ -321,16 +322,16 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
 | sample_population | "undergraduate students" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "not_applicable" (p. 4 ✓) |
+| sample_expertise | "novice" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | null (p. 4 ✓) |
 | arm_description | "Participants brainstormed alone." (p. 4 ✓) |
-| arm_notes | "Combines participants in the independent condition who anticipated a human teammate (69) and an AI teammate (37)." |
-| ai_model | null (p. 4 ✓) |
+| arm_notes | "Pooled across anticipated teammate conditions (Human and AI)." |
+| ai_model | null |
 | ai_role | "none" (p. 4 ✓) |
-| is_agentic | null (p. 4 ✓) |
-| ai_measure | null (p. 4 ✓) |
+| is_agentic | null |
+| ai_measure | null |
 
 **Arm T1**
 
@@ -342,20 +343,20 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 | control_type | null (p. 4 ✓) |
 | sample_population | "undergraduate students" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "not_applicable" (p. 4 ✓) |
+| sample_expertise | "novice" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | null (p. 4 ✓) |
 | arm_description | "Participants used Microsoft Co-pilot (Auto mode) as an assisting tool to ask questions and get suggestions for generating ideas." (p. 4 ✓) |
-| arm_notes | "Combines participants in the AI-assisted condition who anticipated a human teammate (68) and an AI teammate (38)." |
+| arm_notes | "Pooled across anticipated teammate conditions (Human and AI)." |
 | ai_model | "Microsoft Co-pilot (Auto mode)" (p. 4 ✓) |
 | ai_role | "open_ended_assistance" (p. 5 ✓) |
-| is_agentic | false (p. 5 ✓) |
+| is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 30 result row(s) (12 reference-arm rows, 18 marked main). Quotes found: 92/92.
+1 task(s), 2 arm(s), 30 result row(s) (12 reference-arm rows, 18 marked main). Quotes found: 88/88.
 
 ### Result rows
 
@@ -436,13 +437,10 @@ Flowchart representing the experimental workflow; no numerical results or arm es
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 6 of 6
 - estimands: 18 in both runs, 0 only here, 0 only in r2
 - estimates: 0 stable, 12 with a differing field, 6 without a counterpart in r2, 6 extra in r2
-- design cells equal: study 11/12, tasks 4/4, arms 14/16
+- design cells equal: study 13/13, tasks 4/4, arms 16/16
 
 Disagreements:
 
-- `study.focus_topic`: the runs give ('other', 'productivity') and ('other',)
-- `tasks[0].arms[0].sample_expertise`: the runs give 'not_applicable' and 'novice'
-- `tasks[0].arms[1].sample_expertise`: the runs give 'not_applicable' and 'novice'
 - `tasks[0].results[1]`: estimate est_1_1: run r2 gives p_value=0.043, role=main
 - `tasks[0].results[4]`: estimate est_3_1: run r2 gives role=main
 - `tasks[0].results[7]`: estimate est_5_1: run r2 gives n_obs=None, effect_value=None

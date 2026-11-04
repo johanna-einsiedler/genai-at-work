@@ -1,6 +1,6 @@
 # Split extraction, a trial — Whose voice counts? The role of large language models in public commenting (fe119dffd2eb)
 
-Four passes run 2026-11-02 06:11 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 102,661 input and 64,471 output tokens, about $0.98. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:22 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 38,645 input and 5,907 output tokens, about $0.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -385,21 +385,22 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
-| research_design | "online_rct" (p. 5 ✓) |
+| scale | "micro" (p. 2 ✓) |
+| research_design | "online_rct" (p. 4 ✓) |
+| identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
 | unit_of_analysis | "individual" (p. 4 ✓) |
-| data_source | ["experimental_data"] (p. 2 ✓) |
-| period_start_year | null (p. 4 ✓) |
+| data_source | ["experimental_data"] (p. 4 ✓) |
+| period_start_year | null |
 | period_start_month | null |
-| period_end_year | null (p. 4 ✓) |
+| period_end_year | null |
 | period_end_month | null |
-| sample_size | 386 (p. 5 ✓) |
-| preregistered | "not_stated" (p. 6 ✓) |
+| sample_size | 386 (p. 4 ✓) |
+| preregistered | "not_stated" |
 | incentivized | "not_stated" (p. 4 ✓) |
 | focus_topic | ["inequality"] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study aims to investigate whether access to generative AI (ChatGPT) helps ordinary citizens, particularly those with less formal education, engage in the notice-and-comment rulemaking process. It includes a writing task by 386 online participants and an evaluation task by 43 human evaluators serving as proxy policymakers." |
+| study_notes | "The paper does not explicitly state the date of the data collection." |
 
 ### Task T1
 
@@ -408,10 +409,10 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 | task_id | "T1" |
 | task_name | "Mock public comment drafting" |
 | task_label | "writing" (p. 2 ✓) |
-| soc_major_group | "not_applicable" (p. 5 ✓) |
+| soc_major_group | "not_applicable" (p. 2 ✓) |
 | task_structure | "open_ended" (p. 6 ✓) |
 | task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | "The task involves drafting a public comment on a proposed policy. The evaluation of these comments was conducted separately in Study 2 by a group of human evaluators and by ChatGPT acting as an evaluator." |
+| task_notes | "The comments written by the participants were subsequently evaluated by human judges and an LLM in a separate phase of the study." |
 
 **Arm C**
 
@@ -421,7 +422,7 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "Online participants" (p. 4 ✓) |
+| sample_population | "participants recruited online, using Prolific" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
@@ -429,10 +430,10 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 | n_arm | 193 (p. 4 ✓) |
 | arm_description | "Read the policy and drafted a comment without the aid of LLMs." (p. 2 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 4 ✓) |
+| ai_model | null |
 | ai_role | "none" (p. 4 ✓) |
-| is_agentic | null (p. 4 ✓) |
-| ai_measure | null (p. 4 ✓) |
+| is_agentic | null |
+| ai_measure | null |
 
 **Arm T1**
 
@@ -442,7 +443,7 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "Online participants" (p. 4 ✓) |
+| sample_population | "participants recruited online, using Prolific" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
@@ -451,13 +452,13 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 | arm_description | "Instructed to use ChatGPT to summarize the document, ask follow-up questions, and help draft a comment." (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT 3.5" (p. 8 ✓) |
-| ai_role | "open_ended_assistance" (p. 5 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✗) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 58 result row(s) (27 reference-arm rows, 51 marked main). Quotes found: 133/133.
+1 task(s), 2 arm(s), 58 result row(s) (27 reference-arm rows, 51 marked main). Quotes found: 127/128.
 
 ### Result rows
 
@@ -522,8 +523,9 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 | T1 | C |  | Overall comment quality (AI evaluation) | Interaction: Educational attainment |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Overall comment quality (AI evaluation) | Interaction: Educational attainment |  | main | ✓ |  |  |  | -0.304 |  | 0.018* | text |
 
-### Checks: 0 failing, 8 warnings
+### Checks: 1 failing, 11 warnings
 
+- **fail** `tasks[0].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 4): "instructed to use ChatGPT to support the reading and writing process"
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 386 is on the cited page but not in the quote
 - **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 185 is on the cited page but not in the quote
 - **warn** `tasks[0].results[6].effect:n_obs` n_not_in_quote: n_obs = 386 is not in the quote (counts are often stated elsewhere)
@@ -532,3 +534,6 @@ Bar chart displaying human evaluator ratings of overall comment quality by AI ac
 - **warn** `tasks[0].results[40].effect:n_obs` n_not_in_quote: n_obs = 106 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[42].effect:n_obs` n_not_in_quote: n_obs = 135 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[54].effect:n_obs` n_not_in_quote: n_obs = 241 is not in the quote (counts are often stated elsewhere)
+- **warn** `exhibits[Table 1].panels[0].header[1]` exhibit_column_unreferenced: column “Control group Frequency (% of comments)” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 2].panels[0].header[1]` exhibit_column_unreferenced: column “Control group Frequency (% of comments)” of Table 2 is never cited although the panel is in use
+- **warn** `estimates[est_ease_full_reg_edu]` duplicate_estimate: same numbers as est_ease_full_reg under estimand est_ease_full

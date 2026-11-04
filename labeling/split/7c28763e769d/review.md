@@ -1,6 +1,6 @@
 # Split extraction, a trial — Experimental evidence on the productivity effects of generative artificial intelligence (7c28763e769d)
 
-Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 76,430 input and 63,004 output tokens, about $0.91. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 77,500 input and 64,714 output tokens, about $0.93. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -431,6 +431,7 @@ Numbers found on the page: 10/10.
 |---|---|
 | scale | "micro" (p. 1 ✓) |
 | research_design | "online_rct" (p. 1 ✓) |
+| identification_strategy | "random_assignment" (p. 1 ✓) |
 | experimental_design | "across_person" (p. 1 ✓) |
 | unit_of_analysis | "individual" (p. 1 ✓) |
 | data_source | ["experimental_data"] (p. 1 ✓) |
@@ -455,7 +456,7 @@ Numbers found on the page: 10/10.
 | soc_major_group | "not_applicable" (p. 1 ✓) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | null |
+| task_notes | "Since the sample draws from a variety of distinct professions and covers various types of writing deliverables for those professions, the occupation falls under 'not_applicable'." |
 
 **Arm C**
 
@@ -465,7 +466,7 @@ Numbers found on the page: 10/10.
 | arm_label | "Control (Overleaf)" |
 | is_baseline | true |
 | control_type | "placebo_tool" (p. 1 ✓) |
-| sample_population | "experienced, college-educated professionals on the survey platform Prolific" (p. 1 ✓) |
+| sample_population | "experienced, college-educated professionals" (p. 1 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
@@ -486,7 +487,7 @@ Numbers found on the page: 10/10.
 | arm_label | "ChatGPT" |
 | is_baseline | false |
 | control_type | null (p. 1 ✓) |
-| sample_population | "experienced, college-educated professionals on the survey platform Prolific" (p. 1 ✓) |
+| sample_population | "experienced, college-educated professionals" (p. 1 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
@@ -501,7 +502,7 @@ Numbers found on the page: 10/10.
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 36 result row(s) (18 reference-arm rows, 36 marked main). Quotes found: 98/98.
+1 task(s), 2 arm(s), 36 result row(s) (18 reference-arm rows, 36 marked main). Quotes found: 99/99.
 
 ### Result rows
 
@@ -563,8 +564,10 @@ Numbers found on the page: 10/10.
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 13 of 13
 - estimands: 15 in both runs, 20 only here, 0 only in r2
 - estimates: 6 stable, 0 with a differing field, 12 without a counterpart in r2, 6 extra in r2
-- design cells equal: study 11/12, tasks 4/4, arms 16/16
+- design cells equal: study 12/13, tasks 4/4, arms 14/16
 
 Disagreements:
 
 - `study.experimental_design`: the runs give 'across_person' and 'within_person'
+- `tasks[0].arms[0].sample_population_type`: the runs give 'professionals_in_domain' and 'crowdworkers_online_panel'
+- `tasks[0].arms[1].sample_population_type`: the runs give 'professionals_in_domain' and 'crowdworkers_online_panel'

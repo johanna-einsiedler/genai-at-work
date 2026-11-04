@@ -1,6 +1,6 @@
 # Split extraction, a trial — GenAI Adoption Increases the Density of Knowledge and Collaboration Networks: Evidence from a Field Experiment (7045909b98fa)
 
-Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 106,213 input and 66,314 output tokens, about $1.01. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:58 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 107,283 input and 67,791 output tokens, about $1.03. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -435,8 +435,9 @@ Numbers found on the page: 20/20.
 | field | value |
 |---|---|
 | scale | "micro" (p. 3 ✓) |
-| research_design | "field_rct" (p. 3 ✓) |
-| experimental_design | "across_person" (p. 3 ✓) |
+| research_design | "field_rct" (p. 1 ✓) |
+| identification_strategy | "random_assignment" (p. 1 ✓) |
+| experimental_design | "across_person" (p. 10 ✓) |
 | unit_of_analysis | "individual" (p. 14 ✓) |
 | data_source | ["experimental_data"] (p. 11 ✓) |
 | period_start_year | 2024 (p. 11 ✓) |
@@ -444,23 +445,23 @@ Numbers found on the page: 20/20.
 | period_end_year | 2024 (p. 11 ✓) |
 | period_end_month | 12 |
 | sample_size | 316 (p. 12 ✓) |
-| preregistered | "not_stated" (p. 12 ✓) |
+| preregistered | "not_stated" (p. 14 ✓) |
 | incentivized | "not_stated" (p. 12 ✓) |
-| focus_topic | ["productivity"] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study conducts a randomized field experiment over three months comparing a GenAI treatment group to a control group, and evaluates effects on both networking (collaboration/knowledge sharing) and output (number of projects). Pre- and post-treatment surveys were taken." |
+| focus_topic | ["productivity", "other"] [proposed: organizational_networks] (p. 3 ✓) |
+| focus_dimension | ["supply"] (p. 1 ✓) |
+| study_notes | "The paper estimates treatment effects by taking outcome differences (post minus pre) and comparing the treatment group to the control group using OLS." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Daily work tasks" |
-| task_label | "other" [proposed: general knowledge work] (p. 11 ✓) |
+| task_name | "Daily work routines" |
+| task_label | "other" [proposed: general_knowledge_work] (p. 1 ✗) |
 | soc_major_group | "not_applicable" (p. 10 ✓) |
-| task_structure | "open_ended" (p. 19 ✓) |
+| task_structure | "open_ended" (p. 9 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Work tasks performed over a three-month period by a mixed sample of sales personnel, technical support, and managers." |
+| task_notes | "The task encompasses the natural day-to-day operations of employees at a technology services firm over a three-month period." |
 
 **Arm C**
 
@@ -470,14 +471,14 @@ Numbers found on the page: 20/20.
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "teams in the control group" (p. 10 ✓) |
+| sample_population | "Employees in generalist (sales), specialist (technical support), and manager roles" (p. 11 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 10 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
+| sample_expertise | "expert" (p. 10 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["Central Europe"] (p. 9 ✓) |
 | n_arm | 121 (p. 10 ✓) |
 | arm_description | "Business as usual, relying on traditional methods like manual search in databases, personal expertise, and emailing colleagues." (p. 11 ✓) |
-| arm_notes | null |
+| arm_notes | "Control group operating concurrently with the treatment group without any access to the newly introduced GenAI tool." |
 | ai_model | null (p. 11 ✓) |
 | ai_role | "none" (p. 11 ✓) |
 | is_agentic | null (p. 11 ✓) |
@@ -491,15 +492,15 @@ Numbers found on the page: 20/20.
 | arm_label | "GenAI Treatment" |
 | is_baseline | false |
 | control_type | null (p. 9 ✓) |
-| sample_population | "teams in the treatment group" (p. 10 ✓) |
+| sample_population | "Employees in generalist (sales), specialist (technical support), and manager roles" (p. 11 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 10 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
+| sample_expertise | "expert" (p. 10 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["Central Europe"] (p. 9 ✓) |
 | n_arm | 197 (p. 10 ✓) |
 | arm_description | "Access to a grounded GenAI assistant connected to organizational knowledge bases, CRM, and communication data, providing real-time support and knowledge retrieval." (p. 9 ✓) |
 | arm_notes | null |
-| ai_model | "grounded models building on GPT-4 and eventually GPT-4o as the foundational model" (p. 9 ✓) |
+| ai_model | "GPT-4 and eventually GPT-4o" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
 | ai_measure | "experimental_access" (p. 11 ✓) |
@@ -512,14 +513,14 @@ Numbers found on the page: 20/20.
 | arm_label | "Pre-treatment baseline (AI group)" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 11 ✓) |
-| sample_population | "treatment group employees before intervention" (p. 11 ✓) |
+| sample_population | "Employees in the treatment group prior to the intervention." (p. 10 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 10 ✓) |
-| sample_expertise | "mixed" (p. 11 ✓) |
+| sample_expertise | "expert" (p. 10 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["Central Europe"] (p. 9 ✓) |
 | n_arm | 197 (p. 10 ✓) |
 | arm_description | "Baseline work output before the implementation of the grounded GenAI assistant." (p. 11 ✓) |
-| arm_notes | null |
+| arm_notes | "Pre-treatment values for the AI group." |
 | ai_model | null (p. 11 ✓) |
 | ai_role | "none" (p. 11 ✓) |
 | is_agentic | null (p. 11 ✓) |
@@ -527,7 +528,7 @@ Numbers found on the page: 20/20.
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 16 result row(s) (8 reference-arm rows, 16 marked main). Quotes found: 80/80.
+1 task(s), 3 arm(s), 16 result row(s) (8 reference-arm rows, 16 marked main). Quotes found: 79/81.
 
 ### Result rows
 
@@ -550,8 +551,10 @@ Numbers found on the page: 20/20.
 | T1 | T2 |  | Number of projects managed | specialists | 3 months | reference | ✓ |  | 4.29 | 3.08 |  |  |  | text |
 | T1 | T1 | T2 | Number of projects managed | specialists | 3 months | main | ✓ |  | 5.42 | 3.58 |  |  | < .001 | text |
 
-### Checks: 3 failing, 17 warnings
+### Checks: 5 failing, 17 warnings
 
+- **fail** `tasks[0].task_label` quote_not_found: quote not found in the PDF text (p. 1): "Daily work routines over three months, involving customer-facing sales, technical product and service support, and manag"
+- **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 10): "customer-facing sales, technical product and service support, and management"
 - **fail** `study.period_end_year` number_not_in_quote: period_end_year = 2024 does not appear in its quote
 - **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 515 exceeds sample_size 316
@@ -565,27 +568,27 @@ Numbers found on the page: 20/20.
 - **warn** `tasks[0].results[7].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[8].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[9].finding_type` other_without_term: finding_type is other without a proposed term
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O1
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O7
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O3
 
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 3; outcomes 8 of 8
 - estimands: 24 in both runs, 2 only here, 0 only in r2
 - estimates: 0 stable, 6 with a differing field, 2 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 11/12, tasks 4/4, arms 13/16
+- design cells equal: study 11/13, tasks 3/4, arms 15/16
 
 Disagreements:
 
-- `study.focus_topic`: the runs give ('productivity',) and ('productivity', 'substitute_complement')
-- `tasks[0].arms[0].sample_expertise`: the runs give 'mixed' and 'expert'
-- `tasks[0].arms[1].sample_expertise`: the runs give 'mixed' and 'expert'
-- `tasks[0].arms[1].ai_model`: the runs give 'grounded models building on GPT-4 and eventually GPT-4o as the foundational model' and 'GPT-4 and eventually GPT-4o'
+- `study.data_source`: the runs give ('experimental_data',) and ('experimental_data', 'worker_household_survey')
+- `study.focus_topic`: the runs give ('other', 'productivity') and ('productivity',)
+- `tasks[0].soc_major_group`: the runs give 'not_applicable' and '41'
+- `tasks[0].arms[1].ai_model`: the runs give 'GPT-4 and eventually GPT-4o' and 'GPT-4 and GPT-4o'
 - `tasks[0].results[1]`: estimate est_E4_text: run r2 gives n_obs=316
 - `tasks[0].results[3]`: estimate est_E10_text: run r2 gives n_obs=282
 - `tasks[0].results[5]`: estimate est_E12_text: run r2 gives n_obs=282

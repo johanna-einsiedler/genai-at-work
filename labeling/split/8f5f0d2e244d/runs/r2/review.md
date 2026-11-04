@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI in Performance Management: AI as a Tool for Instant Assessments and Feedback in the Flow of Employee Transactions (8f5f0d2e244d)
 
-Four passes run 2026-11-02 06:11 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 98,773 input and 61,211 output tokens, about $0.93. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:09 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 37,630 input and 7,149 output tokens, about $0.16. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -360,21 +360,22 @@ Operational diagram without effect sizes or descriptive numbers.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 5 ✓) |
+| scale | "micro" (p. 4 ✓) |
 | research_design | "field_rct" (p. 5 ✓) |
+| identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
 | unit_of_analysis | "individual" (p. 5 ✓) |
 | data_source | ["experimental_data", "private_admin_data"] (p. 4 ✓) |
-| period_start_year | null (p. 5 ✓) |
+| period_start_year | null (p. 6 ✓) |
 | period_start_month | null |
-| period_end_year | null (p. 5 ✓) |
+| period_end_year | null (p. 6 ✓) |
 | period_end_month | null |
 | sample_size | 247 (p. 5 ✓) |
-| preregistered | "not_stated" (p. 18 ✓) |
+| preregistered | "not_stated" (p. 4 ✓) |
 | incentivized | "no" (p. 10 ✓) |
 | focus_topic | ["productivity"] (p. 4 ✓) |
 | focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | null |
+| study_notes | "Field RCT among 247 insurance sales managers across three multinational companies testing the impact of an AI chatbot on their KPI performance." |
 
 ### Task T1
 
@@ -383,10 +384,10 @@ Operational diagram without effect sizes or descriptive numbers.
 | task_id | "T1" |
 | task_name | "Insurance manager daily workflow" |
 | task_label | "customer_interaction" (p. 7 ✓) |
-| soc_major_group | "41" (p. 5 ✓) |
-| task_structure | "open_ended" (p. 7 ✓) |
+| soc_major_group | "41" (p. 4 ✓) |
+| task_structure | "open_ended" (p. 4 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | "Managers engaged in their standard job functions; outcomes measured primarily by KPIs and self-reported productivity scales." |
+| task_notes | "Managers conduct daily sales, consultations, and document management tasks as part of their standard job role." |
 
 **Arm C**
 
@@ -396,14 +397,14 @@ Operational diagram without effect sizes or descriptive numbers.
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "insurance service managers from three multinational networked insurance companies" (p. 5 ✓) |
+| sample_population | "insurance service managers" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["Europe"] (p. 5 ✓) |
 | n_arm | 123 (p. 5 ✓) |
 | arm_description | "Continued their daily workflow as usual without access to the AI chatbot." (p. 5 ✓) |
-| arm_notes | null |
+| arm_notes | "Standard working conditions without AI chatbot intervention." |
 | ai_model | null (p. 5 ✓) |
 | ai_role | "none" (p. 5 ✓) |
 | is_agentic | null (p. 5 ✓) |
@@ -417,22 +418,22 @@ Operational diagram without effect sizes or descriptive numbers.
 | arm_label | "Experimental group" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "insurance service managers from three multinational networked insurance companies" (p. 5 ✓) |
+| sample_population | "insurance service managers" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["Europe"] (p. 5 ✓) |
 | n_arm | 124 (p. 5 ✓) |
 | arm_description | "Used the AI-powered chatbot program 'Insured Bot' integrated into their workflow for a three-month period." (p. 5 ✓) |
-| arm_notes | null |
+| arm_notes | "Managers accessed a chatbot named Insured Bot, integrated with AI and internal company databases." |
 | ai_model | "Insured Bot" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 5 ✓) |
+| ai_role | "open_ended_assistance" (p. 6 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 45 result row(s) (21 reference-arm rows, 42 marked main). Quotes found: 113/113.
+1 task(s), 2 arm(s), 45 result row(s) (21 reference-arm rows, 42 marked main). Quotes found: 114/114.
 
 ### Result rows
 
@@ -484,7 +485,7 @@ Operational diagram without effect sizes or descriptive numbers.
 | T1 | T1 |  | Counterproductive Work Behavior (IWPQ) | full sample | post-program implementation versus before program implementation | reference | ✓ |  |  |  |  |  |  | Table 5, col d Cohen, row Within the group |
 | T1 | T1 | T1 | Counterproductive Work Behavior (IWPQ) | full sample | post-program implementation versus before program implementation | main | ✓ |  |  |  | 0.796 |  | 0.002 | Table 5, col d Cohen, row Within the group |
 
-### Checks: 7 failing, 0 warnings
+### Checks: 10 failing, 50 warnings
 
 - **fail** `tasks[0].results[32]` vs_self: vs_arm equals arm
 - **fail** `tasks[0].results[34]` vs_self: vs_arm equals arm
@@ -493,3 +494,56 @@ Operational diagram without effect sizes or descriptive numbers.
 - **fail** `tasks[0].results[40]` vs_self: vs_arm equals arm
 - **fail** `tasks[0].results[42]` vs_self: vs_arm equals arm
 - **fail** `tasks[0].results[44]` vs_self: vs_arm equals arm
+- **fail** `estimates[est_post_iwpq_cp_rob]` source_cell_mismatch: effect 0.551 is not printed in the cited cell “0.409” (Table 6, row “Program”, column “B”)
+- **fail** `estimates[est_post_iwpq_cwb_rob]` source_cell_mismatch: effect -0.597 is not printed in the cited cell “0.409” (Table 6, row “Program”, column “B”)
+- **fail** `estimates[est_post_iwpq_tp_rob]` duplicate_source_cell: 3 estimates cite the same cell (Table 6, row 1, column 1): est_post_iwpq_tp_rob, est_post_iwpq_cp_rob, est_post_iwpq_cwb_rob
+- **warn** `estimates[est_pre_k1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'd Cohen', 'row': 'k1 Between groups', 'page': 11}
+- **warn** `estimates[est_pre_k2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'd Cohen', 'row': 'k2 Between groups', 'page': 11}
+- **warn** `estimates[est_pre_k3]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'd Cohen', 'row': 'k3 Between groups', 'page': 11}
+- **warn** `estimates[est_pre_k4]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'd Cohen', 'row': 'k4 Between groups', 'page': 11}
+- **warn** `estimates[est_post_k1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'd Cohen', 'row': 'k1 Between groups', 'page': 12}
+- **warn** `estimates[est_post_k2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'd Cohen', 'row': 'k2 Between groups', 'page': 12}
+- **warn** `estimates[est_post_k3]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'd Cohen', 'row': 'k3 Between groups', 'page': 12}
+- **warn** `estimates[est_post_k4]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'd Cohen', 'row': 'k4 Between groups', 'page': 12}
+- **warn** `estimates[est_post_iwpq_cp_rob]` number_not_in_source_row: se = 0.167 is not in the cited row “Program” nor its SE row
+- **warn** `estimates[est_post_iwpq_cwb_rob]` number_not_in_source_row: se = 0.092 is not in the cited row “Program” nor its SE row
+- **warn** `estimates[est_within_k1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'd Cohen', 'row': 'Within the group', 'page': 12}
+- **warn** `estimates[est_within_k2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'd Cohen', 'row': 'Within the group', 'page': 12}
+- **warn** `estimates[est_within_k3]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'd Cohen', 'row': 'Within the group', 'page': 12}
+- **warn** `estimates[est_within_k4]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'd Cohen', 'row': 'Within the group', 'page': 12}
+- **warn** `estimates[est_within_iwpq_tp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'd Cohen', 'row': 'Within the group', 'page': 12}
+- **warn** `estimates[est_within_iwpq_cp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'd Cohen', 'row': 'Within the group', 'page': 12}
+- **warn** `estimates[est_within_iwpq_cwb]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'd Cohen', 'row': 'Within the group', 'page': 12}
+- **warn** `exhibits[Table 4].panels[0].rows[0]` exhibit_row_unreferenced: row “k1” of Table 4 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 4].panels[0].rows[1]` exhibit_row_unreferenced: row “k2” of Table 4 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 4].panels[0].rows[2]` exhibit_row_unreferenced: row “k3” of Table 4 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 4].panels[0].rows[3]` exhibit_row_unreferenced: row “k4” of Table 4 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 4].panels[0].header[1]` exhibit_column_unreferenced: column “” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[2]` exhibit_column_unreferenced: column “Mean (EG)” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[3]` exhibit_column_unreferenced: column “Mean (CG)” of Table 4 is never cited although the panel is in use
+- **warn** `exhibits[Table 5].panels[0].rows[0]` exhibit_row_unreferenced: row “k1” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[1]` exhibit_row_unreferenced: row “” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[2]` exhibit_row_unreferenced: row “k2” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[3]` exhibit_row_unreferenced: row “” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[4]` exhibit_row_unreferenced: row “k3” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[5]` exhibit_row_unreferenced: row “” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[6]` exhibit_row_unreferenced: row “k4” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[7]` exhibit_row_unreferenced: row “” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[9]` exhibit_row_unreferenced: row “” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[11]` exhibit_row_unreferenced: row “” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[13]` exhibit_row_unreferenced: row “” of Table 5 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].header[1]` exhibit_column_unreferenced: column “” of Table 5 is never cited although the panel is in use
+- **warn** `exhibits[Table 5].panels[0].header[2]` exhibit_column_unreferenced: column “Mean (EG)” of Table 5 is never cited although the panel is in use
+- **warn** `exhibits[Table 5].panels[0].header[3]` exhibit_column_unreferenced: column “Mean (CG)” of Table 5 is never cited although the panel is in use
+- **warn** `exhibits[Table 6].panels[0].rows[2]` exhibit_row_unreferenced: row “Job Environment Dissatisfaction” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[3]` exhibit_row_unreferenced: row “Chronic Stress” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[4]` exhibit_row_unreferenced: row “Labor Demotivation” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[6]` exhibit_row_unreferenced: row “Program” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[7]` exhibit_row_unreferenced: row “Job Environment Dissatisfaction” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[8]` exhibit_row_unreferenced: row “Chronic Stress” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[9]` exhibit_row_unreferenced: row “Labor Demotivation” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[11]` exhibit_row_unreferenced: row “Program” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[12]` exhibit_row_unreferenced: row “Job Environment Dissatisfaction” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[13]` exhibit_row_unreferenced: row “Chronic Stress” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].rows[14]` exhibit_row_unreferenced: row “Labor Demotivation” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].header[3]` exhibit_column_unreferenced: column “Beta” of Table 6 is never cited although the panel is in use

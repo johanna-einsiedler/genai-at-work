@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative artificial intelligence produces differential academic outcomes across socioeconomic, linguistic, and disability contexts (c3dd2c565d1b)
 
-Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 111,921 input and 75,735 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:58 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 112,991 input and 74,969 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -445,9 +445,10 @@ Shows intersectional effects of AI use.
 |---|---|
 | scale | "micro" (p. 5 ✓) |
 | research_design | "online_rct" (p. 8 ✓) |
+| identification_strategy | "random_assignment" (p. 7 ✓) |
 | experimental_design | "within_person" (p. 5 ✓) |
 | unit_of_analysis | "individual" (p. 5 ✓) |
-| data_source | ["experimental_data"] (p. 1 ✓) |
+| data_source | ["experimental_data"] (p. 5 ✓) |
 | period_start_year | 2024 (p. 7 ✓) |
 | period_start_month | 9 |
 | period_end_year | 2025 (p. 7 ✓) |
@@ -455,9 +456,9 @@ Shows intersectional effects of AI use.
 | sample_size | 240 (p. 5 ✓) |
 | preregistered | "yes" (p. 5 ✓) |
 | incentivized | "no" (p. 7 ✓) |
-| focus_topic | ["inequality"] (p. 4 ✓) |
-| focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "The study uses a counterbalanced within-subjects design to test the differential effects of generative AI on academic writing across socioeconomic, linguistic, and disability contexts." |
+| focus_topic | ["inequality"] (p. 5 ✓) |
+| focus_dimension | ["supply"] (p. 5 ✓) |
+| study_notes | "The study is a within-subjects counterbalanced design investigating differential effects of generative AI across socioeconomic, linguistic, and disability status." |
 
 ### Task T1
 
@@ -469,7 +470,7 @@ Shows intersectional effects of AI use.
 | soc_major_group | "not_applicable" (p. 7 ✓) |
 | task_structure | "open_ended" (p. 8 ✓) |
 | task_embodiment | "remote" (p. 8 ✓) |
-| task_notes | "Participants completed two academic writing tasks per session, matched for difficulty." |
+| task_notes | "Participants wrote academic essays on education policy topics. Task performance was rated by independent experts." |
 
 **Arm C**
 
@@ -479,14 +480,14 @@ Shows intersectional effects of AI use.
 | arm_label | "Without AI assistance" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 7 ✓) |
-| sample_population | "university students" (p. 1 ✓) |
-| sample_population_type | "students" (p. 1 ✓) |
-| sample_expertise | "intermediate" (p. 7 ✓) |
+| sample_population | "university students" (p. 5 ✓) |
+| sample_population_type | "students" (p. 5 ✓) |
+| sample_expertise | "novice" (p. 7 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Africa", "Mexico", "Norway", "India", "Qatar", "United States", "United Kingdom", "Australia"] (p. 5 ✓) |
 | n_arm | 240 (p. 5 ✓) |
 | arm_description | "Wrote essays using standard word-processing software with basic spell-check tools but without access to generative AI systems." (p. 7 ✓) |
-| arm_notes | null |
+| arm_notes | "Participants were given standard word-processing tools and simple spell check." |
 | ai_model | null (p. 7 ✓) |
 | ai_role | "none" (p. 7 ✓) |
 | is_agentic | null (p. 7 ✓) |
@@ -500,22 +501,22 @@ Shows intersectional effects of AI use.
 | arm_label | "With ChatGPT access" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "university students" (p. 1 ✓) |
-| sample_population_type | "students" (p. 1 ✓) |
-| sample_expertise | "intermediate" (p. 7 ✓) |
+| sample_population | "university students" (p. 5 ✓) |
+| sample_population_type | "students" (p. 5 ✓) |
+| sample_expertise | "novice" (p. 7 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Africa", "Mexico", "Norway", "India", "Qatar", "United States", "United Kingdom", "Australia"] (p. 5 ✓) |
 | n_arm | 240 (p. 5 ✓) |
 | arm_description | "Unrestricted access to ChatGPT-4 through a custom interface." (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT-4 (GPT-4 model, version as of October 2024)" (p. 7 ✓) |
+| ai_model | "ChatGPT-4" (p. 7 ✓) |
 | ai_role | "open_ended_assistance" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 7 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 58 result row(s) (29 reference-arm rows, 58 marked main). Quotes found: 131/131.
+1 task(s), 2 arm(s), 58 result row(s) (29 reference-arm rows, 58 marked main). Quotes found: 132/132.
 
 ### Result rows
 
@@ -598,10 +599,11 @@ Shows intersectional effects of AI use.
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 3 of 3
 - estimands: 24 in both runs, 7 only here, 13 only in r2
 - estimates: 22 stable, 4 with a differing field, 3 without a counterpart in r2, 0 extra in r2 (5 matched by their cell under another estimand)
-- design cells equal: study 12/12, tasks 4/4, arms 16/16
+- design cells equal: study 12/13, tasks 4/4, arms 16/16
 
 Disagreements:
 
+- `study.incentivized`: the runs give 'no' and 'not_stated'
 - `tasks[0].results[37]`: estimate est_19: run r2 gives mean_ref=52, sd_ref=12, mean_treat=58, sd_treat=14
 - `tasks[0].results[39]`: estimate est_20: run r2 gives mean_ref=45, sd_ref=12, mean_treat=42, sd_treat=11
 - `tasks[0].results[55]`: estimate est_30: run r2 gives effect_value=31.0

@@ -6,15 +6,15 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-02 06:31",
+ "schema_hash": "6c52644521",
+ "extracted_at": "2026-11-04 01:07",
  "abstract_withheld": true,
  "n_tasks": 5,
  "n_arms": 10,
  "n_results": 124,
- "quotes_total": 389,
- "quotes_failed": 0,
- "issues_fail": 29,
+ "quotes_total": 390,
+ "quotes_failed": 8,
+ "issues_fail": 37,
  "issues_warn": 100,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 26,
@@ -22,86 +22,94 @@
   "ratio": 0.7692307692307693
  },
  "usage": {
-  "input_tokens": 140219,
-  "output_tokens": 66996,
-  "thinking_tokens": 57144
+  "input_tokens": 45722,
+  "output_tokens": 10183,
+  "thinking_tokens": 5798
  },
  "record": {
   "study": {
    "scale": {
-    "value": "meso",
-    "quote": "just under five thousand software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-    "page": 2,
+    "value": "micro",
+    "quote": "This study evaluates the effect of generative AI on software developer productivity",
+    "page": 1,
     "_check": "page"
    },
    "research_design": {
     "value": "field_rct",
-    "quote": "three large-scale randomized controlled trials in real-world environments",
+    "quote": "three large-scale randomized controlled trials in real-world environments.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "instrumental_variable",
+    "quote": "Our preferred estimates from an instrumental variable regression suggest that usage of the coding assistant causes a 26.08%",
     "page": 2,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "randomly assigned access to Copilot ... to just under five thousand software developers",
+    "quote": "randomly assigned access to Copilot... to just under five thousand software developers",
     "page": 2,
     "_check": "fragments"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "For each experiment, we observe data at the developer-week level.",
+    "quote": "We observe data at the developer-week level.",
     "page": 10,
     "proposed": null,
     "_check": "page"
    },
    "data_source": {
     "value": [
-     "experimental_data",
-     "private_admin_data"
+     "private_admin_data",
+     "experimental_data"
     ],
-    "quote": "By observing the developers’ GitHub activity, we can analyze many of the output metrics that are part of their workflow.",
-    "page": 6,
+    "quote": "These experiments were run as part of the ordinary course of business at these companies... the companies kindly shared the resulting data with us.",
+    "page": 2,
     "proposed": null,
-    "_check": "page"
+    "_check": "fragments"
    },
    "period_start_year": {
     "value": 2022,
-    "quote": "Jan 2022–Apr 2024",
+    "quote": "Jan 2022",
     "page": 5,
-    "_check": "page"
+    "_check": "table_cells"
    },
    "period_start_month": 1,
    "period_end_year": {
     "value": 2024,
-    "quote": "Jan 2022–Apr 2024",
+    "quote": "Apr 2024",
     "page": 5,
-    "_check": "page"
+    "_check": "table_cells"
    },
    "period_end_month": 4,
    "sample_size": {
     "value": 5120,
-    "quote": "Sample Size 1,746 developers 320 developers 3,054 developers",
+    "quote": "1,746 developers 320 developers 3,054 developers",
     "page": 5,
     "_check": "page"
    },
    "preregistered": {
-    "value": "no",
-    "quote": "This RCT was post-registered as AEARCTR-0014530 (Peng 2024).",
+    "value": "yes",
+    "quote": "This RCT was post-registered as AEARCTR-0014530",
     "page": 1,
     "_check": "page"
    },
    "incentivized": {
     "value": "not_stated",
-    "quote": "These experiments were run as part of the ordinary course of business at these companies",
-    "page": 2,
+    "quote": "to ensure they used GitHub Copilot in their natural work environment.",
+    "page": 5,
     "_check": "page"
    },
    "focus_topic": {
     "value": [
-     "productivity"
+     "productivity",
+     "inequality"
     ],
-    "quote": "This paper investigates how generative AI affects the productivity of knowledge workers",
-    "page": 2,
+    "quote": "generative AI yields greater productivity gains for lower-ability workers",
+    "page": 3,
     "proposed": null,
     "_check": "page"
    },
@@ -109,44 +117,44 @@
     "value": [
      "supply"
     ],
-    "quote": "This paper investigates how generative AI affects the productivity of knowledge workers",
+    "quote": "investigates how generative AI affects the productivity of knowledge workers",
     "page": 2,
     "_check": "page"
    },
-   "study_notes": "The paper combines three field RCTs into one overall analysis using a weighted IV design to account for staggered uptake by the control group.",
+   "study_notes": "Three field experiments at Microsoft, Accenture, and an anonymous company using assignment as an IV to estimate LATE. Evaluates effects on pull requests, commits, and builds.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear descriptions of RCTs in real-world settings."
+     "notes": "Clearly states it is a field RCT and IV."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "engineering, designing, and testing software products and services",
+    "task_name": "Microsoft",
     "task_label": {
      "value": "programming",
-     "quote": "building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products",
+     "quote": "building a wide range of software within Microsoft",
      "page": 5,
      "proposed": null,
      "_check": "page"
     },
     "soc_major_group": {
      "value": "15",
-     "quote": "software developers",
-     "page": 1,
+     "quote": "software developers at Microsoft",
+     "page": 5,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "before any code changes can be added to the main product, they must pass through automated checks and reviews by other team members",
-     "page": 29,
+     "quote": "A pull request will lead to a code review, often by a more senior software developer. If this review is passed, the code will be merged",
+     "page": 6,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "building a wide range of software within Microsoft",
+     "quote": "They may work in a team or individually, depending on their task and team structure.",
      "page": 5,
      "_check": "page"
     },
@@ -157,32 +165,32 @@
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "engineering, designing, and testing software products and services",
-     "quote": "engineering, designing, and testing software products and services",
-     "page": 5,
+     "value": "A pull request can be thought of as a unit of work for software developers. Within an organization, the scope of a pull request is likely to remain relatively stable over time",
+     "quote": "A pull request can be thought of as a unit of work for software developers. Within an organization, the scope of a pull request is likely to remain relatively stable over time",
+     "page": 6,
      "_check": "page"
     },
     "interdependence": {
-     "value": "before any code changes can be added to the main product, they must pass through automated checks and reviews by other team members",
-     "quote": "before any code changes can be added to the main product, they must pass through automated checks and reviews by other team members",
+     "value": "The company also uses automated systems that test code and deploy updates (CI/CD pipelines), plus real-time monitoring tools",
+     "quote": "The company also uses automated systems that test code and deploy updates (CI/CD pipelines), plus real-time monitoring tools",
      "page": 29,
      "_check": "page"
     },
     "resources_context": {
-     "value": "automated systems that test code and deploy updates (CI/CD pipelines), plus real-time monitoring tools",
-     "quote": "automated systems that test code and deploy updates (CI/CD pipelines), plus real-time monitoring tools",
+     "value": "maintaining and evolving long-lived first-party products and cloud services",
+     "quote": "maintaining and evolving long-lived first-party products and cloud services",
      "page": 29,
      "_check": "page"
     },
-    "task_notes": "Software development tasks at Microsoft.",
+    "task_notes": "Microsoft experiment",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Well described software development setting."
+      "notes": "Well described software engineering tasks."
      },
      "complexity": {
       "level": "high",
-      "notes": "Described explicitly in appendix."
+      "notes": "Task dimensions are clear."
      }
     },
     "outcomes": [
@@ -310,27 +318,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "developers primarily located in the United States",
-       "quote": "developers primarily located in the United States",
+       "value": "1,746 developers primarily located in the United States.",
+       "quote": "1,746 developers primarily located in the United States.",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "developers primarily located in the United States",
-       "page": 5,
+       "quote": "software developers at Microsoft",
+       "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "ranging from entry-level developers to managers",
+       "value": "expert",
+       "quote": "building a wide range of software within Microsoft",
        "page": 5,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "1,746 developers primarily located in the United States",
+       "quote": "1,746 developers primarily located in the United States.",
        "page": 5,
        "_check": "page"
       },
@@ -338,7 +346,7 @@
        "value": [
         "United States"
        ],
-       "quote": "developers primarily located in the United States",
+       "quote": "primarily located in the United States.",
        "page": 5,
        "_check": "page"
       },
@@ -354,29 +362,29 @@
        "page": 5,
        "_check": "page"
       },
-      "arm_notes": "The control group was later given access due to early experiment termination.",
+      "arm_notes": "Control arm for Microsoft",
       "ai_model": {
        "value": null,
-       "quote": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
+       "quote": "the control group did not have access for eight (Microsoft)",
        "page": 5,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
+       "quote": "the control group did not have access for eight (Microsoft)",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
+       "quote": "the control group did not have access for eight (Microsoft)",
        "page": 5,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
+       "quote": "the control group did not have access for eight (Microsoft)",
        "page": 5,
        "_check": "page"
       },
@@ -399,27 +407,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "developers primarily located in the United States",
-       "quote": "developers primarily located in the United States",
+       "value": "1,746 developers primarily located in the United States.",
+       "quote": "1,746 developers primarily located in the United States.",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "developers primarily located in the United States",
-       "page": 5,
+       "quote": "software developers at Microsoft",
+       "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "ranging from entry-level developers to managers",
+       "value": "expert",
+       "quote": "building a wide range of software within Microsoft",
        "page": 5,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "1,746 developers primarily located in the United States",
+       "quote": "1,746 developers primarily located in the United States.",
        "page": 5,
        "_check": "page"
       },
@@ -427,7 +435,7 @@
        "value": [
         "United States"
        ],
-       "quote": "developers primarily located in the United States",
+       "quote": "primarily located in the United States.",
        "page": 5,
        "_check": "page"
       },
@@ -443,36 +451,36 @@
        "page": 5,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "Treatment arm for Microsoft",
       "ai_model": {
        "value": "GitHub Copilot",
-       "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-       "page": 2,
+       "quote": "opportunity to sign up for GitHub Copilot.",
+       "page": 5,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "used GitHub Copilot in their natural work environment",
-       "page": 5,
+       "quote": "an intelligent autocompletion tool.",
+       "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "acts as an intelligent autocompletion tool",
+       "quote": "an intelligent autocompletion tool.",
        "page": 4,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "randomly assigned to be able to access GitHub Copilot",
-       "page": 5,
+       "quote": "randomly assigned access to Copilot",
+       "page": 2,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment arm using GitHub Copilot."
+        "notes": "Clearly described treatment arm."
        }
       }
      }
@@ -4590,23 +4598,23 @@
    },
    {
     "task_id": "T2",
-    "task_name": "software development work focuses on client projects across various industries",
+    "task_name": "Accenture",
     "task_label": {
      "value": "programming",
-     "quote": "software development work focuses on client projects across various industries",
+     "quote": "resolving client issues and providing support for pre-existing applications",
      "page": 29,
      "proposed": null,
      "_check": "page"
     },
     "soc_major_group": {
      "value": "15",
-     "quote": "software developers",
-     "page": 2,
+     "quote": "software development work focuses on client projects",
+     "page": 29,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "understand the client’s business needs, design solutions, write code, and test that everything works properly",
+     "quote": "build entirely new software systems, improve existing ones, or fix problems when things break.",
      "page": 29,
      "_check": "page"
     },
@@ -4617,15 +4625,14 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "learning multiple programming languages and gain skills across various types of software and computer systems",
-     "quote": "learn multiple programming languages and gain skills across various types of software and computer systems",
+     "value": "understand the client's business needs, design solutions, write code, and test that everything works properly",
+     "quote": "understand the client's business needs, design solutions, write code, and test that everything works properly",
      "page": 29,
-     "model_quote": "learning multiple programming languages and gain skills across various types of software and computer systems",
-     "_check": "snapped"
+     "_check": "page"
     },
     "goal_path_specification": {
-     "value": "understand the client’s business needs, design solutions, write code, and test that everything works properly",
-     "quote": "understand the client’s business needs, design solutions, write code, and test that everything works properly",
+     "value": "build entirely new software systems, improve existing ones, or fix problems when things break.",
+     "quote": "build entirely new software systems, improve existing ones, or fix problems when things break.",
      "page": 29,
      "_check": "page"
     },
@@ -4636,20 +4643,20 @@
      "_check": "page"
     },
     "resources_context": {
-     "value": "pull requests modify a client’s live codebase rather than an internal one",
-     "quote": "pull requests modify a client’s live codebase rather than an internal one",
-     "page": 30,
+     "value": "assigned to specific client engagements spanning various industries, including banking, insurance, telecommunications, and public services.",
+     "quote": "assigned to specific client engagements spanning various industries, including banking, insurance, telecommunications, and public services.",
+     "page": 29,
      "_check": "page"
     },
-    "task_notes": "Accenture software developers working on client code bases.",
+    "task_notes": "Accenture experiment",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Accenture specific task described."
+      "notes": "Clearly described client software dev."
      },
      "complexity": {
       "level": "high",
-      "notes": "Explicit details available in appendix."
+      "notes": "Accenture developers' tasks."
      }
     },
     "outcomes": [
@@ -4711,37 +4718,37 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Accenture offices located in Southeast Asia",
-       "quote": "Accenture offices located in Southeast Asia",
-       "page": 6,
-       "_check": "page"
+       "value": "320 developers... Accenture offices located in Southeast Asia.",
+       "quote": "320 developers... Accenture offices located in Southeast Asia.",
+       "page": 5,
+       "_check": "fragments"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "Accenture offices located in Southeast Asia",
-       "page": 6,
+       "quote": "software development work focuses on client projects",
+       "page": 29,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "developers learn multiple programming languages and gain skills across various types of software and computer systems",
+       "value": "expert",
+       "quote": "software development work focuses on client projects",
        "page": 29,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "320 developers",
-       "page": 6,
-       "_check": "page"
+       "quote": "320 developers... Accenture offices located in Southeast Asia.",
+       "page": 5,
+       "_check": "fragments"
       },
       "countries": {
        "value": [
         "Southeast Asia"
        ],
-       "quote": "Accenture offices located in Southeast Asia",
-       "page": 6,
-       "_check": "page"
+       "quote": "Accenture offices located in Southeast Asia.",
+       "page": 5,
+       "_check": "other_page"
       },
       "n_arm": {
        "value": null,
@@ -4758,33 +4765,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
-       "page": 6,
+       "quote": "the control group did not have access",
+       "page": 5,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
-       "page": 6,
+       "quote": "the control group did not have access",
+       "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
-       "page": 6,
+       "quote": "the control group did not have access",
+       "page": 5,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
-       "page": 6,
+       "quote": "the control group did not have access",
+       "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Accenture control condition."
+        "notes": "Accenture control arm."
        }
       }
      },
@@ -4800,37 +4807,37 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Accenture offices located in Southeast Asia",
-       "quote": "Accenture offices located in Southeast Asia",
-       "page": 6,
-       "_check": "page"
+       "value": "320 developers... Accenture offices located in Southeast Asia.",
+       "quote": "320 developers... Accenture offices located in Southeast Asia.",
+       "page": 5,
+       "_check": "fragments"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "Accenture offices located in Southeast Asia",
-       "page": 6,
+       "quote": "software development work focuses on client projects",
+       "page": 29,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "developers learn multiple programming languages and gain skills across various types of software and computer systems",
+       "value": "expert",
+       "quote": "software development work focuses on client projects",
        "page": 29,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "320 developers",
-       "page": 6,
-       "_check": "page"
+       "quote": "320 developers... Accenture offices located in Southeast Asia.",
+       "page": 5,
+       "_check": "fragments"
       },
       "countries": {
        "value": [
         "Southeast Asia"
        ],
-       "quote": "Accenture offices located in Southeast Asia",
-       "page": 6,
-       "_check": "page"
+       "quote": "Accenture offices located in Southeast Asia.",
+       "page": 5,
+       "_check": "other_page"
       },
       "n_arm": {
        "value": null,
@@ -4847,33 +4854,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": "GitHub Copilot",
-       "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-       "page": 2,
+       "quote": "eligible to sign up for GitHub Copilot.",
+       "page": 6,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot.",
-       "page": 6,
+       "quote": "an intelligent autocompletion tool.",
+       "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "acts as an intelligent autocompletion tool",
+       "quote": "an intelligent autocompletion tool.",
        "page": 4,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "randomly assigned to be able to access GitHub Copilot",
-       "page": 5,
+       "quote": "randomly assigned access to Copilot",
+       "page": 2,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Accenture treatment condition."
+        "notes": "Accenture treatment arm."
        }
       }
      }
@@ -6987,23 +6994,23 @@
    },
    {
     "task_id": "T3",
-    "task_name": "firmware developers ... factory-automation engineers ... integration engineers",
+    "task_name": "Anonymous Co",
     "task_label": {
      "value": "programming",
-     "quote": "write code that runs on the computer chips that control hardware components",
+     "quote": "write code that runs on the computer chips that control hardware components, (ii) factory-automation engineers who build supervisory control software for assembly lines, and (iii) integration engineers who link production equipment with plant-wide IT and quality systems.",
      "page": 29,
      "proposed": null,
      "_check": "page"
     },
     "soc_major_group": {
      "value": "15",
-     "quote": "software developers",
-     "page": 2,
+     "quote": "firmware developers who write code",
+     "page": 29,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "combine software updates into planned releases, prioritizing reliability over rapid changes",
+     "quote": "combine software updates into planned releases, prioritizing reliability over rapid changes.",
      "page": 29,
      "_check": "page"
     },
@@ -7014,38 +7021,38 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "write code that runs on the computer chips that control hardware components",
-     "quote": "write code that runs on the computer chips that control hardware components",
+     "value": "firmware developers who write code that runs on the computer chips... factory-automation engineers... integration engineers",
+     "quote": "firmware developers who write code that runs on the computer chips... factory-automation engineers... integration engineers",
      "page": 29,
-     "_check": "page"
+     "_check": "fragments"
     },
     "goal_path_specification": {
-     "value": "build supervisory control software for assembly lines",
-     "quote": "build supervisory control software for assembly lines",
+     "value": "combine software updates into planned releases, prioritizing reliability over rapid changes.",
+     "quote": "combine software updates into planned releases, prioritizing reliability over rapid changes.",
      "page": 29,
      "_check": "page"
     },
     "interdependence": {
-     "value": "combine software updates into planned releases, prioritizing reliability over rapid changes",
-     "quote": "combine software updates into planned releases, prioritizing reliability over rapid changes",
+     "value": "combine software updates into planned releases, prioritizing reliability over rapid changes.",
+     "quote": "combine software updates into planned releases, prioritizing reliability over rapid changes.",
      "page": 29,
      "_check": "page"
     },
     "resources_context": {
-     "value": "integration engineers who link production equipment with plant-wide IT and quality systems",
-     "quote": "integration engineers who link production equipment with plant-wide IT and quality systems",
+     "value": "runs on the computer chips that control hardware components... assembly lines... production equipment",
+     "quote": "runs on the computer chips that control hardware components... assembly lines... production equipment",
      "page": 29,
-     "_check": "page"
+     "_check": "fragments"
     },
-    "task_notes": "Anonymous hardware manufacturer firmware developers.",
+    "task_notes": "Anonymous Company experiment",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Anonymous firm described in appendix."
+      "notes": "Anonymous company devs"
      },
      "complexity": {
       "level": "high",
-      "notes": "Explicit details in appendix."
+      "notes": "Described based on qualitative notes"
      }
     },
     "outcomes": [
@@ -7074,37 +7081,35 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "developers ... at an anonymous Fortune 100 electronics manufacturing company",
-       "quote": "an anonymous Fortune 100 electronics manufacturing company",
-       "page": 2,
-       "model_quote": "developers ... at an anonymous Fortune 100 electronics manufacturing company",
-       "_check": "snapped"
+       "value": "3,054 developers who were all eventually invited to use Copilot.",
+       "quote": "3,054 developers who were all eventually invited to use Copilot.",
+       "page": 6,
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "an anonymous Fortune 100 electronics manufacturing company",
-       "page": 2,
+       "quote": "firmware developers who write code",
+       "page": 29,
        "proposed": null,
-       "model_quote": "developers ... at an anonymous Fortune 100 electronics manufacturing company",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "firmware developers ... factory-automation engineers ... integration engineers",
+       "value": "expert",
+       "quote": "firmware developers who write code",
        "page": 29,
-       "_check": "fragments"
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "3,054 developers",
+       "quote": "3,054 developers who were all eventually invited to use Copilot.",
        "page": 6,
        "_check": "page"
       },
       "countries": {
        "value": [
-        "unspecified"
+        "online, unspecified"
        ],
-       "quote": "anonymous Fortune 100 electronics manufacturing company",
+       "quote": "Fortune 100 electronics manufacturing company",
        "page": 2,
        "_check": "page"
       },
@@ -7123,33 +7128,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "all users gained access to the tool over two months, but access dates were randomized",
+       "quote": "gaining access six weeks before others.",
        "page": 5,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "all users gained access to the tool over two months, but access dates were randomized",
+       "quote": "gaining access six weeks before others.",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "all users gained access to the tool over two months, but access dates were randomized",
+       "quote": "gaining access six weeks before others.",
        "page": 5,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "all users gained access to the tool over two months, but access dates were randomized",
+       "quote": "gaining access six weeks before others.",
        "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Anonymous firm control before access."
+        "notes": "Anonymous company staggered rollout control."
        }
       }
      },
@@ -7165,37 +7170,35 @@
        "_check": "other_page"
       },
       "sample_population": {
-       "value": "developers ... at an anonymous Fortune 100 electronics manufacturing company",
-       "quote": "an anonymous Fortune 100 electronics manufacturing company",
-       "page": 2,
-       "model_quote": "developers ... at an anonymous Fortune 100 electronics manufacturing company",
-       "_check": "snapped"
+       "value": "3,054 developers who were all eventually invited to use Copilot.",
+       "quote": "3,054 developers who were all eventually invited to use Copilot.",
+       "page": 6,
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "an anonymous Fortune 100 electronics manufacturing company",
-       "page": 2,
+       "quote": "firmware developers who write code",
+       "page": 29,
        "proposed": null,
-       "model_quote": "developers ... at an anonymous Fortune 100 electronics manufacturing company",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "firmware developers ... factory-automation engineers ... integration engineers",
+       "value": "expert",
+       "quote": "firmware developers who write code",
        "page": 29,
-       "_check": "fragments"
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "3,054 developers",
+       "quote": "3,054 developers who were all eventually invited to use Copilot.",
        "page": 6,
        "_check": "page"
       },
       "countries": {
        "value": [
-        "unspecified"
+        "online, unspecified"
        ],
-       "quote": "anonymous Fortune 100 electronics manufacturing company",
+       "quote": "Fortune 100 electronics manufacturing company",
        "page": 2,
        "_check": "page"
       },
@@ -7214,33 +7217,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": "GitHub Copilot",
-       "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-       "page": 2,
+       "quote": "eventually invited to use Copilot.",
+       "page": 6,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023",
-       "page": 6,
+       "quote": "an intelligent autocompletion tool.",
+       "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "acts as an intelligent autocompletion tool",
+       "quote": "an intelligent autocompletion tool.",
        "page": 4,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "all users gained access to the tool over two months, but access dates were randomized",
+       "quote": "access dates were randomized",
        "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Anonymous firm treatment arm."
+        "notes": "Anonymous company staggered rollout treatment."
        }
       }
      }
@@ -7580,73 +7583,65 @@
    },
    {
     "task_id": "T4",
-    "task_name": "another experiment conducted by Accenture in April 2023",
+    "task_name": "Accenture First",
     "task_label": {
      "value": "programming",
-     "quote": "of the developers participating in this experiment",
+     "quote": "Accenture experiment... in April 2023... abandoned",
      "page": 32,
      "proposed": null,
-     "model_quote": "software developers participating in this experiment",
-     "_check": "snapped"
+     "_check": "fragments"
     },
     "soc_major_group": {
      "value": "15",
-     "quote": "of the developers participating in this experiment",
+     "quote": "Accenture experiment... in April 2023... abandoned",
      "page": 32,
-     "model_quote": "software developers participating in this experiment",
-     "_check": "snapped"
+     "_check": "fragments"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "of the developers participating in this experiment",
+     "quote": "Accenture experiment... abandoned",
      "page": 32,
-     "model_quote": "software developers participating in this experiment",
-     "_check": "snapped"
+     "_check": "fragments"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "of the developers participating in this experiment",
+     "quote": "Accenture experiment... abandoned",
      "page": 32,
-     "model_quote": "software developers participating in this experiment",
-     "_check": "snapped"
+     "_check": "fragments"
     },
     "knowledge_education": {
-     "value": "software developers participating in this experiment",
-     "quote": "of the developers participating in this experiment",
+     "value": "Accenture experiment... abandoned",
+     "quote": "Accenture experiment... abandoned",
      "page": 32,
-     "model_quote": "software developers participating in this experiment",
-     "_check": "snapped"
+     "_check": "fragments"
     },
     "goal_path_specification": {
-     "value": "software developers participating in this experiment",
-     "quote": "of the developers participating in this experiment",
+     "value": "Accenture experiment... abandoned",
+     "quote": "Accenture experiment... abandoned",
      "page": 32,
-     "model_quote": "software developers participating in this experiment",
-     "_check": "snapped"
+     "_check": "fragments"
     },
     "interdependence": {
-     "value": "software developers participating in this experiment",
-     "quote": "of the developers participating in this experiment",
+     "value": "Accenture experiment... abandoned",
+     "quote": "Accenture experiment... abandoned",
      "page": 32,
-     "model_quote": "software developers participating in this experiment",
-     "_check": "snapped"
+     "_check": "fragments"
     },
     "resources_context": {
-     "value": "software developers participating in this experiment",
-     "quote": "of the developers participating in this experiment",
+     "value": "Accenture experiment... abandoned",
+     "quote": "Accenture experiment... abandoned",
      "page": 32,
-     "model_quote": "software developers participating in this experiment",
-     "_check": "snapped"
+     "_check": "fragments"
     },
-    "task_notes": "Abandoned experiment at Accenture.",
+    "task_notes": "Abandoned experiment due to layoffs.",
     "confidence": {
      "task": {
-      "level": "medium",
-      "notes": "Abandoned experiment."
+      "level": "high",
+      "notes": "Accenture abandoned experiment."
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Same as generic Accenture task."
+      "level": "high",
+      "notes": "Accenture abandoned experiment."
      }
     },
     "outcomes": [
@@ -7675,28 +7670,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Accenture offices located in Southeast Asia",
-       "quote": "Accenture offices located in Southeast Asia",
+       "value": "204 developers who were not let go for our analysis",
+       "quote": "204 developers who were not let go for our analysis",
        "page": 32,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "Accenture offices located in Southeast Asia",
+       "quote": "204 developers who were not let go for our analysis",
        "page": 32,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "of the developers participating in this experiment",
+       "value": "expert",
+       "quote": "204 developers who were not let go for our analysis",
        "page": 32,
-       "model_quote": "software developers participating in this experiment",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "204 developers",
+       "quote": "204 developers who were not let go for our analysis",
        "page": 32,
        "_check": "page"
       },
@@ -7704,7 +7698,7 @@
        "value": [
         "Southeast Asia"
        ],
-       "quote": "Accenture offices located in Southeast Asia",
+       "quote": "Accenture offices located in Southeast Asia.",
        "page": 32,
        "_check": "page"
       },
@@ -7723,33 +7717,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "imputing that nobody in the Control group adopts Copilot until October ’23",
-       "page": 32,
+       "quote": "nobody in the Control group adopts Copilot until October 2023.",
+       "page": 33,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "imputing that nobody in the Control group adopts Copilot until October ’23",
-       "page": 32,
+       "quote": "nobody in the Control group adopts Copilot until October 2023.",
+       "page": 33,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "imputing that nobody in the Control group adopts Copilot until October ’23",
-       "page": 32,
+       "quote": "nobody in the Control group adopts Copilot until October 2023.",
+       "page": 33,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "imputing that nobody in the Control group adopts Copilot until October ’23",
-       "page": 32,
+       "quote": "nobody in the Control group adopts Copilot until October 2023.",
+       "page": 33,
        "_check": "page"
       },
       "confidence": {
        "arm": {
-        "level": "medium",
-        "notes": "Abandoned experiment details."
+        "level": "high",
+        "notes": "Abandoned Accenture experiment control."
        }
       }
      },
@@ -7765,28 +7759,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Accenture offices located in Southeast Asia",
-       "quote": "Accenture offices located in Southeast Asia",
+       "value": "204 developers who were not let go for our analysis",
+       "quote": "204 developers who were not let go for our analysis",
        "page": 32,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "Accenture offices located in Southeast Asia",
+       "quote": "204 developers who were not let go for our analysis",
        "page": 32,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "of the developers participating in this experiment",
+       "value": "expert",
+       "quote": "204 developers who were not let go for our analysis",
        "page": 32,
-       "model_quote": "software developers participating in this experiment",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "204 developers",
+       "quote": "204 developers who were not let go for our analysis",
        "page": 32,
        "_check": "page"
       },
@@ -7794,7 +7787,7 @@
        "value": [
         "Southeast Asia"
        ],
-       "quote": "Accenture offices located in Southeast Asia",
+       "quote": "Accenture offices located in Southeast Asia.",
        "page": 32,
        "_check": "page"
       },
@@ -7813,33 +7806,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": "GitHub Copilot",
-       "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-       "page": 2,
+       "quote": "Copilot usage data for this experiment",
+       "page": 32,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia",
+       "quote": "Copilot usage data for this experiment",
        "page": 32,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "acts as an intelligent autocompletion tool",
-       "page": 4,
+       "quote": "Copilot usage data for this experiment",
+       "page": 32,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-       "page": 2,
+       "quote": "another experiment conducted by Accenture in April 2023",
+       "page": 32,
        "_check": "page"
       },
       "confidence": {
        "arm": {
-        "level": "medium",
-        "notes": "Abandoned experiment details."
+        "level": "high",
+        "notes": "Abandoned Accenture experiment treatment."
        }
       }
      }
@@ -7982,64 +7975,64 @@
    },
    {
     "task_id": "T5",
-    "task_name": "combine estimates across experiments",
+    "task_name": "Pooled",
     "task_label": {
      "value": "programming",
-     "quote": "combine estimates across experiments in the final column",
-     "page": 12,
+     "quote": "combined estimates across companies",
+     "page": 1,
      "proposed": null,
-     "_check": "page"
+     "_check": "not_found"
     },
     "soc_major_group": {
      "value": "15",
-     "quote": "combine estimates across experiments in the final column",
-     "page": 12,
-     "_check": "page"
+     "quote": "combined estimates across companies",
+     "page": 1,
+     "_check": "not_found"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "combine estimates across experiments in the final column",
-     "page": 12,
-     "_check": "page"
+     "quote": "combined estimates across companies",
+     "page": 1,
+     "_check": "not_found"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "combine estimates across experiments in the final column",
-     "page": 12,
-     "_check": "page"
+     "quote": "combined estimates across companies",
+     "page": 1,
+     "_check": "not_found"
     },
     "knowledge_education": {
-     "value": "combine estimates across experiments in the final column",
-     "quote": "combine estimates across experiments in the final column",
-     "page": 12,
-     "_check": "page"
+     "value": "combined estimates across companies",
+     "quote": "combined estimates across companies",
+     "page": 1,
+     "_check": "not_found"
     },
     "goal_path_specification": {
-     "value": "combine estimates across experiments in the final column",
-     "quote": "combine estimates across experiments in the final column",
-     "page": 12,
-     "_check": "page"
+     "value": "combined estimates across companies",
+     "quote": "combined estimates across companies",
+     "page": 1,
+     "_check": "not_found"
     },
     "interdependence": {
-     "value": "combine estimates across experiments in the final column",
-     "quote": "combine estimates across experiments in the final column",
-     "page": 12,
-     "_check": "page"
+     "value": "combined estimates across companies",
+     "quote": "combined estimates across companies",
+     "page": 1,
+     "_check": "not_found"
     },
     "resources_context": {
-     "value": "combine estimates across experiments in the final column",
-     "quote": "combine estimates across experiments in the final column",
-     "page": 12,
-     "_check": "page"
+     "value": "combined estimates across companies",
+     "quote": "combined estimates across companies",
+     "page": 1,
+     "_check": "not_found"
     },
-    "task_notes": "Pooled estimates.",
+    "task_notes": "Precision-weighted average of the three experiments.",
     "confidence": {
      "task": {
-      "level": "medium",
-      "notes": "Pooled estimate pseudo-task."
+      "level": "high",
+      "notes": "Pooled."
      },
      "complexity": {
-      "level": "medium",
+      "level": "high",
       "notes": "Pooled."
      }
     },
@@ -8102,28 +8095,28 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-       "quote": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-       "page": 2,
+       "value": "combine estimates across experiments",
+       "quote": "combine estimates across experiments",
+       "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-       "page": 2,
+       "quote": "combine estimates across experiments",
+       "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-       "page": 2,
+       "value": "expert",
+       "quote": "combine estimates across experiments",
+       "page": 12,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "just under five thousand software developers",
-       "page": 2,
+       "quote": "combine estimates across experiments",
+       "page": 12,
        "_check": "page"
       },
       "countries": {
@@ -8131,7 +8124,7 @@
         "United States",
         "Southeast Asia"
        ],
-       "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+       "quote": "combine estimates across experiments",
        "page": 12,
        "_check": "page"
       },
@@ -8150,33 +8143,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+       "quote": "combine estimates across experiments",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+       "quote": "combine estimates across experiments",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+       "quote": "combine estimates across experiments",
        "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+       "quote": "combine estimates across experiments",
        "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
-        "level": "medium",
-        "notes": "Pooled arms."
+        "level": "high",
+        "notes": "Pooled control."
        }
       }
      },
@@ -8192,28 +8185,28 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-       "quote": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-       "page": 2,
+       "value": "combine estimates across experiments",
+       "quote": "combine estimates across experiments",
+       "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-       "page": 2,
+       "quote": "combine estimates across experiments",
+       "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-       "page": 2,
+       "value": "expert",
+       "quote": "combine estimates across experiments",
+       "page": 12,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "just under five thousand software developers",
-       "page": 2,
+       "quote": "combine estimates across experiments",
+       "page": 12,
        "_check": "page"
       },
       "countries": {
@@ -8221,7 +8214,7 @@
         "United States",
         "Southeast Asia"
        ],
-       "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+       "quote": "combine estimates across experiments",
        "page": 12,
        "_check": "page"
       },
@@ -8240,33 +8233,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": "GitHub Copilot",
-       "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-       "page": 2,
+       "quote": "combine estimates across experiments",
+       "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+       "quote": "combine estimates across experiments",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "acts as an intelligent autocompletion tool",
-       "page": 4,
+       "quote": "combine estimates across experiments",
+       "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-       "page": 2,
+       "quote": "combine estimates across experiments",
+       "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
-        "level": "medium",
-        "notes": "Pooled arms."
+        "level": "high",
+        "notes": "Pooled treatment."
        }
       }
      }
@@ -9807,97 +9800,103 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "just under five thousand software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-   "page": 2,
+   "quote": "This study evaluates the effect of generative AI on software developer productivity",
+   "page": 1,
    "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "three large-scale randomized controlled trials in real-world environments",
+   "quote": "three large-scale randomized controlled trials in real-world environments.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "Our preferred estimates from an instrumental variable regression suggest that usage of the coding assistant causes a 26.08%",
    "page": 2,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "randomly assigned access to Copilot ... to just under five thousand software developers",
+   "quote": "randomly assigned access to Copilot... to just under five thousand software developers",
    "page": 2,
    "check": "fragments"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "For each experiment, we observe data at the developer-week level.",
+   "quote": "We observe data at the developer-week level.",
    "page": 10,
    "check": "page"
   },
   {
    "path": "study.data_source",
-   "quote": "By observing the developers’ GitHub activity, we can analyze many of the output metrics that are part of their workflow.",
-   "page": 6,
-   "check": "page"
+   "quote": "These experiments were run as part of the ordinary course of business at these companies... the companies kindly shared the resulting data with us.",
+   "page": 2,
+   "check": "fragments"
   },
   {
    "path": "study.period_start_year",
-   "quote": "Jan 2022–Apr 2024",
+   "quote": "Jan 2022",
    "page": 5,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "study.period_end_year",
-   "quote": "Jan 2022–Apr 2024",
+   "quote": "Apr 2024",
    "page": 5,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "study.sample_size",
-   "quote": "Sample Size 1,746 developers 320 developers 3,054 developers",
+   "quote": "1,746 developers 320 developers 3,054 developers",
    "page": 5,
    "check": "page"
   },
   {
    "path": "study.preregistered",
-   "quote": "This RCT was post-registered as AEARCTR-0014530 (Peng 2024).",
+   "quote": "This RCT was post-registered as AEARCTR-0014530",
    "page": 1,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "These experiments were run as part of the ordinary course of business at these companies",
-   "page": 2,
+   "quote": "to ensure they used GitHub Copilot in their natural work environment.",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "This paper investigates how generative AI affects the productivity of knowledge workers",
-   "page": 2,
+   "quote": "generative AI yields greater productivity gains for lower-ability workers",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "This paper investigates how generative AI affects the productivity of knowledge workers",
+   "quote": "investigates how generative AI affects the productivity of knowledge workers",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products",
+   "quote": "building a wide range of software within Microsoft",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "software developers",
-   "page": 1,
+   "quote": "software developers at Microsoft",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "before any code changes can be added to the main product, they must pass through automated checks and reviews by other team members",
-   "page": 29,
+   "quote": "A pull request will lead to a code review, often by a more senior software developer. If this review is passed, the code will be merged",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "building a wide range of software within Microsoft",
+   "quote": "They may work in a team or individually, depending on their task and team structure.",
    "page": 5,
    "check": "page"
   },
@@ -9909,19 +9908,19 @@
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "engineering, designing, and testing software products and services",
-   "page": 5,
+   "quote": "A pull request can be thought of as a unit of work for software developers. Within an organization, the scope of a pull request is likely to remain relatively stable over time",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "before any code changes can be added to the main product, they must pass through automated checks and reviews by other team members",
+   "quote": "The company also uses automated systems that test code and deploy updates (CI/CD pipelines), plus real-time monitoring tools",
    "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "automated systems that test code and deploy updates (CI/CD pipelines), plus real-time monitoring tools",
+   "quote": "maintaining and evolving long-lived first-party products and cloud services",
    "page": 29,
    "check": "page"
   },
@@ -9933,31 +9932,31 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "developers primarily located in the United States",
+   "quote": "1,746 developers primarily located in the United States.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "developers primarily located in the United States",
-   "page": 5,
+   "quote": "software developers at Microsoft",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "ranging from entry-level developers to managers",
+   "quote": "building a wide range of software within Microsoft",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "1,746 developers primarily located in the United States",
+   "quote": "1,746 developers primarily located in the United States.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "developers primarily located in the United States",
+   "quote": "primarily located in the United States.",
    "page": 5,
    "check": "page"
   },
@@ -9975,25 +9974,25 @@
   },
   {
    "path": "tasks[0].arms[0].ai_model",
-   "quote": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
+   "quote": "the control group did not have access for eight (Microsoft)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
+   "quote": "the control group did not have access for eight (Microsoft)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
-   "quote": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
+   "quote": "the control group did not have access for eight (Microsoft)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
-   "quote": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
+   "quote": "the control group did not have access for eight (Microsoft)",
    "page": 5,
    "check": "page"
   },
@@ -10005,31 +10004,31 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "developers primarily located in the United States",
+   "quote": "1,746 developers primarily located in the United States.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "developers primarily located in the United States",
-   "page": 5,
+   "quote": "software developers at Microsoft",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "ranging from entry-level developers to managers",
+   "quote": "building a wide range of software within Microsoft",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "1,746 developers primarily located in the United States",
+   "quote": "1,746 developers primarily located in the United States.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "developers primarily located in the United States",
+   "quote": "primarily located in the United States.",
    "page": 5,
    "check": "page"
   },
@@ -10047,43 +10046,43 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-   "page": 2,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].ai_role",
-   "quote": "used GitHub Copilot in their natural work environment",
+   "quote": "opportunity to sign up for GitHub Copilot.",
    "page": 5,
    "check": "page"
   },
   {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "an intelligent autocompletion tool.",
+   "page": 4,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "acts as an intelligent autocompletion tool",
+   "quote": "an intelligent autocompletion tool.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "randomly assigned to be able to access GitHub Copilot",
-   "page": 5,
+   "quote": "randomly assigned access to Copilot",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[1].task_label",
-   "quote": "software development work focuses on client projects across various industries",
+   "quote": "resolving client issues and providing support for pre-existing applications",
    "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[1].soc_major_group",
-   "quote": "software developers",
-   "page": 2,
+   "quote": "software development work focuses on client projects",
+   "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[1].task_structure",
-   "quote": "understand the client’s business needs, design solutions, write code, and test that everything works properly",
+   "quote": "build entirely new software systems, improve existing ones, or fix problems when things break.",
    "page": 29,
    "check": "page"
   },
@@ -10095,14 +10094,13 @@
   },
   {
    "path": "tasks[1].knowledge_education",
-   "quote": "learn multiple programming languages and gain skills across various types of software and computer systems",
+   "quote": "understand the client's business needs, design solutions, write code, and test that everything works properly",
    "page": 29,
-   "check": "snapped",
-   "model_quote": "learning multiple programming languages and gain skills across various types of software and computer systems"
+   "check": "page"
   },
   {
    "path": "tasks[1].goal_path_specification",
-   "quote": "understand the client’s business needs, design solutions, write code, and test that everything works properly",
+   "quote": "build entirely new software systems, improve existing ones, or fix problems when things break.",
    "page": 29,
    "check": "page"
   },
@@ -10114,8 +10112,8 @@
   },
   {
    "path": "tasks[1].resources_context",
-   "quote": "pull requests modify a client’s live codebase rather than an internal one",
-   "page": 30,
+   "quote": "assigned to specific client engagements spanning various industries, including banking, insurance, telecommunications, and public services.",
+   "page": 29,
    "check": "page"
   },
   {
@@ -10126,33 +10124,33 @@
   },
   {
    "path": "tasks[1].arms[0].sample_population",
-   "quote": "Accenture offices located in Southeast Asia",
-   "page": 6,
-   "check": "page"
+   "quote": "320 developers... Accenture offices located in Southeast Asia.",
+   "page": 5,
+   "check": "fragments"
   },
   {
    "path": "tasks[1].arms[0].sample_population_type",
-   "quote": "Accenture offices located in Southeast Asia",
-   "page": 6,
+   "quote": "software development work focuses on client projects",
+   "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].sample_expertise",
-   "quote": "developers learn multiple programming languages and gain skills across various types of software and computer systems",
+   "quote": "software development work focuses on client projects",
    "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].sample_representativeness",
-   "quote": "320 developers",
-   "page": 6,
-   "check": "page"
+   "quote": "320 developers... Accenture offices located in Southeast Asia.",
+   "page": 5,
+   "check": "fragments"
   },
   {
    "path": "tasks[1].arms[0].countries",
-   "quote": "Accenture offices located in Southeast Asia",
-   "page": 6,
-   "check": "page"
+   "quote": "Accenture offices located in Southeast Asia.",
+   "page": 5,
+   "check": "other_page"
   },
   {
    "path": "tasks[1].arms[0].n_arm",
@@ -10168,26 +10166,26 @@
   },
   {
    "path": "tasks[1].arms[0].ai_model",
-   "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
-   "page": 6,
+   "quote": "the control group did not have access",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].ai_role",
-   "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
-   "page": 6,
+   "quote": "the control group did not have access",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].is_agentic",
-   "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
-   "page": 6,
+   "quote": "the control group did not have access",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].ai_measure",
-   "quote": "The experiment ended in December 2023 when the control group was granted access to Copilot.",
-   "page": 6,
+   "quote": "the control group did not have access",
+   "page": 5,
    "check": "page"
   },
   {
@@ -10198,33 +10196,33 @@
   },
   {
    "path": "tasks[1].arms[1].sample_population",
-   "quote": "Accenture offices located in Southeast Asia",
-   "page": 6,
-   "check": "page"
+   "quote": "320 developers... Accenture offices located in Southeast Asia.",
+   "page": 5,
+   "check": "fragments"
   },
   {
    "path": "tasks[1].arms[1].sample_population_type",
-   "quote": "Accenture offices located in Southeast Asia",
-   "page": 6,
+   "quote": "software development work focuses on client projects",
+   "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].sample_expertise",
-   "quote": "developers learn multiple programming languages and gain skills across various types of software and computer systems",
+   "quote": "software development work focuses on client projects",
    "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].sample_representativeness",
-   "quote": "320 developers",
-   "page": 6,
-   "check": "page"
+   "quote": "320 developers... Accenture offices located in Southeast Asia.",
+   "page": 5,
+   "check": "fragments"
   },
   {
    "path": "tasks[1].arms[1].countries",
-   "quote": "Accenture offices located in Southeast Asia",
-   "page": 6,
-   "check": "page"
+   "quote": "Accenture offices located in Southeast Asia.",
+   "page": 5,
+   "check": "other_page"
   },
   {
    "path": "tasks[1].arms[1].n_arm",
@@ -10240,43 +10238,43 @@
   },
   {
    "path": "tasks[1].arms[1].ai_model",
-   "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-   "page": 2,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].ai_role",
-   "quote": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot.",
+   "quote": "eligible to sign up for GitHub Copilot.",
    "page": 6,
    "check": "page"
   },
   {
+   "path": "tasks[1].arms[1].ai_role",
+   "quote": "an intelligent autocompletion tool.",
+   "page": 4,
+   "check": "page"
+  },
+  {
    "path": "tasks[1].arms[1].is_agentic",
-   "quote": "acts as an intelligent autocompletion tool",
+   "quote": "an intelligent autocompletion tool.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].ai_measure",
-   "quote": "randomly assigned to be able to access GitHub Copilot",
-   "page": 5,
+   "quote": "randomly assigned access to Copilot",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[2].task_label",
-   "quote": "write code that runs on the computer chips that control hardware components",
+   "quote": "write code that runs on the computer chips that control hardware components, (ii) factory-automation engineers who build supervisory control software for assembly lines, and (iii) integration engineers who link production equipment with plant-wide IT and quality systems.",
    "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[2].soc_major_group",
-   "quote": "software developers",
-   "page": 2,
+   "quote": "firmware developers who write code",
+   "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[2].task_structure",
-   "quote": "combine software updates into planned releases, prioritizing reliability over rapid changes",
+   "quote": "combine software updates into planned releases, prioritizing reliability over rapid changes.",
    "page": 29,
    "check": "page"
   },
@@ -10288,27 +10286,27 @@
   },
   {
    "path": "tasks[2].knowledge_education",
-   "quote": "write code that runs on the computer chips that control hardware components",
+   "quote": "firmware developers who write code that runs on the computer chips... factory-automation engineers... integration engineers",
    "page": 29,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[2].goal_path_specification",
-   "quote": "build supervisory control software for assembly lines",
+   "quote": "combine software updates into planned releases, prioritizing reliability over rapid changes.",
    "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[2].interdependence",
-   "quote": "combine software updates into planned releases, prioritizing reliability over rapid changes",
+   "quote": "combine software updates into planned releases, prioritizing reliability over rapid changes.",
    "page": 29,
    "check": "page"
   },
   {
    "path": "tasks[2].resources_context",
-   "quote": "integration engineers who link production equipment with plant-wide IT and quality systems",
+   "quote": "runs on the computer chips that control hardware components... assembly lines... production equipment",
    "page": 29,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[2].arms[0].control_type",
@@ -10318,33 +10316,31 @@
   },
   {
    "path": "tasks[2].arms[0].sample_population",
-   "quote": "an anonymous Fortune 100 electronics manufacturing company",
-   "page": 2,
-   "check": "snapped",
-   "model_quote": "developers ... at an anonymous Fortune 100 electronics manufacturing company"
+   "quote": "3,054 developers who were all eventually invited to use Copilot.",
+   "page": 6,
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[0].sample_population_type",
-   "quote": "an anonymous Fortune 100 electronics manufacturing company",
-   "page": 2,
-   "check": "snapped",
-   "model_quote": "developers ... at an anonymous Fortune 100 electronics manufacturing company"
+   "quote": "firmware developers who write code",
+   "page": 29,
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[0].sample_expertise",
-   "quote": "firmware developers ... factory-automation engineers ... integration engineers",
+   "quote": "firmware developers who write code",
    "page": 29,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[0].sample_representativeness",
-   "quote": "3,054 developers",
+   "quote": "3,054 developers who were all eventually invited to use Copilot.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].countries",
-   "quote": "anonymous Fortune 100 electronics manufacturing company",
+   "quote": "Fortune 100 electronics manufacturing company",
    "page": 2,
    "check": "page"
   },
@@ -10362,25 +10358,25 @@
   },
   {
    "path": "tasks[2].arms[0].ai_model",
-   "quote": "all users gained access to the tool over two months, but access dates were randomized",
+   "quote": "gaining access six weeks before others.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].ai_role",
-   "quote": "all users gained access to the tool over two months, but access dates were randomized",
+   "quote": "gaining access six weeks before others.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].is_agentic",
-   "quote": "all users gained access to the tool over two months, but access dates were randomized",
+   "quote": "gaining access six weeks before others.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].ai_measure",
-   "quote": "all users gained access to the tool over two months, but access dates were randomized",
+   "quote": "gaining access six weeks before others.",
    "page": 5,
    "check": "page"
   },
@@ -10392,33 +10388,31 @@
   },
   {
    "path": "tasks[2].arms[1].sample_population",
-   "quote": "an anonymous Fortune 100 electronics manufacturing company",
-   "page": 2,
-   "check": "snapped",
-   "model_quote": "developers ... at an anonymous Fortune 100 electronics manufacturing company"
+   "quote": "3,054 developers who were all eventually invited to use Copilot.",
+   "page": 6,
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[1].sample_population_type",
-   "quote": "an anonymous Fortune 100 electronics manufacturing company",
-   "page": 2,
-   "check": "snapped",
-   "model_quote": "developers ... at an anonymous Fortune 100 electronics manufacturing company"
+   "quote": "firmware developers who write code",
+   "page": 29,
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[1].sample_expertise",
-   "quote": "firmware developers ... factory-automation engineers ... integration engineers",
+   "quote": "firmware developers who write code",
    "page": 29,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[1].sample_representativeness",
-   "quote": "3,054 developers",
+   "quote": "3,054 developers who were all eventually invited to use Copilot.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].countries",
-   "quote": "anonymous Fortune 100 electronics manufacturing company",
+   "quote": "Fortune 100 electronics manufacturing company",
    "page": 2,
    "check": "page"
   },
@@ -10436,83 +10430,75 @@
   },
   {
    "path": "tasks[2].arms[1].ai_model",
-   "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-   "page": 2,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].arms[1].ai_role",
-   "quote": "invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023",
+   "quote": "eventually invited to use Copilot.",
    "page": 6,
    "check": "page"
   },
   {
+   "path": "tasks[2].arms[1].ai_role",
+   "quote": "an intelligent autocompletion tool.",
+   "page": 4,
+   "check": "page"
+  },
+  {
    "path": "tasks[2].arms[1].is_agentic",
-   "quote": "acts as an intelligent autocompletion tool",
+   "quote": "an intelligent autocompletion tool.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].ai_measure",
-   "quote": "all users gained access to the tool over two months, but access dates were randomized",
+   "quote": "access dates were randomized",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[3].task_label",
-   "quote": "of the developers participating in this experiment",
+   "quote": "Accenture experiment... in April 2023... abandoned",
    "page": 32,
-   "check": "snapped",
-   "model_quote": "software developers participating in this experiment"
+   "check": "fragments"
   },
   {
    "path": "tasks[3].soc_major_group",
-   "quote": "of the developers participating in this experiment",
+   "quote": "Accenture experiment... in April 2023... abandoned",
    "page": 32,
-   "check": "snapped",
-   "model_quote": "software developers participating in this experiment"
+   "check": "fragments"
   },
   {
    "path": "tasks[3].task_structure",
-   "quote": "of the developers participating in this experiment",
+   "quote": "Accenture experiment... abandoned",
    "page": 32,
-   "check": "snapped",
-   "model_quote": "software developers participating in this experiment"
+   "check": "fragments"
   },
   {
    "path": "tasks[3].task_embodiment",
-   "quote": "of the developers participating in this experiment",
+   "quote": "Accenture experiment... abandoned",
    "page": 32,
-   "check": "snapped",
-   "model_quote": "software developers participating in this experiment"
+   "check": "fragments"
   },
   {
    "path": "tasks[3].knowledge_education",
-   "quote": "of the developers participating in this experiment",
+   "quote": "Accenture experiment... abandoned",
    "page": 32,
-   "check": "snapped",
-   "model_quote": "software developers participating in this experiment"
+   "check": "fragments"
   },
   {
    "path": "tasks[3].goal_path_specification",
-   "quote": "of the developers participating in this experiment",
+   "quote": "Accenture experiment... abandoned",
    "page": 32,
-   "check": "snapped",
-   "model_quote": "software developers participating in this experiment"
+   "check": "fragments"
   },
   {
    "path": "tasks[3].interdependence",
-   "quote": "of the developers participating in this experiment",
+   "quote": "Accenture experiment... abandoned",
    "page": 32,
-   "check": "snapped",
-   "model_quote": "software developers participating in this experiment"
+   "check": "fragments"
   },
   {
    "path": "tasks[3].resources_context",
-   "quote": "of the developers participating in this experiment",
+   "quote": "Accenture experiment... abandoned",
    "page": 32,
-   "check": "snapped",
-   "model_quote": "software developers participating in this experiment"
+   "check": "fragments"
   },
   {
    "path": "tasks[3].arms[0].control_type",
@@ -10522,32 +10508,31 @@
   },
   {
    "path": "tasks[3].arms[0].sample_population",
-   "quote": "Accenture offices located in Southeast Asia",
+   "quote": "204 developers who were not let go for our analysis",
    "page": 32,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].sample_population_type",
-   "quote": "Accenture offices located in Southeast Asia",
+   "quote": "204 developers who were not let go for our analysis",
    "page": 32,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].sample_expertise",
-   "quote": "of the developers participating in this experiment",
+   "quote": "204 developers who were not let go for our analysis",
    "page": 32,
-   "check": "snapped",
-   "model_quote": "software developers participating in this experiment"
+   "check": "page"
   },
   {
    "path": "tasks[3].arms[0].sample_representativeness",
-   "quote": "204 developers",
+   "quote": "204 developers who were not let go for our analysis",
    "page": 32,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].countries",
-   "quote": "Accenture offices located in Southeast Asia",
+   "quote": "Accenture offices located in Southeast Asia.",
    "page": 32,
    "check": "page"
   },
@@ -10565,26 +10550,26 @@
   },
   {
    "path": "tasks[3].arms[0].ai_model",
-   "quote": "imputing that nobody in the Control group adopts Copilot until October ’23",
-   "page": 32,
+   "quote": "nobody in the Control group adopts Copilot until October 2023.",
+   "page": 33,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].ai_role",
-   "quote": "imputing that nobody in the Control group adopts Copilot until October ’23",
-   "page": 32,
+   "quote": "nobody in the Control group adopts Copilot until October 2023.",
+   "page": 33,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].is_agentic",
-   "quote": "imputing that nobody in the Control group adopts Copilot until October ’23",
-   "page": 32,
+   "quote": "nobody in the Control group adopts Copilot until October 2023.",
+   "page": 33,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[0].ai_measure",
-   "quote": "imputing that nobody in the Control group adopts Copilot until October ’23",
-   "page": 32,
+   "quote": "nobody in the Control group adopts Copilot until October 2023.",
+   "page": 33,
    "check": "page"
   },
   {
@@ -10595,32 +10580,31 @@
   },
   {
    "path": "tasks[3].arms[1].sample_population",
-   "quote": "Accenture offices located in Southeast Asia",
+   "quote": "204 developers who were not let go for our analysis",
    "page": 32,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[1].sample_population_type",
-   "quote": "Accenture offices located in Southeast Asia",
+   "quote": "204 developers who were not let go for our analysis",
    "page": 32,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[1].sample_expertise",
-   "quote": "of the developers participating in this experiment",
+   "quote": "204 developers who were not let go for our analysis",
    "page": 32,
-   "check": "snapped",
-   "model_quote": "software developers participating in this experiment"
+   "check": "page"
   },
   {
    "path": "tasks[3].arms[1].sample_representativeness",
-   "quote": "204 developers",
+   "quote": "204 developers who were not let go for our analysis",
    "page": 32,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[1].countries",
-   "quote": "Accenture offices located in Southeast Asia",
+   "quote": "Accenture offices located in Southeast Asia.",
    "page": 32,
    "check": "page"
   },
@@ -10638,75 +10622,75 @@
   },
   {
    "path": "tasks[3].arms[1].ai_model",
-   "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-   "page": 2,
+   "quote": "Copilot usage data for this experiment",
+   "page": 32,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[1].ai_role",
-   "quote": "another experiment conducted by Accenture in April 2023, which included a number of Accenture offices located in Southeast Asia",
+   "quote": "Copilot usage data for this experiment",
    "page": 32,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[1].is_agentic",
-   "quote": "acts as an intelligent autocompletion tool",
-   "page": 4,
+   "quote": "Copilot usage data for this experiment",
+   "page": 32,
    "check": "page"
   },
   {
    "path": "tasks[3].arms[1].ai_measure",
-   "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-   "page": 2,
+   "quote": "another experiment conducted by Accenture in April 2023",
+   "page": 32,
    "check": "page"
   },
   {
    "path": "tasks[4].task_label",
-   "quote": "combine estimates across experiments in the final column",
-   "page": 12,
-   "check": "page"
+   "quote": "combined estimates across companies",
+   "page": 1,
+   "check": "not_found"
   },
   {
    "path": "tasks[4].soc_major_group",
-   "quote": "combine estimates across experiments in the final column",
-   "page": 12,
-   "check": "page"
+   "quote": "combined estimates across companies",
+   "page": 1,
+   "check": "not_found"
   },
   {
    "path": "tasks[4].task_structure",
-   "quote": "combine estimates across experiments in the final column",
-   "page": 12,
-   "check": "page"
+   "quote": "combined estimates across companies",
+   "page": 1,
+   "check": "not_found"
   },
   {
    "path": "tasks[4].task_embodiment",
-   "quote": "combine estimates across experiments in the final column",
-   "page": 12,
-   "check": "page"
+   "quote": "combined estimates across companies",
+   "page": 1,
+   "check": "not_found"
   },
   {
    "path": "tasks[4].knowledge_education",
-   "quote": "combine estimates across experiments in the final column",
-   "page": 12,
-   "check": "page"
+   "quote": "combined estimates across companies",
+   "page": 1,
+   "check": "not_found"
   },
   {
    "path": "tasks[4].goal_path_specification",
-   "quote": "combine estimates across experiments in the final column",
-   "page": 12,
-   "check": "page"
+   "quote": "combined estimates across companies",
+   "page": 1,
+   "check": "not_found"
   },
   {
    "path": "tasks[4].interdependence",
-   "quote": "combine estimates across experiments in the final column",
-   "page": 12,
-   "check": "page"
+   "quote": "combined estimates across companies",
+   "page": 1,
+   "check": "not_found"
   },
   {
    "path": "tasks[4].resources_context",
-   "quote": "combine estimates across experiments in the final column",
-   "page": 12,
-   "check": "page"
+   "quote": "combined estimates across companies",
+   "page": 1,
+   "check": "not_found"
   },
   {
    "path": "tasks[4].arms[0].control_type",
@@ -10716,31 +10700,31 @@
   },
   {
    "path": "tasks[4].arms[0].sample_population",
-   "quote": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-   "page": 2,
+   "quote": "combine estimates across experiments",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[0].sample_population_type",
-   "quote": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-   "page": 2,
+   "quote": "combine estimates across experiments",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[0].sample_expertise",
-   "quote": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-   "page": 2,
+   "quote": "combine estimates across experiments",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[0].sample_representativeness",
-   "quote": "just under five thousand software developers",
-   "page": 2,
+   "quote": "combine estimates across experiments",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[0].countries",
-   "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+   "quote": "combine estimates across experiments",
    "page": 12,
    "check": "page"
   },
@@ -10758,25 +10742,25 @@
   },
   {
    "path": "tasks[4].arms[0].ai_model",
-   "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+   "quote": "combine estimates across experiments",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[0].ai_role",
-   "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+   "quote": "combine estimates across experiments",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[0].is_agentic",
-   "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+   "quote": "combine estimates across experiments",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[0].ai_measure",
-   "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+   "quote": "combine estimates across experiments",
    "page": 12,
    "check": "page"
   },
@@ -10788,31 +10772,31 @@
   },
   {
    "path": "tasks[4].arms[1].sample_population",
-   "quote": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-   "page": 2,
+   "quote": "combine estimates across experiments",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[1].sample_population_type",
-   "quote": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-   "page": 2,
+   "quote": "combine estimates across experiments",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[1].sample_expertise",
-   "quote": "software developers at Microsoft, Accenture, and an anonymous Fortune 100 electronics manufacturing company",
-   "page": 2,
+   "quote": "combine estimates across experiments",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[1].sample_representativeness",
-   "quote": "just under five thousand software developers",
-   "page": 2,
+   "quote": "combine estimates across experiments",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[1].countries",
-   "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+   "quote": "combine estimates across experiments",
    "page": 12,
    "check": "page"
   },
@@ -10830,26 +10814,26 @@
   },
   {
    "path": "tasks[4].arms[1].ai_model",
-   "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-   "page": 2,
+   "quote": "combine estimates across experiments",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[1].ai_role",
-   "quote": "combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates",
+   "quote": "combine estimates across experiments",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[1].is_agentic",
-   "quote": "acts as an intelligent autocompletion tool",
-   "page": 4,
+   "quote": "combine estimates across experiments",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[4].arms[1].ai_measure",
-   "quote": "randomly assigned access to Copilot, a coding assistant developed by GitHub",
-   "page": 2,
+   "quote": "combine estimates across experiments",
+   "page": 12,
    "check": "page"
   },
   {
@@ -12165,6 +12149,54 @@
   }
  ],
  "issues": [
+  {
+   "path": "tasks[4].task_label",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"combined estimates across companies\""
+  },
+  {
+   "path": "tasks[4].soc_major_group",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"combined estimates across companies\""
+  },
+  {
+   "path": "tasks[4].task_structure",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"combined estimates across companies\""
+  },
+  {
+   "path": "tasks[4].task_embodiment",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"combined estimates across companies\""
+  },
+  {
+   "path": "tasks[4].knowledge_education",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"combined estimates across companies\""
+  },
+  {
+   "path": "tasks[4].goal_path_specification",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"combined estimates across companies\""
+  },
+  {
+   "path": "tasks[4].interdependence",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"combined estimates across companies\""
+  },
+  {
+   "path": "tasks[4].resources_context",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"combined estimates across companies\""
+  },
   {
    "path": "study.sample_size",
    "code": "number_not_in_quote",

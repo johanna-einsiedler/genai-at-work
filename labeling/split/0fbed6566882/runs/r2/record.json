@@ -6,27 +6,32 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-02 05:33",
+ "schema_hash": "6c52644521",
+ "extracted_at": "2026-11-04 01:07",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
  "n_results": 19,
- "quotes_total": 76,
- "quotes_failed": 3,
- "issues_fail": 6,
- "issues_warn": 21,
+ "quotes_total": 77,
+ "quotes_failed": 0,
+ "issues_fail": 3,
+ "issues_warn": 46,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 32,
+  "referenced": 4,
+  "ratio": 0.125
+ },
  "usage": {
-  "input_tokens": 144451,
-  "output_tokens": 20001,
-  "thinking_tokens": 33562
+  "input_tokens": 48617,
+  "output_tokens": 2997,
+  "thinking_tokens": 6154
  },
  "record": {
   "study": {
    "scale": {
-    "value": "meso",
-    "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
-    "page": 14,
+    "value": "micro",
+    "quote": "considering individual users as the unit of analysis",
+    "page": 16,
     "_check": "page"
    },
    "research_design": {
@@ -36,15 +41,22 @@
     "proposed": null,
     "_check": "page"
    },
+   "identification_strategy": {
+    "value": "difference_in_differences",
+    "quote": "we employ a difference-in-differences (DID) estimation strategy",
+    "page": 16,
+    "proposed": null,
+    "_check": "page"
+   },
    "experimental_design": {
     "value": "within_person",
-    "quote": "To structure the data, we use a panel format, considering individual users as the unit of analysis and days as the time unit... accommodating the switching of treatment for individual users",
+    "quote": "accommodates the switching of treatment for individual users",
     "page": 16,
-    "_check": "not_found"
+    "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "considering individual users as the unit of analysis and days as the time unit.",
+    "quote": "considering individual users as the unit of analysis",
     "page": 16,
     "proposed": null,
     "_check": "page"
@@ -53,21 +65,21 @@
     "value": [
      "online_platform_data"
     ],
-    "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
+    "quote": "Our data were drawn directly from the Stack Overflow platform",
     "page": 14,
     "proposed": null,
     "_check": "page"
    },
    "period_start_year": {
     "value": 2022,
-    "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
+    "quote": "between September 1, 2022, and December 4, 2022",
     "page": 14,
     "_check": "page"
    },
    "period_start_month": 9,
    "period_end_year": {
     "value": 2022,
-    "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
+    "quote": "between September 1, 2022, and December 4, 2022",
     "page": 14,
     "_check": "page"
    },
@@ -80,13 +92,13 @@
    },
    "preregistered": {
     "value": "not_stated",
-    "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+    "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers",
     "page": 14,
     "_check": "page"
    },
    "incentivized": {
     "value": "no",
-    "quote": "Voluntary knowledge contribution on online platforms has become increasingly important for users, platforms, and firms.",
+    "quote": "Voluntary knowledge contribution on online platforms has become increasingly important",
     "page": 1,
     "_check": "page"
    },
@@ -94,26 +106,25 @@
     "value": [
      "productivity"
     ],
-    "quote": "our findings indicate that users' usage of generative AI correlates with their increased",
+    "quote": "increasing their answer quantity. Consequently, the use of generative AI may also boost the quantity of users' voluntary knowledge contributions",
     "page": 3,
     "proposed": null,
-    "model_quote": "our findings indicate that users' usage of generative AI correlates with their increased answer generation",
+    "model_quote": "increase their answer quantity. Consequently, the use of generative AI may also boost the quantity of users' voluntary knowledge contributions",
     "_check": "snapped"
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "our findings indicate that users' usage of generative AI correlates with their increased",
+    "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers",
     "page": 3,
-    "model_quote": "our findings indicate that users' usage of generative AI correlates with their increased answer generation",
-    "_check": "snapped"
+    "_check": "page"
    },
-   "study_notes": "The paper uses the launch and subsequent ban of ChatGPT on Stack Overflow as a natural experiment to study its effect on the quantity and quality of answers provided by users.",
+   "study_notes": "The study identifies ChatGPT usage by using an AI text classifier on the Stack Overflow platform during the 5 days between ChatGPT's launch and its ban on the platform.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "The study design and sample size are clearly stated in the methodology section."
+     "notes": "Clear descriptions of the methodology, timeline, and study design."
     }
    }
   },
@@ -123,62 +134,63 @@
     "task_name": "Voluntary knowledge contribution on Stack Overflow",
     "task_label": {
      "value": "programming",
-     "quote": "This capability is especially valuable in the context of coding-related questions on platforms like Stack Overflow, where precision, clarity, and conciseness are paramount.",
+     "quote": "coding-related questions on platforms like Stack Overflow",
      "page": 10,
      "proposed": null,
      "_check": "page"
     },
     "soc_major_group": {
      "value": "15",
-     "quote": "Stack Overflow is a well-established Q&A platform for developers",
-     "page": 12,
+     "quote": "coding-related questions on platforms like Stack Overflow",
+     "page": 10,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "Users voluntarily generating and posting answers to questions on the Stack Overflow platform.",
-     "page": 1,
-     "_check": "not_found"
+     "quote": "generate shorter and more digestible answers",
+     "page": 10,
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "Voluntary knowledge contribution on online platforms has become increasingly important",
+     "quote": "voluntary knowledge contribution on online platforms",
      "page": 1,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Users needed domain knowledge, specifically in programming and software development, to answer questions effectively.",
-     "quote": "This capability is especially valuable in the context of coding-related questions on platforms like Stack Overflow",
+     "value": "Domain knowledge in software development to answer technical questions.",
+     "quote": "coding-related questions on platforms like Stack Overflow",
      "page": 10,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Users needed to read the questions asked by others and generate accurate, concise, and understandable answers, often including code snippets.",
-     "quote": "Users are often tasked with providing solutions that must be both technically accurate and easy to understand.",
-     "page": 10,
-     "_check": "page"
+     "value": "Users choose questions and formulate their own text/code responses.",
+     "quote": "users generated answers similar to those produced by a generative AI tool",
+     "page": 13,
+     "model_quote": "users who generate answers similar to those produced by generative AI tools",
+     "_check": "snapped"
     },
     "interdependence": {
-     "value": "Answers are independent of each other, generated sequentially without tight coupling between different users' answers.",
-     "quote": "Users voluntarily generating and posting answers to questions on the Stack Overflow platform.",
-     "page": 1,
-     "_check": "not_found"
-    },
-    "resources_context": {
-     "value": "Users could use their own knowledge, external documentation, or AI tools like ChatGPT to formulate their answers.",
-     "quote": "Users who utilize ChatGPT could learn and improve their ability to generate more answers by automating this process",
-     "page": 2,
+     "value": "Independent answers, but quality is voted on by the community over time.",
+     "quote": "which received upvotes from other users.",
+     "page": 15,
      "_check": "page"
     },
-    "task_notes": "The task consists of users voluntarily answering software development questions on the Stack Overflow platform.",
+    "resources_context": {
+     "value": "The Stack Overflow platform interface and any external programming resources.",
+     "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers",
+     "page": 14,
+     "_check": "page"
+    },
+    "task_notes": "Users provide answers to coding and technical questions posted by other users on Stack Overflow.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "The task is straightforward and standard for the platform (Stack Overflow) studied."
+      "notes": "The task is clearly defined as voluntary question-answering on Stack Overflow."
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Inferred from the platform's nature and the paper's description of coding questions."
+      "level": "high",
+      "notes": "Task structure parameters and nature of the work easily assessed."
      }
     },
     "outcomes": [
@@ -244,12 +256,12 @@
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "With a user base of 14 million registered users and attracting 100 million monthly visitors",
-       "page": 12,
+       "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+       "page": 14,
        "_check": "page"
       },
       "sample_representativeness": {
-       "value": "population_wide",
+       "value": "non_representative_sample",
        "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
        "page": 14,
        "_check": "page"
@@ -258,8 +270,8 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "Stack Overflow is a well-established Q&A platform for developers",
-       "page": 12,
+       "quote": "Our data were drawn directly from the Stack Overflow platform",
+       "page": 14,
        "_check": "page"
       },
       "n_arm": {
@@ -274,7 +286,7 @@
        "page": 12,
        "_check": "page"
       },
-      "arm_notes": "Users who did not generate answers similar to those of generative AI tools on a given day.",
+      "arm_notes": "Number of users per arm is not explicitly stated since the data structure tracks observations and users dynamically.",
       "ai_model": {
        "value": null,
        "quote": "who did not employ ChatGPT served as control users",
@@ -307,7 +319,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The control arm is clearly defined as the non-adopting users/days on the platform."
+        "notes": "Arm appropriately defined based on no AI usage."
        }
       }
      },
@@ -337,12 +349,12 @@
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "With a user base of 14 million registered users and attracting 100 million monthly visitors",
-       "page": 12,
+       "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+       "page": 14,
        "_check": "page"
       },
       "sample_representativeness": {
-       "value": "population_wide",
+       "value": "non_representative_sample",
        "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
        "page": 14,
        "_check": "page"
@@ -351,8 +363,8 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "Stack Overflow is a well-established Q&A platform for developers",
-       "page": 12,
+       "quote": "Our data were drawn directly from the Stack Overflow platform",
+       "page": 14,
        "_check": "page"
       },
       "n_arm": {
@@ -367,7 +379,7 @@
        "page": 12,
        "_check": "page"
       },
-      "arm_notes": "Identified through a text classifier (OpenAI GPT-2 Output Detector) and similarity scores via ChatGPT API.",
+      "arm_notes": "Number of users per arm is not explicitly stated since the data structure tracks observations and users dynamically.",
       "ai_model": {
        "value": "ChatGPT",
        "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
@@ -376,27 +388,28 @@
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "users who employ generative AI tools for answering questions can observe how these tools formulate responses, gaining insights that improve their own answer-generation skills.",
-       "page": 9,
+       "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+       "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "Built on LLMs like GPT-3.5 and refined using reinforcement learning from human feedback, ChatGPT is capable of mimicking human behavior and answering questions in a conversational manner",
-       "page": 2,
+       "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+       "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": "observed_usage",
-       "quote": "we identified users who generated answers similar to those produced by ChatGPT as treated users",
-       "page": 12,
-       "_check": "page"
+       "quote": "identifying cases where users generated answers similar to those produced by a generative AI tool",
+       "page": 13,
+       "model_quote": "identify cases where users generated answers similar to those produced by a generative AI tool",
+       "_check": "snapped"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "The definition of treated users and how AI enters the study is explicitly described."
+        "notes": "Treatment effectively classified by generative AI detector tools."
        }
       }
      }
@@ -1664,8 +1677,8 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
-   "page": 14,
+   "quote": "considering individual users as the unit of analysis",
+   "page": 16,
    "check": "page"
   },
   {
@@ -1675,32 +1688,38 @@
    "check": "page"
   },
   {
-   "path": "study.experimental_design",
-   "quote": "To structure the data, we use a panel format, considering individual users as the unit of analysis and days as the time unit... accommodating the switching of treatment for individual users",
+   "path": "study.identification_strategy",
+   "quote": "we employ a difference-in-differences (DID) estimation strategy",
    "page": 16,
-   "check": "not_found"
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "accommodates the switching of treatment for individual users",
+   "page": 16,
+   "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "considering individual users as the unit of analysis and days as the time unit.",
+   "quote": "considering individual users as the unit of analysis",
    "page": 16,
    "check": "page"
   },
   {
    "path": "study.data_source",
-   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
+   "quote": "Our data were drawn directly from the Stack Overflow platform",
    "page": 14,
    "check": "page"
   },
   {
    "path": "study.period_start_year",
-   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
+   "quote": "between September 1, 2022, and December 4, 2022",
    "page": 14,
    "check": "page"
   },
   {
    "path": "study.period_end_year",
-   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
+   "quote": "between September 1, 2022, and December 4, 2022",
    "page": 14,
    "check": "page"
   },
@@ -1712,76 +1731,76 @@
   },
   {
    "path": "study.preregistered",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers",
    "page": 14,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "Voluntary knowledge contribution on online platforms has become increasingly important for users, platforms, and firms.",
-   "page": 1,
-   "check": "page"
-  },
-  {
-   "path": "study.focus_topic",
-   "quote": "our findings indicate that users' usage of generative AI correlates with their increased",
-   "page": 3,
-   "check": "snapped",
-   "model_quote": "our findings indicate that users' usage of generative AI correlates with their increased answer generation"
-  },
-  {
-   "path": "study.focus_dimension",
-   "quote": "our findings indicate that users' usage of generative AI correlates with their increased",
-   "page": 3,
-   "check": "snapped",
-   "model_quote": "our findings indicate that users' usage of generative AI correlates with their increased answer generation"
-  },
-  {
-   "path": "tasks[0].task_label",
-   "quote": "This capability is especially valuable in the context of coding-related questions on platforms like Stack Overflow, where precision, clarity, and conciseness are paramount.",
-   "page": 10,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].soc_major_group",
-   "quote": "Stack Overflow is a well-established Q&A platform for developers",
-   "page": 12,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].task_structure",
-   "quote": "Users voluntarily generating and posting answers to questions on the Stack Overflow platform.",
-   "page": 1,
-   "check": "not_found"
-  },
-  {
-   "path": "tasks[0].task_embodiment",
    "quote": "Voluntary knowledge contribution on online platforms has become increasingly important",
    "page": 1,
    "check": "page"
   },
   {
+   "path": "study.focus_topic",
+   "quote": "increasing their answer quantity. Consequently, the use of generative AI may also boost the quantity of users' voluntary knowledge contributions",
+   "page": 3,
+   "check": "snapped",
+   "model_quote": "increase their answer quantity. Consequently, the use of generative AI may also boost the quantity of users' voluntary knowledge contributions"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "coding-related questions on platforms like Stack Overflow",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "coding-related questions on platforms like Stack Overflow",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "generate shorter and more digestible answers",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "voluntary knowledge contribution on online platforms",
+   "page": 1,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].knowledge_education",
-   "quote": "This capability is especially valuable in the context of coding-related questions on platforms like Stack Overflow",
+   "quote": "coding-related questions on platforms like Stack Overflow",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "Users are often tasked with providing solutions that must be both technically accurate and easy to understand.",
-   "page": 10,
-   "check": "page"
+   "quote": "users generated answers similar to those produced by a generative AI tool",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "users who generate answers similar to those produced by generative AI tools"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "Users voluntarily generating and posting answers to questions on the Stack Overflow platform.",
-   "page": 1,
-   "check": "not_found"
+   "quote": "which received upvotes from other users.",
+   "page": 15,
+   "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "Users who utilize ChatGPT could learn and improve their ability to generate more answers by automating this process",
-   "page": 2,
+   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers",
+   "page": 14,
    "check": "page"
   },
   {
@@ -1805,8 +1824,8 @@
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "With a user base of 14 million registered users and attracting 100 million monthly visitors",
-   "page": 12,
+   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+   "page": 14,
    "check": "page"
   },
   {
@@ -1817,8 +1836,8 @@
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "Stack Overflow is a well-established Q&A platform for developers",
-   "page": 12,
+   "quote": "Our data were drawn directly from the Stack Overflow platform",
+   "page": 14,
    "check": "page"
   },
   {
@@ -1881,8 +1900,8 @@
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "With a user base of 14 million registered users and attracting 100 million monthly visitors",
-   "page": 12,
+   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+   "page": 14,
    "check": "page"
   },
   {
@@ -1893,8 +1912,8 @@
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "Stack Overflow is a well-established Q&A platform for developers",
-   "page": 12,
+   "quote": "Our data were drawn directly from the Stack Overflow platform",
+   "page": 14,
    "check": "page"
   },
   {
@@ -1917,21 +1936,22 @@
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "users who employ generative AI tools for answering questions can observe how these tools formulate responses, gaining insights that improve their own answer-generation skills.",
-   "page": 9,
+   "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "Built on LLMs like GPT-3.5 and refined using reinforcement learning from human feedback, ChatGPT is capable of mimicking human behavior and answering questions in a conversational manner",
-   "page": 2,
+   "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "we identified users who generated answers similar to those produced by ChatGPT as treated users",
-   "page": 12,
-   "check": "page"
+   "quote": "identifying cases where users generated answers similar to those produced by a generative AI tool",
+   "page": 13,
+   "check": "snapped",
+   "model_quote": "identify cases where users generated answers similar to those produced by a generative AI tool"
   },
   {
    "path": "tasks[0].results[0].stats",
@@ -2128,24 +2148,6 @@
  ],
  "issues": [
   {
-   "path": "study.experimental_design",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 16): \"To structure the data, we use a panel format, considering individual users as the unit of analysis and days as the time \""
-  },
-  {
-   "path": "tasks[0].task_structure",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 1): \"Users voluntarily generating and posting answers to questions on the Stack Overflow platform.\""
-  },
-  {
-   "path": "tasks[0].interdependence",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 1): \"Users voluntarily generating and posting answers to questions on the Stack Overflow platform.\""
-  },
-  {
    "path": "tasks[0].results[1].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
@@ -2288,6 +2290,174 @@
    "code": "other_without_term",
    "severity": "warn",
    "message": "measure_kind is other without a proposed term"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tenure” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Upvote” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Question” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Badge” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Bounty” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tenure” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Upvote” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Question” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Badge” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Bounty” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 7].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Treatment * Cumu_usage” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tenure” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Upvote” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Question” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Badge” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Bounty” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 7].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Cumu_usage” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 8].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Treatment * Intensity” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tenure” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Upvote” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Question” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Badge” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Bounty” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Repetitive_usage” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table 8 carries coefficients but no estimate cites it"
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Does Generative AI Narrow Education-Based Productivity Gaps? Evidence from a Randomized Experiment (4c7d93af3d88)
 
-Four passes run 2026-11-02 07:00 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 234,246 input and 97,166 output tokens, about $1.63. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:58 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 235,316 input and 97,693 output tokens, about $1.64. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1016,21 +1016,22 @@ Plots the scores obtained by the independent researcher using Strategy 3 against
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 1 ✓) |
-| research_design | "online_rct" (p. 1 ✓) |
+| scale | "micro" (p. 3 ✓) |
+| research_design | "online_rct" (p. 2 ✓) |
+| identification_strategy | "random_assignment" (p. 7 ✓) |
 | experimental_design | "across_person" (p. 2 ✓) |
-| unit_of_analysis | "individual" (p. 13 ✓) |
+| unit_of_analysis | "individual" (p. 14 ✓) |
 | data_source | ["experimental_data"] (p. 6 ✓) |
 | period_start_year | 2025 (p. 6 ✓) |
 | period_start_month | 9 |
 | period_end_year | 2025 (p. 6 ✓) |
 | period_end_month | 11 |
-| sample_size | 1174 (p. 2 ✓) |
+| sample_size | 1174 (p. 7 ✓) |
 | preregistered | "yes" (p. 3 ✓) |
-| incentivized | "yes" (p. 2 ✓) |
+| incentivized | "yes" (p. 6 ✓) |
 | focus_topic | ["inequality", "productivity"] (p. 2 ✓) |
-| focus_dimension | ["supply"] |
-| study_notes | null |
+| focus_dimension | ["supply"] (p. 2 ✓) |
+| study_notes | "Online experiment with 1,174 individuals aged 25 to 45 from Argentina recruited via panel survey companies. The study specifically analyzes differential impacts of AI on low vs. high education individuals performing a business problem-solving task." |
 
 ### Task T1
 
@@ -1038,11 +1039,11 @@ Plots the scores obtained by the independent researcher using Strategy 3 against
 |---|---|
 | task_id | "T1" |
 | task_name | "Business problem-solving task and follow-up" |
-| task_label | "advising_recommending" (p. 3 ✓) |
-| soc_major_group | "11" (p. 45 ✓) |
+| task_label | "problem_solving_reasoning" (p. 3 ✓) |
+| soc_major_group | "13" (p. 3 ✓) |
 | task_structure | "open_ended" (p. 9 ✓) |
-| task_embodiment | "remote" (p. 17 ✓) |
-| task_notes | null |
+| task_embodiment | "remote" (p. 7 ✓) |
+| task_notes | "Includes a main AI-assisted task and a subsequent non-AI-assisted follow-up module." |
 
 **Arm C**
 
@@ -1052,18 +1053,18 @@ Plots the scores obtained by the independent researcher using Strategy 3 against
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 8 ✗) |
-| sample_population | "individuals aged 25 to 45 from Argentina" (p. 3 ✓) |
-| sample_population_type | "general_population" (p. 3 ✓) |
-| sample_expertise | "mixed" (p. 7 ✓) |
+| sample_population | "individuals aged 25 to 45" (p. 7 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["Argentina"] (p. 3 ✓) |
+| countries | ["Argentina"] (p. 6 ✓) |
 | n_arm | 612 (p. 38 ✓) |
 | arm_description | "Completed the same task without access to the assistant." (p. 8 ✗) |
 | arm_notes | null |
-| ai_model | null (p. 9 ✓) |
-| ai_role | "none" (p. 9 ✓) |
-| is_agentic | null (p. 9 ✓) |
-| ai_measure | null (p. 9 ✓) |
+| ai_model | null (p. 7 ✗) |
+| ai_role | "none" (p. 7 ✗) |
+| is_agentic | null (p. 7 ✗) |
+| ai_measure | null (p. 7 ✗) |
 
 **Arm T1**
 
@@ -1073,22 +1074,22 @@ Plots the scores obtained by the independent researcher using Strategy 3 against
 | arm_label | "Treatment (AI Assistant)" |
 | is_baseline | false |
 | control_type | null (p. 8 ✓) |
-| sample_population | "individuals aged 25 to 45 from Argentina" (p. 3 ✓) |
-| sample_population_type | "general_population" (p. 3 ✓) |
-| sample_expertise | "mixed" (p. 7 ✓) |
+| sample_population | "individuals aged 25 to 45" (p. 7 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["Argentina"] (p. 3 ✓) |
+| countries | ["Argentina"] (p. 6 ✓) |
 | n_arm | 562 (p. 38 ✓) |
 | arm_description | "Access to an AI assistant based on OpenAI's GPT-4.1 model embedded in the experiment interface." (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | "OpenAI’s GPT-4.1-based AI assistant" (p. 8 ✓) |
+| ai_model | "OpenAI’s GPT-4.1" (p. 3 ✓) |
 | ai_role | "open_ended_assistance" (p. 8 ✓) |
 | is_agentic | false (p. 8 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 3 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 82 result row(s) (32 reference-arm rows, 72 marked main). Quotes found: 174/176.
+1 task(s), 2 arm(s), 82 result row(s) (32 reference-arm rows, 72 marked main). Quotes found: 171/177.
 
 ### Result rows
 
@@ -1177,10 +1178,14 @@ Plots the scores obtained by the independent researcher using Strategy 3 against
 | T1 | T1 | T1 | Multiple-choice follow-up score | High vs. Low education | Follow-up | main | ✓ |  | 0.133 |  | 0.211** | 0.091 |  | Table A.5, panel High vs. Low education, col Multiple choice (z-score), row 𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 |
 | T1 | T1 | C | Multiple-choice follow-up score | High vs. Low education | Follow-up | main | ✓ |  |  |  | 0.003 | 0.124 |  | Table A.5, panel High vs. Low education, col Multiple choice (z-score), row (𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) |
 
-### Checks: 63 failing, 198 warnings
+### Checks: 67 failing, 198 warnings
 
 - **fail** `tasks[0].arms[0].control_type` quote_not_found: quote not found in the PDF text (p. 8): "while those in the control group completed the same task without access to the assistant."
 - **fail** `tasks[0].arms[0].arm_description` quote_not_found: quote not found in the PDF text (p. 8): "while those in the control group completed the same task without access to the assistant."
+- **fail** `tasks[0].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 7): "those in the control group completed the same task without access to the assistant"
+- **fail** `tasks[0].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 7): "those in the control group completed the same task without access to the assistant"
+- **fail** `tasks[0].arms[0].is_agentic` quote_not_found: quote not found in the PDF text (p. 7): "those in the control group completed the same task without access to the assistant"
+- **fail** `tasks[0].arms[0].ai_measure` quote_not_found: quote not found in the PDF text (p. 7): "those in the control group completed the same task without access to the assistant"
 - **fail** `tasks[0].results[3].stats:mean` number_not_in_quote: mean = 0.548 does not appear in its quote
 - **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 1.382 does not appear in its quote
 - **fail** `tasks[0].results[9].stats:mean` number_not_in_quote: mean = 1.242 does not appear in its quote
@@ -1309,12 +1314,11 @@ Plots the scores obtained by the independent researcher using Strategy 3 against
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 8 of 8
 - estimands: 24 in both runs, 16 only here, 8 only in r2
 - estimates: 30 stable, 0 with a differing field, 20 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/12, tasks 4/4, arms 11/16
+- design cells equal: study 13/13, tasks 3/4, arms 13/16
 
 Disagreements:
 
-- `tasks[0].arms[0].sample_population_type`: the runs give 'general_population' and 'crowdworkers_online_panel'
-- `tasks[0].arms[0].sample_expertise`: the runs give 'mixed' and 'not_applicable'
-- `tasks[0].arms[1].sample_population_type`: the runs give 'general_population' and 'crowdworkers_online_panel'
-- `tasks[0].arms[1].sample_expertise`: the runs give 'mixed' and 'not_applicable'
-- `tasks[0].arms[1].ai_model`: the runs give 'OpenAI’s GPT-4.1-based AI assistant' and 'GPT-4.1'
+- `tasks[0].soc_major_group`: the runs give '13' and '11'
+- `tasks[0].arms[0].sample_population_type`: the runs give 'crowdworkers_online_panel' and 'general_population'
+- `tasks[0].arms[1].sample_population_type`: the runs give 'crowdworkers_online_panel' and 'general_population'
+- `tasks[0].arms[1].ai_model`: the runs give 'OpenAI’s GPT-4.1' and 'OpenAI’s GPT-4.1-based AI assistant'

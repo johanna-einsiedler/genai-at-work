@@ -1,6 +1,6 @@
 # Split extraction, a trial — The impact of large language models on collaborative learning processes and outcomes in higher education for English translation (6d27b84170f5)
 
-Four passes run 2026-11-02 06:34 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 127,959 input and 54,920 output tokens, about $0.91. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:14 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 44,909 input and 9,520 output tokens, about $0.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -338,21 +338,22 @@ Cognitive load trajectory graph with no exact printed labels in text layer.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 12 ✓) |
+| scale | "micro" (p. 5 ✓) |
 | research_design | "lab_rct" (p. 12 ✓) |
+| identification_strategy | "random_assignment" (p. 12 ✓) |
 | experimental_design | "across_person" (p. 12 ✓) |
 | unit_of_analysis | "team" (p. 12 ✓) |
 | data_source | ["experimental_data"] (p. 12 ✓) |
-| period_start_year | null (p. 13 ✓) |
+| period_start_year | null |
 | period_start_month | null |
-| period_end_year | null (p. 13 ✓) |
+| period_end_year | null |
 | period_end_month | null |
 | sample_size | 372 (p. 12 ✓) |
-| preregistered | "not_stated" (p. 12 ✓) |
-| incentivized | "not_stated" (p. 12 ✓) |
-| focus_topic | ["other"] [proposed: learning_and_collaboration] (p. 5 ✓) |
-| focus_dimension | ["supply"] (p. 11 ✓) |
-| study_notes | "The task was performed by teams, with translation quality measured at the team level and subjective questionnaires at the individual level." |
+| preregistered | "not_stated" |
+| incentivized | "not_stated" |
+| focus_topic | ["productivity"] (p. 5 ✓) |
+| focus_dimension | ["supply"] (p. 5 ✓) |
+| study_notes | null |
 
 ### Task T1
 
@@ -361,10 +362,10 @@ Cognitive load trajectory graph with no exact printed labels in text layer.
 | task_id | "T1" |
 | task_name | "Collaborative business translation task" |
 | task_label | "translation" (p. 13 ✓) |
-| soc_major_group | "27" (p. 13 ✓) |
-| task_structure | "open_ended" (p. 15 ✓) |
-| task_embodiment | "co_present" (p. 13 ✓) |
-| task_notes | "The primary task involved a collaborative effort among human groups, generating or refining translations together." |
+| soc_major_group | "27" (p. 11 ✓) |
+| task_structure | "open_ended" (p. 14 ✓) |
+| task_embodiment | "remote" (p. 13 ✓) |
+| task_notes | null |
 
 **Arm C**
 
@@ -376,16 +377,16 @@ Cognitive load trajectory graph with no exact printed labels in text layer.
 | control_type | "no_ai_concurrent" (p. 12 ✓) |
 | sample_population | "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English" (p. 11 ✓) |
 | sample_population_type | "students" (p. 11 ✓) |
-| sample_expertise | "intermediate" (p. 11 ✗) |
+| sample_expertise | "intermediate" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 11 ✓) |
 | countries | ["China"] (p. 2 ✓) |
 | n_arm | 62 (p. 12 ✓) |
 | arm_description | "permitted to use only standard tools such as online dictionaries and terminology databases" (p. 12 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 12 ✓) |
-| ai_role | "none" (p. 12 ✓) |
-| is_agentic | null (p. 12 ✓) |
-| ai_measure | null (p. 12 ✓) |
+| ai_model | null |
+| ai_role | "none" |
+| is_agentic | null |
+| ai_measure | null |
 
 **Arm T1**
 
@@ -397,7 +398,7 @@ Cognitive load trajectory graph with no exact printed labels in text layer.
 | control_type | null (p. 12 ✓) |
 | sample_population | "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English" (p. 11 ✓) |
 | sample_population_type | "students" (p. 11 ✓) |
-| sample_expertise | "intermediate" (p. 11 ✗) |
+| sample_expertise | "intermediate" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 11 ✓) |
 | countries | ["China"] (p. 2 ✓) |
 | n_arm | 62 (p. 12 ✓) |
@@ -405,12 +406,12 @@ Cognitive load trajectory graph with no exact printed labels in text layer.
 | arm_notes | null |
 | ai_model | "GPT-4o (May 2024)" (p. 15 ✓) |
 | ai_role | "open_ended_assistance" (p. 12 ✓) |
-| is_agentic | false (p. 12 ✓) |
+| is_agentic | false (p. 15 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 24 result row(s) (12 reference-arm rows, 24 marked main). Quotes found: 75/80.
+1 task(s), 2 arm(s), 24 result row(s) (12 reference-arm rows, 24 marked main). Quotes found: 71/73.
 
 ### Result rows
 
@@ -441,11 +442,8 @@ Cognitive load trajectory graph with no exact printed labels in text layer.
 | T1 | C |  | Perceived Collaboration Efficiency | Grade Level |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Grade Level, col 2ph, row Group × Grade |
 | T1 | T1 | C | Perceived Collaboration Efficiency | Grade Level |  | main | ✓ |  |  |  |  |  | <.001 | Table 6, panel Grade Level, col 2ph, row Group × Grade |
 
-### Checks: 7 failing, 8 warnings
+### Checks: 4 failing, 8 warnings
 
-- **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 11): "successfully completed at least one semester of specialized coursework in 'Written Translation' or 'Business English Tra"
-- **fail** `tasks[0].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 11): "successfully completed at least one semester of specialized coursework in 'Written Translation' or 'Business English Tra"
-- **fail** `tasks[0].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 11): "successfully completed at least one semester of specialized coursework in 'Written Translation' or 'Business English Tra"
 - **fail** `tasks[0].results[13].stats` quote_not_found: quote not found in the PDF text (p. 28): "Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002 | Regarding gender, the analysis revealed no significant interaction ef"
 - **fail** `tasks[0].results[13].effect` quote_not_found: quote not found in the PDF text (p. 28): "Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002 | Regarding gender, the analysis revealed no significant interaction ef"
 - **fail** `tasks[0].results[13].effect_type` not_in_options: 'partial eta-squared' is not a category of effect_type

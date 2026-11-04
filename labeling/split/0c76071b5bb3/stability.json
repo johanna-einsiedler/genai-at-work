@@ -19,8 +19,8 @@
   "estimates_other_estimand": 0,
   "design_agreement": {
    "study": [
-    11,
-    12
+    12,
+    13
    ],
    "tasks": [
     4,
@@ -53,10 +53,22 @@
    "O8": "out_esc"
   },
   "estimands": {
-   "e_asent_full": "E7",
-   "e_asent_es": "E42",
+   "e_nps_full": "E5",
+   "e_nps_es": "E12",
+   "e_csent_full": "E6",
+   "e_csent_es": "E41",
+   "e_rr_full": "E4",
+   "e_rr_es": "E11",
    "e_attr_skill_q1": "E45",
    "e_attr_tenure_0": "E44",
+   "e_aht_full": "E2",
+   "e_aht_es": "E9",
+   "e_aht_skill_q1": "E23",
+   "e_aht_tenure_0": "E27",
+   "e_cph_full": "E3",
+   "e_cph_es": "E10",
+   "e_asent_full": "E7",
+   "e_asent_es": "E42",
    "e_rph_full": "E1",
    "e_rph_adh_q1": "E31",
    "e_rph_adh_q5": "E32",
@@ -65,18 +77,6 @@
    "e_rph_skill_q5": "E17",
    "e_rph_tenure_0": "E18",
    "e_rph_tenure_12": "E22",
-   "e_aht_full": "E2",
-   "e_aht_es": "E9",
-   "e_aht_skill_q1": "E23",
-   "e_aht_tenure_0": "E27",
-   "e_nps_full": "E5",
-   "e_nps_es": "E12",
-   "e_cph_full": "E3",
-   "e_cph_es": "E10",
-   "e_rr_full": "E4",
-   "e_rr_es": "E11",
-   "e_csent_full": "E6",
-   "e_csent_es": "E41",
    "e_esc_es": "E43"
   },
   "estimands_only_primary": [
@@ -279,12 +279,16 @@
  "design": {
   "study": {
    "scale": [
-    "meso",
-    "meso"
+    "micro",
+    "micro"
    ],
    "research_design": [
-    "staggered_rollout_did",
-    "staggered_rollout_did"
+    "natural_experiment",
+    "natural_experiment"
+   ],
+   "identification_strategy": [
+    "difference_in_differences",
+    "difference_in_differences"
    ],
    "experimental_design": [
     "within_person",
@@ -324,13 +328,13 @@
    ],
    "focus_topic": [
     [
+     "entry_level",
      "inequality",
      "productivity"
     ],
     [
      "inequality",
-     "productivity",
-     "substitute_complement"
+     "productivity"
     ]
    ],
    "focus_dimension": [
@@ -365,15 +369,15 @@
   "arms": {
    "T1/C": {
     "control_type": [
-     "no_ai_prior",
-     "no_ai_prior"
+     "no_ai_concurrent",
+     "no_ai_concurrent"
     ],
     "sample_population_type": [
      "professionals_in_domain",
      "professionals_in_domain"
     ],
     "sample_expertise": [
-     "mixed",
+     "expert",
      "mixed"
     ],
     "sample_representativeness": [
@@ -407,7 +411,7 @@
      "professionals_in_domain"
     ],
     "sample_expertise": [
-     "mixed",
+     "expert",
      "mixed"
     ],
     "sample_representativeness": [
@@ -415,12 +419,12 @@
      "non_representative_sample"
     ],
     "ai_model": [
-     "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
-     "GPT family of large language models developed by OpenAI"
+     "a recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
+     "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI"
     ],
     "ai_role": [
      "other",
-     "open_ended_assistance"
+     "other"
     ],
     "is_agentic": [
      false,
@@ -428,7 +432,7 @@
     ],
     "ai_measure": [
      "adoption",
-     "experimental_access"
+     "adoption"
     ]
    }
   }

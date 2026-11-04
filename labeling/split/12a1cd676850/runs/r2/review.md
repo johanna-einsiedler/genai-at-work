@@ -1,6 +1,6 @@
 # Split extraction, a trial — Tracing AI Assistance and AI Agents in Survey Research (12a1cd676850)
 
-Four passes run 2026-11-02 05:44 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 396,639 input and 139,496 output tokens, about $2.47. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:07 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 105,052 input and 8,987 output tokens, about $0.32. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1729,10 +1729,11 @@ Numbers found on the page: 2/2.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 26 ✓) |
+| scale | "micro" (p. 3 ✓) |
 | research_design | "online_rct" (p. 9 ✓) |
-| experimental_design | "across_person" (p. 26 ✓) |
-| unit_of_analysis | "individual" (p. 9 ✓) |
+| identification_strategy | "random_assignment" (p. 10 ✓) |
+| experimental_design | "across_person" (p. 2 ✓) |
+| unit_of_analysis | "individual" (p. 2 ✓) |
 | data_source | ["experimental_data"] (p. 9 ✓) |
 | period_start_year | null |
 | period_start_month | null |
@@ -1740,10 +1741,10 @@ Numbers found on the page: 2/2.
 | period_end_month | null |
 | sample_size | 1718 (p. 26 ✓) |
 | preregistered | "yes" (p. 11 ✓) |
-| incentivized | "no" (p. 26 ✓) |
-| focus_topic | ["other"] [proposed: survey data quality] (p. 3 ✓) |
-| focus_dimension | [] |
-| study_notes | "The paper investigates how to detect AI-generated responses in online surveys by embedding an AI tool within the survey to trace usage and comparing it against unaided human responses and fully automated AI agents." |
+| incentivized | "not_stated" (p. 26 ✓) |
+| focus_topic | ["other"] [proposed: survey methodology] (p. 17 ✓) |
+| focus_dimension | ["supply"] (p. 3 ✓) |
+| study_notes | "The paper embeds validation tasks into the survey to observe actual LLM usage compared to control blocks." |
 
 ### Task T1
 
@@ -1751,11 +1752,11 @@ Numbers found on the page: 2/2.
 |---|---|
 | task_id | "T1" |
 | task_name | "Article summary and comprehension" |
-| task_label | "summarizing_synthesis" (p. 29 ✓) |
-| soc_major_group | "not_applicable" (p. 10 ✓) |
+| task_label | "summarizing_synthesis" (p. 10 ✓) |
+| soc_major_group | "not_applicable" (p. 29 ✓) |
 | task_structure | "open_ended" (p. 10 ✓) |
-| task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Participants read a short article, wrote a summary in their own words, and answered a comprehension question." |
+| task_embodiment | "remote" (p. 1 ✓) |
+| task_notes | "Participants read short articles and typed a summary into a custom survey textbox where all keystrokes and copy-paste events were recorded." |
 
 **Arm C**
 
@@ -1765,16 +1766,16 @@ Numbers found on the page: 2/2.
 | arm_label | "Baseline Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 10 ✓) |
-| sample_population | "participants recruited through CloudResearch Connect" (p. 9 ✓) |
+| sample_population | "CloudResearch Connect" (p. 9 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 9 ✓) |
-| sample_expertise | "not_applicable" (p. 9 ✓) |
+| sample_expertise | "novice" (p. 9 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["online, unspecified"] (p. 9 ✓) |
 | n_arm | 428 (p. 11 ✓) |
 | arm_description | "Instructed not to use external AI tools." (p. 10 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 29 ✓) |
+| ai_role | "none" (p. 10 ✓) |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -1786,18 +1787,18 @@ Numbers found on the page: 2/2.
 | arm_label | "AI assistance" |
 | is_baseline | false |
 | control_type | null (p. 10 ✓) |
-| sample_population | "participants recruited through CloudResearch Connect" (p. 9 ✓) |
+| sample_population | "CloudResearch Connect" (p. 9 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 9 ✓) |
-| sample_expertise | "not_applicable" (p. 9 ✓) |
+| sample_expertise | "novice" (p. 9 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["online, unspecified"] (p. 9 ✓) |
 | n_arm | 436 (p. 11 ✓) |
 | arm_description | "Optional access to an embedded AI writing assistant." (p. 10 ✓) |
 | arm_notes | null |
-| ai_model | "LLM-based app via OpenAI API" (p. 10 ✓) |
-| ai_role | "open_ended_assistance" (p. 29 ✓) |
-| is_agentic | false (p. 29 ✓) |
-| ai_measure | "experimental_access" (p. 29 ✓) |
+| ai_model | "gpt-4o-mini" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 10 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
 
 **Arm T2**
 
@@ -1807,18 +1808,18 @@ Numbers found on the page: 2/2.
 | arm_label | "AI assistance + employer intent" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
-| sample_population | "participants recruited through CloudResearch Connect" (p. 9 ✓) |
+| sample_population | "CloudResearch Connect" (p. 9 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 9 ✓) |
-| sample_expertise | "not_applicable" (p. 9 ✓) |
+| sample_expertise | "novice" (p. 9 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["online, unspecified"] (p. 9 ✓) |
 | n_arm | 416 (p. 11 ✓) |
 | arm_description | "Optional access to an embedded AI writing assistant, framed with long-term automation intent." (p. 11 ✓) |
 | arm_notes | null |
-| ai_model | "LLM-based app via OpenAI API" (p. 10 ✓) |
-| ai_role | "open_ended_assistance" (p. 29 ✓) |
-| is_agentic | false (p. 29 ✓) |
-| ai_measure | "experimental_access" (p. 29 ✓) |
+| ai_model | "gpt-4o-mini" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 11 ✓) |
+| is_agentic | false (p. 11 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
 
 **Arm T3**
 
@@ -1828,18 +1829,18 @@ Numbers found on the page: 2/2.
 | arm_label | "AI assistance (low quality)" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
-| sample_population | "participants recruited through CloudResearch Connect" (p. 9 ✓) |
+| sample_population | "CloudResearch Connect" (p. 9 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 9 ✓) |
-| sample_expertise | "not_applicable" (p. 9 ✓) |
+| sample_expertise | "novice" (p. 9 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["online, unspecified"] (p. 9 ✓) |
 | n_arm | 438 (p. 11 ✓) |
 | arm_description | "Optional access to a low-quality embedded AI writing assistant." (p. 11 ✓) |
 | arm_notes | null |
-| ai_model | "LLM-based app via OpenAI API" (p. 10 ✓) |
-| ai_role | "open_ended_assistance" (p. 29 ✓) |
-| is_agentic | false (p. 29 ✓) |
-| ai_measure | "experimental_access" (p. 29 ✓) |
+| ai_model | "gpt-4o-mini" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 11 ✓) |
+| is_agentic | false (p. 11 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
 
 **Arm T4**
 
@@ -1850,7 +1851,7 @@ Numbers found on the page: 2/2.
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
 | sample_population | "scripted browser-based agent" (p. 13 ✓) |
-| sample_population_type | "other" [proposed: AI agent] (p. 13 ✓) |
+| sample_population_type | "other" [proposed: synthetic survey agent] (p. 13 ✓) |
 | sample_expertise | "not_applicable" (p. 13 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 13 ✓) |
 | countries | ["online, unspecified"] (p. 13 ✓) |
@@ -1870,22 +1871,22 @@ Numbers found on the page: 2/2.
 | arm_label | "Qwen AI agent" |
 | is_baseline | false |
 | control_type | null (p. 45 ✓) |
-| sample_population | "scripted browser-based agent" (p. 13 ✓) |
-| sample_population_type | "other" [proposed: AI agent] (p. 13 ✓) |
-| sample_expertise | "not_applicable" (p. 13 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
-| countries | ["online, unspecified"] (p. 13 ✓) |
+| sample_population | "scripted browser-based agent" (p. 45 ✓) |
+| sample_population_type | "other" [proposed: synthetic survey agent] (p. 45 ✓) |
+| sample_expertise | "not_applicable" (p. 45 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 45 ✓) |
+| countries | ["online, unspecified"] (p. 45 ✓) |
 | n_arm | 553 (p. 45 ✓) |
 | arm_description | "Autonomous completion by a scripted browser-based agent using Qwen3 4B." (p. 45 ✓) |
 | arm_notes | null |
-| ai_model | "Qwen3-4B-Instruct-2507-4bit" (p. 45 ✓) |
-| ai_role | "ai_only" (p. 13 ✓) |
-| is_agentic | true (p. 13 ✓) |
-| ai_measure | "experimental_access" (p. 13 ✓) |
+| ai_model | "Qwen3 4B" (p. 45 ✓) |
+| ai_role | "ai_only" (p. 45 ✓) |
+| is_agentic | true (p. 45 ✓) |
+| ai_measure | "experimental_access" (p. 45 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 6 arm(s), 58 result row(s) (15 reference-arm rows, 58 marked main). Quotes found: 187/187.
+1 task(s), 6 arm(s), 58 result row(s) (15 reference-arm rows, 58 marked main). Quotes found: 189/189.
 
 ### Result rows
 
@@ -1950,7 +1951,7 @@ Numbers found on the page: 2/2.
 | T1 | T1 | C | Similarity to AI baseline | Low prior AI familiarity |  | main | ✓ |  |  |  | 0.125 |  |  | text |
 | T1 | T1 | C | Similarity to AI baseline | Low prior AI familiarity |  | main | ✓ |  |  |  | 0.236 |  |  | text |
 
-### Checks: 25 failing, 158 warnings
+### Checks: 25 failing, 184 warnings
 
 - **fail** `tasks[0].results[1].effect:effect_value` number_not_in_quote: effect_value = -0.056 does not appear in its quote
 - **fail** `tasks[0].results[3].effect:effect_value` number_not_in_quote: effect_value = 0.403 does not appear in its quote

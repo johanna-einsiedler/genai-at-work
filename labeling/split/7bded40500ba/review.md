@@ -1,6 +1,6 @@
 # Split extraction, a trial — Longitudinal effects of ambient AI scribe use on documentation burden and financial productivity in primary care: A quasi-experimental study (7bded40500ba)
 
-Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 70,768 input and 65,090 output tokens, about $0.92. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:57 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 71,838 input and 65,890 output tokens, about $0.93. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -323,10 +323,11 @@ Numbers found on the page: 8/8.
 
 | field | value |
 |---|---|
-| scale | "meso" (p. 4 ✓) |
-| research_design | "staggered_rollout_did" (p. 4 ✓) |
+| scale | "micro" (p. 4 ✓) |
+| research_design | "natural_experiment" (p. 4 ✓) |
+| identification_strategy | "interrupted_time_series" (p. 4 ✓) |
 | experimental_design | "within_person" (p. 4 ✓) |
-| unit_of_analysis | "other" [proposed: encounter] (p. 4 ✓) |
+| unit_of_analysis | "individual" (p. 3 ✓) |
 | data_source | ["private_admin_data"] (p. 4 ✓) |
 | period_start_year | 2024 (p. 4 ✓) |
 | period_start_month | 1 |
@@ -337,7 +338,7 @@ Numbers found on the page: 8/8.
 | incentivized | "not_stated" (p. 4 ✓) |
 | focus_topic | ["productivity"] (p. 3 ✓) |
 | focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The study treats the clinician as the treated entity but evaluates outcomes at the patient-encounter level using an interrupted time series design." |
+| study_notes | "A longitudinal quasi-experimental study of an ambient AI scribe (Abridge) rollout among primary care clinicians." |
 
 ### Task T1
 
@@ -345,11 +346,11 @@ Numbers found on the page: 8/8.
 |---|---|
 | task_id | "T1" |
 | task_name | "Patient encounter documentation" |
-| task_label | "summarizing_synthesis" (p. 3 ✓) |
+| task_label | "writing" (p. 3 ✓) |
 | soc_major_group | "29" (p. 4 ✓) |
-| task_structure | "open_ended" (p. 3 ✓) |
+| task_structure | "open_ended" (p. 4 ✓) |
 | task_embodiment | "co_present" (p. 4 ✓) |
-| task_notes | null |
+| task_notes | "Clinicians perform patient encounters and write notes." |
 
 **Arm C**
 
@@ -388,14 +389,14 @@ Numbers found on the page: 8/8.
 | n_arm | 176593 (p. 12 ✓) |
 | arm_description | "Provisioned access to an ambient AI scribe (Abridge Inc) integrated within the Epic EHR." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Abridge" (p. 4 ✓) |
+| ai_model | "ambient AI scribe (Abridge Inc)" (p. 4 ✓) |
 | ai_role | "human_review" (p. 3 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 4 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "adoption" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 51 result row(s) (19 reference-arm rows, 38 marked main). Quotes found: 127/127.
+1 task(s), 2 arm(s), 51 result row(s) (19 reference-arm rows, 38 marked main). Quotes found: 128/128.
 
 ### Result rows
 
@@ -513,14 +514,14 @@ Numbers found on the page: 8/8.
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 6 of 6
 - estimands: 20 in both runs, 0 only here, 24 only in r2
 - estimates: 22 stable, 10 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 10/12, tasks 3/4, arms 15/16
+- design cells equal: study 12/13, tasks 3/4, arms 14/16
 
 Disagreements:
 
-- `study.scale`: the runs give 'meso' and 'micro'
-- `study.research_design`: the runs give 'staggered_rollout_did' and 'other'
-- `tasks[0].task_label`: the runs give 'summarizing_synthesis' and 'writing'
-- `tasks[0].arms[1].ai_model`: the runs give 'Abridge' and 'ambient AI scribe (Abridge) integrated within the Epic EHR'
+- `study.unit_of_analysis`: the runs give 'individual' and 'other'
+- `tasks[0].task_label`: the runs give 'writing' and 'summarizing_synthesis'
+- `tasks[0].arms[1].ai_model`: the runs give 'ambient AI scribe (Abridge Inc)' and 'Abridge'
+- `tasks[0].arms[1].ai_measure`: the runs give 'adoption' and 'experimental_access'
 - `tasks[0].results[25]`: estimate E9_1: run r2 gives ci_low=1.13, ci_high=1.53
 - `tasks[0].results[28]`: estimate E10_1: run r2 gives ci_low=0.84, ci_high=1.02
 - `tasks[0].results[37]`: estimate E14_1: run r2 gives effect_value=3

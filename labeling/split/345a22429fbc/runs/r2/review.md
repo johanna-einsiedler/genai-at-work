@@ -1,6 +1,6 @@
 # Split extraction, a trial — Innovation Flow: A Human–AI Collaborative Framework for Managing Innovation with Generative Artificial Intelligence (345a22429fbc)
 
-Four passes run 2026-11-02 06:27 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 99,286 input and 40,843 output tokens, about $0.69. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:12 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 38,436 input and 5,198 output tokens, about $0.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -224,8 +224,9 @@ A structural diagram representing the innovation sprint process.
 |---|---|
 | scale | "micro" (p. 10 ✓) |
 | research_design | "other" [proposed: quasi-experimental] (p. 10 ✓) |
-| experimental_design | null (p. 11 ✓) |
-| unit_of_analysis | "team" (p. 11 ✓) |
+| identification_strategy | "other" [proposed: quasi-experimental comparison] (p. 11 ✓) |
+| experimental_design | "across_person" (p. 12 ✓) |
+| unit_of_analysis | "team" (p. 10 ✓) |
 | data_source | ["experimental_data"] (p. 10 ✓) |
 | period_start_year | 2023 (p. 10 ✓) |
 | period_start_month | null |
@@ -234,21 +235,21 @@ A structural diagram representing the innovation sprint process.
 | sample_size | 250 (p. 10 ✓) |
 | preregistered | "not_stated" (p. 10 ✓) |
 | incentivized | "not_stated" (p. 10 ✓) |
-| focus_topic | ["productivity", "other"] [proposed: innovation management] (p. 3 ✓) |
-| focus_dimension | ["demand"] (p. 16 ✓) |
-| study_notes | "The study evaluated an AI-enhanced innovation framework (Innovation Flow) across 28 projects in healthcare, manufacturing, and education." |
+| focus_topic | ["productivity", "other"] [proposed: innovation outcomes] (p. 3 ✓) |
+| focus_dimension | ["supply"] (p. 3 ✓) |
+| study_notes | "The study evaluates a methodology across 28 projects. Participants count is \"more than 250\", but survey results say N=142. The number 317 and 412 in the provided arm samples correspond to the number of technique applications, not the number of participants." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Application of innovation techniques in innovation projects" |
-| task_label | "ideation" (p. 17 ✓) |
-| soc_major_group | "not_applicable" (p. 10 ✓) |
-| task_structure | "open_ended" (p. 1 ✓) |
+| task_name | "Innovation projects" |
+| task_label | "ideation" (p. 1 ✓) |
+| soc_major_group | "not_applicable" (p. 10 ✗) |
+| task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "co_present" (p. 11 ✓) |
-| task_notes | "Teams participated in innovation projects employing varying techniques for problem solving and ideation." |
+| task_notes | "Tasks involve applying innovation techniques to address real-world problems in different domains." |
 
 **Arm C**
 
@@ -258,14 +259,14 @@ A structural diagram representing the innovation sprint process.
 | arm_label | "Standardised techniques" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "Multidisciplinary teams of professionals, students, and educators" (p. 10 ✓) |
+| sample_population | "Multidisciplinary teams of professionals, students, and educators" (p. 10 ✗) |
 | sample_population_type | "other" [proposed: mixed professionals and students] (p. 10 ✓) |
 | sample_expertise | "mixed" (p. 10 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 10 ✓) |
 | countries | ["Spain", "Germany"] (p. 20 ✓) |
 | n_arm | 317 (p. 17 ✓) |
 | arm_description | "Innovation techniques selected by human facilitators from standardised catalogues." (p. 11 ✓) |
-| arm_notes | "Baseline condition relying on traditional facilitator-led methods. N of technique applications is 317, but N of people is not stated." |
+| arm_notes | "The 317 count is for technique applications, not the number of participants." |
 | ai_model | null (p. 11 ✓) |
 | ai_role | "none" (p. 11 ✓) |
 | is_agentic | null (p. 11 ✓) |
@@ -279,14 +280,14 @@ A structural diagram representing the innovation sprint process.
 | arm_label | "Personalised Innovation Techniques (PInnTs)" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
-| sample_population | "Multidisciplinary teams of professionals, students, and educators" (p. 10 ✓) |
+| sample_population | "Multidisciplinary teams of professionals, students, and educators" (p. 10 ✗) |
 | sample_population_type | "other" [proposed: mixed professionals and students] (p. 10 ✓) |
 | sample_expertise | "mixed" (p. 10 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 10 ✓) |
 | countries | ["Spain", "Germany"] (p. 20 ✓) |
 | n_arm | 412 (p. 17 ✓) |
 | arm_description | "Personalised Innovation Techniques (PInnTs) generated and adapted by the IF GenAI system." (p. 11 ✓) |
-| arm_notes | "Experimental condition where techniques were adapted by the GenAI system. N of technique applications is 412, but N of people is not stated." |
+| arm_notes | "The 412 count is for technique applications, not the number of participants." |
 | ai_model | "GPT 4.5" (p. 14 ✓) |
 | ai_role | "open_ended_assistance" (p. 11 ✓) |
 | is_agentic | true (p. 14 ✓) |
@@ -294,7 +295,7 @@ A structural diagram representing the innovation sprint process.
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 19 result row(s) (5 reference-arm rows, 10 marked main). Quotes found: 75/77.
+1 task(s), 2 arm(s), 19 result row(s) (5 reference-arm rows, 10 marked main). Quotes found: 75/78.
 
 ### Result rows
 
@@ -320,12 +321,14 @@ A structural diagram representing the innovation sprint process.
 | T1 | C |  | Preparation time | full sample |  | reference | ✓ |  | 3.9 |  |  |  |  | Table 5, col Result/Impact, row Preparation time (h) |
 | T1 | T1 | C | Preparation time | full sample |  | main | ✓ |  | 1.5 |  | ≈60% reduction |  | < 0.05 | Table 5, col Result/Impact, row Preparation time (h) |
 
-### Checks: 4 failing, 7 warnings
+### Checks: 6 failing, 26 warnings
 
-- **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 10): "Multidisciplinary teams of professionals, students, and educators"
-- **fail** `tasks[0].interdependence` quote_not_found: quote not found in the PDF text (p. 20): "teams collaborated iteratively to brainstorm, synthesize ideas, and develop prototypes"
+- **fail** `tasks[0].soc_major_group` quote_not_found: quote not found in the PDF text (p. 10): "Multidisciplinary teams of professionals, students, and educators"
+- **fail** `tasks[0].arms[0].sample_population` quote_not_found: quote not found in the PDF text (p. 10): "Multidisciplinary teams of professionals, students, and educators"
+- **fail** `tasks[0].arms[1].sample_population` quote_not_found: quote not found in the PDF text (p. 10): "Multidisciplinary teams of professionals, students, and educators"
 - **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 317 does not appear in its quote
 - **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 412 does not appear in its quote
+- **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 729 exceeds sample_size 250
 - **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 142 is on the cited page but not in the quote
 - **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 142 is on the cited page but not in the quote
 - **warn** `tasks[0].results[12].finding_type` other_without_term: finding_type is other without a proposed term
@@ -333,3 +336,22 @@ A structural diagram representing the innovation sprint process.
 - **warn** `tasks[0].results[14].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[15].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[16].finding_type` other_without_term: finding_type is other without a proposed term
+- **warn** `estimates[E1_adv]` number_not_in_source_row: mean_ref = 24 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E1_corr]` number_not_in_source_row: mean_ref = 47 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E1_bas]` number_not_in_source_row: mean_ref = 29 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E2_high]` number_not_in_source_row: mean_ref = 25 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E2_med]` number_not_in_source_row: mean_ref = 63 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E2_low]` number_not_in_source_row: mean_ref = 12 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E3_5]` number_not_in_source_row: mean_ref = 5 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E3_4]` number_not_in_source_row: mean_ref = 22 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E3_3]` number_not_in_source_row: mean_ref = 47 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E4_3]` number_not_in_source_row: mean_ref = 2 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E4_2]` number_not_in_source_row: mean_ref = 21 is not in the cited row “Personalised” nor its SE row
+- **warn** `estimates[E4_1]` number_not_in_source_row: mean_ref = 77 is not in the cited row “Personalised” nor its SE row
+- **warn** `exhibits[Table 2].panels[0].rows[0]` exhibit_row_unreferenced: row “Non-Personalised” of Table 2 Application Level carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 2].panels[1].rows[0]` exhibit_row_unreferenced: row “Non-Personalised” of Table 2 Efficacy of technique carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 3].panels[0].rows[0]` exhibit_row_unreferenced: row “Non-Personalised” of Table 3 Motivation and Engagement carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 3].panels[0].header[2]` exhibit_column_unreferenced: column “1 = very low (%)” of Table 3 Motivation and Engagement is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[3]` exhibit_column_unreferenced: column “2 (%)” of Table 3 Motivation and Engagement is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].rows[0]` exhibit_row_unreferenced: row “Non-Personalised” of Table 4 Autonomy carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].header[1]` exhibit_column_unreferenced: column “Description/Measurement Basis” of Table 5 is never cited although the panel is in use

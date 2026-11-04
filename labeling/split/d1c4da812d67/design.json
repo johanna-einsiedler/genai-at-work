@@ -2,8 +2,8 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "Our final sample consists of 404 responses",
-   "page": 6,
+   "quote": "we study how people perceive and act upon an LLM’s expression of uncertainty when seeking medical information",
+   "page": 2,
    "_check": "page"
   },
   "research_design": {
@@ -13,15 +13,22 @@
    "proposed": null,
    "_check": "page"
   },
+  "identification_strategy": {
+   "value": "random_assignment",
+   "quote": "participants are randomly placed into one of four experimental conditions:",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
   "experimental_design": {
    "value": "across_person",
-   "quote": "participants are randomly placed into one of four experimental conditions",
+   "quote": "We designed a between-subjects experiment with some within-subjects comparisons, which we conducted on Qualtrics.",
    "page": 4,
    "_check": "page"
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "participants are randomly placed into one of four experimental conditions",
+   "quote": "participants answer a total of eight questions",
    "page": 4,
    "proposed": null,
    "_check": "page"
@@ -63,17 +70,18 @@
   },
   "incentivized": {
    "value": "no",
-   "quote": "We paid and approved the work of everyone who completed the study, regardless of whether their responses passed our quality checks.",
-   "page": 11,
+   "quote": "Participants were paid $5 USD.",
+   "page": 6,
    "_check": "page"
   },
   "focus_topic": {
    "value": [
-    "substitute_complement"
+    "productivity",
+    "other"
    ],
-   "quote": "we study how people perceive and act upon an LLM’s expression of uncertainty when seeking medical information",
+   "quote": "we measure the impact of these experimental conditions on factors including participants’ accuracy, the amount of time they take, their reliance on the system’s responses versus other sources of information, and their self-reported trust in the system.",
    "page": 2,
-   "proposed": null,
+   "proposed": "overreliance and trust",
    "_check": "page"
   },
   "focus_dimension": {
@@ -84,18 +92,18 @@
    "page": 2,
    "_check": "page"
   },
-  "study_notes": "Large-scale, pre-registered online RCT on MTurk examining the impact of an LLM's uncertainty expression on user reliance and trust in information-seeking tasks.",
+  "study_notes": "The study investigates the effect of LLMs expressing uncertainty (first-person vs. general perspective) on user reliance, trust, and accuracy in medical information-seeking tasks.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Clear descriptions of RCT design and setup in methodology."
+    "notes": "Clear descriptions of RCT design, sample size, and pre-registration."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Answering factual medical questions",
+   "task_name": "Information-seeking tasks",
    "task_label": {
     "value": "information_search",
     "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain",
@@ -105,47 +113,47 @@
    },
    "soc_major_group": {
     "value": "not_applicable",
-    "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain",
-    "page": 4,
+    "quote": "most lay people should not know the answer",
+    "page": 5,
     "_check": "page"
    },
    "task_structure": {
     "value": "closed",
-    "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain",
+    "quote": "Each task involves determining the correct yes-or-no answer",
     "page": 4,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "which we conducted on Qualtrics",
+    "quote": "We designed a between-subjects experiment with some within-subjects comparisons, which we conducted on Qualtrics.",
     "page": 4,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Participants needed to read and understand medical questions, though they were not expected to know the answers beforehand.",
-    "quote": "most lay people should not know the answer",
+    "value": "Participants did not require specific medical training but needed to know how to search for information online and read AI responses.",
+    "quote": "most lay people should not know the answer; (2) the question and answer should not directly show up when using popular search engines",
     "page": 5,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "The goal was to determine the correct yes-or-no answer. They could use any resources including AI responses and the internet.",
-    "quote": "determining the correct yes-or-no answer to a challenging, factual question in the medical domain",
+    "value": "The goal is clear: find the correct yes/no answer. Participants were given an AI response and could use other internet resources.",
+    "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question",
     "page": 4,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Each question was an independent task.",
+    "value": "Each question is independent, consisting of discrete 8 trials without feedback.",
     "quote": "participants answer a total of eight questions",
     "page": 4,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Participants could use the AI system's answers, the linked sources, or their own internet search.",
+    "value": "Participants could use the provided AI system answers, linked sources within it, or their own internet search.",
     "quote": "They are told they can use any resources they want as in natural settings.",
     "page": 4,
     "_check": "page"
    },
-   "task_notes": "Participants were given 8 medical questions to answer with or without access to AI responses.",
+   "task_notes": "Participants answered 8 difficult medical questions with either no AI, a standard AI, or an AI expressing uncertainty.",
    "arms": [
     {
      "arm_id": "C",
@@ -153,19 +161,19 @@
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "No-AI: Participants are not told about the AI system and do not see AI responses.",
+      "quote": "Participants are not told about the AI system and do not see AI responses.",
       "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "MTurk workers",
-      "quote": "U.S.-based MTurk workers",
+      "value": "U.S.-based MTurk workers",
+      "quote": "recruit 432... U.S.-based MTurk workers",
       "page": 6,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "crowdworkers_online_panel",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "proposed": null,
       "_check": "page"
@@ -178,13 +186,13 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "USA"
+       "United States"
       ],
       "quote": "U.S.-based MTurk workers",
       "page": 6,
@@ -192,7 +200,7 @@
      },
      "n_arm": {
       "value": 114,
-      "quote": "114 in No-AI",
+      "quote": "114 in No-AI.",
       "page": 6
      },
      "arm_description": {
@@ -229,7 +237,7 @@
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described in the text."
+       "notes": "Fully documented baseline arm."
       }
      }
     },
@@ -239,19 +247,19 @@
      "is_baseline": true,
      "control_type": {
       "value": "other_ai",
-      "quote": "Control: Participants see AI responses without any expression of uncertainty.",
+      "quote": "Participants see AI responses without any expression of uncertainty.",
       "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "MTurk workers",
-      "quote": "U.S.-based MTurk workers",
+      "value": "U.S.-based MTurk workers",
+      "quote": "recruit 432... U.S.-based MTurk workers",
       "page": 6,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "crowdworkers_online_panel",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "proposed": null,
       "_check": "page"
@@ -264,13 +272,13 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "USA"
+       "United States"
       ],
       "quote": "U.S.-based MTurk workers",
       "page": 6,
@@ -286,36 +294,36 @@
       "quote": "Participants see AI responses without any expression of uncertainty.",
       "page": 4
      },
-     "arm_notes": null,
+     "arm_notes": "Acts as an AI baseline for uncertainty expression conditions.",
      "ai_model": {
-      "value": "Copilot in Bing",
+      "value": "Microsoft's Copilot in Bing",
       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
       "page": 5,
       "_check": "page"
      },
      "ai_role": {
       "value": "ai_advice",
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
+      "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
       "page": 4,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
-      "page": 4,
+      "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
+      "page": 5,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Participants are randomly placed into one of four experimental conditions",
-      "page": 4,
+      "quote": "We randomly vary whether participants have access to the system’s responses",
+      "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described in the text."
+       "notes": "Clearly described AI condition."
       }
      }
     },
@@ -330,14 +338,14 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "MTurk workers",
-      "quote": "U.S.-based MTurk workers",
+      "value": "U.S.-based MTurk workers",
+      "quote": "recruit 432... U.S.-based MTurk workers",
       "page": 6,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "crowdworkers_online_panel",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "proposed": null,
       "_check": "page"
@@ -350,13 +358,13 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "USA"
+       "United States"
       ],
       "quote": "U.S.-based MTurk workers",
       "page": 6,
@@ -368,40 +376,40 @@
       "page": 6
      },
      "arm_description": {
-      "value": "Participants see AI responses and half of the time these responses include uncertainty expressed in the first person, with personal pronouns (e.g., 'I'm not sure, but it seems...').",
-      "quote": "Participants see AI responses and half of the time these responses include uncertainty expressed in the first person, with personal pronouns (e.g., “I’m not sure, but it seems...”).",
+      "value": "Participants see AI responses and half of the time these responses include uncertainty expressed in the first person, with personal pronouns",
+      "quote": "Participants see AI responses and half of the time these responses include uncertainty expressed in the first person, with personal pronouns",
       "page": 4
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "Copilot in Bing",
+      "value": "Microsoft's Copilot in Bing",
       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
       "page": 5,
       "_check": "page"
      },
      "ai_role": {
       "value": "ai_advice",
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
+      "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
       "page": 4,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
-      "page": 4,
+      "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
+      "page": 5,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Participants are randomly placed into one of four experimental conditions",
-      "page": 4,
+      "quote": "We randomly vary whether participants have access to the system’s responses",
+      "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described in the text."
+       "notes": "Treatment arm well defined."
       }
      }
     },
@@ -416,14 +424,14 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "MTurk workers",
-      "quote": "U.S.-based MTurk workers",
+      "value": "U.S.-based MTurk workers",
+      "quote": "recruit 432... U.S.-based MTurk workers",
       "page": 6,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "crowdworkers_online_panel",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "proposed": null,
       "_check": "page"
@@ -436,13 +444,13 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "USA"
+       "United States"
       ],
       "quote": "U.S.-based MTurk workers",
       "page": 6,
@@ -454,40 +462,40 @@
       "page": 6
      },
      "arm_description": {
-      "value": "Participants see AI responses and half of the time these responses include uncertainty expressed in a general perspective, without personal pronouns (e.g., 'There is uncertainty, but it seems...').",
-      "quote": "Participants see AI responses and half of the time these responses include uncertainty expressed in a general perspective, without personal pronouns (e.g., “There is uncertainty, but it seems... ”).",
+      "value": "Participants see AI responses and half of the time these responses include uncertainty expressed in a general perspective, without personal pronouns",
+      "quote": "Participants see AI responses and half of the time these responses include uncertainty expressed in a general perspective, without personal pronouns",
       "page": 4
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "Copilot in Bing",
+      "value": "Microsoft's Copilot in Bing",
       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
       "page": 5,
       "_check": "page"
      },
      "ai_role": {
       "value": "ai_advice",
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
+      "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
       "page": 4,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
-      "page": 4,
+      "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
+      "page": 5,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Participants are randomly placed into one of four experimental conditions",
-      "page": 4,
+      "quote": "We randomly vary whether participants have access to the system’s responses",
+      "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described in the text."
+       "notes": "Treatment arm well defined."
       }
      }
     },
@@ -497,19 +505,19 @@
      "is_baseline": true,
      "control_type": {
       "value": "other_ai",
-      "quote": "we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+      "quote": "instances with AI answers that are not uncertain vs. uncertain.",
       "page": 8,
       "proposed": null
      },
      "sample_population": {
-      "value": "MTurk workers assigned to Uncertain1st",
-      "quote": "U.S.-based MTurk workers",
+      "value": "U.S.-based MTurk workers",
+      "quote": "recruit 432... U.S.-based MTurk workers",
       "page": 6,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "crowdworkers_online_panel",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "proposed": null,
       "_check": "page"
@@ -522,13 +530,13 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "USA"
+       "United States"
       ],
       "quote": "U.S.-based MTurk workers",
       "page": 6,
@@ -536,44 +544,44 @@
      },
      "n_arm": {
       "value": null,
-      "quote": "we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+      "quote": "instances with AI answers that are not uncertain vs. uncertain.",
       "page": 8
      },
      "arm_description": {
       "value": "Instances within the Uncertain1st condition where the AI response does not express uncertainty.",
-      "quote": "instances in which the system expresses uncertainty when it is incorrect and instances in which it expresses uncertainty when it is correct",
-      "page": 3
+      "quote": "instances with AI answers that are not uncertain vs. uncertain.",
+      "page": 8
      },
-     "arm_notes": null,
+     "arm_notes": "Within-subjects baseline for the Uncertain1st arm.",
      "ai_model": {
-      "value": "Copilot in Bing",
+      "value": "Microsoft's Copilot in Bing",
       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
       "page": 5,
       "_check": "page"
      },
      "ai_role": {
       "value": "ai_advice",
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
+      "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
       "page": 4,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
-      "page": 4,
+      "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
+      "page": 5,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Participants are randomly placed into one of four experimental conditions",
-      "page": 4,
+      "quote": "We randomly vary whether participants have access to the system’s responses",
+      "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described in the text."
+       "notes": "Within-subjects split."
       }
      }
     },
@@ -583,19 +591,19 @@
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+      "quote": "instances with AI answers that are not uncertain vs. uncertain.",
       "page": 8,
       "proposed": null
      },
      "sample_population": {
-      "value": "MTurk workers assigned to Uncertain1st",
-      "quote": "U.S.-based MTurk workers",
+      "value": "U.S.-based MTurk workers",
+      "quote": "recruit 432... U.S.-based MTurk workers",
       "page": 6,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "crowdworkers_online_panel",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "proposed": null,
       "_check": "page"
@@ -608,13 +616,13 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "USA"
+       "United States"
       ],
       "quote": "U.S.-based MTurk workers",
       "page": 6,
@@ -622,44 +630,44 @@
      },
      "n_arm": {
       "value": null,
-      "quote": "we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+      "quote": "instances with AI answers that are not uncertain vs. uncertain.",
       "page": 8
      },
      "arm_description": {
       "value": "Instances within the Uncertain1st condition where the AI response expresses uncertainty in the first person.",
-      "quote": "we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+      "quote": "instances with AI answers that are not uncertain vs. uncertain.",
       "page": 8
      },
-     "arm_notes": null,
+     "arm_notes": "Within-subjects treatment for the Uncertain1st arm.",
      "ai_model": {
-      "value": "Copilot in Bing",
+      "value": "Microsoft's Copilot in Bing",
       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
       "page": 5,
       "_check": "page"
      },
      "ai_role": {
       "value": "ai_advice",
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
+      "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
       "page": 4,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
-      "page": 4,
+      "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
+      "page": 5,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Participants are randomly placed into one of four experimental conditions",
-      "page": 4,
+      "quote": "We randomly vary whether participants have access to the system’s responses",
+      "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described in the text."
+       "notes": "Within-subjects split."
       }
      }
     },
@@ -669,19 +677,19 @@
      "is_baseline": true,
      "control_type": {
       "value": "other_ai",
-      "quote": "we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+      "quote": "instances with AI answers that are not uncertain vs. uncertain.",
       "page": 8,
       "proposed": null
      },
      "sample_population": {
-      "value": "MTurk workers assigned to UncertainGeneral",
-      "quote": "U.S.-based MTurk workers",
+      "value": "U.S.-based MTurk workers",
+      "quote": "recruit 432... U.S.-based MTurk workers",
       "page": 6,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "crowdworkers_online_panel",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "proposed": null,
       "_check": "page"
@@ -694,13 +702,13 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "USA"
+       "United States"
       ],
       "quote": "U.S.-based MTurk workers",
       "page": 6,
@@ -708,44 +716,44 @@
      },
      "n_arm": {
       "value": null,
-      "quote": "we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+      "quote": "instances with AI answers that are not uncertain vs. uncertain.",
       "page": 8
      },
      "arm_description": {
       "value": "Instances within the UncertainGeneral condition where the AI response does not express uncertainty.",
-      "quote": "instances in which the system expresses uncertainty when it is incorrect and instances in which it expresses uncertainty when it is correct",
-      "page": 3
+      "quote": "instances with AI answers that are not uncertain vs. uncertain.",
+      "page": 8
      },
-     "arm_notes": null,
+     "arm_notes": "Within-subjects baseline for the UncertainGeneral arm.",
      "ai_model": {
-      "value": "Copilot in Bing",
+      "value": "Microsoft's Copilot in Bing",
       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
       "page": 5,
       "_check": "page"
      },
      "ai_role": {
       "value": "ai_advice",
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
+      "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
       "page": 4,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
-      "page": 4,
+      "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
+      "page": 5,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Participants are randomly placed into one of four experimental conditions",
-      "page": 4,
+      "quote": "We randomly vary whether participants have access to the system’s responses",
+      "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described in the text."
+       "notes": "Within-subjects split."
       }
      }
     },
@@ -755,19 +763,19 @@
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+      "quote": "instances with AI answers that are not uncertain vs. uncertain.",
       "page": 8,
       "proposed": null
      },
      "sample_population": {
-      "value": "MTurk workers assigned to UncertainGeneral",
-      "quote": "U.S.-based MTurk workers",
+      "value": "U.S.-based MTurk workers",
+      "quote": "recruit 432... U.S.-based MTurk workers",
       "page": 6,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "crowdworkers_online_panel",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "proposed": null,
       "_check": "page"
@@ -780,13 +788,13 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "U.S.-based MTurk workers",
+      "quote": "We conducted our experiment on Amazon Mechanical Turk (MTurk)",
       "page": 6,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "USA"
+       "United States"
       ],
       "quote": "U.S.-based MTurk workers",
       "page": 6,
@@ -794,44 +802,44 @@
      },
      "n_arm": {
       "value": null,
-      "quote": "we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+      "quote": "instances with AI answers that are not uncertain vs. uncertain.",
       "page": 8
      },
      "arm_description": {
       "value": "Instances within the UncertainGeneral condition where the AI response expresses uncertainty in a general perspective.",
-      "quote": "we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+      "quote": "instances with AI answers that are not uncertain vs. uncertain.",
       "page": 8
      },
-     "arm_notes": null,
+     "arm_notes": "Within-subjects treatment for the UncertainGeneral arm.",
      "ai_model": {
-      "value": "Copilot in Bing",
+      "value": "Microsoft's Copilot in Bing",
       "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
       "page": 5,
       "_check": "page"
      },
      "ai_role": {
       "value": "ai_advice",
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
+      "quote": "participants, except for those in the No-AI condition, are provided with responses from AI system A (Figure 1).",
       "page": 4,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
-      "page": 4,
+      "quote": "we input the selected questions into Microsoft’s Copilot in Bing.",
+      "page": 5,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Participants are randomly placed into one of four experimental conditions",
-      "page": 4,
+      "quote": "We randomly vary whether participants have access to the system’s responses",
+      "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described in the text."
+       "notes": "Within-subjects split."
       }
      }
     }
@@ -839,11 +847,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Details well described in methodology section."
+     "notes": "Information-seeking tasks clearly defined."
     },
     "complexity": {
      "level": "high",
-     "notes": "Complexity components are straightforward to assess."
+     "notes": "Factual questions using remote interaction structure."
     }
    }
   }

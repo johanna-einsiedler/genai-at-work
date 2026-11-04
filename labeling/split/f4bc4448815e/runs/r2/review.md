@@ -1,6 +1,6 @@
 # Split extraction, a trial — Who performs better? Exploring the role of generative AI in creativity and brainstorming (f4bc4448815e)
 
-Four passes run 2026-11-02 06:05 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 103,672 input and 58,024 output tokens, about $0.90. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:12 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 39,097 input and 7,651 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -282,8 +282,9 @@ A schematic diagram showing workflow and stages; it contains no numerical estima
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
+| scale | "micro" (p. 6 ✓) |
 | research_design | "lab_rct" (p. 4 ✓) |
+| identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
 | unit_of_analysis | "individual" (p. 5 ✓) |
 | data_source | ["experimental_data"] (p. 4 ✓) |
@@ -294,9 +295,9 @@ A schematic diagram showing workflow and stages; it contains no numerical estima
 | sample_size | 212 (p. 4 ✓) |
 | preregistered | "yes" (p. 9 ✓) |
 | incentivized | "yes" (p. 4 ✓) |
-| focus_topic | ["other"] [proposed: creativity] (p. 1 ✓) |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The experiment is a 2x2 lab design (Independent vs. AI-assisted ideation) x (Anticipated human teammate vs. AI teammate). The arms abstract this interaction and group by AI condition." |
+| focus_topic | ["productivity"] (p. 6 ✓) |
+| focus_dimension | ["supply"] (p. 6 ✓) |
+| study_notes | null |
 
 ### Task T1
 
@@ -305,7 +306,7 @@ A schematic diagram showing workflow and stages; it contains no numerical estima
 | task_id | "T1" |
 | task_name | "Student Orientation Brainstorming" |
 | task_label | "ideation" (p. 4 ✓) |
-| soc_major_group | "not_applicable" (p. 5 ✓) |
+| soc_major_group | "not_applicable" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
 | task_notes | null |
@@ -325,7 +326,7 @@ A schematic diagram showing workflow and stages; it contains no numerical estima
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 106 (p. 4 ✓) |
 | arm_description | "Brainstormed independently." (p. 4 ✓) |
-| arm_notes | "Sum of n from two sub-conditions (anticipated human, anticipated AI)." |
+| arm_notes | null |
 | ai_model | null (p. 4 ✓) |
 | ai_role | "none" (p. 4 ✓) |
 | is_agentic | null (p. 4 ✓) |
@@ -346,15 +347,15 @@ A schematic diagram showing workflow and stages; it contains no numerical estima
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 106 (p. 4 ✓) |
 | arm_description | "Used Microsoft Co-pilot (Auto mode) to support idea generation." (p. 4 ✓) |
-| arm_notes | "Sum of n from two sub-conditions (anticipated human, anticipated AI)." |
+| arm_notes | null |
 | ai_model | "Microsoft Co-pilot (Auto mode)" (p. 4 ✓) |
 | ai_role | "open_ended_assistance" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 4 ✗) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 36 result row(s) (18 reference-arm rows, 36 marked main). Quotes found: 97/98.
+1 task(s), 2 arm(s), 36 result row(s) (18 reference-arm rows, 36 marked main). Quotes found: 99/99.
 
 ### Result rows
 
@@ -397,8 +398,19 @@ A schematic diagram showing workflow and stages; it contains no numerical estima
 | T1 | C |  | Flexibility of ideas | Anticipated human vs. AI teammate |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Flexibility of ideas | Anticipated human vs. AI teammate |  | main | ✓ |  |  |  |  |  | 0.421 | text |
 
-### Checks: 3 failing, 0 warnings
+### Checks: 2 failing, 12 warnings
 
-- **fail** `tasks[0].arms[1].ai_measure` quote_not_found: quote not found in the PDF text (p. 4): "each participant accessed the system through an individual account"
 - **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 106 does not appear in its quote
 - **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 106 does not appear in its quote
+- **warn** `estimates[est_1]` number_not_in_source_row: p_value = 0.521 is not in the cited row “Impression Management” nor its SE row
+- **warn** `estimates[est_3]` number_not_in_source_row: p_value = 0.043 is not in the cited row “Quantity” nor its SE row
+- **warn** `estimates[est_9]` number_not_in_source_row: p_value = 0.101 is not in the cited row “Quality – Feasibility” nor its SE row
+- **warn** `estimates[est_13]` number_not_in_source_row: p_value = 0.041 is not in the cited row “Quality – Fun” nor its SE row
+- **warn** `estimates[est_17]` number_not_in_source_row: p_value = 0.026 is not in the cited row “Flexibility” nor its SE row
+- **warn** `exhibits[Table 1].panels[0].header[2]` exhibit_column_unreferenced: column “Independent SD” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[3]` exhibit_column_unreferenced: column “AI-Assisted Mean” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[4]` exhibit_column_unreferenced: column “AI-Assisted SD” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[5]` exhibit_column_unreferenced: column “Human Mean” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[6]` exhibit_column_unreferenced: column “Human SD” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[7]` exhibit_column_unreferenced: column “AI Mean” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[8]` exhibit_column_unreferenced: column “AI SD” of Table 1 is never cited although the panel is in use

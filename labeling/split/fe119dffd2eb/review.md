@@ -1,6 +1,6 @@
 # Split extraction, a trial — Whose voice counts? The role of large language models in public commenting (fe119dffd2eb)
 
-Four passes run 2026-11-02 07:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 101,274 input and 66,026 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:05 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 102,344 input and 66,196 output tokens, about $1.00. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -281,11 +281,12 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
-| research_design | "online_rct" (p. 4 ✓) |
+| scale | "micro" (p. 2 ✓) |
+| research_design | "online_rct" (p. 2 ✓) |
+| identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
 | unit_of_analysis | "individual" (p. 4 ✓) |
-| data_source | ["experimental_data"] (p. 2 ✓) |
+| data_source | ["experimental_data"] (p. 4 ✓) |
 | period_start_year | null (p. 2 ✓) |
 | period_start_month | null |
 | period_end_year | null (p. 2 ✓) |
@@ -293,9 +294,9 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 | sample_size | 386 (p. 4 ✓) |
 | preregistered | "not_stated" (p. 2 ✓) |
 | incentivized | "not_stated" (p. 4 ✓) |
-| focus_topic | ["inequality", "other"] [proposed: civic participation] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The paper uses a survey experiment on Prolific to test whether ChatGPT helps participants from diverse educational backgrounds understand and draft a comment in response to a policy proposal." |
+| focus_topic | ["inequality"] (p. 2 ✓) |
+| focus_dimension | ["supply"] (p. 2 ✓) |
+| study_notes | "The study included two parts, but the main sample performing the task was 386 participants recruited from Prolific. In Study 2, proxy policymakers (evaluators) graded the comments." |
 
 ### Task T1
 
@@ -303,11 +304,11 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 |---|---|
 | task_id | "T1" |
 | task_name | "Reading policy and writing mock comment" |
-| task_label | "writing" (p. 5 ✗) |
-| soc_major_group | "not_applicable" (p. 5 ✓) |
-| task_structure | "open_ended" (p. 5 ✓) |
+| task_label | "writing" (p. 2 ✓) |
+| soc_major_group | "not_applicable" (p. 2 ✓) |
+| task_structure | "open_ended" (p. 6 ✓) |
 | task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | "Participants read the executive summary of the 2019 Repeal of the Clean Power Plan and drafted a mock comment." |
+| task_notes | null |
 
 **Arm C**
 
@@ -317,9 +318,9 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "participants online, using Prolific" (p. 4 ✓) |
+| sample_population | "online participants from Prolific" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
-| sample_expertise | "novice" (p. 8 ✓) |
+| sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 193 (p. 4 ✓) |
@@ -338,22 +339,22 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "participants online, using Prolific" (p. 4 ✓) |
+| sample_population | "online participants from Prolific" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
-| sample_expertise | "novice" (p. 8 ✓) |
+| sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 193 (p. 4 ✓) |
 | arm_description | "access to ChatGPT to support reading and writing" (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT 3.5" (p. 8 ✓) |
+| ai_model | "ChatGPT 3.5" (p. 4 ✓) |
 | ai_role | "open_ended_assistance" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 46 result row(s) (13 reference-arm rows, 26 marked main). Quotes found: 122/123.
+1 task(s), 2 arm(s), 46 result row(s) (13 reference-arm rows, 26 marked main). Quotes found: 124/124.
 
 ### Result rows
 
@@ -406,9 +407,8 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 | T1 | T1 | C | Frequency of reported writing challenges | full sample |  | supporting |  |  | 1.5 |  |  |  |  | Table 2, col Frequency (% of comments), row Finding evidence |
 | T1 | T1 | C | Frequency of reported writing challenges | full sample |  | supporting |  |  | 43 |  |  |  |  | Table 2, col Frequency (% of comments), row No challenges |
 
-### Checks: 1 failing, 4 warnings
+### Checks: 0 failing, 4 warnings
 
-- **fail** `tasks[0].task_label` quote_not_found: quote not found in the PDF text (p. 5): "write a mock comment in response to a federal agency"
 - **warn** `tasks[0].results[1].effect:p_value` number_on_page_not_in_quote: p_value = 0.092 is on the cited page but not in the quote
 - **warn** `exhibits[Table 1].panels[0].header[2]` exhibit_column_unreferenced: column “Treatment group Frequency (% of comments)” of Table 1 is never cited although the panel is in use
 - **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “Treatment group Frequency (% of comments)” of Table 2 is never cited although the panel is in use
@@ -419,11 +419,10 @@ Note. Based on Likert scale: 1 = Poor, 2 = Fair, 3 = Good, and 4 = Excellent.
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 8 of 8
 - estimands: 14 in both runs, 3 only here, 16 only in r2
 - estimates: 3 stable, 15 with a differing field, 15 without a counterpart in r2, 1 extra in r2 (3 matched by their cell under another estimand)
-- design cells equal: study 11/12, tasks 4/4, arms 16/16
+- design cells equal: study 13/13, tasks 4/4, arms 16/16
 
 Disagreements:
 
-- `study.focus_topic`: the runs give ('inequality', 'other') and ('inequality',)
 - `tasks[0].results[1]`: estimate E1_1: run r2 gives n_obs=386, p_value=None, role=supporting
 - `tasks[0].results[2]`: estimate E1_2: run r2 gives role=main
 - `tasks[0].results[4]`: estimate E2_1: run r2 gives n_obs=185

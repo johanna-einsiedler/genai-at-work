@@ -6,76 +6,88 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-02 05:55",
+ "schema_hash": "6c52644521",
+ "extracted_at": "2026-11-04 01:03",
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 5,
  "n_results": 104,
- "quotes_total": 252,
- "quotes_failed": 1,
- "issues_fail": 38,
- "issues_warn": 116,
+ "quotes_total": 248,
+ "quotes_failed": 12,
+ "issues_fail": 52,
+ "issues_warn": 292,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 119,
+  "referenced": 18,
+  "ratio": 0.15126050420168066
+ },
  "usage": {
-  "input_tokens": 193253,
-  "output_tokens": 81559,
-  "thinking_tokens": 54272
+  "input_tokens": 53348,
+  "output_tokens": 5624,
+  "thinking_tokens": 9146
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "435 participants across 122 teams",
+    "quote": "examine the role of generative AI in enhancing or replacing traditional team dynamics using a randomized controlled experiment with 435 participants across 122 teams.",
     "page": 2,
     "_check": "page"
    },
    "research_design": {
     "value": "lab_rct",
-    "quote": "randomized controlled experiment",
-    "page": 2,
+    "quote": "In our first experiment,2 conducted within a controlled behavioral laboratory setting",
+    "page": 8,
+    "proposed": null,
+    "model_quote": "In our first experiment, conducted within a controlled behavioral laboratory setting",
+    "_check": "snapped"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "The teams were randomly assigned into three conditions",
+    "page": 9,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "were randomly allocated to 122 teams",
+    "quote": "These individuals were randomly allocated to 122 teams, ranging from three to five members, and were tasked with collaboratively completing assignments under varying conditions of AI assistance.",
     "page": 9,
-    "model_quote": "Participants were randomly allocated to 122 teams",
-    "_check": "snapped"
+    "_check": "page"
    },
    "unit_of_analysis": {
     "value": "team",
-    "quote": "The dataset comprised 244 observational samples from 122 teams",
-    "page": 10,
+    "quote": "observational samples from 122 teams, each completing two tasks",
+    "page": 11,
     "proposed": null,
-    "_check": "not_found"
+    "model_quote": "The dataset comprised 244 observational samples from 122 teams, each completing two tasks.",
+    "_check": "snapped"
    },
    "data_source": {
     "value": [
      "experimental_data"
     ],
-    "quote": "conducted within a controlled behavioral laboratory setting",
+    "quote": "In our first experiment,2 conducted within a controlled behavioral laboratory setting",
     "page": 8,
     "proposed": null,
-    "_check": "page"
+    "model_quote": "In our first experiment, conducted within a controlled behavioral laboratory setting",
+    "_check": "snapped"
    },
    "period_start_year": {
     "value": null,
-    "quote": "conducted within a controlled behavioral laboratory setting",
-    "page": 8,
-    "_check": "page"
+    "quote": "",
+    "page": 0
    },
    "period_start_month": null,
    "period_end_year": {
     "value": null,
-    "quote": "conducted within a controlled behavioral laboratory setting",
-    "page": 8,
-    "_check": "page"
+    "quote": "",
+    "page": 0
    },
    "period_end_month": null,
    "sample_size": {
     "value": 574,
-    "quote": "139 individuals from Experiment II and 122 teams from Experiment I",
+    "quote": "dataset that included 139 individuals from Experiment II and 122 teams from Experiment I",
     "page": 11,
     "_check": "page"
    },
@@ -83,21 +95,22 @@
     "value": "yes",
     "quote": "preregistered1, randomized controlled experiment",
     "page": 4,
-    "_check": "page"
+    "model_quote": "preregistered, randomized controlled experiment",
+    "_check": "snapped"
    },
    "incentivized": {
     "value": "yes",
-    "quote": "the top 20% of teams... would receive a gift valued at approximately $50",
+    "quote": "we informed participants that the top 20% of teams, based on the quality and creativity of their task outputs, would receive a gift valued at approximately $50.",
     "page": 9,
-    "_check": "fragments"
+    "_check": "page"
    },
    "focus_topic": {
     "value": [
      "productivity",
      "substitute_complement"
     ],
-    "quote": "examine the role of generative AI in enhancing or replacing traditional team dynamics",
-    "page": 2,
+    "quote": "whether generative AI can replicate or even enhance these benefits when used by a single individual.",
+    "page": 6,
     "proposed": null,
     "_check": "page"
    },
@@ -105,27 +118,27 @@
     "value": [
      "supply"
     ],
-    "quote": "examine the role of generative AI in enhancing or replacing traditional team dynamics",
-    "page": 2,
+    "quote": "Our study seeks to elucidate the impact of generative AI on team performance, exploring whether different AI integration structures enhance outcomes and how these benefits scale within teams.",
+    "page": 8,
     "_check": "page"
    },
-   "study_notes": "The paper includes two experiments. Experiment I evaluates human-only vs AI-assisted teams, and Experiment II compares individuals with AI to the teams from Experiment I. The sample size includes 435 participants from Exp I and 139 from Exp II.",
+   "study_notes": "The study contains two experiments, one on teams and one on individuals.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "The study design is clearly stated as a randomized controlled experiment in a lab setting with explicit participant counts and structure."
+     "notes": "The research design and setup are clearly stated."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Experiment I tasks — A content generating task and a strategy development task completed collaboratively by teams.",
+    "task_name": "content generating and strategy development",
     "task_label": {
-     "value": "writing",
-     "quote": "create a series of in-depth articles",
+     "value": "other",
+     "quote": "a content generating tasks that required participants to create a series of in-depth articles on college students’ job hunting and career development, and a strategy development task",
      "page": 9,
-     "proposed": null,
+     "proposed": "content generation and strategy development",
      "_check": "page"
     },
     "soc_major_group": {
@@ -136,49 +149,49 @@
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "evaluated based on three dimensions: overall quality, novelty, and usefulness",
+     "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness",
      "page": 10,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "conducted within a controlled behavioral laboratory setting",
+     "quote": "within a controlled behavioral laboratory setting",
      "page": 8,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "The task was completed by working professionals spanning various industries and college students, involving business strategy and content creation.",
-     "quote": "diverse cohort of 435 working professionals spanning various industries... in addition to college students",
-     "page": 8,
-     "_check": "fragments"
+     "value": "Tasks involve creating articles and developing a digital strategy, requiring professional or collegiate knowledge.",
+     "quote": "create a series of in-depth articles on college students’ job hunting and career development, and a strategy development task that had participants develop of a digital transformation strategy",
+     "page": 9,
+     "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Participants needed to produce a series of articles and a digital transformation strategy, an open-ended deliverable without a single obvious right path.",
-     "quote": "create a series of in-depth articles on college students’ job hunting... and a strategy development task",
-     "page": 9,
-     "_check": "fragments"
+     "value": "Participants had to create articles and develop a strategy, scored on quality, novelty, and usefulness, without a single right answer.",
+     "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness",
+     "page": 10,
+     "_check": "page"
     },
     "interdependence": {
-     "value": "Participants worked collaboratively in teams to complete the given tasks.",
-     "quote": "tasked with collaboratively completing assignments under varying conditions of AI assistance",
+     "value": "Teams collaborated to produce outputs, suggesting interpersonal interdependence.",
+     "quote": "teams, ranging from three to five members, and were tasked with collaboratively completing assignments",
      "page": 9,
      "_check": "page"
     },
     "resources_context": {
-     "value": "No specific external resources besides the generative AI (for treated arms) were mentioned as being provided or required.",
-     "quote": "teams operated without AI assistance",
+     "value": "General knowledge or provided scenario details; no extensive external resources mentioned.",
+     "quote": "a digital transformation strategy for a traditional retail chain",
      "page": 9,
      "_check": "page"
     },
-    "task_notes": "Experiment I evaluates human-only and AI-assisted teams completing two open-ended business tasks.",
+    "task_notes": "Experiment I tasks completed by teams.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task instructions and classifications are clearly stated."
+      "notes": "Task correctly identified."
      },
      "complexity": {
       "level": "high",
-      "notes": "Task complexity can be clearly assessed from the detailed task descriptions."
+      "notes": "Task complexity dimensions identified from instructions."
      }
     },
     "outcomes": [
@@ -285,34 +298,34 @@
       },
       "sample_population": {
        "value": "working professionals and college students",
-       "quote": "working professionals spanning various industries... in addition to college students",
+       "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
        "page": 8,
-       "_check": "fragments"
+       "_check": "not_found"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "working professionals spanning various industries... in addition to college students",
+       "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
        "page": 8,
        "proposed": null,
-       "_check": "fragments"
+       "_check": "not_found"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "working professionals spanning various industries... in addition to college students",
+       "value": "novice",
+       "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
        "page": 8,
-       "_check": "fragments"
+       "_check": "not_found"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "conducted within a controlled behavioral laboratory setting",
+       "quote": "diverse cohort of 435 working professionals spanning various industries... in addition to college students.",
        "page": 8,
-       "_check": "page"
+       "_check": "fragments"
       },
       "countries": {
        "value": [
-        "unspecified"
+        "online, unspecified"
        ],
-       "quote": "conducted within a controlled behavioral laboratory setting",
+       "quote": "diverse cohort of 435 working professionals",
        "page": 8,
        "_check": "page"
       },
@@ -331,33 +344,30 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "teams operated without AI assistance",
-       "page": 9,
-       "_check": "page"
+       "quote": "",
+       "page": 0
       },
       "ai_role": {
        "value": "none",
-       "quote": "teams operated without AI assistance",
+       "quote": "the human-only team condition, where teams operated without AI assistance",
        "page": 9,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "teams operated without AI assistance",
-       "page": 9,
-       "_check": "page"
+       "quote": "",
+       "page": 0
       },
       "ai_measure": {
        "value": null,
-       "quote": "teams operated without AI assistance",
-       "page": 9,
-       "_check": "page"
+       "quote": "",
+       "page": 0
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm specifics are clearly detailed."
+        "notes": "Arm clearly defined."
        }
       }
      },
@@ -374,34 +384,34 @@
       },
       "sample_population": {
        "value": "working professionals and college students",
-       "quote": "working professionals spanning various industries... in addition to college students",
+       "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
        "page": 8,
-       "_check": "fragments"
+       "_check": "not_found"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "working professionals spanning various industries... in addition to college students",
+       "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
        "page": 8,
        "proposed": null,
-       "_check": "fragments"
+       "_check": "not_found"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "working professionals spanning various industries... in addition to college students",
+       "value": "novice",
+       "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
        "page": 8,
-       "_check": "fragments"
+       "_check": "not_found"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "conducted within a controlled behavioral laboratory setting",
+       "quote": "diverse cohort of 435 working professionals spanning various industries... in addition to college students.",
        "page": 8,
-       "_check": "page"
+       "_check": "fragments"
       },
       "countries": {
        "value": [
-        "unspecified"
+        "online, unspecified"
        ],
-       "quote": "conducted within a controlled behavioral laboratory setting",
+       "quote": "diverse cohort of 435 working professionals",
        "page": 8,
        "_check": "page"
       },
@@ -420,21 +430,21 @@
       "arm_notes": null,
       "ai_model": {
        "value": "ChatGPT4.0",
-       "quote": "only a single ChatGPT4.0 touchpoint",
+       "quote": "the team was provided with only a single ChatGPT4.0 touchpoint",
        "page": 9,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "capturing their interactions with the generative AI, which detailed all prompts and step-by-step responses of participants",
-       "page": 10,
+       "quote": "the team was provided with only a single ChatGPT4.0 touchpoint",
+       "page": 9,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "detailed all prompts and step-by-step responses of participants",
-       "page": 10,
+       "quote": "the team was provided with only a single ChatGPT4.0 touchpoint",
+       "page": 9,
        "_check": "page"
       },
       "ai_measure": {
@@ -446,7 +456,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm specifics are clearly detailed."
+        "notes": "Arm clearly defined."
        }
       }
      },
@@ -463,34 +473,34 @@
       },
       "sample_population": {
        "value": "working professionals and college students",
-       "quote": "working professionals spanning various industries... in addition to college students",
+       "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
        "page": 8,
-       "_check": "fragments"
+       "_check": "not_found"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "working professionals spanning various industries... in addition to college students",
+       "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
        "page": 8,
        "proposed": null,
-       "_check": "fragments"
+       "_check": "not_found"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "working professionals spanning various industries... in addition to college students",
+       "value": "novice",
+       "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
        "page": 8,
-       "_check": "fragments"
+       "_check": "not_found"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "conducted within a controlled behavioral laboratory setting",
+       "quote": "diverse cohort of 435 working professionals spanning various industries... in addition to college students.",
        "page": 8,
-       "_check": "page"
+       "_check": "fragments"
       },
       "countries": {
        "value": [
-        "unspecified"
+        "online, unspecified"
        ],
-       "quote": "conducted within a controlled behavioral laboratory setting",
+       "quote": "diverse cohort of 435 working professionals",
        "page": 8,
        "_check": "page"
       },
@@ -515,15 +525,15 @@
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "capturing their interactions with the generative AI, which detailed all prompts and step-by-step responses of participants",
-       "page": 10,
+       "quote": "the team was provided with as many ChatGPT4.0 touchpoints as there were team members",
+       "page": 9,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "detailed all prompts and step-by-step responses of participants",
-       "page": 10,
+       "quote": "the team was provided with as many ChatGPT4.0 touchpoints as there were team members",
+       "page": 9,
        "_check": "page"
       },
       "ai_measure": {
@@ -535,7 +545,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm specifics are clearly detailed."
+        "notes": "Arm clearly defined."
        }
       }
      },
@@ -552,34 +562,34 @@
       },
       "sample_population": {
        "value": "working professionals and college students",
-       "quote": "working professionals spanning various industries... in addition to college students",
+       "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
        "page": 8,
-       "_check": "fragments"
+       "_check": "not_found"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "working professionals spanning various industries... in addition to college students",
+       "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
        "page": 8,
        "proposed": null,
-       "_check": "fragments"
+       "_check": "not_found"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "working professionals spanning various industries... in addition to college students",
+       "value": "novice",
+       "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
        "page": 8,
-       "_check": "fragments"
+       "_check": "not_found"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "conducted within a controlled behavioral laboratory setting",
+       "quote": "diverse cohort of 435 working professionals spanning various industries... in addition to college students.",
        "page": 8,
-       "_check": "page"
+       "_check": "fragments"
       },
       "countries": {
        "value": [
-        "unspecified"
+        "online, unspecified"
        ],
-       "quote": "conducted within a controlled behavioral laboratory setting",
+       "quote": "diverse cohort of 435 working professionals",
        "page": 8,
        "_check": "page"
       },
@@ -595,36 +605,36 @@
        "page": 12,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "Combined condition of T1 and T2.",
       "ai_model": {
        "value": "ChatGPT4.0",
-       "quote": "Teams equipped with AI assistance, either as a single AI or multiple AIs",
+       "quote": "teams equipped with AI assistance, either as a single AI or multiple AIs",
        "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "capturing their interactions with the generative AI, which detailed all prompts and step-by-step responses of participants",
-       "page": 10,
+       "quote": "teams equipped with AI assistance, either as a single AI or multiple AIs",
+       "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "detailed all prompts and step-by-step responses of participants",
-       "page": 10,
+       "quote": "teams equipped with AI assistance, either as a single AI or multiple AIs",
+       "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "Teams equipped with AI assistance, either as a single AI or multiple AIs",
+       "quote": "teams equipped with AI assistance, either as a single AI or multiple AIs",
        "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm specifics are clearly detailed."
+        "notes": "Arm clearly defined."
        }
       }
      }
@@ -5596,65 +5606,65 @@
    },
    {
     "task_id": "T2",
-    "task_name": "Experiment II tasks — A content generating task and a strategy development task completed by individuals working independently with AI.",
+    "task_name": "content generating and strategy development (individuals)",
     "task_label": {
-     "value": "writing",
-     "quote": "individuals paired with AI undertook the same tasks as those performed by teams",
-     "page": 11,
-     "proposed": null,
+     "value": "other",
+     "quote": "a content generating tasks that required participants to create a series of in-depth articles on college students’ job hunting and career development, and a strategy development task",
+     "page": 9,
+     "proposed": "content generation and strategy development",
      "_check": "page"
     },
     "soc_major_group": {
      "value": "13",
-     "quote": "individuals paired with AI undertook the same tasks as those performed by teams",
-     "page": 11,
+     "quote": "develop of a digital transformation strategy for a traditional retail chain",
+     "page": 9,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "appraised by six raters from an online panel similar to Experiment I",
-     "page": 11,
+     "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness",
+     "page": 10,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "enlisted a diverse cohort of 139 participants to our behavior lab",
-     "page": 11,
+     "quote": "within a controlled behavioral laboratory setting",
+     "page": 8,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Individuals (working professionals and college students) completing the same business and content creation tasks without specific scaffolding.",
-     "quote": "enlisted a diverse cohort of 139 participants to our behavior lab",
-     "page": 11,
+     "value": "Tasks involve creating articles and developing a digital strategy, requiring professional or collegiate knowledge.",
+     "quote": "create a series of in-depth articles on college students’ job hunting and career development, and a strategy development task that had participants develop of a digital transformation strategy",
+     "page": 9,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Open-ended deliverable of producing articles and a strategy, with no single path to follow.",
-     "quote": "undertook the same tasks as those performed by teams, adhering to identical evaluation standards",
-     "page": 11,
+     "value": "Participants had to create articles and develop a strategy, scored on quality, novelty, and usefulness, without a single right answer.",
+     "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness",
+     "page": 10,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Participants completed the tasks individually, completely independently.",
-     "quote": "each participant then individually worked with ChatGPT4.0 to complete the two tasks",
+     "value": "Individuals working independently.",
+     "quote": "individuals paired with AI undertook the same tasks as those performed by teams",
      "page": 11,
      "_check": "page"
     },
     "resources_context": {
-     "value": "Participants relied on ChatGPT 4.0 as their only designated tool.",
-     "quote": "each participant then individually worked with ChatGPT4.0 to complete the two tasks",
-     "page": 11,
+     "value": "General knowledge or provided scenario details; no extensive external resources mentioned.",
+     "quote": "a digital transformation strategy for a traditional retail chain",
+     "page": 9,
      "_check": "page"
     },
-    "task_notes": "Experiment II had individuals complete the exact same tasks as the teams in Experiment I, allowing comparison between individual-AI pairs and teams.",
+    "task_notes": "Experiment II tasks completed by individuals.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task instructions and classifications are clearly stated."
+      "notes": "Task clearly identified."
      },
      "complexity": {
       "level": "high",
-      "notes": "Task complexity can be clearly assessed from the detailed task descriptions."
+      "notes": "Task complexity dimensions identified from instructions."
      }
     },
     "outcomes": [
@@ -5716,35 +5726,35 @@
        "_check": "fragments"
       },
       "sample_population": {
-       "value": "diverse cohort of 139 participants",
-       "quote": "diverse cohort of 139 participants",
+       "value": "working professionals and college students",
+       "quote": "diverse cohort of 139 participants to our behavior lab",
        "page": 11,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "general_population",
-       "quote": "diverse cohort of 139 participants",
+       "quote": "diverse cohort of 139 participants to our behavior lab",
        "page": 11,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "diverse cohort of 139 participants",
+       "value": "novice",
+       "quote": "diverse cohort of 139 participants to our behavior lab",
        "page": 11,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "enlisted a diverse cohort of 139 participants to our behavior lab",
+       "quote": "diverse cohort of 139 participants to our behavior lab",
        "page": 11,
        "_check": "page"
       },
       "countries": {
        "value": [
-        "unspecified"
+        "online, unspecified"
        ],
-       "quote": "enlisted a diverse cohort of 139 participants to our behavior lab",
+       "quote": "diverse cohort of 139 participants",
        "page": 11,
        "_check": "page"
       },
@@ -5763,33 +5773,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": "ChatGPT4.0",
-       "quote": "individually worked with ChatGPT4.0 to complete the two tasks",
+       "quote": "Each participant then individually worked with ChatGPT4.0 to complete the two tasks.",
        "page": 11,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "individually worked with ChatGPT4.0 to complete the two tasks",
+       "quote": "Each participant then individually worked with ChatGPT4.0 to complete the two tasks.",
        "page": 11,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "individually worked with ChatGPT4.0 to complete the two tasks",
+       "quote": "Each participant then individually worked with ChatGPT4.0 to complete the two tasks.",
        "page": 11,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "individually worked with ChatGPT4.0 to complete the two tasks",
+       "quote": "Each participant then individually worked with ChatGPT4.0 to complete the two tasks.",
        "page": 11,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm specifics are clearly detailed."
+        "notes": "Arm clearly defined."
        }
       }
      }
@@ -7708,50 +7718,46 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "435 participants across 122 teams",
+   "quote": "examine the role of generative AI in enhancing or replacing traditional team dynamics using a randomized controlled experiment with 435 participants across 122 teams.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "randomized controlled experiment",
-   "page": 2,
+   "quote": "In our first experiment,2 conducted within a controlled behavioral laboratory setting",
+   "page": 8,
+   "check": "snapped",
+   "model_quote": "In our first experiment, conducted within a controlled behavioral laboratory setting"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "The teams were randomly assigned into three conditions",
+   "page": 9,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "were randomly allocated to 122 teams",
+   "quote": "These individuals were randomly allocated to 122 teams, ranging from three to five members, and were tasked with collaboratively completing assignments under varying conditions of AI assistance.",
    "page": 9,
-   "check": "snapped",
-   "model_quote": "Participants were randomly allocated to 122 teams"
+   "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "The dataset comprised 244 observational samples from 122 teams",
-   "page": 10,
-   "check": "not_found"
+   "quote": "observational samples from 122 teams, each completing two tasks",
+   "page": 11,
+   "check": "snapped",
+   "model_quote": "The dataset comprised 244 observational samples from 122 teams, each completing two tasks."
   },
   {
    "path": "study.data_source",
-   "quote": "conducted within a controlled behavioral laboratory setting",
+   "quote": "In our first experiment,2 conducted within a controlled behavioral laboratory setting",
    "page": 8,
-   "check": "page"
-  },
-  {
-   "path": "study.period_start_year",
-   "quote": "conducted within a controlled behavioral laboratory setting",
-   "page": 8,
-   "check": "page"
-  },
-  {
-   "path": "study.period_end_year",
-   "quote": "conducted within a controlled behavioral laboratory setting",
-   "page": 8,
-   "check": "page"
+   "check": "snapped",
+   "model_quote": "In our first experiment, conducted within a controlled behavioral laboratory setting"
   },
   {
    "path": "study.sample_size",
-   "quote": "139 individuals from Experiment II and 122 teams from Experiment I",
+   "quote": "dataset that included 139 individuals from Experiment II and 122 teams from Experiment I",
    "page": 11,
    "check": "page"
   },
@@ -7759,29 +7765,30 @@
    "path": "study.preregistered",
    "quote": "preregistered1, randomized controlled experiment",
    "page": 4,
-   "check": "page"
+   "check": "snapped",
+   "model_quote": "preregistered, randomized controlled experiment"
   },
   {
    "path": "study.incentivized",
-   "quote": "the top 20% of teams... would receive a gift valued at approximately $50",
+   "quote": "we informed participants that the top 20% of teams, based on the quality and creativity of their task outputs, would receive a gift valued at approximately $50.",
    "page": 9,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "examine the role of generative AI in enhancing or replacing traditional team dynamics",
-   "page": 2,
+   "quote": "whether generative AI can replicate or even enhance these benefits when used by a single individual.",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "examine the role of generative AI in enhancing or replacing traditional team dynamics",
-   "page": 2,
+   "quote": "Our study seeks to elucidate the impact of generative AI on team performance, exploring whether different AI integration structures enhance outcomes and how these benefits scale within teams.",
+   "page": 8,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "create a series of in-depth articles",
+   "quote": "a content generating tasks that required participants to create a series of in-depth articles on college students’ job hunting and career development, and a strategy development task",
    "page": 9,
    "check": "page"
   },
@@ -7793,37 +7800,37 @@
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "evaluated based on three dimensions: overall quality, novelty, and usefulness",
+   "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "conducted within a controlled behavioral laboratory setting",
+   "quote": "within a controlled behavioral laboratory setting",
    "page": 8,
    "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "diverse cohort of 435 working professionals spanning various industries... in addition to college students",
-   "page": 8,
-   "check": "fragments"
+   "quote": "create a series of in-depth articles on college students’ job hunting and career development, and a strategy development task that had participants develop of a digital transformation strategy",
+   "page": 9,
+   "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "create a series of in-depth articles on college students’ job hunting... and a strategy development task",
-   "page": 9,
-   "check": "fragments"
+   "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness",
+   "page": 10,
+   "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "tasked with collaboratively completing assignments under varying conditions of AI assistance",
+   "quote": "teams, ranging from three to five members, and were tasked with collaboratively completing assignments",
    "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "teams operated without AI assistance",
+   "quote": "a digital transformation strategy for a traditional retail chain",
    "page": 9,
    "check": "page"
   },
@@ -7835,31 +7842,31 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "working professionals spanning various industries... in addition to college students",
+   "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
    "page": 8,
-   "check": "fragments"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "working professionals spanning various industries... in addition to college students",
+   "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
    "page": 8,
-   "check": "fragments"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "working professionals spanning various industries... in addition to college students",
+   "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
+   "page": 8,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "diverse cohort of 435 working professionals spanning various industries... in addition to college students.",
    "page": 8,
    "check": "fragments"
   },
   {
-   "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "conducted within a controlled behavioral laboratory setting",
-   "page": 8,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].arms[0].countries",
-   "quote": "conducted within a controlled behavioral laboratory setting",
+   "quote": "diverse cohort of 435 working professionals",
    "page": 8,
    "check": "page"
   },
@@ -7876,26 +7883,8 @@
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[0].ai_model",
-   "quote": "teams operated without AI assistance",
-   "page": 9,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "teams operated without AI assistance",
-   "page": 9,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[0].is_agentic",
-   "quote": "teams operated without AI assistance",
-   "page": 9,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[0].ai_measure",
-   "quote": "teams operated without AI assistance",
+   "quote": "the human-only team condition, where teams operated without AI assistance",
    "page": 9,
    "check": "page"
   },
@@ -7907,31 +7896,31 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "working professionals spanning various industries... in addition to college students",
+   "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
    "page": 8,
-   "check": "fragments"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "working professionals spanning various industries... in addition to college students",
+   "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
    "page": 8,
-   "check": "fragments"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "working professionals spanning various industries... in addition to college students",
+   "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
+   "page": 8,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "diverse cohort of 435 working professionals spanning various industries... in addition to college students.",
    "page": 8,
    "check": "fragments"
   },
   {
-   "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "conducted within a controlled behavioral laboratory setting",
-   "page": 8,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].arms[1].countries",
-   "quote": "conducted within a controlled behavioral laboratory setting",
+   "quote": "diverse cohort of 435 working professionals",
    "page": 8,
    "check": "page"
   },
@@ -7949,20 +7938,20 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "only a single ChatGPT4.0 touchpoint",
+   "quote": "the team was provided with only a single ChatGPT4.0 touchpoint",
    "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "capturing their interactions with the generative AI, which detailed all prompts and step-by-step responses of participants",
-   "page": 10,
+   "quote": "the team was provided with only a single ChatGPT4.0 touchpoint",
+   "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "detailed all prompts and step-by-step responses of participants",
-   "page": 10,
+   "quote": "the team was provided with only a single ChatGPT4.0 touchpoint",
+   "page": 9,
    "check": "page"
   },
   {
@@ -7979,31 +7968,31 @@
   },
   {
    "path": "tasks[0].arms[2].sample_population",
-   "quote": "working professionals spanning various industries... in addition to college students",
+   "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
    "page": 8,
-   "check": "fragments"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "working professionals spanning various industries... in addition to college students",
+   "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
    "page": 8,
-   "check": "fragments"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[2].sample_expertise",
-   "quote": "working professionals spanning various industries... in addition to college students",
+   "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
+   "page": 8,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "quote": "diverse cohort of 435 working professionals spanning various industries... in addition to college students.",
    "page": 8,
    "check": "fragments"
   },
   {
-   "path": "tasks[0].arms[2].sample_representativeness",
-   "quote": "conducted within a controlled behavioral laboratory setting",
-   "page": 8,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].arms[2].countries",
-   "quote": "conducted within a controlled behavioral laboratory setting",
+   "quote": "diverse cohort of 435 working professionals",
    "page": 8,
    "check": "page"
   },
@@ -8027,14 +8016,14 @@
   },
   {
    "path": "tasks[0].arms[2].ai_role",
-   "quote": "capturing their interactions with the generative AI, which detailed all prompts and step-by-step responses of participants",
-   "page": 10,
+   "quote": "the team was provided with as many ChatGPT4.0 touchpoints as there were team members",
+   "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].is_agentic",
-   "quote": "detailed all prompts and step-by-step responses of participants",
-   "page": 10,
+   "quote": "the team was provided with as many ChatGPT4.0 touchpoints as there were team members",
+   "page": 9,
    "check": "page"
   },
   {
@@ -8051,31 +8040,31 @@
   },
   {
    "path": "tasks[0].arms[3].sample_population",
-   "quote": "working professionals spanning various industries... in addition to college students",
+   "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
    "page": 8,
-   "check": "fragments"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[3].sample_population_type",
-   "quote": "working professionals spanning various industries... in addition to college students",
+   "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
    "page": 8,
-   "check": "fragments"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[3].sample_expertise",
-   "quote": "working professionals spanning various industries... in addition to college students",
+   "quote": "working professionals spanning various industries such as marketing, operations, technology research, and general management, in addition to college students.",
+   "page": 8,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_representativeness",
+   "quote": "diverse cohort of 435 working professionals spanning various industries... in addition to college students.",
    "page": 8,
    "check": "fragments"
   },
   {
-   "path": "tasks[0].arms[3].sample_representativeness",
-   "quote": "conducted within a controlled behavioral laboratory setting",
-   "page": 8,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].arms[3].countries",
-   "quote": "conducted within a controlled behavioral laboratory setting",
+   "quote": "diverse cohort of 435 working professionals",
    "page": 8,
    "check": "page"
   },
@@ -8093,74 +8082,74 @@
   },
   {
    "path": "tasks[0].arms[3].ai_model",
-   "quote": "Teams equipped with AI assistance, either as a single AI or multiple AIs",
+   "quote": "teams equipped with AI assistance, either as a single AI or multiple AIs",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].ai_role",
-   "quote": "capturing their interactions with the generative AI, which detailed all prompts and step-by-step responses of participants",
-   "page": 10,
+   "quote": "teams equipped with AI assistance, either as a single AI or multiple AIs",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].is_agentic",
-   "quote": "detailed all prompts and step-by-step responses of participants",
-   "page": 10,
+   "quote": "teams equipped with AI assistance, either as a single AI or multiple AIs",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].ai_measure",
-   "quote": "Teams equipped with AI assistance, either as a single AI or multiple AIs",
+   "quote": "teams equipped with AI assistance, either as a single AI or multiple AIs",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[1].task_label",
-   "quote": "individuals paired with AI undertook the same tasks as those performed by teams",
-   "page": 11,
+   "quote": "a content generating tasks that required participants to create a series of in-depth articles on college students’ job hunting and career development, and a strategy development task",
+   "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[1].soc_major_group",
-   "quote": "individuals paired with AI undertook the same tasks as those performed by teams",
-   "page": 11,
+   "quote": "develop of a digital transformation strategy for a traditional retail chain",
+   "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[1].task_structure",
-   "quote": "appraised by six raters from an online panel similar to Experiment I",
-   "page": 11,
+   "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[1].task_embodiment",
-   "quote": "enlisted a diverse cohort of 139 participants to our behavior lab",
-   "page": 11,
+   "quote": "within a controlled behavioral laboratory setting",
+   "page": 8,
    "check": "page"
   },
   {
    "path": "tasks[1].knowledge_education",
-   "quote": "enlisted a diverse cohort of 139 participants to our behavior lab",
-   "page": 11,
+   "quote": "create a series of in-depth articles on college students’ job hunting and career development, and a strategy development task that had participants develop of a digital transformation strategy",
+   "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[1].goal_path_specification",
-   "quote": "undertook the same tasks as those performed by teams, adhering to identical evaluation standards",
-   "page": 11,
+   "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[1].interdependence",
-   "quote": "each participant then individually worked with ChatGPT4.0 to complete the two tasks",
+   "quote": "individuals paired with AI undertook the same tasks as those performed by teams",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[1].resources_context",
-   "quote": "each participant then individually worked with ChatGPT4.0 to complete the two tasks",
-   "page": 11,
+   "quote": "a digital transformation strategy for a traditional retail chain",
+   "page": 9,
    "check": "page"
   },
   {
@@ -8171,31 +8160,31 @@
   },
   {
    "path": "tasks[1].arms[0].sample_population",
-   "quote": "diverse cohort of 139 participants",
+   "quote": "diverse cohort of 139 participants to our behavior lab",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].sample_population_type",
-   "quote": "diverse cohort of 139 participants",
+   "quote": "diverse cohort of 139 participants to our behavior lab",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].sample_expertise",
-   "quote": "diverse cohort of 139 participants",
+   "quote": "diverse cohort of 139 participants to our behavior lab",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].sample_representativeness",
-   "quote": "enlisted a diverse cohort of 139 participants to our behavior lab",
+   "quote": "diverse cohort of 139 participants to our behavior lab",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].countries",
-   "quote": "enlisted a diverse cohort of 139 participants to our behavior lab",
+   "quote": "diverse cohort of 139 participants",
    "page": 11,
    "check": "page"
   },
@@ -8213,25 +8202,25 @@
   },
   {
    "path": "tasks[1].arms[0].ai_model",
-   "quote": "individually worked with ChatGPT4.0 to complete the two tasks",
+   "quote": "Each participant then individually worked with ChatGPT4.0 to complete the two tasks.",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].ai_role",
-   "quote": "individually worked with ChatGPT4.0 to complete the two tasks",
+   "quote": "Each participant then individually worked with ChatGPT4.0 to complete the two tasks.",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].is_agentic",
-   "quote": "individually worked with ChatGPT4.0 to complete the two tasks",
+   "quote": "Each participant then individually worked with ChatGPT4.0 to complete the two tasks.",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].ai_measure",
-   "quote": "individually worked with ChatGPT4.0 to complete the two tasks",
+   "quote": "Each participant then individually worked with ChatGPT4.0 to complete the two tasks.",
    "page": 11,
    "check": "page"
   },
@@ -9222,10 +9211,76 @@
  ],
  "issues": [
   {
-   "path": "study.unit_of_analysis",
+   "path": "tasks[0].arms[0].sample_population",
    "code": "quote_not_found",
    "severity": "fail",
-   "message": "quote not found in the PDF text (p. 10): \"The dataset comprised 244 observational samples from 122 teams\""
+   "message": "quote not found in the PDF text (p. 8): \"working professionals spanning various industries such as marketing, operations, technology research, and general manage\""
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 8): \"working professionals spanning various industries such as marketing, operations, technology research, and general manage\""
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 8): \"working professionals spanning various industries such as marketing, operations, technology research, and general manage\""
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 8): \"working professionals spanning various industries such as marketing, operations, technology research, and general manage\""
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 8): \"working professionals spanning various industries such as marketing, operations, technology research, and general manage\""
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 8): \"working professionals spanning various industries such as marketing, operations, technology research, and general manage\""
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 8): \"working professionals spanning various industries such as marketing, operations, technology research, and general manage\""
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 8): \"working professionals spanning various industries such as marketing, operations, technology research, and general manage\""
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 8): \"working professionals spanning various industries such as marketing, operations, technology research, and general manage\""
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 8): \"working professionals spanning various industries such as marketing, operations, technology research, and general manage\""
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population_type",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 8): \"working professionals spanning various industries such as marketing, operations, technology research, and general manage\""
+  },
+  {
+   "path": "tasks[0].arms[3].sample_expertise",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 8): \"working professionals spanning various industries such as marketing, operations, technology research, and general manage\""
   },
   {
    "path": "study.sample_size",
@@ -10144,6 +10199,1176 @@
    "code": "other_without_term",
    "severity": "warn",
    "message": "contrast_type is other without a proposed term"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_1]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': '(2) Overall', 'row': 'AI Team (Single & Multiple)', 'page': 37}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_1]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': '(2) Overall', 'row': 'AI Team (Single & Multiple)', 'page': 37}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_1]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 1', 'panel': None, 'column': '(2) Overall', 'row': 'AI Team (Single & Multiple)', 'page': 37}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E2_1]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': '(4) Novelty', 'row': 'AI Team (Single & Multiple)', 'page': 37}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E2_1]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': '(4) Novelty', 'row': 'AI Team (Single & Multiple)', 'page': 37}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E2_1]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 1', 'panel': None, 'column': '(4) Novelty', 'row': 'AI Team (Single & Multiple)', 'page': 37}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E3_1]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': '(6) Usefulness', 'row': 'AI Team (Single & Multiple)', 'page': 37}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E3_1]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': '(6) Usefulness', 'row': 'AI Team (Single & Multiple)', 'page': 37}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E3_1]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 1', 'panel': None, 'column': '(6) Usefulness', 'row': 'AI Team (Single & Multiple)', 'page': 37}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_1]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': '(2) Overall', 'row': 'Single-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_1]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': '(2) Overall', 'row': 'Single-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_1]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 2', 'panel': None, 'column': '(2) Overall', 'row': 'Single-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5_1]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': '(4) Novelty', 'row': 'Single-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5_1]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': '(4) Novelty', 'row': 'Single-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5_1]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 2', 'panel': None, 'column': '(4) Novelty', 'row': 'Single-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_1]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': '(6) Usefulness', 'row': 'Single-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_1]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': '(6) Usefulness', 'row': 'Single-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_1]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 2', 'panel': None, 'column': '(6) Usefulness', 'row': 'Single-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_1]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': '(2) Overall', 'row': 'Multiple-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_1]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': '(2) Overall', 'row': 'Multiple-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_1]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 2', 'panel': None, 'column': '(2) Overall', 'row': 'Multiple-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E8_1]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': '(4) Novelty', 'row': 'Multiple-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E8_1]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': '(4) Novelty', 'row': 'Multiple-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E8_1]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 2', 'panel': None, 'column': '(4) Novelty', 'row': 'Multiple-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E9_1]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': '(6) Usefulness', 'row': 'Multiple-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E9_1]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': '(6) Usefulness', 'row': 'Multiple-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E9_1]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 2', 'panel': None, 'column': '(6) Usefulness', 'row': 'Multiple-AI team', 'page': 38}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E10_1]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': '(2) Overall', 'row': 'Multiple-AI team', 'page': 39}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E10_1]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': '(2) Overall', 'row': 'Multiple-AI team', 'page': 39}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E10_1]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 3', 'panel': None, 'column': '(2) Overall', 'row': 'Multiple-AI team', 'page': 39}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E11_1]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': '(4) Novelty', 'row': 'Multiple-AI team', 'page': 39}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E11_1]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': '(4) Novelty', 'row': 'Multiple-AI team', 'page': 39}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E11_1]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 3', 'panel': None, 'column': '(4) Novelty', 'row': 'Multiple-AI team', 'page': 39}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E12_1]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': '(6) Usefulness', 'row': 'Multiple-AI team', 'page': 39}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E12_1]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': '(6) Usefulness', 'row': 'Multiple-AI team', 'page': 39}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E12_1]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 3', 'panel': None, 'column': '(6) Usefulness', 'row': 'Multiple-AI team', 'page': 39}"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E34_2]",
+   "code": "source_cell_mismatch",
+   "message": "effect 0.387 is not printed in the cited cell “0.489” (Table 10, row “AI team (Single & Multiple)”, column “Overall Mean”)"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E34_2]",
+   "code": "number_not_in_source_row",
+   "message": "se = 0.162 is not in the cited row “AI team (Single & Multiple)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E34_2]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = 0.067 is not in the cited row “AI team (Single & Multiple)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E34_2]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = 0.701 is not in the cited row “AI team (Single & Multiple)” nor its SE row"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E35_2]",
+   "code": "source_cell_mismatch",
+   "message": "effect 0.347 is not printed in the cited cell “0.484” (Table 10, row “AI team (Single & Multiple)”, column “Novelty Mean”)"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E35_2]",
+   "code": "number_not_in_source_row",
+   "message": "se = 0.158 is not in the cited row “AI team (Single & Multiple)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E35_2]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = 0.041 is not in the cited row “AI team (Single & Multiple)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E35_2]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = 0.673 is not in the cited row “AI team (Single & Multiple)” nor its SE row"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E36_2]",
+   "code": "source_cell_mismatch",
+   "message": "effect 0.226 is not printed in the cited cell “0.357” (Table 10, row “AI team (Single & Multiple)”, column “Usefulness Mean”)"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E36_2]",
+   "code": "number_not_in_source_row",
+   "message": "se = 0.169 is not in the cited row “AI team (Single & Multiple)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E36_2]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = -0.096 is not in the cited row “AI team (Single & Multiple)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E36_2]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = 0.537 is not in the cited row “AI team (Single & Multiple)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team age” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[1]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team gender” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team education” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[3]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team IQ” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team AI use” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[5]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team size” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team familiarity” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[9]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team age” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team gender” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[11]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team education” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team IQ” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[13]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team AI use” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team size” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[15]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team familiarity” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[17]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Bayes factor (inverse)” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Overall Std. Dev.” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Overall [95% Cred. Interval]” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Novelty Std. Dev.” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Novelty [95% Cred. Interval]” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[8]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Usefulness Std. Dev.” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[9]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Usefulness [95% Cred. Interval]” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Multiple-AI team” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team age” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team gender” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team education” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team IQ” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team AI use” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[18]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team size” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[20]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team familiarity” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[22]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 6].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Age” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Gender” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Education” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “IQ” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “AI use” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(1) Overall” of Table 6 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(3) Novelty” of Table 6 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(5) Usefulness” of Table 6 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team age” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team gender” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team education” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team IQ” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team AI use” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team size” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[18]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team familiarity” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[20]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team age” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[1]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team gender” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team education” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[3]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team IQ” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team AI use” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[5]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team size” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team familiarity” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[9]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team age” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team gender” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[11]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team education” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team IQ” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[13]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team AI use” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team size” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[15]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team familiarity” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Task Completion Time Std. Dev.” of Table 8 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Task Completion Time [95% Cred. Interval]” of Table 8 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 9].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Age” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Gender” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Education” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “IQ” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “AI use” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Task completion time” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(1) Overall” of Table 9 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(3) Novelty” of Table 9 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(5) Usefulness” of Table 9 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 10].panels[0].rows[1]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Age” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Gender” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].rows[3]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Education” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “IQ” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].rows[5]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “AI use” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Task completion time” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].rows[9]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “AI team (Single & Multiple)” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 10].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Age” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].rows[11]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Gender” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Education” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].rows[13]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “IQ” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “AI use” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].rows[15]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Task completion time” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].rows[17]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Bayes factor (inverse)” of Table 10 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Overall Std. Dev.” of Table 10 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Overall [95% Cred. Interval]” of Table 10 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Novelty Std. Dev.” of Table 10 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Novelty [95% Cred. Interval]” of Table 10 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].header[8]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Usefulness Std. Dev.” of Table 10 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].header[9]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Usefulness [95% Cred. Interval]” of Table 10 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 11].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Age” of Table 11 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Gender” of Table 11 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Education” of Table 11 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “IQ” of Table 11 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “AI use” of Table 11 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table 11 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(1) Overall” of Table 11 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(3) Novelty” of Table 11 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(5) Usefulness” of Table 11 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 12].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Age” of Table 12 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Gender” of Table 12 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Education” of Table 12 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “IQ” of Table 12 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “AI use” of Table 12 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table 12 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(1) Overall” of Table 12 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(3) Novelty” of Table 12 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(5) Usefulness” of Table 12 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 16].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team age” of Table 16 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 16].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team gender” of Table 16 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 16].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team education” of Table 16 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 16].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team IQ” of Table 16 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 16].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team AI use” of Table 16 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 16].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team size” of Table 16 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 16].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team familiarity” of Table 16 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 16].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table 16 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 16].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(1) Team Coordination” of Table 16 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 16].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(3) Team Potency” of Table 16 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 16].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(5) Team Information Elaboration” of Table 16 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 16].panels[0].header[7]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(7) Team Satisfaction” of Table 16 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 17].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team age” of Table 17 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 17].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team gender” of Table 17 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 17].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team education” of Table 17 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 17].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team IQ” of Table 17 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 17].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team AI use” of Table 17 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 17].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team size” of Table 17 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 17].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Team familiarity” of Table 17 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 17].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Intercept” of Table 17 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 17].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(1) Team Coordination” of Table 17 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 17].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(3) Team Potency” of Table 17 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 17].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(5) Team Information Elaboration” of Table 17 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 17].panels[0].header[7]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “(7) Team Satisfaction” of Table 17 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O5"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E10_2]",
+   "code": "ci_se_inconsistent",
+   "message": "(ci_high − ci_low)/(2·se) = 1.85"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E36_2]",
+   "code": "ci_se_inconsistent",
+   "message": "(ci_high − ci_low)/(2·se) = 1.87"
   }
  ]
 }

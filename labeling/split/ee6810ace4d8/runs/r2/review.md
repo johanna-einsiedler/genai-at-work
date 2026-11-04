@@ -1,6 +1,6 @@
 # Split extraction, a trial — No Great Equalizer: Experimental Evidence on Productivity Effects of Generative AI Use in the UK Labor Market (ee6810ace4d8)
 
-Four passes run 2026-11-02 06:51 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 251,154 input and 137,655 output tokens, about $2.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:19 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 67,344 input and 13,298 output tokens, about $0.29. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1809,10 +1809,11 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
+| scale | "micro" (p. 3 ✓) |
 | research_design | "online_rct" (p. 9 ✓) |
+| identification_strategy | "random_assignment" (p. 11 ✓) |
 | experimental_design | "across_person" (p. 9 ✓) |
-| unit_of_analysis | "individual" (p. 3 ✓) |
+| unit_of_analysis | "individual" (p. 11 ✓) |
 | data_source | ["experimental_data"] (p. 9 ✓) |
 | period_start_year | 2023 (p. 9 ✓) |
 | period_start_month | 7 |
@@ -1821,8 +1822,8 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | sample_size | 1041 (p. 2 ✓) |
 | preregistered | "yes" (p. 9 ✓) |
 | incentivized | "yes" (p. 9 ✓) |
-| focus_topic | ["inequality", "productivity"] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 3 ✓) |
+| focus_topic | ["inequality", "productivity"] (p. 2 ✓) |
+| focus_dimension | ["supply"] (p. 2 ✓) |
 | study_notes | null |
 
 ### Task T1
@@ -1832,7 +1833,7 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | task_id | "T1" |
 | task_name | "Email Task" |
 | task_label | "editing_feedback" (p. 10 ✓) |
-| soc_major_group | "not_applicable" (p. 10 ✓) |
+| soc_major_group | "not_applicable" (p. 11 ✓) |
 | task_structure | "open_ended" (p. 11 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
 | task_notes | null |
@@ -1846,9 +1847,9 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 9 ✓) |
 | sample_population | "UK working-age population with a ChatGPT account" (p. 2 ✓) |
-| sample_population_type | "general_population" (p. 2 ✓) |
-| sample_expertise | "mixed" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 39 ✓) |
+| sample_population_type | "general_population" (p. 10 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["United Kingdom"] (p. 2 ✓) |
 | n_arm | 537 (p. 9 ✓) |
 | arm_description | "Complete the survey without using ChatGPT." (p. 9 ✓) |
@@ -1867,9 +1868,9 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | is_baseline | false |
 | control_type | null |
 | sample_population | "UK working-age population with a ChatGPT account" (p. 2 ✓) |
-| sample_population_type | "general_population" (p. 2 ✓) |
-| sample_expertise | "mixed" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 39 ✓) |
+| sample_population_type | "general_population" (p. 10 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["United Kingdom"] (p. 2 ✓) |
 | n_arm | 504 (p. 9 ✓) |
 | arm_description | "Incentivized to use ChatGPT." |
@@ -1877,7 +1878,7 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | ai_model | "ChatGPT" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" (p. 9 ✓) |
+| ai_measure | "experimental_access" |
 
 ### Task T2
 
@@ -1886,7 +1887,7 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | task_id | "T2" |
 | task_name | "Assessment Task" |
 | task_label | "evaluation_selection" (p. 10 ✓) |
-| soc_major_group | "not_applicable" (p. 10 ✓) |
+| soc_major_group | "not_applicable" (p. 11 ✓) |
 | task_structure | "open_ended" (p. 11 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
 | task_notes | null |
@@ -1900,9 +1901,9 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 9 ✓) |
 | sample_population | "UK working-age population with a ChatGPT account" (p. 2 ✓) |
-| sample_population_type | "general_population" (p. 2 ✓) |
-| sample_expertise | "mixed" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 39 ✓) |
+| sample_population_type | "general_population" (p. 10 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["United Kingdom"] (p. 2 ✓) |
 | n_arm | 537 (p. 9 ✓) |
 | arm_description | "Complete the survey without using ChatGPT." (p. 9 ✓) |
@@ -1921,9 +1922,9 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | is_baseline | false |
 | control_type | null |
 | sample_population | "UK working-age population with a ChatGPT account" (p. 2 ✓) |
-| sample_population_type | "general_population" (p. 2 ✓) |
-| sample_expertise | "mixed" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 39 ✓) |
+| sample_population_type | "general_population" (p. 10 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["United Kingdom"] (p. 2 ✓) |
 | n_arm | 504 (p. 9 ✓) |
 | arm_description | "Incentivized to use ChatGPT." |
@@ -1931,7 +1932,7 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | ai_model | "ChatGPT" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" (p. 9 ✓) |
+| ai_measure | "experimental_access" |
 
 ### Task T3
 
@@ -1940,7 +1941,7 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | task_id | "T3" |
 | task_name | "Comprehension Task" |
 | task_label | "problem_solving_reasoning" (p. 10 ✓) |
-| soc_major_group | "not_applicable" (p. 10 ✓) |
+| soc_major_group | "not_applicable" (p. 11 ✓) |
 | task_structure | "open_ended" (p. 11 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
 | task_notes | null |
@@ -1954,9 +1955,9 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 9 ✓) |
 | sample_population | "UK working-age population with a ChatGPT account" (p. 2 ✓) |
-| sample_population_type | "general_population" (p. 2 ✓) |
-| sample_expertise | "mixed" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 39 ✓) |
+| sample_population_type | "general_population" (p. 10 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["United Kingdom"] (p. 2 ✓) |
 | n_arm | 537 (p. 9 ✓) |
 | arm_description | "Complete the survey without using ChatGPT." (p. 9 ✓) |
@@ -1975,9 +1976,9 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | is_baseline | false |
 | control_type | null |
 | sample_population | "UK working-age population with a ChatGPT account" (p. 2 ✓) |
-| sample_population_type | "general_population" (p. 2 ✓) |
-| sample_expertise | "mixed" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 39 ✓) |
+| sample_population_type | "general_population" (p. 10 ✓) |
+| sample_expertise | "novice" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["United Kingdom"] (p. 2 ✓) |
 | n_arm | 504 (p. 9 ✓) |
 | arm_description | "Incentivized to use ChatGPT." |
@@ -1985,11 +1986,11 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | ai_model | "ChatGPT" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" (p. 9 ✓) |
+| ai_measure | "experimental_access" |
 
 ## The assembled record and its checks
 
-3 task(s), 6 arm(s), 126 result row(s) (60 reference-arm rows, 120 marked main). Quotes found: 294/294.
+3 task(s), 6 arm(s), 126 result row(s) (60 reference-arm rows, 120 marked main). Quotes found: 295/295.
 
 ### Result rows
 

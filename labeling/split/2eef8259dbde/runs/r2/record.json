@@ -6,46 +6,58 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-02 06:23",
+ "schema_hash": "6c52644521",
+ "extracted_at": "2026-11-04 01:05",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
  "n_results": 91,
- "quotes_total": 197,
+ "quotes_total": 198,
  "quotes_failed": 4,
  "issues_fail": 33,
- "issues_warn": 62,
+ "issues_warn": 144,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 83,
+  "referenced": 31,
+  "ratio": 0.37349397590361444
+ },
  "usage": {
-  "input_tokens": 156495,
-  "output_tokens": 67753,
-  "thinking_tokens": 51507
+  "input_tokens": 47328,
+  "output_tokens": 2931,
+  "thinking_tokens": 3278
  },
  "record": {
   "study": {
    "scale": {
-    "value": "meso",
-    "quote": "Between September 2023 and October 2024, Microsoft partnered with 66 large firms to run a cross-industry field experiment",
+    "value": "micro",
+    "quote": "we present field evidence on the adoption of generative AI tools and their effects on the way knowledge workers do their jobs",
     "page": 1,
     "_check": "page"
    },
    "research_design": {
     "value": "field_rct",
-    "quote": "Microsoft partnered with 66 large firms to run a cross-industry field experiment to measure how access to an integrated generative AI tool, Microsoft 365 Copilot (hereafter, Copilot), changed work patterns. Each firm recruited at least 100 workers for random assignment to treatment and control groups.",
+    "quote": "Microsoft partnered with 66 large firms to run a cross-industry field experiment to measure how access to an integrated generative AI tool, Microsoft 365 Copilot (hereafter, Copilot), changed work patterns.",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "Each firm recruited at least 100 workers for random assignment to treatment and control groups.",
     "page": 1,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "Each firm recruited at least 100 workers for random assignment to treatment and control groups.",
+    "quote": "Treated workers received access to this new generative AI tool while controls continued working with their current technologies.",
     "page": 1,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "Using worker i by week t level data",
-    "page": 7,
+    "quote": "Each firm recruited at least 100 workers for random assignment to treatment and control groups.",
+    "page": 1,
     "proposed": null,
     "_check": "page"
    },
@@ -54,18 +66,18 @@
      "experimental_data",
      "private_admin_data"
     ],
-    "quote": "We use telemetry data collected by Microsoft products to track workers’ behavior during the experiment",
+    "quote": "We use telemetry data collected by Microsoft products to track workers’ behavior during the experiment and for several months beforehand.",
     "page": 2,
     "proposed": null,
     "_check": "page"
    },
    "period_start_year": {
     "value": 2023,
-    "quote": "Between September 2023 and October 2024",
-    "page": 1,
+    "quote": "For all firms, our data sample begins on May 1, 2023",
+    "page": 18,
     "_check": "page"
    },
-   "period_start_month": 9,
+   "period_start_month": 5,
    "period_end_year": {
     "value": 2024,
     "quote": "Between September 2023 and October 2024",
@@ -81,7 +93,7 @@
    },
    "preregistered": {
     "value": "not_stated",
-    "quote": "Between September 2023 and October 2024, Microsoft partnered with 66 large firms to run a cross-industry field experiment",
+    "quote": "Between September 2023 and October 2024, Microsoft partnered with 66 large firms",
     "page": 1,
     "_check": "page"
    },
@@ -95,8 +107,8 @@
     "value": [
      "productivity"
     ],
-    "quote": "generative AI increases worker productivity in targeted tasks",
-    "page": 1,
+    "quote": "Our primary outcome measures are related to time use (e.g. time spent in meetings or reading emails) and quantities of activities (e.g., emails read, meetings attended, documents authored)",
+    "page": 2,
     "proposed": null,
     "_check": "page"
    },
@@ -104,86 +116,83 @@
     "value": [
      "supply"
     ],
-    "quote": "effects on the way knowledge workers do their jobs.",
+    "quote": "effects on the way knowledge workers do their jobs",
     "page": 1,
     "_check": "page"
    },
-   "study_notes": "The experiment was rolled out in a staggered manner across 66 firms, tracking telemetry data on usage of Microsoft M365 apps.",
+   "study_notes": "The study was conducted by Microsoft researchers testing a Microsoft product (Microsoft 365 Copilot) using Microsoft telemetry data.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clearly stated field RCT."
+     "notes": "Clear description of a field RCT across organizations with individual-level randomization."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Daily knowledge work using Microsoft Office applications",
+    "task_name": "Knowledge work using Microsoft 365",
     "task_label": {
      "value": "other",
-     "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
+     "quote": "emailing, video meetings, chat, ∗Corresponding",
      "page": 1,
-     "proposed": "general_knowledge_work",
-     "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation).",
+     "proposed": "routine knowledge work",
+     "model_quote": "emailing, video meetings, chat, document creation",
      "_check": "snapped"
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated",
+     "quote": "Participants in the study came from varied occupations, but all did work that used the Microsoft Office tools",
      "page": 1,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
+     "quote": "everyday settings, workers must first learn which parts of their job benefit from the use of new tools and then change their work habits",
      "page": 1,
-     "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation).",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
+     "quote": "emailing, video meetings, chat, ∗Corresponding",
      "page": 1,
-     "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation).",
+     "model_quote": "emailing, video meetings, chat, document creation",
      "_check": "snapped"
     },
     "knowledge_education": {
-     "value": "Familiarity with regular knowledge work in a large firm and Microsoft Office applications.",
-     "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated",
+     "value": "Workers were professionals at large firms completing their regular jobs.",
+     "quote": "Participants in the study came from varied occupations, but all did work that used the Microsoft Office tools into which Copilot was integrated",
      "page": 1,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Workers did their daily jobs which consisted of open-ended responsibilities like attending meetings, reading emails, and writing documents.",
-     "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
-     "page": 1,
-     "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation).",
-     "_check": "snapped"
+     "value": "Routine digital office tasks like emails, meetings, and writing documents without predefined researcher prompts.",
+     "quote": "Treated workers were free to use or not use the tool during their regular work.",
+     "page": 2,
+     "_check": "page"
     },
     "interdependence": {
-     "value": "Work involved interacting with coworkers, participating in meetings, sending emails, and collaborating on documents.",
-     "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
+     "value": "Some tasks like emailing and Word document creation are independent; Teams meetings are collaborative.",
+     "quote": "emailing, video meetings, chat, ∗Corresponding",
      "page": 1,
-     "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation).",
+     "model_quote": "emailing, video meetings, chat, document creation",
      "_check": "snapped"
     },
     "resources_context": {
-     "value": "Access to internal firm emails, documents, and Teams environment.",
-     "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
+     "value": "Required Microsoft 365 suite and usual workplace context.",
+     "quote": "continued working with their current technologies",
      "page": 1,
-     "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation).",
-     "_check": "snapped"
+     "_check": "page"
     },
-    "task_notes": "Observes regular work patterns using M365.",
+    "task_notes": "Participants completed their regular daily work; this is a field experiment with no single specific researcher-designed task.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clearly stated task descriptions."
+      "notes": "Clear definition of the daily tasks measured by telemetry."
      },
      "complexity": {
       "level": "high",
-      "notes": "Straightforward descriptions based on the text."
+      "notes": "Descriptions matched well to the general knowledge work observed."
      }
     },
     "outcomes": [
@@ -498,14 +507,14 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "controls",
-       "quote": "controls continued working with their current technologies.",
-       "page": 1,
+       "value": "knowledge workers",
+       "quote": "The sample is dominated by knowledge workers who regularly do the kinds of emailing and word processing tasks",
+       "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated",
+       "quote": "Participants in the study came from varied occupations, but all did work that used the Microsoft Office tools",
        "page": 1,
        "proposed": null,
        "_check": "page"
@@ -518,16 +527,16 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "Firms varied in how they recruited participating workers",
+       "quote": "Firms varied in how they recruited participating workers... may not be representative of the overall worker population",
        "page": 3,
-       "_check": "page"
+       "_check": "fragments"
       },
       "countries": {
        "value": [
         "United States",
         "Europe"
        ],
-       "quote": "The experiment includes workers from many countries, with the majority based in the United States or Europe.",
+       "quote": "majority based in the United States or Europe",
        "page": 18,
        "_check": "page"
       },
@@ -546,33 +555,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "controls continued working with their current technologies.",
+       "quote": "controls continued working with their current technologies",
        "page": 1,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "controls continued working with their current technologies.",
+       "quote": "controls continued working with their current technologies",
        "page": 1,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "controls continued working with their current technologies.",
+       "quote": "controls continued working with their current technologies",
        "page": 1,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "controls continued working with their current technologies.",
+       "quote": "controls continued working with their current technologies",
        "page": 1,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly described control condition."
+        "notes": "Clear description of a concurrent control group in a field experiment."
        }
       }
      },
@@ -588,14 +597,14 @@
        "_check": "table_cells"
       },
       "sample_population": {
-       "value": "Treated workers",
-       "quote": "Treated workers received access to this new generative AI tool",
-       "page": 1,
+       "value": "knowledge workers",
+       "quote": "The sample is dominated by knowledge workers who regularly do the kinds of emailing and word processing tasks",
+       "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated",
+       "quote": "Participants in the study came from varied occupations, but all did work that used the Microsoft Office tools",
        "page": 1,
        "proposed": null,
        "_check": "page"
@@ -608,16 +617,16 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "Firms varied in how they recruited participating workers",
+       "quote": "Firms varied in how they recruited participating workers... may not be representative of the overall worker population",
        "page": 3,
-       "_check": "page"
+       "_check": "fragments"
       },
       "countries": {
        "value": [
         "United States",
         "Europe"
        ],
-       "quote": "The experiment includes workers from many countries, with the majority based in the United States or Europe.",
+       "quote": "majority based in the United States or Europe",
        "page": 18,
        "_check": "page"
       },
@@ -636,7 +645,7 @@
       "arm_notes": null,
       "ai_model": {
        "value": "Microsoft 365 Copilot",
-       "quote": "to measure how access to an integrated generative AI tool, Microsoft 365 Copilot (hereafter, Copilot), changed work patterns.",
+       "quote": "access to an integrated generative AI tool, Microsoft 365 Copilot",
        "page": 1,
        "_check": "page"
       },
@@ -649,20 +658,20 @@
       },
       "is_agentic": {
        "value": false,
-       "quote": "Treated workers were free to use or not use the tool during their regular work.",
+       "quote": "This integrated tool allowed new uses, like summarizing email inboxes or searching for local information, and likely reduced the effort to deploy generative AI for writing documents and emails.",
        "page": 2,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "Treated workers received access to this new generative AI tool while controls continued working with their current technologies.",
+       "quote": "Treated workers received access to this new generative AI tool",
        "page": 1,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly described treatment."
+        "notes": "Clear description of the treatment condition with Copilot assignment."
        }
       }
      }
@@ -6876,38 +6885,44 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "Between September 2023 and October 2024, Microsoft partnered with 66 large firms to run a cross-industry field experiment",
+   "quote": "we present field evidence on the adoption of generative AI tools and their effects on the way knowledge workers do their jobs",
    "page": 1,
    "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "Microsoft partnered with 66 large firms to run a cross-industry field experiment to measure how access to an integrated generative AI tool, Microsoft 365 Copilot (hereafter, Copilot), changed work patterns. Each firm recruited at least 100 workers for random assignment to treatment and control groups.",
+   "quote": "Microsoft partnered with 66 large firms to run a cross-industry field experiment to measure how access to an integrated generative AI tool, Microsoft 365 Copilot (hereafter, Copilot), changed work patterns.",
    "page": 1,
    "check": "page"
   },
   {
-   "path": "study.experimental_design",
+   "path": "study.identification_strategy",
    "quote": "Each firm recruited at least 100 workers for random assignment to treatment and control groups.",
    "page": 1,
    "check": "page"
   },
   {
+   "path": "study.experimental_design",
+   "quote": "Treated workers received access to this new generative AI tool while controls continued working with their current technologies.",
+   "page": 1,
+   "check": "page"
+  },
+  {
    "path": "study.unit_of_analysis",
-   "quote": "Using worker i by week t level data",
-   "page": 7,
+   "quote": "Each firm recruited at least 100 workers for random assignment to treatment and control groups.",
+   "page": 1,
    "check": "page"
   },
   {
    "path": "study.data_source",
-   "quote": "We use telemetry data collected by Microsoft products to track workers’ behavior during the experiment",
+   "quote": "We use telemetry data collected by Microsoft products to track workers’ behavior during the experiment and for several months beforehand.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "study.period_start_year",
-   "quote": "Between September 2023 and October 2024",
-   "page": 1,
+   "quote": "For all firms, our data sample begins on May 1, 2023",
+   "page": 18,
    "check": "page"
   },
   {
@@ -6924,7 +6939,7 @@
   },
   {
    "path": "study.preregistered",
-   "quote": "Between September 2023 and October 2024, Microsoft partnered with 66 large firms to run a cross-industry field experiment",
+   "quote": "Between September 2023 and October 2024, Microsoft partnered with 66 large firms",
    "page": 1,
    "check": "page"
   },
@@ -6936,69 +6951,66 @@
   },
   {
    "path": "study.focus_topic",
-   "quote": "generative AI increases worker productivity in targeted tasks",
-   "page": 1,
+   "quote": "Our primary outcome measures are related to time use (e.g. time spent in meetings or reading emails) and quantities of activities (e.g., emails read, meetings attended, documents authored)",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "effects on the way knowledge workers do their jobs.",
+   "quote": "effects on the way knowledge workers do their jobs",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
+   "quote": "emailing, video meetings, chat, ∗Corresponding",
    "page": 1,
    "check": "snapped",
-   "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation)."
+   "model_quote": "emailing, video meetings, chat, document creation"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated",
+   "quote": "Participants in the study came from varied occupations, but all did work that used the Microsoft Office tools",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
+   "quote": "everyday settings, workers must first learn which parts of their job benefit from the use of new tools and then change their work habits",
    "page": 1,
-   "check": "snapped",
-   "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation)."
+   "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
+   "quote": "emailing, video meetings, chat, ∗Corresponding",
    "page": 1,
    "check": "snapped",
-   "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation)."
+   "model_quote": "emailing, video meetings, chat, document creation"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated",
+   "quote": "Participants in the study came from varied occupations, but all did work that used the Microsoft Office tools into which Copilot was integrated",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
-   "page": 1,
-   "check": "snapped",
-   "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation)."
+   "quote": "Treated workers were free to use or not use the tool during their regular work.",
+   "page": 2,
+   "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
+   "quote": "emailing, video meetings, chat, ∗Corresponding",
    "page": 1,
    "check": "snapped",
-   "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation)."
+   "model_quote": "emailing, video meetings, chat, document creation"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, ∗Corresponding",
+   "quote": "continued working with their current technologies",
    "page": 1,
-   "check": "snapped",
-   "model_quote": "all did work that used the Microsoft Office tools into which Copilot was integrated (e.g., emailing, video meetings, chat, document creation)."
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].control_type",
@@ -7008,13 +7020,13 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "controls continued working with their current technologies.",
-   "page": 1,
+   "quote": "The sample is dominated by knowledge workers who regularly do the kinds of emailing and word processing tasks",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated",
+   "quote": "Participants in the study came from varied occupations, but all did work that used the Microsoft Office tools",
    "page": 1,
    "check": "page"
   },
@@ -7026,13 +7038,13 @@
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "Firms varied in how they recruited participating workers",
+   "quote": "Firms varied in how they recruited participating workers... may not be representative of the overall worker population",
    "page": 3,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "The experiment includes workers from many countries, with the majority based in the United States or Europe.",
+   "quote": "majority based in the United States or Europe",
    "page": 18,
    "check": "page"
   },
@@ -7050,25 +7062,25 @@
   },
   {
    "path": "tasks[0].arms[0].ai_model",
-   "quote": "controls continued working with their current technologies.",
+   "quote": "controls continued working with their current technologies",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "controls continued working with their current technologies.",
+   "quote": "controls continued working with their current technologies",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
-   "quote": "controls continued working with their current technologies.",
+   "quote": "controls continued working with their current technologies",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
-   "quote": "controls continued working with their current technologies.",
+   "quote": "controls continued working with their current technologies",
    "page": 1,
    "check": "page"
   },
@@ -7080,13 +7092,13 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "Treated workers received access to this new generative AI tool",
-   "page": 1,
+   "quote": "The sample is dominated by knowledge workers who regularly do the kinds of emailing and word processing tasks",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "all did work that used the Microsoft Office tools into which Copilot was integrated",
+   "quote": "Participants in the study came from varied occupations, but all did work that used the Microsoft Office tools",
    "page": 1,
    "check": "page"
   },
@@ -7098,13 +7110,13 @@
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "Firms varied in how they recruited participating workers",
+   "quote": "Firms varied in how they recruited participating workers... may not be representative of the overall worker population",
    "page": 3,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "The experiment includes workers from many countries, with the majority based in the United States or Europe.",
+   "quote": "majority based in the United States or Europe",
    "page": 18,
    "check": "page"
   },
@@ -7122,7 +7134,7 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "to measure how access to an integrated generative AI tool, Microsoft 365 Copilot (hereafter, Copilot), changed work patterns.",
+   "quote": "access to an integrated generative AI tool, Microsoft 365 Copilot",
    "page": 1,
    "check": "page"
   },
@@ -7134,13 +7146,13 @@
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "Treated workers were free to use or not use the tool during their regular work.",
+   "quote": "This integrated tool allowed new uses, like summarizing email inboxes or searching for local information, and likely reduced the effort to deploy generative AI for writing documents and emails.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "Treated workers received access to this new generative AI tool while controls continued working with their current technologies.",
+   "quote": "Treated workers received access to this new generative AI tool",
    "page": 1,
    "check": "page"
   },
@@ -8633,6 +8645,534 @@
    "code": "other_without_term",
    "severity": "warn",
    "message": "contrast_type is other without a proposed term"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_O1_D4_EN_Most_BLP]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = -3.09 is not in the cited row “Outlook total session time” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_O1_D4_EN_Most_BLP]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = -0.251 is not in the cited row “Outlook total session time” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_O1_D4_EN_Most_BLP]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.021 is not in the cited row “Outlook total session time” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_O1_D4_EN_Least_BLP]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = -2.24 is not in the cited row “Outlook total session time” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_O1_D4_EN_Least_BLP]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = -0.139 is not in the cited row “Outlook total session time” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_O1_D4_EN_Least_BLP]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.027 is not in the cited row “Outlook total session time” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Pre-period mean (SD)” of Table 2 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Workers” of Table 2 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 3].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Outlook sessions” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Email-free work time” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Outlook out-of-hours session time” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Emails read” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Unique email threads replied to” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Time to reply from email delivery” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Teams meeting time” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Total Teams meetings attended” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[18]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Share of mtgs. attended early/late (%)” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[20]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Recurring Teams meeting time” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[22]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Word total session time” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[24]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Avg. document time to complete” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[26]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Avg. collaborative document TTC” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[28]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Avg. non-collaborative document TTC” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[30]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Completed documents” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[32]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Completed collaborative documents” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 3].panels[0].rows[34]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Total out-of-hours session time” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Direct× Teammate treatment (SE)” of Table 3 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table D.1].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Outlook sessions” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Email-free work time” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Outlook out-of-hours session time” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Emails read” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Unique email threads replied to” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Time to reply from email delivery” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Teams meeting time” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Total Teams meetings attended” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[18]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Share of mtgs. attended early/late (%)” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[20]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Recurring Teams meeting time” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[22]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Word total session time” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[24]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Avg. document time to complete” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[26]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Avg. collaborative document TTC” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[28]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Avg. non-collaborative document TTC” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[30]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Completed documents” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].rows[32]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Completed collaborative documents” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table D.1].panels[0].rows[34]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Total out-of-hours session time” of Table D.1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Pre-period mean (SD)” of Table D.1 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.1].panels[0].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Workers” of Table D.1 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.2].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Pre-period mean (SD)” of Table D.2 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.2].panels[0].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Workers” of Table D.2 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.4].panels[1].rows[1]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Outlook total session time (CI)” of Table D.4 (b) Group-Average Treatment Effects by Proxy CATEs carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.4].panels[1].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Elastic Net Difference” of Table D.4 (b) Group-Average Treatment Effects by Proxy CATEs is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.4].panels[1].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Nnet 20% Most (G5)” of Table D.4 (b) Group-Average Treatment Effects by Proxy CATEs is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.4].panels[1].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Nnet 20% Least (G1)” of Table D.4 (b) Group-Average Treatment Effects by Proxy CATEs is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.4].panels[1].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Nnet Difference” of Table D.4 (b) Group-Average Treatment Effects by Proxy CATEs is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table D.5].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Outlook sessions” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Email-free work time” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Outlook out-of-hours session time” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Emails read” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Unique email threads replied to” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Time to reply from email delivery” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Teams meeting time” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Total Teams meetings attended” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[18]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Share of mtgs. attended early/late (%)” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[20]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Recurring Teams meeting time” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[22]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Word total session time” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[24]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Avg. document time to complete” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[26]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Avg. collaborative document TTC” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[28]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Avg. non-collaborative document TTC” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[30]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Completed documents” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].rows[32]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Completed collaborative documents” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table D.5].panels[0].rows[34]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Total out-of-hours session time” of Table D.5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Pre-period mean (SD) Below” of Table D.5 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Pre-period mean (SD) Above” of Table D.5 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “OLS (SE) ∆(Above)” of Table D.5 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table D.5].panels[0].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “IV (SE) ∆(Above)” of Table D.5 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O1_D1_OLS]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O1_D5_Below_OLS]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O1_T3_Direct]",
+   "code": "no_main",
+   "message": "1 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O1_T3_Team]",
+   "code": "no_main",
+   "message": "1 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O1_D4_EN_Most]",
+   "code": "no_main",
+   "message": "1 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O1_D4_EN_Least]",
+   "code": "no_main",
+   "message": "1 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O19_D2_OLS]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O20_D2_OLS]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O21_D2_OLS]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O22_D2_OLS]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O23_D2_OLS]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O24_D2_OLS]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O25_D2_OLS]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O26_D2_OLS]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E_O27_D2_OLS]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
   }
  ]
 }

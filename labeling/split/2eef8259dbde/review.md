@@ -1,6 +1,6 @@
 # Split extraction, a trial — Shifting Work Patterns with Generative AI (2eef8259dbde)
 
-Four passes run 2026-11-02 07:00 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 159,180 input and 119,767 output tokens, about $1.76. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:52 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 160,250 input and 118,953 output tokens, about $1.75. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1122,33 +1122,34 @@ Note: These plots show the coefficients from regressions similar to Equation (1)
 
 | field | value |
 |---|---|
-| scale | "meso" (p. 1 ✓) |
+| scale | "micro" (p. 2 ✓) |
 | research_design | "field_rct" (p. 1 ✓) |
+| identification_strategy | "random_assignment" (p. 1 ✓) |
 | experimental_design | "across_person" (p. 1 ✓) |
 | unit_of_analysis | "individual" (p. 7 ✓) |
-| data_source | ["private_admin_data", "experimental_data"] (p. 2 ✓) |
-| period_start_year | 2023 (p. 18 ✓) |
-| period_start_month | 5 |
+| data_source | ["experimental_data", "private_admin_data"] (p. 2 ✓) |
+| period_start_year | 2023 (p. 1 ✓) |
+| period_start_month | 9 |
 | period_end_year | 2024 (p. 1 ✓) |
 | period_end_month | 10 |
 | sample_size | 7137 (p. 3 ✓) |
-| preregistered | "not_stated" (p. 1 ✓) |
+| preregistered | "not_stated" (p. 3 ✓) |
 | incentivized | "not_stated" (p. 3 ✓) |
 | focus_topic | ["productivity"] (p. 1 ✓) |
 | focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | "The study evaluates Microsoft 365 Copilot usage and its impacts on email, meeting, and document creation behaviors among 7,137 knowledge workers at 66 large firms using product telemetry data." |
+| study_notes | "A cross-industry field experiment with 66 large firms evaluating the impact of Microsoft 365 Copilot on knowledge workers' daily activities through telemetry data." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Daily knowledge work using Microsoft Office applications" |
-| task_label | "other" [proposed: daily knowledge work] (p. 1 ✓) |
+| task_name | "Daily knowledge work" |
+| task_label | "other" [proposed: general office and knowledge work] (p. 1 ✓) |
 | soc_major_group | "not_applicable" (p. 1 ✓) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "The task represents the actual real-world daily work of professionals across 66 large firms, measured unobtrusively via Microsoft product telemetry." |
+| task_notes | "Workers conducted their regular daily jobs involving email, meetings, and document editing in Microsoft 365." |
 
 **Arm C**
 
@@ -1159,9 +1160,9 @@ Note: These plots show the coefficients from regressions similar to Equation (1)
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 1 ✓) |
 | sample_population | "Workers randomly assigned to the control group." (p. 1 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
-| sample_expertise | "expert" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
+| sample_expertise | "expert" (p. 1 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["United States", "Europe"] (p. 18 ✓) |
 | n_arm | 3453 (p. 24 ✓) |
 | arm_description | "Continued working with their current technologies without access to Microsoft 365 Copilot." (p. 1 ✓) |
@@ -1180,21 +1181,21 @@ Note: These plots show the coefficients from regressions similar to Equation (1)
 | is_baseline | false |
 | control_type | null (p. 1 ✓) |
 | sample_population | "Workers randomly assigned to receive Copilot licenses." (p. 1 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
-| sample_expertise | "expert" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
+| sample_expertise | "expert" (p. 1 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["United States", "Europe"] (p. 18 ✓) |
 | n_arm | 3684 (p. 24 ✓) |
 | arm_description | "Access to Microsoft 365 Copilot, an integrated generative AI tool." (p. 1 ✓) |
 | arm_notes | null |
 | ai_model | "Microsoft 365 Copilot" (p. 1 ✓) |
 | ai_role | "open_ended_assistance" (p. 2 ✓) |
-| is_agentic | false (p. 4 ✓) |
+| is_agentic | false (p. 2 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 90 result row(s) (27 reference-arm rows, 63 marked main). Quotes found: 197/197.
+1 task(s), 2 arm(s), 90 result row(s) (27 reference-arm rows, 63 marked main). Quotes found: 198/198.
 
 ### Result rows
 
@@ -1396,7 +1397,7 @@ Note: These plots show the coefficients from regressions similar to Equation (1)
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 27 of 27
 - estimands: 31 in both runs, 32 only here, 5 only in r2
 - estimates: 36 stable, 19 with a differing field, 8 without a counterpart in r2, 2 extra in r2 (27 matched by their cell under another estimand)
-- design cells equal: study 12/12, tasks 4/4, arms 16/16
+- design cells equal: study 13/13, tasks 4/4, arms 16/16
 
 Disagreements:
 

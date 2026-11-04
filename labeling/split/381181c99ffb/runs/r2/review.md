@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI-Powered Lawyering: AI Reasoning Models, Retrieval Augmented Generation, and the Future of Legal Practice (381181c99ffb)
 
-Four passes run 2026-11-02 05:23 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 178,618 input and 153,940 output tokens, about $2.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:12 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 54,628 input and 30,535 output tokens, about $0.48. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1659,6 +1659,7 @@ Numbers found on the page: 1/1.
 |---|---|
 | scale | "micro" (p. 4 ✓) |
 | research_design | "online_rct" (p. 7 ✓) |
+| identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "within_person" (p. 7 ✓) |
 | unit_of_analysis | "individual" (p. 4 ✓) |
 | data_source | ["experimental_data"] (p. 3 ✓) |
@@ -1669,8 +1670,8 @@ Numbers found on the page: 1/1.
 | sample_size | 137 (p. 7 ✓) |
 | preregistered | "yes" (p. 9 ✓) |
 | incentivized | "no" (p. 31 ✓) |
-| focus_topic | ["productivity"] (p. 28 ✓) |
-| focus_dimension | ["supply"] (p. 28 ✓) |
+| focus_topic | ["productivity"] (p. 3 ✓) |
+| focus_dimension | ["supply"] (p. 3 ✓) |
 | study_notes | null |
 
 ### Task T1
@@ -1679,8 +1680,8 @@ Numbers found on the page: 1/1.
 |---|---|
 | task_id | "T1" |
 | task_name | "Draft client email" |
-| task_label | "writing" (p. 7 ✓) |
-| soc_major_group | "23" (p. 7 ✓) |
+| task_label | "writing" (p. 7 ✗) |
+| soc_major_group | "23" (p. 7 ✗) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
 | task_notes | null |
@@ -1695,16 +1696,16 @@ Numbers found on the page: 1/1.
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "No AI assistance." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 7 ✓) |
-| ai_role | "none" (p. 7 ✓) |
-| is_agentic | null (p. 7 ✓) |
-| ai_measure | null (p. 7 ✓) |
+| ai_model | null (p. 4 ✓) |
+| ai_role | "none" (p. 4 ✓) |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
 
 **Arm T1**
 
@@ -1716,16 +1717,16 @@ Numbers found on the page: 1/1.
 | control_type | null (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Access to the mid-2024 version of Vincent AI." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -1737,16 +1738,16 @@ Numbers found on the page: 1/1.
 | control_type | null (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "o1-preview" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_model | "o1-preview" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ### Task T2
 
@@ -1754,7 +1755,7 @@ Numbers found on the page: 1/1.
 |---|---|
 | task_id | "T2" |
 | task_name | "Draft legal memo" |
-| task_label | "writing" (p. 7 ✓) |
+| task_label | "problem_solving_reasoning" (p. 7 ✗) |
 | soc_major_group | "23" (p. 7 ✗) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
@@ -1770,16 +1771,16 @@ Numbers found on the page: 1/1.
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "No AI assistance." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 7 ✓) |
-| ai_role | "none" (p. 7 ✓) |
-| is_agentic | null (p. 7 ✓) |
-| ai_measure | null (p. 7 ✓) |
+| ai_model | null (p. 4 ✓) |
+| ai_role | "none" (p. 4 ✓) |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
 
 **Arm T1**
 
@@ -1791,16 +1792,16 @@ Numbers found on the page: 1/1.
 | control_type | null (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Access to the mid-2024 version of Vincent AI." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -1812,16 +1813,16 @@ Numbers found on the page: 1/1.
 | control_type | null (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "o1-preview" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_model | "o1-preview" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ### Task T3
 
@@ -1829,157 +1830,7 @@ Numbers found on the page: 1/1.
 |---|---|
 | task_id | "T3" |
 | task_name | "Analysis of complaint" |
-| task_label | "problem_solving_reasoning" (p. 7 ✓) |
-| soc_major_group | "23" (p. 7 ✓) |
-| task_structure | "open_ended" (p. 7 ✓) |
-| task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | null |
-
-**Arm C**
-
-| field | value |
-|---|---|
-| arm_id | "C" |
-| arm_label | "No AI" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | 137 (p. 7 ✓) |
-| arm_description | "No AI assistance." (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 7 ✓) |
-| ai_role | "none" (p. 7 ✓) |
-| is_agentic | null (p. 7 ✓) |
-| ai_measure | null (p. 7 ✓) |
-
-**Arm T1**
-
-| field | value |
-|---|---|
-| arm_id | "T1" |
-| arm_label | "Vincent AI" |
-| is_baseline | false |
-| control_type | null (p. 4 ✓) |
-| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | 137 (p. 7 ✓) |
-| arm_description | "Access to the mid-2024 version of Vincent AI." (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
-
-**Arm T2**
-
-| field | value |
-|---|---|
-| arm_id | "T2" |
-| arm_label | "o1-preview" |
-| is_baseline | false |
-| control_type | null (p. 4 ✓) |
-| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | 137 (p. 7 ✓) |
-| arm_description | "Access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | "o1-preview" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
-
-### Task T4
-
-| field | value |
-|---|---|
-| task_id | "T4" |
-| task_name | "Draft NDA" |
-| task_label | "writing" (p. 7 ✓) |
-| soc_major_group | "23" (p. 7 ✓) |
-| task_structure | "open_ended" (p. 7 ✓) |
-| task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | null |
-
-**Arm C**
-
-| field | value |
-|---|---|
-| arm_id | "C" |
-| arm_label | "No AI" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | 137 (p. 7 ✓) |
-| arm_description | "No AI assistance." (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 7 ✓) |
-| ai_role | "none" (p. 7 ✓) |
-| is_agentic | null (p. 7 ✓) |
-| ai_measure | null (p. 7 ✓) |
-
-**Arm T1**
-
-| field | value |
-|---|---|
-| arm_id | "T1" |
-| arm_label | "Vincent AI" |
-| is_baseline | false |
-| control_type | null (p. 4 ✓) |
-| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | 137 (p. 7 ✓) |
-| arm_description | "Access to the mid-2024 version of Vincent AI." (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
-
-**Arm T2**
-
-| field | value |
-|---|---|
-| arm_id | "T2" |
-| arm_label | "o1-preview" |
-| is_baseline | false |
-| control_type | null (p. 4 ✓) |
-| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | 137 (p. 7 ✓) |
-| arm_description | "Access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | "o1-preview" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
-
-### Task T5
-
-| field | value |
-|---|---|
-| task_id | "T5" |
-| task_name | "Draft motion to consolidate" |
-| task_label | "writing" (p. 7 ✓) |
+| task_label | "problem_solving_reasoning" (p. 7 ✗) |
 | soc_major_group | "23" (p. 7 ✗) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
@@ -1995,16 +1846,16 @@ Numbers found on the page: 1/1.
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "No AI assistance." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 7 ✓) |
-| ai_role | "none" (p. 7 ✓) |
-| is_agentic | null (p. 7 ✓) |
-| ai_measure | null (p. 7 ✓) |
+| ai_model | null (p. 4 ✓) |
+| ai_role | "none" (p. 4 ✓) |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
 
 **Arm T1**
 
@@ -2016,16 +1867,16 @@ Numbers found on the page: 1/1.
 | control_type | null (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Access to the mid-2024 version of Vincent AI." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -2037,16 +1888,166 @@ Numbers found on the page: 1/1.
 | control_type | null (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "o1-preview" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_model | "o1-preview" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
+
+### Task T4
+
+| field | value |
+|---|---|
+| task_id | "T4" |
+| task_name | "Draft NDA" |
+| task_label | "editing_feedback" (p. 7 ✗) |
+| soc_major_group | "23" (p. 7 ✗) |
+| task_structure | "open_ended" (p. 7 ✓) |
+| task_embodiment | "remote" (p. 7 ✓) |
+| task_notes | null |
+
+**Arm C**
+
+| field | value |
+|---|---|
+| arm_id | "C" |
+| arm_label | "No AI" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
+| n_arm | 137 (p. 7 ✓) |
+| arm_description | "No AI assistance." (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | null (p. 4 ✓) |
+| ai_role | "none" (p. 4 ✓) |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "Vincent AI" |
+| is_baseline | false |
+| control_type | null (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
+| n_arm | 137 (p. 7 ✓) |
+| arm_description | "Access to the mid-2024 version of Vincent AI." (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
+
+**Arm T2**
+
+| field | value |
+|---|---|
+| arm_id | "T2" |
+| arm_label | "o1-preview" |
+| is_baseline | false |
+| control_type | null (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
+| n_arm | 137 (p. 7 ✓) |
+| arm_description | "Access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | "o1-preview" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 6 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
+
+### Task T5
+
+| field | value |
+|---|---|
+| task_id | "T5" |
+| task_name | "Draft motion to consolidate" |
+| task_label | "writing" (p. 7 ✗) |
+| soc_major_group | "23" (p. 7 ✗) |
+| task_structure | "open_ended" (p. 7 ✓) |
+| task_embodiment | "remote" (p. 7 ✓) |
+| task_notes | null |
+
+**Arm C**
+
+| field | value |
+|---|---|
+| arm_id | "C" |
+| arm_label | "No AI" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
+| n_arm | 137 (p. 7 ✓) |
+| arm_description | "No AI assistance." (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | null (p. 4 ✓) |
+| ai_role | "none" (p. 4 ✓) |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "Vincent AI" |
+| is_baseline | false |
+| control_type | null (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
+| n_arm | 137 (p. 7 ✓) |
+| arm_description | "Access to the mid-2024 version of Vincent AI." (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
+
+**Arm T2**
+
+| field | value |
+|---|---|
+| arm_id | "T2" |
+| arm_label | "o1-preview" |
+| is_baseline | false |
+| control_type | null (p. 4 ✓) |
+| sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
+| sample_population_type | "students" (p. 4 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
+| n_arm | 137 (p. 7 ✓) |
+| arm_description | "Access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | "o1-preview" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 6 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ### Task T6
 
@@ -2070,16 +2071,16 @@ Numbers found on the page: 1/1.
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "No AI assistance." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 7 ✓) |
-| ai_role | "none" (p. 7 ✓) |
-| is_agentic | null (p. 7 ✓) |
-| ai_measure | null (p. 7 ✓) |
+| ai_model | null (p. 4 ✓) |
+| ai_role | "none" (p. 4 ✓) |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
 
 **Arm T1**
 
@@ -2091,16 +2092,16 @@ Numbers found on the page: 1/1.
 | control_type | null (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Access to the mid-2024 version of Vincent AI." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -2112,16 +2113,16 @@ Numbers found on the page: 1/1.
 | control_type | null (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "o1-preview" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_model | "o1-preview" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ### Task T7
 
@@ -2129,8 +2130,8 @@ Numbers found on the page: 1/1.
 |---|---|
 | task_id | "T7" |
 | task_name | "Pooled legal tasks" |
-| task_label | "other" [proposed: pooled tasks] (p. 7 ✗) |
-| soc_major_group | "23" (p. 7 ✗) |
+| task_label | "other" [proposed: pooled tasks] (p. 8 ✓) |
+| soc_major_group | "23" (p. 8 ✓) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
 | task_notes | null |
@@ -2145,16 +2146,16 @@ Numbers found on the page: 1/1.
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "No AI assistance." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 7 ✓) |
-| ai_role | "none" (p. 7 ✓) |
-| is_agentic | null (p. 7 ✓) |
-| ai_measure | null (p. 7 ✓) |
+| ai_model | null (p. 4 ✓) |
+| ai_role | "none" (p. 4 ✓) |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
 
 **Arm T1**
 
@@ -2166,16 +2167,16 @@ Numbers found on the page: 1/1.
 | control_type | null (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Access to the mid-2024 version of Vincent AI." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -2187,16 +2188,16 @@ Numbers found on the page: 1/1.
 | control_type | null (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "o1-preview" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_model | "o1-preview" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ### Task T8
 
@@ -2206,7 +2207,7 @@ Numbers found on the page: 1/1.
 | task_name | "Post-experiment survey" |
 | task_label | "other" [proposed: survey] (p. 9 ✓) |
 | soc_major_group | "not_applicable" (p. 9 ✓) |
-| task_structure | "open_ended" (p. 9 ✓) |
+| task_structure | "open_ended" (p. 25 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
 | task_notes | null |
 
@@ -2220,16 +2221,16 @@ Numbers found on the page: 1/1.
 | control_type | null (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Access to the mid-2024 version of Vincent AI." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "Vincent AI" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 25 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "Vincent AI" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -2241,20 +2242,20 @@ Numbers found on the page: 1/1.
 | control_type | null (p. 4 ✓) |
 | sample_population | "law students from the University of Minnesota and the University of Michigan" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 26 ✓) |
+| sample_expertise | "intermediate" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | 137 (p. 7 ✓) |
 | arm_description | "Access to an early AI reasoning model (o1-preview)." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "o1-preview" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 25 ✓) |
+| ai_model | "o1-preview" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-8 task(s), 23 arm(s), 162 result row(s) (54 reference-arm rows, 162 marked main). Quotes found: 615/622.
+8 task(s), 23 arm(s), 162 result row(s) (54 reference-arm rows, 162 marked main). Quotes found: 608/623.
 
 ### Result rows
 
@@ -2423,15 +2424,23 @@ Numbers found on the page: 1/1.
 | T7 | T1 | C | Professionalism | Full sample |  | main | ✓ |  |  |  | 0.43 ∗∗∗ | 0.14 | ∗∗∗ | Table 3, col With participant FEs Effect, row Professionalism \| Vincent AI |
 | T7 | T2 | C | Professionalism | Full sample |  | main | ✓ |  |  |  | 0.95 ∗∗∗ | 0.13 | ∗∗∗ | Table 3, col With participant FEs Effect, row Professionalism \| o1-preview |
 
-### Checks: 62 failing, 57 warnings
+### Checks: 175 failing, 256 warnings
 
+- **fail** `tasks[0].task_label` quote_not_found: quote not found in the PDF text (p. 7): "Draft an email for a client explaining legal precedents in plain language."
+- **fail** `tasks[0].soc_major_group` quote_not_found: quote not found in the PDF text (p. 7): "Draft an email for a client explaining legal precedents in plain language."
+- **fail** `tasks[0].resources_context` quote_not_found: quote not found in the PDF text (p. 7): "legal precedents"
+- **fail** `tasks[1].task_label` quote_not_found: quote not found in the PDF text (p. 7): "Draft a legal memo for a partner involving a complex contract-interpretation issue."
 - **fail** `tasks[1].soc_major_group` quote_not_found: quote not found in the PDF text (p. 7): "Draft a legal memo for a partner involving a complex contract-interpretation issue."
-- **fail** `tasks[4].soc_major_group` quote_not_found: quote not found in the PDF text (p. 7): "presenting an argument meeting a court's formal requirements."
-- **fail** `tasks[6].task_label` quote_not_found: quote not found in the PDF text (p. 7): "Pooled analysis across all six assigned legal tasks."
-- **fail** `tasks[6].soc_major_group` quote_not_found: quote not found in the PDF text (p. 7): "Pooled analysis across all six assigned legal tasks."
-- **fail** `tasks[6].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 7): "Pooled analysis across all six assigned legal tasks."
-- **fail** `tasks[6].interdependence` quote_not_found: quote not found in the PDF text (p. 7): "Pooled analysis across all six assigned legal tasks."
-- **fail** `tasks[6].resources_context` quote_not_found: quote not found in the PDF text (p. 7): "Pooled analysis across all six assigned legal tasks."
+- **fail** `tasks[1].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 7): "Draft a legal memo for a partner involving a complex contract-interpretation issue."
+- **fail** `tasks[2].task_label` quote_not_found: quote not found in the PDF text (p. 7): "Analyze a complaint and draft a written analysis evaluating elements of the claim."
+- **fail** `tasks[2].soc_major_group` quote_not_found: quote not found in the PDF text (p. 7): "Analyze a complaint and draft a written analysis evaluating elements of the claim."
+- **fail** `tasks[2].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 7): "Analyze a complaint and draft a written analysis evaluating elements of the claim."
+- **fail** `tasks[3].task_label` quote_not_found: quote not found in the PDF text (p. 7): "Draft a nondisclosure agreement (NDA) for a client by adapting a template document."
+- **fail** `tasks[3].soc_major_group` quote_not_found: quote not found in the PDF text (p. 7): "Draft a nondisclosure agreement (NDA) for a client by adapting a template document."
+- **fail** `tasks[3].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 7): "Draft a nondisclosure agreement (NDA) for a client by adapting a template document."
+- **fail** `tasks[4].task_label` quote_not_found: quote not found in the PDF text (p. 7): "Draft a motion to consolidate presenting an argument meeting a court's formal requirements."
+- **fail** `tasks[4].soc_major_group` quote_not_found: quote not found in the PDF text (p. 7): "Draft a motion to consolidate presenting an argument meeting a court's formal requirements."
+- **fail** `tasks[4].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 7): "Draft a motion to consolidate presenting an argument meeting a court's formal requirements."
 - **fail** `tasks[0].results[0].stats:sd` number_not_in_quote: sd = 1.7 does not appear in its quote
 - **fail** `tasks[0].results[3].stats:sd` number_not_in_quote: sd = 1.71 does not appear in its quote
 - **fail** `tasks[0].results[6].stats:sd` number_not_in_quote: sd = 1.62 does not appear in its quote
@@ -2487,6 +2496,111 @@ Numbers found on the page: 1/1.
 - **fail** `tasks[6].results[9].stats:sd` number_not_in_quote: sd = 1.55 does not appear in its quote
 - **fail** `tasks[6].results[12].stats:sd` number_not_in_quote: sd = 1.37 does not appear in its quote
 - **fail** `tasks[6].results[15].stats:sd` number_not_in_quote: sd = 1.76 does not appear in its quote
+- **fail** `estimates[est_pool_4_main]` source_cell_mismatch: effect 0.1 is not printed in the cited cell “0.03” (Table 3, row “Accuracy”, column “With participant FEs Effect”)
+- **fail** `estimates[est_pool_6_main]` source_cell_mismatch: effect 0.36 is not printed in the cited cell “0.17” (Table 3, row “Analysis”, column “With participant FEs Effect”)
+- **fail** `estimates[est_pool_8_main]` source_cell_mismatch: effect 0.63 is not printed in the cited cell “0.25 ∗” (Table 3, row “Organization”, column “With participant FEs Effect”)
+- **fail** `estimates[est_pool_10_main]` source_cell_mismatch: effect 0.61 is not printed in the cited cell “0.47 ∗∗∗” (Table 3, row “Clarity”, column “With participant FEs Effect”)
+- **fail** `estimates[est_pool_12_main]` source_cell_mismatch: effect 0.95 is not printed in the cited cell “0.43 ∗∗∗” (Table 3, row “Professionalism”, column “With participant FEs Effect”)
+- **fail** `estimates[est_t1_2_main]` source_cell_mismatch: effect 0.56 is not printed in the cited cell “0.28*” (Table 4, row “Draft client email”, column “With participant FEs Effect”)
+- **fail** `estimates[est_t1_4_main]` source_cell_mismatch: effect -0.21 is not printed in the cited cell “(/C0) 0.05” (Table 5, row “Draft client email”, column “Effect”)
+- **fail** `estimates[est_t1_6_main]` source_cell_mismatch: effect -0.02 is not printed in the cited cell “0.04” (Table 6, row “Draft client email”, column “Effect”)
+- **fail** `estimates[est_t1_8_main]` source_cell_mismatch: effect 0.49 is not printed in the cited cell “0.08” (Table 7, row “Draft client email”, column “Effect”)
+- **fail** `estimates[est_t1_10_main]` source_cell_mismatch: effect 1.27 is not printed in the cited cell “0.58*” (Table 8, row “Draft client email”, column “Effect”)
+- **fail** `estimates[est_t1_12_main]` source_cell_mismatch: effect 1.26 is not printed in the cited cell “0.36” (Table 9, row “Draft client email”, column “Effect”)
+- **fail** `estimates[est_t1_14_main]` source_cell_mismatch: effect -0.05 is not printed in the cited cell “(/C0) 0.17***” (Table 10, row “Draft client email”, column “Effect”)
+- **fail** `estimates[est_t1_16_main]` source_cell_mismatch: effect 4.97 is not printed in the cited cell “17.16***” (Table 12, row “Draft client email”, column “Effect”)
+- **fail** `estimates[est_t2_2_main]` source_cell_mismatch: effect 0.1 is not printed in the cited cell “0.23” (Table 4, row “Draft legal memo”, column “With participant FEs Effect”)
+- **fail** `estimates[est_t2_4_main]` source_cell_mismatch: effect -0.67 is not printed in the cited cell “0.09” (Table 5, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[est_t2_6_main]` source_cell_mismatch: effect -0.24 is not printed in the cited cell “0.16” (Table 6, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[est_t2_8_main]` source_cell_mismatch: effect 0.19 is not printed in the cited cell “(/C0) 0.07” (Table 7, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[est_t2_10_main]` source_cell_mismatch: effect 0.16 is not printed in the cited cell “0.55*” (Table 8, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[est_t2_12_main]` source_cell_mismatch: effect 0.68 is not printed in the cited cell “0.44” (Table 9, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[est_t2_14_main]` source_cell_mismatch: effect -0.2 is not printed in the cited cell “(/C0) 0.18***” (Table 10, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[est_t2_16_main]` source_cell_mismatch: effect 25.86 is not printed in the cited cell “19.27***” (Table 12, row “Draft legal memo”, column “Effect”)
+- **fail** `estimates[est_t3_2_main]` source_cell_mismatch: effect 0.94 is not printed in the cited cell “1.00***” (Table 4, row “Analysis of complaint”, column “With participant FEs Effect”)
+- **fail** `estimates[est_t3_4_main]` source_cell_mismatch: effect 0.98 is not printed in the cited cell “0.95***” (Table 5, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[est_t3_6_main]` source_cell_mismatch: effect 0.97 is not printed in the cited cell “1.02***” (Table 6, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[est_t3_8_main]` source_cell_mismatch: effect 1.05 is not printed in the cited cell “1.16***” (Table 7, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[est_t3_10_main]` source_cell_mismatch: effect 0.71 is not printed in the cited cell “0.84**” (Table 8, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[est_t3_12_main]` source_cell_mismatch: effect 1.4 is not printed in the cited cell “1.41***” (Table 9, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[est_t3_14_main]` source_cell_mismatch: effect -0.22 is not printed in the cited cell “(/C0) 0.25***” (Table 10, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[est_t3_16_main]` source_cell_mismatch: effect 22.07 is not printed in the cited cell “26.08***” (Table 12, row “Analysis of complaint”, column “Effect”)
+- **fail** `estimates[est_t4_2_main]` source_cell_mismatch: effect -0.08 is not printed in the cited cell “(/C0) 0.43” (Table 4, row “Draft NDA”, column “With participant FEs Effect”)
+- **fail** `estimates[est_t4_4_main]` source_cell_mismatch: effect -0.05 is not printed in the cited cell “(/C0) 0.60*” (Table 5, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[est_t4_6_main]` source_cell_mismatch: effect -0.02 is not printed in the cited cell “(/C0) 0.66**” (Table 6, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[est_t4_8_main]` source_cell_mismatch: effect -0.11 is not printed in the cited cell “(/C0) 0.49” (Table 7, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[est_t4_10_main]` source_cell_mismatch: effect -0.07 is not printed in the cited cell “(/C0) 0.46” (Table 8, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[est_t4_12_main]` source_cell_mismatch: effect -0.18 is not printed in the cited cell “(/C0) 0.33” (Table 9, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[est_t4_14_main]` source_cell_mismatch: effect -0.02 is not printed in the cited cell “(/C0) 0.06” (Table 10, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[est_t4_16_main]` source_cell_mismatch: effect 3.24 is not printed in the cited cell “15.72” (Table 12, row “Draft NDA”, column “Effect”)
+- **fail** `estimates[est_t5_2_main]` source_cell_mismatch: effect 0.41 is not printed in the cited cell “0.28*” (Table 4, row “Draft motion to consolidate”, column “With participant FEs Effect”)
+- **fail** `estimates[est_t5_4_main]` source_cell_mismatch: effect -0.27 is not printed in the cited cell “(/C0) 0.05” (Table 5, row “Draft motion to consolidate”, column “Effect”)
+- **fail** `estimates[est_t5_8_main]` source_cell_mismatch: effect 0.81 is not printed in the cited cell “0.63*” (Table 7, row “Draft motion to consolidate”, column “Effect”)
+- **fail** `estimates[est_t5_10_main]` source_cell_mismatch: effect 0.16 is not printed in the cited cell “0.33” (Table 8, row “Draft motion to consolidate”, column “Effect”)
+- **fail** `estimates[est_t5_12_main]` source_cell_mismatch: effect 0.82 is not printed in the cited cell “0.35” (Table 9, row “Draft motion to consolidate”, column “Effect”)
+- **fail** `estimates[est_t5_14_main]` source_cell_mismatch: effect -0.21 is not printed in the cited cell “(/C0) 0.17***” (Table 10, row “Draft motion to consolidate”, column “Effect”)
+- **fail** `estimates[est_t5_16_main]` source_cell_mismatch: effect 32.11 is not printed in the cited cell “17.16***” (Table 12, row “Draft motion to consolidate”, column “Effect”)
+- **fail** `estimates[est_t6_2_main]` source_cell_mismatch: effect 1.28 is not printed in the cited cell “0.28*” (Table 4, row “Draft persuasive letter”, column “With participant FEs Effect”)
+- **fail** `estimates[est_t6_4_main]` source_cell_mismatch: effect 0.85 is not printed in the cited cell “(/C0) 0.05” (Table 5, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[est_t6_6_main]` source_cell_mismatch: effect 1.38 is not printed in the cited cell “0.35” (Table 6, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[est_t6_8_main]` source_cell_mismatch: effect 1.51 is not printed in the cited cell “0.18” (Table 7, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[est_t6_10_main]` source_cell_mismatch: effect 1.29 is not printed in the cited cell “0.88***” (Table 8, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[est_t6_12_main]` source_cell_mismatch: effect 1.75 is not printed in the cited cell “0.40” (Table 9, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[est_t6_14_main]` source_cell_mismatch: effect -0.16 is not printed in the cited cell “(/C0) 0.17***” (Table 10, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[est_t6_16_main]` source_cell_mismatch: effect 38.01 is not printed in the cited cell “17.16***” (Table 12, row “Draft persuasive letter”, column “Effect”)
+- **fail** `estimates[est_pool_3_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 0, column 6): est_pool_3_main, est_pool_4_main
+- **fail** `estimates[est_pool_5_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 2, column 6): est_pool_5_main, est_pool_6_main
+- **fail** `estimates[est_pool_7_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 4, column 6): est_pool_7_main, est_pool_8_main
+- **fail** `estimates[est_pool_9_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 6, column 6): est_pool_9_main, est_pool_10_main
+- **fail** `estimates[est_pool_11_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 8, column 6): est_pool_11_main, est_pool_12_main
+- **fail** `estimates[est_t1_1_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 0, column 6): est_t1_1_main, est_t1_2_main
+- **fail** `estimates[est_t1_3_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 5, row 0, column 4): est_t1_3_main, est_t1_4_main
+- **fail** `estimates[est_t1_5_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 6, row 0, column 4): est_t1_5_main, est_t1_6_main
+- **fail** `estimates[est_t1_7_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 0, column 4): est_t1_7_main, est_t1_8_main
+- **fail** `estimates[est_t1_9_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 8, row 0, column 4): est_t1_9_main, est_t1_10_main
+- **fail** `estimates[est_t1_11_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 9, row 0, column 4): est_t1_11_main, est_t1_12_main
+- **fail** `estimates[est_t1_13_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 0, column 4): est_t1_13_main, est_t1_14_main
+- **fail** `estimates[est_t1_15_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 12, row 0, column 4): est_t1_15_main, est_t1_16_main
+- **fail** `estimates[est_t2_1_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 2, column 6): est_t2_1_main, est_t2_2_main
+- **fail** `estimates[est_t2_3_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 5, row 2, column 4): est_t2_3_main, est_t2_4_main
+- **fail** `estimates[est_t2_5_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 6, row 2, column 4): est_t2_5_main, est_t2_6_main
+- **fail** `estimates[est_t2_7_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 2, column 4): est_t2_7_main, est_t2_8_main
+- **fail** `estimates[est_t2_9_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 8, row 2, column 4): est_t2_9_main, est_t2_10_main
+- **fail** `estimates[est_t2_11_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 9, row 2, column 4): est_t2_11_main, est_t2_12_main
+- **fail** `estimates[est_t2_13_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 2, column 4): est_t2_13_main, est_t2_14_main
+- **fail** `estimates[est_t2_15_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 12, row 2, column 4): est_t2_15_main, est_t2_16_main
+- **fail** `estimates[est_t3_1_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 4, column 6): est_t3_1_main, est_t3_2_main
+- **fail** `estimates[est_t3_3_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 5, row 4, column 4): est_t3_3_main, est_t3_4_main
+- **fail** `estimates[est_t3_5_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 6, row 4, column 4): est_t3_5_main, est_t3_6_main
+- **fail** `estimates[est_t3_7_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 4, column 4): est_t3_7_main, est_t3_8_main
+- **fail** `estimates[est_t3_9_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 8, row 4, column 4): est_t3_9_main, est_t3_10_main
+- **fail** `estimates[est_t3_11_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 9, row 4, column 4): est_t3_11_main, est_t3_12_main
+- **fail** `estimates[est_t3_13_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 4, column 4): est_t3_13_main, est_t3_14_main
+- **fail** `estimates[est_t3_15_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 12, row 4, column 4): est_t3_15_main, est_t3_16_main
+- **fail** `estimates[est_t4_1_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 6, column 6): est_t4_1_main, est_t4_2_main
+- **fail** `estimates[est_t4_3_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 5, row 6, column 4): est_t4_3_main, est_t4_4_main
+- **fail** `estimates[est_t4_5_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 6, row 6, column 4): est_t4_5_main, est_t4_6_main
+- **fail** `estimates[est_t4_7_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 6, column 4): est_t4_7_main, est_t4_8_main
+- **fail** `estimates[est_t4_9_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 8, row 6, column 4): est_t4_9_main, est_t4_10_main
+- **fail** `estimates[est_t4_11_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 9, row 6, column 4): est_t4_11_main, est_t4_12_main
+- **fail** `estimates[est_t4_13_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 6, column 4): est_t4_13_main, est_t4_14_main
+- **fail** `estimates[est_t4_15_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 12, row 6, column 4): est_t4_15_main, est_t4_16_main
+- **fail** `estimates[est_t5_1_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 8, column 6): est_t5_1_main, est_t5_2_main
+- **fail** `estimates[est_t5_3_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 5, row 8, column 4): est_t5_3_main, est_t5_4_main
+- **fail** `estimates[est_t5_5_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 6, row 8, column 4): est_t5_5_main, est_t5_6_main
+- **fail** `estimates[est_t5_7_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 8, column 4): est_t5_7_main, est_t5_8_main
+- **fail** `estimates[est_t5_9_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 8, row 8, column 4): est_t5_9_main, est_t5_10_main
+- **fail** `estimates[est_t5_11_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 9, row 8, column 4): est_t5_11_main, est_t5_12_main
+- **fail** `estimates[est_t5_13_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 8, column 4): est_t5_13_main, est_t5_14_main
+- **fail** `estimates[est_t5_15_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 12, row 8, column 4): est_t5_15_main, est_t5_16_main
+- **fail** `estimates[est_t6_1_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 10, column 6): est_t6_1_main, est_t6_2_main
+- **fail** `estimates[est_t6_3_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 5, row 10, column 4): est_t6_3_main, est_t6_4_main
+- **fail** `estimates[est_t6_5_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 6, row 10, column 4): est_t6_5_main, est_t6_6_main
+- **fail** `estimates[est_t6_7_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 10, column 4): est_t6_7_main, est_t6_8_main
+- **fail** `estimates[est_t6_9_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 8, row 10, column 4): est_t6_9_main, est_t6_10_main
+- **fail** `estimates[est_t6_11_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 9, row 10, column 4): est_t6_11_main, est_t6_12_main
+- **fail** `estimates[est_t6_13_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 10, column 4): est_t6_13_main, est_t6_14_main
+- **fail** `estimates[est_t6_15_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 12, row 10, column 4): est_t6_15_main, est_t6_16_main
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 675 is on the cited page but not in the quote
 - **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 135 is on the cited page but not in the quote
 - **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 135 is on the cited page but not in the quote
@@ -2544,3 +2658,7 @@ Numbers found on the page: 1/1.
 - **warn** `tasks[6].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 767 is on the cited page but not in the quote
 - **warn** `tasks[6].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 766 is on the cited page but not in the quote
 - **warn** `tasks[6].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 767 is on the cited page but not in the quote
+- **warn** `estimates[est_pool_1_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'With participant FEs Effect', 'row': 'Vincent AI', 'page': 9}
+- **warn** `estimates[est_pool_2_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'With participant FEs Effect', 'row': 'o1-preview', 'page': 9}
+- **warn** `estimates[est_pool_3_main]` number_not_in_source_row: sd_ref = 1.71 is not in the cited row “Accuracy” nor its SE row
+- …

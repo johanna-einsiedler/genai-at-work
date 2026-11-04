@@ -1,6 +1,6 @@
 # Split extraction, a trial — Better Technology, Worse Motivation: Generative Artificial Intelligence’s Mediocrity Trap (2928f8fe3ffd)
 
-Four passes run 2026-11-02 06:59 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 86,864 input and 55,958 output tokens, about $0.85. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:54 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 87,934 input and 56,054 output tokens, about $0.85. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -209,10 +209,11 @@ Notes: This figure plots the change in time spent (xaxis, minutes) and the chang
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 7 ✓) |
+| scale | "micro" (p. 5 ✓) |
 | research_design | "online_rct" (p. 7 ✓) |
+| identification_strategy | "random_assignment" (p. 7 ✓) |
 | experimental_design | "within_person" (p. 7 ✓) |
-| unit_of_analysis | "individual" (p. 7 ✓) |
+| unit_of_analysis | "individual" (p. 5 ✓) |
 | data_source | ["experimental_data"] (p. 7 ✓) |
 | period_start_year | 2024 (p. 7 ✓) |
 | period_start_month | 8 |
@@ -221,8 +222,8 @@ Notes: This figure plots the change in time spent (xaxis, minutes) and the chang
 | sample_size | 219 (p. 7 ✓) |
 | preregistered | "not_stated" (p. 7 ✓) |
 | incentivized | "yes" (p. 9 ✓) |
-| focus_topic | ["productivity"] (p. 4 ✓) |
-| focus_dimension | ["supply"] (p. 5 ✓) |
+| focus_topic | ["productivity", "inequality"] (p. 5 ✓) |
+| focus_dimension | ["supply"] (p. 18 ✓) |
 | study_notes | null |
 
 ### Task T1
@@ -230,12 +231,12 @@ Notes: This figure plots the change in time spent (xaxis, minutes) and the chang
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Creating illustrations based on textual excerpts from novels" |
+| task_name | "Illustration Task" |
 | task_label | "visual_design" (p. 8 ✓) |
 | soc_major_group | "27" (p. 7 ✓) |
 | task_structure | "open_ended" (p. 9 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | "Participants completed two illustration tasks sequentially, each capped at a 2.5-hour time limit. The treatment group completed their first without AI, and second with AI. A control group completed both without AI." |
+| task_notes | null |
 
 **Arm C**
 
@@ -245,11 +246,11 @@ Notes: This figure plots the change in time spent (xaxis, minutes) and the chang
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 7 ✓) |
-| sample_population | "professional and student artists" (p. 7 ✓) |
-| sample_population_type | "other" [proposed: students and professionals in domain] (p. 8 ✓) |
+| sample_population | "randomly assigned control group" (p. 7 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 7 ✓) |
 | sample_expertise | "mixed" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
-| countries | ["China"] (p. 7 ✓) |
+| countries | ["China"] (p. 9 ✓) |
 | n_arm | 51 (p. 7 ✓) |
 | arm_description | "completed both tasks without AI" (p. 7 ✓) |
 | arm_notes | null |
@@ -266,11 +267,11 @@ Notes: This figure plots the change in time spent (xaxis, minutes) and the chang
 | arm_label | "Treatment group baseline" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 7 ✓) |
-| sample_population | "professional and student artists" (p. 7 ✓) |
-| sample_population_type | "other" [proposed: students and professionals in domain] (p. 8 ✓) |
+| sample_population | "treatment group" (p. 7 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 7 ✓) |
 | sample_expertise | "mixed" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
-| countries | ["China"] (p. 7 ✓) |
+| countries | ["China"] (p. 9 ✓) |
 | n_arm | 168 (p. 7 ✓) |
 | arm_description | "completed their first illustration task without AI" (p. 7 ✓) |
 | arm_notes | null |
@@ -287,22 +288,22 @@ Notes: This figure plots the change in time spent (xaxis, minutes) and the chang
 | arm_label | "Treatment" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "professional and student artists" (p. 7 ✓) |
-| sample_population_type | "other" [proposed: students and professionals in domain] (p. 8 ✓) |
+| sample_population | "treatment group" (p. 7 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 7 ✓) |
 | sample_expertise | "mixed" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
-| countries | ["China"] (p. 7 ✓) |
+| countries | ["China"] (p. 9 ✓) |
 | n_arm | 168 (p. 7 ✓) |
 | arm_description | "free access to an AI tool" (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | "Tiamat, a text-to-image AI system similar to Midjourney or DALL-E" (p. 9 ✓) |
+| ai_model | "Tiamat" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" (p. 8 ✓) |
+| ai_measure | "experimental_access" (p. 9 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 6 result row(s) (3 reference-arm rows, 6 marked main). Quotes found: 65/65.
+1 task(s), 3 arm(s), 6 result row(s) (3 reference-arm rows, 6 marked main). Quotes found: 66/66.
 
 ### Result rows
 
@@ -322,22 +323,22 @@ Notes: This figure plots the change in time spent (xaxis, minutes) and the chang
 - **warn** `tasks[0].results[4].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[5].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[5].effect_type` other_without_term: effect_type is other without a proposed term
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_similarity
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_incremental_quality
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on out_time_spent
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_similarity
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on out_persistence
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on out_joint_change
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on out_time_spent
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on out_final_quality
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs T1 on out_joint_change
 
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 3; outcomes 7 of 7
 - estimands: 6 in both runs, 4 only here, 6 only in r2
 - estimates: 1 stable, 1 with a differing field, 1 without a counterpart in r2, 1 extra in r2
-- design cells equal: study 11/12, tasks 4/4, arms 15/16
+- design cells equal: study 13/13, tasks 4/4, arms 14/16
 
 Disagreements:
 
-- `study.focus_topic`: the runs give ('productivity',) and ('other', 'productivity')
-- `tasks[0].arms[2].ai_model`: the runs give 'Tiamat, a text-to-image AI system similar to Midjourney or DALL-E' and 'Tiamat'
+- `tasks[0].arms[0].sample_population_type`: the runs give 'professionals_in_domain' and 'other'
+- `tasks[0].arms[2].sample_population_type`: the runs give 'professionals_in_domain' and 'other'
 - `tasks[0].results[1]`: estimate est_time_spent_did_1: run r2 gives mean_ref=None

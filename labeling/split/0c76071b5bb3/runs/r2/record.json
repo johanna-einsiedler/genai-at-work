@@ -6,35 +6,47 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-02 05:21",
+ "schema_hash": "6c52644521",
+ "extracted_at": "2026-11-04 01:06",
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
  "n_results": 50,
- "quotes_total": 125,
+ "quotes_total": 129,
  "quotes_failed": 0,
  "issues_fail": 14,
- "issues_warn": 30,
+ "issues_warn": 50,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 19,
+  "referenced": 12,
+  "ratio": 0.631578947368421
+ },
  "usage": {
-  "input_tokens": 165466,
-  "output_tokens": 36621,
-  "thinking_tokens": 56866
+  "input_tokens": 51916,
+  "output_tokens": 3226,
+  "thinking_tokens": 7551
  },
  "record": {
   "study": {
    "scale": {
-    "value": "meso",
-    "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
-    "page": 4,
+    "value": "micro",
+    "quote": "We find that access to AI assistance increases the productivity of agents by 14%",
+    "page": 3,
     "_check": "page"
    },
    "research_design": {
-    "value": "staggered_rollout_did",
-    "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
-    "page": 4,
+    "value": "natural_experiment",
+    "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot",
+    "page": 11,
     "proposed": null,
-    "_check": "page"
+    "_check": "elsewhere"
+   },
+   "identification_strategy": {
+    "value": "difference_in_differences",
+    "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:",
+    "page": 13,
+    "proposed": null,
+    "_check": "elsewhere"
    },
    "experimental_design": {
     "value": "within_person",
@@ -53,25 +65,25 @@
     "value": [
      "private_admin_data"
     ],
-    "quote": "We work with a company that provides AI-based customer service support software (hereafter, the “AI firm”) to study the deployment of their tool at one of their client firms",
-    "page": 9,
+    "quote": "All data come from the firm’s internal software systems.",
+    "page": 35,
     "proposed": null,
     "_check": "elsewhere"
    },
    "period_start_year": {
     "value": 2020,
-    "quote": "The firm ran a small randomized control trial in August and September of 2020.",
-    "page": 57,
+    "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
+    "page": 11,
     "_check": "elsewhere"
    },
-   "period_start_month": 8,
+   "period_start_month": null,
    "period_end_year": {
     "value": 2021,
     "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
     "page": 11,
     "_check": "elsewhere"
    },
-   "period_end_month": 5,
+   "period_end_month": null,
    "sample_size": {
     "value": 5179,
     "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents.",
@@ -80,7 +92,7 @@
    },
    "preregistered": {
     "value": "not_stated",
-    "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot",
+    "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents.",
     "page": 11,
     "_check": "elsewhere"
    },
@@ -93,13 +105,12 @@
    "focus_topic": {
     "value": [
      "productivity",
-     "inequality",
-     "substitute_complement"
+     "inequality"
     ],
-    "quote": "We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
+    "quote": "We find that access to AI assistance increases the productivity of agents by 14%... we find that these gains accrue disproportionately to less-experienced and lower-skill workers.",
     "page": 3,
     "proposed": null,
-    "_check": "page"
+    "_check": "fragments"
    },
    "focus_dimension": {
     "value": [
@@ -109,11 +120,11 @@
     "page": 4,
     "_check": "page"
    },
-   "study_notes": "Staggered rollout difference-in-differences design at a Fortune 500 software firm. The primary unit of analysis is the agent-month.",
+   "study_notes": "The study examines a staggered rollout of a generative AI chat assistant to customer support agents. The paper uses a difference-in-differences approach.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear description of staggered rollout DiD on customer support agents."
+     "notes": "Clear description of staggered rollout and DiD strategy."
     }
    }
   },
@@ -130,56 +141,57 @@
     },
     "soc_major_group": {
      "value": "43",
-     "quote": "We study the impact of generative AI on productivity and worker experience in the customer service sector",
-     "page": 4,
-     "_check": "page"
+     "quote": "answering technical support questions from US-based small business owners.",
+     "page": 9,
+     "_check": "elsewhere"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,”",
-     "page": 10,
-     "_check": "elsewhere"
+     "quote": "we also observe a measure of customer satisfaction through an agent’s net promoter score (NPS",
+     "page": 14,
+     "model_quote": "we observe a measure of customer satisfaction through an agent’s net promoter score (NPS)",
+     "_check": "snapped"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+     "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States",
      "page": 9,
      "_check": "elsewhere"
     },
     "knowledge_education": {
-     "value": "Detailed product knowledge and ability to troubleshoot technical issues for business process software.",
+     "value": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
      "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
      "page": 12,
      "model_quote": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
      "_check": "snapped"
     },
     "goal_path_specification": {
-     "value": "Identify and diagnose underlying technical problems from customer descriptions, asking questions to isolate the issue, and provide solutions.",
-     "quote": "much of the conversation spent trying to diagnose the underlying technical problem.",
+     "value": "Agents must diagnose problems from customer descriptions, looking for optimal sequences of actions while responding to customer emotions appropriately.",
+     "quote": "agent must identify which types of underlying problems are most likely to lead a customer to be unable to log in and think about which solutions typically resolve these problems",
      "page": 9,
      "_check": "elsewhere"
     },
     "interdependence": {
-     "value": "Agents handle individual customer support chats, which are independent from one another, though they may handle multiple chats simultaneously.",
+     "value": "Workers handle their tasks independently and their outputs do not impact other workers' ability to complete the work.",
      "quote": "Agents work individually, and the quality of their output does not directly affect others.",
      "page": 10,
      "_check": "elsewhere"
     },
     "resources_context": {
-     "value": "Firm's internal technical documentation and knowledge base for product and process information.",
+     "value": "Access to firm documentation about products and standard procedures.",
      "quote": "Our data firm has an extensive set of documentation for their technical support agents, known as the knowledge base, which is like an internal company Wikipedia for product and process information.",
      "page": 56,
      "_check": "elsewhere"
     },
-    "task_notes": "Agents answer technical support chats. Productivity is measured by resolutions per hour, handle time, and customer satisfaction.",
+    "task_notes": "Agents provide customer support via chat interfaces for a business process software firm.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task clearly described as remote customer support."
+      "notes": "Task correctly identified and labeled."
      },
      "complexity": {
       "level": "high",
-      "notes": "Details of the task and tools are provided in the text and appendix."
+      "notes": "Complexity scores accurately reflect descriptions."
      }
     },
     "outcomes": [
@@ -318,27 +330,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Customer service agents working for a Fortune 500 enterprise software company",
-       "quote": "data from 5,000 agents working for a Fortune 500 software firm that provides business process software.",
+       "value": "agents working for a Fortune 500 software firm",
+       "quote": "agents working for a Fortune 500 software firm",
        "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "It employs a variety of chat-based technical support agents, both directly and through third-party firms.",
-       "page": 9,
+       "quote": "agents working for a Fortune 500 software firm",
+       "page": 4,
        "proposed": null,
-       "_check": "elsewhere"
+       "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "Some agents have less than a month of tenure when they receive AI access, while others have more than a year of experience.",
+       "quote": "we divide agents into five groups based on their tenure at the time the AI model is introduced. Some agents have less than a month of tenure when they receive AI access, while others have more than a year of experience.",
        "page": 16,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "data from 5,000 agents working for a Fortune 500 software firm",
+       "quote": "agents working for a Fortune 500 software firm",
        "page": 4,
        "_check": "page"
       },
@@ -366,30 +378,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "",
-       "page": 0
+       "quote": "agents who are never given access to the AI tool during our sample period (“never treated”)",
+       "page": 11,
+       "_check": "elsewhere"
       },
       "ai_role": {
        "value": "none",
-       "quote": "agents who are never given access to the AI tool during our sample period",
+       "quote": "agents who are never given access to the AI tool during our sample period (“never treated”)",
        "page": 11,
        "proposed": null,
        "_check": "elsewhere"
       },
       "is_agentic": {
        "value": null,
-       "quote": "",
-       "page": 0
+       "quote": "agents who are never given access to the AI tool during our sample period (“never treated”)",
+       "page": 11,
+       "_check": "elsewhere"
       },
       "ai_measure": {
        "value": null,
-       "quote": "",
-       "page": 0
+       "quote": "agents who are never given access to the AI tool during our sample period (“never treated”)",
+       "page": 11,
+       "_check": "elsewhere"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear control arm specification for staggered rollout."
+        "notes": "Baseline characteristics well described."
        }
       }
      },
@@ -405,27 +420,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Customer service agents working for a Fortune 500 enterprise software company",
-       "quote": "data from 5,000 agents working for a Fortune 500 software firm that provides business process software.",
+       "value": "agents working for a Fortune 500 software firm",
+       "quote": "agents working for a Fortune 500 software firm",
        "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "It employs a variety of chat-based technical support agents, both directly and through third-party firms.",
-       "page": 9,
+       "quote": "agents working for a Fortune 500 software firm",
+       "page": 4,
        "proposed": null,
-       "_check": "elsewhere"
+       "_check": "page"
       },
       "sample_expertise": {
        "value": "mixed",
-       "quote": "Some agents have less than a month of tenure when they receive AI access, while others have more than a year of experience.",
+       "quote": "we divide agents into five groups based on their tenure at the time the AI model is introduced. Some agents have less than a month of tenure when they receive AI access, while others have more than a year of experience.",
        "page": 16,
        "_check": "elsewhere"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "data from 5,000 agents working for a Fortune 500 software firm",
+       "quote": "agents working for a Fortune 500 software firm",
        "page": 4,
        "_check": "page"
       },
@@ -452,17 +467,17 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "GPT family of large language models developed by OpenAI",
-       "quote": "The tool we study is built on a recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
+       "value": "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
+       "quote": "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
        "page": 4,
        "_check": "page"
       },
       "ai_role": {
-       "value": "open_ended_assistance",
-       "quote": "It monitors customer chats and provides agents with real-time suggestions for how to respond.",
-       "page": 4,
-       "proposed": null,
-       "_check": "page"
+       "value": "other",
+       "quote": "generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues.",
+       "page": 10,
+       "proposed": "real_time_suggestions",
+       "_check": "elsewhere"
       },
       "is_agentic": {
        "value": false,
@@ -471,7 +486,7 @@
        "_check": "elsewhere"
       },
       "ai_measure": {
-       "value": "experimental_access",
+       "value": "adoption",
        "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot",
        "page": 11,
        "_check": "elsewhere"
@@ -479,7 +494,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear treatment arm receiving generative AI recommendations."
+        "notes": "Treatment arm characteristics and tool role well described."
        }
       }
      }
@@ -3868,15 +3883,21 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
-   "page": 4,
+   "quote": "We find that access to AI assistance increases the productivity of agents by 14%",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
-   "page": 4,
-   "check": "page"
+   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression:",
+   "page": 13,
+   "check": "elsewhere"
   },
   {
    "path": "study.experimental_design",
@@ -3892,14 +3913,14 @@
   },
   {
    "path": "study.data_source",
-   "quote": "We work with a company that provides AI-based customer service support software (hereafter, the “AI firm”) to study the deployment of their tool at one of their client firms",
-   "page": 9,
+   "quote": "All data come from the firm’s internal software systems.",
+   "page": 35,
    "check": "elsewhere"
   },
   {
    "path": "study.period_start_year",
-   "quote": "The firm ran a small randomized control trial in August and September of 2020.",
-   "page": 57,
+   "quote": "The bulk of the adoption occurs between November 2020 and February 2021.",
+   "page": 11,
    "check": "elsewhere"
   },
   {
@@ -3916,7 +3937,7 @@
   },
   {
    "path": "study.preregistered",
-   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot",
+   "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents.",
    "page": 11,
    "check": "elsewhere"
   },
@@ -3928,9 +3949,9 @@
   },
   {
    "path": "study.focus_topic",
-   "quote": "We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
+   "quote": "We find that access to AI assistance increases the productivity of agents by 14%... we find that these gains accrue disproportionately to less-experienced and lower-skill workers.",
    "page": 3,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "study.focus_dimension",
@@ -3946,19 +3967,20 @@
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "We study the impact of generative AI on productivity and worker experience in the customer service sector",
-   "page": 4,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].task_structure",
-   "quote": "Our firm measures productivity using three metrics that are standard in the customer service industry: “average handle time,” the average time an agent takes to finish a chat; “resolution rate,” the share of conversations that the agent successfully resolves; and “net promoter score,”",
-   "page": 10,
+   "quote": "answering technical support questions from US-based small business owners.",
+   "page": 9,
    "check": "elsewhere"
   },
   {
+   "path": "tasks[0].task_structure",
+   "quote": "we also observe a measure of customer satisfaction through an agent’s net promoter score (NPS",
+   "page": 14,
+   "check": "snapped",
+   "model_quote": "we observe a measure of customer satisfaction through an agent’s net promoter score (NPS)"
+  },
+  {
    "path": "tasks[0].task_embodiment",
-   "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+   "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States",
    "page": 9,
    "check": "elsewhere"
   },
@@ -3971,7 +3993,7 @@
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "much of the conversation spent trying to diagnose the underlying technical problem.",
+   "quote": "agent must identify which types of underlying problems are most likely to lead a customer to be unable to log in and think about which solutions typically resolve these problems",
    "page": 9,
    "check": "elsewhere"
   },
@@ -3995,25 +4017,25 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "data from 5,000 agents working for a Fortune 500 software firm that provides business process software.",
+   "quote": "agents working for a Fortune 500 software firm",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "It employs a variety of chat-based technical support agents, both directly and through third-party firms.",
-   "page": 9,
-   "check": "elsewhere"
+   "quote": "agents working for a Fortune 500 software firm",
+   "page": 4,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "Some agents have less than a month of tenure when they receive AI access, while others have more than a year of experience.",
+   "quote": "we divide agents into five groups based on their tenure at the time the AI model is introduced. Some agents have less than a month of tenure when they receive AI access, while others have more than a year of experience.",
    "page": 16,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "data from 5,000 agents working for a Fortune 500 software firm",
+   "quote": "agents working for a Fortune 500 software firm",
    "page": 4,
    "check": "page"
   },
@@ -4036,8 +4058,26 @@
    "check": "page"
   },
   {
+   "path": "tasks[0].arms[0].ai_model",
+   "quote": "agents who are never given access to the AI tool during our sample period (“never treated”)",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "agents who are never given access to the AI tool during our sample period",
+   "quote": "agents who are never given access to the AI tool during our sample period (“never treated”)",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[0].is_agentic",
+   "quote": "agents who are never given access to the AI tool during our sample period (“never treated”)",
+   "page": 11,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_measure",
+   "quote": "agents who are never given access to the AI tool during our sample period (“never treated”)",
    "page": 11,
    "check": "elsewhere"
   },
@@ -4049,25 +4089,25 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "data from 5,000 agents working for a Fortune 500 software firm that provides business process software.",
+   "quote": "agents working for a Fortune 500 software firm",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "It employs a variety of chat-based technical support agents, both directly and through third-party firms.",
-   "page": 9,
-   "check": "elsewhere"
+   "quote": "agents working for a Fortune 500 software firm",
+   "page": 4,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "Some agents have less than a month of tenure when they receive AI access, while others have more than a year of experience.",
+   "quote": "we divide agents into five groups based on their tenure at the time the AI model is introduced. Some agents have less than a month of tenure when they receive AI access, while others have more than a year of experience.",
    "page": 16,
    "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "data from 5,000 agents working for a Fortune 500 software firm",
+   "quote": "agents working for a Fortune 500 software firm",
    "page": 4,
    "check": "page"
   },
@@ -4091,15 +4131,15 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "The tool we study is built on a recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
+   "quote": "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "It monitors customer chats and provides agents with real-time suggestions for how to respond.",
-   "page": 4,
-   "check": "page"
+   "quote": "generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues.",
+   "page": 10,
+   "check": "elsewhere"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
@@ -4882,6 +4922,132 @@
    "code": "other_without_term",
    "severity": "warn",
    "message": "effect_type is other without a proposed term"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2.121 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_3]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E2_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 40.65 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E3_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2.557 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.821 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 79.58 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.141 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.896 is not in the cited row “Post AI X Ever Treated” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Chats” of Table 1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[1]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Agents” of Table 1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[3]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Share US Agents” of Table 1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Distinct Locations” of Table 1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[5]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Average Chats per Month” of Table 1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[7]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “St. Average Handle Time (Min)” of Table 1 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “All” of Table 1 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Treated, Pre” of Table 1 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Treated, Post” of Table 1 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 2].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Ever Treated” of Table 2 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.1].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Lower Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A.1].panels[0].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Upper Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use"
   }
  ]
 }

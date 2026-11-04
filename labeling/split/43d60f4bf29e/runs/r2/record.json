@@ -6,46 +6,58 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": "r2",
- "schema_hash": "2638ddcb03",
- "extracted_at": "2026-11-02 05:37",
+ "schema_hash": "6c52644521",
+ "extracted_at": "2026-11-04 01:13",
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 6,
  "n_results": 112,
- "quotes_total": 302,
- "quotes_failed": 1,
- "issues_fail": 12,
- "issues_warn": 130,
+ "quotes_total": 303,
+ "quotes_failed": 8,
+ "issues_fail": 23,
+ "issues_warn": 244,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 69,
+  "referenced": 18,
+  "ratio": 0.2608695652173913
+ },
  "usage": {
-  "input_tokens": 170646,
-  "output_tokens": 69668,
-  "thinking_tokens": 47360
+  "input_tokens": 53107,
+  "output_tokens": 5999,
+  "thinking_tokens": 7001
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "The study included 758 BCG consultants",
+    "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
     "page": 5,
     "_check": "page"
    },
    "research_design": {
     "value": "field_rct",
-    "quote": "We examine this issue using a randomized, controlled laboratory-in-the-field experiment, in which highly skilled management consultants performed tasks resembling their standard work assignments.",
+    "quote": "randomized, controlled laboratory-in-the-field experiment, in which highly skilled management consultants performed tasks resembling their standard work assignments",
     "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "Each participant completed the initial survey and was randomly assigned to one of two distinct arms of the experiment",
+    "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "Each participant completed the initial survey and was randomly assigned to one of two distinct arms of the experiment, each involving a unique type of task, with no overlap between the groups.",
-    "page": 5,
+    "quote": "The first group (a control condition) proceeded without AI support. The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.",
+    "page": 6,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "We specifically worked with them to develop tasks that closely resemble the workflow of their management consultants.",
-    "page": 4,
+    "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce)",
+    "page": 5,
     "proposed": null,
     "_check": "page"
    },
@@ -60,18 +72,18 @@
    },
    "period_start_year": {
     "value": 2023,
-    "quote": "All subjects used the same version of the tool, accessing GPT-4 as available at the end of April 2023",
+    "quote": "GPT-4 as available at the end of April 2023",
     "page": 6,
     "_check": "page"
    },
-   "period_start_month": null,
+   "period_start_month": 4,
    "period_end_year": {
     "value": 2023,
-    "quote": "The first working paper of this study was released on September 18, 2023.",
-    "page": 19,
+    "quote": "GPT-4 as available at the end of April 2023",
+    "page": 6,
     "_check": "page"
    },
-   "period_end_month": null,
+   "period_end_month": 4,
    "sample_size": {
     "value": 758,
     "quote": "The study included 758 BCG consultants",
@@ -80,13 +92,13 @@
    },
    "preregistered": {
     "value": "yes",
-    "quote": "We preregistered our study, detailing the design structure, the experimental conditions, the dependent variables, and our main analytical approaches.",
+    "quote": "We preregistered our study, detailing the design structure",
     "page": 5,
     "_check": "page"
    },
    "incentivized": {
     "value": "yes",
-    "quote": "Participant engagement and effort were encouraged through performance-based incentives designed to reflect BCG’s performance evaluation system.",
+    "quote": "all participants who demonstrated honest effort received “office contribution” recognition—a designation with direct financial implications for annual bonuses",
     "page": 7,
     "_check": "page"
    },
@@ -95,41 +107,41 @@
      "productivity",
      "inequality"
     ],
-    "quote": "generative AI may serve as a significant equalizer in the realm of high-end knowledge work, narrowing the performance gap between different skill levels",
+    "quote": "identifying productivity gains primarily among lower-skilled workers",
     "page": 10,
     "proposed": null,
-    "_check": "not_found"
+    "_check": "page"
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "how AI integration with human-performed tasks might reshape the traditional workflows of highly skilled professionals in a knowledge domain.",
-    "page": 4,
+    "quote": "determine how introducing this AI into the tasks of highly skilled knowledge workers might augment, disrupt, or influence their performance",
+    "page": 5,
     "_check": "page"
    },
-   "study_notes": "Laboratory-in-the-field experiment at BCG with two sets of tasks (inside and outside the frontier). The study has an across-subject design for the main experimental tasks, though it also included a pre-treatment baseline task for within-subject comparisons.",
+   "study_notes": null,
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Study design, scale, timeline, and participant features are explicitly stated."
+     "notes": "The study is a well-described randomized field experiment with BCG consultants."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Inside the frontier — Conceptualize and develop new products including beverage concepts and a comprehensive footwear idea.",
+    "task_name": "Conceptualize and develop new products",
     "task_label": {
      "value": "ideation",
-     "quote": "The inside-the-frontier experiment focused on creative product innovation and development.",
+     "quote": "creativity (e.g., “Propose at least 10 ideas for a new shoe targeting an underserved market or sport.”)",
      "page": 7,
      "proposed": null,
      "_check": "page"
     },
     "soc_major_group": {
      "value": "13",
-     "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+     "quote": "BCG management consultants represent an ideal population for studying knowledge work",
      "page": 5,
      "_check": "page"
     },
@@ -141,44 +153,43 @@
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "Following the baseline assessment, subjects assigned to the various AI conditions had access to a custom-built company platform for every experimental task.",
+     "quote": "This platform, developed using OpenAI’s application programming interface (API), facilitated an interactive experience",
      "page": 6,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Participants needed to conceptualize a footwear idea and outline the steps for prototyping and market entry.",
-     "quote": "In this experimental task, participants were tasked with conceptualizing a footwear idea for niche markets and delineating every step involved from prototype description to market segmentation to entering the market.",
+     "value": "MBA-level business strategy and marketing knowledge.",
+     "quote": "MBA-level business strategy and marketing knowledge to segment markets and draft press releases.",
      "page": 7,
-     "_check": "page"
+     "_check": "not_found"
     },
     "goal_path_specification": {
-     "value": "The path involved answering 18 tasks covering creativity, analytical thinking, writing, and persuasiveness.",
-     "quote": "These tasks spanned various domains, categorizable into four types: creativity... analytical thinking... writing proficiency... and persuasiveness",
+     "value": "Generate ideas for a new product and devise a comprehensive plan for its market debut. Path is open with no single correct answer.",
+     "quote": "Generate ideas for a new product and devise a comprehensive plan for its market debut. Path is open with no single correct answer.",
      "page": 7,
-     "_check": "fragments"
+     "_check": "not_found"
     },
     "interdependence": {
-     "value": "The work involved completing up to 18 subtasks within a given time.",
-     "quote": "Participants responded to a total of 18 tasks (or as many as they could within the given time).",
+     "value": "18 subtasks spanning creativity, analytical thinking, writing proficiency, and persuasiveness. Sequential steps in product development.",
+     "quote": "18 subtasks spanning creativity, analytical thinking, writing proficiency, and persuasiveness. Sequential steps in product development.",
      "page": 7,
-     "_check": "page"
+     "_check": "not_found"
     },
     "resources_context": {
-     "value": "Tasks could be completed using straightforward prompts without requiring complex context beyond instructions.",
-     "quote": "pretesting them to confirm that generative AI could produce useful, high-quality out puts in the BCG client-consulting context from straight forward prompts",
+     "value": "Background knowledge of business concepts, no specific data files provided for the shoe design task beyond the instructions.",
+     "quote": "Background knowledge of business concepts, no specific data files provided for the shoe design task beyond the instructions.",
      "page": 7,
-     "model_quote": "we pretested them to confirm that generative AI could produce useful, high-quality outputs in the BCG client-consulting context from straightforward prompts.",
-     "_check": "snapped"
+     "_check": "not_found"
     },
-    "task_notes": "Task focused on ideation, analytical thinking, writing, and persuasiveness. Deemed 'inside the frontier' by the researchers.",
+    "task_notes": null,
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task structure explicitly explained in text."
+      "notes": "Task and complexity adequately described."
      },
      "complexity": {
       "level": "high",
-      "notes": "Details on what the participants had to do, their required background knowledge, and interaction with tools were clearly provided."
+      "notes": "The nature of the task is detailed."
      }
     },
     "outcomes": [
@@ -263,26 +274,26 @@
       },
       "sample_population": {
        "value": "BCG consultants",
-       "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+       "quote": "The study included 758 BCG consultants",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
-       "page": 5,
+       "quote": "highly skilled management consultants performed tasks resembling their standard work assignments",
+       "page": 3,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "highly skilled management consultants performed tasks resembling their standard work assignments.",
-       "page": 3,
+       "quote": "highly skilled professionals in a knowledge domain",
+       "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+       "quote": "The study included 758 BCG consultants",
        "page": 5,
        "_check": "page"
       },
@@ -290,7 +301,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+       "quote": "top universities around the world",
        "page": 5,
        "_check": "page"
       },
@@ -309,33 +320,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "The first group (a control condition) proceeded without AI support.",
+       "quote": "proceeded without AI support",
        "page": 6,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "The first group (a control condition) proceeded without AI support.",
+       "quote": "proceeded without AI support",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "The first group (a control condition) proceeded without AI support.",
+       "quote": "proceeded without AI support",
        "page": 6,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "The first group (a control condition) proceeded without AI support.",
+       "quote": "proceeded without AI support",
        "page": 6,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm setup and numbers clearly defined in text and tables."
+        "notes": "Clearly described control condition."
        }
       }
      },
@@ -352,26 +363,26 @@
       },
       "sample_population": {
        "value": "BCG consultants",
-       "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+       "quote": "The study included 758 BCG consultants",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
-       "page": 5,
+       "quote": "highly skilled management consultants performed tasks resembling their standard work assignments",
+       "page": 3,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "highly skilled management consultants performed tasks resembling their standard work assignments.",
-       "page": 3,
+       "quote": "highly skilled professionals in a knowledge domain",
+       "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+       "quote": "The study included 758 BCG consultants",
        "page": 5,
        "_check": "page"
       },
@@ -379,7 +390,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+       "quote": "top universities around the world",
        "page": 5,
        "_check": "page"
       },
@@ -398,20 +409,20 @@
       "arm_notes": null,
       "ai_model": {
        "value": "GPT-4",
-       "quote": "The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.",
+       "quote": "GPT-4 as available at the end of April 2023",
        "page": 6,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.",
+       "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT.",
+       "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
        "page": 6,
        "_check": "page"
       },
@@ -424,7 +435,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm setup and numbers clearly defined in text and tables."
+        "notes": "Clearly described experimental AI condition."
        }
       }
      },
@@ -441,26 +452,26 @@
       },
       "sample_population": {
        "value": "BCG consultants",
-       "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+       "quote": "The study included 758 BCG consultants",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
-       "page": 5,
+       "quote": "highly skilled management consultants performed tasks resembling their standard work assignments",
+       "page": 3,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "highly skilled management consultants performed tasks resembling their standard work assignments.",
-       "page": 3,
+       "quote": "highly skilled professionals in a knowledge domain",
+       "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+       "quote": "The study included 758 BCG consultants",
        "page": 5,
        "_check": "page"
       },
@@ -468,7 +479,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+       "quote": "top universities around the world",
        "page": 5,
        "_check": "page"
       },
@@ -487,20 +498,20 @@
       "arm_notes": null,
       "ai_model": {
        "value": "GPT-4",
-       "quote": "The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview",
+       "quote": "GPT-4 as available at the end of April 2023",
        "page": 6,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview",
+       "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT.",
+       "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
        "page": 6,
        "_check": "page"
       },
@@ -513,7 +524,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm setup and numbers clearly defined in text and tables."
+        "notes": "Clearly described experimental AI condition with training."
        }
       }
      }
@@ -4963,65 +4974,65 @@
    },
    {
     "task_id": "T2",
-    "task_name": "Outside the frontier — Business problem-solving tasks using quantitative data and interviews to analyze distribution channels and brand performance.",
+    "task_name": "Business problem-solving analyzing distribution channels and brand performance",
     "task_label": {
      "value": "problem_solving_reasoning",
-     "quote": "The focus transitioned from the examination of the company’s distribution channels to brand analysis, with subjects having to analyze the company’s brand performance.",
-     "page": 12,
+     "quote": "business problem-solving tasks using quantitative data, customer and company interviews",
+     "page": 5,
      "proposed": null,
      "_check": "page"
     },
     "soc_major_group": {
      "value": "13",
-     "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+     "quote": "BCG management consultants represent an ideal population for studying knowledge work",
      "page": 5,
      "_check": "page"
     },
     "task_structure": {
      "value": "closed",
-     "quote": "For this task outside the frontier, our primary evaluation metric is “correctness,” which is represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation",
+     "quote": "represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation",
      "page": 12,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "Following the baseline assessment, subjects assigned to the various AI conditions had access to a custom-built company platform for every experimental task.",
+     "quote": "This platform, developed using OpenAI’s application programming interface (API), facilitated an interactive experience",
      "page": 6,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Participants needed to analyze sales data and interview notes to recommend a growth strategy.",
-     "quote": "The focus transitioned from the examination of the company’s distribution channels to brand analysis, with subjects having to analyze the company’s brand performance.",
+     "value": "Business analysis, ability to synthesize quantitative data and qualitative interview notes.",
+     "quote": "Business analysis, ability to synthesize quantitative data and qualitative interview notes.",
      "page": 12,
-     "_check": "page"
+     "_check": "not_found"
     },
     "goal_path_specification": {
-     "value": "Subjects had to provide strategic recommendations to a CEO based on financial data and interviews.",
-     "quote": "participants used insights from interviews and financial data to provide recommendations to the CEO. Their recommendations were designed to pinpoint which brand held the most potential for growth.",
+     "value": "Pinpoint which brand held the most potential for growth based on data and interviews. There is a single correct answer.",
+     "quote": "Pinpoint which brand held the most potential for growth based on data and interviews. There is a single correct answer.",
      "page": 12,
-     "_check": "page"
+     "_check": "not_found"
     },
     "interdependence": {
-     "value": "Subjects had to combine quantitative data with subtle insights from interviews to reach the correct conclusion.",
-     "quote": "To be able to solve the task correctly, participants would have to look at the quantitative data using subtle but clear insights from the interviews.",
+     "value": "Analyzing data and interviews simultaneously. Missing the subtle cue in the interview leads to the wrong conclusion.",
+     "quote": "Analyzing data and interviews simultaneously. Missing the subtle cue in the interview leads to the wrong conclusion.",
      "page": 11,
-     "_check": "page"
+     "_check": "not_found"
     },
     "resources_context": {
-     "value": "Participants were provided with a spreadsheet of data and a file containing interviews with company insiders.",
-     "quote": "a task based on an existing business case that used data from a spreadsheet and a file presenting interviews with company insiders, which were adjusted, anonymized, and adapted to the goals of this experiment.",
+     "value": "Provided with a spreadsheet of quantitative data and a file of interview notes.",
+     "quote": "Provided with a spreadsheet of quantitative data and a file of interview notes.",
      "page": 11,
-     "_check": "page"
+     "_check": "not_found"
     },
-    "task_notes": "Deemed 'outside the frontier' by researchers because AI's straightforward answer to the prompt with the given data is incorrect; correctly solving it required careful human inference combining spreadsheet data with interview nuances.",
+    "task_notes": null,
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task structure explicitly explained in text."
+      "notes": "Task and complexity adequately described."
      },
      "complexity": {
       "level": "high",
-      "notes": "Details on what the participants had to do, their required background knowledge, and interaction with tools were clearly provided."
+      "notes": "The nature of the task is detailed."
      }
     },
     "outcomes": [
@@ -5073,26 +5084,26 @@
       },
       "sample_population": {
        "value": "BCG consultants",
-       "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+       "quote": "The study included 758 BCG consultants",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
-       "page": 5,
+       "quote": "highly skilled management consultants performed tasks resembling their standard work assignments",
+       "page": 3,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "highly skilled management consultants performed tasks resembling their standard work assignments.",
-       "page": 3,
+       "quote": "highly skilled professionals in a knowledge domain",
+       "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+       "quote": "The study included 758 BCG consultants",
        "page": 5,
        "_check": "page"
       },
@@ -5100,7 +5111,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+       "quote": "top universities around the world",
        "page": 5,
        "_check": "page"
       },
@@ -5119,33 +5130,33 @@
       "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "The first group (a control condition) proceeded without AI support.",
+       "quote": "proceeded without AI support",
        "page": 6,
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "The first group (a control condition) proceeded without AI support.",
+       "quote": "proceeded without AI support",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "The first group (a control condition) proceeded without AI support.",
+       "quote": "proceeded without AI support",
        "page": 6,
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "The first group (a control condition) proceeded without AI support.",
+       "quote": "proceeded without AI support",
        "page": 6,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm setup and numbers clearly defined in text and tables."
+        "notes": "Clearly described control condition."
        }
       }
      },
@@ -5162,26 +5173,26 @@
       },
       "sample_population": {
        "value": "BCG consultants",
-       "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+       "quote": "The study included 758 BCG consultants",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
-       "page": 5,
+       "quote": "highly skilled management consultants performed tasks resembling their standard work assignments",
+       "page": 3,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "highly skilled management consultants performed tasks resembling their standard work assignments.",
-       "page": 3,
+       "quote": "highly skilled professionals in a knowledge domain",
+       "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+       "quote": "The study included 758 BCG consultants",
        "page": 5,
        "_check": "page"
       },
@@ -5189,7 +5200,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+       "quote": "top universities around the world",
        "page": 5,
        "_check": "page"
       },
@@ -5208,20 +5219,20 @@
       "arm_notes": null,
       "ai_model": {
        "value": "GPT-4",
-       "quote": "The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.",
+       "quote": "GPT-4 as available at the end of April 2023",
        "page": 6,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.",
+       "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT.",
+       "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
        "page": 6,
        "_check": "page"
       },
@@ -5234,7 +5245,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm setup and numbers clearly defined in text and tables."
+        "notes": "Clearly described experimental AI condition."
        }
       }
      },
@@ -5251,26 +5262,26 @@
       },
       "sample_population": {
        "value": "BCG consultants",
-       "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+       "quote": "The study included 758 BCG consultants",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
-       "page": 5,
+       "quote": "highly skilled management consultants performed tasks resembling their standard work assignments",
+       "page": 3,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "highly skilled management consultants performed tasks resembling their standard work assignments.",
-       "page": 3,
+       "quote": "highly skilled professionals in a knowledge domain",
+       "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+       "quote": "The study included 758 BCG consultants",
        "page": 5,
        "_check": "page"
       },
@@ -5278,7 +5289,7 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+       "quote": "top universities around the world",
        "page": 5,
        "_check": "page"
       },
@@ -5297,20 +5308,20 @@
       "arm_notes": null,
       "ai_model": {
        "value": "GPT-4",
-       "quote": "The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview",
+       "quote": "GPT-4 as available at the end of April 2023",
        "page": 6,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview",
+       "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT.",
+       "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
        "page": 6,
        "_check": "page"
       },
@@ -5323,7 +5334,7 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm setup and numbers clearly defined in text and tables."
+        "notes": "Clearly described experimental AI condition with training."
        }
       }
      }
@@ -8429,26 +8440,32 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "The study included 758 BCG consultants",
+   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "We examine this issue using a randomized, controlled laboratory-in-the-field experiment, in which highly skilled management consultants performed tasks resembling their standard work assignments.",
+   "quote": "randomized, controlled laboratory-in-the-field experiment, in which highly skilled management consultants performed tasks resembling their standard work assignments",
    "page": 3,
    "check": "page"
   },
   {
-   "path": "study.experimental_design",
-   "quote": "Each participant completed the initial survey and was randomly assigned to one of two distinct arms of the experiment, each involving a unique type of task, with no overlap between the groups.",
+   "path": "study.identification_strategy",
+   "quote": "Each participant completed the initial survey and was randomly assigned to one of two distinct arms of the experiment",
    "page": 5,
    "check": "page"
   },
   {
+   "path": "study.experimental_design",
+   "quote": "The first group (a control condition) proceeded without AI support. The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.",
+   "page": 6,
+   "check": "page"
+  },
+  {
    "path": "study.unit_of_analysis",
-   "quote": "We specifically worked with them to develop tasks that closely resemble the workflow of their management consultants.",
-   "page": 4,
+   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce)",
+   "page": 5,
    "check": "page"
   },
   {
@@ -8459,14 +8476,14 @@
   },
   {
    "path": "study.period_start_year",
-   "quote": "All subjects used the same version of the tool, accessing GPT-4 as available at the end of April 2023",
+   "quote": "GPT-4 as available at the end of April 2023",
    "page": 6,
    "check": "page"
   },
   {
    "path": "study.period_end_year",
-   "quote": "The first working paper of this study was released on September 18, 2023.",
-   "page": 19,
+   "quote": "GPT-4 as available at the end of April 2023",
+   "page": 6,
    "check": "page"
   },
   {
@@ -8477,37 +8494,37 @@
   },
   {
    "path": "study.preregistered",
-   "quote": "We preregistered our study, detailing the design structure, the experimental conditions, the dependent variables, and our main analytical approaches.",
+   "quote": "We preregistered our study, detailing the design structure",
    "page": 5,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "Participant engagement and effort were encouraged through performance-based incentives designed to reflect BCG’s performance evaluation system.",
+   "quote": "all participants who demonstrated honest effort received “office contribution” recognition—a designation with direct financial implications for annual bonuses",
    "page": 7,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "generative AI may serve as a significant equalizer in the realm of high-end knowledge work, narrowing the performance gap between different skill levels",
+   "quote": "identifying productivity gains primarily among lower-skilled workers",
    "page": 10,
-   "check": "not_found"
+   "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "how AI integration with human-performed tasks might reshape the traditional workflows of highly skilled professionals in a knowledge domain.",
-   "page": 4,
+   "quote": "determine how introducing this AI into the tasks of highly skilled knowledge workers might augment, disrupt, or influence their performance",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "The inside-the-frontier experiment focused on creative product innovation and development.",
+   "quote": "creativity (e.g., “Propose at least 10 ideas for a new shoe targeting an underserved market or sport.”)",
    "page": 7,
    "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+   "quote": "BCG management consultants represent an ideal population for studying knowledge work",
    "page": 5,
    "check": "page"
   },
@@ -8519,34 +8536,33 @@
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "Following the baseline assessment, subjects assigned to the various AI conditions had access to a custom-built company platform for every experimental task.",
+   "quote": "This platform, developed using OpenAI’s application programming interface (API), facilitated an interactive experience",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "In this experimental task, participants were tasked with conceptualizing a footwear idea for niche markets and delineating every step involved from prototype description to market segmentation to entering the market.",
+   "quote": "MBA-level business strategy and marketing knowledge to segment markets and draft press releases.",
    "page": 7,
-   "check": "page"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "These tasks spanned various domains, categorizable into four types: creativity... analytical thinking... writing proficiency... and persuasiveness",
+   "quote": "Generate ideas for a new product and devise a comprehensive plan for its market debut. Path is open with no single correct answer.",
    "page": 7,
-   "check": "fragments"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "Participants responded to a total of 18 tasks (or as many as they could within the given time).",
+   "quote": "18 subtasks spanning creativity, analytical thinking, writing proficiency, and persuasiveness. Sequential steps in product development.",
    "page": 7,
-   "check": "page"
+   "check": "not_found"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "pretesting them to confirm that generative AI could produce useful, high-quality out puts in the BCG client-consulting context from straight forward prompts",
+   "quote": "Background knowledge of business concepts, no specific data files provided for the shoe design task beyond the instructions.",
    "page": 7,
-   "check": "snapped",
-   "model_quote": "we pretested them to confirm that generative AI could produce useful, high-quality outputs in the BCG client-consulting context from straightforward prompts."
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[0].control_type",
@@ -8556,31 +8572,31 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+   "quote": "The study included 758 BCG consultants",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "highly skilled management consultants performed tasks resembling their standard work assignments.",
+   "quote": "highly skilled management consultants performed tasks resembling their standard work assignments",
    "page": 3,
    "check": "page"
   },
   {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "highly skilled professionals in a knowledge domain",
+   "page": 4,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+   "quote": "The study included 758 BCG consultants",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+   "quote": "top universities around the world",
    "page": 5,
    "check": "page"
   },
@@ -8598,25 +8614,25 @@
   },
   {
    "path": "tasks[0].arms[0].ai_model",
-   "quote": "The first group (a control condition) proceeded without AI support.",
+   "quote": "proceeded without AI support",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "The first group (a control condition) proceeded without AI support.",
+   "quote": "proceeded without AI support",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
-   "quote": "The first group (a control condition) proceeded without AI support.",
+   "quote": "proceeded without AI support",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
-   "quote": "The first group (a control condition) proceeded without AI support.",
+   "quote": "proceeded without AI support",
    "page": 6,
    "check": "page"
   },
@@ -8628,31 +8644,31 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+   "quote": "The study included 758 BCG consultants",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "highly skilled management consultants performed tasks resembling their standard work assignments.",
+   "quote": "highly skilled management consultants performed tasks resembling their standard work assignments",
    "page": 3,
    "check": "page"
   },
   {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "highly skilled professionals in a knowledge domain",
+   "page": 4,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+   "quote": "The study included 758 BCG consultants",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+   "quote": "top universities around the world",
    "page": 5,
    "check": "page"
   },
@@ -8670,19 +8686,19 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.",
+   "quote": "GPT-4 as available at the end of April 2023",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.",
+   "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT.",
+   "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
    "page": 6,
    "check": "page"
   },
@@ -8700,31 +8716,31 @@
   },
   {
    "path": "tasks[0].arms[2].sample_population",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+   "quote": "The study included 758 BCG consultants",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[2].sample_expertise",
-   "quote": "highly skilled management consultants performed tasks resembling their standard work assignments.",
+   "quote": "highly skilled management consultants performed tasks resembling their standard work assignments",
    "page": 3,
    "check": "page"
   },
   {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "quote": "highly skilled professionals in a knowledge domain",
+   "page": 4,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].arms[2].sample_representativeness",
-   "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+   "quote": "The study included 758 BCG consultants",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].countries",
-   "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+   "quote": "top universities around the world",
    "page": 5,
    "check": "page"
   },
@@ -8742,19 +8758,19 @@
   },
   {
    "path": "tasks[0].arms[2].ai_model",
-   "quote": "The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview",
+   "quote": "GPT-4 as available at the end of April 2023",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].ai_role",
-   "quote": "The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview",
+   "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].is_agentic",
-   "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT.",
+   "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
    "page": 6,
    "check": "page"
   },
@@ -8766,51 +8782,51 @@
   },
   {
    "path": "tasks[1].task_label",
-   "quote": "The focus transitioned from the examination of the company’s distribution channels to brand analysis, with subjects having to analyze the company’s brand performance.",
-   "page": 12,
+   "quote": "business problem-solving tasks using quantitative data, customer and company interviews",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].soc_major_group",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+   "quote": "BCG management consultants represent an ideal population for studying knowledge work",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].task_structure",
-   "quote": "For this task outside the frontier, our primary evaluation metric is “correctness,” which is represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation",
+   "quote": "represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[1].task_embodiment",
-   "quote": "Following the baseline assessment, subjects assigned to the various AI conditions had access to a custom-built company platform for every experimental task.",
+   "quote": "This platform, developed using OpenAI’s application programming interface (API), facilitated an interactive experience",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].knowledge_education",
-   "quote": "The focus transitioned from the examination of the company’s distribution channels to brand analysis, with subjects having to analyze the company’s brand performance.",
+   "quote": "Business analysis, ability to synthesize quantitative data and qualitative interview notes.",
    "page": 12,
-   "check": "page"
+   "check": "not_found"
   },
   {
    "path": "tasks[1].goal_path_specification",
-   "quote": "participants used insights from interviews and financial data to provide recommendations to the CEO. Their recommendations were designed to pinpoint which brand held the most potential for growth.",
+   "quote": "Pinpoint which brand held the most potential for growth based on data and interviews. There is a single correct answer.",
    "page": 12,
-   "check": "page"
+   "check": "not_found"
   },
   {
    "path": "tasks[1].interdependence",
-   "quote": "To be able to solve the task correctly, participants would have to look at the quantitative data using subtle but clear insights from the interviews.",
+   "quote": "Analyzing data and interviews simultaneously. Missing the subtle cue in the interview leads to the wrong conclusion.",
    "page": 11,
-   "check": "page"
+   "check": "not_found"
   },
   {
    "path": "tasks[1].resources_context",
-   "quote": "a task based on an existing business case that used data from a spreadsheet and a file presenting interviews with company insiders, which were adjusted, anonymized, and adapted to the goals of this experiment.",
+   "quote": "Provided with a spreadsheet of quantitative data and a file of interview notes.",
    "page": 11,
-   "check": "page"
+   "check": "not_found"
   },
   {
    "path": "tasks[1].arms[0].control_type",
@@ -8820,31 +8836,31 @@
   },
   {
    "path": "tasks[1].arms[0].sample_population",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+   "quote": "The study included 758 BCG consultants",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].sample_population_type",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[0].sample_expertise",
-   "quote": "highly skilled management consultants performed tasks resembling their standard work assignments.",
+   "quote": "highly skilled management consultants performed tasks resembling their standard work assignments",
    "page": 3,
    "check": "page"
   },
   {
+   "path": "tasks[1].arms[0].sample_expertise",
+   "quote": "highly skilled professionals in a knowledge domain",
+   "page": 4,
+   "check": "page"
+  },
+  {
    "path": "tasks[1].arms[0].sample_representativeness",
-   "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+   "quote": "The study included 758 BCG consultants",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].countries",
-   "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+   "quote": "top universities around the world",
    "page": 5,
    "check": "page"
   },
@@ -8862,25 +8878,25 @@
   },
   {
    "path": "tasks[1].arms[0].ai_model",
-   "quote": "The first group (a control condition) proceeded without AI support.",
+   "quote": "proceeded without AI support",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].ai_role",
-   "quote": "The first group (a control condition) proceeded without AI support.",
+   "quote": "proceeded without AI support",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].is_agentic",
-   "quote": "The first group (a control condition) proceeded without AI support.",
+   "quote": "proceeded without AI support",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].ai_measure",
-   "quote": "The first group (a control condition) proceeded without AI support.",
+   "quote": "proceeded without AI support",
    "page": 6,
    "check": "page"
   },
@@ -8892,31 +8908,31 @@
   },
   {
    "path": "tasks[1].arms[1].sample_population",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+   "quote": "The study included 758 BCG consultants",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].sample_population_type",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[1].sample_expertise",
-   "quote": "highly skilled management consultants performed tasks resembling their standard work assignments.",
+   "quote": "highly skilled management consultants performed tasks resembling their standard work assignments",
    "page": 3,
    "check": "page"
   },
   {
+   "path": "tasks[1].arms[1].sample_expertise",
+   "quote": "highly skilled professionals in a knowledge domain",
+   "page": 4,
+   "check": "page"
+  },
+  {
    "path": "tasks[1].arms[1].sample_representativeness",
-   "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+   "quote": "The study included 758 BCG consultants",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].countries",
-   "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+   "quote": "top universities around the world",
    "page": 5,
    "check": "page"
   },
@@ -8934,19 +8950,19 @@
   },
   {
    "path": "tasks[1].arms[1].ai_model",
-   "quote": "The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.",
+   "quote": "GPT-4 as available at the end of April 2023",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].ai_role",
-   "quote": "The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.",
+   "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].is_agentic",
-   "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT.",
+   "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
    "page": 6,
    "check": "page"
   },
@@ -8964,31 +8980,31 @@
   },
   {
    "path": "tasks[1].arms[2].sample_population",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
+   "quote": "The study included 758 BCG consultants",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[2].sample_population_type",
-   "quote": "The study included 758 BCG consultants (~7% of their individual-contributor consulting workforce) performing knowledge work.",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "tasks[1].arms[2].sample_expertise",
-   "quote": "highly skilled management consultants performed tasks resembling their standard work assignments.",
+   "quote": "highly skilled management consultants performed tasks resembling their standard work assignments",
    "page": 3,
    "check": "page"
   },
   {
+   "path": "tasks[1].arms[2].sample_expertise",
+   "quote": "highly skilled professionals in a knowledge domain",
+   "page": 4,
+   "check": "page"
+  },
+  {
    "path": "tasks[1].arms[2].sample_representativeness",
-   "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+   "quote": "The study included 758 BCG consultants",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[2].countries",
-   "quote": "This is an elite group of knowledge workers with degrees from top universities around the world",
+   "quote": "top universities around the world",
    "page": 5,
    "check": "page"
   },
@@ -9006,19 +9022,19 @@
   },
   {
    "path": "tasks[1].arms[2].ai_model",
-   "quote": "The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview",
+   "quote": "GPT-4 as available at the end of April 2023",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[2].ai_role",
-   "quote": "The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview",
+   "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[2].is_agentic",
-   "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT.",
+   "quote": "facilitated an interactive experience with OpenAI’s GPT-4 that mirrored the dynamics of ChatGPT",
    "page": 6,
    "check": "page"
   },
@@ -10243,10 +10259,52 @@
  ],
  "issues": [
   {
-   "path": "study.focus_topic",
+   "path": "tasks[0].knowledge_education",
    "code": "quote_not_found",
    "severity": "fail",
-   "message": "quote not found in the PDF text (p. 10): \"generative AI may serve as a significant equalizer in the realm of high-end knowledge work, narrowing the performance ga\""
+   "message": "quote not found in the PDF text (p. 7): \"MBA-level business strategy and marketing knowledge to segment markets and draft press releases.\""
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 7): \"Generate ideas for a new product and devise a comprehensive plan for its market debut. Path is open with no single corre\""
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 7): \"18 subtasks spanning creativity, analytical thinking, writing proficiency, and persuasiveness. Sequential steps in produ\""
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 7): \"Background knowledge of business concepts, no specific data files provided for the shoe design task beyond the instructi\""
+  },
+  {
+   "path": "tasks[1].knowledge_education",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 12): \"Business analysis, ability to synthesize quantitative data and qualitative interview notes.\""
+  },
+  {
+   "path": "tasks[1].goal_path_specification",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 12): \"Pinpoint which brand held the most potential for growth based on data and interviews. There is a single correct answer.\""
+  },
+  {
+   "path": "tasks[1].interdependence",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 11): \"Analyzing data and interviews simultaneously. Missing the subtle cue in the interview leads to the wrong conclusion.\""
+  },
+  {
+   "path": "tasks[1].resources_context",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 11): \"Provided with a spreadsheet of quantitative data and a file of interview notes.\""
   },
   {
    "path": "tasks[0].results[0].stats:mean",
@@ -11093,6 +11151,714 @@
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 267 is on the cited page but not in the quote"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_quality_gpto_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.375 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_quality_gpto_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.375 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_quality_gpto_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.375 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_quality_gpt_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.375 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_quality_gpt_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.375 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_quality_gpt_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.375 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_quality_gpt_gpto_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 7.098 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_quality_gpt_gpt_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 7.098 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_comp_gpto_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.824 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_comp_gpto_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.824 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_comp_gpto_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.824 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_comp_gpt_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.824 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_comp_gpt_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.824 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_comp_gpt_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.824 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_time_gpto_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5023.0 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_time_gpto_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5023.0 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_time_gpto_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5023.0 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_time_gpt_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5023.0 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_time_gpt_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5023.0 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_time_gpt_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5023.0 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_corr_gpto_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.844 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_corr_gpto_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.844 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_corr_gpto_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.844 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_corr_gpt_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.844 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_corr_gpt_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.844 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_corr_gpt_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.844 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_time_gpto_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2260.0 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_time_gpto_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2260.0 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_time_gpto_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2260.0 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E_T2_time_gpto_vs_c_rob]",
+   "code": "source_cell_mismatch",
+   "message": "effect 689.191 is not printed in the cited cell “ 1,129.143” (Table 10, row “Timing”, column “Treatment effect”)"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_time_gpt_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2260.0 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_time_gpt_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2260.0 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_time_gpt_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2260.0 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E_T2_time_gpt_vs_c_rob]",
+   "code": "source_cell_mismatch",
+   "message": "effect 407.329 is not printed in the cited cell “ 1,388.415” (Table 10, row “Timing”, column “Treatment effect”)"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_time_gpt_vs_c_rob]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.001 is not in the cited row “Timing” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_coh_gpto_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5.856 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_coh_gpto_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5.856 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_coh_gpt_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5.856 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_coh_gpt_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5.856 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_coh_inc_gpto_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5.325 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_coh_inc_gpt_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5.325 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_coh_cor_gpto_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5.954 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_coh_cor_gpt_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5.954 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_ideas_gpto_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.043 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_ideas_gpto_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.043 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_ideas_gpto_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.043 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_ideas_gpt_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.043 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_ideas_gpt_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.043 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_ideas_gpt_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.043 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_exp_gpto_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.498 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_exp_gpto_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.498 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_exp_gpto_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.498 is not in the cited row “GPT + overview” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_exp_gpt_vs_c_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.498 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_exp_gpt_vs_c_sup1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.498 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T1_exp_gpt_vs_c_sup2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 4.498 is not in the cited row “GPT only” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Assessment” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Assessment (GPT)” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Female” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “English Native” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Low Tenure” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Location” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tech Openness” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Assessment” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Female” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “English Native” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Low Tenure” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Location” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tech Openness” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Percentage Completion (Assess)” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Assessment” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Female” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “English Native” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Low Tenure” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Location” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tech Openness” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[16]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Timing (Assessment)” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Assessment” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Female” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “English Native” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Low Tenure” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Location” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 7].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tech Openness” of Table 7 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Assessment Timing” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Female” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “English Native” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Low Tenure” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Location” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 8].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tech Openness” of Table 8 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Assessment—Subjective Coherence Quality” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Female” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “English Native” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Low Tenure” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Location” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 9].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tech Openness” of Table 9 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Test statistic Name” of Table 10 Panel A: GPT only vs. control group is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Test statistic Value” of Table 10 Panel A: GPT only vs. control group is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Effect size Name” of Table 10 Panel A: GPT only vs. control group is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[0].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Effect size Value” of Table 10 Panel A: GPT only vs. control group is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[1].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Test statistic Name” of Table 10 Panel B: GPT + overview vs. control group is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[1].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Test statistic Value” of Table 10 Panel B: GPT + overview vs. control group is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[1].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Effect size Name” of Table 10 Panel B: GPT + overview vs. control group is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 10].panels[1].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Effect size Value” of Table 10 Panel B: GPT + overview vs. control group is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Assessment” of Table 11 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Female” of Table 11 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “English Native” of Table 11 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Low Tenure” of Table 11 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Location” of Table 11 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 11].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tech Openness” of Table 11 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Assessment” of Table 12 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Female” of Table 12 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].rows[8]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “English Native” of Table 12 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].rows[10]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Low Tenure” of Table 12 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].rows[12]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Location” of Table 12 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 12].panels[0].rows[14]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tech Openness” of Table 12 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E_T1_time_gpto_vs_c_rob]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 10, row 3, column 1): E_T1_time_gpto_vs_c_rob, E_T2_time_gpto_vs_c_rob"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E_T1_time_gpt_vs_c_rob]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 10, row 3, column 1): E_T1_time_gpt_vs_c_rob, E_T2_time_gpt_vs_c_rob"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_corr_gpto_vs_c_sup1]",
+   "code": "duplicate_estimate",
+   "message": "same numbers as E_T2_corr_gpto_vs_c_main under estimand E_T2_corr_gpto_vs_c"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E_T2_time_gpto_vs_gpt_sup2]",
+   "code": "duplicate_estimate",
+   "message": "same numbers as E_T2_time_gpto_vs_gpt_sup1 under estimand E_T2_time_gpto_vs_gpt"
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Productivity Effects of Generative AI: Evidence from a Field Experiment with GitHub Copilot (3cd43a897d0a)
 
-Four passes run 2026-11-02 05:27 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 68,299 input and 47,526 output tokens, about $0.71. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 30,853 input and 9,506 output tokens, about $0.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -199,33 +199,34 @@ Screenshot of experimental treatment email.
 
 | field | value |
 |---|---|
-| scale | "meso" (p. 2 ✓) |
+| scale | "micro" (p. 3 ✓) |
 | research_design | "field_rct" (p. 2 ✓) |
+| identification_strategy | "instrumental_variable" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 10 ✓) |
-| data_source | ["private_admin_data"] (p. 10 ✓) |
-| period_start_year | 2022 (p. 8 ✓) |
+| unit_of_analysis | "individual" (p. 5 ✓) |
+| data_source | ["experimental_data", "private_admin_data"] (p. 9 ✓) |
+| period_start_year | 2022 (p. 3 ✓) |
 | period_start_month | 7 |
 | period_end_year | 2023 (p. 8 ✓) |
 | period_end_month | 11 |
 | sample_size | 1974 (p. 3 ✓) |
 | preregistered | "not_stated" (p. 3 ✓) |
-| incentivized | "not_stated" (p. 3 ✓) |
-| focus_topic | ["productivity"] (p. 6 ✓) |
-| focus_dimension | ["supply"] (p. 5 ✓) |
-| study_notes | "The paper reports two distinct experiments conducted at Microsoft and Accenture. Sample size represents the sum of 1663 + 311 developers as mentioned on page 3." |
+| incentivized | "not_stated" (p. 6 ✓) |
+| focus_topic | ["productivity"] (p. 3 ✓) |
+| focus_dimension | ["supply"] (p. 2 ✓) |
+| study_notes | "Two field RCTs at Microsoft and Accenture. Sample size is calculated as 1663 + 311 = 1974 based on page 3 numbers." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "software development at Microsoft" |
+| task_name | "Microsoft software development" |
 | task_label | "programming" (p. 6 ✓) |
 | soc_major_group | "15" (p. 6 ✓) |
 | task_structure | "open_ended" (p. 6 ✓) |
-| task_embodiment | "remote" (p. 10 ✓) |
-| task_notes | "Tasks represent regular work for software developers at Microsoft tracked via GitHub." |
+| task_embodiment | "remote" (p. 6 ✓) |
+| task_notes | "Microsoft software development." |
 
 **Arm C**
 
@@ -235,14 +236,14 @@ Screenshot of experimental treatment email.
 | arm_label | "Microsoft Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
-| sample_population | "software developers at Microsoft" (p. 7 ✓) |
+| sample_population | "software developers at Microsoft" (p. 6 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "mixed" (p. 6 ✓) |
+| sample_expertise | "expert" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["online, unspecified"] (p. 6 ✓) |
 | n_arm | null (p. 6 ✓) |
 | arm_description | "No initial access to GitHub Copilot or communication regarding the tool." (p. 6 ✓) |
-| arm_notes | "Some developers in the control group eventually accessed Copilot post-experiment." |
+| arm_notes | null |
 | ai_model | null (p. 6 ✓) |
 | ai_role | "none" (p. 6 ✓) |
 | is_agentic | null (p. 6 ✓) |
@@ -256,30 +257,30 @@ Screenshot of experimental treatment email.
 | arm_label | "Microsoft Treatment" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
-| sample_population | "software developers at Microsoft" (p. 7 ✓) |
+| sample_population | "software developers at Microsoft" (p. 6 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "mixed" (p. 6 ✓) |
+| sample_expertise | "expert" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["online, unspecified"] (p. 6 ✓) |
 | n_arm | null (p. 6 ✓) |
 | arm_description | "Option to sign up for GitHub Copilot, introduced via email with details on its potential impact on coding tasks." (p. 6 ✓) |
-| arm_notes | "Adoption was initially slow and further nudge emails were sent." |
-| ai_model | "GitHub Copilot" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| arm_notes | null |
+| ai_model | "GitHub Copilot" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 6 ✓) |
+| ai_measure | "experimental_access" (p. 5 ✓) |
 
 ### Task T2
 
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "software development at Accenture" |
+| task_name | "Accenture software development" |
 | task_label | "programming" (p. 8 ✓) |
 | soc_major_group | "15" (p. 8 ✓) |
 | task_structure | "open_ended" (p. 8 ✓) |
-| task_embodiment | "remote" (p. 10 ✓) |
-| task_notes | "Software developers engaged in their regular workflows at Accenture." |
+| task_embodiment | "remote" (p. 8 ✓) |
+| task_notes | "Accenture software development." |
 
 **Arm T2**
 
@@ -289,7 +290,7 @@ Screenshot of experimental treatment email.
 | arm_label | "Accenture Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 8 ✗) |
-| sample_population | "software developers at Accenture" (p. 9 ✓) |
+| sample_population | "software developers at Accenture" (p. 8 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 8 ✓) |
 | sample_expertise | "expert" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
@@ -310,7 +311,7 @@ Screenshot of experimental treatment email.
 | arm_label | "Accenture Treatment" |
 | is_baseline | false |
 | control_type | null (p. 8 ✓) |
-| sample_population | "software developers at Accenture" (p. 9 ✓) |
+| sample_population | "software developers at Accenture" (p. 8 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 8 ✓) |
 | sample_expertise | "expert" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
@@ -318,14 +319,14 @@ Screenshot of experimental treatment email.
 | n_arm | null (p. 8 ✓) |
 | arm_description | "Option to sign up for GitHub Copilot, a training session on how to use it, and manager encouragement." (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | "GitHub Copilot" (p. 8 ✓) |
-| ai_role | "open_ended_assistance" (p. 8 ✓) |
+| ai_model | "GitHub Copilot" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
 | is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 8 ✓) |
+| ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 4 arm(s), 24 result row(s) (6 reference-arm rows, 12 marked main). Quotes found: 91/118.
+2 task(s), 4 arm(s), 24 result row(s) (6 reference-arm rows, 12 marked main). Quotes found: 92/119.
 
 ### Result rows
 
@@ -356,7 +357,7 @@ Screenshot of experimental treatment email.
 | T2 | T2 |  | total number of successful builds | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col SLATE, row Total number of successful builds |
 | T2 | T3 | T2 | total number of successful builds | full sample |  | main | ✓ |  |  |  | 84.34*** | 19.16 | *** | Table 4, col SLATE, row Total number of successful builds |
 
-### Checks: 35 failing, 1 warnings
+### Checks: 35 failing, 19 warnings
 
 - **fail** `tasks[1].arms[0].control_type` quote_not_found: quote not found in the PDF text (p. 8): "no developers in the control group were granted access to GitHub Copilot."
 - **fail** `tasks[1].arms[0].arm_description` quote_not_found: quote not found in the PDF text (p. 8): "no developers in the control group were granted access to GitHub Copilot."
@@ -394,3 +395,21 @@ Screenshot of experimental treatment email.
 - **fail** `tasks[1].results[0].effect:se` number_not_in_quote: se = 5.48 does not appear in its quote
 - **fail** `tasks[1].results[8].effect:effect_value` number_not_in_quote: effect_value = 107.01 does not appear in its quote
 - **warn** `tasks[0].results[8].effect:se` number_on_page_not_in_quote: se = 6.55 is on the cited page but not in the quote
+- **warn** `estimates[E1_IV1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'IV1', 'row': 'Total number of pull requests', 'page': 11}
+- **warn** `estimates[E1_IV2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'IV2', 'row': 'Total number of pull requests', 'page': 11}
+- **warn** `estimates[E1_SLATE]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'SLATE', 'row': 'Total number of pull requests', 'page': 11}
+- **warn** `estimates[E2_IV1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'IV1', 'row': 'Number of successful builds', 'page': 11}
+- **warn** `estimates[E2_IV2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'IV2', 'row': 'Number of successful builds', 'page': 11}
+- **warn** `estimates[E2_SLATE]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'SLATE', 'row': 'Number of successful builds', 'page': 11}
+- **warn** `estimates[E3_IV1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'IV1', 'row': 'Number of lines of code changed', 'page': 11}
+- **warn** `estimates[E3_IV2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'IV2', 'row': 'Number of lines of code changed', 'page': 11}
+- **warn** `estimates[E3_SLATE]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'SLATE', 'row': 'Number of lines of code changed', 'page': 11}
+- **warn** `estimates[E4_IV1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'IV1', 'row': 'Number of pull requests', 'page': 12}
+- **warn** `estimates[E4_IV2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'IV2', 'row': 'Number of pull requests', 'page': 12}
+- **warn** `estimates[E4_SLATE]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'SLATE', 'row': 'Number of pull requests', 'page': 12}
+- **warn** `estimates[E5_IV1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'IV1', 'row': 'Number of commits', 'page': 12}
+- **warn** `estimates[E5_IV2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'IV2', 'row': 'Number of commits', 'page': 12}
+- **warn** `estimates[E5_SLATE]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'SLATE', 'row': 'Number of commits', 'page': 12}
+- **warn** `estimates[E6_IV1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'IV1', 'row': 'Total number of successful builds', 'page': 12}
+- **warn** `estimates[E6_IV2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'IV2', 'row': 'Total number of successful builds', 'page': 12}
+- **warn** `estimates[E6_SLATE]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 4', 'panel': None, 'column': 'SLATE', 'row': 'Total number of successful builds', 'page': 12}

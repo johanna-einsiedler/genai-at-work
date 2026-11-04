@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI at Work (cdac0b88059a)
 
-Four passes run 2026-11-02 07:02 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 161,614 input and 77,429 output tokens, about $1.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 162,684 input and 75,613 output tokens, about $1.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -616,21 +616,22 @@ Shows impacts on customer requests for manager assistance broken out by the agen
 
 | field | value |
 |---|---|
-| scale | "meso" (p. 2 ✓) |
-| research_design | "staggered_rollout_did" (p. 4 ✓) |
-| experimental_design | "within_person" (p. 11 ✓) |
+| scale | "micro" (p. 2 ✓) |
+| research_design | "natural_experiment" (p. 4 ✓) |
+| identification_strategy | "difference_in_differences" (p. 13 ✓) |
+| experimental_design | "within_person" (p. 14 ✓) |
 | unit_of_analysis | "individual" (p. 12 ✓) |
-| data_source | ["private_admin_data"] (p. 12 ✓) |
+| data_source | ["private_admin_data"] (p. 4 ✓) |
 | period_start_year | 2020 (p. 11 ✓) |
 | period_start_month | null |
 | period_end_year | 2021 (p. 11 ✓) |
 | period_end_month | null |
-| sample_size | 5179 (p. 13 ✓) |
-| preregistered | "not_stated" (p. 2 ✓) |
+| sample_size | 5179 (p. 2 ✓) |
+| preregistered | "not_stated" (p. 2 ✗) |
 | incentivized | "yes" (p. 10 ✓) |
 | focus_topic | ["productivity", "inequality"] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The paper uses a staggered rollout difference-in-differences design analyzing agent-level outcomes over time." |
+| study_notes | "The study analyzes a staggered rollout of an AI assistant across customer support agents at a software firm." |
 
 ### Task T1
 
@@ -642,7 +643,7 @@ Shows impacts on customer requests for manager assistance broken out by the agen
 | soc_major_group | "43" (p. 9 ✓) |
 | task_structure | "open_ended" (p. 12 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Agents provide chat-based technical support for a business process software firm." |
+| task_notes | "Agents answer technical support questions from small business owners." |
 
 **Arm C**
 
@@ -652,18 +653,18 @@ Shows impacts on customer requests for manager assistance broken out by the agen
 | arm_label | "Without AI assistance" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 13 ✓) |
-| sample_population | "customer support agents" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "mixed" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| sample_population | "Customer support agents" (p. 9 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Philippines", "United States"] (p. 9 ✓) |
 | n_arm | 3523 (p. 53 ✓) |
 | arm_description | "Agents perform their job without access to the generative AI tool." (p. 13 ✓) |
-| arm_notes | "The control group serves as the baseline, incorporating both never-treated agents and the pre-treatment period of those who are eventually treated." |
-| ai_model | null (p. 11 ✓) |
-| ai_role | "none" (p. 11 ✓) |
-| is_agentic | null (p. 11 ✓) |
-| ai_measure | null (p. 11 ✓) |
+| arm_notes | null |
+| ai_model | null (p. 13 ✓) |
+| ai_role | "none" (p. 13 ✓) |
+| is_agentic | null (p. 13 ✓) |
+| ai_measure | null (p. 13 ✓) |
 
 **Arm T1**
 
@@ -673,22 +674,22 @@ Shows impacts on customer requests for manager assistance broken out by the agen
 | arm_label | "With AI assistance" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "customer support agents" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "mixed" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| sample_population | "Customer support agents" (p. 9 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["Philippines", "United States"] (p. 9 ✓) |
 | n_arm | 1636 (p. 53 ✓) |
 | arm_description | "Agents have access to a generative AI system that provides real-time suggestions for how to respond and links to internal technical documentation." (p. 13 ✓) |
-| arm_notes | "Treated agents observed in the post-AI period." |
-| ai_model | "GPT" (p. 2 ✓) |
-| ai_role | "other" [proposed: real_time_suggestions] (p. 2 ✓) |
-| is_agentic | false (p. 2 ✓) |
-| ai_measure | "experimental_access" (p. 11 ✓) |
+| arm_notes | null |
+| ai_model | "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI" (p. 4 ✓) |
+| ai_role | "other" [proposed: real_time_suggestions] (p. 4 ✓) |
+| is_agentic | false (p. 11 ✓) |
+| ai_measure | "adoption" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 46 result row(s) (16 reference-arm rows, 31 marked main). Quotes found: 119/120.
+1 task(s), 2 arm(s), 46 result row(s) (16 reference-arm rows, 31 marked main). Quotes found: 119/121.
 
 ### Result rows
 
@@ -741,8 +742,9 @@ Shows impacts on customer requests for manager assistance broken out by the agen
 | T1 | C |  | Worker attrition | 0 months tenure | post-deployment | reference | ✓ |  | 25 |  |  |  |  | text |
 | T1 | T1 | C | Worker attrition | 0 months tenure | post-deployment | main | ✓ |  |  |  | 10 percentage points |  |  | text |
 
-### Checks: 16 failing, 57 warnings
+### Checks: 17 failing, 57 warnings
 
+- **fail** `study.preregistered` quote_not_found: quote not found in the PDF text (p. 2): "not_stated"
 - **fail** `tasks[0].results[6].effect` quote_not_found: quote not found in the PDF text (p. 54): "0.138*** | We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number o"
 - **fail** `tasks[0].results[3].effect:se` number_not_in_quote: se = 0.0498 does not appear in its quote
 - **fail** `tasks[0].results[12].stats:mean` number_not_in_quote: mean = 40.65 does not appear in its quote
@@ -822,11 +824,15 @@ Shows impacts on customer requests for manager assistance broken out by the agen
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 10 of 12
 - estimands: 18 in both runs, 25 only here, 11 only in r2
 - estimates: 9 stable, 16 with a differing field, 5 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/12, tasks 4/4, arms 15/16
+- design cells equal: study 13/13, tasks 4/4, arms 11/16
 
 Disagreements:
 
-- `tasks[0].arms[1].ai_role`: the runs give 'other' and 'open_ended_assistance'
+- `tasks[0].arms[0].control_type`: the runs give 'no_ai_prior' and 'no_ai_concurrent'
+- `tasks[0].arms[0].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'expert' and 'mixed'
+- `tasks[0].arms[1].ai_model`: the runs give 'Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI' and 'a recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI'
+- `tasks[0].arms[1].ai_role`: the runs give 'other' and 'ai_advice'
 - `tasks[0].results[1]`: estimate E1_T2_C1: run r2 gives mean_ref=None, role=supporting
 - `tasks[0].results[2]`: estimate E1_T2_C2: run r2 gives mean_ref=None, role=supporting
 - `tasks[0].results[3]`: estimate E1_T2_C3: run r2 gives mean_ref=None

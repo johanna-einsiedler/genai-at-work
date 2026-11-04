@@ -1,6 +1,6 @@
 # Split extraction, a trial — Collaborating with AI Agents: Field Experiments on Teamwork, Productivity, and Performance (23362b2f0f92)
 
-Four passes run 2026-11-02 06:09 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 158,308 input and 102,494 output tokens, about $1.55. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 01:11 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 49,988 input and 6,193 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -820,11 +820,12 @@ No numbers reported in this figure.
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
+| scale | "micro" (p. 1 ✓) |
 | research_design | "online_rct" (p. 4 ✓) |
+| identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
 | unit_of_analysis | "individual" (p. 19 ✓) |
-| data_source | ["experimental_data", "online_freelancing_data"] (p. 4 ✓) |
+| data_source | ["experimental_data"] (p. 3 ✓) |
 | period_start_year | 2024 (p. 15 ✓) |
 | period_start_month | 10 |
 | period_end_year | 2025 (p. 19 ✓) |
@@ -832,9 +833,9 @@ No numbers reported in this figure.
 | sample_size | 2234 (p. 15 ✓) |
 | preregistered | "yes" (p. 11 ✓) |
 | incentivized | "yes" (p. 16 ✓) |
-| focus_topic | ["productivity"] (p. 6 ✓) |
-| focus_dimension | ["supply"] (p. 22 ✓) |
-| study_notes | "The study consists of an online RCT on Prolific where humans are paired with either humans or AI, and a subsequent field experiment on the social media platform X to evaluate the generated ads." |
+| focus_topic | ["productivity"] (p. 2 ✓) |
+| focus_dimension | ["supply"] (p. 2 ✓) |
+| study_notes | "The study evaluates an online lab experiment (N=2234) on Prolific where participants generated ads in Human-Human and Human-AI pairs. It also contains an evaluation of ad quality by other Prolific workers (N=1195) and a field experiment running the ads on X." |
 
 ### Task T1
 
@@ -842,11 +843,11 @@ No numbers reported in this figure.
 |---|---|
 | task_id | "T1" |
 | task_name | "Ad creation task" |
-| task_label | "other" [proposed: ad creation] (p. 4 ✓) |
+| task_label | "visual_design" (p. 4 ✓) |
 | soc_major_group | "27" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 4 ✓) |
-| task_embodiment | "remote" (p. 14 ✓) |
-| task_notes | "Ad creation task conducted in a custom collaborative platform (Pairit)." |
+| task_embodiment | "remote" (p. 3 ✓) |
+| task_notes | "The ads produced in this task are subsequently evaluated by human raters and in a field experiment on X." |
 
 **Arm C**
 
@@ -856,11 +857,11 @@ No numbers reported in this figure.
 | arm_label | "Human-Human" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 14 ✓) |
-| sample_population | "participants, representative of the U.S. population" (p. 4 ✓) |
+| sample_population | "participants, representative of the U.S. population, were recruited through Prolific" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 4 ✓) |
 | sample_representativeness | "representative_sample" (p. 4 ✓) |
-| countries | ["US"] (p. 15 ✓) |
+| countries | ["United States"] (p. 15 ✗) |
 | n_arm | 976 (p. 15 ✓) |
 | arm_description | "Participants collaborated with another human participant to create ads in a shared workspace." (p. 14 ✓) |
 | arm_notes | null |
@@ -877,22 +878,22 @@ No numbers reported in this figure.
 | arm_label | "Human-AI" |
 | is_baseline | false |
 | control_type | null (p. 14 ✓) |
-| sample_population | "participants, representative of the U.S. population" (p. 4 ✓) |
+| sample_population | "participants, representative of the U.S. population, were recruited through Prolific" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 4 ✓) |
 | sample_representativeness | "representative_sample" (p. 4 ✓) |
-| countries | ["US"] (p. 15 ✓) |
+| countries | ["United States"] (p. 15 ✗) |
 | n_arm | 1258 (p. 15 ✓) |
 | arm_description | "Participants collaborated with an AI agent (gpt-4o) equipped with full context of the user interface, capable of editing text and generating images." (p. 14 ✓) |
 | arm_notes | null |
-| ai_model | "gpt-4o-2024-08-06" (p. 12 ✓) |
-| ai_role | "other" [proposed: teammate] (p. 7 ✓) |
-| is_agentic | true (p. 7 ✓) |
+| ai_model | "gpt-4o" (p. 12 ✓) |
+| ai_role | "open_ended_assistance" (p. 13 ✓) |
+| is_agentic | true (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 14 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 95 result row(s) (43 reference-arm rows, 86 marked main). Quotes found: 190/191.
+1 task(s), 2 arm(s), 95 result row(s) (43 reference-arm rows, 86 marked main). Quotes found: 188/192.
 
 ### Result rows
 
@@ -994,9 +995,16 @@ No numbers reported in this figure.
 | T1 | C |  | Output Diversity | by interpersonal communication level |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Output Diversity, row Interpersonal×H-AI |
 | T1 | T1 | C | Output Diversity | by interpersonal communication level |  | main | ✓ |  |  |  | 0.030 | 0.034 |  | Table 6, panel Panel A: Communication, col Output Diversity, row Interpersonal×H-AI |
 
-### Checks: 1 failing, 139 warnings
+### Checks: 8 failing, 190 warnings
 
+- **fail** `tasks[0].interdependence` quote_not_found: quote not found in the PDF text (p. 11): "The ad copy creation and editing panel includes a headline, primary text, and a description. All edits, including image "
+- **fail** `tasks[0].arms[0].countries` quote_not_found: quote not found in the PDF text (p. 15): "recruited through Prolific based in the US"
+- **fail** `tasks[0].arms[1].countries` quote_not_found: quote not found in the PDF text (p. 15): "recruited through Prolific based in the US"
 - **fail** `tasks[0].results[32].effect` quote_not_found: quote not found in the PDF text (p. 26): "0.083*** | Human-AI teams also delegated 58% of work to AI partners compared to 50% in human-human teams (β=0.084, p<0.0"
+- **fail** `estimates[E26_1]` source_cell_mismatch: effect -0.011 is not printed in the cited cell “0.120∗∗∗” (Table H, row “Human-AI”, column “Image”)
+- **fail** `estimates[E27_1]` source_cell_mismatch: effect 0.071 is not printed in the cited cell “-0.011” (Table H, row “Human-AI”, column “Click”)
+- **fail** `estimates[E26_1]` se_differs_from_table: se 0.015 but the table prints “(0.031)”
+- **fail** `estimates[E27_1]` se_differs_from_table: se 0.013 but the table prints “(0.015)”
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.197 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote

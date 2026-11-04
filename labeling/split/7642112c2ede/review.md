@@ -1,6 +1,6 @@
 # Split extraction, a trial — how has the rise of Chatgpt impacted Github users? - analysing organisational user activity (7642112c2ede)
 
-Four passes run 2026-11-02 07:01 with gemini-3.1-pro-preview, prompt version 6c23d30a34+368cfbc623; 154,049 input and 63,363 output tokens, about $1.07. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-04 00:56 with gemini-3.1-pro-preview, prompt version 6c23d30a34+34d215c804; 155,119 input and 62,496 output tokens, about $1.06. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -387,10 +387,11 @@ Event study plot showing point estimates and confidence intervals over time for 
 
 | field | value |
 |---|---|
-| scale | "meso" (p. 59 ✓) |
+| scale | "micro" (p. 59 ✓) |
 | research_design | "natural_experiment" (p. 28 ✓) |
-| experimental_design | "within_person" (p. 29 ✓) |
-| unit_of_analysis | "individual" (p. 30 ✓) |
+| identification_strategy | "difference_in_differences" (p. 29 ✓) |
+| experimental_design | "within_person" (p. 30 ✓) |
+| unit_of_analysis | "individual" (p. 59 ✓) |
 | data_source | ["online_platform_data"] (p. 22 ✓) |
 | period_start_year | 2023 (p. 59 ✓) |
 | period_start_month | 3 |
@@ -398,10 +399,10 @@ Event study plot showing point estimates and confidence intervals over time for 
 | period_end_month | 4 |
 | sample_size | 10520 (p. 59 ✓) |
 | preregistered | "not_stated" (p. 1 ✓) |
-| incentivized | "not_stated" (p. 59 ✓) |
+| incentivized | "not_stated" (p. 22 ✓) |
 | focus_topic | ["productivity"] (p. 7 ✓) |
-| focus_dimension | ["supply"] (p. 7 ✓) |
-| study_notes | "The study uses the unexpected ban of ChatGPT in Italy as a natural experiment to measure its impact on GitHub developers' collaboration, code quality, and code efficiency. It employs a Difference-in-Differences design, with German developers serving as a control group that retained access to the tool." |
+| focus_dimension | ["supply"] (p. 8 ✓) |
+| study_notes | "The study leverages the ChatGPT ban in Italy as a natural experiment to assess its impact on Italian software developers active on GitHub, using German developers as a control group." |
 
 ### Task T1
 
@@ -409,11 +410,11 @@ Event study plot showing point estimates and confidence intervals over time for 
 |---|---|
 | task_id | "T1" |
 | task_name | "GitHub user activity before and during ChatGPT ban" |
-| task_label | "programming" (p. 7 ✓) |
-| soc_major_group | "15" (p. 7 ✓) |
+| task_label | "programming" (p. 20 ✓) |
+| soc_major_group | "15" (p. 19 ✓) |
 | task_structure | "open_ended" (p. 23 ✓) |
 | task_embodiment | "remote" (p. 23 ✓) |
-| task_notes | "Observational study using GitHub Archive data filtered for Python repositories." |
+| task_notes | "Observational study analyzing platform events like commits, pull requests, and issues." |
 
 **Arm C**
 
@@ -423,18 +424,18 @@ Event study plot showing point estimates and confidence intervals over time for 
 | arm_label | "German developers" |
 | is_baseline | true |
 | control_type | "other" (p. 59 ✓) |
-| sample_population | "German users" (p. 30 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 59 ✓) |
-| sample_expertise | "mixed" (p. 21 ✓) |
-| sample_representativeness | "representative_sample" (p. 59 ✓) |
-| countries | ["Germany"] (p. 28 ✓) |
+| sample_population | "German ones (Control group)" (p. 59 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 28 ✓) |
+| sample_expertise | "not_stated" (p. 59 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 61 ✓) |
+| countries | ["Germany"] (p. 59 ✓) |
 | n_arm | null (p. 59 ✓) |
 | arm_description | "Unrestricted access to ChatGPT (unaffected by ban)" (p. 59 ✓) |
-| arm_notes | "Control group retained their standard ChatGPT access." |
-| ai_model | "ChatGPT" (p. 28 ✓) |
+| arm_notes | "Control group developers located in Germany unaffected by the Italian ban." |
+| ai_model | "ChatGPT" (p. 59 ✗) |
 | ai_role | "open_ended_assistance" (p. 19 ✓) |
 | is_agentic | false (p. 16 ✓) |
-| ai_measure | "exposure" (p. 28 ✓) |
+| ai_measure | "adoption" (p. 28 ✓) |
 
 **Arm T1**
 
@@ -444,22 +445,22 @@ Event study plot showing point estimates and confidence intervals over time for 
 | arm_label | "Italian developers" |
 | is_baseline | false |
 | control_type | null (p. 59 ✓) |
-| sample_population | "Italian developers" (p. 59 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 59 ✓) |
-| sample_expertise | "mixed" (p. 21 ✓) |
-| sample_representativeness | "representative_sample" (p. 59 ✓) |
-| countries | ["Italy"] (p. 28 ✓) |
+| sample_population | "Italian developers (Treatment group)" (p. 59 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 28 ✓) |
+| sample_expertise | "not_stated" (p. 59 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 61 ✓) |
+| countries | ["Italy"] (p. 59 ✓) |
 | n_arm | null (p. 59 ✓) |
 | arm_description | "ChatGPT ban (loss of access)" (p. 59 ✓) |
-| arm_notes | "Treated arm was affected by the AI ban, hence their access was restricted." |
-| ai_model | null (p. 59 ✓) |
-| ai_role | "none" (p. 59 ✓) |
-| is_agentic | null (p. 59 ✓) |
-| ai_measure | null (p. 59 ✓) |
+| arm_notes | "Treatment group developers in Italy who were subjected to the exogenous shock of a nationwide ChatGPT ban." |
+| ai_model | "ChatGPT" (p. 59 ✗) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| is_agentic | false (p. 16 ✓) |
+| ai_measure | "adoption" (p. 28 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 30 result row(s) (15 reference-arm rows, 30 marked main). Quotes found: 89/89.
+1 task(s), 2 arm(s), 30 result row(s) (15 reference-arm rows, 30 marked main). Quotes found: 87/90.
 
 ### Result rows
 
@@ -496,8 +497,11 @@ Event study plot showing point estimates and confidence intervals over time for 
 | T1 | C |  | Code efficiency (l_totalEvents) | Organization Users on Business days |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (3), row Italy_x_After_ban |
 | T1 | T1 | C | Code efficiency (l_totalEvents) | Organization Users on Business days |  | main | ✓ |  |  |  | 0.1252*** | -0.0404 | 0.0019 | Table 5, col (3), row Italy_x_After_ban |
 
-### Checks: 0 failing, 83 warnings
+### Checks: 3 failing, 83 warnings
 
+- **fail** `tasks[0].interdependence` quote_not_found: quote not found in the PDF text (p. 23): "This collaborative nature extends beyond code; GitHub also offers issue tracking and project management tools that enabl"
+- **fail** `tasks[0].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 59): "ChatGPT"
+- **fail** `tasks[0].arms[1].ai_model` quote_not_found: quote not found in the PDF text (p. 59): "ChatGPT"
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 29008 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.0363 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 18858 is on the cited page but not in the quote
@@ -565,14 +569,20 @@ Event study plot showing point estimates and confidence intervals over time for 
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 3 of 3
 - estimands: 24 in both runs, 0 only here, 3 only in r2
 - estimates: 9 stable, 6 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 11/12, tasks 4/4, arms 13/16
+- design cells equal: study 12/13, tasks 4/4, arms 7/16
 
 Disagreements:
 
 - `study.experimental_design`: the runs give 'within_person' and 'across_person'
-- `tasks[0].arms[0].sample_representativeness`: the runs give 'representative_sample' and 'non_representative_sample'
-- `tasks[0].arms[0].ai_measure`: the runs give 'exposure' and 'other'
-- `tasks[0].arms[1].sample_representativeness`: the runs give 'representative_sample' and 'non_representative_sample'
+- `tasks[0].arms[0].sample_population_type`: the runs give 'professionals_in_domain' and 'general_population'
+- `tasks[0].arms[0].sample_expertise`: the runs give 'not_stated' and 'mixed'
+- `tasks[0].arms[0].ai_measure`: the runs give 'adoption' and 'exposure'
+- `tasks[0].arms[1].sample_population_type`: the runs give 'professionals_in_domain' and 'general_population'
+- `tasks[0].arms[1].sample_expertise`: the runs give 'not_stated' and 'mixed'
+- `tasks[0].arms[1].ai_model`: the runs give 'ChatGPT' and None
+- `tasks[0].arms[1].ai_role`: the runs give 'open_ended_assistance' and 'none'
+- `tasks[0].arms[1].is_agentic`: the runs give False and None
+- `tasks[0].arms[1].ai_measure`: the runs give 'adoption' and None
 - `tasks[0].results[1]`: estimate est_1: run r2 gives p_value=None, role=supporting
 - `tasks[0].results[3]`: estimate est_2: run r2 gives p_value=None, role=supporting
 - `tasks[0].results[5]`: estimate est_3: run r2 gives p_value=None, role=supporting
