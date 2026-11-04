@@ -37,39 +37,45 @@ MAX_CHARS = 400_000
 SYSTEM = f"""# The sample-size gate — a first pass
 
 You read the full text of one paper (each page starts with a line `=== PAGE n ===`; n is the page you cite). One
-question: does at least one study in this paper analyse more than {CUTOFF} human participants in a comparison of people
-doing work with a generative AI tool against people doing it without (or against another AI condition)?
+question: does at least one study in this paper analyse more than {CUTOFF} people in a comparison of people doing
+work with a generative AI tool against people doing it without (or against another AI condition)?
 
 - A **study** is one experiment or data collection with its own sample: Study 1 and Study 2, a lab experiment and a
   field experiment, a replication with new participants. List every study that holds such a comparison, in the
   paper's order. A paper with one experiment has one study.
-- **n_people** is the number of human participants whose outcomes enter that study's main AI-versus-no-AI estimate,
-  across all arms of that comparison: the analysed sample, not the number invited, screened, enrolled or randomised
-  before attrition. People, never teams, firms, sessions, tasks or observations: when the paper counts in another
-  unit, give the number of people if the text supports it, else -1.
-- **unit**: what the study's outcomes are measured on: individual (people), team, firm, or not_applicable when the
-  outcomes are not measured per person, team or firm (per record, per document, per region) — the per-unit criterion
-  fails then; unclear when the text does not settle it.
+- The count is taken at the **work unit**: the people (or teams, or firms) who did the work with or without the AI,
+  never the people the work was for. 500 patients seen by 30 physicians is a sample of 30; 2,000 customers served by
+  120 agents is 120. An outcome measured on recipients (patients, customers, students taught, encounters) counts
+  only when the paper reports a statistic at the worker level (a per-physician mean, worker fixed effects, a
+  worker-level regression); when every statistic is per recipient, per document, per record or per region, the
+  **unit** is not_applicable and the study fails the per-unit criterion.
+- **unit**: the work unit the outcomes are reported on: individual, team, firm, not_applicable (see above), unclear.
+- **n_units**: the analysed number of work units in the study's main AI-versus-no-AI comparison, across all its arms,
+  in the paper's own unit (people, teams or firms): analysed, not invited, screened, enrolled or randomised before
+  attrition; -1 when not stated.
+- **n_people**: the people those units contain (equal to n_units for individuals; for teams or firms the number of
+  people the text supports, the lower bound; -1 when the text does not say).
 - **basis**: stated (the analysed number is printed as such), inferred (added up from arm sizes, read from a table's N,
   or enrolled with attrition the text gives), guessed (nothing in the text settles it).
 - **quote**: the verbatim sentence or table row (one page, no paraphrase) that gives the number, with its **page**.
 - **n_max**: the largest n_people over the studies (-1 when none is established).
-- **over_{CUTOFF}**: "true" when at least one study analysed more than {CUTOFF} people; "false" when every study's analysed
-  n is {CUTOFF} or fewer; "unknown" when no study's n can be established.
-- **certainty**: 1 when the text states the analysed numbers plainly; 0.5 when something was inferred or enrolled versus
-  analysed is unclear; 0 when guessed.
+- **over_{CUTOFF}**: "true" when at least one study analysed more than {CUTOFF} people at the work unit; "false" when every
+  study's analysed people are {CUTOFF} or fewer; "unknown" when no study's count can be established.
+- **certainty**: 1 when the text states the analysed numbers plainly; 0.5 when something was inferred, enrolled versus
+  analysed is unclear, or the work unit is in doubt; 0 when guessed.
 - **reasoning**: two or three sentences.
 
 Answer as JSON. Nothing from the abstract alone: the numbers come from the body, the tables and the appendix."""
 SCHEMA = {"type": "object", "properties": {
     "studies": {"type": "array", "items": {"type": "object", "properties": {
-        "name": {"type": "string"}, "n_people": {"type": "integer"}, "unit": {"type": "string"}, "basis": {"type": "string"},
+        "name": {"type": "string"}, "unit": {"type": "string"}, "n_units": {"type": "integer"}, "n_people": {"type": "integer"}, "basis": {"type": "string"},
         "quote": {"type": "string"}, "page": {"type": "integer"}, "note": {"type": "string"}},
-        "required": ["name", "n_people", "unit", "basis", "quote", "page", "note"]}},
+        "required": ["name", "unit", "n_units", "n_people", "basis", "quote", "page", "note"]}},
     "n_max": {"type": "integer"}, f"over_{CUTOFF}": {"type": "string"}, "certainty": {"type": "number"}, "reasoning": {"type": "string"}},
     "required": ["studies", "n_max", f"over_{CUTOFF}", "certainty", "reasoning"]}
 PHASH = hashlib.sha256((SYSTEM + json.dumps(SCHEMA, sort_keys=True)).encode()).hexdigest()[:10]
-COLS = ["record_id", "run", "n_studies", "n_max", "over", "certainty", "units", "basis", "quote", "page", "quote_check", "reasoning"]
+COLS = ["record_id", "run", "n_studies", "n_max", "n_units_max", "over", "certainty", "units", "basis", "quote", "page", "quote_check", "reasoning"]
+FIRM_MIN = 20                                                     # R3: a firm-level study needs 20 firms (the people count rarely stated)
 
 
 def raw_text(rid):
@@ -91,7 +97,7 @@ def page_norm(rid):
 def one(rid, title, run, client, model, store):
     text = raw_text(rid)
     if text is None:
-        return {"record_id": rid, "run": run, "n_studies": "", "n_max": "", "over": "no_text", "certainty": "", "units": "", "basis": "", "quote": "", "page": "", "quote_check": "", "reasoning": ""}
+        return {"record_id": rid, "run": run, "n_studies": "", "n_max": "", "n_units_max": "", "over": "no_text", "certainty": "", "units": "", "basis": "", "quote": "", "page": "", "quote_check": "", "reasoning": ""}
     cache = Cache(store / f"{rid}.jsonl")
     key = f"n_first:{PHASH}" + (f":run={run}" if run != "r1" else "")
     ans = cached_call(cache, client, key, SYSTEM, f"Title: {title}\n\n{text}", SCHEMA, model=model, max_tokens=16000)
@@ -101,7 +107,11 @@ def one(rid, title, run, client, model, store):
     pages = page_norm(rid)
     q = big.get("quote") or ""
     check = "" if not q else ("page" if norm(q)[:80] in pages.get(big.get("page") or 0, "") else "elsewhere" if any(norm(q)[:80] in t for t in pages.values()) else "not_found")
-    return {"record_id": rid, "run": run, "n_studies": len(studies), "n_max": ans.get("n_max"), "over": ans.get(f"over_{CUTOFF}"), "certainty": ans.get("certainty"),
+    firm_ok = any(s.get("unit") == "firm" and (s.get("n_units") or -1) >= FIRM_MIN for s in studies)
+    over = ans.get(f"over_{CUTOFF}")
+    if over == "false" and firm_ok:
+        over = "true_firms"                                       # the firm rule, applied in code
+    return {"record_id": rid, "run": run, "n_studies": len(studies), "n_max": ans.get("n_max"), "n_units_max": max((s.get("n_units", -1) for s in studies), default=-1), "over": over, "certainty": ans.get("certainty"),
             "units": "|".join(sorted({s.get("unit", "") for s in studies})), "basis": "|".join(sorted({s.get("basis", "") for s in studies})),
             "quote": q[:300], "page": big.get("page", ""), "quote_check": check, "reasoning": (ans.get("reasoning") or "")[:600], "_usage": u}
 
@@ -188,7 +198,7 @@ def main():
                     usage[k] += u.get(k) or 0
                 out.append(r)
             except Exception as e:  # noqa: BLE001
-                rid, run = futs[f]; out.append({"record_id": rid, "run": run, "n_studies": "", "n_max": "", "over": "error", "certainty": "", "units": "", "basis": "", "quote": "", "page": "", "quote_check": "", "reasoning": str(e)[:200]})
+                rid, run = futs[f]; out.append({"record_id": rid, "run": run, "n_studies": "", "n_max": "", "n_units_max": "", "over": "error", "certainty": "", "units": "", "basis": "", "quote": "", "page": "", "quote_check": "", "reasoning": str(e)[:200]})
             print(f"   {i}/{len(jobs)} {futs[f]}", flush=True)
     # merge with earlier rows of other papers
     old = list(csv.DictReader((T1 / "n_first.csv").open())) if (T1 / "n_first.csv").exists() else []
