@@ -9,9 +9,9 @@ reviewer's when the reviewer filled one in, else the model's; a paper the model
 left uncertain and nobody reviewed is listed, not included.
 
 The sample-size rule is applied here, from the recorded n (reviewer_n over the
-model's t1_n): T1_includes_n100.csv is the primary list, T1_includes_n50.csv and
-T1_includes_all.csv the sensitivity lists, T1_n_unknown.csv the papers whose n
-is not stated anywhere (a hand check). T2 and T3 have no n rule.
+model's t1_n): T1_includes_n200.csv is the list (more than 200 people, the gate's
+cutoff), T1_includes_all.csv every T1 include whatever its n, T1_n_unknown.csv the
+papers whose n is not stated anywhere (a hand check). T2 and T3 have no n rule.
 
 summary.json carries the counts for the PRISMA flow and the methods section.
 """
@@ -71,8 +71,7 @@ def main() -> int:
     cols = ["record_id", "title", "doi", "url", "tiers", "n", "reviewed", "included_tiers",
             "t3_design"]
     t1 = [r for r in final if "T1" in r["included_tiers"].split("|")]
-    write_csv(FINAL / "T1_includes_n100.csv", [r for r in t1 if r["n"] >= 100], cols)
-    write_csv(FINAL / "T1_includes_n50.csv", [r for r in t1 if r["n"] >= 50], cols)
+    write_csv(FINAL / "T1_includes_n200.csv", [r for r in t1 if r["n"] > 200], cols)
     write_csv(FINAL / "T1_includes_all.csv", t1, cols)
     write_csv(FINAL / "T1_n_unknown.csv", [r for r in t1 if r["n"] < 0], cols)
     for t in ("T2", "T3"):
@@ -83,8 +82,7 @@ def main() -> int:
     summary = {"papers_screened": len(final),
                "included": {t: sum(1 for r in final if t in r["included_tiers"].split("|"))
                             for t in TIERS},
-               "T1_by_threshold": {"n>=100": sum(1 for r in t1 if r["n"] >= 100),
-                                   "n>=50": sum(1 for r in t1 if r["n"] >= 50),
+               "T1_by_threshold": {"n>200": sum(1 for r in t1 if r["n"] > 200),
                                    "all": len(t1), "n_unknown": sum(1 for r in t1 if r["n"] < 0)},
                "excluded_by_first_false": dict(excluded_by.most_common()),
                "reviewed": sum(r["reviewed"] for r in final),
