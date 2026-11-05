@@ -7,8 +7,8 @@ For every scored T1 paper whose judge recorded a sample size, one short call rea
 size was quoted from (plus the quote) and says what the number counts, whether it is the analytic
 sample of human participants, and, when it is not, the number of people the text supports, with a
 quote. The rule (R5): the sample size is always people, never teams, companies, roles or
-observations. Cached under screening/fulltext/sample_size/llm/n_unit_<model>/; written to
-screening/fulltext/sample_size/n_unit.csv (record_id, t1_n, unit, is_people, people_n, people_quote,
+observations. Cached under screening/fulltext/T1/sample_size/llm/n_unit_<model>/; written to
+screening/fulltext/T1/sample_size/n_unit.csv (record_id, t1_n, unit, is_people, people_n, people_quote,
 people_check, note) — a layer beside fulltext_scores.csv, which stays the judge's.
 """
 import argparse
@@ -28,7 +28,7 @@ from ..paths import ROOT, TXT_DIR  # noqa: E402
 from ..textnorm import norm  # noqa: E402
 
 T1 = ROOT / "screening" / "fulltext" / "T1"                      # the judge's scores (fulltext_scores.jsonl) stay here
-SS = ROOT / "screening" / "fulltext" / "sample_size"             # everything of the sample-size gate
+SS = ROOT / "screening" / "fulltext" / "T1" / "sample_size"             # everything of the sample-size gate
 SYSTEM = """# What the sample size counts
 
 A reviewer recorded a sample size for this paper from the quoted sentence below. The review's rule:

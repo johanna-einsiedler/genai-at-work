@@ -16,9 +16,10 @@ authors' cells for the papers they decided.
 
     python3 -m scripts.screening.gold_v2 --facts --yes            # the fact pass on the candidates
     python3 -m scripts.screening.gold_v2 --page [--audit 15]      # -> gold_v2/review.html, gold_v2/review_key.csv
+    python3 -m scripts.screening.gold_v2 --page --bundle DIR      # the same page with its PDFs in DIR/pdfs/, zipped to DIR.zip (no key)
     python3 -m scripts.screening.gold_v2 --build LABELS_JSON      # -> gold_v2/calibration_gold_v2.csv
 
-Cached under screening/fulltext/other_criteria/gold_v2/llm/facts_<model>/<rid>.jsonl (key facts:<prompt hash>).
+Cached under screening/fulltext/T1/other_criteria/gold_v2/llm/facts_<model>/<rid>.jsonl (key facts:<prompt hash>).
 """
 import argparse
 import csv
@@ -27,6 +28,7 @@ import html
 import json
 import random
 import re
+import shutil
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -43,7 +45,7 @@ from .n_sample import CSS  # noqa: E402
 
 T1 = ROOT / "screening" / "fulltext" / "T1"
 GOLD = T1 / "calibration_gold.csv"
-OUT = ROOT / "screening" / "fulltext" / "other_criteria" / "gold_v2"
+OUT = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "gold_v2"
 CRITS = ["t1_ai_treatment", "t1_work_outcome", "t1_per_person_team", "t1_design"]
 MAX_CHARS = 400_000
 E = html.escape
@@ -243,10 +245,11 @@ def page(a):
            "<div class='top'><label>Coder <input id='coder' placeholder='name' style='font:inherit;padding:3px 6px'></label><span id='prog' class='muted'></span>"
            "<button onclick='exportJson()'>Export JSON</button><span class='muted'>Saved in this browser as you go; export when done.</span></div>"]
     keyrows = []
+    href = (lambda rid: f"pdfs/{rid}.pdf") if a.bundle else (lambda rid: f"file://{PDF_DIR / (rid + '.pdf')}")
     for i, (rid, s, grp) in enumerate(items, 1):
         f = cached_facts(rid, a.model); pages = page_norm(rid)
         out.append(f"<div class='paper' data-rid='{E(rid)}'><h2>{i}. {E(g[rid]['title'])}</h2>"
-                   f"<div class='muted'>{E(rid)} · <a href='file://{E(str(PDF_DIR / (rid + '.pdf')))}'>open the PDF</a></div>")
+                   f"<div class='muted'>{E(rid)} · <a href='{E(href(rid))}'>open the PDF</a></div>")
         out.append("<table><tr><th>study</th><th>arm</th><th>AI during the measured task</th><th>quote</th></tr>")
         for r in f.get("arms") or []:
             out.append(f"<tr><td>{E(r.get('study', ''))}</td><td>{E(r.get('label', ''))}</td><td>{E(r.get('ai_use', ''))}</td>"
@@ -265,6 +268,14 @@ def page(a):
         keyrows.append({"record_id": rid, "group": grp, "flags": "|".join(s), "v1_c1": g[rid]["t1_ai_treatment"], "v1_c2": g[rid]["t1_work_outcome"], "v1_verdict": g[rid]["verdict"],
                         "ai_vs_none": f.get("ai_vs_none"), "n_outcomes": len(f.get("outcomes") or []), "title": g[rid]["title"][:140]})
     out.append(f"<script>{JS}</script>")
+    if a.bundle:                                           # for a second coder: the page and its PDFs, never the key
+        dest = Path(a.bundle); (dest / "pdfs").mkdir(parents=True, exist_ok=True)
+        (dest / "review.html").write_text("\n".join(out), encoding="utf-8")
+        for rid, _, _ in items:
+            shutil.copy2(PDF_DIR / f"{rid}.pdf", dest / "pdfs" / f"{rid}.pdf")
+        z = shutil.make_archive(str(dest), "zip", dest.parent, dest.name)
+        print(f"{len(items)} papers -> {dest / 'review.html'} with {len(items)} PDFs; zipped -> {z}")
+        return 0
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "review.html").write_text("\n".join(out), encoding="utf-8")
     with (OUT / "review_key.csv").open("w", newline="") as fh:
@@ -310,6 +321,7 @@ def main():
     ap.add_argument("--facts", action="store_true"); ap.add_argument("--page", action="store_true"); ap.add_argument("--build", metavar="LABELS_JSON")
     ap.add_argument("--summary", action="store_true"); ap.add_argument("--yes", action="store_true")
     ap.add_argument("--audit", type=int, default=15); ap.add_argument("--seed", type=int, default=20261105)
+    ap.add_argument("--bundle", metavar="DIR", help="with --page: write the page with relative PDF links and its PDFs to DIR, and DIR.zip")
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--model", default=MODEL)
     a = ap.parse_args()
     if a.facts:

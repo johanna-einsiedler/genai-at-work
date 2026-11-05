@@ -527,7 +527,7 @@ def keep_captions(before, after):
     return after
 
 
-GATE = ROOT / "screening" / "fulltext" / "sample_size"
+GATE = ROOT / "screening" / "fulltext" / "T1" / "sample_size"
 
 
 def gate_table(label="tab:t1_gate"):

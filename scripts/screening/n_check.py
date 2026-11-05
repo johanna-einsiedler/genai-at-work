@@ -26,7 +26,7 @@ if __package__ in (None, ""):
 from ..paths import PDF_DIR, ROOT  # noqa: E402
 
 T1 = ROOT / "screening" / "fulltext" / "T1"                      # the judge's scores (fulltext_scores.jsonl) stay here
-SS = ROOT / "screening" / "fulltext" / "sample_size"             # everything of the sample-size gate
+SS = ROOT / "screening" / "fulltext" / "T1" / "sample_size"             # everything of the sample-size gate
 OUT = SS / "n_check.csv"
 COLS = ["record_id", "title", "pdf", "judge_n", "judge_quote", "judge_page", "unit", "unit_is_people", "unit_people_n", "unit_note", "why_drawn", "human_n", "human_unit", "human_study", "note"]
 

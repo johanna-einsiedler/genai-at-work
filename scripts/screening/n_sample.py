@@ -25,7 +25,7 @@ if __package__ in (None, ""):
 from ..paths import PDF_DIR, ROOT, TXT_DIR  # noqa: E402
 
 T1 = ROOT / "screening" / "fulltext" / "T1"                      # the judge's scores (fulltext_scores.jsonl) stay here
-SS = ROOT / "screening" / "fulltext" / "sample_size"             # everything of the sample-size gate
+SS = ROOT / "screening" / "fulltext" / "T1" / "sample_size"             # everything of the sample-size gate
 OUT = SS / "n_sample"
 KEY = SS / "n_sample_key.csv"
 E = html.escape

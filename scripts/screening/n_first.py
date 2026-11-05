@@ -6,12 +6,12 @@ certainty; run twice (an independent second answer under the same prompt). A pap
 two runs disagree on the gate or on the number, when either run is not certain, or when the paper's own count is
 not individuals.
 
-    python3 -m scripts.screening.n_first --rids-from screening/fulltext/sample_size/n_sample_key.csv --runs r1,r2 --yes
+    python3 -m scripts.screening.n_first --rids-from screening/fulltext/T1/sample_size/n_sample_key.csv --runs r1,r2 --yes
     python3 -m scripts.screening.n_first --all --runs r1,r2 --yes            # the whole scored pool
     python3 -m scripts.screening.n_first --score n_sample_coder.json          # the page's export against the two runs
 
-Cached under screening/fulltext/sample_size/llm/n_first_<model>/<rid>.jsonl (key n_first:<prompt hash>[:run=<tag>]);
-written to screening/fulltext/sample_size/n_first.csv (one row per paper and run) and n_first_routing.csv (one per paper).
+Cached under screening/fulltext/T1/sample_size/llm/n_first_<model>/<rid>.jsonl (key n_first:<prompt hash>[:run=<tag>]);
+written to screening/fulltext/T1/sample_size/n_first.csv (one row per paper and run) and n_first_routing.csv (one per paper).
 """
 import argparse
 import csv
@@ -31,7 +31,7 @@ from ..paths import ROOT, TXT_DIR  # noqa: E402
 from ..textnorm import norm  # noqa: E402
 
 T1 = ROOT / "screening" / "fulltext" / "T1"                      # the judge's scores (fulltext_scores.jsonl) stay here
-SS = ROOT / "screening" / "fulltext" / "sample_size"             # everything of the sample-size gate
+SS = ROOT / "screening" / "fulltext" / "T1" / "sample_size"             # everything of the sample-size gate
 CUTOFF = 200
 MAX_CHARS = 400_000
 
