@@ -7,6 +7,7 @@ runs_disagree, not_in_all_runs and task_count_differs join its list.
 
     python3 -m scripts.extraction.stability --rid RID [--run r2]     # one paper: stability.json + the annotation
     python3 -m scripts.extraction.stability --all [--run r2]         # every paper with that run; labeling/split/unstable.csv
+    python3 -m scripts.extraction.stability --unsettled              # the design cells no majority settles -> labeling/split/design_unsettled.csv
     python3 -m scripts.extraction.stability --selftest
 """
 import argparse
@@ -544,13 +545,70 @@ def selftest():
     print("selftest ok:", {k: v for k, v in m.items() if k.startswith(("tasks", "estimates"))})
 
 
+def unsettled(rids):
+    """The design cells no majority settles (runs_unsettled), one row each with every reading's value, page and quote,
+    and empty decision and note columns for the coder."""
+    from ..screening.common import load_pool
+    pool = load_pool(); rows = []
+    MISSING = object()                                                                  # the run has no such task or arm
+    def cell(raw):
+        if raw is MISSING:
+            return ("(not found in this run)", "", "")
+        v = value_of(raw)
+        v = "; ".join(map(str, v)) or "(empty)" if isinstance(v, (list, tuple)) else "(empty)" if v in (None, "") else str(v)
+        return (v, raw.get("page") or "", raw.get("quote") or "") if isinstance(raw, dict) else (v, "", "")
+    for rid in rids:
+        runs = ["r2"] + [r for r in runs_of(rid) if r != "r2"]
+        if len(runs) < 2:
+            continue
+        P, _ = load(rid, runs[0])
+        per_run = []
+        for r in runs:
+            _, R = load(rid, r)
+            per_run.append((r, compare_design(P, R, align(P, R))))
+        maj = majority(P, per_run)
+        tasks = {t.get("task_id"): t for t in P["design"].get("tasks") or []}
+        found = []
+        for f, d in maj["study"].items():
+            found.append(("study", "", "", f, d, P["design"]["study"].get(f), [des["raw"]["study"].get(f) for _, des in per_run]))
+        for tid, cs in maj["tasks"].items():
+            for f, d in cs.items():
+                found.append(("task", tid, "", f, d, tasks[tid].get(f), [des["raw"]["tasks"][tid].get(f) if tid in des["raw"]["tasks"] else MISSING for _, des in per_run]))
+        for key, cs in maj["arms"].items():
+            tid, aid = key.split("/", 1)
+            arm = next(a for a in tasks[tid].get("arms") or [] if a.get("arm_id") == aid)
+            for f, d in cs.items():
+                found.append(("arm", tid, arm, f, d, arm.get(f), [des["raw"]["arms"][key].get(f) if key in des["raw"]["arms"] else MISSING for _, des in per_run]))
+        for level, tid, arm, f, d, prim, reads in found:
+            if d["status"] != "unsettled":
+                continue
+            row = {"record_id": rid, "title": (pool.get(rid) or {}).get("title", ""), "level": level,
+                   "task": f"{tid}: {value_of(tasks[tid].get('task_name'))}" if tid else "",
+                   "arm": f"{arm.get('arm_id')}: {value_of(arm.get('arm_label'))}" if arm else "", "field": f}
+            got = [(name, cell(raw)) for name, raw in [("primary", prim)] + list(zip(runs, reads))]
+            row["readings"] = " | ".join(c[0] for _, c in got)
+            for name, c in got:
+                row[f"{name}_value"], row[f"{name}_page"], row[f"{name}_quote"] = c
+            rows.append(row)
+    cols = list(dict.fromkeys(k for r in rows for k in r)) + ["decision", "note"]
+    out = SPLIT / "design_unsettled.csv"
+    with out.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, restval=""); w.writeheader(); w.writerows(rows)
+    print(f"{len(rows)} unsettled cells in {len({r['record_id'] for r in rows})} papers -> {out}")
+    print("by field:", Counter(r["field"] for r in rows).most_common())
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rid", action="append"); ap.add_argument("--all", action="store_true"); ap.add_argument("--run", default="r2", help="the first run (carries the estimate comparison)")
     ap.add_argument("--runs", help="comma list of runs (default: every run the paper has, r2 first)"); ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--unsettled", action="store_true", help="write labeling/split/design_unsettled.csv (read only; no record is changed)")
     a = ap.parse_args()
     if a.selftest:
         selftest(); return 0
+    if a.unsettled:
+        return unsettled([d.name for d in sorted(SPLIT.iterdir()) if (d / "record.json").exists()])
     rids = a.rid or ([d.name for d in sorted(SPLIT.iterdir()) if (d / "runs" / a.run / "record.json").exists()] if a.all else [])
     rows = []
     for rid in rids:
