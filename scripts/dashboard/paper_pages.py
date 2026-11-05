@@ -32,7 +32,7 @@ FT = {"productivity_time": "time taken", "productivity_quality": "output quality
       "employment_hiring": "employment", "wages_earnings": "earnings", "labor_demand": "labour demand", "other": "other"}
 LABEL = {v["field"]: v["label"] for v in T.VARIABLES}
 OPT = {v["field"]: {o["code"]: o["label"] for o in (v["options"] or [])} for v in T.variables()}
-FACTS = ["research_design", "experimental_design", "scale", "unit_of_analysis", "data_source", "sample_size", "preregistered", "incentivized", "vendor_affiliated", "peer_reviewed", "focus_topic", "focus_dimension"]
+FACTS = ["research_design", "identification_strategy", "experimental_design", "scale", "unit_of_analysis", "data_source", "sample_size", "preregistered", "incentivized", "vendor_affiliated", "peer_reviewed", "focus_topic", "focus_topic_secondary", "focus_dimension"]
 
 
 def val(x):

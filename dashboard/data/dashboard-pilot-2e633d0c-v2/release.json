@@ -1,0 +1,1619 @@
+{
+ "format": "metalens-release",
+ "format_version": 1,
+ "dataset": {
+  "id": "2e633d0c-8269-43f1-87b2-3a311c196cca",
+  "url": "https://metalens.tech/dataset?slug=dashboard-pilot-2e633d0c",
+  "title": "dashboard pilot",
+  "slug": "dashboard-pilot-2e633d0c",
+  "author": null,
+  "citation": "[author] (2026). dashboard pilot (version 2) [Data set]. Metalens. https://metalens.tech/dataset?id=2e633d0c-8269-43f1-87b2-3a311c196cca",
+  "published_url": null,
+  "description": "Work experiments on generative AI: tasks, arms, outcomes and every reported estimate of the included papers, extracted in four passes and checked against the PDF; verification by the coders in progress.",
+  "keywords": [
+   "generative AI",
+   "work",
+   "productivity",
+   "experiments",
+   "systematic review",
+   "living review"
+  ]
+ },
+ "evidence_policy": {
+  "max_chars": 200,
+  "mark": "…",
+  "text": "Quotations in these files are cut to at most 200 characters around the extracted value, with the page and the source kept: the snippet length publishers' text-and-data-mining terms allow for published output (Elsevier TDM licence). A cut end is marked with an ellipsis. The full quotations are kept with the dataset on Metalens, where its owner reviews them against the papers.",
+  "dataset_url": "https://metalens.tech/dataset?slug=dashboard-pilot-2e633d0c"
+ },
+ "release": {
+  "number": 2,
+  "created_at": "2026-11-06T00:14:29+01:00",
+  "content_sha": "c6cd8129ef67049a1080196cf3c0f5054a002e8f5d3af081a486981e206b6b1e",
+  "notes": "pilot: the model's records, not yet verified",
+  "changes": {
+   "first": false,
+   "status": {
+    "newly_flagged": 0,
+    "newly_verified": 0
+   },
+   "records": {
+    "added": 1,
+    "changed": 0,
+    "removed": 1
+   },
+   "n_papers": 36,
+   "n_records": 74,
+   "papers_added": [
+    {
+     "doi": "10.3386/w31161",
+     "study": "Brynjolfsson et al. (2023)",
+     "title": "Generative AI at Work",
+     "records": 1
+    }
+   ],
+   "papers_removed": [
+    {
+     "doi": "10.2139/ssrn.4426942",
+     "study": "Brynjolfsson et al. (2023)",
+     "title": "Generative AI at Work",
+     "records": 1
+    }
+   ],
+   "preset_changed": false
+  },
+  "doi": null,
+  "concept_doi": null
+ },
+ "credibility": {
+  "tier": "ai_only",
+  "label": "AI-only",
+  "audited": 0,
+  "n_records": 74
+ },
+ "engine": {
+  "name": "metalens",
+  "git_sha": null,
+  "version": "2.0.0"
+ },
+ "preset": {
+  "id": "genai-work-extraction-evidence",
+  "title": "GenAI at work — data extraction (Work experiments) — staged review v17"
+ },
+ "schema_id": "genai-work-extraction-evidence@b9fd8414",
+ "n_papers": 36,
+ "left_out": null,
+ "units": [
+  {
+   "id": "entries",
+   "label": "Task",
+   "level": "entry",
+   "default": false,
+   "n_rows": 74,
+   "file": "tables/entries.json",
+   "columns": [
+    {
+     "name": "_study",
+     "label": "Study",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "label",
+      "identifier",
+      "dimension"
+     ],
+     "n": 74,
+     "distinct": 36
+    },
+    {
+     "name": "_title",
+     "label": "Paper title",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "label",
+      "identifier",
+      "dimension"
+     ],
+     "n": 74,
+     "distinct": 36
+    },
+    {
+     "name": "_doi",
+     "label": "DOI",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "label",
+      "identifier",
+      "dimension"
+     ],
+     "n": 73,
+     "distinct": 35
+    },
+    {
+     "name": "_year",
+     "label": "Publication year",
+     "type": "integer",
+     "scope": "system",
+     "roles": [
+      "measure",
+      "dimension"
+     ],
+     "n": 74,
+     "distinct": 4
+    },
+    {
+     "name": "_journal",
+     "label": "Journal",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "dimension"
+     ],
+     "n": 63,
+     "distinct": 26
+    },
+    {
+     "name": "_entry",
+     "label": "Entry",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "identifier",
+      "label",
+      "dimension"
+     ],
+     "n": 74,
+     "distinct": 8
+    },
+    {
+     "name": "_status",
+     "label": "Verification status",
+     "type": "enum",
+     "scope": "system",
+     "roles": [
+      "dimension"
+     ],
+     "n": 74,
+     "distinct": 1
+    },
+    {
+     "name": "task_id",
+     "label": "Task id",
+     "type": "string",
+     "scope": "entry",
+     "roles": [
+      "identifier",
+      "label",
+      "dimension"
+     ],
+     "n": 74,
+     "distinct": 8
+    },
+    {
+     "name": "task_name",
+     "label": "Task name",
+     "type": "string",
+     "scope": "entry",
+     "roles": [
+      "label"
+     ],
+     "n": 74,
+     "distinct": 74
+    },
+    {
+     "name": "task_label",
+     "label": "Task label",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 74,
+     "distinct": 20
+    },
+    {
+     "name": "soc_major_group",
+     "label": "SOC major group",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 74,
+     "distinct": 9
+    },
+    {
+     "name": "task_structure",
+     "label": "Task structure",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 74,
+     "distinct": 2
+    },
+    {
+     "name": "task_embodiment",
+     "label": "Embodiment",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 74,
+     "distinct": 2
+    },
+    {
+     "name": "task_notes",
+     "label": "Task notes",
+     "type": "text",
+     "scope": "entry",
+     "roles": [],
+     "n": 50,
+     "distinct": 47
+    },
+    {
+     "name": "k_score",
+     "label": "Knowledge & education: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "g_score",
+     "label": "Goal & path: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "i_score",
+     "label": "Interdependence: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "r_score",
+     "label": "Resources & context: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    }
+   ]
+  },
+  {
+   "id": "arms",
+   "label": "Arm",
+   "level": "child",
+   "default": false,
+   "n_rows": 202,
+   "file": "tables/arms.json",
+   "columns": [
+    {
+     "name": "_study",
+     "label": "Study",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "label",
+      "identifier",
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 36
+    },
+    {
+     "name": "_title",
+     "label": "Paper title",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "label",
+      "identifier",
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 36
+    },
+    {
+     "name": "_doi",
+     "label": "DOI",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "label",
+      "identifier",
+      "dimension"
+     ],
+     "n": 200,
+     "distinct": 35
+    },
+    {
+     "name": "_year",
+     "label": "Publication year",
+     "type": "integer",
+     "scope": "system",
+     "roles": [
+      "measure",
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 4
+    },
+    {
+     "name": "_journal",
+     "label": "Journal",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "dimension"
+     ],
+     "n": 171,
+     "distinct": 26
+    },
+    {
+     "name": "_entry",
+     "label": "Entry",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "identifier",
+      "label",
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 8
+    },
+    {
+     "name": "_status",
+     "label": "Verification status",
+     "type": "enum",
+     "scope": "system",
+     "roles": [
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 1
+    },
+    {
+     "name": "task_id",
+     "label": "Task id",
+     "type": "string",
+     "scope": "entry",
+     "roles": [
+      "identifier",
+      "label",
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 8
+    },
+    {
+     "name": "task_name",
+     "label": "Task name",
+     "type": "string",
+     "scope": "entry",
+     "roles": [
+      "label"
+     ],
+     "n": 202,
+     "distinct": 74
+    },
+    {
+     "name": "task_label",
+     "label": "Task label",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 20
+    },
+    {
+     "name": "soc_major_group",
+     "label": "SOC major group",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 9
+    },
+    {
+     "name": "task_structure",
+     "label": "Task structure",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 2
+    },
+    {
+     "name": "task_embodiment",
+     "label": "Embodiment",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 2
+    },
+    {
+     "name": "task_notes",
+     "label": "Task notes",
+     "type": "text",
+     "scope": "entry",
+     "roles": [],
+     "n": 144,
+     "distinct": 47
+    },
+    {
+     "name": "k_score",
+     "label": "Knowledge & education: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "g_score",
+     "label": "Goal & path: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "i_score",
+     "label": "Interdependence: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "r_score",
+     "label": "Resources & context: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "arm_id",
+     "label": "Arm id",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 20
+    },
+    {
+     "name": "arm_label",
+     "label": "Arm label",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "label"
+     ],
+     "n": 202,
+     "distinct": 127
+    },
+    {
+     "name": "is_baseline",
+     "label": "Reference arm",
+     "type": "boolean",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 2
+    },
+    {
+     "name": "compared_with",
+     "label": "Compared with",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "control_type",
+     "label": "Control type",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 92,
+     "distinct": 7
+    },
+    {
+     "name": "sample_population",
+     "label": "Sample population",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "label"
+     ],
+     "n": 202,
+     "distinct": 68
+    },
+    {
+     "name": "sample_population_type",
+     "label": "Population type",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 10
+    },
+    {
+     "name": "sample_expertise",
+     "label": "Expertise",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 5
+    },
+    {
+     "name": "sample_representativeness",
+     "label": "Representativeness",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 1
+    },
+    {
+     "name": "countries",
+     "label": "Countries",
+     "type": "list",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 22
+    },
+    {
+     "name": "n_arm",
+     "label": "People in the arm",
+     "type": "integer",
+     "scope": "child",
+     "roles": [
+      "measure"
+     ],
+     "n": 152,
+     "distinct": 81
+    },
+    {
+     "name": "arm_description",
+     "label": "What this arm got",
+     "type": "text",
+     "scope": "child",
+     "roles": [],
+     "n": 202,
+     "distinct": 143
+    },
+    {
+     "name": "arm_notes",
+     "label": "Arm notes",
+     "type": "text",
+     "scope": "child",
+     "roles": [],
+     "n": 98,
+     "distinct": 54
+    },
+    {
+     "name": "ai_model",
+     "label": "AI model",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "label"
+     ],
+     "n": 109,
+     "distinct": 38
+    },
+    {
+     "name": "ai_role",
+     "label": "AI role",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 202,
+     "distinct": 10
+    },
+    {
+     "name": "is_agentic",
+     "label": "Agentic tool",
+     "type": "boolean",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 114,
+     "distinct": 2
+    },
+    {
+     "name": "ai_measure",
+     "label": "How AI enters",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 114,
+     "distinct": 3
+    }
+   ]
+  },
+  {
+   "id": "outcomes",
+   "label": "Outcome",
+   "level": "child",
+   "default": false,
+   "n_rows": 531,
+   "file": "tables/outcomes.json",
+   "columns": [
+    {
+     "name": "_study",
+     "label": "Study",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "label",
+      "identifier",
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 36
+    },
+    {
+     "name": "_title",
+     "label": "Paper title",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "label",
+      "identifier",
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 36
+    },
+    {
+     "name": "_doi",
+     "label": "DOI",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "label",
+      "identifier",
+      "dimension"
+     ],
+     "n": 528,
+     "distinct": 35
+    },
+    {
+     "name": "_year",
+     "label": "Publication year",
+     "type": "integer",
+     "scope": "system",
+     "roles": [
+      "measure",
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 4
+    },
+    {
+     "name": "_journal",
+     "label": "Journal",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "dimension"
+     ],
+     "n": 415,
+     "distinct": 26
+    },
+    {
+     "name": "_entry",
+     "label": "Entry",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "identifier",
+      "label",
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 8
+    },
+    {
+     "name": "_status",
+     "label": "Verification status",
+     "type": "enum",
+     "scope": "system",
+     "roles": [
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 1
+    },
+    {
+     "name": "task_id",
+     "label": "Task id",
+     "type": "string",
+     "scope": "entry",
+     "roles": [
+      "identifier",
+      "label",
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 8
+    },
+    {
+     "name": "task_name",
+     "label": "Task name",
+     "type": "string",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 74
+    },
+    {
+     "name": "task_label",
+     "label": "Task label",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 20
+    },
+    {
+     "name": "soc_major_group",
+     "label": "SOC major group",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 9
+    },
+    {
+     "name": "task_structure",
+     "label": "Task structure",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 2
+    },
+    {
+     "name": "task_embodiment",
+     "label": "Embodiment",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 2
+    },
+    {
+     "name": "task_notes",
+     "label": "Task notes",
+     "type": "text",
+     "scope": "entry",
+     "roles": [],
+     "n": 374,
+     "distinct": 47
+    },
+    {
+     "name": "k_score",
+     "label": "Knowledge & education: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "g_score",
+     "label": "Goal & path: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "i_score",
+     "label": "Interdependence: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "r_score",
+     "label": "Resources & context: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "outcome_id",
+     "label": "Outcome id",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "label"
+     ],
+     "n": 531,
+     "distinct": 246
+    },
+    {
+     "name": "outcome_name",
+     "label": "Measure",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "label"
+     ],
+     "n": 531,
+     "distinct": 409
+    },
+    {
+     "name": "how_measured",
+     "label": "How measured",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "label"
+     ],
+     "n": 531,
+     "distinct": 225
+    },
+    {
+     "name": "outcome_unit",
+     "label": "Unit",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 126
+    },
+    {
+     "name": "outcome_direction",
+     "label": "Better side",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 3
+    },
+    {
+     "name": "outcome_type",
+     "label": "Outcome class",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 5
+    },
+    {
+     "name": "outcome_finding",
+     "label": "Finding type",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 8
+    },
+    {
+     "name": "outcome_measure_kind",
+     "label": "Measure kind",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 355,
+     "distinct": 9
+    },
+    {
+     "name": "outcome_measured_on",
+     "label": "Measured on",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 531,
+     "distinct": 3
+    }
+   ]
+  },
+  {
+   "id": "results",
+   "label": "Result",
+   "level": "child",
+   "default": true,
+   "n_rows": 2583,
+   "file": "tables/results.json",
+   "columns": [
+    {
+     "name": "_study",
+     "label": "Study",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "label",
+      "identifier",
+      "dimension"
+     ],
+     "n": 2583,
+     "distinct": 36
+    },
+    {
+     "name": "_title",
+     "label": "Paper title",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "label",
+      "identifier",
+      "dimension"
+     ],
+     "n": 2583,
+     "distinct": 36
+    },
+    {
+     "name": "_doi",
+     "label": "DOI",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "label",
+      "identifier",
+      "dimension"
+     ],
+     "n": 2553,
+     "distinct": 35
+    },
+    {
+     "name": "_year",
+     "label": "Publication year",
+     "type": "integer",
+     "scope": "system",
+     "roles": [
+      "measure",
+      "dimension"
+     ],
+     "n": 2583,
+     "distinct": 4
+    },
+    {
+     "name": "_journal",
+     "label": "Journal",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2049,
+     "distinct": 26
+    },
+    {
+     "name": "_entry",
+     "label": "Entry",
+     "type": "string",
+     "scope": "system",
+     "roles": [
+      "identifier",
+      "label",
+      "dimension"
+     ],
+     "n": 2583,
+     "distinct": 8
+    },
+    {
+     "name": "_status",
+     "label": "Verification status",
+     "type": "enum",
+     "scope": "system",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2583,
+     "distinct": 1
+    },
+    {
+     "name": "task_id",
+     "label": "Task id",
+     "type": "string",
+     "scope": "entry",
+     "roles": [
+      "identifier",
+      "label",
+      "dimension"
+     ],
+     "n": 2583,
+     "distinct": 8
+    },
+    {
+     "name": "task_name",
+     "label": "Task name",
+     "type": "string",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2583,
+     "distinct": 74
+    },
+    {
+     "name": "task_label",
+     "label": "Task label",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2583,
+     "distinct": 20
+    },
+    {
+     "name": "soc_major_group",
+     "label": "SOC major group",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2583,
+     "distinct": 9
+    },
+    {
+     "name": "task_structure",
+     "label": "Task structure",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2583,
+     "distinct": 2
+    },
+    {
+     "name": "task_embodiment",
+     "label": "Embodiment",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2583,
+     "distinct": 2
+    },
+    {
+     "name": "task_notes",
+     "label": "Task notes",
+     "type": "text",
+     "scope": "entry",
+     "roles": [],
+     "n": 1746,
+     "distinct": 47
+    },
+    {
+     "name": "k_score",
+     "label": "Knowledge & education: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "g_score",
+     "label": "Goal & path: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "i_score",
+     "label": "Interdependence: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "r_score",
+     "label": "Resources & context: complex?",
+     "type": "enum",
+     "scope": "entry",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "arm",
+     "label": "Arm",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2580,
+     "distinct": 16
+    },
+    {
+     "name": "vs_arm",
+     "label": "Compared with",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 1635,
+     "distinct": 13
+    },
+    {
+     "name": "measure",
+     "label": "Measure",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2580,
+     "distinct": 346
+    },
+    {
+     "name": "measure_unit",
+     "label": "Unit",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2580,
+     "distinct": 117
+    },
+    {
+     "name": "outcome_class",
+     "label": "Outcome class",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2580,
+     "distinct": 5
+    },
+    {
+     "name": "finding_type",
+     "label": "Finding type",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2580,
+     "distinct": 8
+    },
+    {
+     "name": "measure_kind",
+     "label": "Measure kind",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 1875,
+     "distinct": 9
+    },
+    {
+     "name": "direction",
+     "label": "Better side",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2580,
+     "distinct": 3
+    },
+    {
+     "name": "contrast_type",
+     "label": "Contrast type",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 1635,
+     "distinct": 10
+    },
+    {
+     "name": "estimand_type",
+     "label": "Estimand",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 1635,
+     "distinct": 4
+    },
+    {
+     "name": "subgroup",
+     "label": "Subgroup",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2580,
+     "distinct": 140
+    },
+    {
+     "name": "horizon",
+     "label": "Horizon",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 662,
+     "distinct": 33
+    },
+    {
+     "name": "measured_on",
+     "label": "Measured on",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2580,
+     "distinct": 3
+    },
+    {
+     "name": "statistic",
+     "label": "Statistic",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 0,
+     "distinct": 0
+    },
+    {
+     "name": "n",
+     "label": "n",
+     "type": "integer",
+     "scope": "child",
+     "roles": [
+      "measure"
+     ],
+     "n": 258,
+     "distinct": 49
+    },
+    {
+     "name": "n_obs",
+     "label": "Observations",
+     "type": "integer",
+     "scope": "child",
+     "roles": [
+      "measure"
+     ],
+     "n": 838,
+     "distinct": 194
+    },
+    {
+     "name": "cluster_level",
+     "label": "Clustered on",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 795,
+     "distinct": 20
+    },
+    {
+     "name": "mean",
+     "label": "Mean",
+     "type": "number",
+     "scope": "child",
+     "roles": [
+      "measure"
+     ],
+     "n": 726,
+     "distinct": 519
+    },
+    {
+     "name": "sd",
+     "label": "SD",
+     "type": "number",
+     "scope": "child",
+     "roles": [
+      "measure"
+     ],
+     "n": 317,
+     "distinct": 182
+    },
+    {
+     "name": "effect_reported",
+     "label": "Effect as reported",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "label"
+     ],
+     "n": 1300,
+     "distinct": 1098
+    },
+    {
+     "name": "effect_value",
+     "label": "Effect value",
+     "type": "number",
+     "scope": "child",
+     "roles": [
+      "measure"
+     ],
+     "n": 1313,
+     "distinct": 908
+    },
+    {
+     "name": "effect_type",
+     "label": "Effect type",
+     "type": "enum",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 1513,
+     "distinct": 10
+    },
+    {
+     "name": "effect_units",
+     "label": "Effect units",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 1321,
+     "distinct": 60
+    },
+    {
+     "name": "se",
+     "label": "SE",
+     "type": "number",
+     "scope": "child",
+     "roles": [
+      "measure"
+     ],
+     "n": 904,
+     "distinct": 476
+    },
+    {
+     "name": "ci_low",
+     "label": "CI low",
+     "type": "number",
+     "scope": "child",
+     "roles": [
+      "bound"
+     ],
+     "n": 163,
+     "distinct": 145
+    },
+    {
+     "name": "ci_high",
+     "label": "CI high",
+     "type": "number",
+     "scope": "child",
+     "roles": [
+      "bound"
+     ],
+     "n": 163,
+     "distinct": 151
+    },
+    {
+     "name": "p_value",
+     "label": "p",
+     "type": "number",
+     "scope": "child",
+     "roles": [
+      "measure"
+     ],
+     "n": 241,
+     "distinct": 155
+    },
+    {
+     "name": "p_reported",
+     "label": "p as printed",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 738,
+     "distinct": 155
+    },
+    {
+     "name": "estimated",
+     "label": "Estimated",
+     "type": "boolean",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2580,
+     "distinct": 1
+    },
+    {
+     "name": "is_main",
+     "label": "Main estimate",
+     "type": "boolean",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2580,
+     "distinct": 2
+    },
+    {
+     "name": "source",
+     "label": "Source",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "label"
+     ],
+     "n": 2580,
+     "distinct": 1312
+    },
+    {
+     "name": "outcome",
+     "label": "Outcome",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "dimension"
+     ],
+     "n": 2580,
+     "distinct": 212
+    },
+    {
+     "name": "estimate",
+     "label": "Estimate",
+     "type": "string",
+     "scope": "child",
+     "roles": [
+      "label"
+     ],
+     "n": 2580,
+     "distinct": 1462
+    },
+    {
+     "name": "result_notes",
+     "label": "Result notes",
+     "type": "text",
+     "scope": "child",
+     "roles": [],
+     "n": 2580,
+     "distinct": 659
+    }
+   ]
+  }
+ ],
+ "files": [
+  "README.md",
+  "evidence.json",
+  "release.json",
+  "tables/arms.json",
+  "tables/entries.json",
+  "tables/outcomes.json",
+  "tables/results.json",
+  "tile-prompt.md"
+ ]
+}

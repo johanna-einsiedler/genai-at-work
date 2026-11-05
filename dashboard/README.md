@@ -70,6 +70,13 @@ It writes the assisted import files (`labeling/metalens/import_pilot/`), imports
 local dataset "dashboard pilot", creates a release, downloads it into `data/`, writes
 `data/config.json`, `metalens.json` (the manifest Metalens reads to list an external dashboard)
 and the sidecar `data/<release>/studies.json` (the paper-level fields a release does not carry).
+Then, for the new release: `python3 -m scripts.analysis.meta`, `python3 -m scripts.extraction.subgroups`,
+`python3 -m scripts.dashboard.taxonomy_page` and `python3 -m scripts.dashboard.paper_pages`. Copy `pairwise.json`
+from the previous release rather than running `pairwise --fit`: the fit rebuilds the task cards from the current
+records, while the coders' pairs and the model's judgments belong to the cards as they were judged.
+
+A new dataset imports every paper afresh, and the engine keeps the first copy of a paper it sees: `SAME_PAPER` in
+`build.py` leaves out the SSRN copy of Generative AI at Work so that the NBER record stays.
 
 When the verified dataset is released: download the release from its dataset page ("⬇ files"),
 unzip it into `data/`, point `data/config.json` at the folder. No code changes.

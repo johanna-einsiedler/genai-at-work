@@ -15,8 +15,8 @@ export const sig = (d) => {
 };
 export const tier = (d) => { const x = d.pct || d.g; if (!x) return "na"; if (!sig(d)) return "null"; return x.v > 0 ? "better" : x.v < 0 ? "worse" : "null"; };
 
-const KEY = { Design: "research_design", Assignment: "experimental_design", Scale: "scale", "Unit of analysis": "unit_of_analysis", Data: "data_source", "Sample size": "sample_size",
-  Period: "period_start_year", Preregistered: "preregistered", Incentivised: "incentivized", "Vendor-affiliated": "vendor_affiliated", Focus: "focus_topic" };
+const KEY = { Design: "research_design", Identification: "identification_strategy", Assignment: "experimental_design", Scale: "scale", "Unit of analysis": "unit_of_analysis", Data: "data_source", "Sample size": "sample_size",
+  Period: "period_start_year", Preregistered: "preregistered", Incentivised: "incentivized", "Vendor-affiliated": "vendor_affiliated", Focus: "focus_topic", "Also on": "focus_topic_secondary" };
 
 // the html of one study: facts always; with `tables`, the tasks, arms and the empty result tables that fillTables completes
 export function studyHtml(p, ctx, { tables = true, pageLink = null, title = true } = {}) {
@@ -24,10 +24,10 @@ export function studyHtml(p, ctx, { tables = true, pageLink = null, title = true
   const f = (k) => (p.fields && p.fields[k] && p.fields[k].value != null && p.fields[k].value !== "" ? p.fields[k].value : null);
   const lab = (k) => (f(k) == null ? null : Array.isArray(f(k)) ? f(k).map((v) => labelOf(null, k, v, sc)).join(", ") : labelOf(null, k, f(k), sc));
   const period = [f("period_start_year"), f("period_end_year")].filter(Boolean);
-  const facts = [["Design", lab("research_design")], ["Assignment", lab("experimental_design") === "Not applicable" ? null : lab("experimental_design")], ["Scale", lab("scale")],
+  const facts = [["Design", lab("research_design")], ["Identification", lab("identification_strategy")], ["Assignment", lab("experimental_design") === "Not applicable" ? null : lab("experimental_design")], ["Scale", lab("scale")],
     ["Unit of analysis", lab("unit_of_analysis")], ["Data", lab("data_source")], ["Sample size", f("sample_size") != null ? fmt(f("sample_size")) : null],
     ["Period", period.length ? `${period[0]}${period[1] && period[1] !== period[0] ? "–" + period[1] : ""}` : null],
-    ["Preregistered", lab("preregistered")], ["Incentivised", lab("incentivized")], ["Vendor-affiliated", lab("vendor_affiliated")], ["Focus", lab("focus_topic")]].filter(([, v]) => v);
+    ["Preregistered", lab("preregistered")], ["Incentivised", lab("incentivized")], ["Vendor-affiliated", lab("vendor_affiliated")], ["Focus", lab("focus_topic")], ["Also on", lab("focus_topic_secondary")]].filter(([, v]) => v);
   const authors = p.authors.length ? (p.authors.length > 3 ? `${p.authors[0]} et al.` : p.authors.join(", ")) : p.study;
   const doi = p.doi ? `https://doi.org/${p.doi}` : null;
   const quoteOf = (k) => (p.fields && p.fields[k] && p.fields[k].quote ? ` title="${esc(`p. ${p.fields[k].page}: “${p.fields[k].quote}”`)}"` : "");

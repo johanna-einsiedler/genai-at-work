@@ -47,7 +47,7 @@ export function hedgesG(m1, m2, s1, s2, n1, n2) {
 export function roleOf(r) {
   if (r.get("vs_arm") == null || r.get("vs_arm") === "") return "reference";
   if (r.get("is_main") === true) return "main";
-  const m = /^(main|supporting|robustness)\b/i.exec(str(r.get("result_notes")));
+  const m = /^(?:\[runs:[\s\S]*?\]\s*)?(main|supporting|robustness)\b/i.exec(str(r.get("result_notes")));   // past the note of how the runs differed
   return m ? m[1].toLowerCase() : "supporting";
 }
 

@@ -43,9 +43,10 @@ DESCRIPTION = ("Work experiments on generative AI: tasks, arms, outcomes and eve
                "the included papers, extracted in four passes and checked against the PDF; verification by the coders in progress.")
 KEYWORDS = ["generative AI", "work", "productivity", "experiments", "systematic review", "living review"]
 AUTHORS = "Johanna Einsiedler, Ole Teutloff"
-STUDY_FIELDS = ("scale", "research_design", "experimental_design", "unit_of_analysis", "data_source",
+SAME_PAPER = {"0c76071b5bb3"}                                  # the SSRN copy of cdac0b88059a (NBER): the engine keeps the copy imported first
+STUDY_FIELDS = ("scale", "research_design", "identification_strategy", "experimental_design", "unit_of_analysis", "data_source",
                 "period_start_year", "period_start_month", "period_end_year", "period_end_month", "sample_size",
-                "preregistered", "incentivized", "vendor_affiliated", "focus_topic", "focus_dimension", "study_notes")
+                "preregistered", "incentivized", "vendor_affiliated", "focus_topic", "focus_topic_secondary", "focus_dimension", "study_notes")
 
 
 def client(url):
@@ -167,7 +168,7 @@ def main() -> int:
     ap.add_argument("--force", action="store_true", help="rewrite the import files and re-import papers already in the dataset")
     ap.add_argument("--no-import", action="store_true", help="skip steps 1 and 2 (cut and download only)")
     a = ap.parse_args()
-    ids = [x for x in Path(a.ids).read_text().split() if x] if a.ids else [p.name for p in sorted(M.SPLIT_DIR.glob("*")) if (p / "record.json").exists()]
+    ids = [x for x in Path(a.ids).read_text().split() if x] if a.ids else [p.name for p in sorted(M.SPLIT_DIR.glob("*")) if (p / "record.json").exists() and p.name not in SAME_PAPER]
     with client(a.url) as c:
         if c.get("/healthz").status_code != 200:
             raise SystemExit("the local Metalens engine is not running on " + a.url)

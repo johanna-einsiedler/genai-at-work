@@ -48,7 +48,7 @@ def role_of(r):
         return "reference"
     if r["get"]("is_main") is True:
         return "main"
-    m = re.match(r"^(main|supporting|robustness)\b", str(r["get"]("result_notes") or ""), re.I)
+    m = re.match(r"^(?:\[runs:.*?\]\s*)?(main|supporting|robustness)\b", str(r["get"]("result_notes") or ""), re.I | re.S)
     return m.group(1).lower() if m else "supporting"
 
 
