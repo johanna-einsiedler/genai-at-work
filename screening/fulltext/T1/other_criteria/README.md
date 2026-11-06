@@ -52,3 +52,13 @@ criterion-2 cells, 99% of design cells. Among the 70 gate survivors (38 include 
 drops 18 of 24 excludes and 3 of 38 includes; the includes the judge scores lowest are papers where the AI is a feedback
 or tutoring tool, or is used in a phase before the measured work (t1v3's own exclusion sentence), which the coders read
 as AI in use — an open conflict between the gold and the wording, for the authors.
+
+**Gold v2.2 (6 Nov 2026, the user's decision):** the three gold includes the judge scores lowest on criterion 1 (AI as a
+feedback or tutoring tool, or used in a phase before the measured work: adc2e1f5559d, 4f69f336a666, e30f80a03b9c) are
+excluded — criterion 1 false, as t1v3 says and as t1v0 already said under criterion 2 ("an AI tutor, feedback tool or
+training whose effect is measured afterwards, on unaided performance ... does not meet this"). Recorded as
+`labels_round3_authors.json` with `review_round3_key.csv`; `calibration_gold_v2_2.csv` is the gold from here on
+(90 → 87 include, 43 → 46 exclude, 17 open). Judge against it: criterion 1 96%, criterion 2 92%, design 99%. Gate
+survivors 35 include / 27 exclude / 8 open: a cut at 0.05 drops 21 of 27 excludes and no include; 0.1 drops 23 and one.
+The exclusion cut is fixed at 0.05 (the highest value that loses no gold include among the survivors, capped at 0.1;
+also the conformal cut at alpha 0.05 from 35 includes).
