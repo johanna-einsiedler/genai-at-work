@@ -42,5 +42,5 @@ criterion 1 agrees on 94% of cells (t1v2: 91%; AI-versus-AI excludes now 27 of 2
 (86%), design 99%. On the 70 gate survivors a cut at 0.1 drops 22 of 30 gold excludes and 2 of 33 includes. Of the 26
 disagreeing cells, 7 are on papers both coders decided in round 1 (their decisions stand, the user's call of 6 Nov) and
 15 sit on gold-v1 cells no one re-read under t1v3 (non-generative tools, AI as tutor or feedback, puzzles and process
-outcomes, emulated tasks now admitted by criterion 2): those 15 are `gold_v2/review_round2.html` (9 of them survive the
-sample-size gate; the other 6 only enter the all-gold agreement figures, not the cut).
+outcomes, emulated tasks now admitted by criterion 2): the 9 of those 15 that the sample-size gate passes or routes are `gold_v2/review_round2.html`
+(the other 6 never reach this pass; their v1 cells stay).
