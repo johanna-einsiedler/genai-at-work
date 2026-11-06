@@ -195,11 +195,14 @@ def summary(a):
     print("candidates:", dict(c), "| flags at stake:", dict(stake))
 
 
-def criteria_text():
+def criteria_text(with_c4=False):
     t = (ROOT / "screening" / "criteria.md").read_text(encoding="utf-8")
     s = t.index("1. **AI as the treatment.**"); e = t.index("3. **Measured per person, team or firm.**")
+    items = re.split(r"\n(?=2\. \*\*)", t[s:e].strip())
+    if with_c4:
+        items.append(t[t.index("4. **An experimental or quasi-experimental design**"):t.index("5. **Sample size.**")].strip())
     out = []
-    for item in re.split(r"\n(?=2\. \*\*)", t[s:e].strip()):
+    for item in items:
         body = re.sub(r"\s*\n\s*", " ", item)
         body = E(body)
         body = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", body)
@@ -208,13 +211,13 @@ def criteria_text():
 
 
 JS = """
-function key(){return 'gold_v2:'+(document.querySelector('#coder').value||'anon')}
+function key(){return 'gold_v2:NAME:'+(document.querySelector('#coder').value||'anon')}
 let st={};
 function load(){try{st=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){st={}} document.querySelectorAll('.paper').forEach(p=>{const s=st[p.dataset.rid]||{};p.querySelectorAll('[name]').forEach(el=>{el.value=s[el.name]||''});p.classList.toggle('done',!!(s.c1&&s.c2))});prog()}
 function save(p){const s={};p.querySelectorAll('[name]').forEach(el=>{s[el.name]=el.value});s.ts=new Date().toISOString();st[p.dataset.rid]=s;try{localStorage.setItem(key(),JSON.stringify(st))}catch(e){}p.classList.toggle('done',!!(s.c1&&s.c2));prog()}
 function prog(){const n=document.querySelectorAll('.paper').length,d=document.querySelectorAll('.paper.done').length;document.querySelector('#prog').textContent=d+' of '+n+' decided'}
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
-function exportJson(){dl('gold_v2_'+(document.querySelector('#coder').value||'anon')+'.json',JSON.stringify({coder:document.querySelector('#coder').value,labels:st},null,1),'application/json')}
+function exportJson(){dl('gold_v2_NAME_'+(document.querySelector('#coder').value||'anon')+'.json',JSON.stringify({coder:document.querySelector('#coder').value,labels:st},null,1),'application/json')}
 document.querySelectorAll('.paper').forEach(p=>p.querySelectorAll('[name]').forEach(el=>el.addEventListener('input',()=>save(p))));
 document.querySelector('#coder').addEventListener('change',load); load();
 """
@@ -222,34 +225,40 @@ document.querySelector('#coder').addEventListener('change',load); load();
 
 def page(a):
     g = gold(); rng = random.Random(a.seed)
-    flagged, clean = [], []
-    for rid in candidates(g):
-        f = cached_facts(rid, a.model)
-        if f is None:
-            continue
-        s = at_stake(flags(f), g[rid])
-        if s:
-            flagged.append((rid, s))
-        elif g[rid]["t1_work_outcome"] == "true":
-            clean.append((rid, []))
-    audit = rng.sample(clean, min(a.audit, len(clean)))
-    items = [(rid, s, "flagged") for rid, s in flagged] + [(rid, s, "audit") for rid, s in audit]
+    flagged, clean, audit = [], [], []
+    if a.ids:                                                # a later round: the papers listed, criteria 1, 2 and 4
+        items = [(rid, [], "round") for rid in Path(a.ids).read_text().split() if rid in g]
+    else:
+        for rid in candidates(g):
+            f = cached_facts(rid, a.model)
+            if f is None:
+                continue
+            s = at_stake(flags(f), g[rid])
+            if s:
+                flagged.append((rid, s))
+            elif g[rid]["t1_work_outcome"] == "true":
+                clean.append((rid, []))
+        audit = rng.sample(clean, min(a.audit, len(clean)))
+        items = [(rid, s, "flagged") for rid, s in flagged] + [(rid, s, "audit") for rid, s in audit]
     rng.shuffle(items)
+    with_c4 = bool(a.ids)
     out = [f"<!doctype html><meta charset='utf-8'><title>Gold v2 review</title><style>{CSS}"
            "table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0}td,th{border-bottom:1px solid #eee;padding:4px 6px;text-align:left;vertical-align:top}th{color:#777;font-weight:500}.q{color:#444}.chk{color:#999;font-size:12px}</style>",
-           "<h1>Gold v2: criteria 1 and 2 under t1v3</h1>",
-           f"<p class='muted'>{len(items)} calibration papers. For each, decide criteria 1 and 2 as t1v3 words them, from the PDF. "
-           "The tables are a model's listing of the paper's arms and outcomes (no verdicts), each with its quote and page, "
-           "checked against the text (✓ on the cited page); use them to find your way in the paper, not as the answer.</p>",
-           f"<div class='rule'>{criteria_text()}</div>",
+           f"<h1>Gold v2: criteria 1{', 2 and 4' if with_c4 else ' and 2'} under t1v3</h1>",
+           f"<p class='muted'>{len(items)} calibration papers. For each, decide criteria 1{', 2 and 4' if with_c4 else ' and 2'} as t1v3 words them, from the PDF. "
+           "Where a table is shown it is a model's listing of the paper's arms and outcomes (no verdicts), each with its quote and page, "
+           "checked against the text (✓ on the cited page); use it to find your way in the paper, not as the answer.</p>",
+           f"<div class='rule'>{criteria_text(with_c4)}</div>",
            "<div class='top'><label>Coder <input id='coder' placeholder='name' style='font:inherit;padding:3px 6px'></label><span id='prog' class='muted'></span>"
            "<button onclick='exportJson()'>Export JSON</button><span class='muted'>Saved in this browser as you go; export when done.</span></div>"]
     keyrows = []
     href = (lambda rid: f"pdfs/{rid}.pdf") if a.bundle else (lambda rid: f"file://{PDF_DIR / (rid + '.pdf')}")
     for i, (rid, s, grp) in enumerate(items, 1):
-        f = cached_facts(rid, a.model); pages = page_norm(rid)
+        f = cached_facts(rid, a.model) or {}; pages = page_norm(rid)
         out.append(f"<div class='paper' data-rid='{E(rid)}'><h2>{i}. {E(g[rid]['title'])}</h2>"
                    f"<div class='muted'>{E(rid)} · <a href='{E(href(rid))}'>open the PDF</a></div>")
+        if not f:
+            out.append("<div class='muted'>No listing for this paper; decide from the PDF.</div>")
         out.append("<table><tr><th>study</th><th>arm</th><th>AI during the measured task</th><th>quote</th></tr>")
         for r in f.get("arms") or []:
             out.append(f"<tr><td>{E(r.get('study', ''))}</td><td>{E(r.get('label', ''))}</td><td>{E(r.get('ai_use', ''))}</td>"
@@ -264,10 +273,11 @@ def page(a):
         out.append("<form onsubmit='return false'>"
                    "<label>1. AI as the treatment (t1v3)<select name='c1'><option value=''></option><option>true</option><option>false</option><option>unclear</option></select></label>"
                    "<label>2. A work outcome (t1v3)<select name='c2'><option value=''></option><option>true</option><option>false</option><option>unclear</option></select></label>"
-                   "<label class='wide'>note<input name='note' placeholder='why, when it is not obvious'></label></form></div>")
+                   + ("<label>4. An experimental or quasi-experimental design<select name='c4'><option value=''></option><option>true</option><option>false</option><option>unclear</option></select></label>" if with_c4 else "")
+                   + "<label class='wide'>note<input name='note' placeholder='why, when it is not obvious'></label></form></div>")
         keyrows.append({"record_id": rid, "group": grp, "flags": "|".join(s), "v1_c1": g[rid]["t1_ai_treatment"], "v1_c2": g[rid]["t1_work_outcome"], "v1_verdict": g[rid]["verdict"],
-                        "ai_vs_none": f.get("ai_vs_none"), "n_outcomes": len(f.get("outcomes") or []), "title": g[rid]["title"][:140]})
-    out.append(f"<script>{JS}</script>")
+                        "v1_c4": g[rid]["t1_design"], "ai_vs_none": f.get("ai_vs_none"), "n_outcomes": len(f.get("outcomes") or []), "title": g[rid]["title"][:140]})
+    out.append(f"<script>{JS.replace('NAME', a.name)}</script>")
     if a.bundle:                                           # for a second coder: the page and its PDFs, never the key
         dest = Path(a.bundle); (dest / "pdfs").mkdir(parents=True, exist_ok=True)
         (dest / "review.html").write_text("\n".join(out), encoding="utf-8")
@@ -277,10 +287,10 @@ def page(a):
         print(f"{len(items)} papers -> {dest / 'review.html'} with {len(items)} PDFs; zipped -> {z}")
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "review.html").write_text("\n".join(out), encoding="utf-8")
-    with (OUT / "review_key.csv").open("w", newline="") as fh:
+    (OUT / f"{a.name}.html").write_text("\n".join(out), encoding="utf-8")
+    with (OUT / f"{a.name}_key.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(keyrows[0])); w.writeheader(); w.writerows(keyrows)
-    print(f"{len(items)} papers ({len(flagged)} flagged, {len(audit)} audit of {len(clean)} unflagged includes) -> {OUT / 'review.html'}; key -> {OUT / 'review_key.csv'}")
+    print(f"{len(items)} papers ({len(flagged)} flagged, {len(audit)} audit of {len(clean)} unflagged includes) -> {OUT / (a.name + '.html')}; key -> {OUT / (a.name + '_key.csv')}")
     print("flags at stake:", Counter(x for _, s in flagged for x in s))
     return 0
 
@@ -291,28 +301,30 @@ def verdict(cells, crits=CRITS):
 
 
 def build(a):
-    g = gold()
+    g = {r["record_id"]: r for r in csv.DictReader(Path(a.base).open())} if a.base else gold()   # --base: build on an earlier round's gold
     lab = json.load(open(a.build)).get("labels", {})
-    key = {r["record_id"]: r for r in csv.DictReader((OUT / "review_key.csv").open())}
+    key = {r["record_id"]: r for r in csv.DictReader((OUT / f"{a.name}_key.csv").open())}
     rows, changed = [], Counter()
     for rid, r in g.items():
         r = dict(r); s = lab.get(rid) or {}
-        r["v2_source"] = "v1"
+        r.setdefault("v2_source", "v1")
         if rid in key and s.get("c1") and s.get("c2"):
-            for c, k in (("t1_ai_treatment", "c1"), ("t1_work_outcome", "c2")):
+            for c, k in (("t1_ai_treatment", "c1"), ("t1_work_outcome", "c2"), ("t1_design", "c4")):
+                if not s.get(k):
+                    continue
                 new = "" if s[k] == "unclear" else s[k]
                 if new != r[c]:
                     changed[c] += 1
                 r[c] = new
-            r["v2_source"] = "authors"; r["v2_note"] = s.get("note", "")
+            r["v2_source"] = f"authors:{a.name}"; r["v2_note"] = s.get("note", "")
         r["verdict_v2"] = verdict(r); r["verdict_v2_124"] = verdict(r, ["t1_ai_treatment", "t1_work_outcome", "t1_design"])
         rows.append(r)
-    with (OUT / "calibration_gold_v2.csv").open("w", newline="") as fh:
+    with (OUT / a.out).open("w", newline="") as fh:
         cols = list(rows[0]) + [c for c in ("v2_note",) if c not in rows[0]]
         w = csv.DictWriter(fh, fieldnames=cols); w.writeheader(); w.writerows(rows)
     print(f"decided: {sum(r['v2_source'] == 'authors' for r in rows)} of {len(key)} on the page; cells changed: {dict(changed)}")
     print("verdict v1 -> v2:", Counter((r["verdict"], r["verdict_v2"]) for r in rows if r["verdict"] != r["verdict_v2"]))
-    print(f"-> {OUT / 'calibration_gold_v2.csv'}")
+    print(f"-> {OUT / a.out}")
     return 0
 
 
@@ -322,6 +334,10 @@ def main():
     ap.add_argument("--summary", action="store_true"); ap.add_argument("--yes", action="store_true")
     ap.add_argument("--audit", type=int, default=15); ap.add_argument("--seed", type=int, default=20261105)
     ap.add_argument("--bundle", metavar="DIR", help="with --page: write the page with relative PDF links and its PDFs to DIR, and DIR.zip")
+    ap.add_argument("--ids", metavar="FILE", help="with --page: these papers instead of the flagged + audit draw (a later round; criteria 1, 2 and 4)")
+    ap.add_argument("--name", default="review", help="file stem of the page and its key (review, review_round2, ...)")
+    ap.add_argument("--base", metavar="CSV", help="with --build: the gold to build on (default calibration_gold.csv, v1)")
+    ap.add_argument("--out", default="calibration_gold_v2.csv", help="with --build: the file written under gold_v2/")
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--model", default=MODEL)
     a = ap.parse_args()
     if a.facts:
