@@ -25,3 +25,9 @@ A fact pass lists each candidate's arms and outcomes (no verdicts); three rules 
 AI-versus-no-AI comparison, F2 no outcome with the AI in use, F3 no work output with the AI in use, the last only
 where criterion 2 is true today). The authors decide the flagged papers and a seeded audit of 15 unflagged includes,
 mixed in unmarked, on `gold_v2/review.html`; `--build` writes `gold_v2/calibration_gold_v2.csv`.
+
+**Built (6 Nov 2026):** coder 3 decided all 36 (`gold_v2/labels_coder3.json`); coder 2 decided them beside coder 3's labels
+(`labels_coder2_compare.json`, agree on 30 of 36 papers; criterion 1 on 32, criterion 2 on 34). `calibration_gold_v2.csv`
+is built from coder 2's file, so on the six disagreements coder 2's cell stands. Cells changed against v1: criterion 1 on 12
+papers, criterion 2 on 8; verdicts 86 include / 49 exclude / 15 open (v1: 93 / 43 / 14), nine changed. Among the 70 gold
+papers the sample-size gate passes or routes: 33 include, 30 exclude, 7 open on criteria 1, 2 and 4.
