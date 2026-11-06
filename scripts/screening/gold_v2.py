@@ -308,7 +308,7 @@ def build(a):
     for rid, r in g.items():
         r = dict(r); s = lab.get(rid) or {}
         r.setdefault("v2_source", "v1")
-        if rid in key and s.get("c1") and s.get("c2"):
+        if rid in key and any(s.get(k) for k in ("c1", "c2", "c4")):      # a coder who finds criterion 1 false may leave the rest blank
             for c, k in (("t1_ai_treatment", "c1"), ("t1_work_outcome", "c2"), ("t1_design", "c4")):
                 if not s.get(k):
                     continue
@@ -322,7 +322,7 @@ def build(a):
     with (OUT / a.out).open("w", newline="") as fh:
         cols = list(rows[0]) + [c for c in ("v2_note",) if c not in rows[0]]
         w = csv.DictWriter(fh, fieldnames=cols); w.writeheader(); w.writerows(rows)
-    print(f"decided: {sum(r['v2_source'] == 'authors' for r in rows)} of {len(key)} on the page; cells changed: {dict(changed)}")
+    print(f"decided: {sum(r['v2_source'] == f'authors:{a.name}' or (a.name == 'review' and r['v2_source'] == 'authors') for r in rows)} of {len(key)} on the page; cells changed: {dict(changed)}")
     print("verdict v1 -> v2:", Counter((r["verdict"], r["verdict_v2"]) for r in rows if r["verdict"] != r["verdict_v2"]))
     print(f"-> {OUT / a.out}")
     return 0

@@ -31,8 +31,8 @@ CRITS = ["t1_ai_treatment", "t1_work_outcome", "t1_design"]
 SHORT = {"t1_ai_treatment": "1 AI treatment", "t1_work_outcome": "2 work outcome", "t1_design": "4 design"}
 
 
-def load(scores):
-    gold = {r["record_id"]: r for r in csv.DictReader(GOLD.open())}
+def load(scores, gold_file=GOLD):
+    gold = {r["record_id"]: r for r in csv.DictReader(Path(gold_file).open())}
     sc = {r["record_id"]: r for r in csv.DictReader(Path(scores).open()) if r["status"] == "done"}
     gate = {r["record_id"]: r for r in csv.DictReader(GATE.open())} if GATE.exists() else {}
     surv = {rid for rid, g in gate.items() if g["route"] == "1" or g["verdict"] == "true"}
@@ -53,8 +53,9 @@ def table(rows, head):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--scores", default=str(SCORES)); ap.add_argument("--label", default="pass 2 (t1v3)")
+    ap.add_argument("--gold", default=str(GOLD), help="the gold file (default calibration_gold_v2.csv; v2.1 after round 2)")
     a = ap.parse_args()
-    gold, sc, surv = load(a.scores)
+    gold, sc, surv = load(a.scores, a.gold)
     both = [rid for rid in gold if rid in sc]
     print(f"{a.label}: {len(both)} of {len(gold)} gold papers scored; {sum(r in surv for r in both)} of them survive the gate")
     rows = []

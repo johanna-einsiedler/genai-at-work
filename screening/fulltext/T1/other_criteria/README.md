@@ -44,3 +44,11 @@ disagreeing cells, 7 are on papers both coders decided in round 1 (their decisio
 15 sit on gold-v1 cells no one re-read under t1v3 (non-generative tools, AI as tutor or feedback, puzzles and process
 outcomes, emulated tasks now admitted by criterion 2): the 9 of those 15 that the sample-size gate passes or routes are `gold_v2/review_round2.html`
 (the other 6 never reach this pass; their v1 cells stay).
+
+**Round 2 built (6 Nov 2026):** one coder decided the nine (`gold_v2/labels_round2.json`); `calibration_gold_v2_1.csv` =
+gold v2 with those cells (criterion 1 on 3 papers, criterion 2 on 6, design on 1; verdicts 90 include / 43 exclude / 17
+open). The user accepts this gold as final. Against it the pass-2 judge agrees on 94% of criterion-1 cells, 92% of
+criterion-2 cells, 99% of design cells. Among the 70 gate survivors (38 include / 24 exclude / 8 open) a cut at 0.05
+drops 18 of 24 excludes and 3 of 38 includes; the includes the judge scores lowest are papers where the AI is a feedback
+or tutoring tool, or is used in a phase before the measured work (t1v3's own exclusion sentence), which the coders read
+as AI in use — an open conflict between the gold and the wording, for the authors.
